@@ -5,22 +5,23 @@ const vm = require('node:vm');
 const script = fs.readFileSync('apps/dashboard/page-views.js', 'utf8');
 
 function page({path = '/field-wire/2026-11-26/', search = '', referrer = '', visible = true,
-  host = 'monitor.hamelberg-ai.com', userAgent = 'Mozilla/5.0'} = {}) {
+  host = 'monitor.hamelberg-ai.com', online = true, userAgent = 'Mozilla/5.0'} = {}) {
   const requests = [];
   const listeners = new Set();
-  let onPageShow;
+  let onPageShow, onOnline;
+  const navigator = {userAgent, onLine: online};
   const document = {
     querySelector: () => null, referrer, visibilityState: visible ? 'visible' : 'hidden',
     addEventListener: (_event, callback) => listeners.add(callback),
     removeEventListener: (_event, callback) => listeners.delete(callback)
   };
   vm.runInNewContext(script, {
-    window: {addEventListener: (name, listener) => { if (name === 'pageshow') onPageShow = listener; }},
-    URL, URLSearchParams, document, navigator: {userAgent},
+    window: {addEventListener: (name, listener) => { if (name === 'pageshow') onPageShow = listener; if (name === 'online') onOnline = listener; }},
+    URL, URLSearchParams, document, navigator,
     location: {origin: 'https://' + host, hostname: host, pathname: path, search},
     fetch: (url, init) => { requests.push({url, ...init}); return Promise.resolve({ok: true}); }
   });
-  return {requests, document, restore(persisted) { onPageShow({persisted}); }, show() {
+  return {requests, document, reconnect() { navigator.onLine = true; onOnline(); }, restore(persisted) { onPageShow({persisted}); }, show() {
     document.visibilityState = 'visible';
     for (const listener of listeners) listener();
   }};
@@ -74,4 +75,13 @@ test('supported extensionless paths use the canonical counter and badge path', (
     assert.equal(p.requests.length, 1);
     assert.equal(JSON.parse(p.requests[0].body).p_path, canonical);
   }
+});
+
+test('a cached finding opened offline counts once after reconnecting', () => {
+  const p = page({path: '/findings/example/', online: false});
+  assert.equal(p.requests.length, 0);
+  p.reconnect();
+  p.reconnect();
+  p.show();
+  assert.equal(p.requests.length, 1);
 });

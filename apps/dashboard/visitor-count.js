@@ -8,7 +8,7 @@
 
   let started = false, controller, lastSession;
   function countVisit() {
-    if (started || document.visibilityState === 'hidden' || !window.MonitorAnalytics?.allowed()) return;
+    if (navigator.onLine === false || started || document.visibilityState === 'hidden' || !window.MonitorAnalytics?.allowed()) return;
     started = true;
     controller = new AbortController();
     const storageKey = "esm-visit-session";
@@ -53,5 +53,6 @@
     countVisit();
   });
   document.addEventListener('visibilitychange', countVisit);
+  window.addEventListener("online", countVisit);
   countVisit();
 })();

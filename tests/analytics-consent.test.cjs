@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const analytics = fs.readFileSync('apps/dashboard/analytics.js', 'utf8');
 const visitor = fs.readFileSync('apps/dashboard/visitor-count.js', 'utf8');
-function page({footer = true, mobile = false, userAgent = '', blocked = false, hostname = 'monitor.hamelberg-ai.com', pathname = '/'} = {}) {
+function page({footer = true, mobile = false, online = true, userAgent = '', blocked = false, hostname = 'monitor.hamelberg-ai.com', pathname = '/'} = {}) {
   const nodes = [], requests = [], store = new Map();
   const listeners = new Map();
   const uuids = require('node:crypto').randomUUID;
@@ -17,7 +17,7 @@ function page({footer = true, mobile = false, userAgent = '', blocked = false, h
       removeItem(k) { if (blocked) throw Error('blocked'); store.delete(k); }},
     document: {addEventListener() {}, title: 'Monitor', cookie: '', head, body: {appendChild(node) { nodes.push(node); }},
       createElement: tag => ({tag}), getElementById: k => footer ? ids[k] : null},
-    navigator: {userAgent, userAgentData: {mobile}}, matchMedia: () => ({matches: mobile}),
+    navigator: {onLine: online, userAgent, userAgentData: {mobile}}, matchMedia: () => ({matches: mobile}),
     crypto: {randomUUID: uuids},
     fetch: (url, options) => { requests.push({url, options}); return Promise.resolve({ok: true, json: () => Promise.resolve({number: 42})}); },
     addEventListener(name, callback) {
@@ -28,7 +28,7 @@ function page({footer = true, mobile = false, userAgent = '', blocked = false, h
   ctx.window = ctx; ctx.globalThis = ctx;
   vm.runInNewContext(analytics, ctx);
   vm.runInNewContext(visitor, ctx);
-  return {ctx, nodes, ids, store, requests, restore() { for (const f of listeners.get('pageshow')) f({persisted: true}); },
+  return {ctx, nodes, ids, store, requests, reconnect() { ctx.navigator.onLine = true; for (const f of listeners.get('online')) f(); }, restore() { for (const f of listeners.get('pageshow')) f({persisted: true}); },
     ga: () => nodes.filter(n => n.src && new URL(n.src).origin === 'https://www.googletagmanager.com')};
 }
 for (const [name, options] of [['phone', {mobile: true, userAgent: 'iPhone'}], ['tablet', {userAgent: 'iPad'}], ['narrow desktop', {mobile: true}], ['desktop', {}]]) {
@@ -81,4 +81,12 @@ test('GA4 uses the published URL for supported extensionless paths', () => {
     const config = p.ctx.dataLayer.find(call => call[0] === 'config');
     assert.equal(config[2].page_location, 'https://monitor.hamelberg-ai.com' + canonical);
   }
+});
+
+test('an offline landing registers its session once it is online', () => {
+  const p = page({online: false});
+  assert.equal(p.requests.length, 0);
+  p.reconnect();
+  p.reconnect();
+  assert.equal(p.requests.length, 1);
 });
