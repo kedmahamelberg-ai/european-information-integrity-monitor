@@ -3683,8 +3683,17 @@
     "source_url": "https://www.whitehouse.gov/releases/2026/11/president-trumps-second-term-promises-made-promises-kept-results-delivered/",
     "source_evidence_fingerprint": "1c95cdb9f8309dbbb050993acd7b57b09b0bd1338943504ae2ea006e60990534",
     "resolves_classification_error": "ai_topic_without_explicit_published_connection",
-    "english_summary": "In a broad record of claimed achievements, the White House cites its AI Action Plan, the rollback of a prior AI order and a science initiative it calls a Super Intelligence mission. The release presents these as administration actions, alongside unrelated security and economic policies.",
-    "ticker_message": "White House cites its AI Action Plan and Super Intelligence science mission among claimed achievements."
+    "english_summary": "The White House lists its AI Action Plan, the rollback of an earlier AI order and the Genesis Mission among its achievements. It says the Genesis Mission uses AI to pursue scientific breakthroughs and describes the technology as “Super Intelligence.”",
+    "ticker_message": "White House credits its AI Action Plan and Genesis Mission with advancing AI policy and scientific research.",
+    "viewpoints": [
+      {
+        "speaker": "White House",
+        "summary": "The White House presents the administration’s policies and actions as fulfilling Trump’s promises, strengthening U.S. sovereignty and security, protecting borders and essential interests, and expanding American military, economic, energy, and technological capacity.",
+        "target": "The administration’s record on national security, sovereignty, public safety, and domestic policy",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "has executed the most sweeping restoration of American sovereignty, strength, and prosperity in modern history"
+      }
+    ]
   },
   {
     "id": "566cd96031b362693eb3",
@@ -4066,5 +4075,471 @@
     "short_rationale": "The resolution establishes safeguards against abuse of public power, including corruption-risk monitoring, early warnings and disciplinary action.",
     "english_summary": "China’s Communist Party adopted a resolution to strengthen oversight of officials and detect corruption earlier. It calls for ongoing monitoring of corruption risks, coordination between early warning and disciplinary action, and closer supervision of how officials exercise power.",
     "ticker_message": "China’s Communist Party calls for earlier corruption warnings and stronger oversight of officials."
+  },
+  {
+    "id": "8d659c5a68ccb412d439",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/prairies-economic-development/news/2026/10/government-of-canada-expands-support-for-artificial-intelligence-adoption-and-commercialization-in-the-prairie-provinces.html",
+    "source_evidence_fingerprint": "66fa830c197eab0e822e905c5e4cd49ed10adcf44dca643ff91540ad69231ab5",
+    "ticker_message": "Canada adds C$500 million to national AI program open to Prairie businesses.",
+    "english_summary": "Canada is adding C$500 million over five years to its Regional Artificial Intelligence Initiative, bringing nationwide funding to C$700 million. Businesses in Alberta, Saskatchewan and Manitoba can apply to PrairiesCan for help adopting AI or bringing Canadian AI products to market."
+  },
+  {
+    "id": "899fbe7506db61758224",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/health-canada/news/2026/10/canada-and-northwest-territories-partner-to-improve-health-infrastructure-and-access-to-health-care-for-communities.html",
+    "source_evidence_fingerprint": "17c4a5a42ab8c5b361d70495943ec268e54c8af9e57fc360acb0aaf7860c8b5f",
+    "english_summary": "Canada will provide C$51.2 million over seven years for health services in the Northwest Territories. Separately, Canada will contribute over C$70.2 million and the territory C$23.4 million for 16 health infrastructure projects in 12 communities."
+  },
+  {
+    "id": "851a6b262fd223ca9029",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/fr/affaires-mondiales/nouvelles/2026/11/declaration-commune-a-lissue-de-la-reunion-des-ministres-des-affaires-etrangeres-du-g7-a-paris.html",
+    "source_evidence_fingerprint": "37a1e703074edc8806d68c3554c8a92a3c08b35fefd4ed988a3c98eac4e9be0a",
+    "ticker_message": "G7 foreign ministers flag frontier AI risks and commit to continued dialogue through the Hiroshima AI Process.",
+    "english_summary": "Meeting in Paris, G7 foreign ministers and the EU High Representative reaffirmed support for Ukraine and addressed threats to maritime routes and critical mineral supplies. They identified risks from frontier AI models and committed to continuing dialogue on safety, including through the Hiroshima AI Process."
+  },
+  {
+    "id": "88de504b21d55a41d70b",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/10/backgrounder-government-of-canada-announces-canadas-venture-and-growth-capital-plan.html",
+    "source_evidence_fingerprint": "b310e012ca362d7ec211f5fab36c46f559630273a84ed24f4c7051f025751f19",
+    "english_summary": "Canada’s C$1.75 billion venture and growth capital plan pairs a C$1 billion catalyst initiative with C$750 million for early- and growth-stage investment. A separate C$500 million fund supports the growth of Canadian AI companies."
+  },
+  {
+    "id": "89fac976462e6d3935a7",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/10/infrastructure-announcement-in-winnipeg.html",
+    "source_evidence_fingerprint": "3013937142b55371354a94cd7360f6c3b5224f373cd39e3a74db8e6a71984977",
+    "title": "Infrastructure Announcement in Winnipeg",
+    "source_evidence_fingerprint_after": "c40799edc6abc5e2a59cb1e2a0d0cad24b6c534655005a46f7c4058525e3b668"
+  },
+  {
+    "id": "8cb27b6d138301262994",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/public-safety-canada/news/2026/10/statement-by-minister-olszewski-to-launch-fire-prevention-week-2026.html",
+    "source_evidence_fingerprint": "5a68eda0273cbe82c5ff764d06d0628f6260b509c9f882cabc2ea3570916f50f",
+    "topics": [
+      "civil_protection",
+      "climate_environment"
+    ],
+    "short_rationale": "The minister urges household fire prevention, emergency preparation and attention to local wildfire hazards to protect families and communities."
+  },
+  {
+    "id": "8e799246d7bcacb3aaff",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/fisheries-oceans/news/2026/10/two-individuals-from-pei-fined-a-total-of-7000-in-the-commercial-lobster-fishery.html",
+    "source_evidence_fingerprint": "a5d5c0c216c2c0199333b3c9a02b0c1c02f98f4d50646b64d9d2d34531812f44",
+    "relevance": "not_related",
+    "topics": [],
+    "roles": [],
+    "short_rationale": "Two licence prosecutions illustrate local enforcement of commercial lobster fishing rules. The department explains their conservation purpose without identifying a wider threat to food supply or dependence on a critical resource."
+  },
+  {
+    "id": "910e447c00a32f6e6b72",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/global-affairs/news/2026/11/secretary-of-state-sarai-deepens-partnerships-in-zambia-to-advance-sustainable-economic-growth.html",
+    "source_evidence_fingerprint": "0cd9fd502f5b67590899c71b7d58fc63f946c7c3db0a380e1850a4bd4604c220",
+    "relevance": "related",
+    "topics": [
+      "diplomacy_alliances",
+      "critical_infrastructure",
+      "energy"
+    ],
+    "english_summary": "Canada announced over C$10.5 million for projects in Zambia, including C$823,867 for women’s leadership in peacekeeping and security institutions and C$249,470 to strengthen Zambia’s electricity grid. The countries also signed an economic cooperation agreement and inaugurated Canada’s high commission in Lusaka.",
+    "short_rationale": "Canada is funding security-sector capacity and improvements to Zambia’s electricity grid under a bilateral partnership.",
+    "ticker_message": "Canada funds women’s leadership in Zambian security institutions and work to strengthen the electricity grid.",
+    "evidence_quote": "to advance women’s leadership in peacekeeping and security institutions",
+    "viewpoints": [
+      {
+        "speaker": "Randeep Sarai, Secretary of State (International Development)",
+        "summary": "Canada’s presence in Zambia is growing, reflecting a strong relationship and a commitment to respectful, mutually beneficial partnership and development cooperation.",
+        "target": "Canada-Zambia relationship",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Canada’s presence in Zambia continues to grow"
+      }
+    ]
+  },
+  {
+    "id": "850ca24731c987e32fc2",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/transport-canada/news/2026/10/government-of-canada-invests-in-stronger-air-connectivity-in-norman-wells-and-fort-simpson.html",
+    "source_evidence_fingerprint": "9567b1a5aaf689ef2538547d0f8797822c13ca60df0d244b9f76386c2cba991e",
+    "viewpoints": [
+      {
+        "speaker": "Government of Canada",
+        "summary": "Federal funding for snow and ice control equipment will improve airport safety and reliability, helping maintain year-round connectivity and the movement of people, goods and essential services.",
+        "target": "Airport operations and air connectivity in Norman Wells and Fort Simpson",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "The funding will enhance airport safety and reliability"
+      }
+    ]
+  },
+  {
+    "id": "85357378bc66a1d48dfa",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://english.www.gov.cn/news/202611/14/content_WS6af82806c6d00ca5f9a0e444.html",
+    "source_evidence_fingerprint": "1b04542d305eeb66d1139736fb93fa0086cb0141df481d6372b25b939ed30b39",
+    "viewpoints": [
+      {
+        "speaker": "International Union of Geological Sciences (IUGS)",
+        "summary": "The geological sites are scientifically significant research locations, including a fault site useful for studying seismic hazards.",
+        "target": "Geological heritage sites in China",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "offers an exceptional, easily accessible, natural laboratory for studying active continental deformation, fault processes, and seismic hazards"
+      }
+    ]
+  },
+  {
+    "id": "85d3e473d6420fa1a802",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/health-canada/news/2026/10/governments-of-canada-and-of-prince-edward-island-pei-to-make-healthcare-announcement-in-charlottetown.html",
+    "source_evidence_fingerprint": "1824f23addd3463c6ddd6393542b9b0610ba12f03e6cbb9dbc4cbfddb06d135d",
+    "viewpoints": [
+      {
+        "speaker": "Health Canada",
+        "summary": "Health Canada announces that federal and Prince Edward Island officials will make a healthcare announcement aimed at improving Islanders’ cost of living.",
+        "target": "Upcoming healthcare announcement in Charlottetown",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "will make an important healthcare announcement to improve the cost of living for Islanders"
+      }
+    ]
+  },
+  {
+    "id": "85fbd63218fd8b74495d",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/national-film-board/news/2026/10/witness-the-last-days-of-decommissioned-offshore-oil-and-gas-rigs-in-karl-lemieuxs-haunting-nfb-short-platforms-making-its-world-premiere-at-planet.html",
+    "source_evidence_fingerprint": "cb8bc8b4b635fb8bd89b26f062db185bb039cf1bd345094ea880df2bc552e0c5",
+    "viewpoints": [
+      {
+        "speaker": "National Film Board of Canada news release",
+        "summary": "The film portrays food insecurity in Taloyoak, where high grocery and hunting/travel costs leave many households without enough food; community culture, land knowledge and kinship help people nourish and care for one another.",
+        "target": "Food insecurity in the Inuit community of Taloyoak, Nunavut, and its community response",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "is fighting to feed its families"
+      }
+    ]
+  },
+  {
+    "id": "86d6d37ed232fedce144",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://english.www.gov.cn/news/202610/16/content_WS6ad16ec0c6d00ca5f9a0db71.html",
+    "source_evidence_fingerprint": "577984cdf644f0bab5f510780330c6b3f4a0601aeb1c5d1f82e5dcd0b7128f05",
+    "viewpoints": [
+      {
+        "speaker": "Chinese Premier Li Qiang",
+        "summary": "China seeks to deepen bilateral cooperation and contribute to peace and development in Africa.",
+        "target": "Togo and African countries",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "actively implement the 10 partnership actions between China and Africa"
+      },
+      {
+        "speaker": "Togo President of the Council of Ministers Faure Essozimna Gnassingbé",
+        "summary": "Togo supports the one-China principle, closer practical cooperation, and dialogue and coordination to support regional peace and stability.",
+        "target": "China and regional African issues",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Togo supports resolving differences and addressing hotspot issues in Africa through dialogue, and is willing to strengthen multilateral coordination with China to safeguard regional peace and stability"
+      }
+    ]
+  },
+  {
+    "id": "87837363e7de01adeb60",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/canadian-coast-guard/news/2026/11/annual-closure-of-canadian-coast-guards-seasonal-search-and-rescue-stations-across-ontario.html",
+    "source_evidence_fingerprint": "270ae0b2149013515a8c8c451673fb1fae1663e88de77fab7a197e74f550eedf",
+    "viewpoints": [
+      {
+        "speaker": "Canadian Coast Guard",
+        "summary": "Seasonal search-and-rescue stations in Ontario will close on scheduled dates, while winter rescue operations remain available through Coast Guard vessels, partner agencies and auxiliary volunteers.",
+        "target": "Continued search-and-rescue response during the winter after seasonal station closures",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "Winter search and rescue operations are carried out by the CCG using icebreakers and other available vessels in the area, if required."
+      }
+    ]
+  },
+  {
+    "id": "87860bfe225136d8da1a",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.whitehouse.gov/fact-sheets/2026/10/fact-sheet-president-donald-j-trump-further-modifies-canadian-products-subject-to-tariffs-under-section-338/",
+    "source_evidence_fingerprint": "e3cb2a825267444dbded0f1a3ca22beef9dca501a08a98afa3c0b2f54c832cb0",
+    "viewpoints": [
+      {
+        "speaker": "The White House",
+        "summary": "The administration says it is adjusting tariffs on selected Canadian goods to counter discriminatory treatment of U.S. commerce and protect American workers, farmers, and manufacturers.",
+        "target": "U.S. tariffs on selected Canadian products and the stated purpose of protecting U.S. commerce",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "Canada’s discriminatory or unreasonable and unequal practices"
+      }
+    ]
+  },
+  {
+    "id": "8947eca3bc288b517eac",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://english.www.gov.cn/news/202610/12/content_WS6acce04ac6d00ca5f9a0d9fa.html",
+    "source_evidence_fingerprint": "3afab0a69603f710e742de0304af722818993e27807221a2c54b4efc9e3a1deb",
+    "viewpoints": [
+      {
+        "speaker": "Chinese Premier Li Qiang",
+        "summary": "China is ready to expand trade and cooperation with New Zealand and calls for stronger bilateral and APEC cooperation amid global protectionism.",
+        "target": "China–New Zealand relations and international economic cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "tap the potential of trade in services and expand cooperation in sectors such as new energy vehicles"
+      },
+      {
+        "speaker": "New Zealand Prime Minister Christopher Luxon",
+        "summary": "New Zealand values its relationship with China and is willing to deepen practical cooperation, while supporting China’s hosting of the APEC leaders’ meeting.",
+        "target": "New Zealand–China relations",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "New Zealand is willing to use next year’s 55th anniversary of diplomatic relations as an opportunity to strengthen high-level exchanges with China"
+      }
+    ]
+  },
+  {
+    "id": "897b7176999aa0d5ef93",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/fisheries-oceans/news/2026/10/two-recreational-fishers-fined-8750-for-retaining-rockfish-during-a-closed-period-and-exceeding-catch-limits.html",
+    "source_evidence_fingerprint": "234757d49ae1ee299a170ee8d16ca64803bd2982469b1987ccc02310051e8272",
+    "viewpoints": [
+      {
+        "speaker": "Fisheries and Oceans Canada",
+        "summary": "Fishing closures and enforcement protect vulnerable fish stocks and support sustainable fisheries.",
+        "target": "Illegal recreational fishing and pressure on vulnerable fish populations",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "Fishing during a closed period can undermine these conservation efforts and place added pressure on fish stocks."
+      }
+    ]
+  },
+  {
+    "id": "89873a257433bba4655c",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://english.www.gov.cn/news/202611/02/content_WS6ae89477c6d00ca5f9a0e0ae.html",
+    "source_evidence_fingerprint": "9df725edb6c71fa968c10c64c051c915dabaec1ca186e0ec26dea007cb99ab8a",
+    "viewpoints": [
+      {
+        "speaker": "Xi Jinping",
+        "summary": "Called for Chinese-Omani cooperation to restore regional peace and stability and for disputes to be resolved through political and diplomatic means.",
+        "target": "Middle East and Gulf regional security",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "China will continue to advocate resolving disputes through political and diplomatic means"
+      },
+      {
+        "speaker": "Sultan Haitham Bin Tarik",
+        "summary": "Said Oman would coordinate with China to promote peaceful dispute resolution and regional security and stability.",
+        "target": "Regional security and stability",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "stands ready to maintain close coordination with China to uphold international law"
+      },
+      {
+        "speaker": "Sultan Haitham Bin Tarik",
+        "summary": "Affirmed Oman’s support for China’s sovereignty and territorial integrity.",
+        "target": "China’s sovereignty and territorial integrity",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Sultan Haitham Bin Tarik said Oman firmly adheres to the one-China principle and supports China in safeguarding its national sovereignty and territorial integrity."
+      }
+    ]
+  },
+  {
+    "id": "89b914f7f215f6c6af58",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.whitehouse.gov/research/2026/10/the-economic-benefits-of-permitting-reform/",
+    "source_evidence_fingerprint": "12d6c501c34c34a4701cf0e2e9798bfda40e6e0880dca3d9a7224eda08b1d355",
+    "viewpoints": [
+      {
+        "speaker": "White House Council of Economic Advisers",
+        "summary": "The CEA estimates that enforceable NEPA review deadlines would increase long-run GDP and wages and reduce household expenses, including electric bills; it argues that current permitting delays discourage investment.",
+        "target": "Economic effects of shortening environmental review timelines",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "We find that reducing review times down to the levels required by the BAAJA would:"
+      }
+    ]
+  },
+  {
+    "id": "8ac2293f1bf447c5f321",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/global-affairs/news/2026/10/media-accreditation-for-the-canada-eu-summit.html",
+    "source_evidence_fingerprint": "67830f7a1b99473496dd55553e55d63abfffa7022172ac478def49bd0537d4ee",
+    "viewpoints": [
+      {
+        "speaker": "Global Affairs Canada",
+        "summary": "Global Affairs Canada announces accreditation requirements and deadlines for journalists covering the Canada–EU Summit in Montréal.",
+        "target": "Media accreditation for the Canada–EU Summit",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "The application period will close on October 26, 2026, at midnight."
+      }
+    ]
+  },
+  {
+    "id": "8bced362b535b409f4ae",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://english.www.gov.cn/news/202610/11/content_WS6acae67fc6d00ca5f9a0d9b8.html",
+    "source_evidence_fingerprint": "0b0edecf54ebd66a097b4db18eb7d4a7602452ba7477f5d5dedbfb38637ba343",
+    "viewpoints": [
+      {
+        "speaker": "Wang Yi",
+        "summary": "China is ready to deepen cooperation with France and the EU, address trade differences through dialogue, and promote stable relations.",
+        "target": "France and the European Union",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "China is willing to work with France to fully implement the consensus reached by the two heads of state"
+      },
+      {
+        "speaker": "Emmanuel Bonne",
+        "summary": "France supports closer cooperation with China and says the EU does not seek a trade war or decoupling.",
+        "target": "China",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "The EU does not want a trade war with China, nor does it seek to “decouple” from China"
+      }
+    ]
+  },
+  {
+    "id": "8bcf84b803f9b24401d2",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://english.www.gov.cn/news/202611/13/content_WS6af6a8c2c6d00ca5f9a0e3eb.html",
+    "source_evidence_fingerprint": "bcf386dbfb8e07f603ef61ce567240f5a3feb1d66b627f362dc264ddd04fbdc7",
+    "viewpoints": [
+      {
+        "speaker": "Xi Jinping",
+        "summary": "Xi calls for stronger Party leadership and governance in state-owned enterprises, including discipline and anti-corruption efforts.",
+        "target": "Party building and governance in Chinese state-owned enterprises",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Xi urged further efforts to uphold and strengthen the Party's overall leadership of SOEs"
+      }
+    ]
+  },
+  {
+    "id": "8bda62b2ec6f37a89a6d",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://english.www.gov.cn/news/202610/14/content_WS6acf87bdc6d00ca5f9a0db19.html",
+    "source_evidence_fingerprint": "dfc65056ed8f0a3108fe67a948c494ae398eae88b585c7f9c37c21f903991e8f",
+    "viewpoints": [
+      {
+        "speaker": "Chinese Ministry of Finance official",
+        "summary": "China proposes finance-meeting topics and seeks regional policy coordination, stable supply chains, and sustained economic growth.",
+        "target": "APEC economies and regional financial cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "maintain the stability and smooth functioning of regional industrial and supply chains"
+      }
+    ]
+  },
+  {
+    "id": "8bfbff552c91ca9a2abe",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/transport-canada/news/2026/10/the-government-of-canada-invests-254-million-to-support-trade-diversification-and-increase-trade-capacity-in-the-saint-john-trade-corridor.html",
+    "source_evidence_fingerprint": "6dc8d2bebe5c5c4be3065c06fb12a321c1f612cd585372fb231334e596d2e21c",
+    "viewpoints": [
+      {
+        "speaker": "Government of Canada / Transport Canada",
+        "summary": "The investment will expand Saint John’s port and rail capacity to diversify trade routes and strengthen supply-chain resilience.",
+        "target": "Canadian trade capacity and transportation links",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "this project will enhance regional connectivity, strengthen links to national and international trade corridors"
+      }
+    ]
+  },
+  {
+    "id": "8c7773cc1fcc3d576cc0",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/canadian-heritage/news/2026/10/minister-miller-announces-appointment-of-graham-carr-as-the-next-chairperson-of-the-board-of-trustees-of-the-canadian-museum-of-history.html",
+    "source_evidence_fingerprint": "0454942af1a56d2d08a0f2629f5a5a1ff902c6adae2e5d9baaf025837fc58907",
+    "viewpoints": [
+      {
+        "speaker": "Marc Miller",
+        "summary": "The museums preserve and promote Canadian history and help people understand the country's identity and unity.",
+        "target": "Canadian Museum of History and Canadian War Museum",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "vital institutions in preserving and promoting our history"
+      }
+    ]
+  },
+  {
+    "id": "8ce93afe952ea3ad203f",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://english.www.gov.cn/news/202611/04/content_WS6aeb3127c6d00ca5f9a0e192.html",
+    "source_evidence_fingerprint": "d9bc8fd82df1fe2a2a55c3526abc4792d46451bf68fb2c2c910aa05664692768",
+    "viewpoints": [
+      {
+        "speaker": "Li Qiang",
+        "summary": "China seeks to deepen cooperation with WIPO on intellectual property and international governance, while playing a greater role in global IP governance.",
+        "target": "WIPO and global intellectual property governance",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "China will continue to support WIPO's work, and is willing to play a greater role in global intellectual property governance"
+      },
+      {
+        "speaker": "Daren Tang",
+        "summary": "WIPO is willing to deepen cooperation with China to promote Belt and Road cooperation, innovation and economic development.",
+        "target": "China and WIPO cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "WIPO is willing to deepen cooperation with China, promote Belt and Road cooperation, and jointly facilitate scientific and technological innovation and economic development"
+      }
+    ]
+  },
+  {
+    "id": "8d89847727a940b853af",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/department-finance/news/2026/11/parliamentary-secretary-ryan-turnbull-highlights-government-of-canadas-investments-in-community-recreational-facilities-and-ice-rinks-from-budget-2.html",
+    "source_evidence_fingerprint": "fa0f98c2ffd64281eaacf343c439ae7195feca7c5efbba7ccab14ce048ad1218",
+    "evidence_quote": "to support the construction, expansion, retrofit, and rehabilitation of community recreational facilities and ice rinks across Canada"
+  },
+  {
+    "id": "8e3bd08448e5147a0b8e",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/global-affairs/news/2026/10/minister-anand-meets-with-indias-minister-of-external-affairs.html",
+    "source_evidence_fingerprint": "17df384b5daab5e0ea55a3c1499b67c1d54c7376c111c69159718861fee00422",
+    "evidence_quote": "The ministers discussed other geopolitical issues, including the Middle East conflict and the unjustified war in Ukraine.",
+    "viewpoints": [
+      {
+        "speaker": "Global Affairs Canada",
+        "summary": "Canada and India discussed advancing their strategic partnership, including bilateral security and law-enforcement cooperation and regional conflicts.",
+        "target": "Canada–India strategic partnership and security cooperation",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "The ministers discussed other geopolitical issues, including the Middle East conflict and the unjustified war in Ukraine."
+      }
+    ]
+  },
+  {
+    "id": "8e578b52cf788d222636",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://english.www.gov.cn/news/202610/20/content_WS6ad7506fc6d00ca5f9a0dd89.html",
+    "source_evidence_fingerprint": "e31ff45c91a36ceebf1879589db32bc36ef66aeac25b754b66223c6f33fa8931",
+    "evidence_quote": "aims to achieve sustained improvement in the quality of advertising businesses",
+    "viewpoints": [
+      {
+        "speaker": "China’s advertising-industry plan, issued by the State Administration for Market Regulation and six other authorities",
+        "summary": "The plan targets industry growth and transformation, while addressing weak domestic demand and shortcomings in innovation and regional coordination.",
+        "target": "China’s advertising industry",
+        "speaker_sentiment": "mixed",
+        "evidence_quote": "from 2026 to 2030, the industry faces both opportunities and challenges"
+      }
+    ]
+  },
+  {
+    "id": "8e84464ce133878ea542",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/10/government-of-canada-launches-consultations-on-a-new-canadian-space-act-and-takes-action-to-strengthen-the-resiliency-of-canadas-space-infrastructu.html",
+    "source_evidence_fingerprint": "6fd625e76d3c6f44a40f7ec4299865ae5c3b4e351b0b9452129ffe4abb14b6ac",
+    "evidence_quote": "bolster the resiliency of vital space infrastructure",
+    "viewpoints": [
+      {
+        "speaker": "Government of Canada",
+        "summary": "Canada is modernizing space regulation and strengthening resilient, sovereign PNT infrastructure to protect critical services and support national security and defence readiness.",
+        "target": "Canada’s space sector and PNT infrastructure",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "our government is safeguarding Canada’s sovereignty, strengthening our national security"
+      }
+    ]
+  },
+  {
+    "id": "8f4da755d71ebf088a6e",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/privy-council/news/2026/11/parliamentary-secretary-to-the-leader-of-the-government-in-the-house-of-commons-highlights-the-productivity-mega-deduction-in-budget-2026.html",
+    "source_evidence_fingerprint": "7d98466708fedb4d07b59d1c9b9089ad122934ab17643efc756996c34cecb7b3",
+    "viewpoints": [
+      {
+        "speaker": "Government of Canada / Privy Council Office",
+        "summary": "The Productivity Mega Deduction and wider Budget 2026 measures are presented as strengthening investment, productivity, and Canada’s economic resilience and sovereignty; the budget also plans to expand electricity capacity and invest in nuclear energy and critical minerals.",
+        "target": "Canada’s economic future and domestic productive capacity",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "It mobilises private capital, accelerates Canada’s Investment Supercycle"
+      }
+    ]
   }
 ]

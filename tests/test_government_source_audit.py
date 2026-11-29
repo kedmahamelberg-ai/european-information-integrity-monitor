@@ -26,6 +26,18 @@ class SourceAuditTests(unittest.TestCase):
                      "relevance": "not_related", "topics": [],
                      "source_text_chars": 100}
 
+    def test_literal_english_quote_and_model_decode_failure_are_distinct(self):
+        item = dict(self.item, country_code="US", viewpoints=[{"evidence_quote": "Funds one province"}])
+        source = "The program funds all regions through federal development agencies."
+        with patch.object(audit, "article_text", return_value=source), patch.object(
+                audit, "audit_model", return_value=[]):
+            issue, = audit_one(item)
+            self.assertIn("viewpoints[0]", issue["explanation"])
+        with patch.object(audit, "article_text", return_value=source), patch.object(
+                audit, "audit_model", side_effect=json.JSONDecodeError("Extra data", "{}", 1)):
+            with self.assertRaises(audit.AuditEvaluationError):
+                audit_one(item)
+
     def test_complete_long_resolution_reaches_the_auditor(self):
         item = dict(self.item, country_code="CN", source_text_chars=97802)
         source = "x" * 97802

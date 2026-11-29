@@ -16,6 +16,18 @@ def atom(entries):
 
 
 class BenchmarkCollectorTest(unittest.TestCase):
+    def test_canadian_page_heading_survives_cache_hits(self):
+        markup = (b'<meta name="dcterms.issued" content="2026-10-29">'
+                  b'<h1>Infrastructure <em>Announcement</em> in Winnipeg</h1>'
+                  b'<div class="news-release-container"><p>' + b'x' * 90 + b'</p></div>')
+        cache = {}
+        item = {"url": "source", "published_at": "2026-10-29"}
+        with patch.object(collector, "fetch", return_value=(None, markup)) as read:
+            for _ in range(2):
+                self.assertEqual(collector.canada_cached_metadata(item, cache)["title"],
+                                 "Infrastructure Announcement in Winnipeg")
+            read.assert_called_once()
+
     def test_advisory_separate_event_date_cannot_override_the_opening_dateline(self):
         page=('<meta name="dcterms.issued" content="2026-10-14">'
               '<div class="news-release-container"><p>From: Agriculture and Agri-Food Canada</p>'

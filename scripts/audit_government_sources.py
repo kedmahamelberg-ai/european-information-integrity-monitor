@@ -10,7 +10,7 @@ import re
 import urllib.request
 
 from collect_government_news import (ClassText, article_text, ask_openai,
-                                     canada_release_date, fetch)
+                                     canada_release_date, fetch, source_contains_quotes)
 from government_reviews import source_evidence_fingerprint
 from repair_government_full_speech import RECORD_ID, full_speech_text
 
@@ -90,7 +90,7 @@ def reconcile_findings(findings, items):
     by_id = {item["id"]: item for item in items}
     for ident, finding in list(findings.items()):
         item = by_id.get(ident)
-        if not item or finding.get("status") == "source_unverified":
+        if not item or finding.get("status") in {"source_unverified", "evaluation_incomplete"}:
             continue
         issues = [issue for issue in finding.get("issues", [])
                   if supported_issue(item, issue)]
@@ -117,6 +117,10 @@ def fetch_snapshot():
     return snapshot
 
 
+class AuditEvaluationError(RuntimeError):
+    """The full source was fetched but the independent evaluation did not finish."""
+
+
 def audit_model(source, item, *, official_title=None, official_date=None):
     """An independent comparison; findings are candidates, never auto-approved."""
     fields = {key: item.get(key) for key in MODEL_FIELDS}
@@ -134,6 +138,8 @@ def audit_model(source, item, *, official_title=None, official_date=None):
         "flag only a concrete misstatement in the summary or ticker. "
         "Check title, date, summary, ticker, speaker identities, attributed positions, "
         "evidence quotes, and consistency between the rationale and selected labels. "
+        "Keep each monetary amount with its source program, time period and geographic scope. "
+        "Distinguish national funding from eligibility, dialogue from action, and names from descriptions. "
         "Reported historical positions can be distinct viewpoints when the source "
         "attributes them and the saved copy clearly uses the past tense. Do not "
         "require every viewpoint to be newly expressed in the current release. "
@@ -193,7 +199,10 @@ def audit_model(source, item, *, official_title=None, official_date=None):
         chunk.get("text", "") for part in result.get("output", [])
         for chunk in part.get("content", []) if chunk.get("type") == "output_text")
     parsed = json.loads(output)
-    if not isinstance(parsed.get("issues"), list):
+    if (not isinstance(parsed, dict) or not isinstance(parsed.get("issues"), list)
+            or any(not isinstance(issue, dict) or any(not isinstance(issue.get(k), str)
+                   or not issue[k].strip() for k in ("field", "kind", "evidence", "explanation"))
+                   for issue in parsed["issues"])):
         raise RuntimeError("Audit model returned no issue array")
     return parsed["issues"][:5]
 
@@ -229,10 +238,24 @@ def audit_one(item):
             "evidence": "Current full source has " + str(len(source)) + " characters",
             "explanation": "Saved extraction has " + str(saved_chars) +
                            " characters; source may have changed or extraction was incomplete"})
-    issues.extend(issue for issue in audit_model(source, item,
-                  official_title=official_title, official_date=official_date)
-                  if supported_issue(item, issue, official_title=official_title,
-                                     official_date=official_date))
+    # English originals can be checked literally. Translated evidence needs a
+    # bilingual comparison, so it remains part of the independent audit.
+    if item.get("country_code") in {"US", "CN"} or item.get("source_language") == "en" or (
+            item.get("country_code") == "CA" and "/en/" in item["url"]):
+        for field, records in (("evidence_quote", [item]), ("roles", item.get("roles") or []),
+                               ("viewpoints", item.get("viewpoints") or [])):
+            for index, record in enumerate(records):
+                quote = record.get("evidence_quote", "")
+                if quote and not source_contains_quotes(source, {"evidence_quote": quote}):
+                    name = field if field == "evidence_quote" else f"{field}[{index}].evidence_quote"
+                    issues.append({"field": field, "kind": "editorial", "evidence": quote,
+                                   "explanation": name + " is not a continuous quotation in the retrieved original."})
+    try:
+        evaluated = audit_model(source, item, official_title=official_title, official_date=official_date)
+    except Exception as error:
+        raise AuditEvaluationError(f"{type(error).__name__}: {error}") from error
+    issues.extend(issue for issue in evaluated if supported_issue(item, issue,
+                  official_title=official_title, official_date=official_date))
     return issues
 
 
@@ -328,12 +351,14 @@ def main():
             issues = audit_one(item)
         except Exception as error:
             # Access/model failures are not approvals; retry on the next run.
-            issues = [{"field": "full_source", "kind": "source_extraction",
+            evaluation_failed = isinstance(error, AuditEvaluationError)
+            issues = [{"field": "audit_evaluation" if evaluation_failed else "full_source",
+                "kind": "audit_processing" if evaluation_failed else "source_extraction",
                 "evidence": item.get("url", ""),
                 "explanation": type(error).__name__ + ": " + str(error)}]
             findings[ident] = {"country_code": item.get("country_code"),
                 "source_url": item.get("url"), "issues": issues,
-                "status": "source_unverified", "checked_at": now}
+                "status": "evaluation_incomplete" if evaluation_failed else "source_unverified", "checked_at": now}
             print("::warning::Government source audit deferred " + ident +
                   ": " + str(error), flush=True)
             save_progress()
