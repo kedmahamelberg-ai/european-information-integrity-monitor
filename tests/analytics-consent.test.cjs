@@ -4,13 +4,13 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const analytics = fs.readFileSync('apps/dashboard/analytics.js', 'utf8');
 const visitor = fs.readFileSync('apps/dashboard/visitor-count.js', 'utf8');
-function page({footer = true, mobile = false, online = true, userAgent = '', blocked = false, hostname = 'monitor.hamelberg-ai.com', pathname = '/'} = {}) {
+function page({respond, retryAfter, footer = true, mobile = false, online = true, userAgent = '', blocked = false, hostname = 'monitor.hamelberg-ai.com', pathname = '/'} = {}) {
   const nodes = [], requests = [], store = new Map();
   const listeners = new Map();
   const uuids = require('node:crypto').randomUUID;
   const head = {appendChild(node) { nodes.push(node); }};
   const ids = {'visitor-message': {hidden: true}, 'visitor-number': {}};
-  const ctx = {Date, JSON, Intl, AbortController,
+  const ctx = {Date, JSON, Intl, AbortController, setTimeout: retryAfter || setTimeout,
     location: {protocol: 'https:', hostname, origin: 'https://' + hostname, pathname},
     localStorage: {getItem(k) { if (blocked) throw Error('blocked'); return store.get(k) || null; },
       setItem(k, v) { if (blocked) throw Error('blocked'); store.set(k, v); },
@@ -19,7 +19,7 @@ function page({footer = true, mobile = false, online = true, userAgent = '', blo
       createElement: tag => ({tag}), getElementById: k => footer ? ids[k] : null},
     navigator: {onLine: online, userAgent, userAgentData: {mobile}}, matchMedia: () => ({matches: mobile}),
     crypto: {randomUUID: uuids},
-    fetch: (url, options) => { requests.push({url, options}); return Promise.resolve({ok: true, json: () => Promise.resolve({number: 42})}); },
+    fetch: (url, options) => { requests.push({url, options}); if (respond) return respond(requests.length); return Promise.resolve({ok: true, json: () => Promise.resolve({number: 42})}); },
     addEventListener(name, callback) {
       if (!listeners.has(name)) listeners.set(name, []);
       listeners.get(name).push(callback);
@@ -98,4 +98,40 @@ test('an offline landing registers its session once it is online', () => {
   p.reconnect();
   p.reconnect();
   assert.equal(restored(), 1);
+});
+
+test('a failed visit retries with the original session token and stops after success', async () => {
+  const timers = [];
+  const p = page({
+    retryAfter: callback => timers.push(callback),
+    respond: attempt => attempt === 1
+      ? Promise.reject(new Error('connection interrupted'))
+      : Promise.resolve({ok: true, json: async () => ({number: 42})})
+  });
+  const settle = () => new Promise(resolve => setImmediate(resolve));
+  await settle();
+  assert.equal(timers.length, 1);
+  timers.shift()();
+  await settle();
+  p.reconnect();
+  assert.equal(p.requests.length, 2);
+  assert.equal(p.requests[0].options.body, p.requests[1].options.body);
+  assert.equal(p.ids['visitor-number'].textContent, '#42');
+  assert.equal(timers.length, 0);
+});
+
+test('a refused visit stops and a server error gets only one automatic retry', async () => {
+  for (const [status, attempts] of [[403, 1], [503, 2]]) {
+    const timers = [];
+    const p = page({
+      retryAfter: callback => timers.push(callback),
+      respond: async () => ({ok: false, status})
+    });
+    await new Promise(resolve => setImmediate(resolve));
+    if (timers.length) timers.shift()();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(p.requests.length, attempts);
+    assert.equal(timers.length, 0);
+    assert.equal(p.ids['visitor-message'].hidden, true);
+  }
 });
