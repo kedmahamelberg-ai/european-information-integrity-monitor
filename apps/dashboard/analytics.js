@@ -43,25 +43,33 @@
     }
   };
   if (!production) return;
-  window.gtag('js', new Date());
-  window.gtag('config', MEASUREMENT_ID, {
-    allow_google_signals: false, allow_ad_personalization_signals: false,
-    page_location: location.origin + pagePath, page_referrer: ''
-  });
+  let tagStarted = false;
   let restoredViewPending = false;
-  function recordRestoredView() {
-    if (!restoredViewPending || document.visibilityState !== 'visible') return;
+  function recordVisibleView() {
+    if (navigator.onLine === false || document.visibilityState === 'hidden') return;
+    if (tagStarted) {
+      if (restoredViewPending) window.MonitorAnalytics.event('page_view');
+      restoredViewPending = false;
+      return;
+    }
+    tagStarted = true;
     restoredViewPending = false;
-    window.MonitorAnalytics.event('page_view');
+    window.gtag('js', new Date());
+    window.gtag('config', MEASUREMENT_ID, {
+      allow_google_signals: false, allow_ad_personalization_signals: false,
+      page_location: location.origin + pagePath, page_referrer: ''
+    });
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(MEASUREMENT_ID);
+    document.head.appendChild(script);
   }
   window.addEventListener('pageshow', event => {
     if (!event.persisted) return;
     restoredViewPending = true;
-    recordRestoredView();
+    recordVisibleView();
   });
-  document.addEventListener('visibilitychange', recordRestoredView);
-  const script = document.createElement('script');
-  script.async = true;
-  script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(MEASUREMENT_ID);
-  document.head.appendChild(script);
+  window.addEventListener('online', recordVisibleView);
+  document.addEventListener('visibilitychange', recordVisibleView);
+  recordVisibleView();
 })();

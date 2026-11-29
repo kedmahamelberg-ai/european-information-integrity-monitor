@@ -85,8 +85,17 @@ test('GA4 uses the published URL for supported extensionless paths', () => {
 
 test('an offline landing registers its session once it is online', () => {
   const p = page({online: false});
+  assert.equal(p.ga().length, 0);
   assert.equal(p.requests.length, 0);
   p.reconnect();
   p.reconnect();
   assert.equal(p.requests.length, 1);
+  assert.equal(p.ga().length, 1);
+  p.ctx.navigator.onLine = false;
+  p.restore();
+  const restored = () => p.ctx.dataLayer.filter(a => a[1] === 'page_view').length;
+  assert.equal(restored(), 0);
+  p.reconnect();
+  p.reconnect();
+  assert.equal(restored(), 1);
 });
