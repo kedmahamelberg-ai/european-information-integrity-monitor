@@ -2,10 +2,30 @@
 
 from collections import Counter, defaultdict
 from datetime import datetime, timezone, timedelta
+import re
 from .core import config, digest, now, coherent_clusters, injection
 from .pipeline import Pipeline
 from .services import YouTube, LocalModel, Classifier, BudgetExhausted
 from .storage import record
+
+
+def comment_refresh_targets(store, batch, requested):
+    """Choose only retained English transcripts for both stages of the refresh."""
+    from .hybrid import retained_inputs
+
+    eligible = set(retained_inputs(store, batch)[0])
+    if not requested:
+        return sorted(eligible), []
+    ids = requested.split(",")
+    if len(ids) != len(set(ids)) or any(not re.fullmatch(r"[A-Za-z0-9_-]{11}", vid) for vid in ids):
+        raise ValueError("Expected distinct 11-character video IDs")
+    deferred = set(ids) - eligible
+    if deferred:
+        sampled = {r["video_id"] for r in store.read("sampled_videos", batch)
+                   if not r.get("purged_at") and r["payload"].get("selected_for_sample")}
+        if deferred - sampled:
+            raise ValueError("Targeted refresh includes unknown or expired sample IDs")
+    return [vid for vid in ids if vid in eligible], sorted(deferred)
 
 
 def refresh_comments(store, batch, youtube=None, local=None, classifier=None, video_ids=None):

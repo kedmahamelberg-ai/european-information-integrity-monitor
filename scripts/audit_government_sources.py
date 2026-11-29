@@ -65,6 +65,8 @@ def supported_issue(item, issue, *, official_title=None, official_date=None):
     if not isinstance(issue, dict) or issue.get("field") not in PUBLISHED_FIELDS:
         return False
     explanation = str(issue.get("explanation", ""))
+    if issue.get("field") == "published_date" and official_date and item.get("published_date") == official_date:
+        return False
     if NO_FINDING.search(explanation):
         return False
     if issue.get("field") == "title" and official_title and (
@@ -200,7 +202,8 @@ def audit_one(item):
     source = full_speech_text() if item.get("id") == RECORD_ID else article_text(item)
     if not source or len(source) < 40:
         raise RuntimeError("Full official article text is unavailable")
-    if len(source) > 75000:
+    # The verified full English CPC resolution is 97,802 characters. Send it whole.
+    if len(source) > 120_000:
         raise RuntimeError("Full official article exceeds audit model limit")
     official_title = official_date = None
     if item.get("country_code") in {"CN", "LU", "KZ"}:
@@ -213,6 +216,7 @@ def audit_one(item):
     issues = []
     if item.get("country_code") == "CA":
         article_day = canada_release_date(item["url"]).isoformat()
+        official_date = article_day
         saved_day = item.get("published_date") or str(item.get("published_at", ""))[:10]
         if article_day != saved_day:
             issues.append({"field": "published_at", "kind": "date",

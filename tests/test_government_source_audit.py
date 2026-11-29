@@ -26,6 +26,20 @@ class SourceAuditTests(unittest.TestCase):
                      "relevance": "not_related", "topics": [],
                      "source_text_chars": 100}
 
+    def test_complete_long_resolution_reaches_the_auditor(self):
+        item = dict(self.item, country_code="CN", source_text_chars=97802)
+        source = "x" * 97802
+        with patch.object(audit, "article_text", return_value=source), patch.object(
+                audit, "official_page_metadata", return_value=(None, None)), patch.object(
+                audit, "audit_model", return_value=[]) as model:
+            self.assertEqual(audit_one(item), [])
+            self.assertEqual(model.call_args.args[0], source)
+        with patch.object(audit, "article_text", return_value="x" * 120001), patch.object(
+                audit, "audit_model") as model:
+            with self.assertRaisesRegex(RuntimeError, "exceeds audit model limit"):
+                audit_one(item)
+            model.assert_not_called()
+
     def test_new_published_label_reopens_checked_item(self):
         now = dt.datetime.now(dt.timezone.utc)
         original = audit_fingerprint(self.item)
