@@ -3,6 +3,10 @@
   const MEASUREMENT_ID = 'G-1JQ1MNNVKR';
   const production = location.protocol === 'https:' && location.hostname === 'monitor.hamelberg-ai.com';
 
+  const pagePath = location.pathname
+    .replace(/\/index(?:\.html)?$/, '/')
+    .replace(/^\/(about|contact|privacy|research)$/, '/$1.html');
+
   // Measure on every device without placing Google Analytics cookies.
   // Prior analytics choices no longer gate basic cookieless measurement.
   try {
@@ -35,14 +39,14 @@
         if (typeof parameters[key] === 'string') safe[key] = parameters[key].slice(0, 80);
       }
       window.gtag('event', name, {...safe,
-        page_location: location.origin + location.pathname, page_referrer: '', page_title: document.title});
+        page_location: location.origin + pagePath, page_referrer: '', page_title: document.title});
     }
   };
   if (!production) return;
   window.gtag('js', new Date());
   window.gtag('config', MEASUREMENT_ID, {
     allow_google_signals: false, allow_ad_personalization_signals: false,
-    page_location: location.origin + location.pathname, page_referrer: ''
+    page_location: location.origin + pagePath, page_referrer: ''
   });
   let restoredViewPending = false;
   function recordRestoredView() {

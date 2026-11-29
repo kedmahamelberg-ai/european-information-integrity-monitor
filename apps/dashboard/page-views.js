@@ -3,7 +3,9 @@
   if (location.origin !== 'https://monitor.hamelberg-ai.com' ||
       /bot\b|spider|crawler|headless|ChatGPT-User|Claude-User/i.test(navigator.userAgent)) return;
 
-  const path = location.pathname.replace(/\/index\.html$/, '/');
+  const path = location.pathname
+    .replace(/\/index(?:\.html)?$/, '/')
+    .replace(/^\/(about|contact|privacy|research)$/, '/$1.html');
   const pages = new Set(['/', '/field-wire/', '/about.html', '/contact.html', '/research.html', '/privacy.html']);
   if (path.length > 140 || (!pages.has(path) &&
       !/^\/(?:field-wire\/\d{4}-\d{2}-\d{2}|findings\/[a-z0-9]+(?:-[a-z0-9]+)*)\/$/.test(path))) return;

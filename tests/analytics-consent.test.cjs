@@ -4,14 +4,14 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const analytics = fs.readFileSync('apps/dashboard/analytics.js', 'utf8');
 const visitor = fs.readFileSync('apps/dashboard/visitor-count.js', 'utf8');
-function page({footer = true, mobile = false, userAgent = '', blocked = false, hostname = 'monitor.hamelberg-ai.com'} = {}) {
+function page({footer = true, mobile = false, userAgent = '', blocked = false, hostname = 'monitor.hamelberg-ai.com', pathname = '/'} = {}) {
   const nodes = [], requests = [], store = new Map();
   const listeners = new Map();
   const uuids = require('node:crypto').randomUUID;
   const head = {appendChild(node) { nodes.push(node); }};
   const ids = {'visitor-message': {hidden: true}, 'visitor-number': {}};
   const ctx = {Date, JSON, Intl, AbortController,
-    location: {protocol: 'https:', hostname, origin: 'https://' + hostname, pathname: '/'},
+    location: {protocol: 'https:', hostname, origin: 'https://' + hostname, pathname},
     localStorage: {getItem(k) { if (blocked) throw Error('blocked'); return store.get(k) || null; },
       setItem(k, v) { if (blocked) throw Error('blocked'); store.set(k, v); },
       removeItem(k) { if (blocked) throw Error('blocked'); store.delete(k); }},
@@ -72,5 +72,13 @@ test('a cached return records a GA view and keeps the current visit number', () 
     assert.equal(tokens[0], tokens[1]);
     assert.equal(p.ga().length, 1);
     assert.equal(p.ctx.dataLayer.filter(a => a[0] === 'event' && a[1] === 'page_view').length, 1);
+  }
+});
+
+test('GA4 uses the published URL for supported extensionless paths', () => {
+  for (const [pathname, canonical] of [['/about', '/about.html'], ['/findings/sample/index', '/findings/sample/']]) {
+    const p = page({pathname});
+    const config = p.ctx.dataLayer.find(call => call[0] === 'config');
+    assert.equal(config[2].page_location, 'https://monitor.hamelberg-ai.com' + canonical);
   }
 });
