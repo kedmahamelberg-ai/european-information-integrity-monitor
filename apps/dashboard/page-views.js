@@ -34,7 +34,7 @@
   let sent = false;
   let restored = false;
   function recordVisiblePage() {
-    if (sent || document.visibilityState !== 'visible') return;
+    if (navigator.onLine === false || sent || document.visibilityState !== 'visible') return;
     sent = true;
     const endpoint = 'https://jnzibjjejmfochertwco.supabase.co/rest/v1/rpc/';
     const options = {
@@ -62,5 +62,6 @@
     recordVisiblePage();
   });
   document.addEventListener('visibilitychange', recordVisiblePage);
+  window.addEventListener("online", recordVisiblePage);
   recordVisiblePage();
 })();

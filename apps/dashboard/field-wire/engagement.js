@@ -102,7 +102,7 @@
 
   const visibleHeadlines = new Set();
   function countVisible() {
-    if (document.visibilityState !== "visible") return;
+    if (navigator.onLine === false || document.visibilityState !== "visible") return;
     for (const headline of visibleHeadlines) {
       const group = groups.get(headline.closest("[data-wire]").dataset.wire);
       if (group.viewed) continue;
@@ -122,6 +122,7 @@
     countVisible();
   }, {threshold:0.5});
   document.addEventListener("visibilitychange", countVisible);
+  window.addEventListener("online", countVisible);
 
   for (const article of document.querySelectorAll("tr[data-wire]")) {
     const key = article.dataset.wire;
