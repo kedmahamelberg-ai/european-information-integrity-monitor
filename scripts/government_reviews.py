@@ -88,6 +88,11 @@ def apply_confirmed_corrections(items, corrections):
         if evidence_fingerprint and not citation_fingerprints(item,source_evidence_fingerprint)&allowed_evidence and not repaired_full_source:
             stale.append(item["id"])
             continue
+        if correction.get("publication_date_only"):
+            # A source-date repair must also work on unclassified and held records.
+            item["published_date"] = correction["published_date"]
+            applied.append(item["id"])
+            continue
         if correction.get("withhold_reason") == "full_source_unavailable":
             # A source stub must not appear as a classified government article.
             # Preserve its ID and source metadata for a later source review.

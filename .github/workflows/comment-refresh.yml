@@ -55,16 +55,18 @@ jobs:
           fi
           test -n "$REVIEW_BATCH" || { echo '::error::No retained batch is available'; exit 1; }
           echo "REVIEW_BATCH=$REVIEW_BATCH" >> "$GITHUB_ENV"
-          if [ -z "$REVIEW_VIDEO_IDS" ]; then
-            REVIEW_VIDEO_IDS=$(PYTHONPATH=src python - <<'PY'
+          REVIEW_VIDEO_IDS=$(REVIEW_BATCH="$REVIEW_BATCH" PYTHONPATH=src python - <<'PYTHON'
           import os
-          from eiim.hybrid import retained_inputs
+          from eiim.comment_refresh import comment_refresh_targets
           from eiim.storage import Store
-          print(",".join(sorted(retained_inputs(Store(), os.environ["REVIEW_BATCH"])[0])))
-          PY
-            )
-            echo "REVIEW_VIDEO_IDS=$REVIEW_VIDEO_IDS" >> "$GITHUB_ENV"
-          fi
+          targets, deferred = comment_refresh_targets(Store(), os.environ["REVIEW_BATCH"], os.environ["REVIEW_VIDEO_IDS"])
+          if deferred:
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as report:
+                  print("Deferred pending usable English transcripts: " + ", ".join(deferred), file=report)
+          print(",".join(targets))
+          PYTHON
+          )
+          echo "REVIEW_VIDEO_IDS=$REVIEW_VIDEO_IDS" >> "$GITHUB_ENV"
       - name: Refresh retained comments within existing budget
         shell: bash
         run: |

@@ -12,12 +12,44 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from government_reviews import apply_confirmed_corrections, source_fingerprint, source_evidence_fingerprint, source_identity_fingerprint
 from collect_government_news import (ROLE_ENTITY_CODES, article_text, canada_release_date,
-    ai_topic_has_explicit_copy, extract_china_docx_attachment, canonical_source_url,
+    ai_topic_has_explicit_copy, source_contains_quotes, update_discovered_date, extract_china_docx_attachment, canonical_source_url,
     canonical_government_items, source_record_id)
 from repair_government_full_speech import full_speech_text
 
 
 class GovernmentReviewTests(unittest.TestCase):
+    def test_translation_alias_cannot_overwrite_publication_date(self):
+        english = dict(url="https://www.canada.ca/en/example", country_code="CA",
+                       published_at="2026-11-09T05:00:00Z", published_date="2026-11-09")
+        french = dict(english, url="https://www.canada.ca/fr/example",
+                      published_at="2026-11-17T05:00:00Z", published_date="2026-11-17")
+        saved = dict(english)
+        update_discovered_date(saved, french)
+        self.assertEqual(saved, english)
+        corrected = dict(english, published_at="2026-11-08T05:00:00Z", published_date="2026-11-08")
+        update_discovered_date(saved, corrected)
+        self.assertEqual(saved, corrected)
+
+    def test_date_repair_preserves_hold_and_owner_review(self):
+        item = dict(id="held", published_date="2026-11-17", classification_status="needs_review",
+                    classification_error="summary_exceeds_45_words")
+        correction = dict(id="held", publication_date_only=True, review_origin="source_reviewed_agent",
+                          source_evidence_fingerprint=source_evidence_fingerprint(item), published_date="2026-11-09")
+        owner = dict(item, human_reviewed=True)
+        expected = dict(item, published_date=correction["published_date"])
+        self.assertEqual(apply_confirmed_corrections([item], [correction]), (["held"], []))
+        self.assertEqual(item, expected)
+        self.assertEqual(apply_confirmed_corrections([owner], [correction]), ([], ["held"]))
+        self.assertEqual(owner["published_date"], "2026-11-17")
+
+    def test_evidence_must_match_original_including_nested_fields(self):
+        source = "Canada’s announcement will be made today."
+        labels = dict(evidence_quote="Canada's announcement", roles=[],
+                      viewpoints=[dict(evidence_quote="will be made")])
+        self.assertTrue(source_contains_quotes(source, labels))
+        labels["viewpoints"][0]["evidence_quote"] = "is made"
+        self.assertFalse(source_contains_quotes(source, labels))
+
     def test_full_word_attachment_is_read_and_its_identity_checked(self):
         document = io.BytesIO()
         text = 'APEC statement on digital technology'

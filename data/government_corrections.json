@@ -3851,5 +3851,220 @@
     "resolves_classification_error": "ai_topic_without_explicit_published_connection",
     "english_summary": "Canada’s defence minister says cybercriminals use AI to make phishing messages and scams more convincing. Launching Cyber Month, he urges stronger passwords, multifactor authentication and scam awareness as part of national cyber resilience.",
     "ticker_message": "Canada’s Cyber Month warns of AI-assisted phishing and urges basic online security habits."
+  },
+  {
+    "id": "3ef2b4b146c58f9b4739",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/department-finance/news/2026/11/joint-outcomes-of-the-2nd-canada-china-economic-and-financial-strategic-dialogue.html",
+    "source_evidence_fingerprint": "0ddcc5a147ad202a9b581f448c9d1625bd3cb050f4d76137e1284ea12086ea8c",
+    "published_date": "2026-11-09",
+    "publication_date_only": true
+  },
+  {
+    "id": "8a8a5e78b457fa5442d6",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/public-services-procurement/news/2026/11/minister-joel-lightbound-to-highlight-federal-budget-investments-in-kingston.html",
+    "source_evidence_fingerprint": "61c0bdfa127ba02d33251aa81ddd9b191e8d10efb8ea66f112e6086b4f8a07b0",
+    "published_date": "2026-11-13",
+    "publication_date_only": true
+  },
+  {
+    "id": "7f5e49fb95b40ac282cb",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://mfa.gov.ge/news/564224-saqartvelos-sagareo-saqmeta-saministroshi-turqetis-elchtan-shekhvedra-gaimarta",
+    "source_evidence_fingerprint": "38480d39ba6e732bef0c244aa3f22097a329027c92b9dc2122c3e5e93e67a317",
+    "topics": [
+      "civil_protection",
+      "diplomacy_alliances"
+    ]
+  },
+  {
+    "id": "b685a47d57ff715f271d",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://primeminister.kz/kz/news/premer-ministr-olzhas-bektenov-maslihattar-deputattary-saylauynda-dauys-berdi-32171",
+    "source_evidence_fingerprint": "8fb43905f8560753f4dad93cf8243e6dcc9dafaa9fb6df72fede63b04dde2880",
+    "english_summary": "Kazakh Prime Minister Olzhas Bektenov voted in the election of local council deputies."
+  },
+  {
+    "id": "71c7a3af842500090300",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://english.www.gov.cn/news/202611/29/content_WS6b0c2baac6d00ca5f9a0ea57.html",
+    "source_evidence_fingerprint": "2d2566777f613fcc51a3ff11cbbee247b3602d541e9af2ec9725bd6d8fecd18c",
+    "english_summary": "China’s Constitution Week begins on December 1. Public events will explain the Constitution, the Peaceful China Initiative and the government’s plans to advance the rule of law in 2026–2030."
+  },
+  {
+    "id": "7f272c4b0c2822f81438",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://english.www.gov.cn/news/202610/26/content_WS6adf676bc6d00ca5f9a0df2e.html",
+    "source_evidence_fingerprint": "89b8c70f03f55b1a4499647beed51d3cf15e1deebdbabb263353b31bf20bb44a",
+    "english_summary": "Xi Jinping called for officials to exercise power transparently and for stronger inspections and anti-corruption enforcement. A party education campaign addresses officials who put their performance records ahead of public well-being.",
+    "evidence_quote": "power must be exercised transparently"
+  },
+  {
+    "id": "81374cde3517e8d1c86e",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/department-finance/news/2026/11/government-of-canada-releases-budget-2026-masters-of-our-destiny.html",
+    "source_evidence_fingerprint": "43bd232c652fa3b89c94a63c60bd7f4b175c7f310ee9b3f9752a2bd0d5991c3f",
+    "english_summary": "Canada’s 2026 budget sets out C$400 billion in capital investment over six years and C$22 billion in new affordability measures. It targets a balance between day-to-day operating spending and revenues by 2027–28 and proposes measures to attract private investment."
+  },
+  {
+    "id": "7f31dce6731bf6564e4f",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/crown-indigenous-relations-northern-affairs/news/2026/10/ministers-alty-and-gull-masty-to-make-an-announcement-in-kuujjuaq-to-improve-housing-conditions-and-affordability-in-inuit-communities.html",
+    "source_evidence_fingerprint": "aa0724d10283c606d8004e145be15bca6f14d91530d3ca610114ab0a61eca655",
+    "evidence_quote": "will be making a housing announcement in Kuujjuaq, Quebec.",
+    "viewpoints": [
+      {
+        "speaker": "Crown-Indigenous Relations and Northern Affairs Canada",
+        "summary": "The ministers will make a housing announcement in Kuujjuaq, attended by Makivvik’s president.",
+        "target": "Upcoming housing announcement in Kuujjuaq",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "will be making a housing announcement in Kuujjuaq, Quebec."
+      }
+    ]
+  },
+  {
+    "id": "7fa4dfb751cc360603ea",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/10/government-of-canada-invests-in-protecting-the-parc-naturel-de-la-sagamite-in-quebec-city.html",
+    "source_evidence_fingerprint": "092c99c9683089bdfdfc9cc443bf96aac66f4f9e4646759df34e5d58638d1ec2",
+    "evidence_quote": "The site is home to Lake Sagamité, part of Lake Jaune"
+  },
+  {
+    "id": "7f1799689b4fe7a4302a",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://english.www.gov.cn/news/202611/01/content_WS6ae68f98c6d00ca5f9a0e023.html",
+    "source_evidence_fingerprint": "d9e5dddbf8bc90dea9b494e0a450e08d288bdee34508b400791a26ddbd39fcf3",
+    "evidence_quote": "advance the implementation of the UN 2030 Agenda for Sustainable Development and the New Urban Agenda"
+  },
+  {
+    "id": "80838caa732fdcbb538e",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://english.www.gov.cn/policies/latestreleases/202610/26/content_WS6adf3723c6d00ca5f9a0df23.html",
+    "source_evidence_fingerprint": "5a9ea0620ace420ccbc2caff5267d6dfae3b29805067907409085bb3a63161ce",
+    "evidence_quote": "The regulation also standardizes registration and management procedures"
+  },
+  {
+    "id": "8162f59d51b551e93ccf",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/natural-resources-canada/news/2026/10/minister-hodgson-to-announce-a-forest-sector-investment.html",
+    "source_evidence_fingerprint": "b76399e97c559a91e76e8d8f8e404c63962e6bc321bc7fb556337487784b04e6",
+    "evidence_quote": "will make a forest sector announcement",
+    "viewpoints": [
+      {
+        "speaker": "Natural Resources Canada",
+        "summary": "The minister will announce an investment concerning the forest sector.",
+        "target": "A planned forest sector investment announcement",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "will make a forest sector announcement"
+      }
+    ]
+  },
+  {
+    "id": "81de3553246d39bc6b91",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/canadian-coast-guard/news/2026/10/the-canadian-coast-guard-celebrates-milestone-in-canadian-shipbuilding-with-dedication-of-ccgs-baie-de-gaspe.html",
+    "source_evidence_fingerprint": "7fc0c013d62446d4846ef65cadedcc790f8bf70f5457bfc2b555b2c5389ab2c9",
+    "evidence_quote": "strengthens the CCG’s ability to respond quickly to mariners in distress",
+    "viewpoints": [
+      {
+        "speaker": "Canadian Coast Guard / Government of Canada",
+        "summary": "The new Canadian-built lifeboat strengthens search-and-rescue response and maritime safety while renewing the Coast Guard fleet.",
+        "target": "Canadian maritime safety and Coast Guard capability",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "strengthens the CCG’s ability to respond quickly to mariners in distress"
+      }
+    ]
+  },
+  {
+    "id": "8240d7850c5dd9ecdd89",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/competition-bureau/news/2026/10/competition-bureau-reaches-agreement-to-increase-access-to-centris-real-estate-data.html",
+    "source_evidence_fingerprint": "7de99aeb8e95dde83a46da0aea1304ad72f6dc00941c4c3bcce5fcef103f7dcb",
+    "evidence_quote": "the access and use of real estate data available in Quebec"
+  },
+  {
+    "id": "82577b3a29645a600ff8",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/global-affairs/news/2026/10/minister-sidhu-to-join-eu-counterparts-in-ireland-to-build-on-cetas-success-and-unlock-new-opportunities-for-canadian-businesses.html",
+    "source_evidence_fingerprint": "91b2a50c848c8ddcc7bf5801191d85de7ba180eba5a1a869e320e82b900f95ec",
+    "evidence_quote": "They will focus on deepening Canada and the EU’s cooperation in economic security, supply chain resilience",
+    "ticker_message": "Canada’s trade minister will discuss supply chains, critical minerals and defence with EU counterparts in Dublin."
+  },
+  {
+    "id": "82b4c41668e59e0c0eb5",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/canadian-heritage/news/2026/10/government-of-canada-invests-in-indigenous-performing-arts-alliance.html",
+    "source_evidence_fingerprint": "1b1dfddf3f88b8896335aa732601e8ef26cbc187e5ec616fb85385882ba37ae9",
+    "evidence_quote": "announced $192,000 in funding, over two years, in support of the Indigenous Performing Arts Alliance"
+  },
+  {
+    "id": "82d59fe1ba2dfc75ef25",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://english.www.gov.cn/news/202611/03/content_WS6ae9454ec6d00ca5f9a0e0eb.html",
+    "source_evidence_fingerprint": "11d71798b7f9a6da8e06ad7e0c532bba2b35ced31e6b8363b297d06fea4c4990",
+    "evidence_quote": "The ninth CIIE will be held from Nov. 5 to 10 in Shanghai"
+  },
+  {
+    "id": "821f8ce01f76985583ed",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://english.www.gov.cn/news/202610/19/content_WS6ad53b16c6d00ca5f9a0dc4a.html",
+    "source_evidence_fingerprint": "61dee747f63ebe4e1664f7749f8e62e9b15f56bcc3f6935ab969ae74e63a78f3",
+    "relevance": "related",
+    "topics": [
+      "diplomacy_alliances",
+      "artificial_intelligence"
+    ],
+    "roles": [],
+    "viewpoints": [
+      {
+        "speaker": "Li Qiang",
+        "summary": "Li called for closer coordination in multilateral forums, including the World Artificial Intelligence Cooperation Organization.",
+        "target": "China-Tajikistan relations and cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "the China-Central Asia mechanism and the World Artificial Intelligence Cooperation Organization"
+      },
+      {
+        "speaker": "Kokhir Rasulzoda",
+        "summary": "Rasulzoda called for expanded cooperation with China in artificial intelligence and other emerging fields.",
+        "target": "Tajikistan-China relations and cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "expanding cooperation in emerging fields such as the green economy, digital economy and artificial intelligence"
+      }
+    ],
+    "evidence_quote": "the China-Central Asia mechanism and the World Artificial Intelligence Cooperation Organization",
+    "short_rationale": "The premiers discussed multilateral AI governance. Li also called for closer security and law-enforcement cooperation to protect people travelling between the countries.",
+    "english_summary": "In Dushanbe, Chinese Premier Li Qiang urged closer coordination with Tajikistan through the World Artificial Intelligence Cooperation Organization. Tajik Prime Minister Kokhir Rasulzoda called for expanded AI cooperation. The two witnessed the signing of documents on infrastructure, education, anti-corruption and standards.",
+    "ticker_message": "China and Tajikistan discuss AI cooperation as Li proposes coordination through a global AI body."
+  },
+  {
+    "id": "40033f15009d8083515b",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://english.www.gov.cn/news/202611/01/content_WS6ae72983c6d00ca5f9a0e03f.html",
+    "source_evidence_fingerprint": "fdb9d67411b11974f740bc3c257580fbc2e3c415e6525bac219d86bd3c9dd899",
+    "source_text_chars": 97802,
+    "translated_text_chars": 97802,
+    "source_text_sha256": "b75df18c7fad4502b4db03e7dcce795b9e4fccb18badbd2fa5edcf28fca76c9c",
+    "translation_complete": true,
+    "full_source_url": "https://english.www.gov.cn/atts/stream/files/6ae71813c6d0c7880990018b",
+    "source_evidence_fingerprint_after": "1d4eae2f05531df5b4c5abead7dd2bf31350bf4c0a78f48597ccf3f26b91bf05",
+    "relevance": "related",
+    "topics": [
+      "political_institutions"
+    ],
+    "roles": [],
+    "viewpoints": [
+      {
+        "speaker": "CPC Central Committee",
+        "summary": "The committee calls for monitoring corruption risks and coordinating early warning and disciplinary action.",
+        "target": "Corruption and oversight of officials",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "strengthen ongoing monitoring of corruption-related risks and hidden dangers"
+      }
+    ],
+    "evidence_quote": "strengthen ongoing monitoring of corruption-related risks and hidden dangers",
+    "short_rationale": "The resolution establishes safeguards against abuse of public power, including corruption-risk monitoring, early warnings and disciplinary action.",
+    "english_summary": "China’s Communist Party adopted a resolution to strengthen oversight of officials and detect corruption earlier. It calls for ongoing monitoring of corruption risks, coordination between early warning and disciplinary action, and closer supervision of how officials exercise power.",
+    "ticker_message": "China’s Communist Party calls for earlier corruption warnings and stronger oversight of officials."
   }
 ]

@@ -26,6 +26,13 @@ class GovernmentTransportURLTests(unittest.TestCase):
             self.assertEqual(scope['fetch_archive_with_route_fallback'](url),
                              (url,b'official archive'))
 
+    def test_misdirected_bulgaria_request_retries_exact_archive_over_ipv4(self):
+        url = "https://www.gov.bg/bg/prestsentar/novini?page=2"
+        def misdirected(*args, **kwargs):
+            raise urllib.error.HTTPError(url, 421, "Misdirected Request", {}, None)
+        with patch.dict(scope, fetch=misdirected, fetch_ipv4=lambda url, **kwargs: (url, b"archive")):
+            self.assertEqual(scope["fetch_archive_with_route_fallback"](url), (url, b"archive"))
+
     def test_archive_fallback_does_not_bypass_access_or_missing_source_errors(self):
         url = 'https://www.gov.me/vijesti?page=1&sort=published_at&tags=239'
         error = urllib.error.HTTPError(url,403,'Forbidden',{},None)

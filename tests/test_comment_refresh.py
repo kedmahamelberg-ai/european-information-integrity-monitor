@@ -2,6 +2,7 @@ import copy
 import unittest
 from datetime import datetime
 from unittest.mock import patch
+from eiim.comment_refresh import comment_refresh_targets
 from eiim.hybrid import collect_week
 from eiim.pipeline import Pipeline
 from eiim.storage import MemoryStore, record
@@ -9,6 +10,22 @@ from test_pipeline import FixtureLocal, FixtureClassifier, FixtureYouTube
 
 
 class CommentMinimumTests(unittest.TestCase):
+    def test_explicit_refresh_defers_only_retained_unavailable_samples(self):
+        eligible, missing = "abcdefghijk", "-aXdt-bT5UE"
+        store = MemoryStore()
+        pipe = Pipeline(store, local=FixtureLocal(), classifier=FixtureClassifier())
+        store.batch(pipe.window, "fixture")
+        batch = pipe.id
+        store.write(batch, [record("sampled_videos", batch, batch + ":" + missing,
+                                   {"selected_for_sample": True}, missing)], "sampling_complete")
+        with patch("eiim.hybrid.retained_inputs", return_value=({eligible: {}}, [])):
+            self.assertEqual(comment_refresh_targets(store, batch, eligible + "," + missing),
+                             ([eligible], [missing]))
+            self.assertEqual(comment_refresh_targets(store, batch, missing), ([], [missing]))
+            self.assertEqual(comment_refresh_targets(store, batch, ""), ([eligible], []))
+            with self.assertRaisesRegex(ValueError, "unknown or expired"):
+                comment_refresh_targets(store, batch, "unavailable")
+
     def test_recovered_sources_get_comments_after_stale_complete_stage(self):
         store = MemoryStore()
         pipe = Pipeline(store, local=FixtureLocal(), classifier=FixtureClassifier())
