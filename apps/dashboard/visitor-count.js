@@ -10,7 +10,9 @@
   function countVisit() {
     if (navigator.onLine === false || started || document.visibilityState === 'hidden' || !window.MonitorAnalytics?.allowed()) return;
     started = true;
+    controller?.abort();
     controller = new AbortController();
+    const {signal} = controller;
     const storageKey = "esm-visit-session";
     const idleLimitMs = 30 * 60 * 1000;
     const now = Date.now();
@@ -26,22 +28,33 @@
       localStorage.setItem(storageKey, JSON.stringify(lastSession));
     } catch (_) { /* Storage can be unavailable in private browsing. */ }
 
-    fetch("https://jnzibjjejmfochertwco.supabase.co/functions/v1/monitor-visit", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ token }),
-      cache: "no-store", keepalive: true,
-      signal: controller.signal
-    }).then((response) => {
-      if (!response.ok) throw new Error("Visit counter unavailable");
-      return response.json();
-    }).then((data) => {
-      if (!message || !number || !window.MonitorAnalytics?.allowed() || !Number.isSafeInteger(data.number) || data.number < 1) return;
-      number.textContent = `#${new Intl.NumberFormat("en").format(data.number)}`;
-      message.hidden = false;
-    }).catch(() => {
-      // Keep the thank-you visible if the counter cannot be reached.
-    });
+    async function registerVisit(retry) {
+      if (signal.aborted) return;
+      if (navigator.onLine === false || document.visibilityState === 'hidden' || !window.MonitorAnalytics?.allowed()) {
+        started = false;
+        return;
+      }
+      try {
+        const response = await fetch("https://jnzibjjejmfochertwco.supabase.co/functions/v1/monitor-visit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ token }),
+          cache: "no-store", keepalive: true, signal
+        });
+        if (!response.ok && response.status < 500) return;
+        if (!response.ok) throw new Error("Visit counter unavailable");
+        const data = await response.json();
+        if (signal.aborted || !message || !number || !window.MonitorAnalytics?.allowed() || !Number.isSafeInteger(data.number) || data.number < 1) return;
+        number.textContent = `#${new Intl.NumberFormat("en").format(data.number)}`;
+        message.hidden = false;
+      } catch {
+        if (signal.aborted) return;
+        // The server assigns one number per token, even if a response is lost.
+        if (retry) setTimeout(() => registerVisit(false), 2000);
+        else started = false;
+      }
+    }
+    registerVisit(true);
   }
   window.addEventListener('monitor-consent', () => {
     if (window.MonitorAnalytics?.allowed()) countVisit();
