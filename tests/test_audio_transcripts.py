@@ -21,6 +21,32 @@ SPEECH = {"language": "de", "language_probability": .95, "duration": 20,
 
 
 class AudioTests(unittest.TestCase):
+    def test_tiny_speech_detection_cannot_validate_full_audio(self):
+        speech = dict(SPEECH, duration=15, segments=[
+            {"text": "You", "start": 3, "end": 3.192}
+        ], speech_coverage={"complete": True, "speech_seconds": 0.192})
+        result = english_result(VIDEO, speech)
+        self.assertFalse(result["eligible"])
+        self.assertFalse(result["transcript_complete"])
+        self.assertEqual(result["failure_reason"], "AudioIncompleteTranscript")
+        older = dict(result, eligible=True, transcript_complete=True)
+        self.assertFalse(usable_english_transcript(older))
+
+    def test_speech_density_keeps_brief_complete_clips(self):
+        speech = dict(SPEECH, duration=5, segments=[
+            {"text": "Stop war", "start": 1, "end": 3}
+        ], speech_coverage={"complete": True, "speech_seconds": 2})
+        result = english_result(VIDEO, speech)
+        self.assertTrue(usable_english_transcript(result))
+
+    def test_long_sparse_audio_is_not_full_classification_evidence(self):
+        speech = dict(SPEECH, duration=1355, segments=[
+            {"text": TEXT, "start": 100, "end": 111}
+        ], speech_coverage={"complete": True, "speech_seconds": 11})
+        result = english_result(VIDEO, speech)
+        self.assertFalse(result["eligible"])
+        self.assertFalse(usable_english_transcript(result))
+
     def test_complete_short_speech_is_valid_without_twenty_words(self):
         speech = dict(SPEECH, duration=4, speech_coverage={"complete":True,"speech_seconds":4},
                       segments=[{"text":"We demand fair elections.","start":0,"end":4}])

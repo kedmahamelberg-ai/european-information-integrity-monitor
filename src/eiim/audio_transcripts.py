@@ -12,7 +12,7 @@ import time
 from pathlib import Path
 
 from .core import now
-from .language_access import declared_access, primary_language
+from .language_access import credible_whisper_speech, declared_access, primary_language
 from .youtube_session import cookie_file
 
 VERSION = "whisper-audio-1.1"
@@ -130,9 +130,15 @@ def english_result(video, speech):
                          and math.isfinite(speech_seconds)
                          and 0 < speech_seconds <= duration
                          and len(words) >= speech_seconds / 3)
+    credible_audio = credible_whisper_speech({
+        "caption_provider": "faster-whisper",
+        "audio_duration_seconds": duration,
+        "transcript_validation": {"speech_coverage": coverage},
+    })
     complete = (speech.get("audio_complete") is True
                 and speech.get("speech_coverage", {}).get("complete") is True
-                and speech.get("discarded_segments") == 0 and plausible_density)
+                and speech.get("discarded_segments") == 0 and plausible_density
+                and credible_audio)
     return dict(result, eligible=complete,
                 status="english_audio_transcription" if complete else "english_audio_incomplete",
                 failure_reason="AudioIncompleteTranscript" if not complete else None,
@@ -146,7 +152,8 @@ def english_result(video, speech):
                 transcript_validation=dict({k: speech.get(k) for k in (
                     "audio_complete", "expected_duration", "speech_coverage",
                     "rejected_speech_spans", "ignored_non_speech_segments")},
-                    plausible_speech_density=plausible_density))
+                    plausible_speech_density=plausible_density,
+                    credible_audio_speech=credible_audio))
 
 
 class AudioTranscripts:

@@ -1,5 +1,7 @@
 """Versioned English review eligibility; source language is never overwritten."""
 
+import math
+
 from .core import now
 
 POLICY_VERSION = "english-access-1.0"
@@ -15,6 +17,21 @@ QUARANTINED_LABEL_IDS = frozenset({
 })
 
 
+def credible_whisper_speech(access):
+    """Reject tiny speech detections standing in for an entire audio download."""
+    if access.get("caption_provider") != "faster-whisper":
+        return True
+    duration = access.get("audio_duration_seconds")
+    coverage = access.get("transcript_validation", {}).get("speech_coverage", {})
+    speech_seconds = coverage.get("speech_seconds")
+    if (type(duration) not in (int, float) or not math.isfinite(duration)
+            or duration <= 0 or type(speech_seconds) not in (int, float)
+            or not math.isfinite(speech_seconds)
+            or not 0 < speech_seconds <= duration):
+        return False
+    return duration < 8 or speech_seconds >= max(0.5, duration * 0.02)
+
+
 def usable_english_transcript(access):
     """A saved fragment or a flagged partial transcript is not full evidence."""
     return bool(
@@ -22,6 +39,7 @@ def usable_english_transcript(access):
         and primary_language(access.get("transcript_language") or "en") == "en"
         and access.get("transcript_complete") is not False
         and access.get("_payload_hash") not in QUARANTINED_TRANSCRIPT_HASHES
+        and credible_whisper_speech(access)
         and any(s.get("text", "").strip() for s in access.get("transcript_english", []))
     )
 
