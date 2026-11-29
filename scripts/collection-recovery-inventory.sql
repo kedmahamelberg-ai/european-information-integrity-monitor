@@ -12,6 +12,14 @@ select jsonb_build_object(
         and r.payload->>'eligible'='true'
         and coalesce(r.payload->>'transcript_language','en')='en'
         and r.payload->>'transcript_complete' is distinct from 'false'
+    -- Match the Python full-audio gate for saved Whisper evidence.
+    and (r.payload->>'caption_provider' is distinct from 'faster-whisper'
+      or case
+        when jsonb_typeof(r.payload->'audio_duration_seconds')='number'
+          and jsonb_typeof(r.payload#>'{transcript_validation,speech_coverage,speech_seconds}')='number'
+        then (r.payload->>'audio_duration_seconds')::numeric>0 and (r.payload#>>'{transcript_validation,speech_coverage,speech_seconds}')::numeric>0 and (r.payload#>>'{transcript_validation,speech_coverage,speech_seconds}')::numeric<=(r.payload->>'audio_duration_seconds')::numeric
+          and ((r.payload->>'audio_duration_seconds')::numeric<8 or (r.payload#>>'{transcript_validation,speech_coverage,speech_seconds}')::numeric>=greatest(0.5,(r.payload->>'audio_duration_seconds')::numeric*0.02))
+        else false end)
         and r.payload_hash <> '7f4757c6b7c321d8773c2648205489d7a72abccb4500f7369a2f582fc0d84d65'
         and jsonb_array_length(coalesce(r.payload->'transcript_english', '[]'::jsonb))>0
     ) then 'saved' else 'unverified' end
