@@ -64,6 +64,26 @@ jobs:
           PY
             )
             echo "REVIEW_VIDEO_IDS=$REVIEW_VIDEO_IDS" >> "$GITHUB_ENV"
+          else
+            # A newly imported audio attempt may have passed an older local gate.
+            # Keep explicit handoffs bounded to evidence the current classifier can use.
+            REVIEW_VIDEO_IDS=$(PYTHONPATH=src REVIEW_BATCH="$REVIEW_BATCH" REVIEW_VIDEO_IDS="$REVIEW_VIDEO_IDS" python - <<'PY'
+          import os
+          import sys
+          from eiim.hybrid import retained_inputs
+          from eiim.storage import Store
+
+          requested = [video_id.strip() for video_id in os.environ["REVIEW_VIDEO_IDS"].split(",") if video_id.strip()]
+          if len(requested) != len(set(requested)):
+              raise SystemExit("Targeted comment refresh requires distinct video IDs")
+          eligible = set(retained_inputs(Store(), os.environ["REVIEW_BATCH"])[0])
+          skipped = sorted(set(requested) - eligible)
+          if skipped:
+              print("::warning::Skipping sources without retained usable English text: " + ", ".join(skipped), file=sys.stderr)
+          print(",".join(video_id for video_id in requested if video_id in eligible))
+          PY
+            )
+            echo "REVIEW_VIDEO_IDS=$REVIEW_VIDEO_IDS" >> "$GITHUB_ENV"
           fi
       - name: Refresh retained comments within existing budget
         shell: bash
