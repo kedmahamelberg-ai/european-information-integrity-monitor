@@ -67,3 +67,11 @@ test('a visible cached return is a second finding view regardless of repeated vi
   p.show();
   assert.deepEqual(p.requests.map(r => JSON.parse(r.body).p_source), ['google', 'direct_or_unknown']);
 });
+
+test('supported extensionless paths use the canonical counter and badge path', () => {
+  for (const [path, canonical] of [['/index', '/'], ['/privacy', '/privacy.html'], ['/findings/sample/index', '/findings/sample/']]) {
+    const p = page({path});
+    assert.equal(p.requests.length, 1);
+    assert.equal(JSON.parse(p.requests[0].body).p_path, canonical);
+  }
+});
