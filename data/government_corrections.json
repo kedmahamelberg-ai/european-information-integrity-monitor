@@ -4433,7 +4433,10 @@
         "speaker_sentiment": "positive",
         "evidence_quote": "this project will enhance regional connectivity, strengthen links to national and international trade corridors"
       }
-    ]
+    ],
+    "english_summary": "Canada announced up to C$254 million to expand port and rail capacity in Saint John, New Brunswick. The project will add warehouse space, improve ship access and strengthen trade links, giving shippers another route when other gateways face congestion or disruption.",
+    "ticker_message": "Canada pledges up to C$254 million for Saint John port and rail upgrades.",
+    "evidence_quote": "provide shippers with an additional routing option when other gateways face congestion or disruption"
   },
   {
     "id": "8c7773cc1fcc3d576cc0",
