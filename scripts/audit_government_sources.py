@@ -10,7 +10,7 @@ import re
 import urllib.request
 
 from collect_government_news import (ClassText, article_text, ask_openai,
-                                     canada_release_date, fetch, source_contains_quotes)
+                                     canada_release_date, fetch, is_english_government_source, source_contains_quotes)
 from government_reviews import source_evidence_fingerprint
 from repair_government_full_speech import RECORD_ID, full_speech_text
 
@@ -120,6 +120,10 @@ def fetch_snapshot():
 class AuditEvaluationError(RuntimeError):
     """The full source was fetched but the independent evaluation did not finish."""
 
+    def __init__(self, message, confirmed_issues=()):
+        super().__init__(message)
+        self.confirmed_issues = list(confirmed_issues)
+
 
 def audit_model(source, item, *, official_title=None, official_date=None):
     """An independent comparison; findings are candidates, never auto-approved."""
@@ -138,6 +142,8 @@ def audit_model(source, item, *, official_title=None, official_date=None):
         "flag only a concrete misstatement in the summary or ticker. "
         "Check title, date, summary, ticker, speaker identities, attributed positions, "
         "evidence quotes, and consistency between the rationale and selected labels. "
+        "Check who proposed, accepted or approved a measure and who organized an event. "
+        "Distinguish targets from allocations, earlier announcements from new decisions, and the dates covered by counts. "
         "Keep each monetary amount with its source program, time period and geographic scope. "
         "Distinguish national funding from eligibility, dialogue from action, and names from descriptions. "
         "Reported historical positions can be distinct viewpoints when the source "
@@ -240,8 +246,7 @@ def audit_one(item):
                            " characters; source may have changed or extraction was incomplete"})
     # English originals can be checked literally. Translated evidence needs a
     # bilingual comparison, so it remains part of the independent audit.
-    if item.get("country_code") in {"US", "CN"} or item.get("source_language") == "en" or (
-            item.get("country_code") == "CA" and "/en/" in item["url"]):
+    if is_english_government_source(item):
         for field, records in (("evidence_quote", [item]), ("roles", item.get("roles") or []),
                                ("viewpoints", item.get("viewpoints") or [])):
             for index, record in enumerate(records):
@@ -253,7 +258,7 @@ def audit_one(item):
     try:
         evaluated = audit_model(source, item, official_title=official_title, official_date=official_date)
     except Exception as error:
-        raise AuditEvaluationError(f"{type(error).__name__}: {error}") from error
+        raise AuditEvaluationError(f"{type(error).__name__}: {error}", issues) from error
     issues.extend(issue for issue in evaluated if supported_issue(item, issue,
                   official_title=official_title, official_date=official_date))
     return issues
@@ -356,6 +361,8 @@ def main():
                 "kind": "audit_processing" if evaluation_failed else "source_extraction",
                 "evidence": item.get("url", ""),
                 "explanation": type(error).__name__ + ": " + str(error)}]
+            if evaluation_failed:
+                issues = error.confirmed_issues + issues
             findings[ident] = {"country_code": item.get("country_code"),
                 "source_url": item.get("url"), "issues": issues,
                 "status": "evaluation_incomplete" if evaluation_failed else "source_unverified", "checked_at": now}
