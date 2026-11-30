@@ -39,6 +39,18 @@ class SourceAuditTests(unittest.TestCase):
                 audit_one(item)
             self.assertEqual(failure.exception.confirmed_issues, [issue])
 
+    def test_available_article_with_a_missing_classification_cannot_pass_as_clean(self):
+        held = dict(self.item, country_code="US", classification_status="needs_review",
+                    classification_error="summary_exceeds_45_words", relevance=None)
+        with patch.object(audit, "article_text", return_value="Full official article. " * 5), patch.object(
+                audit, "audit_model", return_value=[]):
+            issue, = audit_one(held)
+        self.assertEqual(issue["field"], "classification_status")
+        self.assertTrue(audit.supported_issue(held, issue))
+        released = dict(held, classification_status="provisional", relevance="related")
+        self.assertFalse(audit.supported_issue(released, issue))
+        self.assertNotEqual(audit_fingerprint(held), audit_fingerprint(released))
+
     def test_complete_long_resolution_reaches_the_auditor(self):
         item = dict(self.item, country_code="CN", source_text_chars=97802)
         source = "x" * 97802
