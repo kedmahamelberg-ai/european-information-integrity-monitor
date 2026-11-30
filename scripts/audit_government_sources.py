@@ -62,6 +62,8 @@ def official_page_metadata(item):
 
 def supported_issue(item, issue, *, official_title=None, official_date=None):
     """Reject model no-ops and the UTC/local-day confusion, retaining real claims."""
+    if isinstance(issue, dict) and issue.get("field") == "classification_status":
+        return issue == classification_hold(item)
     if not isinstance(issue, dict) or issue.get("field") not in PUBLISHED_FIELDS:
         return False
     explanation = str(issue.get("explanation", ""))
@@ -213,6 +215,14 @@ def audit_model(source, item, *, official_title=None, official_date=None):
     return parsed["issues"][:5]
 
 
+def classification_hold(item):
+    if item.get("classification_status") == "needs_review" and not item.get("relevance"):
+        return {"field": "classification_status", "kind": "classification_incomplete",
+                "evidence": item.get("classification_error") or "needs_review",
+                "explanation": "The saved record is awaiting classification. Source availability alone cannot verify its labels."}
+    return None
+
+
 def audit_one(item):
     source = full_speech_text() if item.get("id") == RECORD_ID else article_text(item)
     if not source or len(source) < 40:
@@ -228,7 +238,8 @@ def audit_one(item):
             # The complete source was already retrieved. Optional page metadata
             # must not turn an accessible source into an unverified record.
             pass
-    issues = []
+    hold = classification_hold(item)
+    issues = [hold] if hold else []
     if item.get("country_code") == "CA":
         article_day = canada_release_date(item["url"]).isoformat()
         official_date = article_day
@@ -271,6 +282,8 @@ def audit_fingerprint(item):
                 "fields": {key: item.get(key) for key in MODEL_FIELDS},
                 "full_source_url": item.get("full_source_url"),
                 "source_text_sha256": item.get("source_text_sha256")}
+    if hold := classification_hold(item):
+        evidence["classification_hold"] = hold["evidence"]
     return hashlib.sha256(json.dumps(evidence, sort_keys=True,
         ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()
 

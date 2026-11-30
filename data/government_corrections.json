@@ -5285,5 +5285,38 @@
         "evidence_quote": "outdoor sports are gaining popularity in third- and fourth-tier cities"
       }
     ]
+  },
+  {
+    "id": "9eb49bf55d20a7f6c733",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.whitehouse.gov/presidential-actions/2026/10/decreasing-housing-costs-for-the-american-people/",
+    "source_evidence_fingerprint": "0ca247b3d82cf52125920c2dea8f6529548c00c0dcb2831ae5cb1fa37378dbf0",
+    "resolves_classification_error": "summary_exceeds_45_words",
+    "translation_complete": true,
+    "source_text_chars": 7953,
+    "translated_text_chars": 7953,
+    "source_text_sha256": "2c04fb2ef08718093e655e9356a4129582e83bb732c1c3d7e864a884fb074b75",
+    "english_summary": "The White House calls for AI in mortgage risk assessment and property valuation to lower borrowing costs. If the federal regulator approves a pilot, Fannie Mae and Freddie Mac would use automated valuations to identify borrowers who may qualify to cancel mortgage insurance.",
+    "ticker_message": "White House calls for AI in mortgage risk and property valuation to lower borrowing costs.",
+    "topics": [
+      "artificial_intelligence",
+      "economic_financial_security"
+    ],
+    "relevance": "related",
+    "short_rationale": "The order calls for AI-assisted risk and value assessment in mortgage finance. It conditions a mortgage insurance pilot on financial safety and soundness standards.",
+    "evidence_status": "reported",
+    "evidence_quote": "risk and value assessment technologies that incorporate Super Intelligence",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "President Donald Trump",
+        "target": "Federal housing finance policy",
+        "speaker_sentiment": "positive",
+        "summary": "Trump calls for new assessment technology to reduce mortgage costs and for safeguards when using valuations to cancel insurance.",
+        "evidence_quote": "risk and value assessment technologies that incorporate Super Intelligence"
+      }
+    ],
+    "source_evidence_fingerprint_after": "cf9e6c5f339124c325c4268d7930e14d7457997ec4859cb6b61c8eefb5feb090"
   }
 ]
