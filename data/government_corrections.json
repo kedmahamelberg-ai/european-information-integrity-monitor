@@ -4544,5 +4544,746 @@
         "evidence_quote": "It mobilises private capital, accelerates Canada’s Investment Supercycle"
       }
     ]
+  },
+  {
+    "id": "9d6e857cf561a0f50ac2",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/crown-indigenous-relations-northern-affairs/news/2026/10/minister-alty-to-make-an-announcement-at-midland-housing-ribbon-cutting-ceremony-with-the-metis-nation-of-ontario.html",
+    "source_evidence_fingerprint": "0afed78682324da7b2ee844cd3b2f40c1a5dc10d3bfb6787785d6b5e15f27e40",
+    "english_summary": "Minister Rebecca Alty will join the Métis Nation of Ontario for a housing announcement in Midland on October 23 at 10 a.m. Organizers ask journalists to register in advance.",
+    "evidence_quote": "a housing announcement in Midland, Ontario, with the Métis Nation of Ontario",
+    "viewpoints": [
+      {
+        "speaker": "Crown-Indigenous Relations and Northern Affairs Canada",
+        "summary": "The advisory announces that Minister Rebecca Alty will make a housing announcement with the Métis Nation of Ontario at a ribbon-cutting ceremony in Midland.",
+        "target": "A housing announcement and ribbon-cutting ceremony in Midland",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "a housing announcement in Midland, Ontario, with the Métis Nation of Ontario"
+      }
+    ]
+  },
+  {
+    "id": "9dacd8176b9ce6656c36",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/public-safety-canada/news/2026/10/government-of-canada-invests-in-youth-gang-prevention-in-manitoba-and-alberta.html",
+    "source_evidence_fingerprint": "bef0566c161231ed3c0340cf5301bc852c26c742ad1ec025006c8ba0bd5ee6fd",
+    "topics": [
+      "terrorism_organised_crime",
+      "sovereignty_borders",
+      "economic_financial_security"
+    ],
+    "relevance": "related",
+    "short_rationale": "Canada funds gang prevention and support for young people leaving gangs. The release separately describes measures against illicit finance and cross-border organized crime.",
+    "evidence_quote": "prevent violence, gang involvement and criminal activity among at-risk and incarcerated youth aged 12 to 30 in Manitoba and Alberta",
+    "roles": [
+      {
+        "entity": "Government of Canada",
+        "entity_code": "CAN",
+        "role": "readiness",
+        "evidence_quote": "prevent youth from joining gangs, help those leaving gangs, and contribute to safer communities across Canada",
+        "rationale": "Federal funding supports prevention and intervention intended to reduce gang crime and strengthen community safety."
+      }
+    ]
+  },
+  {
+    "id": "9e3f4a76d5497ce744dd",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/privy-council/news/2026/11/parliamentary-secretary-to-the-leader-of-the-government-in-the-house-of-commons-highlights-government-of-canadas-investments-from-budget-2026-maste.html",
+    "source_evidence_fingerprint": "4f5bc20385830dfb98f11e04e5d30228905efc87d0f714a09a2b04fe798ac0a9",
+    "english_summary": "In Winnipeg, MP Kevin Lamoureux highlighted a Budget 2026 proposal to spend C$1.5 billion over nine years on community recreation facilities. Half would go to ice rinks and half to other facilities."
+  },
+  {
+    "id": "9ea385abd131ad9c20ca",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/parks-canada/news/2026/10/governments-of-canada-and-northwest-territories-accept-the-nomination-of-the-dehcho--deho--kuukpak--nagwichoonjik--grand-riviere--fleuve-mackenzie-.html",
+    "source_evidence_fingerprint": "7946bad45a5c505e91cb62940a4beb5455e732eb4cb47d002e56ee4a73a705b7",
+    "english_summary": "Canada and the Northwest Territories accepted the territory’s nomination of the Mackenzie River for heritage status. The territorial government will lead work on a stewardship plan with Indigenous peoples and communities. Formal designation depends on approval of the plan.",
+    "ticker_message": "Canada and the Northwest Territories accept the Mackenzie River nomination. Designation awaits an approved stewardship plan.",
+    "evidence_quote": "a shared vision and strategic direction for stewardship and care of the River",
+    "roles": [
+      {
+        "entity": "Government of Canada / Parks Canada",
+        "entity_code": "CAN",
+        "role": "readiness",
+        "evidence_quote": "reinforce our commitment to protecting the waters, habitats and biodiversity that make this landscape so unique.",
+        "rationale": "The federal government describes a concrete stewardship and protection commitment for a major river system."
+      },
+      {
+        "entity": "Government of the Northwest Territories",
+        "entity_code": "CAN",
+        "role": "readiness",
+        "evidence_quote": "is responsible for leading the development of the stewardship plan",
+        "rationale": "The territorial government will lead a plan to guide the river’s stewardship and care."
+      }
+    ]
+  },
+  {
+    "id": "9eb82414b092645bb4bf",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.whitehouse.gov/presidential-actions/2026/10/adjusting-imports-of-wind-turbines-and-their-parts-and-components-into-the-united-states/",
+    "source_evidence_fingerprint": "ba433ff3875bd87246cb1e706b42131634aff09414e88def9a5f3125572e1495",
+    "english_summary": "The U.S. president directed negotiations over wind turbine imports after finding risks to national security. Existing tariffs stay in place. Officials must provide at least one update on negotiations within 180 days."
+  },
+  {
+    "id": "9f71f8aa315341153729",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/financial-consumer-agency/news/2026/11/speech-at-the-bdo-debt-solutions-financial-literacy-month-panel-discussion--leadership-breakfast-by-director-of-insights-and-impact-ruth-stephen.html",
+    "source_evidence_fingerprint": "260d97afe14fb9e142c95e2f733d31cbeb16c7eed8ad344814991523281b1f21",
+    "published_date": "2026-11-13",
+    "published_at": "2026-11-13T05:00:00+00:00",
+    "source_evidence_fingerprint_after": "d45a7ad618d0ed7f9924fe97c694c4dd01aa4cecdbf3f654b3e163356788a17a",
+    "english_summary": "At a November 12 breakfast organized by BDO Debt Solutions, Ruth Stephen of Canada’s financial consumer agency urged people to discuss money without judgment. She shared research on financial stress and described free tools for finding reliable financial information."
+  },
+  {
+    "id": "9f827d45ee10512181d5",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/11/canada-creates-a-permanent-immigration-pathway-to-help-rural-communities-attract-and-retain-talent0.html",
+    "source_evidence_fingerprint": "6790458f5eecf27250c1c79e78229c2b04cc6b9e418aa232311f7f80e1ca333d",
+    "english_summary": "Canada will make its rural immigration pilot permanent and targets 5,500 admission spaces in its plan. From January 2025 through August 2026, participating employers issued over 4,700 job offers and community recommendations. The program intends to continue with the original 14 communities.",
+    "evidence_quote": "The program intends to continue with the 14 communities currently taking part in the pilot"
+  },
+  {
+    "id": "9e5da6a37223aa66a4d6",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://english.www.gov.cn/news/202610/18/content_WS6ad43478c6d00ca5f9a0dc2a.html",
+    "source_evidence_fingerprint": "a2372b932fbcd80954985c231ecf532cf610336da8a45b9738e615c2982c7256",
+    "evidence_quote": "He reaffirmed Croatia's firm commitment to the one-China policy"
+  },
+  {
+    "id": "9f233b050fe41f5d0e8e",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/department-national-defence/news/2026/11/governor-general-of-canada-presides-over-commissioning-ceremony-of-hmcs-robert-hampton-gray.html",
+    "source_evidence_fingerprint": "bc68eff83e9399933b73697b36e6446162db8acca624109d0b1c058f93bcdbf5",
+    "evidence_quote": "AOPVs are specifically designed to operate in the Canadian Arctic"
+  },
+  {
+    "id": "9a49ee3d80907fa308de",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://english.www.gov.cn/news/202610/08/content_WS6ac792a3c6d00ca5f9a0d93b.html",
+    "source_evidence_fingerprint": "9c584e3c8144edc0d26a661f075585a025fb0c101b61faba02b1212867466618",
+    "english_summary": "He Lifeng called for China and the UK to implement their leaders’ consensus, respect each other’s core interests and strengthen economic cooperation. John Healey said the UK wanted closer economic and financial dialogue with China."
+  },
+  {
+    "id": "9ad90e10e4e4486938d4",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/institutes-health-research/news/2026/10/government-of-canada-invests-880-million-to-empower-the-next-generation-of-researchers.html",
+    "source_evidence_fingerprint": "0765e5ccafd00f3a46fdb47852838b351e9a8ddaf6ec67191e6d3bca7eb5a903",
+    "relevance": "related",
+    "topics": [
+      "health_biosecurity"
+    ],
+    "short_rationale": "The funding includes research to improve services for young people affected by the overdose crisis in Vancouver.",
+    "english_summary": "Canada announced C$880 million for health research and researcher training. One funded team in Vancouver will study how to improve services for young people affected by the overdose crisis.",
+    "evidence_quote": "advance research and support the next generation of researchers across Canada"
+  },
+  {
+    "id": "9b9f4bf7e24683447f33",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://english.www.gov.cn/news/202611/02/content_WS6ae88442c6d00ca5f9a0e099.html",
+    "source_evidence_fingerprint": "be5e3eee77692f38f7ffa157b2227a45c777d90c9264b387ec4acbe1ead980b6",
+    "english_summary": "Zhang called on large companies to open resources to smaller firms and help them enter supply, innovation and value chains. He urged specialized smaller firms to invest in research and develop core technologies.",
+    "evidence_quote": "increasing research and development investment and striving for new breakthroughs in original innovation",
+    "viewpoints": [
+      {
+        "speaker": "Chinese Vice Premier Zhang Guoqing",
+        "summary": "Zhang advocated developing advanced manufacturing, supporting specialized SMEs and promoting technological innovation and industrial transformation.",
+        "target": "China’s industrial and business sectors",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "increasing research and development investment and striving for new breakthroughs in original innovation"
+      }
+    ]
+  },
+  {
+    "id": "9c622edffe22fcb04dc0",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://english.www.gov.cn/news/202610/15/content_WS6ad08183c6d00ca5f9a0db39.html",
+    "source_evidence_fingerprint": "51e77fb8ba6a3cce5e2f7175665a96e3cbb1797653f107c023fe8f996a7a51d2",
+    "full_source_url": "https://english.www.gov.cn/atts/stream/files/6ad080c1c6d0c78809900181",
+    "source_text_chars": 13708,
+    "translated_text_chars": 13708,
+    "source_text_sha256": "5659f946f8f275589774df1d8db00b1090b58e3ba9e1927ff783f0d8be4d8e87",
+    "translation_complete": true,
+    "english_summary": "At the Canton Fair in Guangzhou, Premier Li Qiang argued that export controls raise costs and disrupt supply chains. He called for wider market access and stronger multilateral trade rules.",
+    "ticker_message": "Li Qiang warns at the Canton Fair that export controls raise costs and disrupt supply chains.",
+    "relevance": "related",
+    "topics": [
+      "economic_financial_security",
+      "technology_supply_chains"
+    ],
+    "short_rationale": "Li links export controls to rising costs and disruption of industrial supply chains and calls for wider market access.",
+    "evidence_quote": "push up costs, disrupt industrial and supply chains, and further aggravate the imbalance",
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Li Qiang",
+        "summary": "Li warns that export controls disrupt industrial supply chains and urges countries to open markets.",
+        "target": "Export controls",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "push up costs, disrupt industrial and supply chains, and further aggravate the imbalance"
+      }
+    ],
+    "source_evidence_fingerprint_after": "c34222b50b54cd2dcca64f647158f5971042cc0d1adb02d6652a7c673bfbda4e"
+  },
+  {
+    "id": "9d2a21f04dd670cab5c1",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/women-gender-equality/news/2026/10/minister-valdez-announces-recipients-of-the-2026-governor-generals-awards-in-commemoration-of-the-persons-case.html",
+    "source_evidence_fingerprint": "596e7e129f99e94ba9902241536bb3d188f8ee0f9487f703e4c1da6757e928c6",
+    "english_summary": "Canada recognized six recipients of the 2026 Governor General’s Awards in Commemoration of the Persons Case, including youth recipient Yanique Brandford. The October 19 ceremony also honoured the previous cohort."
+  },
+  {
+    "id": "9d37e74eb309b95f709d",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/national-film-board/news/2026/10/world-premiere-of-christine-chevarie-lessards-nfb-documentary-o-fear-o-night-at-torontos-rendezvous-with-madness-film-festival-still-night-burning-.html",
+    "source_evidence_fingerprint": "78da91a0887843067a7639a6dabc8d55b2fbf44dc0f4125ddaad7a797fa32089",
+    "published_date": "2026-10-07",
+    "published_at": "2026-10-07T04:00:00+00:00"
+  },
+  {
+    "id": "9a7a3319340d0b0faa80",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/11/parliamentary-secretary-caroline-desrochers-to-highlight-federal-budget-investments-in-community-recreational-facilities-and-ice-rinks.html",
+    "source_evidence_fingerprint": "169e3341e4de80f32c21db4d1848975d8a5824870727408af37e4cd60b44da7f",
+    "viewpoints": [
+      {
+        "speaker": "Housing, Infrastructure and Communities Canada",
+        "summary": "The media advisory says Caroline Desrochers will attend an event highlighting federal budget investments in recreational facilities and ice rinks, with aims including affordability and a stronger, more independent and resilient economy.",
+        "target": "Federal budget investments in community recreational facilities and ice rinks",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "build a stronger, more independent and resilient economy and make life more affordable for Canadians"
+      }
+    ]
+  },
+  {
+    "id": "9aeb9042eeb8bb1b1f3a",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://english.www.gov.cn/news/202611/14/content_WS6af85bf3c6d00ca5f9a0e463.html",
+    "source_evidence_fingerprint": "32115a44b23e916bc0ced7c94317a2181c08956aaa09c969945f5f34df0ddafa",
+    "evidence_quote": "carry forward the pioneering, open and innovative entrepreneurial spirit",
+    "viewpoints": [
+      {
+        "speaker": "He Lifeng",
+        "summary": "He called for ABAC to contribute to Asia-Pacific economic coordination, innovation and connectivity.",
+        "target": "ABAC and Asia-Pacific cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "carry forward the pioneering, open and innovative entrepreneurial spirit"
+      }
+    ]
+  },
+  {
+    "id": "9b87e65eb876759246b8",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://english.www.gov.cn/news/202610/17/content_WS6ad35070c6d00ca5f9a0dbe9.html",
+    "source_evidence_fingerprint": "98310cbfa61f0a8e79adb29cc9000f9c28b589c46eef47a539d5d0e32247409d",
+    "evidence_quote": "translate the consensus reached by the two heads of state into more tangible outcomes",
+    "viewpoints": [
+      {
+        "speaker": "Chinese Premier Li Qiang",
+        "summary": "China and Uzbekistan have a longstanding friendly relationship, and China is willing to deepen bilateral ties and cooperation.",
+        "target": "China-Uzbekistan relations",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "translate the consensus reached by the two heads of state into more tangible outcomes"
+      }
+    ]
+  },
+  {
+    "id": "9cd3a266cfdb94e0daeb",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://english.www.gov.cn/news/202610/23/content_WS6adb6170c6d00ca5f9a0ded2.html",
+    "source_evidence_fingerprint": "968dcb13edf9cf1fafaec4b9b9654f9cd5dfa2e391474e1946a0c5699b689a75",
+    "evidence_quote": "studied measures to coordinate population development with economic and social development"
+  },
+  {
+    "id": "554cda7d509332deb315",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/canadian-heritage/news/2026/11/parliamentary-secretary-and-member-of-parliament-madeleine-chenette-highlights-government-of-canadas-investments-from-budget-2026-masters-of-our-de.html",
+    "source_evidence_fingerprint": "0e9ae17ca7a8d68233bab791b47360600eabc6b0621a4f2150a3efd8c4b8d05f",
+    "english_summary": "In Sainte-Thérèse, MP Madeleine Chenette highlighted nearly C$4 billion in proposed federal cultural investments over five years, including support for creators, museums and heritage institutions. The budget also proposes free year-round national museum admission for people under 25.",
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "François-Philippe Champagne, Minister of Finance and National Revenue",
+        "summary": "Champagne says cultural investment supports Canadian sovereignty and helps Canadians shape their future and build shared connections.",
+        "target": "Canadian cultural institutions, creators and culture",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Because sovereignty means building a country where Canadian culture thrives"
+      },
+      {
+        "speaker": "Madeleine Chenette",
+        "target": "Investment in culture",
+        "speaker_sentiment": "positive",
+        "summary": "Chenette says cultural investment helps young people discover their heritage and connect with the stories that shaped them.",
+        "evidence_quote": "giving young people the opportunity to discover their heritage"
+      }
+    ]
+  },
+  {
+    "id": "976c3a9abc9889118a65",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/correctional-service/news/2026/10/seizure-of-contraband-and-unauthorized-items-at-atlantic-institution.html",
+    "source_evidence_fingerprint": "cc260b2007d7420d762b3e879192796e7bceee6df57691ccd062a1483de60724",
+    "topics": [
+      "terrorism_organised_crime"
+    ],
+    "relevance": "related",
+    "short_rationale": "The release describes contraband interception, police involvement and measures to prevent smuggling into the institution.",
+    "viewpoints": [
+      {
+        "speaker": "Correctional Service Canada",
+        "summary": "CSC reports a contraband seizure and says it is strengthening prevention measures to maintain a safe and secure environment in federal institutions.",
+        "target": "Contraband and unauthorized items entering correctional institutions",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "heightening measures to prevent contraband from entering its institutions"
+      }
+    ],
+    "roles": [
+      {
+        "entity": "Correctional Service Canada",
+        "entity_code": "CAN",
+        "role": "readiness",
+        "evidence_quote": "heightening measures to prevent contraband from entering its institutions",
+        "rationale": "The release describes strengthened security measures to protect a federal institution and its occupants from contraband."
+      }
+    ]
+  },
+  {
+    "id": "97eee9b1e2e819eca0b3",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/10/secretary-of-state-belanger-highlights-new-measures-to-lower-home-energy-costs-and-improve-energy-efficiency.html",
+    "source_evidence_fingerprint": "7aa38c095c9deefcd9948221e4b86e8d0a3934b70071279f11eb226e3f304b68",
+    "english_summary": "On October 23, Secretary of State Buckley Belanger highlighted the C$2 billion for home retrofits announced on October 8. The eight-year investment aims to support up to one million retrofits and lower household energy costs.",
+    "ticker_message": "Belanger highlights previously announced C$2 billion for home retrofits and lower energy costs."
+  },
+  {
+    "id": "98771b0ab3bf77699711",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://english.www.gov.cn/news/202611/14/content_WS6af86886c6d00ca5f9a0e474.html",
+    "source_evidence_fingerprint": "a66ef82fc7ebaa1e342cc416ba7f80ca3b781f4b77c2a8e2bc40ed9fb03879c6",
+    "english_summary": "China and the United States held the first meeting of their trade council in November. They agreed to establish it in May. At separate September consultations, they agreed to reciprocal tariff reductions covering about US$30 billion of each side’s goods.",
+    "evidence_quote": "China and the United States held the first meeting of the trade council",
+    "viewpoints": [
+      {
+        "speaker": "China’s Ministry of Commerce",
+        "summary": "The council will continue communication, address trade concerns and expand cooperation, supporting a constructive and stable bilateral relationship.",
+        "target": "China-U.S. economic and trade relations",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "help build a constructive China-U.S. relationship of strategic stability based on respect, fairness and reciprocity"
+      }
+    ]
+  },
+  {
+    "id": "999772c3744f788fe398",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/canadian-heritage/news/2026/11/secretary-of-state-van-koeverden-announces-strengthened-support-for-indigenous-sport-and-additional-funding-for-2028-north-american-indigenous-games.html",
+    "source_evidence_fingerprint": "d62c62e567dcddcaf7d29e9b58b55cb89390a6caf5c18d612acdb36558febcf7",
+    "english_summary": "Canada announced nearly C$14.5 million for Indigenous community sport in 2026–27, including C$3.05 million in additional funding. A separate C$1.3 million increase brings federal funding for the 2028 North American Indigenous Games to C$6.2 million."
+  },
+  {
+    "id": "9540702c2882ed5c0e78",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/border-services-agency/news/2026/10/the-cbsa-is-adjusting-hours-of-service-at-nine-land-ports-of-entry-in-british-columbia.html",
+    "source_evidence_fingerprint": "a22f5cf5b9bdef04131e0fbb2c2c0b132debcbf19f0f10293bc166e89b75d68b",
+    "topics": [],
+    "relevance": "not_related",
+    "short_rationale": "The operating-hour adjustments align nine British Columbia crossings with neighbouring U.S. ports after the time change and preserve existing emergency arrangements.",
+    "roles": [],
+    "viewpoints": [
+      {
+        "speaker": "Canada Border Services Agency",
+        "summary": "The agency says matching hours will help both countries coordinate immediate returns to the country a traveller arrived from.",
+        "target": "Operating hours at nine Canada–U.S. land ports of entry",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "alignment of service hours between Canada and the U.S. will be maintained year-round"
+      }
+    ],
+    "evidence_quote": "return immediately to the country they came from"
+  },
+  {
+    "id": "954dd816b426b85baa8a",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/treasury-board-secretariat/news/2026/10/government-of-canada-introduces-legislation-to-reduce-red-tape-and-support-economic-growth-and-competitiveness.html",
+    "source_evidence_fingerprint": "2461a7ace58026eb2b3cdf54089c83e42038b0e5775b84a9746674d77e0c9b92",
+    "english_summary": "Canada introduced a bill to reduce red tape across 31 pieces of legislation and their corresponding regulations, administered by 11 federal departments and agencies."
+  },
+  {
+    "id": "95a21b9827c62134bd5a",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/11/building-a-stronger-canada-through-a-well-managed-predictable-immigration-system.html",
+    "source_evidence_fingerprint": "ef45004f0b4d26e8cc7a9baf56d763021afb3ccaf212881b852f3b50a95bdf22",
+    "english_summary": "Canada’s 2027–2029 plan targets 370,000 new temporary resident arrivals and 380,000 permanent admissions annually. Permanent admissions include people already in Canada. A separate measure would grant permanent residence to up to 200,000 people already in the country, including workers and people on humanitarian pathways.",
+    "evidence_quote": "keep permanent resident admissions at less than 1% of Canada's total population"
+  },
+  {
+    "id": "9750d6b519cebd65e029",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/economic-development-southern-ontario/news/2026/10/government-of-canada-expands-support-for-artificial-intelligence-adoption-and-commercialization-in-southern-ontario.html",
+    "source_evidence_fingerprint": "998b04ca104aed4776df32a9a76bfe3b1816a072aa605861554f9a91f90478fa",
+    "english_summary": "Canada is adding C$500 million over five years to its Regional Artificial Intelligence Initiative, bringing national funding to C$700 million. In southern Ontario, FedDev Ontario is contributing over C$1 million toward a project using AI to interpret lung ultrasound.",
+    "evidence_quote": "help businesses and organizations adopt and integrate AI technologies responsibly"
+  },
+  {
+    "id": "928a81ddd411553c9ab8",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/correctional-service/news/2026/11/recapture-of-inmate-from-saskatchewan-penitentiary--minimum-security-unit.html",
+    "source_evidence_fingerprint": "88f50009ce40b9d6c031c4168e5603dfa5c2b1e0cf675452acc575ae0a8f1cbe",
+    "topics": [],
+    "relevance": "not_related",
+    "short_rationale": "The release reports the police recapture of an individual who escaped from a minimum-security unit.",
+    "roles": [],
+    "evidence_quote": "unlawfully at large from the minimum security unit of Saskatchewan Penitentiary",
+    "viewpoints": [
+      {
+        "speaker": "Correctional Service Canada",
+        "summary": "Reports the inmate’s apprehension and says safety and security of correctional institutions, staff, and the public are its highest priority.",
+        "target": "Public safety and correctional institutions",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "remains the highest priority of the Correctional Service of Canada"
+      }
+    ]
+  },
+  {
+    "id": "931f8bd89f42b57d4654",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/correctional-service/news/2026/10/seizure-of-contraband-and-unauthorized-items-at-cowansville-institution0.html",
+    "source_evidence_fingerprint": "741c56cb0986081a2d79c4b74ad29318ea2e6b7487024239bd65583a776c3e5d",
+    "topics": [
+      "terrorism_organised_crime"
+    ],
+    "relevance": "related",
+    "short_rationale": "Correctional officers seized contraband and a weapon at Cowansville Institution and referred the incident to police.",
+    "evidence_quote": "heightening measures to prevent contraband from entering its institutions",
+    "roles": [
+      {
+        "entity": "Correctional Service Canada",
+        "entity_code": "CAN",
+        "role": "readiness",
+        "evidence_quote": "heightening measures to prevent contraband from entering its institutions",
+        "rationale": "The agency reports security measures to prevent drugs and other contraband from entering federal institutions."
+      }
+    ],
+    "viewpoints": [
+      {
+        "speaker": "Correctional Service Canada",
+        "summary": "Contraband, including drugs and a stabbing weapon, was seized; CSC is strengthening prevention and security measures to protect people in its institutions.",
+        "target": "Contraband and security risks within federal correctional institutions",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "help ensure a safe and secure environment for everyone"
+      }
+    ]
+  },
+  {
+    "id": "92c654c760815d88f0a0",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/public-services-procurement/news/2026/11/the-honourable-jenna-sudds-highlights-government-of-canadas-investments-from-budget-2026-masters-of-our-destiny.html",
+    "source_evidence_fingerprint": "ece09e95c06a29d76cef7af167ac5bbf8cd3daf08d585099c24b5af3459c6a92",
+    "relevance": "related",
+    "topics": [
+      "energy",
+      "critical_infrastructure"
+    ],
+    "short_rationale": "The budget proposes electricity-grid modernization to double capacity by 2050."
+  },
+  {
+    "id": "94ff34f2f45ab9bcd36a",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://english.www.gov.cn/news/202610/20/content_WS6ad76d74c6d00ca5f9a0dda0.html",
+    "source_evidence_fingerprint": "faa09a50edc3e43f48303e67c4baf3bb6b69ea8803be3dbd4bc743a46afae1ac",
+    "relevance": "related",
+    "topics": [
+      "critical_infrastructure"
+    ],
+    "english_summary": "China launched the centrally administered China National Data Group in Xiong’an. Ding Xuexiang called on it to connect data infrastructure, develop core technologies and improve national data services.",
+    "short_rationale": "The central government assigns the company a national mandate for data resources, infrastructure connectivity and core technologies.",
+    "evidence_quote": "improve data-related services, accelerate the development of data infrastructure",
+    "viewpoints": [
+      {
+        "speaker": "Ding Xuexiang",
+        "summary": "He said the new state-owned data enterprise would advance data services and infrastructure, key technology development, and China's digital development and competitiveness.",
+        "target": "China National Data Group and China's data sector",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "improve data-related services, accelerate the development of data infrastructure"
+      }
+    ]
+  },
+  {
+    "id": "935413d83270d06ac93e",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/11/samuel-de-champlain-bridge-special-illumination-for-national-child-day.html",
+    "source_evidence_fingerprint": "c7a03bdf867ac3f3246aeff22aa90b8d175f4eaf1f80f75b16b0ea0c02f4a4e2",
+    "english_summary": "The Samuel De Champlain Bridge will be lit blue and white for National Child Day from sunset on November 20 until 1 a.m. the following morning.",
+    "evidence_quote": "the Samuel De Champlain Bridge will be lit up in blue and white from sunset to 1:00 a.m.",
+    "viewpoints": [
+      {
+        "speaker": "Housing, Infrastructure and Communities Canada",
+        "summary": "The Samuel De Champlain Bridge will be illuminated in blue and white for National Child Day.",
+        "target": "Bridge lighting for National Child Day",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "the Samuel De Champlain Bridge will be lit up in blue and white from sunset to 1:00 a.m."
+      }
+    ]
+  },
+  {
+    "id": "94007cefab9948921521",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/global-affairs/news/2026/11/minister-sidhu-announces-extension-of-favourable-market-access-for-canadian-canola-meal-peas-lobsters-and-crab-through-2028.html",
+    "source_evidence_fingerprint": "9b0fb3f3509293a2ea756de6e72129dc29187f30c07146ea5078ac70ea68568e",
+    "english_summary": "Canada and China agreed to maintain favourable market access for Canadian canola meal, peas, lobsters and crab through 2028. Canada also extended tariff remission for certain Chinese steel and aluminum products that are not manufactured in Canada.",
+    "viewpoints": [
+      {
+        "speaker": "Global Affairs Canada",
+        "summary": "Canada and China extended favourable market access for selected Canadian agricultural and seafood products, supporting trade diversification and economic resilience.",
+        "target": "Canada-China trade and market access",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "This extension will give Canadian farmers, seafood harvesters and exporters greater certainty and predictability"
+      }
+    ]
+  },
+  {
+    "id": "9138bdf2ebc1d9908d43",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://english.www.gov.cn/news/202610/18/content_WS6ad3f2a0c6d00ca5f9a0dc05.html",
+    "source_evidence_fingerprint": "bb70bc3754618346421d44b3257e0bbf257a68daae34ecb04aaf36c4ae3929f5",
+    "evidence_quote": "China stands ready to strengthen the alignment of development strategies with Uzbekistan",
+    "viewpoints": [
+      {
+        "speaker": "Chinese Premier Li Qiang",
+        "summary": "China is ready to deepen bilateral cooperation across energy, resources, infrastructure, agriculture, AI and other areas.",
+        "target": "Uzbekistan",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "China stands ready to strengthen the alignment of development strategies with Uzbekistan"
+      },
+      {
+        "speaker": "Uzbek Prime Minister Abdulla Aripov",
+        "summary": "Uzbekistan is willing to advance railway and other bilateral projects and expand cooperation in trade, energy, minerals, technology and other fields.",
+        "target": "China",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "fully promote the construction of the China-Kyrgyzstan-Uzbekistan railway"
+      }
+    ]
+  },
+  {
+    "id": "918cb590b1d460cf506d",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/department-justice/news/2026/10/canada-moves-to-allow-advance-requests-for-maid-with-rigorous-safeguards.html",
+    "source_evidence_fingerprint": "1bea568a88a3e0e951b8ed4c1f3ea15ff561ca671a3a2818eee6a3d44374d436",
+    "evidence_quote": "introduced the MAID Safeguards Act"
+  },
+  {
+    "id": "92a397024205b6164af0",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://english.www.gov.cn/news/202611/06/content_WS6aed5991c6d00ca5f9a0e228.html",
+    "source_evidence_fingerprint": "031f5c5e767c467b498bd3a28d6a77de76ff09d18282034f43c185b59e060941",
+    "evidence_quote": "the Australian students can continue to actively contribute to the cause of friendship between the two countries",
+    "viewpoints": [
+      {
+        "speaker": "Chinese President Xi Jinping",
+        "summary": "Encouraged Australian students to promote China-Australia friendship and cooperation and pass that friendship to future generations.",
+        "target": "China-Australia relations",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "the Australian students can continue to actively contribute to the cause of friendship between the two countries"
+      }
+    ]
+  },
+  {
+    "id": "9376103054b28d08a51c",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/border-services-agency/news/2026/10/the-cbsa-provides-an-update-on-its-new-assessment-and-revenue-management-system.html",
+    "source_evidence_fingerprint": "ba09b4a1511d3231bce44bec7d3543bedcc4625d7a18e1405efde6e6dbd23af4",
+    "evidence_quote": "CARM has modernized the assessment, collection, and management of duties and taxes on commercial goods"
+  },
+  {
+    "id": "94431a023f233abad0b9",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/department-finance/news/2026/11/ryan-turnbull-highlights-budget-2026-measures-to-make-life-more-affordable-for-canadians.html",
+    "source_evidence_fingerprint": "558e73fd1a06feefba37317674f36c5df4cbf3a6da0193cb189e643cfd9e9bd2",
+    "evidence_quote": "the lasting solutions needed to bring down costs over the long term"
+  },
+  {
+    "id": "94c924bb63b2446c31fa",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/border-services-agency/news/2026/10/cbsa-seizure-of-127-kg-of-cocaine-at-ambassador-bridge-results-in-rcmp-charges.html",
+    "source_evidence_fingerprint": "ed65f0118167574e767a322579f100dcc069216b99480a52380dabf0c87d9934",
+    "evidence_quote": "officers at the Ambassador Bridge port of entry seized 127 kg of suspected cocaine"
+  },
+  {
+    "id": "951b098730d9d68a1792",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://english.www.gov.cn/news/202611/16/content_WS6afa709fc6d00ca5f9a0e4ba.html",
+    "source_evidence_fingerprint": "16d13ec79f1170e8aa1706ae78d98e6147a5e255c3f2fa10c3a6451fa20829e1",
+    "evidence_quote": "carry forward its patriotic traditions and distinctive educational features",
+    "viewpoints": [
+      {
+        "speaker": "Xi Jinping",
+        "summary": "Xi congratulated Jinan University and urged it to preserve its traditions, educate young talent, promote Chinese culture and friendly exchanges, and contribute to uniting overseas Chinese and modernization.",
+        "target": "Jinan University",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "carry forward and promote Chinese culture and advance friendly exchanges between China and the world"
+      }
+    ]
+  },
+  {
+    "id": "9527b223b734693c683c",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/border-services-agency/news/2026/10/the-cbsa-is-adjusting-hours-of-service-at-13-land-ports-of-entry-in-manitoba.html",
+    "source_evidence_fingerprint": "809320fd18f4ed1ebac6a26e47cc2ba75c44d4258e39ca45e943826d16208d6c",
+    "evidence_quote": "adjust its opening and closing times at 13 land ports of entry in Manitoba"
+  },
+  {
+    "id": "952a009135345ef09eff",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://english.www.gov.cn/news/202610/30/content_WS6ae4aa49c6d00ca5f9a0dfcf.html",
+    "source_evidence_fingerprint": "da4bfd72162cc3fd803d43cdde5f5628e4c62969d0b04c9aad3da907688f5f6b",
+    "viewpoints": [
+      {
+        "speaker": "CPC Central Committee plenum",
+        "summary": "Calls for continued anti-corruption action, stronger oversight of power and rigorous Party governance.",
+        "target": "Corruption and the conduct of Party officials",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "The plenum made systematic plans for persevering with full and rigorous Party self-governance."
+      },
+      {
+        "speaker": "Zhang Fuhai",
+        "summary": "Says corruption remains a serious challenge and vows anti-graft authorities will pursue the campaign to the end.",
+        "target": "Corruption",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "The anti-graft fight remains a grave and complex challenge"
+      },
+      {
+        "speaker": "Huang Jianfa",
+        "summary": "Says strict discipline is intended to guide officials and prevent corruption while enabling them to take initiative.",
+        "target": "Party discipline and officials’ conduct",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "it seeks to set clear direction, enforce rules, promote sound conduct and guard against corruption"
+      },
+      {
+        "speaker": "Liu Haixing",
+        "summary": "Presents the CPC’s Party-building experience as valuable to political parties and progressive forces around the world.",
+        "target": "CPC Party-building experience",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Many political parties are turning their eyes to us in the hope of finding paths and solutions for reference."
+      },
+      {
+        "speaker": "Zhong Baijun",
+        "summary": "Supports checking grassroots power and rooting out petty corruption to earn public trust through clean governance.",
+        "target": "Grassroots corruption and governance",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "power at the micro level must be kept in check"
+      }
+    ]
+  },
+  {
+    "id": "954d9e49b0c2ac1e5cb1",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/indigenous-services-canada/news/2026/11/pirutsiagutiit-national-framework.html",
+    "source_evidence_fingerprint": "7f73bc2f3ad5175bb2296b5881a3ac1abd8aab4a272873933300ef22ab4ad15c",
+    "evidence_quote": "a new Inuit-led program that will help Inuit children access the health, social and educational products, services and supports they need",
+    "viewpoints": [
+      {
+        "speaker": "Indigenous Services Canada",
+        "summary": "The backgrounder describes a transition to an Inuit-led program for Inuit children, with shared governance, regional implementation and proposed multi-year funding.",
+        "target": "The Pirutsiagutiit program and its transition from the interim Inuit Child First Initiative",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "a new Inuit-led program that will help Inuit children access the health, social and educational products, services and supports they need"
+      }
+    ]
+  },
+  {
+    "id": "971cd33cfaf7e3a10585",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/agriculture-agri-food/news/2026/10/government-of-canada-to-implement-a-transition-year-before-full-seed-increase-unit-transfer-to-saskatoon-research-and-development-centre.html",
+    "source_evidence_fingerprint": "464d5983b2b60a7519d80fd851ec427fc745f9855f2a99d620333093dbe68aae",
+    "evidence_quote": "AAFC will fully transition its SIU to Saskatoon in 2028"
+  },
+  {
+    "id": "974d2bac45112934a0a1",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/global-affairs/news/2026/10/minister-leblanc-chairs-meeting-of-advisory-committee-on-canada-us-economic-relations-to-discuss-current-trade-situation-and-opportunities.html",
+    "source_evidence_fingerprint": "26eb4d0ca90f878f5e9959eeeef65b4a397272964202ebf5fec95662d17d8f04",
+    "evidence_quote": "support measures to strengthen the resilience and competitiveness of Canadian businesses",
+    "viewpoints": [
+      {
+        "speaker": "Canadian government officials",
+        "summary": "Officials discussed support measures to strengthen Canadian business resilience and efforts to address U.S. trade measures affecting Canadian workers and businesses.",
+        "target": "Canada’s response to U.S. tariffs and their economic effects",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "ongoing work to address unjustified trade measures affecting Canadian workers and businesses"
+      },
+      {
+        "speaker": "Advisory Committee members",
+        "summary": "Members discussed the effects of U.S. tariffs on their regions, businesses or sectors and shared views on Canada’s response.",
+        "target": "The effects of U.S. tariffs and Canada’s response",
+        "speaker_sentiment": "mixed",
+        "evidence_quote": "the ongoing impact of U.S. tariffs on their regions, businesses or sectors"
+      }
+    ]
+  },
+  {
+    "id": "976011068512b2a3970d",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/global-affairs/news/2026/11/secretary-of-state-sarai-announces-government-of-canadas-appointment-of-new-chairperson-of-board-of-international-development-research-centre.html",
+    "source_evidence_fingerprint": "cc7455fe9f70b1c2af44a9b1535870f2023eb32c2d6fad5bab0f89ff126edc3e",
+    "viewpoints": [
+      {
+        "speaker": "Randeep Sarai, Secretary of State (International Development)",
+        "summary": "Welcomes Bob Rae’s appointment, saying his experience and commitment to multilateral cooperation will support the IDRC’s research mission.",
+        "target": "Bob Rae and the IDRC",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "His commitment to multilateral cooperation and his understanding of the issues facing communities around the world will be tremendous assets to the centre"
+      },
+      {
+        "speaker": "Julie Delahanty, President, IDRC",
+        "summary": "Welcomes Rae’s leadership and experience as valuable to IDRC research, innovation and partnerships.",
+        "target": "Bob Rae and the IDRC’s work",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "His leadership, international experience and commitment to evidence-based policy making"
+      }
+    ]
+  },
+  {
+    "id": "1dfc4e8ae2d88cb7be2c",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.whitehouse.gov/releases/2026/11/president-trump-was-right-tariffs-and-tax-cuts-are-reshoring-manufacturing-creating-jobs/",
+    "source_evidence_fingerprint": "4f6df442d1f4e02691d3c92ece917077e464de3da3df7d29f20f4bba51808c95",
+    "evidence_quote": "165,000 jobs were added in October",
+    "viewpoints": [
+      {
+        "speaker": "The White House",
+        "summary": "The White House presents tariffs and tax cuts as driving manufacturing growth, reshoring, job creation and economic gains.",
+        "target": "The effects of the administration’s tariffs and tax cuts on manufacturing and employment",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Tariffs and tax cuts are bringing production home, strengthening supply chains"
+      }
+    ]
+  },
+  {
+    "id": "9910702f8ddefe572cc6",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/treasury-board-secretariat/news/2026/11/parliamentary-secretary-osborne-to-highlight-federal-budget-2026-investments-in-community-recreational-facilities-and-ice-rinks.html",
+    "source_evidence_fingerprint": "69af06630ad6d59bf66dc9ac9be394cfc8c7d4a7c737d7a2d32d6bc176fa27ba",
+    "viewpoints": [
+      {
+        "speaker": "Treasury Board of Canada Secretariat",
+        "summary": "The media advisory announces an event where Tom Osborne will highlight federal Budget 2026 investments in community recreational facilities and ice rinks, alongside affordability and economic messaging.",
+        "target": "A scheduled event highlighting federal budget investments in recreation facilities and ice rinks",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "will hold an event at Irishtown-Summerside Townhall to highlight federal budget investments"
+      }
+    ]
+  },
+  {
+    "id": "99e8b23d9338f6269030",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://english.www.gov.cn/archive/statistics/202610/17/content_WS6ad2de54c6d00ca5f9a0dbd8.html",
+    "source_evidence_fingerprint": "b6a2d5f68d57b112d697f79e203e65899125550cd8581a089e048f565ee0a63f",
+    "evidence_quote": "the total scale of the outdoor sports industry reaching approximately 3.17 trillion yuan",
+    "viewpoints": [
+      {
+        "speaker": "China Outdoor Sports Industry Development Report (2025–2026)",
+        "summary": "The report presents figures on outdoor sports participation, industry scale, and consumer spending.",
+        "target": "China's outdoor sports sector",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "outdoor sports are gaining popularity in third- and fourth-tier cities"
+      }
+    ]
   }
 ]

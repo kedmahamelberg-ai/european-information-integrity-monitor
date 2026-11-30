@@ -16,6 +16,29 @@ def atom(entries):
 
 
 class BenchmarkCollectorTest(unittest.TestCase):
+    def test_agreeing_publication_metadata_takes_precedence_over_speech_date(self):
+        markup = (b'<meta name="dcterms.issued" content="2026-11-13">'
+                  b'<script type="application/ld+json">{"@type":"NewsArticle",'
+                  b'"datePublished":"2026-11-13T09:00:20"}</script>'
+                  b'<div class="news-release-container"><p>November 12, 2026</p>'
+                  b'<p>' + b'x' * 90 + b'</p></div>')
+        with patch.object(collector, 'fetch', return_value=(None, markup)):
+            info = collector.canada_news_metadata('source')
+        self.assertEqual(info["day"], dt.date(2026, 11, 13))
+
+    def test_full_text_attachment_notice_with_other_wording_is_never_article_copy(self):
+        record = {"country_code": "CN", "title": "Full text: Keynote address",
+                  "url": "https://english.www.gov.cn/news/202610/15/content_WSabc.html"}
+        page = (b'<div class="Artical_Content">The following download contains the entire keynote address. '
+                b'<a href="//english.www.gov.cn/atts/stream/files/abc">Download the full text of the address.</a></div>')
+        with patch.object(collector, "fetch", side_effect=[(None, page), (None, b"invalid Word document")]):
+            with self.assertRaisesRegex(RuntimeError, "unsupported Word format"):
+                collector.article_text(record)
+
+    def test_legacy_canadian_records_use_the_original_language_from_the_url(self):
+        self.assertTrue(collector.is_english_government_source({"country_code": "CA", "url": "https://www.canada.ca/en/news.html"}))
+        self.assertFalse(collector.is_english_government_source({"country_code": "CA", "url": "https://www.canada.ca/fr/nouvelles.html"}))
+
     def test_canadian_page_heading_survives_cache_hits(self):
         markup = (b'<meta name="dcterms.issued" content="2026-10-29">'
                   b'<h1>Infrastructure <em>Announcement</em> in Winnipeg</h1>'

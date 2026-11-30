@@ -35,8 +35,9 @@ class SourceAuditTests(unittest.TestCase):
             self.assertIn("viewpoints[0]", issue["explanation"])
         with patch.object(audit, "article_text", return_value=source), patch.object(
                 audit, "audit_model", side_effect=json.JSONDecodeError("Extra data", "{}", 1)):
-            with self.assertRaises(audit.AuditEvaluationError):
+            with self.assertRaises(audit.AuditEvaluationError) as failure:
                 audit_one(item)
+            self.assertEqual(failure.exception.confirmed_issues, [issue])
 
     def test_complete_long_resolution_reaches_the_auditor(self):
         item = dict(self.item, country_code="CN", source_text_chars=97802)
