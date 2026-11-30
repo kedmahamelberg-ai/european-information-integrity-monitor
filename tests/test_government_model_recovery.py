@@ -25,6 +25,26 @@ class GovernmentModelRecoveryTests(unittest.TestCase):
     def response(self, value):
         return io.BytesIO(json.dumps(value).encode())
 
+    def test_unreviewed_ai_topic_does_not_qualify_for_public_import(self):
+        item = {"id": "test-item"}
+        labels = {"relevance": "related", "topics": ["economic_financial_security", "artificial_intelligence"],
+                  "roles": ["policy_maker"], "ticker_message": "Economy update"}
+        collector.hold_unreviewed_ai_topic(item, labels)
+        self.assertEqual(item["topics"], ["economic_financial_security"])
+        self.assertEqual(item["proposed_topics"], labels["topics"])
+        self.assertEqual(item["classification_status"], "needs_review")
+        self.assertEqual(item["primary_narrative"], "economic_financial_security")
+        self.assertNotIn("artificial_intelligence", item["topics"])
+
+    def test_ai_only_unreviewed_label_becomes_unclear(self):
+        item = {"id": "test-item"}
+        collector.hold_unreviewed_ai_topic(item, {"relevance": "related",
+            "topics": ["artificial_intelligence"], "roles": ["policy_maker"]})
+        self.assertEqual(item["topics"], [])
+        self.assertEqual(item["relevance"], "unclear")
+        self.assertFalse(item["related"])
+        self.assertEqual(item["roles"], [])
+
     def test_truncated_but_parseable_json_is_rejected(self):
         response = {"status": "incomplete", "incomplete_details": {"reason": "max_output_tokens"},
                     "output_text": json.dumps(translation("Only the beginning"))}
