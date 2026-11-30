@@ -5318,5 +5318,35 @@
       }
     ],
     "source_evidence_fingerprint_after": "cf9e6c5f339124c325c4268d7930e14d7457997ec4859cb6b61c8eefb5feb090"
+  },
+  {
+    "id": "e3109bad73267f771f4f",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/11/30/kwart-miljard-steun-voor-innovatieve-bedrijven",
+    "source_evidence_fingerprint": "3a6c261c5faa043ad8d9701ee635bca827b8020ae2144e3df3e3e81e66067b9d",
+    "resolves_classification_error": "ai_topic_without_explicit_published_connection",
+    "relevance": "related",
+    "topics": [
+      "economic_financial_security",
+      "energy"
+    ],
+    "short_rationale": "The release announces €250 million in scale-up finance and names AI once as one of several possible deep-tech fields. It describes no specific AI project, use or outcome; the AI mention is incidental.",
+    "ticker_message": "The Netherlands announces €250 million in finance for innovative companies from 2027.",
+    "evidence_quote": "deep tech (zoals kunstmatige intelligentie, microchips of biotechnologie)"
+  },
+  {
+    "id": "3900cc5869efd3f37747",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://english.www.gov.cn/news/202611/30/content_WS6b0d2fbfc6d00ca5f9a0ea8e.html",
+    "source_evidence_fingerprint": "d6311b465f47fc836e51eed7cb6c20fc06a77f7e2f4c6403140aef54d4dfee70",
+    "resolves_classification_error": "ai_topic_without_explicit_published_connection",
+    "relevance": "related",
+    "topics": [
+      "cyber",
+      "political_institutions"
+    ],
+    "short_rationale": "The report previews Xi's broad cyberspace-governance article. AI and big data appear together once as examples of emerging technologies; it gives no specific AI measure or result.",
+    "ticker_message": "Xi calls for coordinated cyberspace governance, legal oversight and cybersecurity safeguards.",
+    "evidence_quote": "It urges support for the development of new technologies such as artificial intelligence and big data"
   }
 ]
