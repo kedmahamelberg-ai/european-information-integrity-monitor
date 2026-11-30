@@ -104,6 +104,23 @@ def ai_topic_has_explicit_copy(labels, summary):
             bool(AI_PUBLIC_COPY.search(str(labels.get("ticker_message") or ""))))
 
 
+def hold_unreviewed_ai_topic(item, labels):
+    """Keep the model proposal for review without publishing an AI topic."""
+    item.update(labels)
+    item["proposed_topics"] = list(labels.get("topics") or [])
+    remaining = [topic for topic in item["proposed_topics"] if topic != "artificial_intelligence"]
+    item["topics"] = remaining
+    item["related"] = bool(remaining)
+    item["relevance"] = "related" if remaining else "unclear"
+    item["primary_narrative"] = remaining[0] if remaining else "none_unclear"
+    item["secondary_narratives"] = remaining[1:]
+    if not remaining:
+        item["roles"] = []
+    item["classification_status"] = "needs_review"
+    item["classification_error"] = "ai_topic_without_explicit_published_connection"
+
+
+
 def classifier_reports_missing_source(labels):
     """Hold an unusable-source answer instead of publishing model diagnostics."""
     if labels.get("relevance") != "unclear" or float(labels.get("confidence", 1)) > 0.1:
@@ -3525,9 +3542,7 @@ def main():
             if not ai_topic_has_explicit_copy(labels, item.get("english_summary")):
                 # A second model decision would obscure the source of this
                 # mismatch. Retain the first labels for source review instead.
-                item.update(labels)
-                item["classification_status"] = "needs_review"
-                item["classification_error"] = "ai_topic_without_explicit_published_connection"
+                hold_unreviewed_ai_topic(item, labels)
                 item["source_text_chars"] = len(text)
                 item["translated_text_chars"] = len(item["english_translation"])
                 item["translation_complete"] = True
@@ -3569,7 +3584,7 @@ def main():
         "interpretation":"A single runner cannot prove a site is offline or that collection is blocked. Compare the exact section URL from an independent network before assigning a cause."
     },ensure_ascii=False,indent=2)+"\n")
     REVIEW_QUEUE.parent.mkdir(exist_ok=True)
-    REVIEW_QUEUE.write_text(json.dumps({"instructions":"Review every calibration_item before calibration is complete, every needs_review or source_incomplete item, and thereafter the 3% routine sample. Return corrections as a JSON array with id, relevance, topics, roles and viewpoints where changed. Corrections calibrate later batches.","items":[{k:v for k,v in item.items() if k in {"id","country","country_code","url","title","published_at","english_summary","relevance","topics","evidence_status","evidence_quote","roles","viewpoint_structure","viewpoints","ticker_message","short_rationale","calibration_item","review_sample","classification_status","classification_error","withhold_reason"}} for item in out["items"] if (item.get("calibration_item") and not item.get("human_reviewed")) or item.get("classification_status") in {"needs_review","source_incomplete"} or (item.get("classification_status")=="provisional" and item.get("review_sample") and not item.get("human_reviewed"))]},ensure_ascii=False,indent=2)+"\n")
+    REVIEW_QUEUE.write_text(json.dumps({"instructions":"Review every calibration_item before calibration is complete, every needs_review or source_incomplete item, and thereafter the 3% routine sample. Return corrections as a JSON array with id, relevance, topics, roles and viewpoints where changed. Corrections calibrate later batches.","items":[{k:v for k,v in item.items() if k in {"id","country","country_code","url","title","published_at","english_summary","relevance","topics","evidence_status","evidence_quote","roles","viewpoint_structure","viewpoints","ticker_message","short_rationale","calibration_item","review_sample","classification_status","classification_error","withhold_reason","proposed_topics"}} for item in out["items"] if (item.get("calibration_item") and not item.get("human_reviewed")) or item.get("classification_status") in {"needs_review","source_incomplete"} or (item.get("classification_status")=="provisional" and item.get("review_sample") and not item.get("human_reviewed"))]},ensure_ascii=False,indent=2)+"\n")
     ok=sum(x["status"]=="discovered" for x in sources_status)
     print(json.dumps({"window_start":out["window_start"],"window_end":out["window_end"],"sources_ok":ok,"sources_unavailable":sum(x["status"]!="discovered" for x in sources_status),"batch_items":len(candidates),"classified_this_run":sum(x.get("classification_status")=="provisional" for x in candidates[:cap]),"stored_items":len(existing),"awaiting_calibration":sum(x.get("classification_status")=="awaiting_calibration" for x in out["items"]),"pending_classification":sum(x.get("classification_status")=="pending_classification" for x in out["items"]),"calibration_review_items":sum(bool(x.get("calibration_item") and not x.get("human_reviewed")) for x in out["items"]),"routine_review_items":sum(bool(x.get("review_sample") is True and not x.get("human_reviewed")) for x in out["items"]),"needs_review":sum(x.get("classification_status")=="needs_review" for x in out["items"])}))
     if request_rejections and not successful_classifications:
