@@ -5,6 +5,14 @@ Vocabulary helps find and describe candidates; it never assigns a topic.
 import re
 
 TOPIC_CONTRACT_VERSION = "government-topics-1"
+AI_COPY_GUIDANCE = (
+    "When the source substantively discusses AI in a security or governance policy, use, risk, "
+    "investment, research or cooperation, retain that AI connection explicitly in the English "
+    "summary or ticker you are writing: name the technology and its actual role. This also applies "
+    "when the source covers other topics. Do not turn an incidental AI ministry name, agenda or "
+    "sector list into an AI claim. Preserve whether it is a proposal, policy call or implemented "
+    "measure. In a combined summary retain substantive AI context already present in the inputs."
+)
 AI_TERMS = re.compile(
     r"(?<!\w)(?-i:AI|AGI|[Gg]en[Aa][Ii]|[Gg]en[ -]AI)(?!\w)|"
     r"\b(?:artificial(?: general| super)? intelligence|generative (?:artificial intelligence|AI)|"
