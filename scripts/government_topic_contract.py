@@ -25,11 +25,16 @@ TOPIC_GUIDANCE = (
     "Evaluate EVERY supplied topic independently against the COMPLETE source, including secondary topics, "
     "checking false positives AND false negatives. A primary topic must not suppress another directly "
     "evidenced topic. Preserve the existing security-relevance threshold and topic meanings. "
+    "Reconcile the final rationale with topics and topic_checks: never select a topic while saying "
+    "that same topic is not selected or supported. "
     "An explicit policy position, proposal, or call for safeguards can qualify; it need not already "
     "be implemented, funded, quantified, or produce a result. Describe its actual status accurately. "
     "A substantive source passage can suffice even if a term occurs only once. Mention frequency is "
     "not the test. A ministry name, routine education, passing agenda or sector list, or generic "
     "economic benefit alone still does not establish a security narrative or topic. "
+    "A substantive position on states deciding who may reside in their territory and duties toward "
+    "people fleeing war can support migration_displacement without a newly implemented enforcement "
+    "measure. Routine diplomatic attendance or a one-word migration agenda entry alone cannot. "
     "For artificial_intelligence recognise AI, generative AI, GenAI, generative artificial intelligence, "
     "AGI/artificial general intelligence, ASI/artificial superintelligence and super intelligence or "
     "superintelligence, plus equivalent terminology in the original language. SAI, ASI and SI are "
@@ -70,6 +75,13 @@ def validate_topic_checks(labels, topics, source):
         raise ValueError("topic_checks_disagree_with_topics")
     if (labels.get("relevance") == "related") != bool(positive):
         raise ValueError("topic_checks_disagree_with_relevance")
+    rationale = str(labels.get("short_rationale") or "")
+    for code in chosen:
+        if re.search(r"(?<!\w)" + re.escape(code) +
+                     r"\s+(?:(?:is|was|should be|has been)\s+)?"
+                     r"(?:not\s+(?:selected|assigned|included)|excluded|omitted)\b",
+                     rationale, re.I):
+            raise ValueError("topic_checks_rationale_contradicts_topic")
     def normalized(value):
         return " ".join(value.translate(str.maketrans({"’": "'", "‘": "'", "“": '"', "”": '"', "–": "-", "—": "-"})).split())
     article = normalized(source)

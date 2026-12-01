@@ -68,6 +68,23 @@ class TopicContractTests(unittest.TestCase):
                                               topic_checks=dict.fromkeys(collector.TOPICS, ""))
         validate_topic_checks(labels, collector.TOPICS, "Routine cabinet appointments.")
 
+    def test_selected_topic_cannot_be_explicitly_rejected_by_its_rationale(self):
+        for code in collector.TOPICS:
+            labels=self.labels()
+            labels['topics']=[code]
+            labels['topic_checks']=dict.fromkeys(collector.TOPICS,'')
+            labels['topic_checks'][code]='AI misuse'
+            labels['short_rationale']=code+' is not selected.'
+            with self.subTest(topic=code),self.assertRaisesRegex(ValueError,'rationale_contradicts_topic'):
+                validate_topic_checks(labels,collector.TOPICS,self.source)
+
+    def test_rationale_contradiction_is_not_retried_with_identical_input(self):
+        labels=self.labels();labels['short_rationale']='water is not selected.'
+        with patch.dict(os.environ,OPENAI_API_KEY='test'),self.call_classifier(labels) as request:
+            with self.assertRaisesRegex(collector.TopicCoverageError,'rationale_contradicts_topic'):
+                collector.ask_openai(self.source)
+        self.assertEqual(request.call_count,1)
+
     def call_classifier(self, labels):
         response = io.BytesIO(json.dumps({"status": "completed", "output_text": json.dumps(labels)}).encode())
         return patch.object(collector.urllib.request, "urlopen", return_value=response)
