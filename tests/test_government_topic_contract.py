@@ -11,7 +11,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import collect_government_news as collector
 import audit_government_sources as audit
-from government_topic_contract import (AI_TERMS, TOPIC_GUIDANCE, has_explicit_ai_copy,
+from government_topic_contract import (AI_TERMS, AI_COPY_GUIDANCE, TOPIC_GUIDANCE, has_explicit_ai_copy,
                                        validate_topic_checks)
 from government_reviews import apply_confirmed_corrections
 
@@ -99,6 +99,17 @@ class TopicContractTests(unittest.TestCase):
             self.assertIn(topic, system)
         self.assertIn("passing agenda or sector list", system)
         self.assertIn("it need not already be implemented", system)
+
+    def test_summary_and_ticker_writers_are_told_to_retain_substantive_ai_context(self):
+        outputs = [(True, False, self.labels()),
+                   (False, False, {"english_translation": self.source, "short_english_summary": self.source}),
+                   (False, True, {"short_english_summary": self.source})]
+        for classification, summary_only, output in outputs:
+            with self.subTest(classification=classification, summary_only=summary_only):
+                with patch.dict(os.environ, OPENAI_API_KEY="test"), self.call_classifier(output) as request:
+                    collector.ask_openai(self.source, classification, summary_only=summary_only)
+                task = json.loads(request.call_args.args[0].data)["input"][0]["content"]
+                self.assertIn(AI_COPY_GUIDANCE, task)
 
     def test_china_policy_correction_is_bounded_and_preserves_signed_reviews(self):
         root = Path(__file__).resolve().parents[1]
