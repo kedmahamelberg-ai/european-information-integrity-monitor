@@ -5343,10 +5343,12 @@
     "relevance": "related",
     "topics": [
       "cyber",
-      "political_institutions"
+      "political_institutions",
+      "artificial_intelligence"
     ],
-    "short_rationale": "The report previews Xi's broad cyberspace-governance article. AI and big data appear together once as examples of emerging technologies; it gives no specific AI measure or result.",
-    "ticker_message": "Xi calls for coordinated cyberspace governance, legal oversight and cybersecurity safeguards.",
-    "evidence_quote": "It urges support for the development of new technologies such as artificial intelligence and big data"
+    "short_rationale": "The article calls for AI and big-data development and applications in cyberspace alongside safeguards against technology misuse and cyber/data-security risks. This is a substantive AI policy position within an explicit national-security narrative; a policy call need not report an implemented project or result.",
+    "ticker_message": "Xi's article urges AI applications in cyberspace alongside safeguards against misuse and cyber/data-security risks.",
+    "evidence_quote": "It urges support for the development of new technologies such as artificial intelligence and big data, and their applications in the cyberspace sector, while calling for stronger action against the abuse and misuse of technology and reinforced safeguards for cybersecurity and data security.",
+    "english_summary": "An upcoming Qiushi article by Xi Jinping calls for stronger cyberspace governance under Party leadership, support for AI and big-data applications in cyberspace, safeguards against technology misuse and cyber/data-security risks, and international cooperation against cybercrime."
   }
 ]

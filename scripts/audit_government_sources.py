@@ -9,9 +9,10 @@ from pathlib import Path
 import re
 import urllib.request
 
-from collect_government_news import (ClassText, article_text, ask_openai,
+from collect_government_news import (ClassText, HYBRID, article_text, ask_openai,
                                      canada_release_date, fetch, is_english_government_source, source_contains_quotes)
 from government_reviews import source_evidence_fingerprint
+from government_topic_contract import TOPIC_GUIDANCE
 from repair_government_full_speech import RECORD_ID, full_speech_text
 
 PUBLIC = "https://monitor.hamelberg-ai.com/government-data.json"
@@ -22,7 +23,7 @@ MODEL_FIELDS = ("title", "published_at", "published_date", "publication_precisio
                 "ticker_message", "relevance", "topics", "roles",
                 "viewpoints", "viewpoint_structure", "short_rationale", "evidence_quote")
 BENCHMARKS = {"CA", "CN", "US"}
-AUDIT_RULESET_VERSION = 3
+AUDIT_RULESET_VERSION = 4
 PUBLISHED_FIELDS = {"title", "published_at", "published_date", "country",
                     "english_summary", "ticker_message", "relevance", "topics", "roles",
                     "source_text_chars", "viewpoints", "viewpoint_structure",
@@ -173,6 +174,8 @@ def audit_model(source, item, *, official_title=None, official_date=None):
         "Use kind from source_extraction, date, issuer, location, translation, "
         "editorial, label. Do not suggest publishing corrections automatically."
     )
+    task += (" " + TOPIC_GUIDANCE + " Topic codes and meanings: " +
+             json.dumps(HYBRID["topic_labels"], ensure_ascii=False))
     schema = {
         "type": "object", "properties": {"issues": {
             "type": "array", "items": {"type": "object",
@@ -296,7 +299,7 @@ def select_batch(items, checked, attempted, limit, now, seen_ids=None):
         changed = ident in checked and checked[ident].get("fingerprint") != fingerprint
         newly_seen = ident not in seen_ids
         try:
-            recent = (dt.date.fromisoformat(str(item.get("published_at", ""))[:10])
+            recent = (dt.date.fromisoformat(item.get("published_date") or str(item.get("published_at", ""))[:10])
                       >= now.date() - dt.timedelta(days=3))
         except ValueError:
             recent = False
