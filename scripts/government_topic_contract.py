@@ -1,0 +1,69 @@
+"""One evidence contract for classification and independent government audits.
+
+Vocabulary helps find and describe candidates; it never assigns a topic.
+"""
+import re
+
+TOPIC_CONTRACT_VERSION = "government-topics-1"
+AI_TERMS = re.compile(
+    r"(?<!\w)(?-i:AI|AGI|[Gg]en[Aa][Ii]|[Gg]en[ -]AI)(?!\w)|"
+    r"\b(?:artificial(?: general| super)? intelligence|generative (?:artificial intelligence|AI)|"
+    r"intelligence artificielle|machine learning|large language models?|foundation models?|"
+    r"super[ -]?intelligence)\b", re.I)
+# Ambiguous acronyms must be expanded or established in the complete source.
+AMBIGUOUS_AI_ACRONYMS = re.compile(r"(?<!\w)(?:SAI|ASI|SI)(?!\w)")
+
+TOPIC_GUIDANCE = (
+    "Evaluate EVERY supplied topic independently against the COMPLETE source, including secondary topics, "
+    "checking false positives AND false negatives. A primary topic must not suppress another directly "
+    "evidenced topic. Preserve the existing security-relevance threshold and topic meanings. "
+    "An explicit policy position, proposal, or call for safeguards can qualify; it need not already "
+    "be implemented, funded, quantified, or produce a result. Describe its actual status accurately. "
+    "A substantive source passage can suffice even if a term occurs only once. Mention frequency is "
+    "not the test. A ministry name, routine education, passing agenda or sector list, or generic "
+    "economic benefit alone still does not establish a security narrative or topic. "
+    "For artificial_intelligence recognise AI, generative AI, GenAI, generative artificial intelligence, "
+    "AGI/artificial general intelligence, ASI/artificial superintelligence and super intelligence or "
+    "superintelligence, plus equivalent terminology in the original language. SAI, ASI and SI are "
+    "ambiguous: use an AI meaning only when the full source establishes it (SAI may instead mean "
+    "Supreme Audit Institution). AGI does not automatically mean superintelligence. Keep these within "
+    "the existing artificial_intelligence topic; do not add a new taxonomy label. Require AI's "
+    "substantive use, risk, policy position, investment, research or cooperation in the security "
+    "narrative, not a keyword match. For example, support for AI applications in cyberspace together "
+    "with safeguards against misuse and cyber/data-security risks is an AI policy position; an "
+    "unrelated industry list containing AI is insufficient."
+)
+
+
+def has_explicit_ai_copy(text, source=""):
+    """Accept clear terms; ambiguous acronyms need an explicit source expansion."""
+    text = str(text or "")
+    if AI_TERMS.search(text):
+        return True
+    for acronym in AMBIGUOUS_AI_ACRONYMS.findall(text):
+        # A nearby definition, not an unrelated AI mention elsewhere on a page.
+        expansion = r"(?:artificial superintelligence|super[ -]?intelligence)"
+        if re.search(expansion + r"\s*\(" + acronym + r"\)|\b" + acronym +
+                     r"\s*\(" + expansion + r"\)", str(source or ""), re.I):
+            return True
+    return False
+
+
+def validate_topic_checks(labels, topics, source):
+    """Reject omitted, contradictory or ungrounded per-topic decisions; never fill labels."""
+    checks = labels.get("topic_checks")
+    if not isinstance(checks, dict) or set(checks) != set(topics):
+        raise ValueError("topic_checks_incomplete")
+    if any(not isinstance(quote, str) for quote in checks.values()):
+        raise ValueError("topic_checks_invalid_evidence")
+    chosen = labels.get("topics")
+    positive = {code for code, quote in checks.items() if quote.strip()}
+    if not isinstance(chosen, list) or len(chosen) != len(set(chosen)) or positive != set(chosen):
+        raise ValueError("topic_checks_disagree_with_topics")
+    if (labels.get("relevance") == "related") != bool(positive):
+        raise ValueError("topic_checks_disagree_with_relevance")
+    def normalized(value):
+        return " ".join(value.translate(str.maketrans({"’": "'", "‘": "'", "“": '"', "”": '"', "–": "-", "—": "-"})).split())
+    article = normalized(source)
+    if any(normalized(checks[code]) not in article for code in positive):
+        raise ValueError("topic_checks_evidence_not_in_source")
