@@ -30,7 +30,7 @@ sys.path.insert(0,str(ROOT / "src"))
 from eiim.storage import Store
 from government_reviews import apply_confirmed_corrections
 from government_freshness import stamp_collection_cutoffs
-from government_topic_contract import (AI_TERMS, TOPIC_CONTRACT_VERSION, TOPIC_GUIDANCE,
+from government_topic_contract import (AI_TERMS, AI_COPY_GUIDANCE, TOPIC_CONTRACT_VERSION, TOPIC_GUIDANCE,
                                        has_explicit_ai_copy, validate_topic_checks)
 from government_coverage import (POLICY as COVERAGE_POLICY, discovery_window,
     index_records, match_record, register_aliases, coverage_row, reconcile_coverage_ids, validate_archive_window,
@@ -3130,6 +3130,7 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
              " Keep each amount with its named program, geography, and funding period. "
              "Distinguish national allocations from regional eligibility and separate funds from their components. "
              "Preserve official initiative names and distinguish commitments to dialogue from commitments to action.")
+    task += " " + AI_COPY_GUIDANCE
     if classification:
         task += (" " + TOPIC_GUIDANCE + " Return topic_checks for EVERY topic code: an exact continuous "
                  "source quotation evidencing its substantive security role if selected, otherwise an empty "
