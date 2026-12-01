@@ -29,6 +29,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT / "src"))
 from eiim.storage import Store
 from government_reviews import apply_confirmed_corrections
+from government_freshness import stamp_collection_cutoffs
+from government_topic_contract import (AI_TERMS, TOPIC_CONTRACT_VERSION, TOPIC_GUIDANCE,
+                                       has_explicit_ai_copy, validate_topic_checks)
 from government_coverage import (POLICY as COVERAGE_POLICY, discovery_window,
     index_records, match_record, register_aliases, coverage_row, reconcile_coverage_ids, validate_archive_window,
     publisher_identity)
@@ -88,20 +91,20 @@ SOURCE_TIMEZONES = {"AD": ANDORRA, "AM": YEREVAN, "AT": AMSTERDAM, "BA": ZoneInf
                     "GB": LONDON, "MD": CHISINAU, "NL": AMSTERDAM, "NO": OSLO, "RS": BELGRADE, "DE": BERLIN, "SE": AMSTERDAM, "DK": COPENHAGEN, "SI": LJUBLJANA, "SK": BRATISLAVA, "PL": WARSAW, "CZ": PRAGUE, "HU": BUDAPEST, "PT": LISBON, "MK": SKOPJE, "KZ": ALMATY, "LI": VADUZ, "RO": BUCHAREST, "MC": MONACO, "ME": PODGORICA, "LU": LUXEMBOURG, "AZ": BAKU, "XK": BELGRADE, "ES": MADRID, "TR": ISTANBUL, "UA": KYIV, "CH": ZURICH, "US": ZoneInfo("America/New_York"), "CA": ZoneInfo("America/Toronto"), "CN": ZoneInfo("Asia/Shanghai")}
 CLASSIFIER_PROMPT_VERSION = "government-hybrid-4"
 COLLECTOR_READY_CODES = {"AD","AM","AT","AZ","BA","BE","BG","BY","CA","CH","CN","CZ","DE","DK","EE","ES","GB","GE","GR","HR","HU","IS","IT","KZ","LI","LU","MC","MD","ME","MK","MT","NL","PL","PT","RS","SE","SI","SK","SM","TR","US","VA","XK"}
-AI_PRIORITY_TITLE = re.compile(r"(?<!\w)(?:artificial(?: general)? intelligence|intelligence artificielle|super[ -]?intelligen\w*)(?!\w)", re.I)
-AI_PRIORITY_ACRONYM = re.compile(r"(?<!\w)(?:AI|AGI)(?!\w)")
+AI_PRIORITY_TITLE = AI_TERMS
+AI_PRIORITY_ACRONYM = re.compile(r"(?<!\w)(?:AI|AGI|GenAI)(?!\w)")
 AI_BACKFILL_PRIORITY_IDS = set(json.loads((ROOT / "data/government_ai_backfill_priority.json").read_text())["ids"])
-AI_PUBLIC_COPY = re.compile(
-    r"(?<!\w)(?:AI|AGI)(?!\w)|\b(?:artificial intelligence|machine learning|"
-    r"large language model|foundation model|super[ -]?intelligence)\b", re.I)
+AI_PUBLIC_COPY = AI_TERMS
 
 
 def ai_topic_has_explicit_copy(labels, summary):
     """Hold AI-labelled output whose published text omits the AI connection."""
     if "artificial_intelligence" not in labels.get("topics", []):
         return True
-    return (bool(AI_PUBLIC_COPY.search(str(summary or ""))) and
-            bool(AI_PUBLIC_COPY.search(str(labels.get("ticker_message") or ""))))
+    # Published copy must name AI clearly; source-only ambiguous abbreviations
+    # cannot make an otherwise unexplained ticker meaningful to a reader.
+    return (has_explicit_ai_copy(summary) and
+            has_explicit_ai_copy(labels.get("ticker_message")))
 
 
 def hold_unreviewed_ai_topic(item, labels):
@@ -3077,6 +3080,10 @@ class ModelRequestError(ModelProcessingError):
     """One source was rejected by the model API; retain it for later review."""
 
 
+class TopicCoverageError(ModelOutputError):
+    """A complete model answer failed its per-topic evidence contract."""
+
+
 def is_english_government_source(item):
     return (item.get("country_code") in {"US", "CN"} or item.get("source_language") == "en"
             or (item.get("country_code") == "CA" and item.get("url", "").startswith("https://www.canada.ca/en/")))
@@ -3104,7 +3111,7 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
     if classification:
         role=obj({"entity":string,"entity_code":{"type":"string","enum":sorted(ROLE_ENTITY_CODES)},"role":{"type":"string","enum":HYBRID["roles"]},"evidence_quote":string,"rationale":string})
         viewpoint=obj({"speaker":string,"summary":string,"target":string,"speaker_sentiment":{"type":"string","enum":HYBRID["sentiment"]},"evidence_quote":string})
-        schema=obj({"relevance":{"type":"string","enum":HYBRID["relevance"]},"topics":{"type":"array","items":topic},"evidence_status":{"type":"string","enum":HYBRID["evidence_status"]},"evidence_quote":string,"roles":{"type":"array","items":role},"viewpoint_structure":{"type":"string","enum":HYBRID["viewpoint_structure"]},"viewpoints":{"type":"array","items":viewpoint},"confidence":{"type":"number"},"short_rationale":string,"ticker_message":string})
+        schema=obj({"relevance":{"type":"string","enum":HYBRID["relevance"]},"topics":{"type":"array","items":topic},"topic_checks":obj({code:string for code in TOPICS}),"evidence_status":{"type":"string","enum":HYBRID["evidence_status"]},"evidence_quote":string,"roles":{"type":"array","items":role},"viewpoint_structure":{"type":"string","enum":HYBRID["viewpoint_structure"]},"viewpoints":{"type":"array","items":viewpoint},"confidence":{"type":"number"},"short_rationale":string,"ticker_message":string})
     elif summary_only:
         schema=obj({"short_english_summary":string})
     else:
@@ -3124,6 +3131,10 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
              "Distinguish national allocations from regional eligibility and separate funds from their components. "
              "Preserve official initiative names and distinguish commitments to dialogue from commitments to action.")
     if classification:
+        task += (" " + TOPIC_GUIDANCE + " Return topic_checks for EVERY topic code: an exact continuous "
+                 "source quotation evidencing its substantive security role if selected, otherwise an empty "
+                 "string. Positive checks must exactly match topics. Do not select an incidental term just "
+                 "to supply a quote; no topic may be skipped from consideration.")
         source_iso3=COUNTRY_ISO3.get(source_country_code, "")
         task += (" Role entity_code must be a valid ISO3 country code, EU for an EU-wide actor, or OTHER for a named actor outside the coded countries; never leave it empty."
                  + (f" This official source is from {source_country_code} ({source_iso3}); use {source_iso3} for a clearly domestic public service, but do not assign its code to foreign actors."
@@ -3155,12 +3166,24 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                 try: parsed=json.loads(out)
                 except json.JSONDecodeError as exc:
                     raise ModelOutputError(f"invalid_json_at_{exc.pos}",splittable=True) from None
+                if classification and isinstance(parsed,dict):
+                    try:
+                        validate_topic_checks(parsed, TOPICS, text)
+                    except ValueError as exc:
+                        raise TopicCoverageError(str(exc)) from None
                 if not isinstance(parsed,dict) or any(key not in parsed for key in schema["required"]):
                     raise ModelOutputError("missing_output_fields",splittable=True)
                 if not classification and any(not isinstance(parsed[key],str) or not parsed[key].strip() for key in schema["required"]):
                     raise ModelOutputError("empty_summary" if summary_only else "empty_translation_or_summary",splittable=True)
+                if classification:
+                    parsed.pop("topic_checks")
+                    parsed["topic_contract_version"] = TOPIC_CONTRACT_VERSION
                 return parsed
             raise ModelOutputError("empty_model_output",splittable=True)
+        except TopicCoverageError:
+            # Keep the existing review path; repeating the same semantic failure
+            # blindly would spend credits without new evidence or feedback.
+            raise
         except ModelOutputError:
             # A smaller translation is useful; five identical malformed calls are not.
             if not classification or attempt>=1: raise
@@ -3567,6 +3590,7 @@ def main():
     if stale_after_discovery:
         print(f"Skipped {len(stale_after_discovery)} government reviews after discovery because source evidence changed",flush=True)
     out={"as_of":end.isoformat(),"window_start":start.isoformat(),"window_end":end.isoformat(),"taxonomy_version":HYBRID["version"],"sources":sources_status,"items":sorted(existing.values(),key=lambda x:x.get("published_at",""),reverse=True),"review":{"routine_sample_percent":3,"calibration_tranche_percent":10,"calibration_ready":calibration_complete}}
+    stamp_collection_cutoffs(out, source_cursors)
     collection_complete=not args.classify_only and not selected_codes and not skipped_codes and bool(selected_sources) and len(sources_status)==len(selected_sources) and all(x["status"]=="discovered" for x in sources_status)
     cursor=end.isoformat() if collection_complete else state.get("last_successful_collection_end")
     state['classification_progress']={'run_id':os.getenv('GITHUB_RUN_ID'),
