@@ -637,57 +637,98 @@ def discover_armenia(country, start, end):
     return entries, country["url"]
 
 
-def discover_austria(country, start, end):
-    """Read explicit monthly archives; the bare year URL can serve a stale page."""
+class AustriaMonthNotFound(urllib.error.HTTPError):
+    """Only a missing first index page can use the live-month fallback."""
+
+
+def austria_archive_rows(archive, year, month=None):
+    rows = {}
+    for page_number in range(100):
+        url = archive + (f"?currentPage={page_number}" if page_number else "")
+        try:
+            final, page = fetch(url)
+        except urllib.error.HTTPError as error:
+            if error.code == 404 and page_number == 0:
+                error.close()
+                raise AustriaMonthNotFound(error.url, error.code, error.msg, error.headers, None) from error
+            raise
+        body = page.decode("utf-8", "replace")
+        cards = 0
+        for match in re.finditer(r"<a\b[^>]*href=[\"']([^\"']+)[\"'][^>]*>(.*?)</a>", body, re.I|re.S):
+            article_url = urllib.parse.urljoin(final, html.unescape(match.group(1)))
+            dated = re.fullmatch(r"https://www\.bundeskanzleramt\.gv\.at/bundeskanzleramt/nachrichten-der-bundesregierung/(20\d{2})/(\d{2})/[^/]+\.html", article_url)
+            if not dated:
+                continue
+            cards += 1
+            article_year, article_month = int(dated.group(1)), int(dated.group(2))
+            if article_year != year or (month is not None and article_month != month):
+                raise RuntimeError("Austrian monthly archive returned the wrong month")
+            card = match.group(2)
+            card_date = re.search(r"class=[\"']card-date[\"'][^>]*>\s*(\d{1,2})\.\s+\w+\s+(20\d{2})", card, re.I)
+            if not card_date:
+                raise RuntimeError(f"Austrian news card has no date: {article_url}")
+            day = dt.date(article_year, article_month, int(card_date.group(1)))
+            if article_url in rows:
+                raise RuntimeError("Austrian archive repeated a dated article")
+            title_match = re.search(r'<h2[^>]*>(.*?)</h2>', card, re.I|re.S)
+            if not title_match:
+                raise RuntimeError(f"Austrian news card has no title: {article_url}")
+            title = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', title_match.group(1)))).strip()
+            rows[article_url] = {"url": article_url, "day": day, "title": title}
+        if not cards:
+            raise RuntimeError("Austrian monthly archive has no dated news cards")
+        next_page = any(urllib.parse.parse_qs(urllib.parse.urlsplit(html.unescape(link)).query).get('currentPage') == [str(page_number+1)]
+            for link in re.findall(r"href=[\"']([^\"']+)[\"']", body))
+        if not next_page:
+            break
+    else:
+        raise RuntimeError("Austrian archive exceeded 100 pages")
+    return rows
+
+
+def discover_austria(country, start, end, *, now=None):
+    """Prefer monthly archives; verify a year fallback if the live month is absent."""
     first, last = start.astimezone(AMSTERDAM).date(), end.astimezone(AMSTERDAM).date()
-    entries = []
+    live_month = (now or dt.datetime.now(AMSTERDAM)).astimezone(AMSTERDAM).date().replace(day=1)
     current = first.replace(day=1)
-    seen = set()
+    rows = {}
     while current <= last:
         archive = re.sub(r"/20\d{2}\.html$", current.strftime("/%Y/%m.html"), country["url"])
-        for page_number in range(100):
-            url = archive + (f"?currentPage={page_number}" if page_number else "")
-            final, page = fetch(url)
-            body = page.decode("utf-8", "replace")
-            cards = 0
-            for match in re.finditer(r"<a\b[^>]*href=[\"']([^\"']+)[\"'][^>]*>(.*?)</a>", body, re.I|re.S):
-                article_url = urllib.parse.urljoin(final, html.unescape(match.group(1)))
-                dated = re.fullmatch(r"https://www\.bundeskanzleramt\.gv\.at/bundeskanzleramt/nachrichten-der-bundesregierung/(20\d{2})/(\d{2})/[^/]+\.html", article_url)
-                if not dated:
-                    continue
-                cards += 1
-                if (int(dated.group(1)), int(dated.group(2))) != (current.year, current.month):
-                    raise RuntimeError("Austrian monthly archive returned the wrong month")
-                card = match.group(2)
-                card_date = re.search(r"class=[\"']card-date[\"'][^>]*>\s*(\d{1,2})\.\s+\w+\s+(20\d{2})", card, re.I)
-                if not card_date:
-                    raise RuntimeError(f"Austrian news card has no date: {article_url}")
-                day = dt.date(current.year, current.month, int(card_date.group(1)))
-                if not first <= day <= last:
-                    continue
-                if article_url in seen:
+        try:
+            monthly = austria_archive_rows(archive, current.year, current.month)
+        except AustriaMonthNotFound:
+            if current != live_month or current != last.replace(day=1):
+                raise
+            year_url = re.sub(r"/20\d{2}\.html$", f"/{current.year}.html", country["url"])
+            yearly = austria_archive_rows(year_url, current.year)
+            previous = (current - dt.timedelta(days=1)).replace(day=1)
+            if previous.year == current.year:
+                # The year URL has served stale months before. Require all
+                # identities from a freshly read previous-month archive.
+                previous_url = re.sub(r"/20\d{2}\.html$", previous.strftime("/%Y/%m.html"), country["url"])
+                reference = austria_archive_rows(previous_url, previous.year, previous.month)
+                if not reference or not set(reference).issubset(yearly):
+                    raise RuntimeError("Austrian year fallback is stale or incomplete")
+            elif not any(row["day"].month == current.month for row in yearly.values()):
+                raise RuntimeError("Austrian new-year fallback has no current-year records")
+            monthly = {url: row for url, row in yearly.items() if row["day"].month == current.month}
+            print(f"Verified Austrian year-index fallback for unavailable live month {current:%Y-%m}", flush=True)
+        for url, row in monthly.items():
+            if first <= row["day"] <= last:
+                if url in rows:
                     raise RuntimeError("Austrian archive repeated a dated article")
-                seen.add(article_url)
-                title_match = re.search(r'<h2[^>]*>(.*?)</h2>', card, re.I|re.S)
-                if not title_match:
-                    raise RuntimeError(f"Austrian news card has no title: {article_url}")
-                title = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', title_match.group(1)))).strip()
-                _, article = fetch(article_url)
-                published = publication_date(article, article_url)
-                if not published:
-                    raise RuntimeError(f"Austrian article has no publication date: {article_url}")
-                entries.append({"country":country["name"], "country_code":"AT", "url":article_url,
-                    "title":title, "published_at":published.isoformat(), "published_date":day.isoformat(),
-                    "publication_precision":"day", "text":official_article_text(article)})
-            if not cards:
-                raise RuntimeError("Austrian monthly archive has no dated news cards")
-            next_page = any(urllib.parse.parse_qs(urllib.parse.urlsplit(html.unescape(link)).query).get('currentPage') == [str(page_number+1)]
-                for link in re.findall(r"href=[\"']([^\"']+)[\"']", body))
-            if not next_page:
-                break
-        else:
-            raise RuntimeError("Austrian monthly archive exceeded 100 pages")
+                rows[url] = row
         current = (current.replace(day=28)+dt.timedelta(days=4)).replace(day=1)
+    entries = []
+    for url, row in rows.items():
+        _, article = fetch(url)
+        published = publication_date(article, url)
+        if not published:
+            raise RuntimeError(f"Austrian article has no publication date: {url}")
+        entries.append({"country": country["name"], "country_code": "AT", "url": url,
+                        "title": row["title"], "published_at": published.isoformat(),
+                        "published_date": row["day"].isoformat(), "publication_precision": "day",
+                        "text": official_article_text(article)})
     return entries, country["url"]
 
 
