@@ -8,7 +8,7 @@ import unittest
 from importlib.util import find_spec
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from field_wire import render
+from field_wire import render, search_metadata
 
 
 class FieldWireEditions(unittest.TestCase):
@@ -52,3 +52,30 @@ class FieldWireEditions(unittest.TestCase):
             root = Path(tmp)
             self.assertEqual(render(root, {}, {}, root / "archive"), [])
             self.assertNotIn("preview.png", (root / "field-wire/index.html").read_text())
+
+    def test_collection_metadata_and_icon_are_added_to_saved_editions(self):
+        old = ('<!doctype html><html><head><title>Field Wire · 2026-11-21 | European Security Monitor</title>'
+               '<meta name="description" content="Government &amp; video dispatches.">'
+               '<link rel="canonical" href="https://monitor.hamelberg-ai.com/field-wire/2026-11-21/">'
+               '</head><body><h1>Field Wire</h1><p>Unchanged source-bound body.</p></body></html>')
+        updated = search_metadata(old, "2026-11-21")
+        self.assertIn('href="/assets/favicon.png"', updated)
+        self.assertEqual(updated.split("<body>")[1], old.split("<body>")[1])
+        import re
+        encoded = re.search(r'id="field-wire-schema">(.*?)</script>', updated).group(1)
+        schema = json.loads(encoded)
+        self.assertEqual(schema["@type"], "CollectionPage")
+        self.assertEqual(schema["datePublished"], "2026-11-21")
+        self.assertEqual(schema["description"], "Government & video dispatches.")
+        self.assertEqual(schema["author"]["name"], "Kedma Hamelberg")
+        self.assertEqual(search_metadata(updated, "2026-11-21"), updated)
+
+    def test_current_collection_has_descriptive_title_without_an_invented_publication_date(self):
+        old = ('<html><head><title>Field Wire | European Security Monitor</title>'
+               '<meta property="og:title" content="Field Wire | European Security Monitor">'
+               '<link rel="canonical" href="https://monitor.hamelberg-ai.com/field-wire/">'
+               '<meta name="description" content="European security dispatches."></head><body></body></html>')
+        updated = search_metadata(old)
+        self.assertIn("<title>Field Wire: European security dispatches | European Security Monitor</title>", updated)
+        self.assertNotIn('"datePublished"', updated)
+        self.assertEqual(updated.count('id="field-wire-schema"'), 1)

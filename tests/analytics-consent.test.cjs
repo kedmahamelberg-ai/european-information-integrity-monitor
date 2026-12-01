@@ -201,3 +201,13 @@ test('failed or malformed total refresh preserves the last verified total', asyn
   assert.equal(p.ids['visitor-number'].textContent,'273');
   assert.equal(p.requests.filter(x=>x.options.method==='POST').length,1);
 });
+
+test('Field Wire index and daily editions send the correct GA4 page path', () => {
+  for (const pathname of ['/field-wire/','/field-wire/2026-12-01/']) {
+    const p=page({pathname,footer:false});
+    const config=p.ctx.dataLayer.find(call=>call[0]==='config');
+    assert.equal(config[1],'G-1JQ1MNNVKR');
+    assert.equal(config[2].page_location,'https://monitor.hamelberg-ai.com'+pathname);
+    assert.equal(p.ga().length,1);
+  }
+});
