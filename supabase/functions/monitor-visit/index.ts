@@ -8,23 +8,25 @@ Deno.serve(async (request) => {
   const headers = {
     "Access-Control-Allow-Origin": allowedOrigin,
     "Access-Control-Allow-Headers": "content-type",
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Cache-Control": "no-store",
     "Vary": "Origin"
   };
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
-  if (request.method !== "POST") return new Response("Method not allowed", { status: 405, headers });
+  if (!["GET", "POST"].includes(request.method)) return new Response("Method not allowed", { status: 405, headers });
 
   let token;
-  try {
-    const body = await request.text();
-    if (body.length > 128) throw new Error("Request too large");
-    token = JSON.parse(body).token;
-  } catch (_) {
-    return new Response("Invalid request", { status: 400, headers });
-  }
-  if (typeof token !== "string" || !uuidPattern.test(token)) {
-    return new Response("Invalid visit token", { status: 400, headers });
+  if (request.method === "POST") {
+    try {
+      const body = await request.text();
+      if (body.length > 128) throw new Error("Request too large");
+      token = JSON.parse(body).token;
+    } catch (_) {
+      return new Response("Invalid request", { status: 400, headers });
+    }
+    if (typeof token !== "string" || !uuidPattern.test(token)) {
+      return new Response("Invalid visit token", { status: 400, headers });
+    }
   }
 
   const apiUrl = Deno.env.get("SUPABASE_URL");
@@ -39,15 +41,24 @@ Deno.serve(async (request) => {
   };
 
   try {
-    const result = await fetch(`${apiUrl}/rest/v1/rpc/monitor_register_visit`, {
-      method: "POST",
-      headers: apiHeaders,
-      body: JSON.stringify({ p_token: token })
+    let number;
+    if (request.method === "POST") {
+      const result = await fetch(`${apiUrl}/rest/v1/rpc/monitor_register_visit`, {
+        method: "POST",
+        headers: apiHeaders,
+        body: JSON.stringify({ p_token: token })
     });
     if (!result.ok) throw new Error(`Counter database returned ${result.status}`);
-    const number = await result.json();
+    number = await result.json();
     if (!Number.isSafeInteger(number) || number < 1) throw new Error("Invalid counter response");
-    return Response.json({ number }, { headers });
+    }
+    const result = await fetch(`${apiUrl}/rest/v1/rpc/monitor_visit_total`, {
+      method: "POST", headers: apiHeaders, body: "{}"
+    });
+    if (!result.ok) throw new Error(`Counter total returned ${result.status}`);
+    const total = await result.json();
+    if (!Number.isSafeInteger(total) || total < 0) throw new Error("Invalid counter total");
+    return Response.json({ ...(number === undefined ? {} : {number}), total }, { headers });
   } catch (error) {
     console.error(error);
     return new Response("Counter unavailable", { status: 502, headers });
