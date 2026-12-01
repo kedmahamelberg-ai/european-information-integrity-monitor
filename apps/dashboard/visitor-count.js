@@ -8,11 +8,7 @@
 
   let started = false, controller, lastSession;
   function countVisit() {
-    if (navigator.onLine === false || started || document.visibilityState === 'hidden' || !window.MonitorAnalytics?.allowed()) return;
-    started = true;
-    controller?.abort();
-    controller = new AbortController();
-    const {signal} = controller;
+    if (navigator.onLine === false || document.visibilityState === 'hidden' || !window.MonitorAnalytics?.allowed()) return;
     const storageKey = "esm-visit-session";
     const idleLimitMs = 30 * 60 * 1000;
     const now = Date.now();
@@ -22,6 +18,13 @@
     } catch (_) { /* A restored document can reuse its in-memory session. */ }
     const active = saved && typeof saved.token === "string" && Number.isFinite(saved.lastSeen)
       && now >= saved.lastSeen && now - saved.lastSeen < idleLimitMs;
+    // A visible return can start a new session after inactivity, even when
+    // this document has remained open. Repeated activity within it is one visit.
+    if (started && active && saved.token === lastSession?.token) return;
+    started = true;
+    controller?.abort();
+    controller = new AbortController();
+    const {signal} = controller;
     const token = active ? saved.token : crypto.randomUUID();
     lastSession = {token, lastSeen: now};
     try {

@@ -4,18 +4,21 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const analytics = fs.readFileSync('apps/dashboard/analytics.js', 'utf8');
 const visitor = fs.readFileSync('apps/dashboard/visitor-count.js', 'utf8');
-function page({respond, retryAfter, footer = true, mobile = false, online = true, userAgent = '', blocked = false, hostname = 'monitor.hamelberg-ai.com', pathname = '/'} = {}) {
+function page({respond, retryAfter, footer = true, mobile = false, online = true, userAgent = '', blocked = false, hostname = 'monitor.hamelberg-ai.com', pathname = '/', clock = Date} = {}) {
   const nodes = [], requests = [], store = new Map();
   const listeners = new Map();
   const uuids = require('node:crypto').randomUUID;
   const head = {appendChild(node) { nodes.push(node); }};
   const ids = {'visitor-message': {hidden: true}, 'visitor-number': {}};
-  const ctx = {Date, JSON, Intl, AbortController, setTimeout: retryAfter || setTimeout,
+  const ctx = {Date: clock, JSON, Intl, AbortController, setTimeout: retryAfter || setTimeout,
     location: {protocol: 'https:', hostname, origin: 'https://' + hostname, pathname},
     localStorage: {getItem(k) { if (blocked) throw Error('blocked'); return store.get(k) || null; },
       setItem(k, v) { if (blocked) throw Error('blocked'); store.set(k, v); },
       removeItem(k) { if (blocked) throw Error('blocked'); store.delete(k); }},
-    document: {addEventListener() {}, title: 'Monitor', cookie: '', head, body: {appendChild(node) { nodes.push(node); }},
+    document: {addEventListener(name, callback) {
+      if (!listeners.has(name)) listeners.set(name, []);
+      listeners.get(name).push(callback);
+    }, title: 'Monitor', cookie: '', head, body: {appendChild(node) { nodes.push(node); }},
       createElement: tag => ({tag}), getElementById: k => footer ? ids[k] : null},
     navigator: {onLine: online, userAgent, userAgentData: {mobile}}, matchMedia: () => ({matches: mobile}),
     crypto: {randomUUID: uuids},
@@ -28,7 +31,7 @@ function page({respond, retryAfter, footer = true, mobile = false, online = true
   ctx.window = ctx; ctx.globalThis = ctx;
   vm.runInNewContext(analytics, ctx);
   vm.runInNewContext(visitor, ctx);
-  return {ctx, nodes, ids, store, requests, reconnect() { ctx.navigator.onLine = true; for (const f of listeners.get('online')) f(); }, restore() { for (const f of listeners.get('pageshow')) f({persisted: true}); },
+  return {ctx, nodes, ids, store, requests, show() { ctx.document.visibilityState='visible'; for (const f of listeners.get('visibilitychange')||[]) f(); }, reconnect() { ctx.navigator.onLine = true; for (const f of listeners.get('online')) f(); }, restore() { for (const f of listeners.get('pageshow')) f({persisted: true}); },
     ga: () => nodes.filter(n => n.src && new URL(n.src).origin === 'https://www.googletagmanager.com')};
 }
 for (const [name, options] of [['phone', {mobile: true, userAgent: 'iPhone'}], ['tablet', {userAgent: 'iPad'}], ['narrow desktop', {mobile: true}], ['desktop', {}]]) {
@@ -133,5 +136,26 @@ test('a refused visit stops and a server error gets only one automatic retry', a
     assert.equal(p.requests.length, attempts);
     assert.equal(timers.length, 0);
     assert.equal(p.ids['visitor-message'].hidden, true);
+  }
+});
+
+test('returning to an open tab after inactivity creates one new session without counting active repeats', async () => {
+  for (const blocked of [false,true]) {
+    let now=Date.parse('2026-12-01T10:00:00Z');
+    class Clock extends Date { static now() { return now; } }
+    const p=page({blocked,clock:Clock});
+    await new Promise(setImmediate);
+    const first=p.requests[0].options.body;
+    now+=29*60*1000;
+    p.reconnect();
+    assert.equal(p.requests.length,1);
+    p.ctx.document.visibilityState='hidden';
+    now+=2*60*1000;
+    p.show();
+    await new Promise(setImmediate);
+    assert.equal(p.requests.length,2);
+    assert.notEqual(p.requests[1].options.body,first);
+    p.reconnect();p.reconnect();
+    assert.equal(p.requests.length,2);
   }
 });
