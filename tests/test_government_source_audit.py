@@ -98,10 +98,10 @@ class SourceAuditTests(unittest.TestCase):
 
     def test_new_or_changed_publication_precedes_backlog(self):
         now = dt.datetime(2026, 11, 18, tzinfo=dt.timezone.utc)
-        old = dict(self.item, id="a-old", published_at="2026-10-01T04:00:00+00:00")
+        old = dict(self.item, id="a-old", published_date="2026-10-01", published_at="2026-10-01T04:00:00+00:00")
         changed = dict(old, id="z-changed", topics=["artificial_intelligence"],
-                       published_at="2026-11-18T04:00:00+00:00")
-        new = dict(self.item, id="z-new", country_code="HR",
+                       published_date="2026-11-18", published_at="2026-11-18T04:00:00+00:00")
+        new = dict(self.item, id="z-new", country_code="HR", published_date="2026-11-18",
                    published_at="2026-11-18T08:00:00+00:00")
         checked = {"z-changed": {"fingerprint": audit_fingerprint(old)}}
         batch = select_batch([old, new, changed], checked, {}, 3, now,
