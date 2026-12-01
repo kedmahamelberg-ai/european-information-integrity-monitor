@@ -330,10 +330,17 @@ function renderGovernmentTrends(){
  chartHost.innerHTML=`<div class="trend-panel"><div class="trend-panel-title"><strong>${title}</strong><span>${esc(meta)}</span></div>${seriesDefs.length?`<svg viewBox="0 0 ${w} ${h}" role="group" aria-label="Daily cumulative narrative shares, ${esc(from)} to ${esc(to)}">${grid}${ticks}${paths}</svg>${focus}${bars}`:'<p class="empty">No related narrative labels match this selection.</p>'}</div>`;
  legend.innerHTML=seriesDefs.map(s=>`<button type="button" class="${s.benchmark?'trend-benchmark':''}" data-trend-key="${esc(s.key)}" aria-pressed="${activeTrendLine===s.key}"><i style="background:${s.color}"></i><span>${esc(s.label)}</span><b>${formatPercent(s.values.at(-1))}</b></button>`).join('')+selectedCountries.filter(code=>['US','CA','CN'].includes(code)&&!seriesDefs.some(s=>s.code===code)).map(code=>`<span class="trend-benchmark-pending">${esc(countryName(code))} · No related labels for this narrative and period</span>`).join('');
 }
-// Pick one related story per country, with a new weighted draw on each page visit.
+// Pick each country's newest related story from today or yesterday in Amsterdam.
 // Recency, citizen-facing security topics and explicit European scope guide placement;
 // these are display preferences, never changes to the research classification.
 function buildGovernmentHighlights(items, previous=[], random=Math.random, now=Date.now()){
+ const today=collectionDate(now);
+ const yesterday=new Date(Date.parse(today+'T12:00:00Z')-86400000).toISOString().slice(0,10);
+ const publishedDay=item=>{
+  if(item.published_date)return /^\d{4}-\d{2}-\d{2}$/.test(item.published_date)?item.published_date:'';
+  const date=Date.parse(item.published_at||'');
+  return Number.isFinite(date)?collectionDate(date):'';
+ };
  const citizenTopics=new Set(['water','energy','food_security','critical_infrastructure','health_biosecurity','economic_financial_security','cyber','civil_protection','armed_conflict','military_defence','nuclear_cbrn','terrorism_organised_crime']);
  const seen=new Set(), groups=new Map();
  const weight=item=>{
@@ -346,27 +353,35 @@ function buildGovernmentHighlights(items, previous=[], random=Math.random, now=D
  const rank=item=>-Math.log(Math.max(Number.MIN_VALUE,random()))/weight(item);
  for(const item of items){
   if(item.related!==true||!['provisional','human_reviewed'].includes(item.classification_status)||!item.url||!item.country_code||seen.has(item.url))continue;
+  const day=publishedDay(item);
+  if(day!==today&&day!==yesterday)continue;
+  const timestamp=Date.parse(item.published_at||'');
+  if(item.publication_precision!=='day'&&Number.isFinite(timestamp)&&timestamp>now)continue;
   seen.add(item.url);
   if(!groups.has(item.country_code))groups.set(item.country_code,[]);
   groups.get(item.country_code).push(item);
  }
  const picks=[...groups.values()].map(group=>{
-  const fresh=group.filter(item=>!previous.includes(item.url));
-  return (fresh.length?fresh:group).map(item=>({item,rank:rank(item)})).sort((a,b)=>a.rank-b.rank)[0].item;
+  const newestDay=group.map(publishedDay).sort().at(-1);
+  const latest=group.filter(item=>publishedDay(item)===newestDay);
+  const fresh=latest.filter(item=>!previous.includes(item.url));
+  return (fresh.length?fresh:latest).map(item=>({item,rank:rank(item)})).sort((a,b)=>a.rank-b.rank)[0].item;
  }).map(item=>({item,rank:rank(item)})).sort((a,b)=>a.rank-b.rank).map(x=>x.item);
  // Avoid repeating the previous opening stories where alternatives exist.
  const fresh=picks.filter(item=>!previous.includes(item.url));
  const repeated=picks.filter(item=>previous.includes(item.url));
  return [...fresh.slice(0,3),...fresh.slice(3),...repeated];
 }
-let governmentWatchSource=null, governmentWatchHighlights=[];
+let governmentWatchSource=null, governmentWatchDay='', governmentWatchHighlights=[];
 const governmentCountryLabel=item=>({US:'USA · BENCHMARK (White House)',CA:'Canada · BENCHMARK (federal releases)',CN:'China · BENCHMARK (government news)'})[item.country_code]||item.country;
-function getGovernmentHighlights(items){
- if(governmentWatchSource===items)return governmentWatchHighlights;
+function getGovernmentHighlights(items, now=Date.now()){
+ const day=collectionDate(now);
+ if(governmentWatchSource===items&&governmentWatchDay===day)return governmentWatchHighlights;
  let previous=[];
  try{const saved=JSON.parse(localStorage.getItem('esm-government-watch-opening')||'[]');if(Array.isArray(saved))previous=saved;}catch{}
- governmentWatchHighlights=buildGovernmentHighlights(items,previous);
+ governmentWatchHighlights=buildGovernmentHighlights(items,previous,Math.random,now);
  governmentWatchSource=items;
+ governmentWatchDay=day;
  try{localStorage.setItem('esm-government-watch-opening',JSON.stringify(governmentWatchHighlights.slice(0,3).map(x=>x.url)));}catch{}
  return governmentWatchHighlights;
 }
@@ -386,7 +401,7 @@ function renderGovernment(){
  $('#government-pending-list').innerHTML=pendingSources.map(x=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener"><b>'+esc(x.name)+'</b><span>Pending ↗</span></a>').join('');
  if(pendingSources.length)$('#government-pending-open').onclick=()=>$('#government-pending-dialog').showModal();
  const highlights=getGovernmentHighlights(governmentData.items||[]);
- $('#government-ticker').innerHTML=highlights.length?'<span class="ticker-label">GOVERNMENT WATCH · '+highlights.length+' COUNTRIES</span><div class="ticker-window"><div class="ticker-track">'+[...highlights,...highlights].map(x=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener" title="'+esc(governmentCountryLabel(x))+' · '+esc(x.title)+'"><b>'+esc(governmentCountryLabel(x))+'</b> '+esc(x.ticker_message||x.english_summary||x.title)+'</a>').join('')+'</div></div>':'<span class="ticker-label">GOVERNMENT WATCH</span><span class="ticker-empty">No classified related government communications in this collection window.</span>';
+ $('#government-ticker').innerHTML=highlights.length?'<span class="ticker-label"><span>GOVERNMENT WATCH<br>TODAY &amp; YESTERDAY · '+highlights.length+' '+(highlights.length===1?'COUNTRY':'COUNTRIES')+'</span></span><div class="ticker-window"><div class="ticker-track">'+[...highlights,...highlights].map(x=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener" title="'+esc(governmentCountryLabel(x))+' · '+esc(x.title)+'"><b>'+esc(governmentCountryLabel(x))+'</b> '+esc(x.ticker_message||x.english_summary||x.title)+'</a>').join('')+'</div></div>':'<span class="ticker-label">GOVERNMENT WATCH</span><span class="ticker-empty">No classified related announcements published today or yesterday (Amsterdam).</span>';
  updateGovernmentTickerSpeed();
  const country=$('#government-country')?.value||'all', narrative=$('#government-narrative')?.value||'all', review=$('#government-review')?.value||'all';
  const filtered=items.filter(x=>(country==='all'||x.country_code===country)&&(narrative==='all'||[x.primary_narrative,...(x.secondary_narratives||[])].includes(narrative))&&(review==='all'||x.classification_status===review));
@@ -510,6 +525,7 @@ window.addEventListener('hashchange',route);init();
 // Pick up new published batches/results without requiring an unattended screen to reload.
 async function refreshSnapshot(){
   if(document.hidden||$('#source-dialog').open||$('#country-dialog').open||$('#camera-list-dialog').open)return;
+  if(governmentWatchDay!==collectionDate(Date.now()))renderGovernment();
   try{
     const governmentResponse=await fetch(`government-data.json?refresh=${Date.now()}`,{cache:'no-store'});
     if(governmentResponse.ok){const latestGovernment=await governmentResponse.json();if(latestGovernment.as_of!==governmentData.as_of){governmentData=latestGovernment;renderGovernment();renderMap();}}

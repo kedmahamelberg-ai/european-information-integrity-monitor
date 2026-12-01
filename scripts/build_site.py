@@ -111,7 +111,7 @@ if "--live" in sys.argv or "--camera-only" in sys.argv:
     refresh(out / "cameras.json", os.environ.get("YOUTUBE_API_KEY"),
             strict="--camera-only" in sys.argv)
 from field_wire import render as render_field_wire
-from search_pages import add_page_view_script, build_findings, coverage_summary, sitemap
+from search_pages import add_page_view_script, build_findings, sitemap
 research = json.loads((out / "data.json").read_text())
 government = json.loads(gov_public.read_text())
 edition_dates = render_field_wire(out, research, government,
@@ -135,7 +135,7 @@ html = html.replace('src="visitor-count.js"', f'src="visitor-count.js?v={revisio
 html = html.replace('src="analytics.js"', f'src="analytics.js?v={revision}"')
 html = html.replace('src="map-data.js"', f'src="map-data.js?v={revision}"')
 html = html.replace('src="ads.js"', f'src="ads.js?v={revision}"')
-html = html.replace("<!-- public-research-summary -->", coverage_summary(research, government, edition_dates, findings))
+html = html.replace("<!-- public-research-summary -->", "")
 page.write_text(html)
 research_page = out / "research.html"
 research_page.write_text(research_page.read_text().replace('src="ads.js"', f'src="ads.js?v={revision}"'))
