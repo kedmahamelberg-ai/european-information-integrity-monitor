@@ -5350,5 +5350,32 @@
     "ticker_message": "Xi's article urges AI applications in cyberspace alongside safeguards against misuse and cyber/data-security risks.",
     "evidence_quote": "It urges support for the development of new technologies such as artificial intelligence and big data, and their applications in the cyberspace sector, while calling for stronger action against the abuse and misuse of technology and reinforced safeguards for cybersecurity and data security.",
     "english_summary": "An upcoming Qiushi article by Xi Jinping calls for stronger cyberspace governance under Party leadership, support for AI and big-data applications in cyberspace, safeguards against technology misuse and cyber/data-security risks, and international cooperation against cybercrime."
+  },
+  {
+    "id": "af739d2a974d89ba8d4a",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.gov.si/novice/2026-10-05-premier-jansa-pri-papezu-leonu-xiv-slovenijo-in-sveti-sedez-povezujejo-trdni-odnosi-in-sodelovanje/",
+    "source_evidence_fingerprint": "99c6940bc1dd958a686de367cc8c81e692a4b33f30fae94491d8d2fa37f2bf7b",
+    "relevance": "related",
+    "topics": [
+      "artificial_intelligence",
+      "migration_displacement"
+    ],
+    "english_summary": "After meeting Pope Leo XIV, Janez Janša stressed ethical guidance for AI and described the Pope’s migration position: states decide who resides on their territory while respecting human dignity and obligations toward people fleeing war, death and disaster.",
+    "ticker_message": "Janša stresses AI ethics and states’ migration rights alongside obligations toward people fleeing war.",
+    "short_rationale": "Janša discusses ethical guidance for AI development and use, and reports a substantive migration position balancing states’ decisions over residence with duties toward people fleeing war. Both topics are directly supported; the report attributes the Pope’s position through Janša."
+  },
+  {
+    "id": "5123aa95cceb875dfe0f",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/canadian-heritage/news/2026/11/statement-by-minister-miller-on-protecting-children-in-the-digital-age.html",
+    "source_evidence_fingerprint": "02ef936e734ef9b55d1b9e3fa8db14a0cd78f7fdac0ac73546f8dc1e5751cdb9",
+    "relevance": "related",
+    "topics": [
+      "artificial_intelligence",
+      "cyber"
+    ],
+    "english_summary": "Marc Miller discussed AI and social-media risks to children with provincial and territorial ministers on November 27. He outlined proposed safety requirements for social-media and AI-chatbot services, including privacy and platform accountability, and proposed groups for intergovernmental cooperation.",
+    "short_rationale": "The statement describes online safety risks to children and proposed requirements for social-media and AI-chatbot services. Its list of youth mental-health initiatives and proposed health working group does not establish a separate collective health-security threat or response."
   }
 ]
