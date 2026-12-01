@@ -10,6 +10,7 @@ out = ROOT / "build"
 out.mkdir(exist_ok=True)
 from collect_government_news import COLLECTOR_READY_CODES, canonical_government_items
 from government_reviews import apply_confirmed_corrections
+from government_freshness import stamp_collection_cutoffs
 government_sources = json.loads((ROOT / "config/government_sources.json").read_text())["sources"]
 (out / "government-sources.json").write_text(json.dumps({"sources": [
     {"iso2": source["iso2"], "name": source["name"], "url": source["url"],
@@ -61,6 +62,9 @@ if not gov_public.exists():
     _, stale = apply_confirmed_corrections(snapshot["items"], corrections)
     if stale:
         print(f"Skipped {len(stale)} government reviews whose source evidence changed")
+    # Keep real per-source collection cutoffs: a repair/rebuild is not a collection.
+    state_cursors = json.loads(gov_state.read_text()).get("source_cursors", {}) if gov_state.exists() else {}
+    stamp_collection_cutoffs(snapshot, state_cursors)
     # Publication time must advance for source-only repairs and review-only builds,
     # even when the full-collection cursor and item count have not changed.
     snapshot["as_of"] = datetime.now(timezone.utc).isoformat()
