@@ -118,11 +118,12 @@ def render_page(path, rows, stamp, dated, chart, dates, earlier=()):
     canonical = BASE + (stamp + "/" if dated else "")
     title = f"Field Wire · {stamp}" if dated else "Field Wire"
     preview_meta = figure = ""
-    desc = "Security dispatches from government releases, YouTube videos and sampled audience comments."
+    desc = "European security dispatches from government statements, public videos and sampled audience comments."
     if chart:
         heading, sample, values, source, target = chart
         finding = sample + ". " + ", ".join(f"{name} {n:,}" for name, n in values) + "."
-        desc = f"{stamp} · {finding}"
+        latest = max((r["date"] for r in rows), default=stamp)
+        desc += f" Latest source date: {latest}."
         image = BASE + stamp + "/preview.png"
         alt = text(f"{heading}. {finding}")
         preview_meta = (f'<meta property="og:image" content="{image}"><meta property="og:image:width" content="1280">'
@@ -172,6 +173,44 @@ def edition_search_headline(html, stamp):
     return html.replace(mast, mast + f'<p class="table-note">{text(topic)}</p>', 1)
 
 
+
+def search_metadata(html, stamp=None):
+    """Describe the visible collection and restore branding on saved editions."""
+    if not re.search(r'<link\b[^>]*rel="(?:shortcut )?icon"', html, re.I):
+        html = html.replace("</head>", '<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png"></head>', 1)
+    def meta(pattern):
+        found = re.search(pattern, html, re.I | re.S)
+        return unescape(found.group(1)).strip() if found else ""
+    canonical = meta(r'<link rel="canonical" href="([^"]+)"')
+    title = meta(r'<title>(.*?)</title>')
+    description = meta(r'<meta name="description" content="([^"]*)"')
+    image = meta(r'<meta property="og:image" content="([^"]+)"')
+    if canonical == BASE:
+        headline = "Field Wire: European security dispatches | European Security Monitor"
+        html = html.replace("<title>" + title + "</title>", "<title>" + headline + "</title>", 1)
+        html = html.replace('property="og:title" content="' + text(title) + '"',
+                            'property="og:title" content="' + text(headline) + '"', 1)
+        title = headline
+    schema = {
+        "@context": "https://schema.org", "@type": "CollectionPage",
+        "@id": canonical + "#page", "url": canonical, "name": title,
+        "description": description,
+        "author": {"@type": "Person", "name": "Kedma Hamelberg", "url": "https://kedmahamelberg.com/"},
+        "publisher": {"@type": "Organization", "name": "European Security Monitor",
+                      "url": "https://monitor.hamelberg-ai.com/"},
+        "isPartOf": {"@type": "WebSite", "@id": "https://monitor.hamelberg-ai.com/#website",
+                     "name": "European Security Monitor", "url": "https://monitor.hamelberg-ai.com/"},
+    }
+    if image:
+        schema["image"] = image
+    if stamp:
+        schema["datePublished"] = stamp
+    # Saved historical HTML is reused verbatim apart from deterministic head metadata.
+    html = re.sub(r'<script type="application/ld\+json" id="field-wire-schema">.*?</script>', "", html, flags=re.S)
+    encoded = json.dumps(schema, ensure_ascii=False).replace("<", r"\u003c")
+    return html.replace("</head>", '<script type="application/ld+json" id="field-wire-schema">' + encoded + "</script></head>", 1)
+
+
 def render(out, research, government, archive, today=None):
     stamp = (today or datetime.now(ZoneInfo("Europe/Amsterdam")).date()).isoformat()
     rows = list(government_dispatches(government.get("items", [])))
@@ -208,9 +247,11 @@ def render(out, research, government, archive, today=None):
         public = output / d
         public.mkdir(exist_ok=True)
         html = edition_search_headline((folder / "index.html").read_text(), d)
-        (public / "index.html").write_text(html)
+        (public / "index.html").write_text(search_metadata(html, d))
         shutil.copyfile(folder / "preview.png", public / "preview.png")
         keys.update(r["key"] for r in json.loads((folder / "rows.json").read_text()).values())
     render_page(output / "index.html", rows, stamp if rows else "", False, chart, dates)
+    index = output / "index.html"
+    index.write_text(search_metadata(index.read_text()))
     (output / "items.json").write_text(json.dumps(sorted(keys)))
     return dates
