@@ -6,11 +6,11 @@ const analytics = fs.readFileSync('apps/dashboard/analytics.js', 'utf8');
 const visitor = fs.readFileSync('apps/dashboard/visitor-count.js', 'utf8');
 function page({respond, retryAfter, footer = true, mobile = false, online = true, userAgent = '', blocked = false, hostname = 'monitor.hamelberg-ai.com', pathname = '/', clock = Date} = {}) {
   const nodes = [], requests = [], store = new Map();
-  const listeners = new Map();
+  const listeners = new Map(), intervals = [];
   const uuids = require('node:crypto').randomUUID;
   const head = {appendChild(node) { nodes.push(node); }};
   const ids = {'visitor-message': {hidden: true}, 'visitor-number': {}};
-  const ctx = {Date: clock, JSON, Intl, AbortController, setTimeout: retryAfter || setTimeout,
+  const ctx = {Date: clock, JSON, Intl, AbortController, setTimeout: retryAfter || setTimeout, setInterval: (callback,ms) => intervals.push({callback,ms}),
     location: {protocol: 'https:', hostname, origin: 'https://' + hostname, pathname},
     localStorage: {getItem(k) { if (blocked) throw Error('blocked'); return store.get(k) || null; },
       setItem(k, v) { if (blocked) throw Error('blocked'); store.set(k, v); },
@@ -22,7 +22,7 @@ function page({respond, retryAfter, footer = true, mobile = false, online = true
       createElement: tag => ({tag}), getElementById: k => footer ? ids[k] : null},
     navigator: {onLine: online, userAgent, userAgentData: {mobile}}, matchMedia: () => ({matches: mobile}),
     crypto: {randomUUID: uuids},
-    fetch: (url, options) => { requests.push({url, options}); if (respond) return respond(requests.length); return Promise.resolve({ok: true, json: () => Promise.resolve({number: 42})}); },
+    fetch: (url, options) => { requests.push({url, options}); if (respond) return respond(requests.length); return Promise.resolve({ok: true, json: () => Promise.resolve({number: 7, total: 42})}); },
     addEventListener(name, callback) {
       if (!listeners.has(name)) listeners.set(name, []);
       listeners.get(name).push(callback);
@@ -31,7 +31,7 @@ function page({respond, retryAfter, footer = true, mobile = false, online = true
   ctx.window = ctx; ctx.globalThis = ctx;
   vm.runInNewContext(analytics, ctx);
   vm.runInNewContext(visitor, ctx);
-  return {ctx, nodes, ids, store, requests, show() { ctx.document.visibilityState='visible'; for (const f of listeners.get('visibilitychange')||[]) f(); }, reconnect() { ctx.navigator.onLine = true; for (const f of listeners.get('online')) f(); }, restore() { for (const f of listeners.get('pageshow')) f({persisted: true}); },
+  return {ctx, nodes, ids, store, requests, intervals, show() { ctx.document.visibilityState='visible'; for (const f of listeners.get('visibilitychange')||[]) f(); }, reconnect() { ctx.navigator.onLine = true; for (const f of listeners.get('online')) f(); }, restore() { for (const f of listeners.get('pageshow')) f({persisted: true}); },
     ga: () => nodes.filter(n => n.src && new URL(n.src).origin === 'https://www.googletagmanager.com')};
 }
 for (const [name, options] of [['phone', {mobile: true, userAgent: 'iPhone'}], ['tablet', {userAgent: 'iPad'}], ['narrow desktop', {mobile: true}], ['desktop', {}]]) {
@@ -109,7 +109,7 @@ test('a failed visit retries with the original session token and stops after suc
     retryAfter: callback => timers.push(callback),
     respond: attempt => attempt === 1
       ? Promise.reject(new Error('connection interrupted'))
-      : Promise.resolve({ok: true, json: async () => ({number: 42})})
+      : Promise.resolve({ok: true, json: async () => ({number: 7, total: 42})})
   });
   const settle = () => new Promise(resolve => setImmediate(resolve));
   await settle();
@@ -119,7 +119,7 @@ test('a failed visit retries with the original session token and stops after suc
   p.reconnect();
   assert.equal(p.requests.length, 2);
   assert.equal(p.requests[0].options.body, p.requests[1].options.body);
-  assert.equal(p.ids['visitor-number'].textContent, '#42');
+  assert.equal(p.ids['visitor-number'].textContent, '42');
   assert.equal(timers.length, 0);
 });
 
@@ -145,17 +145,59 @@ test('returning to an open tab after inactivity creates one new session without 
     class Clock extends Date { static now() { return now; } }
     const p=page({blocked,clock:Clock});
     await new Promise(setImmediate);
-    const first=p.requests[0].options.body;
+    const visits=()=>p.requests.filter(x=>x.options.method==='POST');
+    const first=visits()[0].options.body;
     now+=29*60*1000;
     p.reconnect();
-    assert.equal(p.requests.length,1);
+    assert.equal(visits().length,1);
     p.ctx.document.visibilityState='hidden';
     now+=2*60*1000;
     p.show();
     await new Promise(setImmediate);
-    assert.equal(p.requests.length,2);
-    assert.notEqual(p.requests[1].options.body,first);
+    assert.equal(visits().length,2);
+    assert.notEqual(visits()[1].options.body,first);
     p.reconnect();p.reconnect();
-    assert.equal(p.requests.length,2);
+    assert.equal(visits().length,2);
   }
+});
+
+test('visible automatic refresh reads the latest total without registering another visit', async () => {
+  let now=Date.parse('2026-12-01T10:00:00Z');
+  class Clock extends Date { static now() { return now; } }
+  const p=page({clock:Clock,respond:async attempt=>({
+    ok:true,json:async()=>attempt===1?{number:268,total:273}:{total:274}
+  })});
+  await new Promise(setImmediate);
+  assert.equal(p.ids['visitor-number'].textContent,'273');
+  const timer=p.intervals.find(x=>x.ms===60000);
+  assert.ok(timer);
+  now+=60001;timer.callback();
+  await new Promise(setImmediate);
+  assert.equal(p.ids['visitor-number'].textContent,'274');
+  assert.equal(p.requests.filter(x=>x.options.method==='POST').length,1);
+  assert.equal(p.requests[1].options.method,'GET');
+  assert.equal(p.requests[1].options.body,undefined);
+  assert.equal(p.requests[1].options.cache,'no-store');
+  timer.callback();p.show();
+  assert.equal(p.requests.length,2);
+  now+=60001;p.ctx.document.visibilityState='hidden';timer.callback();
+  assert.equal(p.requests.length,2);
+  p.show();await new Promise(setImmediate);
+  assert.equal(p.requests.length,3);
+  assert.equal(p.requests[2].options.method,'GET');
+});
+
+test('failed or malformed total refresh preserves the last verified total', async () => {
+  let now=Date.parse('2026-12-01T10:00:00Z');
+  class Clock extends Date { static now() { return now; } }
+  const p=page({clock:Clock,respond:async attempt=>({
+    ok:attempt!==2,json:async()=>attempt===1?{number:268,total:273}:{number:999}
+  })});
+  await new Promise(setImmediate);
+  const timer=p.intervals.find(x=>x.ms===60000);
+  now+=60001;timer.callback();await new Promise(setImmediate);
+  assert.equal(p.ids['visitor-number'].textContent,'273');
+  now+=60001;timer.callback();await new Promise(setImmediate);
+  assert.equal(p.ids['visitor-number'].textContent,'273');
+  assert.equal(p.requests.filter(x=>x.options.method==='POST').length,1);
 });
