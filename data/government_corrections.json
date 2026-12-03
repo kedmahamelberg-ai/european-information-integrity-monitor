@@ -5377,5 +5377,12 @@
     ],
     "english_summary": "Marc Miller discussed AI and social-media risks to children with provincial and territorial ministers on November 27. He outlined proposed safety requirements for social-media and AI-chatbot services, including privacy and platform accountability, and proposed groups for intergovernmental cooperation.",
     "short_rationale": "The statement describes online safety risks to children and proposed requirements for social-media and AI-chatbot services. Its list of youth mental-health initiatives and proposed health working group does not establish a separate collective health-security threat or response."
+  },
+  {
+    "id": "c1281eb3b83764032e9e",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/economia-comercio-empresa/Paginas/2026/301126-septimo-desembolso-plan-recuperacion.aspx",
+    "source_evidence_fingerprint": "2cca0d1f236a031636f1ae87c5dc74fe84e64a78e1293f9b738f575bcc5f184d",
+    "english_summary": "The European Commission positively assessed 141 milestones and targets in Spain’s €25.861 billion seventh Recovery Plan payment request, including AI research funding and Spain’s contribution to the EuroHPC AI Gigafactory; seven milestones remain partially fulfilled pending evidence within two months."
   }
 ]
