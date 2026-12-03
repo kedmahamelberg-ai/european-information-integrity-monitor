@@ -471,9 +471,9 @@ async function init(){try{
  $('#country').insertAdjacentHTML('beforeend',countries.map(c=>`<option value="${esc(c.iso2)}">${esc(c.country_name)}</option>`).join(''));
  $('#archive-country').insertAdjacentHTML('beforeend',countries.map(c=>`<option value="${esc(c.iso2)}">${esc(c.country_name)}</option>`).join(''));
  renderBatchOptions();
- $('#topic').insertAdjacentHTML('beforeend',Object.entries(data.topic_labels||{}).map(([c,n])=>`<option value="${esc(c)}">${esc(n)}</option>`).join(''));
+ $('#topic').insertAdjacentHTML('beforeend',Object.entries(data.topic_labels||{}).sort(([,a],[,b])=>a.localeCompare(b,'en',{sensitivity:'base'})).map(([c,n])=>`<option value="${esc(c)}">${esc(n)}</option>`).join(''));
  $('#government-country').insertAdjacentHTML('beforeend',countries.map(c=>`<option value="${esc(c.iso2)}">${esc(c.country_name)}</option>`).join('')+'<option value="US">USA · benchmark (White House)</option><option value="CA">Canada · benchmark (federal releases)</option><option value="CN">China · benchmark (government news)</option>');
- const governmentLabels=[...new Set((governmentData.items||[]).flatMap(x=>[x.primary_narrative,...(x.secondary_narratives||[])].filter(Boolean)))];$('#government-narrative').insertAdjacentHTML('beforeend',governmentLabels.map(n=>`<option value="${esc(n)}">${esc(human(n))}</option>`).join(''));
+ const governmentLabels=[...new Set((governmentData.items||[]).flatMap(x=>[x.primary_narrative,...(x.secondary_narratives||[])].filter(Boolean)))].sort((a,b)=>human(a).localeCompare(human(b),'en',{sensitivity:'base'}));$('#government-narrative').insertAdjacentHTML('beforeend',governmentLabels.map(n=>`<option value="${esc(n)}">${esc(human(n))}</option>`).join(''));
  configureDateInputs();
  render();route();
  const sourceParams = new URLSearchParams(location.search);
