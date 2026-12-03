@@ -131,12 +131,15 @@ class TopicContractTests(unittest.TestCase):
         }
         original = {"topics": ["energy"], "relevance": "related", "roles": [{"entity": "EU"}],
                     "ticker_message": "Government plans strategic gas reserves."}
-        review = self.topic_review_answer(evidence)
+        review = self.topic_review_answer({"water": "p2", "cyber": "p3"})
         with patch.dict(os.environ, OPENAI_API_KEY="test"), self.call_classifier(
                 review, self.topic_confirmation(review, list(evidence))) as request:
             result = collector.review_topic_coverage(source, original)
         payload = json.loads(request.call_args_list[0].args[0].data)
-        self.assertEqual(payload["input"][1]["content"], source)
+        passages = json.loads(payload["input"][1]["content"])["source_passages"]
+        self.assertEqual(" ".join(passages.values()), source)
+        self.assertEqual(passages["p2"], evidence["water"])
+        self.assertEqual(passages["p3"], evidence["cyber"])
         task = payload["input"][0]["content"]
         self.assertIn(TOPIC_GUIDANCE, task)
         self.assertNotIn(original["ticker_message"], task)
@@ -152,7 +155,7 @@ class TopicContractTests(unittest.TestCase):
         ai = "The council advises on implementing the national AI strategy."
         sector = "The strategy promotes innovation in the creative sector."
         source = f"{ai} {sector}"
-        review = self.topic_review_answer({"artificial_intelligence": ai, "technology_supply_chains": sector})
+        review = self.topic_review_answer({"artificial_intelligence": "p1", "technology_supply_chains": "p2"})
         confirmation = {"confirmed_topics": ["artificial_intelligence"],
                         "short_rationale": "The council advises on national AI policy.",
                         "ticker_message": ai}
@@ -170,7 +173,7 @@ class TopicContractTests(unittest.TestCase):
         source = "The ministry ordered a strategic grain reserve to withstand import disruptions."
         original = {"topics": [], "relevance": "not_related", "evidence_status": "unclear",
                     "short_rationale": "Routine announcement.", "ticker_message": "Ministry announces plan."}
-        answer = self.topic_review_answer({"food_security": source})
+        answer = self.topic_review_answer({"food_security": "p1"})
         with patch.dict(os.environ, OPENAI_API_KEY="test"), self.call_classifier(
                 answer, self.topic_confirmation(answer, ["food_security"])):
             result = collector.review_topic_coverage(source, original)
@@ -190,16 +193,23 @@ class TopicContractTests(unittest.TestCase):
         self.assertEqual(result["relevance"], "not_related")
         self.assertNotIn("recovered_topic_evidence", result)
 
-    def test_blind_review_rejects_missing_checks_and_fabricated_passages(self):
-        fabricated = self.topic_review_answer({"water": "Invented drinking water reserve."})
+    def test_blind_review_rejects_missing_checks_and_unknown_passage_ids(self):
+        fabricated = self.topic_review_answer({"water": "p9999"})
         incomplete = self.topic_review_answer({})
         incomplete["topic_checks"].pop("maritime_security")
-        for answer, error in ((fabricated, "evidence_not_in_source"), (incomplete, "checks_incomplete")):
+        for answer, error in ((fabricated, "invalid_passage"), (incomplete, "checks_incomplete")):
             with self.subTest(error=error), patch.dict(os.environ, OPENAI_API_KEY="test"), self.call_classifier(
                     answer) as request:
                 with self.assertRaisesRegex(collector.TopicCoverageError, error):
                     collector.review_topic_coverage(self.source, {"topics": []})
                 self.assertEqual(request.call_count, 1)
+
+    def test_numbered_passages_preserve_the_entire_source(self):
+        source = "A headline\n\n" + "A long official passage " * 40 + "ends here.\nThe final statement."
+        passages = collector.topic_source_passages(source)
+        self.assertEqual(" ".join(passages.values()), " ".join(source.split()))
+        self.assertEqual(next(reversed(passages.values())), "The final statement.")
+        self.assertTrue(all(len(passage) <= 400 for passage in passages.values()))
 
     def test_auditor_gets_full_taxonomy_and_same_policy_position_rules(self):
         response = io.BytesIO(json.dumps({"status": "completed", "output_text": '{"issues":[]}'}).encode())

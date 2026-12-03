@@ -225,6 +225,8 @@ class GovernmentModelRecoveryTests(unittest.TestCase):
         # canonical_government_items uses URL-based IDs; match its processing order.
         records=list(collector.canonical_government_items(records).values())
         records.sort(key=lambda r:hashlib.sha256(r["id"].encode()).hexdigest())
+        records[0].update(classification_status="needs_review",
+                          classification_error="topic_review_topic_checks_evidence_not_in_source")
         labels={"relevance":"not_related","topics":[],"roles":[],"viewpoints":[]}
         source = "The ministry will restore drinking-water service after the floods."
         review = {**labels, "relevance": "related", "topics": ["water"],

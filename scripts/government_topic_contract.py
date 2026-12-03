@@ -5,7 +5,7 @@ Vocabulary helps find and describe candidates; it never assigns a topic.
 import re
 
 TOPIC_CONTRACT_VERSION = "government-topics-1"
-TOPIC_REVIEW_VERSION = "government-topic-review-1"
+TOPIC_REVIEW_VERSION = "government-topic-review-2"
 SECURITY_RELEVANCE_GUIDANCE = (
     "RELATED requires a substantive proposition about national or collective security, sovereignty, "
     "essential resources or systems, or collective resilience. The source must state a concrete "
