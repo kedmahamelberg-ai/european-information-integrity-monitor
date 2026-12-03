@@ -5481,5 +5481,21 @@
         "evidence_quote": "None of these written briefings referred to or discussed humanitarian projects concerning Gaza, evacuations, or rehabilitation."
       }
     ]
+  },
+  {
+    "id": "b56cba5052d6c065d0d7",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/parks-canada/news/2026/10/federal-government-announces-up-to-2-million-to-conserve-heritage-places.html",
+    "source_evidence_fingerprint": "7ed02348d5efc94a0ec7b188d518c76b5aa09d296f134cd879615ac1d6b62e85",
+    "evidence_quote": "For 2027-28, a total of up to $2 million is available to help ensure the protection of national historic sites, heritage lighthouses, and heritage railway stations.",
+    "viewpoints": [
+      {
+        "speaker": "Parks Canada / federal government",
+        "summary": "The government is offering cost-sharing grants for conservation and presentation of recognized heritage places.",
+        "target": "Eligible heritage-place owners and communities",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Funding is available to heritage places that have been formally recognized, but are not administered, by the federal government."
+      }
+    ]
   }
 ]
