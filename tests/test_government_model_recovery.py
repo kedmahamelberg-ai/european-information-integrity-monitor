@@ -231,6 +231,11 @@ class GovernmentModelRecoveryTests(unittest.TestCase):
                   "topic_checks": {**dict.fromkeys(collector.TOPICS, ""), "water": source},
                   "evidence_status": "reported", "short_rationale": "The release concerns drinking-water security.",
                   "ticker_message": source}
+        confirmed = {"confirmed_topics": ["water"], "short_rationale": review["short_rationale"],
+                     "ticker_message": source}
+        historical = {**records[0], "id": "older", "url": "https://example.gov/older",
+                      "classification_status": "provisional", "classifier_prompt_version": "government-hybrid-4",
+                      "relevance": "related", "topics": ["energy"], "related": True, "primary_narrative": "energy"}
         def translate(text,checkpoint,on_progress):
             checkpoint["private"] = translation("PRIVATE TRANSLATION")
             on_progress()
@@ -238,8 +243,8 @@ class GovernmentModelRecoveryTests(unittest.TestCase):
             return source, "The ministry will restore drinking-water service."
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); state=root/"state.json"; public=root/"government-data.json"
-            state.write_text(json.dumps({"items":records,"calibration_complete":True}))
-            with patch.multiple(collector,STATE=state,PUBLIC=public,CORRECTIONS=root/"none.json",REVIEW_QUEUE=root/"review.json"),patch.object(sys,"argv",["collector","--classify-only"]),patch.object(collector,"article_text",side_effect=lambda item:item["url"]),patch.object(collector,"translate_document",side_effect=translate),patch.object(collector,"ask_openai",side_effect=[labels,review]),contextlib.redirect_stdout(io.StringIO()):
+            state.write_text(json.dumps({"items":[*records, historical],"calibration_complete":True}))
+            with patch.multiple(collector,STATE=state,PUBLIC=public,CORRECTIONS=root/"none.json",REVIEW_QUEUE=root/"review.json"),patch.object(sys,"argv",["collector","--classify-only"]),patch.object(collector,"article_text",side_effect=lambda item:item["url"]),patch.object(collector,"translate_document",side_effect=translate),patch.object(collector,"ask_openai",side_effect=[labels,review,confirmed]),contextlib.redirect_stdout(io.StringIO()):
                 collector.main()
             saved={r["id"]:r for r in json.loads(state.read_text())["items"]}
             self.assertEqual(saved[records[0]["id"]]["classification_status"],"provisional")
@@ -247,6 +252,8 @@ class GovernmentModelRecoveryTests(unittest.TestCase):
             self.assertEqual(published[records[0]["id"]]["topics"], ["water"])
             self.assertTrue(published[records[0]["id"]]["related"])
             self.assertNotIn("recovered_topic_evidence", published[records[0]["id"]])
+            self.assertEqual(published["older"]["topics"], ["energy"])
+            self.assertEqual(published["older"]["classification_status"], "provisional")
             self.assertNotIn("translation_checkpoint",saved[records[0]["id"]])
             self.assertEqual(saved[records[1]["id"]]["classification_status"],"needs_review")
             self.assertIn("translation_checkpoint",saved[records[1]["id"]])

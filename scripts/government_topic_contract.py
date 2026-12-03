@@ -17,7 +17,10 @@ SECURITY_RELEVANCE_GUIDANCE = (
     "requires a concrete hazard, adaptation or risk protection. Political institutions requires an "
     "institutional security or sovereignty issue. Diplomacy and alliances requires substantive "
     "international security cooperation. Technology and supply chains covers explicit technology "
-    "dependence or supply-chain security, including food-supply-chain resilience. Apply the same "
+    "dependence or supply-chain security, including food-supply-chain resilience. Routine adoption, "
+    "general technology-sector growth, innovation and AI sovereignty alone do not establish "
+    "technology_supply_chains. Require a specific dependency, vulnerability or supply-chain measure. "
+    "Apply the same "
     "threshold to every topic, including other_security."
 )
 AI_COPY_GUIDANCE = (

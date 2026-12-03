@@ -5556,5 +5556,18 @@
     ],
     "short_rationale": "The revised page reports that the cabinet meeting took place and was followed by a press conference. It does not describe the approved measures in the article text; the page alone establishes no substantive security narrative. The original publication metadata is 2 December; the 3 December header corresponds to its update.",
     "source_evidence_fingerprint_after": "4f0946527468d4aac8d28150da888c54da4a8be4d18edd8691045dcb1004d64e"
+  },
+  {
+    "id": "85a56ea8e6c05b43b37a",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/canadian-heritage/news/2026/11/ministers-miller-and-solomon-announce-members-of-the-advisory-council-on-artificial-intelligence-and-culture.html",
+    "source_evidence_fingerprint": "854c167c4b01a7da99a50e8d4ff219c6cf8facb9383673e6389e07281aa0ffaa",
+    "relevance": "related",
+    "topics": [
+      "artificial_intelligence"
+    ],
+    "evidence_quote": "It will provide ongoing advice and insight to guide implementation of Canada’s National AI Strategy",
+    "ticker_message": "Canada appoints a cultural advisory council to guide implementation of its national AI strategy.",
+    "short_rationale": "The council is a concrete governance measure to advise on implementing the National AI Strategy in Canada’s cultural sector. The strategy is tied to AI sovereignty. The release identifies no technology supply-chain dependence or security measure."
   }
 ]

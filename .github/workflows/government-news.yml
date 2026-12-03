@@ -35,6 +35,10 @@ on:
         required: false
         default: false
         type: boolean
+      checkpoint_run_id:
+        description: Optional main-branch run ID whose exact saved checkpoint should be restored
+        required: false
+        type: string
 permissions:
   contents: write
   actions: read
@@ -101,6 +105,7 @@ jobs:
             echo 'scope=all' >> "$GITHUB_OUTPUT"
           fi
       - name: Restore collection checkpoint
+        if: inputs.checkpoint_run_id == ''
         uses: actions/cache/restore@v4
         with:
           path: data/government_state.json
@@ -109,6 +114,13 @@ jobs:
             government-checkpoint-hybrid-v3-${{ github.ref_name }}-
             government-checkpoint-hybrid-v3-main-
             government-checkpoint-hybrid-v2-${{ github.ref_name }}-
+      - name: Restore specific main checkpoint
+        if: inputs.checkpoint_run_id != ''
+        uses: actions/cache/restore@v4
+        with:
+          path: data/government_state.json
+          key: government-checkpoint-hybrid-v3-main-${{ inputs.checkpoint_run_id }}
+          fail-on-cache-miss: true
       - name: Restore source-reviewed full China speech
         run: python scripts/repair_government_full_speech.py
       - name: Check saved daily progress
