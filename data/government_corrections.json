@@ -5825,5 +5825,25 @@
       "completed_at": "2026-12-03T19:11:15.254268+00:00",
       "review_origin": "source_reviewed_agent"
     }
+  },
+  {
+    "id": "4324ab17da91fadb55cd",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://departmentofinformation.gov.mt/press-release/2026/pr262082",
+    "source_evidence_fingerprint": "c8050e97e59387b93397b6ef1bc351462cfacf388274bbdd750c8b3f6fcad898",
+    "source_evidence_fingerprint_after": "58790bd55d51e36dd993d7468595442f07805d85503c2607ddb60199741e6aa9",
+    "resolves_classification_error": "summary_and_ticker_unavailable",
+    "relevance": "related",
+    "evidence_status": "reported",
+    "source_text_chars": 2406,
+    "source_text_sha256": "46ea9372228a4a4ac929ccd19379cb26bb4b376f631d6e08183929fd7fa0a2e1",
+    "topics": [
+      "armed_conflict",
+      "diplomacy_alliances"
+    ],
+    "english_summary": "Malta’s president received the credentials of ambassadors from Cuba, Slovenia and Czechia. She said Russia–Ukraine peace talks should include the parties directly concerned and an active EU role, and reaffirmed Malta’s commitment to assist people affected by the war.",
+    "ticker_message": "Malta’s president calls for direct parties and an active EU role in Russia–Ukraine peace talks.",
+    "evidence_quote": "n-negozjati għall-paċi għandhom jinvolvu lill-partijiet direttament konċernati",
+    "short_rationale": "During a credentials ceremony, the president took a substantive position on participation in Russia–Ukraine peace talks and on preventing the conflict from spreading. She also reaffirmed Malta’s commitment to assist people affected by the war. The release identifies no displacement and describes the ambassadors’ non-resident status."
   }
 ]
