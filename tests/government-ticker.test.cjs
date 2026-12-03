@@ -18,7 +18,7 @@ test('returning from Government Narratives measures the visible ticker before se
   const location = {hash: '#government'};
   const nav = [{hash: '#monitor', setAttribute() {}}, {hash: '#government', setAttribute() {}}];
   const context = {
-    location,
+    location, window: {},
     document: {querySelectorAll: () => nav},
     $: selector => selector === '#government-ticker .ticker-track' ? track : sections[selector.slice(1)],
   };

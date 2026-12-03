@@ -97,7 +97,7 @@
       banner = document.createElement('section');
       banner.id = 'monitor-cookie-choice';
       banner.setAttribute('aria-labelledby','monitor-cookie-title');
-      banner.innerHTML = '<h2 id="monitor-cookie-title">Analytics cookie choice</h2><p>Allow analytics cookies to help us understand visits and which pages people view? Without them, we use basic cookieless counts. Advertising choices are separate.</p><button type="button" data-analytics-choice="granted">Allow analytics cookies</button><button type="button" data-analytics-choice="denied">Continue without cookies</button><a href="/privacy.html">Privacy details</a>';
+      banner.innerHTML = '<h2 id="monitor-cookie-title">Another cookie request? We understand.</h2><p>Would it be too much to ask for your help improving this independent website? Analytics cookies show which pages readers find useful. Your choice is optional and you can change it anytime. Without them, we use basic cookieless counts. Advertising choices are separate.</p><button type="button" data-analytics-choice="granted">Allow analytics cookies</button><button type="button" data-analytics-choice="denied">Continue without cookies</button><a href="/privacy.html">Privacy details</a>';
       banner.addEventListener('click', event => {
         const button = event.target.closest('[data-analytics-choice]');
         if (button) { setConsent(button.dataset.analyticsChoice); document.getElementById('monitor-analytics-settings')?.focus(); }

@@ -20,7 +20,7 @@ test('government renderer limits actual article cards while retaining the comple
  const nodes=new Map();const $=selector=>{if(!nodes.has(selector))nodes.set(selector,{value:'all',innerHTML:''});return nodes.get(selector);};
  const items=Array.from({length:6001},(_,id)=>({id:String(id),classification_status:'provisional',country_code:'US',related:true,published_date:'2026-12-03',url:'https://example.test/'+id}));
  const noop=()=>{};
- const scope={$,governmentData:{items},governmentSourceDirectory:{sources:[]},getGovernmentHighlights:()=>[],governmentCountryLabel:()=> 'USA',
+ const scope={$,governmentDataLoaded:true,governmentData:{items},governmentSourceDirectory:{sources:[]},getGovernmentHighlights:()=>[],governmentCountryLabel:()=> 'USA',
   updateTrendCountries:noop,updateTrendTopics:noop,renderGovernmentTrends:noop,updateGovernmentTickerSpeed:noop,renderSceneCarousel:noop,
   location:{search:'',hash:'#government'},URLSearchParams,esc:String,human:String,num:String};
  const start=source.indexOf('const GOVERNMENT_PAGE_SIZE='),end=source.indexOf('function renderRanking()',start);
@@ -42,7 +42,7 @@ test('focus and visibility refresh bursts share one request chain, then preserve
   renderGovernment:()=>rendered.push('government'),renderMap:()=>{},snapshotResponse:path=>{
    requests.push(path);return requests.length===1?new Promise(resolve=>{resolveFirst=resolve;}):Promise.resolve({videos:[],batches:[],as_of:'2026-12-03T08:00:00Z'});
   }};
- vm.runInNewContext('let snapshotReady=true,refreshInFlight=false,lastRefreshAt=0;let governmentData={items:[],as_of:"2026-12-03T08:00:00Z"};let data={videos:[],batches:[],as_of:"2026-12-03T08:00:00Z"};function orderBatches(x){return x;}'+source.slice(start,end)+';this.refresh=refreshSnapshot;this.getGovernment=()=>governmentData;',scope);
+ vm.runInNewContext('let snapshotReady=true,refreshInFlight=false,lastRefreshAt=0,governmentLoadPromise=null;let governmentData={items:[],as_of:"2026-12-03T08:00:00Z"};let data={videos:[],batches:[],as_of:"2026-12-03T08:00:00Z"};function orderBatches(x){return x;}'+source.slice(start,end)+';this.refresh=refreshSnapshot;this.getGovernment=()=>governmentData;',scope);
  const pending=scope.refresh();await Promise.all(Array.from({length:12},()=>scope.refresh()));
  assert.equal(requests.length,1);
  resolveFirst({items:[],as_of:'2026-12-03T08:00:00Z'});await pending;
@@ -51,4 +51,39 @@ test('focus and visibility refresh bursts share one request chain, then preserve
  assert.equal(scope.getGovernment().as_of,'2026-12-03T08:00:00Z');
  now+=60001;scope.snapshotResponse=async()=>null;await scope.refresh();
  assert.equal(scope.getGovernment().as_of,'2026-12-03T08:00:00Z');
+});
+
+test('core navigation becomes ready while government data is still loading',async()=>{
+ const nodes=new Map(),requests=[];const $=key=>{if(!nodes.has(key))nodes.set(key,{innerHTML:'',hidden:false,insertAdjacentHTML(){}});return nodes.get(key);};
+ let governmentStarted=false;
+ const scope={$,document:{documentElement:{dataset:{build:'test'}}},window:{},location:{hash:'#monitor',search:''},URLSearchParams,console,
+  snapshotResponse:async path=>{requests.push(path);return path.startsWith('data.json')?{videos:[],inventory:[],batches:[],topic_labels:{}}:path.startsWith('countries')?[]:path.startsWith('assets/')?{features:[]}:path.startsWith('government-sources')?{sources:[]}:'';},
+  renderBatchOptions(){},configureDateInputs(){},render(){},route(){},geometry(){},esc:String,human:String,
+  loadGovernmentSnapshot(){governmentStarted=true;return new Promise(()=>{});}
+ };
+ const start=source.indexOf('async function init(){'),end=source.indexOf('async function loadGovernmentSnapshot(',start);
+ vm.runInNewContext('let data,countries,governmentSourceDirectory,inventory,snapshotReady=false;'+source.slice(start,end)+';this.init=init;',scope);
+ await scope.init();
+ assert.equal(scope.window.monitorDataReady,true);assert.equal(governmentStarted,true);
+ assert.equal(requests.some(p=>p.startsWith('government-data')||p.startsWith('government-display')),false);
+ assert.equal($('#snapshot-status').hidden,true);
+});
+
+test('hidden government panels do not build trends or article cards',()=>{
+ const nodes=new Map();const $=key=>{if(!nodes.has(key))nodes.set(key,{hidden:key==='#government',innerHTML:''});return nodes.get(key);};
+ let trends=0;const noop=()=>{};
+ const scope={$,governmentDataLoaded:true,governmentData:{items:[]},governmentSourceDirectory:{sources:[]},getGovernmentHighlights:()=>[],
+ updateTrendCountries:()=>{trends++},updateTrendTopics:noop,renderGovernmentTrends:()=>{trends++},updateGovernmentTickerSpeed:noop,renderSceneCarousel:noop,
+ location:{search:'',hash:'#monitor'},URLSearchParams,esc:String,human:String,num:String};
+ const start=source.indexOf('const GOVERNMENT_PAGE_SIZE='),end=source.indexOf('function renderRanking()',start);
+ vm.runInNewContext(source.slice(start,end)+';this.render=renderGovernment;',scope);scope.render();
+ assert.equal(trends,0);assert.equal($('#government-source-list').innerHTML,'');
+});
+
+test('benchmark chart dates include October 1 without inventing a first record',()=>{
+ const start=source.indexOf('function firstPublishedDate('),end=source.indexOf('function trendCountrySeries(',start),scope={MONITOR_START_DATE:'2026-10-04'};
+ vm.runInNewContext(source.slice(start,end)+';this.first=firstPublishedDate;this.start=governmentCoverageStart;',scope);
+ assert.equal(scope.start('CN'),'2026-10-01');assert.equal(scope.start('CA'),'2026-10-01');assert.equal(scope.start('all'),'2026-10-04');
+ assert.equal(scope.first([{country_code:'CN',published_date:'2026-10-05'}],'CN'),'2026-10-05');
+ assert.equal(scope.first([],'CN'),null);
 });
