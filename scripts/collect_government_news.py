@@ -409,10 +409,10 @@ def transport_url(url):
     return urllib.parse.urlunsplit((parts.scheme,netloc,path,query,""))
 
 
-def fetch_archive_with_route_fallback(url, *, timeout=20):
+def fetch_archive_with_route_fallback(url, *, timeout=20, limit=2_000_000):
     """Retry a failed official archive over a fresh IPv4 connection."""
     try:
-        return fetch(url, timeout=timeout)
+        return fetch(url, timeout=timeout, limit=limit)
     except urllib.error.HTTPError as error:
         if error.code not in {408, 421, 500, 502, 503, 504}:
             raise
@@ -420,7 +420,7 @@ def fetch_archive_with_route_fallback(url, *, timeout=20):
     except (urllib.error.URLError, TimeoutError, ConnectionError):
         pass
     print("::warning::Trying the same official archive over IPv4 after source transport failure: " + url, flush=True)
-    return fetch_ipv4(url, timeout=timeout)
+    return fetch_ipv4(url, timeout=timeout, limit=limit)
 
 
 def _fetch_once(url, limit=2_000_000, timeout=8, user_agent=UA):
@@ -1098,6 +1098,47 @@ def discover_moldova(country,start,end):
     return entries,country["url"]
 
 
+ITALY_TEXT_POLICY = 'italy-body-publication-v1'
+
+
+def italy_article_metadata(url):
+    """The archive date changes on edits; retain the article's original date."""
+    _,body=fetch(url,timeout=25)
+    published=publication_date(body,url)
+    if not published or published.tzinfo is None:
+        raise RuntimeError('Italian article lacks an unambiguous original publication date')
+    parser=ClassText('field-name-body'); parser.feed(body.decode('utf-8','replace'))
+    text=re.sub(r'\s+',' ',' '.join(parser.parts)).strip()
+    if len(text)<40: raise RuntimeError('Italian cabinet news article has no usable text')
+    return {'published_at':published.astimezone(dt.timezone.utc).isoformat(),
+            'published_date':published.astimezone(ROME).date().isoformat(),
+            'publication_precision':'instant','text':text,
+            'source_text_sha256':hashlib.sha256(text.encode()).hexdigest(),
+            'source_extraction_version':ITALY_TEXT_POLICY}
+
+
+def reconcile_italy_revision(previous,item):
+    """Reclassify only an evidenced body change; never overwrite reviewed copy."""
+    if item.get('country_code')!='IT' or not item.get('source_text_sha256'): return False
+    old_hash=previous.get('source_text_sha256')
+    changed=(old_hash!=item['source_text_sha256'] if old_hash else
+             previous.get('source_text_chars') is not None and previous['source_text_chars']!=len(item['text']))
+    if not changed:
+        previous.setdefault('source_text_sha256',item['source_text_sha256'])
+        return False
+    if previous.get('human_reviewed') or previous.get('source_reviewed'):
+        previous['source_revision_pending']=True
+        previous['source_revision_sha256']=item['source_text_sha256']
+        print('::warning::Reviewed Italian source changed; source review required: '+previous['id'],flush=True)
+        return False
+    aliases=previous.get('source_aliases',[])
+    previous.clear(); previous.update(item)
+    previous['source_aliases']=aliases
+    previous['classification_status']='pending_classification'
+    previous['source_revision_pending']=True
+    return True
+
+
 def discover_italy(country,start,end):
     """Page the official Palazzo Chigi news cards back to the requested date."""
     first,last=start.astimezone(ROME).date(),end.astimezone(ROME).date()
@@ -1129,8 +1170,7 @@ def discover_italy(country,start,end):
             title=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',match.group(2)))).strip()
             published=dt.datetime.combine(day,dt.time.min,ROME).astimezone(dt.timezone.utc)
             entries.append({"country":country["name"],"country_code":"IT","url":article_url,"title":title,
-                            "published_at":published.isoformat(),"published_date":day.isoformat(),
-                            "publication_precision":"day","text":""})
+                            'archive_updated_date':day.isoformat(),**italy_article_metadata(article_url)})
         if oldest is not None and oldest<first: break
     else: raise RuntimeError("Italian cabinet news archive exceeded 25 pages")
     return entries,country["url"]
@@ -1996,12 +2036,23 @@ def discover_kosovo(country,start,end):
 
 def spain_post(url,fields):
     payload=urllib.parse.urlencode(fields).encode()
-    response=subprocess.run(["curl","-fsSL","--max-time","25","--data-binary","@-",
-                             "-H","Content-Type: application/x-www-form-urlencoded; charset=UTF-8",
-                             "-A",UA,url],input=payload,capture_output=True,timeout=30)
-    if response.returncode or not response.stdout:
-        raise RuntimeError(f"Spanish government archive callback failed: {response.stderr.decode('utf-8','replace')[:180]}")
-    return response.stdout.decode("utf-8","replace")
+    # This callback only reads an archive page. Retry its exact form on a
+    # transient transport failure, never an access denial or invalid form.
+    for attempt in range(3):
+        try:
+            response=subprocess.run(["curl","-fsSL","--max-time","25","--data-binary","@-",
+                                     "-H","Content-Type: application/x-www-form-urlencoded; charset=UTF-8",
+                                     "-A",UA,url],input=payload,capture_output=True,timeout=30)
+            if not response.returncode and response.stdout:
+                return response.stdout.decode("utf-8","replace")
+            error=response.stderr.decode('utf-8','replace')[:180]
+            transient=response.returncode in {5,6,7,18,28,52,55,56} or (
+                response.returncode==22 and re.search(r'\b(?:408|429|500|502|503|504)\b',error))
+        except subprocess.TimeoutExpired:
+            error='archive callback timed out'; transient=True
+        if not transient or attempt==2:
+            raise RuntimeError(f"Spanish government archive callback failed: {error}")
+        time.sleep(attempt+1)
 
 
 def spain_form(page):
@@ -2175,7 +2226,7 @@ def discover_san_marino(country,start,end):
     # The API caps each response at 1,000 items, even when total is larger.
     rows=[]; total=None; page_size=1000
     for offset in range(0,100_000,page_size):
-        _,body=fetch(f"{api}&limit={page_size}&offset={offset}",limit=12_000_000,timeout=60)
+        _,body=fetch_archive_with_route_fallback(f"{api}&limit={page_size}&offset={offset}",limit=12_000_000,timeout=60)
         payload=json.loads(body)
         page=payload.get("results")
         reported_total=payload.get("total")
@@ -3014,6 +3065,10 @@ def article_text(item):
         if len(article)<40: raise RuntimeError("Swedish press release has no usable body text")
         return article
     if item["country_code"]=="IT":
+        cached=item.get('text','')
+        if (item.get('source_extraction_version')==ITALY_TEXT_POLICY and len(cached)>=40
+                and hashlib.sha256(cached.encode()).hexdigest()==item.get('source_text_sha256')):
+            return cached
         _,body=fetch(item["url"])
         parser=ClassText("field-name-body"); parser.feed(body.decode("utf-8","replace"))
         article=re.sub(r'\s+',' ',' '.join(parser.parts)).strip()
@@ -3478,7 +3533,9 @@ def main():
                 source_start=starts_by_code[source["iso2"]]
                 for item in entries:
                     pub=date_value(item.get("published_at"))
-                    if pub and item.get("publication_precision")=="day":
+                    if pub and item.get('country_code')=='IT' and item.get('archive_updated_date'):
+                        if not source_start.astimezone(ROME).date()<=dt.date.fromisoformat(item['archive_updated_date'])<=end.astimezone(ROME).date(): continue
+                    elif pub and item.get("publication_precision")=="day":
                         source_tz=SOURCE_TIMEZONES.get(item["country_code"],AMSTERDAM)
                         day=dt.date.fromisoformat(item["published_date"]) if item.get("published_date") else pub.astimezone(source_tz).date()
                         # A date-only source cannot distinguish posts on either side
@@ -3492,6 +3549,8 @@ def main():
                     if previous is not None:
                         register_aliases(previous,item)
                         identity_index.update(index_records([previous]))
+                        if reconcile_italy_revision(previous,item):
+                            candidates.append(previous)
                         update_discovered_date(previous, item)
                     elif item["id"] not in discovered_links:
                         discovered_links[item["id"]]={key:item[key] for key in ("id","url","country_code","published_at")}
@@ -3691,7 +3750,7 @@ def main():
                 save_government_checkpoint(state,existing.values(),source_cursors,calibration_complete)
                 print(f"::warning::Held {item['country_code']} {item['id']}: AI topic absent from published copy",flush=True)
                 continue
-            item.update(labels); item["related"]=labels["relevance"]=="related"; item["primary_narrative"]=(labels["topics"] or ["none_unclear"])[0]; item["secondary_narratives"]=labels["topics"][1:]; item["classification_status"]="provisional"; item["classifier_prompt_version"]=CLASSIFIER_PROMPT_VERSION; item["review_sample"]=(int(item["id"][:8],16)%100<3); item["calibration_item"]=bool(calibrating and not calibration_ids); item["source_text_chars"]=len(text); item["translated_text_chars"]=len(item["english_translation"]); item["translation_complete"]=True; item.pop("text",None); item.pop("english_translation",None); existing[item["id"]]=item; STATE.parent.mkdir(exist_ok=True); save_government_checkpoint(state,existing.values(),source_cursors,calibration_complete)
+            item.pop("source_revision_pending",None); item.update(labels); item["related"]=labels["relevance"]=="related"; item["primary_narrative"]=(labels["topics"] or ["none_unclear"])[0]; item["secondary_narratives"]=labels["topics"][1:]; item["classification_status"]="provisional"; item["classifier_prompt_version"]=CLASSIFIER_PROMPT_VERSION; item["review_sample"]=(int(item["id"][:8],16)%100<3); item["calibration_item"]=bool(calibrating and not calibration_ids); item["source_text_chars"]=len(text); item["translated_text_chars"]=len(item["english_translation"]); item["translation_complete"]=True; item.pop("text",None); item.pop("english_translation",None); existing[item["id"]]=item; STATE.parent.mkdir(exist_ok=True); save_government_checkpoint(state,existing.values(),source_cursors,calibration_complete)
             print(f"Classified {position}/{cap}: {item['country_code']} {item['id']} {labels['relevance']} {','.join(labels['topics'])}",flush=True)
             successful_classifications+=1
         for item in candidates[cap:]:
@@ -3724,7 +3783,7 @@ def main():
         "interpretation":"A single runner cannot prove a site is offline or that collection is blocked. Compare the exact section URL from an independent network before assigning a cause."
     },ensure_ascii=False,indent=2)+"\n")
     REVIEW_QUEUE.parent.mkdir(exist_ok=True)
-    REVIEW_QUEUE.write_text(json.dumps({"instructions":"Review every calibration_item before calibration is complete, every needs_review or source_incomplete item, and thereafter the 3% routine sample. Return corrections as a JSON array with id, relevance, topics, roles and viewpoints where changed. Corrections calibrate later batches.","items":[{k:v for k,v in item.items() if k in {"id","country","country_code","url","title","published_at","english_summary","relevance","topics","evidence_status","evidence_quote","roles","viewpoint_structure","viewpoints","ticker_message","short_rationale","calibration_item","review_sample","classification_status","classification_error","withhold_reason","proposed_topics"}} for item in out["items"] if (item.get("calibration_item") and not item.get("human_reviewed")) or item.get("classification_status") in {"needs_review","source_incomplete"} or (item.get("classification_status")=="provisional" and item.get("review_sample") and not item.get("human_reviewed"))]},ensure_ascii=False,indent=2)+"\n")
+    REVIEW_QUEUE.write_text(json.dumps({"instructions":"Review every calibration_item before calibration is complete, every needs_review or source_incomplete item, and thereafter the 3% routine sample. Return corrections as a JSON array with id, relevance, topics, roles and viewpoints where changed. Corrections calibrate later batches.","items":[{k:v for k,v in item.items() if k in {"id","country","country_code","url","title","published_at","english_summary","relevance","topics","evidence_status","evidence_quote","roles","viewpoint_structure","viewpoints","ticker_message","short_rationale","calibration_item","review_sample","classification_status","classification_error","withhold_reason","proposed_topics","source_revision_pending","source_revision_sha256"}} for item in out["items"] if item.get("source_revision_pending") or (item.get("calibration_item") and not item.get("human_reviewed")) or item.get("classification_status") in {"needs_review","source_incomplete"} or (item.get("classification_status")=="provisional" and item.get("review_sample") and not item.get("human_reviewed"))]},ensure_ascii=False,indent=2)+"\n")
     ok=sum(x["status"]=="discovered" for x in sources_status)
     print(json.dumps({"window_start":out["window_start"],"window_end":out["window_end"],"sources_ok":ok,"sources_unavailable":sum(x["status"]!="discovered" for x in sources_status),"batch_items":len(candidates),"classified_this_run":sum(x.get("classification_status")=="provisional" for x in candidates[:cap]),"stored_items":len(existing),"awaiting_calibration":sum(x.get("classification_status")=="awaiting_calibration" for x in out["items"]),"pending_classification":sum(x.get("classification_status")=="pending_classification" for x in out["items"]),"calibration_review_items":sum(bool(x.get("calibration_item") and not x.get("human_reviewed")) for x in out["items"]),"routine_review_items":sum(bool(x.get("review_sample") is True and not x.get("human_reviewed")) for x in out["items"]),"needs_review":sum(x.get("classification_status")=="needs_review" for x in out["items"])}))
     if request_rejections and not successful_classifications:

@@ -115,6 +115,8 @@ jobs:
               'tests/test_canada_china_collectors.py',
               'tests/test_hungary_collector.py',
               'tests/test_government_transport_url.py',
+              'tests/test_government_archive_retry.py',
+              'tests/test_italy_source_revisions.py',
               'tests/test_government_recovery.py',
               'tests/test_government_model_recovery.py',
           }
