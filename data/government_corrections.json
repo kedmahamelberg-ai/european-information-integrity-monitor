@@ -5569,5 +5569,148 @@
     "evidence_quote": "It will provide ongoing advice and insight to guide implementation of Canada’s National AI Strategy",
     "ticker_message": "Canada appoints a cultural advisory council to guide implementation of its national AI strategy.",
     "short_rationale": "The council is a concrete governance measure to advise on implementing the National AI Strategy in Canada’s cultural sector. The strategy is tied to AI sovereignty. The release identifies no technology supply-chain dependence or security measure."
+  },
+  {
+    "id": "172a19769e2b77ad966f",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://departmentofinformation.gov.mt/press-release/2026/pr262085",
+    "source_evidence_fingerprint": "a23e73ca346300e53fa4cdcc5467c92579f019d93cab72de838338ad1d2060f1",
+    "source_evidence_fingerprint_after": "18aabb188248713595db2df43297570d79defa4c6388530d9e45e79ccc03c8e0",
+    "resolves_classification_error": "topic_checks_disagree_with_topics",
+    "relevance": "related",
+    "evidence_status": "reported",
+    "source_text_chars": 2976,
+    "source_text_sha256": "aa6d0bdbe168c5fde532331c85018501528a133cf09ecd5898dfc9ccbaa17ce3",
+    "topics": [
+      "climate_environment"
+    ],
+    "english_summary": "Malta convened a national forum on Oriental hornet control and bee conservation. The forum is part of an approximately €1 million package that includes support for bee colonies, a national hotline and coordinated nest removal.",
+    "ticker_message": "Malta convenes a national forum on Oriental hornet control and bee conservation.",
+    "evidence_quote": "it-twaqqif ta’ hotline nazzjonali u servizz koordinat għat-tneħħija tal-bejtiet",
+    "short_rationale": "The release describes a funded national response to pressure on bee colonies and natural heritage. Measures include bee conservation, support for colonies, a hotline and coordinated Oriental hornet nest removal."
+  },
+  {
+    "id": "a6801e2042ebb16508be",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://departmentofinformation.gov.mt/press-release/2026/pr262086",
+    "source_evidence_fingerprint": "af38e3c265b04a7bf30feb6f49823858e147ee545fd6e49b04b3231f5bd431d6",
+    "source_evidence_fingerprint_after": "717545ad60803a98ee9d7b24091045ac3c1cc1367c210fb72ef0c5714a91e03d",
+    "resolves_classification_error": "topic_review_topic_checks_invalid_passage",
+    "relevance": "not_related",
+    "evidence_status": "reported",
+    "source_text_chars": 1969,
+    "source_text_sha256": "85101c3365ddaf9b51eb9a2c4485e98321f135b2f0345188b380994d5ea1b981",
+    "topics": [],
+    "english_summary": "Mater Dei Hospital completed a fourth orthopaedic ward with 15 beds for urgent care. Malta also reported progress on expanding the emergency department, where individual treatment spaces are expected to double from 35 to 70.",
+    "ticker_message": "Malta’s Mater Dei Hospital prepares to open a 15-bed orthopaedic ward.",
+    "evidence_quote": "Fl-Isptar Mater Dei tlestew ix-xogħlijiet fuq ir-raba’ sala ddedikata għall-ortopedija",
+    "short_rationale": "The release describes routine expansion of hospital capacity for orthopaedic and emergency patients. Its examples concern individual injuries and operations. No collective health threat or disruption to essential services is identified."
+  },
+  {
+    "id": "4ed3112be0dce65d04a6",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/fisheries-oceans/news/2026/12/minister-thompson-launches-new-60-million-fund-to-support-the-conservation-of-wild-salmon-in-atlantic-canada-and-quebec.html",
+    "source_evidence_fingerprint": "35a1ce99817fe6a03ef8206ecb9635f046ce0ba0d109282f46b2dbee10d2d6b9",
+    "source_evidence_fingerprint_after": "612be44ddb28977881e51ac73e8c9cd85c9656bd4ab06c91885f00651cf4711a",
+    "resolves_classification_error": "summary_exceeds_45_words",
+    "relevance": "related",
+    "evidence_status": "reported",
+    "source_text_chars": 4046,
+    "source_text_sha256": "dc300ac64bb369e701be36fbe8b586e2805289d3328db85de6916189ad882ce6",
+    "topics": [
+      "climate_environment"
+    ],
+    "english_summary": "Canada launched the five-year, C$60 million ASPIRE fund to restore wild Atlantic salmon and their habitats in Atlantic Canada and Quebec. The fund draws on C$81.7 million announced in March and supports work with Indigenous communities and conservation organizations.",
+    "ticker_message": "Canada launches a five-year C$60 million fund to restore wild Atlantic salmon and their habitats.",
+    "evidence_quote": "restore aquatic habitats, and strengthen the resilience of populations across Atlantic Canada and Quebec",
+    "short_rationale": "The fund targets threats to wild salmon, habitat recovery and population resilience under a national strategy that explicitly seeks climate-resilient salmon populations. Its stated objective is conservation."
+  },
+  {
+    "id": "2fd686d9fb729a9afafa",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://gouvernement.lu/fr/actualites/toutes_actualites/communiques/2026/12-decembre/03-bettel-chine.html",
+    "source_evidence_fingerprint": "9bd63e1e6e780bc77ff609178bec86fd023b21314560c920b64e821cd74e684b",
+    "source_evidence_fingerprint_after": "75a888df5bfa4735523acb7ba06085c206dc846cbf69336b9f58881816f8754b",
+    "resolves_classification_error": "summary_exceeds_45_words",
+    "relevance": "related",
+    "evidence_status": "reported",
+    "source_text_chars": 2712,
+    "source_text_sha256": "81439a06f1032e68e48b4b4da4ef895b8d7645c3b5e17d61f9299f33f39c7280",
+    "topics": [
+      "diplomacy_alliances",
+      "armed_conflict"
+    ],
+    "english_summary": "Luxembourg’s Xavier Bettel discussed international security with China’s Wang Yi in Beijing. Both reaffirmed their commitment to the UN Charter. Bettel condemned Russia’s attacks in Ukraine, reaffirmed Luxembourg’s support for Ukraine and backed continued EU–China trade dialogue.",
+    "ticker_message": "Luxembourg and China discuss international security, and Bettel condemns Russian attacks in Ukraine.",
+    "evidence_quote": "Les deux ministres ont réaffirmé leur attachement à la Charte des Nations unies.",
+    "short_rationale": "The ministers discussed threats to international security and reaffirmed the UN Charter. Bettel highlighted China’s UN Security Council role, condemned Russian attacks causing civilian casualties and reaffirmed support for Ukraine."
+  },
+  {
+    "id": "bddea0f616261be2b6c4",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/12/03/kabinet-investeert-in-herstel-kwetsbare-natuurgebieden",
+    "source_evidence_fingerprint": "d00630fdc7e9f8b1d8807aa32fac0daedae3a00c9413edf40a5cacdb6f66bc26",
+    "source_evidence_fingerprint_after": "f11e3db42133426fcd93a2c76f17c140e18be10f21ed2bd4a17258148d86c1b2",
+    "resolves_classification_error": "summary_exceeds_45_words",
+    "relevance": "related",
+    "evidence_status": "reported",
+    "source_text_chars": 3674,
+    "source_text_sha256": "ffca0c180504c6b53ec911efbfb2e5a48cac5050a91e555771c665a139b87ba9",
+    "topics": [
+      "climate_environment",
+      "water"
+    ],
+    "english_summary": "The Dutch government allocated an additional €22.8 million for nature restoration in Limburg and North Brabant in 2027. Projects will improve water retention and rainwater infiltration, reduce waterlogging in the Geul Valley, and make forests more resilient to climate change.",
+    "ticker_message": "The Netherlands allocates €22.8 million for nature restoration and water management in 2027.",
+    "evidence_quote": "Daarmee wil het kabinet natuurgebieden weerbaarder maken tegen onder meer droogte, verzuring en klimaatverandering.",
+    "short_rationale": "The projects respond to drought, heat and climate change. Removing drains in the Geul Valley improves infiltration and reduces waterlogging, while North Brabant measures retain water and make forests more climate-resilient."
+  },
+  {
+    "id": "76eb7883c7a4ab74dc16",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://vlada.gov.hr/cjelokupan-proces-obnove-trebao-biti-dovrsen-do-2030/47703",
+    "source_evidence_fingerprint": "6bd0c0f39a4ecba7dab9323d8295613e37a8bd5d54c2c5141850ff1d9eb5ccf9",
+    "source_evidence_fingerprint_after": "693d5962fafc01c05fe1af817b3311d01984bc052fc6098acd70f80409fa8961",
+    "resolves_classification_error": "http_400_invalid_prompt",
+    "relevance": "related",
+    "evidence_status": "reported",
+    "source_text_chars": 25955,
+    "source_text_sha256": "4931f8a7a24b8047ca7aaf6c44603ae320a4fdbca50ffb205badab23a78622d4",
+    "topics": [
+      "civil_protection",
+      "critical_infrastructure",
+      "climate_environment",
+      "water",
+      "sovereignty_borders",
+      "diplomacy_alliances",
+      "armed_conflict",
+      "energy",
+      "food_security",
+      "health_biosecurity",
+      "terrorism_organised_crime"
+    ],
+    "english_summary": "Croatia expects post-earthquake reconstruction to finish by 2030. The cabinet also approved hazardous-waste cleanup in Gospić, rail investment, and steps toward agreements with Montenegro on the land border and compensation for wartime detainees.",
+    "ticker_message": "Croatia targets 2030 for earthquake recovery and opens steps toward a land-border treaty with Montenegro.",
+    "evidence_quote": "izabran strateški koncept protupotresne konstrukcijske obnove u skladu sa suvremenim standardima",
+    "short_rationale": "Seismic retrofits and fire recovery support civil protection. Hospital reconstruction and Zagreb rail upgrades protect essential infrastructure. Gospić hazardous-waste removal and groundwater monitoring address environmental and water risks. Croatia began treaty procedures with Montenegro on the land border and wartime detention compensation, supporting sovereignty, diplomacy and conflict labels. A bill expands energy-agency duties to offshore development. Increased sugar-beet aid addresses shrinking domestic production and factory closures. The adopted addiction report documents fatal poisoning risk from synthetic opioids and international drug-smuggling routes."
+  },
+  {
+    "id": "0fe095baae30c0357f2e",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.gov.bg/bg/prestsentar/novini/premierat-rumen-radev-po-barzi-protseduri-poveche-investitsii-i-spravedlivi-kontsesionni-taksi-tselim-s-aktualiziranata-strategiya-za-minnata-industriya-i-promenite-v-zakona-za-podzemnite-bogatstva",
+    "source_evidence_fingerprint": "d9adf18ecbdfcd569152506ae10d1266a4b37c826bab20a4c2954b01037ca9ae",
+    "source_evidence_fingerprint_after": "567ab7abe9c0750abd7fb5278d7127fcd51b1a33e22a1ec262450a0a2625cc09",
+    "resolves_classification_error": "topic_review_topic_checks_disagree_with_topics",
+    "relevance": "related",
+    "evidence_status": "reported",
+    "source_text_chars": 2426,
+    "source_text_sha256": "587f2915af759de578beb2592a00191f64aedf31b2fb04c57ac9bfe67c6eed7f",
+    "topics": [
+      "critical_minerals_resources"
+    ],
+    "english_summary": "Bulgarian Prime Minister Rumen Radev outlined a 2026–2035 mining strategy and proposed legal changes to speed permits, attract investment and revise concession fees. He described domestic mineral resources as strategically important to Bulgarian and European industry.",
+    "ticker_message": "Bulgaria outlines mining reforms for strategically important domestic mineral resources.",
+    "evidence_quote": "Подземните богатства са изключителна държавна собственост.",
+    "short_rationale": "The government discussed a national mining strategy and changes to permits, oversight and concessions for finite, state-owned underground resources. Radev explicitly described the sector as strategically important to Bulgaria and Europe."
   }
 ]
