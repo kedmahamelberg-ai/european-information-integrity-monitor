@@ -42,7 +42,9 @@ TOPIC_GUIDANCE = (
     "Supreme Audit Institution). AGI does not automatically mean superintelligence. Keep these within "
     "the existing artificial_intelligence topic; do not add a new taxonomy label. Require AI's "
     "substantive use, risk, policy position, investment, research or cooperation in the security "
-    "narrative, not a keyword match. For example, support for AI applications in cyberspace together "
+    "narrative, not a keyword match. A concrete protection program explicitly addressing AI risks "
+    "qualifies even when the program also addresses other technologies and AI has no separate "
+    "budget. For example, support for AI applications in cyberspace together "
     "with safeguards against misuse and cyber/data-security risks is an AI policy position; an "
     "unrelated industry list containing AI is insufficient."
 )

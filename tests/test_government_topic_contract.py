@@ -128,6 +128,28 @@ class TopicContractTests(unittest.TestCase):
                 task = json.loads(request.call_args.args[0].data)["input"][0]["content"]
                 self.assertIn(AI_COPY_GUIDANCE, task)
 
+    def test_focused_review_catches_missed_secondary_ai_and_repairs_held_copy(self):
+        review = dict(evidence_quote="AI misuse", short_rationale="The policy addresses AI risk.",
+                      short_english_summary=self.source, ticker_message="Policy addresses AI misuse.")
+        for topics in (["water"], ["water", "artificial_intelligence"]):
+            original = {"topics": topics, "ticker_message": "Water security policy."}
+            with self.subTest(topics=topics), patch.object(collector, "ask_openai", return_value=review) as check:
+                labels, summary = collector.review_ai_connection(self.source, original, "Water policy.")
+                check.assert_called_once_with(self.source, False, ai_review=True)
+                self.assertEqual(labels["topics"], ["water", "artificial_intelligence"])
+                self.assertEqual(labels["ai_topic_evidence_quote"], "AI misuse")
+                self.assertTrue(collector.ai_topic_has_explicit_copy(labels, summary))
+
+    def test_incidental_ai_is_not_promoted_and_fabricated_evidence_is_rejected(self):
+        original = {"topics": ["water"], "ticker_message": "Water security policy."}
+        empty = dict.fromkeys(("evidence_quote", "short_rationale", "short_english_summary", "ticker_message"), "")
+        with patch.object(collector, "ask_openai", return_value=empty):
+            self.assertEqual(collector.review_ai_connection(self.source, original, "Water policy."),
+                             (original, "Water policy."))
+        with patch.object(collector, "ask_openai", return_value={**empty, "evidence_quote": "AI co-funding"}):
+            with self.assertRaisesRegex(collector.ModelOutputError, "invalid_focused_ai_evidence_or_copy"):
+                collector.review_ai_connection(self.source, original, "Water policy.")
+
     def test_china_policy_correction_is_bounded_and_preserves_signed_reviews(self):
         root = Path(__file__).resolve().parents[1]
         corrections = json.loads((root / "data/government_corrections.json").read_text())
