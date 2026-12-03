@@ -201,6 +201,16 @@ class TopicContractTests(unittest.TestCase):
         self.assertEqual(result["evidence_quote"], source)
         self.assertEqual(result["ticker_message"], answer["ticker_message"])
 
+    def test_blind_review_can_replace_unusable_first_pass_ticker(self):
+        source = "The ministry ordered a strategic grain reserve."
+        original = {"topics": ["economic_financial_security"], "ticker_message": "word " * 46}
+        answer = self.topic_review_answer({"food_security": "p1"})
+        with patch.dict(os.environ, OPENAI_API_KEY="test"), self.call_classifier(
+                answer, self.topic_confirmation(answer, ["food_security"])):
+            result = collector.review_topic_coverage(source, original)
+        self.assertEqual(result["topics"], ["economic_financial_security", "food_security"])
+        self.assertEqual(result["ticker_message"], answer["ticker_message"])
+
     def test_blind_review_can_leave_incidental_mentions_unlabelled(self):
         source = "The conference agenda includes energy, AI and maritime trade."
         original = {"topics": [], "relevance": "not_related"}

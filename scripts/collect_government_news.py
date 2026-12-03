@@ -91,7 +91,7 @@ OSLO = ZoneInfo("Europe/Oslo")
 SOURCE_TIMEZONES = {"AD": ANDORRA, "AM": YEREVAN, "AT": AMSTERDAM, "BA": ZoneInfo("Europe/Sarajevo"), "BE": BRUSSELS, "BG": SOFIA, "BY": ZoneInfo("Europe/Minsk"),
                     "EE": TALLINN, "GE": TBILISI, "GR": ATHENS, "HR": ZAGREB, "IS": REYKJAVIK, "IT": ROME, "MT": MALTA,
                     "GB": LONDON, "MD": CHISINAU, "NL": AMSTERDAM, "NO": OSLO, "RS": BELGRADE, "DE": BERLIN, "SE": AMSTERDAM, "DK": COPENHAGEN, "SI": LJUBLJANA, "SK": BRATISLAVA, "PL": WARSAW, "CZ": PRAGUE, "HU": BUDAPEST, "PT": LISBON, "MK": SKOPJE, "KZ": ALMATY, "LI": VADUZ, "RO": BUCHAREST, "MC": MONACO, "ME": PODGORICA, "LU": LUXEMBOURG, "AZ": BAKU, "XK": BELGRADE, "ES": MADRID, "TR": ISTANBUL, "UA": KYIV, "CH": ZURICH, "US": ZoneInfo("America/New_York"), "CA": ZoneInfo("America/Toronto"), "CN": ZoneInfo("Asia/Shanghai")}
-CLASSIFIER_PROMPT_VERSION = "government-hybrid-6"
+CLASSIFIER_PROMPT_VERSION = "government-hybrid-7"
 COLLECTOR_READY_CODES = {"AD","AM","AT","AZ","BA","BE","BG","BY","CA","CH","CN","CZ","DE","DK","EE","ES","GB","GE","GR","HR","HU","IS","IT","KZ","LI","LU","MC","MD","ME","MK","MT","NL","PL","PT","RS","SE","SI","SK","SM","TR","US","VA","XK"}
 AI_PRIORITY_TITLE = AI_TERMS
 AI_PRIORITY_ACRONYM = re.compile(r"(?<!\w)(?:AI|AGI|GenAI)(?!\w)")
@@ -3309,6 +3309,13 @@ def topic_repair_feedback(error):
     )
 
 
+def usable_government_copy(value, limit):
+    copy = (value or "").strip()
+    if 1 <= len(copy.split()) <= limit and not summary_reports_source_access(copy):
+        return copy
+    return None
+
+
 def government_calibration_context(examples):
     """Keep calibration focused on label decisions and bound its request cost."""
     selected = []
@@ -3570,17 +3577,17 @@ def review_topic_coverage(source, labels):
     if ai_quote and not has_explicit_ai_copy(ai_quote, source):
         raise TopicCoverageError("topic_review_ai_evidence_not_explicit")
     rationale = confirmation["short_rationale"].strip()
-    ticker = confirmation["ticker_message"].strip()
+    ticker = usable_government_copy(confirmation["ticker_message"], 18)
     if (not rationale or review["evidence_status"] not in HYBRID["evidence_status"]
-            or not 1 <= len(ticker.split()) <= 18
-            or summary_reports_source_access(f"{rationale} {ticker}")):
+            or not ticker or summary_reports_source_access(rationale)):
         raise TopicCoverageError("topic_review_invalid_rationale_or_ticker")
 
     updated.update(relevance="related", topics=[*labels["topics"], *evidence],
                    short_rationale=rationale, recovered_topic_evidence=evidence)
     if not labels["topics"]:
-        updated.update(evidence_quote=next(iter(evidence.values())), evidence_status=review["evidence_status"],
-                       ticker_message=ticker)
+        updated.update(evidence_quote=next(iter(evidence.values())), evidence_status=review["evidence_status"])
+    if not labels["topics"] or not usable_government_copy(labels.get("ticker_message"), 18):
+        updated["ticker_message"] = ticker
     if ai_quote:
         updated["ai_topic_evidence_quote"] = ai_quote
     return updated
@@ -3725,6 +3732,7 @@ def main():
     if calibration_complete:
         legacy_model_errors = {
             "summary_exceeds_45_words",
+            "summary_and_ticker_unavailable",
             "topic_checks_disagree_with_topics",
             "topic_checks_evidence_not_in_source",
             "topic_review_topic_checks_disagree_with_topics",
@@ -3940,13 +3948,14 @@ def main():
                         print(f"Recovered government topics for {item['id']}: "
                               f"{','.join(labels['recovered_topic_evidence'])}", flush=True)
                     if not item["english_summary"]:
-                        ticker = (labels.get("ticker_message") or "").strip()
-                        if 1 <= len(ticker.split()) <= 18 and not summary_reports_source_access(ticker):
-                            item["english_summary"] = ticker
+                        item["english_summary"] = usable_government_copy(labels.get("ticker_message"), 45)
                     labels, item["english_summary"] = review_ai_connection(
                         item["english_translation"], labels, item["english_summary"])
                     if not item["english_summary"]:
-                        raise ModelOutputError("summary_and_ticker_unavailable")
+                        draft = ask_openai(item["english_translation"], False, summary_only=True)
+                        item["english_summary"] = usable_government_copy(draft["short_english_summary"], 45)
+                        if not item["english_summary"]:
+                            raise ModelOutputError("summary_and_ticker_unavailable")
             except (ModelRateLimit,ModelProcessingError) as error:
                 # A rejected article should enter the review queue once the
                 # same run has proved that the model configuration works.
