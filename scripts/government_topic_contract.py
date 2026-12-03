@@ -5,6 +5,21 @@ Vocabulary helps find and describe candidates; it never assigns a topic.
 import re
 
 TOPIC_CONTRACT_VERSION = "government-topics-1"
+TOPIC_REVIEW_VERSION = "government-topic-review-1"
+SECURITY_RELEVANCE_GUIDANCE = (
+    "RELATED requires a substantive proposition about national or collective security, sovereignty, "
+    "essential resources or systems, or collective resilience. The source must state a concrete "
+    "security risk, protection measure, essential-system dependency, territorial claim, or resilience "
+    "action. A routine policy, appointment, diplomatic meeting, welfare measure, ordinary AI education "
+    "or generic benefit alone does not qualify. Public health requires a collective health threat or "
+    "response; critical infrastructure requires a system whose disruption affects essential services; "
+    "economic security requires explicit strategic vulnerability or protection; climate/environment "
+    "requires a concrete hazard, adaptation or risk protection. Political institutions requires an "
+    "institutional security or sovereignty issue. Diplomacy and alliances requires substantive "
+    "international security cooperation. Technology and supply chains covers explicit technology "
+    "dependence or supply-chain security, including food-supply-chain resilience. Apply the same "
+    "threshold to every topic, including other_security."
+)
 AI_COPY_GUIDANCE = (
     "When the source substantively discusses AI in a security or governance policy, use, risk, "
     "investment, research or cooperation, retain that AI connection explicitly in the English "
@@ -22,7 +37,7 @@ AI_TERMS = re.compile(
 AMBIGUOUS_AI_ACRONYMS = re.compile(r"(?<!\w)(?:SAI|ASI|SI)(?!\w)")
 
 TOPIC_GUIDANCE = (
-    "Evaluate EVERY supplied topic independently against the COMPLETE source, including secondary topics, "
+    SECURITY_RELEVANCE_GUIDANCE + " Evaluate EVERY supplied topic independently against the COMPLETE source, including secondary topics, "
     "checking false positives AND false negatives. A primary topic must not suppress another directly "
     "evidenced topic. Preserve the existing security-relevance threshold and topic meanings. "
     "Reconcile the final rationale with topics and topic_checks: never select a topic while saying "
@@ -73,7 +88,8 @@ def validate_topic_checks(labels, topics, source):
         raise ValueError("topic_checks_invalid_evidence")
     chosen = labels.get("topics")
     positive = {code for code, quote in checks.items() if quote.strip()}
-    if not isinstance(chosen, list) or len(chosen) != len(set(chosen)) or positive != set(chosen):
+    if (not isinstance(chosen, list) or any(not isinstance(code, str) for code in chosen)
+            or len(chosen) != len(set(chosen)) or positive != set(chosen)):
         raise ValueError("topic_checks_disagree_with_topics")
     if (labels.get("relevance") == "related") != bool(positive):
         raise ValueError("topic_checks_disagree_with_relevance")

@@ -106,6 +106,76 @@ class TopicContractTests(unittest.TestCase):
         self.assertEqual(result["topic_contract_version"], "government-topics-1")
         self.assertIn(TOPIC_GUIDANCE, payload["input"][0]["content"])
 
+    def topic_review_answer(self, evidence):
+        return {
+            "relevance": "related" if evidence else "not_related",
+            "topics": list(evidence),
+            "topic_checks": {**dict.fromkeys(collector.TOPICS, ""), **evidence},
+            "evidence_status": "reported" if evidence else "unclear",
+            "short_rationale": "The release describes concrete safeguards." if evidence else "",
+            "ticker_message": "Government describes new security measures." if evidence else "",
+        }
+
+    def test_blind_review_checks_the_same_full_source_and_adds_secondary_labels(self):
+        source = ("The energy authority will build strategic gas reserves. "
+                  "It will restore drinking-water service after flooding. "
+                  "The plan mandates cybersecurity controls for essential utilities.")
+        evidence = {
+            "water": "It will restore drinking-water service after flooding.",
+            "cyber": "The plan mandates cybersecurity controls for essential utilities.",
+        }
+        original = {"topics": ["energy"], "relevance": "related", "roles": [{"entity": "EU"}],
+                    "ticker_message": "Government plans strategic gas reserves."}
+        with patch.dict(os.environ, OPENAI_API_KEY="test"), self.call_classifier(
+                self.topic_review_answer(evidence)) as request:
+            result = collector.review_topic_coverage(source, original)
+        payload = json.loads(request.call_args.args[0].data)
+        self.assertEqual(payload["input"][1]["content"], source)
+        task = payload["input"][0]["content"]
+        self.assertIn(TOPIC_GUIDANCE, task)
+        self.assertNotIn(original["ticker_message"], task)
+        checks = payload["text"]["format"]["schema"]["properties"]["topic_checks"]
+        self.assertEqual(set(checks["required"]), set(collector.TOPICS))
+        self.assertEqual(original["topics"], ["energy"])
+        self.assertEqual(result["topics"], ["energy", "water", "cyber"])
+        self.assertEqual(result["roles"], original["roles"])
+        self.assertEqual(result["ticker_message"], original["ticker_message"])
+        self.assertEqual(result["recovered_topic_evidence"], evidence)
+
+    def test_blind_review_can_recover_a_source_initially_classed_unrelated(self):
+        source = "The ministry ordered a strategic grain reserve to withstand import disruptions."
+        original = {"topics": [], "relevance": "not_related", "evidence_status": "unclear",
+                    "short_rationale": "Routine announcement.", "ticker_message": "Ministry announces plan."}
+        answer = self.topic_review_answer({"food_security": source})
+        with patch.dict(os.environ, OPENAI_API_KEY="test"), self.call_classifier(answer):
+            result = collector.review_topic_coverage(source, original)
+        self.assertEqual(result["topics"], ["food_security"])
+        self.assertEqual(result["relevance"], "related")
+        self.assertEqual(result["evidence_status"], "reported")
+        self.assertEqual(result["evidence_quote"], source)
+        self.assertEqual(result["ticker_message"], answer["ticker_message"])
+
+    def test_blind_review_can_leave_incidental_mentions_unlabelled(self):
+        source = "The conference agenda includes energy, AI and maritime trade."
+        original = {"topics": [], "relevance": "not_related"}
+        with patch.dict(os.environ, OPENAI_API_KEY="test"), self.call_classifier(
+                self.topic_review_answer({})):
+            result = collector.review_topic_coverage(source, original)
+        self.assertEqual(result["topics"], [])
+        self.assertEqual(result["relevance"], "not_related")
+        self.assertNotIn("recovered_topic_evidence", result)
+
+    def test_blind_review_rejects_missing_checks_and_fabricated_passages(self):
+        fabricated = self.topic_review_answer({"water": "Invented drinking water reserve."})
+        incomplete = self.topic_review_answer({})
+        incomplete["topic_checks"].pop("maritime_security")
+        for answer, error in ((fabricated, "evidence_not_in_source"), (incomplete, "checks_incomplete")):
+            with self.subTest(error=error), patch.dict(os.environ, OPENAI_API_KEY="test"), self.call_classifier(
+                    answer) as request:
+                with self.assertRaisesRegex(collector.TopicCoverageError, error):
+                    collector.review_topic_coverage(self.source, {"topics": []})
+                self.assertEqual(request.call_count, 1)
+
     def test_auditor_gets_full_taxonomy_and_same_policy_position_rules(self):
         response = io.BytesIO(json.dumps({"status": "completed", "output_text": '{"issues":[]}'}).encode())
         with patch.dict(os.environ, OPENAI_API_KEY="test"), patch.object(audit.urllib.request, "urlopen", return_value=response) as request:
