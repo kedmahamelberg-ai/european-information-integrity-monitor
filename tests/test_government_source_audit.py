@@ -46,6 +46,7 @@ class SourceAuditTests(unittest.TestCase):
             {"status": "completed", "output": [message('{"issues":[]}'),
                  message(json.dumps({"issues": [issue]}))]},
             {"status": "completed", "output_text": '{"issues":"none"}'},
+            {"status": "completed", "output": [dict(message('{"issues":[]}'), status="incomplete")]},
             {"status": "completed", "output": [{"type": "message", "content": [
                 {"type": "refusal", "refusal": "Cannot compare"}]}]},
         ]:
@@ -84,6 +85,16 @@ class SourceAuditTests(unittest.TestCase):
         self.assertEqual(progress["current_fingerprint_checked"], 1)
         self.assertEqual(progress["current_without_findings"], 0)
         self.assertEqual(progress["awaiting_current_comparison"], 1)
+
+    def test_reported_holds_require_current_inputs_and_include_interrupted_attempts(self):
+        attempted = {self.item['id']: {'fingerprint': audit_fingerprint(self.item), 'outcome': 'started'}}
+        progress = audit.audit_progress([self.item], {}, {}, attempted)
+        self.assertEqual(progress['held_model_ids'], [self.item['id']])
+        changed = dict(self.item, english_summary='Corrected from the original source.')
+        progress = audit.audit_progress([changed], {},
+            {self.item['id']: {'status': 'evaluation_incomplete'}}, attempted)
+        self.assertEqual(progress['held_model_evaluations'], 0)
+        self.assertEqual(progress['stored_open_findings_on_present_records'], 1)
 
     def test_literal_english_quote_and_model_decode_failure_are_distinct(self):
         item = dict(self.item, country_code="US", viewpoints=[{"evidence_quote": "Funds one province"}])
