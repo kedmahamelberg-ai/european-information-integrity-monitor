@@ -4,8 +4,8 @@ Vocabulary helps find and describe candidates; it never assigns a topic.
 """
 import re
 
-TOPIC_CONTRACT_VERSION = "government-topics-1"
-TOPIC_REVIEW_VERSION = "government-topic-review-2"
+TOPIC_CONTRACT_VERSION = "government-topics-2"
+TOPIC_REVIEW_VERSION = "government-topic-review-3"
 SECURITY_RELEVANCE_GUIDANCE = (
     "RELATED requires a substantive proposition about national or collective security, sovereignty, "
     "essential resources or systems, or collective resilience. The source must state a concrete "
@@ -43,13 +43,18 @@ TOPIC_GUIDANCE = (
     SECURITY_RELEVANCE_GUIDANCE + " Evaluate EVERY supplied topic independently against the COMPLETE source, including secondary topics, "
     "checking false positives AND false negatives. A primary topic must not suppress another directly "
     "evidenced topic. Preserve the existing security-relevance threshold and topic meanings. "
-    "Reconcile the final rationale with topics and topic_checks: never select a topic while saying "
-    "that same topic is not selected or supported. "
+    "Keep the rationale consistent with your topic decisions. "
     "An explicit policy position, proposal, or call for safeguards can qualify; it need not already "
     "be implemented, funded, quantified, or produce a result. Describe its actual status accurately. "
     "A substantive source passage can suffice even if a term occurs only once. Mention frequency is "
     "not the test. A ministry name, routine education, passing agenda or sector list, or generic "
     "economic benefit alone still does not establish a security narrative or topic. "
+    "A ward expansion for routine demand does not establish a collective health threat simply "
+    "because it treats emergencies. Habitat recovery that responds to a stated threat to a wild "
+    "population can support climate_environment. A restoration project can also support water "
+    "if it specifically improves water retention, infiltration or flood protection. In a cabinet "
+    "roundup, assess separate substantive decisions, such as seismic reconstruction and a land-border "
+    "treaty proposal, even when only one appears in the headline. "
     "A substantive position on states deciding who may reside in their territory and duties toward "
     "people fleeing war can support migration_displacement without a newly implemented enforcement "
     "measure. Routine diplomatic attendance or a one-word migration agenda entry alone cannot. "
@@ -66,6 +71,36 @@ TOPIC_GUIDANCE = (
     "with safeguards against misuse and cyber/data-security risks is an AI policy position; an "
     "unrelated industry list containing AI is insufficient."
 )
+
+
+def resolve_topic_decisions(result, topics, passages):
+    """Derive ordered labels and relevance from the single evidence checklist."""
+    decisions = result.get("topic_checks")
+    if not isinstance(decisions, list):
+        raise ValueError("topic_checks_incomplete")
+    checks = {}
+    for decision in decisions:
+        if not isinstance(decision, dict):
+            raise ValueError("topic_checks_invalid_decision")
+        code = decision.get("topic")
+        anchor = decision.get("passage_id")
+        if not isinstance(code, str) or code not in topics or code in checks:
+            raise ValueError("topic_checks_invalid_topic")
+        if not isinstance(anchor, str) or (anchor and anchor not in passages):
+            raise ValueError("topic_checks_invalid_passage")
+        checks[code] = passages[anchor] if anchor else ""
+    if set(checks) != set(topics):
+        raise ValueError("topic_checks_incomplete")
+    sufficient = result.get("source_sufficient")
+    if not isinstance(sufficient, bool):
+        raise ValueError("topic_checks_invalid_source_assessment")
+    chosen = [code for code, quote in checks.items() if quote]
+    return {
+        **{key: value for key, value in result.items() if key != "source_sufficient"},
+        "topic_checks": checks,
+        "topics": chosen,
+        "relevance": "related" if chosen else ("not_related" if sufficient else "unclear"),
+    }
 
 
 def has_explicit_ai_copy(text, source=""):

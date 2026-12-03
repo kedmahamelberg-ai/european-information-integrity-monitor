@@ -174,9 +174,20 @@ class GovernmentModelRecoveryTests(unittest.TestCase):
     def test_summary_shortening_has_a_fixed_retry_limit(self):
         outputs=[translation("First."),translation("Second.")]+[{"short_english_summary":"word "*60}]*3
         with patch.object(collector,"ask_openai",side_effect=outputs) as call,contextlib.redirect_stdout(io.StringIO()):
-            with self.assertRaisesRegex(collector.ModelOutputError,"summary_exceeds_45_words"):
-                collector.translate_document("a"*6000+"b"*1409)
+            self.assertEqual(collector.translate_document("a"*6000+"b"*1409),
+                             ("First.\nSecond.", None))
             self.assertEqual(call.call_count,5)
+
+    def test_maltese_hornet_uses_the_publisher_species_name_in_english_copy(self):
+        source = "Il-pjan għall-kontroll tal-bagħal taż-żunżan."
+        output = {"english_translation": "A plan to control Asian hornets.",
+                  "short_english_summary": "Malta addresses the Asian hornet."}
+        with patch.object(collector, "ask_openai", return_value=output), contextlib.redirect_stdout(io.StringIO()):
+            full, summary = collector.translate_document(source)
+        self.assertEqual(full, "A plan to control Oriental hornets.")
+        self.assertEqual(summary, "Malta addresses the Oriental hornet.")
+        self.assertEqual(collector.verified_hornet_name(f"{source} Vespa velutina", output["english_translation"]),
+                         output["english_translation"])
 
     def test_source_bound_summary_requires_exact_article_bytes(self):
         source="Official release text"
@@ -242,17 +253,20 @@ class GovernmentModelRecoveryTests(unittest.TestCase):
             checkpoint["private"] = translation("PRIVATE TRANSLATION")
             on_progress()
             if text==records[1]["url"]: raise collector.ModelRequestError("http_400_invalid_prompt")
-            return source, "The ministry will restore drinking-water service."
+            return source, None
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); state=root/"state.json"; public=root/"government-data.json"
             state.write_text(json.dumps({"items":[*records, historical],"calibration_complete":True}))
-            with patch.multiple(collector,STATE=state,PUBLIC=public,CORRECTIONS=root/"none.json",REVIEW_QUEUE=root/"review.json"),patch.object(sys,"argv",["collector","--classify-only"]),patch.object(collector,"article_text",side_effect=lambda item:item["url"]),patch.object(collector,"translate_document",side_effect=translate),patch.object(collector,"ask_openai",side_effect=[labels,review,confirmed]),contextlib.redirect_stdout(io.StringIO()):
+            responses = [collector.TopicCoverageError("topic_checks_invalid_topic"), labels, review, confirmed]
+            with patch.multiple(collector,STATE=state,PUBLIC=public,CORRECTIONS=root/"none.json",REVIEW_QUEUE=root/"review.json"),patch.object(sys,"argv",["collector","--classify-only"]),patch.object(collector,"article_text",side_effect=lambda item:item["url"]),patch.object(collector,"translate_document",side_effect=translate),patch.object(collector,"ask_openai",side_effect=responses) as requests,contextlib.redirect_stdout(io.StringIO()):
                 collector.main()
+            self.assertIn("topic_checks_invalid_topic", requests.call_args_list[1].args[3])
             saved={r["id"]:r for r in json.loads(state.read_text())["items"]}
             self.assertEqual(saved[records[0]["id"]]["classification_status"],"provisional")
             published = {r["id"]: r for r in json.loads(public.read_text())["items"]}
             self.assertEqual(published[records[0]["id"]]["topics"], ["water"])
             self.assertTrue(published[records[0]["id"]]["related"])
+            self.assertEqual(published[records[0]["id"]]["english_summary"], source)
             self.assertNotIn("recovered_topic_evidence", published[records[0]["id"]])
             self.assertEqual(published["older"]["topics"], ["energy"])
             self.assertEqual(published["older"]["classification_status"], "provisional")

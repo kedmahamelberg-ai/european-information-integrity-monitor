@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import collect_government_news as collector
@@ -27,6 +28,13 @@ class TopicContractTests(unittest.TestCase):
                     roles=[], viewpoint_structure="single_viewpoint", viewpoints=[], confidence=.9,
                     short_rationale="Water security and AI misuse policy.",
                     ticker_message="Policy addresses water security and AI misuse.")
+
+    def classification_answer(self):
+        labels = self.labels()
+        for field in ("relevance", "topics", "topic_checks"):
+            del labels[field]
+        decisions = self.topic_review_answer({"water": "p1", "artificial_intelligence": "p1"})
+        return {**labels, **{key: decisions[key] for key in ("source_sufficient", "topic_checks")}}
 
     def test_expanded_terms_are_consistent_in_priority_and_published_copy(self):
         for term in ("GenAI", "generative artificial intelligence", "generative AI", "AGI",
@@ -79,7 +87,7 @@ class TopicContractTests(unittest.TestCase):
                 validate_topic_checks(labels,collector.TOPICS,self.source)
 
     def test_rationale_contradiction_is_not_retried_with_identical_input(self):
-        labels=self.labels();labels['short_rationale']='water is not selected.'
+        labels=self.classification_answer();labels['short_rationale']='water is not selected.'
         with patch.dict(os.environ,OPENAI_API_KEY='test'),self.call_classifier(labels) as request:
             with self.assertRaisesRegex(collector.TopicCoverageError,'rationale_contradicts_topic'):
                 collector.ask_openai(self.source)
@@ -91,27 +99,36 @@ class TopicContractTests(unittest.TestCase):
         return patch.object(collector.urllib.request, "urlopen", side_effect=responses)
 
     def test_failed_coverage_is_held_without_an_identical_model_retry(self):
-        labels = self.labels(); labels["topics"] = ["water"]
+        labels = self.classification_answer()
+        labels["topic_checks"][1]["topic"] = "water"
         with patch.dict(os.environ, OPENAI_API_KEY="test"), self.call_classifier(labels) as request:
-            with self.assertRaises(collector.TopicCoverageError):
+            with self.assertRaisesRegex(collector.TopicCoverageError, "invalid_topic"):
                 collector.ask_openai(self.source)
         self.assertEqual(request.call_count, 1)
 
     def test_schema_requires_every_topic_but_evidence_checklist_stays_internal(self):
-        with patch.dict(os.environ, OPENAI_API_KEY="test"), self.call_classifier(self.labels()) as request:
+        with patch.dict(os.environ, OPENAI_API_KEY="test"), self.call_classifier(self.classification_answer()) as request:
             result = collector.ask_openai(self.source)
         payload = json.loads(request.call_args.args[0].data)
-        checks = payload["text"]["format"]["schema"]["properties"]["topic_checks"]
-        self.assertEqual(set(checks["required"]), set(collector.TOPICS))
+        properties = payload["text"]["format"]["schema"]["properties"]
+        checks = properties["topic_checks"]
+        self.assertNotIn("topics", properties)
+        self.assertNotIn("relevance", properties)
+        self.assertEqual(checks["minItems"], len(collector.TOPICS))
+        self.assertEqual(checks["maxItems"], len(collector.TOPICS))
+        self.assertEqual(checks["items"]["properties"]["topic"]["enum"], collector.TOPICS)
+        self.assertEqual(checks["items"]["properties"]["passage_id"]["enum"], ["", "p1"])
         self.assertNotIn("topic_checks", result)
-        self.assertEqual(result["topic_contract_version"], "government-topics-1")
+        self.assertEqual(result["topic_contract_version"], collector.TOPIC_CONTRACT_VERSION)
+        self.assertEqual(result["topics"], ["water", "artificial_intelligence"])
+        self.assertEqual(result["relevance"], "related")
         self.assertIn(TOPIC_GUIDANCE, payload["input"][0]["content"])
 
     def topic_review_answer(self, evidence):
+        checks = {**evidence, **{code: "" for code in collector.TOPICS if code not in evidence}}
         return {
-            "relevance": "related" if evidence else "not_related",
-            "topics": list(evidence),
-            "topic_checks": {**dict.fromkeys(collector.TOPICS, ""), **evidence},
+            "source_sufficient": True,
+            "topic_checks": [{"topic": code, "passage_id": anchor} for code, anchor in checks.items()],
             "evidence_status": "reported" if evidence else "unclear",
             "short_rationale": "The release describes concrete safeguards." if evidence else "",
             "ticker_message": "Government describes new security measures." if evidence else "",
@@ -144,7 +161,8 @@ class TopicContractTests(unittest.TestCase):
         self.assertIn(TOPIC_GUIDANCE, task)
         self.assertNotIn(original["ticker_message"], task)
         checks = payload["text"]["format"]["schema"]["properties"]["topic_checks"]
-        self.assertEqual(set(checks["required"]), set(collector.TOPICS))
+        self.assertEqual(checks["items"]["properties"]["topic"]["enum"], collector.TOPICS)
+        self.assertEqual(checks["items"]["properties"]["passage_id"]["enum"], ["", "p1", "p2", "p3"])
         self.assertEqual(original["topics"], ["energy"])
         self.assertEqual(result["topics"], ["energy", "water", "cyber"])
         self.assertEqual(result["roles"], original["roles"])
@@ -196,13 +214,26 @@ class TopicContractTests(unittest.TestCase):
     def test_blind_review_rejects_missing_checks_and_unknown_passage_ids(self):
         fabricated = self.topic_review_answer({"water": "p9999"})
         incomplete = self.topic_review_answer({})
-        incomplete["topic_checks"].pop("maritime_security")
+        incomplete["topic_checks"].pop()
         for answer, error in ((fabricated, "invalid_passage"), (incomplete, "checks_incomplete")):
             with self.subTest(error=error), patch.dict(os.environ, OPENAI_API_KEY="test"), self.call_classifier(
-                    answer) as request:
+                    answer, answer) as request:
                 with self.assertRaisesRegex(collector.TopicCoverageError, error):
                     collector.review_topic_coverage(self.source, {"topics": []})
-                self.assertEqual(request.call_count, 1)
+                self.assertEqual(request.call_count, 2)
+                first, second = [json.loads(c.args[0].data) for c in request.call_args_list]
+                self.assertEqual(first["input"][1], second["input"][1])
+                self.assertNotIn(error, first["input"][0]["content"])
+                self.assertIn(error, second["input"][0]["content"])
+
+    def test_blind_review_recovers_after_a_bad_passage_reference(self):
+        source = "The ministry ordered a strategic grain reserve."
+        invalid = self.topic_review_answer({"food_security": "p9999"})
+        corrected = self.topic_review_answer({"food_security": "p1"})
+        with patch.dict(os.environ, OPENAI_API_KEY="test"), self.call_classifier(
+                invalid, corrected, self.topic_confirmation(corrected, ["food_security"])):
+            result = collector.review_topic_coverage(source, {"topics": []})
+        self.assertEqual(result["recovered_topic_evidence"], {"food_security": source})
 
     def test_numbered_passages_preserve_the_entire_source(self):
         source = "A headline\n\n" + "A long official passage " * 40 + "ends here.\nThe final statement."
@@ -223,7 +254,7 @@ class TopicContractTests(unittest.TestCase):
         self.assertIn("it need not already be implemented", system)
 
     def test_summary_and_ticker_writers_are_told_to_retain_substantive_ai_context(self):
-        outputs = [(True, False, self.labels()),
+        outputs = [(True, False, self.classification_answer()),
                    (False, False, {"english_translation": self.source, "short_english_summary": self.source}),
                    (False, True, {"short_english_summary": self.source})]
         for classification, summary_only, output in outputs:
@@ -232,6 +263,39 @@ class TopicContractTests(unittest.TestCase):
                     collector.ask_openai(self.source, classification, summary_only=summary_only)
                 task = json.loads(request.call_args.args[0].data)["input"][0]["content"]
                 self.assertIn(AI_COPY_GUIDANCE, task)
+
+    def test_prompt_size_fallback_preserves_full_cabinet_release(self):
+        source = "Routine government material. " * 920 + self.source
+        examples = [{"title": f"Official release #{i}", "topics": ["water"],
+                     "short_rationale": "An extended calibration reason " * 30} for i in range(30)]
+        rejection = HTTPError("https://api.openai.com/v1/responses", 400, "Bad Request", {},
+                              io.BytesIO(b'{"error":{"code":"invalid_prompt","message":"Request too large"}}'))
+        labels = self.classification_answer()
+        labels["topic_checks"][0]["passage_id"] = "p921"
+        labels["topic_checks"][1]["passage_id"] = "p921"
+        response = io.BytesIO(json.dumps({"status": "completed", "output_text": json.dumps(labels)}).encode())
+        with patch.dict(os.environ, OPENAI_API_KEY="test"), patch.object(
+                collector.urllib.request, "urlopen", side_effect=[rejection, response]) as request:
+            result = collector.ask_openai(source, examples=examples)
+        self.assertEqual(result["topics"], ["water", "artificial_intelligence"])
+        first, second = [json.loads(c.args[0].data) for c in request.call_args_list]
+        self.assertEqual(first["input"][1], second["input"][1])
+        self.assertEqual(" ".join(json.loads(first["input"][1]["content"])["source_passages"].values()), source)
+        self.assertIn("Examples of reviewed topic decisions", first["input"][0]["content"])
+        self.assertNotIn("Examples of reviewed topic decisions", second["input"][0]["content"])
+        self.assertLessEqual(len(first["input"][0]["content"].encode()) -
+                             len(second["input"][0]["content"].encode()), 3650)
+
+    def test_policy_rejection_is_not_retried_with_fewer_examples(self):
+        rejection = HTTPError("https://api.openai.com/v1/responses", 400, "Bad Request", {},
+                              io.BytesIO(b'{"error":{"code":"invalid_prompt","message":"Flagged by safety policy"}}'))
+        examples = [{"title": "Official release", "topics": ["water"], "short_rationale": "Drought response."}]
+        with patch.dict(os.environ, OPENAI_API_KEY="test"), patch.object(
+                collector.urllib.request, "urlopen", side_effect=rejection) as request:
+            with self.assertRaises(collector.ModelRequestError) as raised:
+                collector.ask_openai(self.source, examples=examples)
+        self.assertEqual(request.call_count, 1)
+        self.assertEqual(raised.exception.stage, "classification")
 
     def test_focused_review_catches_missed_secondary_ai_and_repairs_held_copy(self):
         review = dict(evidence_quote="AI misuse", short_rationale="The policy addresses AI risk.",
