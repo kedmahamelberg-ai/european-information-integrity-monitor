@@ -4,9 +4,10 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const analytics = fs.readFileSync('apps/dashboard/analytics.js', 'utf8');
 const visitor = fs.readFileSync('apps/dashboard/visitor-count.js', 'utf8');
-function page({respond, retryAfter, footer = true, mobile = false, online = true, userAgent = '', blocked = false, hostname = 'monitor.hamelberg-ai.com', pathname = '/', clock = Date} = {}) {
+function page({respond, retryAfter, footer = true, mobile = false, online = true, userAgent = '', blocked = false, hostname = 'monitor.hamelberg-ai.com', pathname = '/', clock = Date, consent = null} = {}) {
   const nodes = [], requests = [], store = new Map();
   const listeners = new Map(), intervals = [];
+  if(consent)store.set('esm-analytics-consent-v1',consent);
   const uuids = require('node:crypto').randomUUID;
   const head = {appendChild(node) { nodes.push(node); }};
   const ids = {'visitor-message': {hidden: true}, 'visitor-number': {}};
@@ -19,7 +20,7 @@ function page({respond, retryAfter, footer = true, mobile = false, online = true
       if (!listeners.has(name)) listeners.set(name, []);
       listeners.get(name).push(callback);
     }, title: 'Monitor', cookie: '', head, body: {appendChild(node) { nodes.push(node); }},
-      createElement: tag => ({tag}), getElementById: k => footer ? ids[k] : null},
+      createElement: tag => ({tag, setAttribute(k,v){this[k]=v;},addEventListener(){},focus(){},querySelector(){return null;}}), getElementById: k => nodes.find(x=>x.id===k) || (footer ? ids[k] : null)},
     navigator: {onLine: online, userAgent, userAgentData: {mobile}}, matchMedia: () => ({matches: mobile}),
     crypto: {randomUUID: uuids},
     fetch: (url, options) => { requests.push({url, options}); if (respond) return respond(requests.length); return Promise.resolve({ok: true, json: () => Promise.resolve({number: 7, total: 42})}); },
@@ -35,11 +36,11 @@ function page({respond, retryAfter, footer = true, mobile = false, online = true
     ga: () => nodes.filter(n => n.src && new URL(n.src).origin === 'https://www.googletagmanager.com')};
 }
 for (const [name, options] of [['phone', {mobile: true, userAgent: 'iPhone'}], ['tablet', {userAgent: 'iPad'}], ['narrow desktop', {mobile: true}], ['desktop', {}]]) {
-  test(name + ': no prompt, cookieless Analytics and visit counter start automatically', async () => {
+  test(name + ': offers a cookie choice while basic cookieless counts start automatically', async () => {
     const p = page(options);
     assert.equal(p.ga().length, 1);
     assert.equal(p.requests.length, 1);
-    assert.equal(p.nodes.some(node => node.id === 'monitor-cookie-choice'), false);
+    assert.equal(p.nodes.some(node => node.id === 'monitor-cookie-choice'), true);
     assert.equal(p.ctx['ga-disable-G-1JQ1MNNVKR'], false);
     const defaultConsent = p.ctx.dataLayer.find(x => x[0] === 'consent' && x[1] === 'default');
     assert.equal(defaultConsent[2].analytics_storage, 'denied');
@@ -74,7 +75,7 @@ test('a cached return records a GA view and keeps the current visit number', () 
     assert.equal(tokens.length, 2);
     assert.equal(tokens[0], tokens[1]);
     assert.equal(p.ga().length, 1);
-    assert.equal(p.ctx.dataLayer.filter(a => a[0] === 'event' && a[1] === 'page_view').length, 1);
+    assert.equal(p.ctx.dataLayer.filter(a => a[0] === 'event' && a[1] === 'page_view').length, 2);
   }
 });
 
@@ -97,10 +98,10 @@ test('an offline landing registers its session once it is online', () => {
   p.ctx.navigator.onLine = false;
   p.restore();
   const restored = () => p.ctx.dataLayer.filter(a => a[1] === 'page_view').length;
-  assert.equal(restored(), 0);
-  p.reconnect();
-  p.reconnect();
   assert.equal(restored(), 1);
+  p.reconnect();
+  p.reconnect();
+  assert.equal(restored(), 2);
 });
 
 test('a failed visit retries with the original session token and stops after success', async () => {
@@ -210,4 +211,30 @@ test('Field Wire index and daily editions send the correct GA4 page path', () =>
     assert.equal(config[2].page_location,'https://monitor.hamelberg-ai.com'+pathname);
     assert.equal(p.ga().length,1);
   }
+});
+
+
+
+test('analytics consent is remembered, can be withdrawn, and never enables ads consent', () => {
+ const p=page({consent:'granted'});
+ assert.equal(p.ctx.dataLayer.find(x=>x[0]==='consent')[2].analytics_storage,'granted');
+ assert.equal(p.nodes.some(x=>x.id==='monitor-cookie-choice'),false);
+ assert.ok(p.nodes.some(x=>x.id==='monitor-analytics-settings'));
+ p.ctx.MonitorAnalytics.setConsent('denied');
+ assert.equal(p.store.get('esm-analytics-consent-v1'),'denied');
+ assert.equal(p.ctx.dataLayer.filter(x=>x[0]==='consent').at(-1)[2].analytics_storage,'denied');
+ assert.equal(p.ctx.dataLayer.some(x=>x[0]==='consent'&&x[2].ad_storage==='granted'),false);
+});
+
+test('tab changes send one safe virtual page view with the preceding page', () => {
+ const p=page();
+ p.ctx.location.hash='#government';p.show();p.show();
+ const views=()=>p.ctx.dataLayer.filter(x=>x[0]==='event'&&x[1]==='page_view');
+ assert.equal(views().length,2);
+ assert.equal(views()[1][2].page_location,'https://monitor.hamelberg-ai.com/#government');
+ assert.equal(views()[1][2].page_referrer,'https://monitor.hamelberg-ai.com/');
+ assert.match(views()[1][2].page_title,/Government narratives/);
+ p.ctx.location.hash='#private-arbitrary-fragment';p.show();
+ assert.equal(views().at(-1)[2].page_location,'https://monitor.hamelberg-ai.com/');
+ assert.equal(p.ctx.dataLayer.find(x=>x[0]==='config')[2].send_page_view,false);
 });

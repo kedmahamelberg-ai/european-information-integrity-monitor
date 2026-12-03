@@ -69,6 +69,11 @@ jobs:
               '.github/workflows/government-source-audit.yml',
               'pyproject.toml',
               'apps/dashboard/app.js',
+              'apps/dashboard/style.css',
+              'apps/dashboard/field-wire/wire.css',
+              'apps/dashboard/analytics.js',
+              'apps/dashboard/privacy.html',
+              'tests/dashboard-navigation.test.cjs',
               'apps/dashboard/visitor-count.js',
               'apps/dashboard/index.html',
               'supabase/functions/monitor-visit/index.ts',
@@ -145,3 +150,4 @@ jobs:
       - name: Deploy
         id: deployment
         uses: ./.github/actions/deploy-monitor-pages
+

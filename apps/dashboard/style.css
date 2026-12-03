@@ -110,3 +110,6 @@ footer nav{display:flex;flex-wrap:wrap;gap:12px 20px;letter-spacing:0;text-trans
 
 .monitor-coverage ul{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;padding-inline-start:1.2rem;margin-bottom:0}
 .monitor-coverage{margin-block:.7rem}
+
+
+body>header{position:sticky;top:0;z-index:50}header nav{flex-wrap:wrap;gap:4px 18px}header nav a{min-height:44px;display:flex;align-items:center}header .edition{display:none}.route{scroll-margin-top:110px}.result-pages{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;padding:16px}.result-pages button:disabled{opacity:.45;cursor:default}#government-source-list,#evidence-table{scroll-margin-top:130px}@media(max-width:700px){body>header{padding:7px 12px;gap:4px 12px}.brand>span:last-child{display:none}header nav{width:100%;gap:0 14px;letter-spacing:0;font-size:10px}header nav a{padding:5px 0;min-height:36px}}
