@@ -25,6 +25,29 @@ class GovernmentModelRecoveryTests(unittest.TestCase):
     def response(self, value):
         return io.BytesIO(json.dumps(value).encode())
 
+    def test_json_output_reads_final_message_and_preserves_chunk_order(self):
+        result = {"output": [
+            {"type": "message", "phase": "commentary", "content": [{"type": "output_text", "text": "Comparing the source."}]},
+            {"type": "message", "phase": "final_answer", "content": [
+                {"type": "output_text", "text": '{"value":'}, {"type": "output_text", "text": '1}'}]}]}
+        self.assertEqual(collector.final_response_json(result), {"value": 1})
+
+    def test_conflicting_or_partial_final_outputs_are_not_classifications(self):
+        def message(value, **extra):
+            return dict(content=[{"type": "output_text", "text": value}], **extra)
+        for output in [[message('{"x":1}'), message('{"x":2}')],
+                       [message('{"x":1}', status="incomplete")]]:
+            with self.subTest(output=output), self.assertRaises(collector.ModelOutputError):
+                collector.final_response_json({"output": output})
+
+    def test_malformed_classification_is_not_replayed_without_feedback(self):
+        response = {"status": "completed", "output_text": '1. invalid JSON'}
+        with patch.dict(os.environ, OPENAI_API_KEY="test"), patch.object(
+                collector.urllib.request, "urlopen", return_value=self.response(response)) as call:
+            with self.assertRaises(collector.ModelOutputError):
+                collector.ask_openai("Complete government source.", True)
+        self.assertEqual(call.call_count, 1)
+
     def test_unreviewed_ai_topic_does_not_qualify_for_public_import(self):
         item = {"id": "test-item"}
         labels = {"relevance": "related", "topics": ["economic_financial_security", "artificial_intelligence"],

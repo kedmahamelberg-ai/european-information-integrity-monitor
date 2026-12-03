@@ -3143,6 +3143,34 @@ def source_contains_quotes(source, labels):
     return True
 
 
+def final_response_json(result):
+    """Keep intermediate commentary out of the classified/translated JSON."""
+    messages = [part for part in result.get("output", [])
+                if part.get("type", "message") == "message"
+                and part.get("role", "assistant") == "assistant"]
+    finals = [part for part in messages if part.get("phase") == "final_answer"]
+    selected = finals or [part for part in messages if not part.get("phase")]
+    outputs = []
+    for message in selected:
+        if message.get("status") in {"incomplete", "in_progress"}:
+            raise ModelOutputError("incomplete_output_message")
+        outputs.append("".join(chunk.get("text", "") for chunk in message.get("content", [])
+                               if chunk.get("type") == "output_text"))
+    if not messages and isinstance(result.get("output_text"), str):
+        outputs = [result["output_text"]]
+    if not outputs:
+        raise ModelOutputError("empty_model_output", splittable=True)
+    parsed = []
+    for output in outputs:
+        try:
+            parsed.append(json.loads(output))
+        except json.JSONDecodeError as error:
+            raise ModelOutputError(f"invalid_json_at_{error.pos}", splittable=True) from None
+    if any(value != parsed[0] for value in parsed[1:]):
+        raise ModelOutputError("conflicting_final_outputs")
+    return parsed[0]
+
+
 def ask_openai(text, classification=True, examples=None, validation_note="", source_country_code="", *, summary_only=False):
     if summary_only and classification:
         raise ValueError("Summary-only requests cannot classify")
@@ -3203,11 +3231,8 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                 raise ModelOutputError("model_refusal")
             if result.get("status") in {"failed","cancelled"}:
                 raise ModelOutputError("response_"+result["status"])
-            out=result.get("output_text") or "".join(x.get("text","") for o in result.get("output",[]) for x in o.get("content",[]) if x.get("type")=="output_text")
-            if out.strip():
-                try: parsed=json.loads(out)
-                except json.JSONDecodeError as exc:
-                    raise ModelOutputError(f"invalid_json_at_{exc.pos}",splittable=True) from None
+            parsed=final_response_json(result)
+            if parsed is not None:
                 if classification and isinstance(parsed,dict):
                     try:
                         validate_topic_checks(parsed, TOPICS, text)
@@ -3227,8 +3252,9 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
             # blindly would spend credits without new evidence or feedback.
             raise
         except ModelOutputError:
-            # A smaller translation is useful; five identical malformed calls are not.
-            if not classification or attempt>=1: raise
+            # Repeating the same malformed classification has no new evidence.
+            # Translation splitting and explicit semantic feedback happen outside this call.
+            raise
         except urllib.error.HTTPError as exc:
             if exc.code in {429,503}:
                 try:
@@ -3661,5 +3687,6 @@ def main():
         raise SystemExit("Every ready official news section failed; no source cursor advanced.")
 
 if __name__ == "__main__": main()
+
 
 
