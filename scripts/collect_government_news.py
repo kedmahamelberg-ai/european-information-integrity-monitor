@@ -1099,7 +1099,49 @@ def discover_moldova(country,start,end):
     return entries,country["url"]
 
 
-ITALY_TEXT_POLICY = 'italy-body-publication-v1'
+ITALY_TEXT_POLICY = 'italy-full-communique-v2'
+
+
+def italy_complete_article(body, url):
+    """Follow only the publisher's matching cabinet communiqué, once."""
+    page=body.decode('utf-8','replace')
+    parser=ClassText('field-name-body'); parser.feed(page)
+    text=re.sub(r'\s+',' ',' '.join(parser.parts)).strip()
+    if len(text)<40: raise RuntimeError('Italian cabinet news article has no usable text')
+    notice=re.fullmatch(r'/it/articolo/consiglio-dei-ministri-n-(\d{1,4})/\d+/?',urllib.parse.urlsplit(url).path)
+    if not notice: return text,None,None
+    links=Links();links.feed(page)
+    matches=set()
+    for href,_ in links.links:
+        target=urllib.parse.urljoin(url,html.unescape(href));parts=urllib.parse.urlsplit(target)
+        if not re.fullmatch(r'/it/articolo/comunicato-stampa-del-consiglio-dei-ministri-n-'+notice[1]+r'/\d+/?',parts.path):continue
+        if parts.scheme!='https' or parts.netloc!='www.governo.it' or parts.query or parts.fragment:
+            raise RuntimeError('Italian communiqué link left the official source')
+        matches.add(target.rstrip('/'))
+    if len(matches)>1:raise RuntimeError('Italian notice has conflicting full communiqué links')
+    if not matches:
+        if re.search(r'nel\s+comunicato\s+stampa',text,re.I):
+            raise RuntimeError('Italian notice refers to a full communiqué without a matching source link')
+        return text,None,None
+    target=next(iter(matches))
+    try:final,full=fetch(target,timeout=25)
+    except (OSError,ValueError,RuntimeError) as error:
+        raise RuntimeError('Italian full communiqué unavailable; short notice withheld') from error
+    if final.rstrip('/')!=target:
+        raise RuntimeError('Italian full communiqué redirected to a different source')
+    markup=full.decode('utf-8','replace')
+    heading=re.search(r'<h1\b[^>]*>(.*?)</h1>',markup,re.I|re.S)
+    title=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',heading[1]))).strip() if heading else ''
+    if not re.fullmatch(r'Comunicato stampa del Consiglio dei Ministri n\.?\s*'+notice[1],title,re.I):
+        raise RuntimeError('Italian full communiqué title does not match the cabinet meeting')
+    reader=ClassText('field-name-body');reader.feed(markup)
+    complete=re.sub(r'\s+',' ',' '.join(reader.parts)).strip()
+    if len(complete)<80 or complete==text:
+        raise RuntimeError('Italian full communiqué has no complete body')
+    published=publication_date(full,target)
+    if not published or published.tzinfo is None:
+        raise RuntimeError('Italian full communiqué lacks an original publication date')
+    return complete,target,published
 
 
 def italy_article_metadata(url):
@@ -1108,14 +1150,18 @@ def italy_article_metadata(url):
     published=publication_date(body,url)
     if not published or published.tzinfo is None:
         raise RuntimeError('Italian article lacks an unambiguous original publication date')
-    parser=ClassText('field-name-body'); parser.feed(body.decode('utf-8','replace'))
-    text=re.sub(r'\s+',' ',' '.join(parser.parts)).strip()
-    if len(text)<40: raise RuntimeError('Italian cabinet news article has no usable text')
+    text,full_url,full_published=italy_complete_article(body,url)
+    notice_published=published
+    published=full_published or published
     return {'published_at':published.astimezone(dt.timezone.utc).isoformat(),
             'published_date':published.astimezone(ROME).date().isoformat(),
             'publication_precision':'instant','text':text,
             'source_text_sha256':hashlib.sha256(text.encode()).hexdigest(),
-            'source_extraction_version':ITALY_TEXT_POLICY}
+            'source_extraction_version':ITALY_TEXT_POLICY,
+            **({'full_source_url':full_url,'source_aliases':[full_url],
+                'full_source_published_at':published.astimezone(dt.timezone.utc).isoformat(),
+                'original_notice_published_at':notice_published.astimezone(dt.timezone.utc).isoformat(),
+                'original_notice_published_date':notice_published.astimezone(ROME).date().isoformat()} if full_url else {})}
 
 
 def reconcile_italy_revision(previous,item):
@@ -3070,10 +3116,11 @@ def article_text(item):
         if (item.get('source_extraction_version')==ITALY_TEXT_POLICY and len(cached)>=40
                 and hashlib.sha256(cached.encode()).hexdigest()==item.get('source_text_sha256')):
             return cached
-        _,body=fetch(item["url"])
-        parser=ClassText("field-name-body"); parser.feed(body.decode("utf-8","replace"))
-        article=re.sub(r'\s+',' ',' '.join(parser.parts)).strip()
-        if len(article)<40: raise RuntimeError("Italian cabinet news article has no usable text")
+        metadata=italy_article_metadata(item['url'])
+        article=metadata.pop('text')
+        if metadata.get('full_source_url'):register_aliases(item,{'url':metadata['full_source_url']})
+        # The narrative belongs to the full release; keep the notice date separately.
+        item.update(metadata)
         return article
     if item["country_code"]=="GB":
         _,body=fetch(item["url"])

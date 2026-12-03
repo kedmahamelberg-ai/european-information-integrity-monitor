@@ -5534,30 +5534,6 @@
     "resolves_classification_error": "ai_topic_without_explicit_published_connection"
   },
   {
-    "id": "83570562038b2182027a",
-    "review_origin": "source_reviewed_agent",
-    "source_url": "https://www.governo.it/it/articolo/consiglio-dei-ministri-n-201/33233",
-    "source_evidence_fingerprint": "b7ebd91ec7468948efb4a14932bf6aeb950a495524e94aeb227415f5804483c1",
-    "published_date": "2026-12-02",
-    "source_text_chars": 204,
-    "translated_text_chars": 165,
-    "source_text_sha256": "d53d4a46fb07f1c798b5c0f170c0d01e58c9771f35886c0bca0949954e590647",
-    "english_summary": "The Council of Ministers met at Palazzo Chigi. Deputy Economy and Finance Minister Maurizio Leo then briefed reporters on the measures approved.",
-    "ticker_message": "Italy’s Council of Ministers met at Palazzo Chigi; Maurizio Leo presented the approved measures.",
-    "evidence_quote": "The Council of Ministers met at Palazzo Chigi.",
-    "viewpoints": [
-      {
-        "speaker": "Italian government",
-        "summary": "The government reports that the Council of Ministers met at Palazzo Chigi, followed by a press conference about the approved measures.",
-        "target": "The Council of Ministers meeting and subsequent press conference",
-        "speaker_sentiment": "neutral",
-        "evidence_quote": "The Council of Ministers met at Palazzo Chigi."
-      }
-    ],
-    "short_rationale": "The revised page reports that the cabinet meeting took place and was followed by a press conference. It does not describe the approved measures in the article text; the page alone establishes no substantive security narrative. The original publication metadata is 2 December; the 3 December header corresponds to its update.",
-    "source_evidence_fingerprint_after": "4f0946527468d4aac8d28150da888c54da4a8be4d18edd8691045dcb1004d64e"
-  },
-  {
     "id": "85a56ea8e6c05b43b37a",
     "review_origin": "source_reviewed_agent",
     "source_url": "https://www.canada.ca/en/canadian-heritage/news/2026/11/ministers-miller-and-solomon-announce-members-of-the-advisory-council-on-artificial-intelligence-and-culture.html",
@@ -5712,5 +5688,133 @@
     "ticker_message": "Bulgaria outlines mining reforms for strategically important domestic mineral resources.",
     "evidence_quote": "Подземните богатства са изключителна държавна собственост.",
     "short_rationale": "The government discussed a national mining strategy and changes to permits, oversight and concessions for finite, state-owned underground resources. Radev explicitly described the sector as strategically important to Bulgaria and Europe."
+  },
+  {
+    "id": "4b164317edf4a0731a26",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.governo.it/it/articolo/consiglio-dei-ministri-n-199/33149",
+    "source_evidence_fingerprint": "d831a66220c351676ea2ec42e8680078523868947c80c9640ad4dcc2ff8e9b1a",
+    "full_source_url": "https://www.governo.it/it/articolo/comunicato-stampa-del-consiglio-dei-ministri-n-199/33154",
+    "source_aliases": [
+      "https://www.governo.it/it/articolo/comunicato-stampa-del-consiglio-dei-ministri-n-199/33154"
+    ],
+    "source_text_chars": 643,
+    "source_text_sha256": "d5f78bf592a3c214ef509b93c81c5af4968e997b4c7c34f6b13de76bd54ea739",
+    "source_extraction_version": "italy-full-communique-v2",
+    "published_at": "2026-11-19T12:17:47+00:00",
+    "published_date": "2026-11-19",
+    "publication_precision": "instant",
+    "translated_text_chars": 0,
+    "translation_complete": false,
+    "relevance": "not_related",
+    "topics": [],
+    "english_summary": "Italy’s cabinet decided not to challenge Sardinia’s regional budget-adjustment law. The full communiqué records its 19 November meeting.",
+    "ticker_message": "Italy’s cabinet decided not to challenge Sardinia’s budget-adjustment law.",
+    "short_rationale": "The complete linked communiqué reports routine review of one regional budget law. It contains no substantive security or AI proposition; the short notice is replaced by the actual decision.",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Italian Council of Ministers",
+        "summary": "Italy’s cabinet decided not to challenge Sardinia’s regional budget-adjustment law. The full communiqué records its 19 November meeting.",
+        "target": "The cabinet decisions in its full communiqué",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "Il Consiglio dei Ministri, su proposta del Ministro per gli affari regionali e le autonomie Roberto Calderoli, ha esaminato e ha quindi deliberato di non impugnare la legge della Regione Sardegna n. 20 del 21/09/2026"
+      }
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "Il Consiglio dei Ministri, su proposta del Ministro per gli affari regionali e le autonomie Roberto Calderoli, ha esaminato e ha quindi deliberato di non impugnare la legge della Regione Sardegna n. 20 del 21/09/2026",
+    "full_source_published_at": "2026-11-19T12:17:47+00:00",
+    "original_notice_published_at": "2026-11-18T19:05:34+00:00",
+    "original_notice_published_date": "2026-11-18",
+    "source_evidence_fingerprint_after": "469e1ed5f67f4e91a5371b1fe5da1d2d7a9b1826ee8e7500b0a301d4a2c98f10"
+  },
+  {
+    "id": "046b6279a7b7a85a6684",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.governo.it/it/articolo/consiglio-dei-ministri-n-200/33184",
+    "source_evidence_fingerprint": "81c4e124b1da50f3207cf5643d1d32145e45bb393d43d6ffd417e4eba983d4c1",
+    "full_source_url": "https://www.governo.it/it/articolo/comunicato-stampa-del-consiglio-dei-ministri-n-200/33190",
+    "source_aliases": [
+      "https://www.governo.it/it/articolo/comunicato-stampa-del-consiglio-dei-ministri-n-200/33190"
+    ],
+    "source_text_chars": 30564,
+    "source_text_sha256": "71d0cbffa70516236db7e68c1716d4dc13641b6a2cb553952e0b14018d632d9d",
+    "source_extraction_version": "italy-full-communique-v2",
+    "published_at": "2026-11-25T17:54:05+00:00",
+    "published_date": "2026-11-25",
+    "publication_precision": "instant",
+    "translated_text_chars": 0,
+    "translation_complete": false,
+    "relevance": "related",
+    "topics": [
+      "civil_protection",
+      "cyber",
+      "terrorism_organised_crime",
+      "political_institutions",
+      "climate_environment"
+    ],
+    "english_summary": "Italy’s cabinet preliminarily approved civil-protection and digital-administration reforms, including disaster planning and cybersecurity responsibilities. It also proposed safeguards against mafia influence in local government and declared a twelve-month weather emergency in parts of Lombardy, with €9.48 million in initial funding.",
+    "ticker_message": "Italy advances disaster-response and cybersecurity reforms and declares a Lombardy weather emergency.",
+    "short_rationale": "The full communiqué contains substantive disaster-prevention and response reforms and emergency funding (civil_protection); ACN cybersecurity guidance and measures (cyber); safeguards and stricter responses to mafia infiltration of local authorities (terrorism_organised_crime and political_institutions); and explicit adaptation of civil-protection risk management to changing climate (climate_environment). Draft reforms are preliminary approvals, not enacted law. No substantive AI measure appears.",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Italian Council of Ministers",
+        "summary": "Italy’s cabinet preliminarily approved civil-protection and digital-administration reforms, including disaster planning and cybersecurity responsibilities. It also proposed safeguards against mafia influence in local government and declared a twelve-month weather emergency in parts of Lombardy, with €9.48 million in initial funding.",
+        "target": "The cabinet decisions in its full communiqué",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "Il decreto legislativo aggiorna il Codice adottato nel 2018, anche alla luce delle esigenze emerse nel corso degli ultimi anni, migliorando l’attività di prevenzione e di intervento della pubblica amministrazione in relazione agli eventi calamitosi."
+      }
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "Il decreto legislativo aggiorna il Codice adottato nel 2018, anche alla luce delle esigenze emerse nel corso degli ultimi anni, migliorando l’attività di prevenzione e di intervento della pubblica amministrazione in relazione agli eventi calamitosi.",
+    "full_source_published_at": "2026-11-25T17:54:05+00:00",
+    "original_notice_published_at": "2026-11-25T10:01:21+00:00",
+    "original_notice_published_date": "2026-11-25",
+    "source_evidence_fingerprint_after": "ceb9b38fa399d3ff4a44e38be0ec41536ed12c27aaace36f133ffcd548b64181"
+  },
+  {
+    "id": "83570562038b2182027a",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.governo.it/it/articolo/consiglio-dei-ministri-n-201/33233",
+    "source_evidence_fingerprint": "4f0946527468d4aac8d28150da888c54da4a8be4d18edd8691045dcb1004d64e",
+    "full_source_url": "https://www.governo.it/it/articolo/comunicato-stampa-del-consiglio-dei-ministri-n-201/33238",
+    "source_aliases": [
+      "https://www.governo.it/it/articolo/comunicato-stampa-del-consiglio-dei-ministri-n-201/33238"
+    ],
+    "source_text_chars": 23212,
+    "source_text_sha256": "3da1f2ea5360d904921fcfc228044b4e5e79d1f02067ada9e5eb116a723da2b8",
+    "source_extraction_version": "italy-full-communique-v2",
+    "published_at": "2026-12-03T18:40:46+00:00",
+    "published_date": "2026-12-03",
+    "publication_precision": "instant",
+    "translated_text_chars": 0,
+    "translation_complete": false,
+    "relevance": "related",
+    "topics": [
+      "artificial_intelligence"
+    ],
+    "english_summary": "Italy authorised a conditional favourable opinion on a proposed health-sector contract covering 592,638 staff. Its AI rules require safety, transparency, proportionality, dignity and data privacy, with staff entitled to know criteria affecting performance, objectives and working hours.",
+    "ticker_message": "Italy backs health-sector contract safeguards for AI affecting staff.",
+    "short_rationale": "The full communiqué sets substantive safeguards for AI affecting health-sector staff: safe, transparent and proportionate use, dignity, data privacy and access to system criteria affecting performance assessment, objectives and working hours. Cabinet authorised a favourable government opinion subject to financial adjustments; this is not final contract implementation. Cybersecurity appears only as a job-profile title, not a separate cyber measure. Routine pay provisions, appointments, tax/packaging rules and energy-project environmental decisions do not independently establish further security labels under the agreed threshold.",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Italian Council of Ministers",
+        "summary": "Italy authorised a conditional favourable opinion on a proposed health-sector contract covering 592,638 staff. Its AI rules require safety, transparency, proportionality, dignity and data privacy, with staff entitled to know criteria affecting performance, objectives and working hours.",
+        "target": "AI safeguards in the proposed health-sector collective contract",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "Tra le novità, il contratto disciplina l’uso dell’intelligenza artificiale, che deve essere sicuro, trasparente e proporzionato, tutelare la dignità delle persone e la riservatezza dei dati;"
+      }
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "Tra le novità, il contratto disciplina l’uso dell’intelligenza artificiale, che deve essere sicuro, trasparente e proporzionato, tutelare la dignità delle persone e la riservatezza dei dati;",
+    "full_source_published_at": "2026-12-03T18:40:46+00:00",
+    "original_notice_published_at": "2026-12-02T20:17:53+00:00",
+    "original_notice_published_date": "2026-12-02",
+    "source_evidence_fingerprint_after": "18aa78f9168295088b783f8bb9d5d480fb23c3c948c398ef961b68aae2e7fad8"
   }
 ]
