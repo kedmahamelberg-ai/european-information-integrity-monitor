@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import re
 import urllib.request
+import urllib.error
 
 from collect_government_news import (ClassText, HYBRID, article_text, ask_openai,
                                      canada_release_date, fetch, is_english_government_source, source_contains_quotes)
@@ -123,9 +124,58 @@ def fetch_snapshot():
 class AuditEvaluationError(RuntimeError):
     """The full source was fetched but the independent evaluation did not finish."""
 
-    def __init__(self, message, confirmed_issues=()):
+    def __init__(self, message, confirmed_issues=(), diagnostics=None):
         super().__init__(message)
         self.confirmed_issues = list(confirmed_issues)
+        self.diagnostics = diagnostics or {}
+
+
+def parse_audit_response(result):
+    """Read one final assistant JSON object, never concatenate distinct messages."""
+    diagnostics = {"stage": "response_validation", "response_id": result.get("id"),
+                   "model": result.get("model"), "status": result.get("status"),
+                   "messages": []}
+    def fail(reason):
+        raise AuditEvaluationError(reason, diagnostics=diagnostics)
+    if result.get("status") != "completed":
+        fail("Audit model did not complete: " + str(result.get("status")))
+    messages = [part for part in result.get("output", [])
+                if part.get("type", "message") == "message"
+                and part.get("role", "assistant") == "assistant"]
+    for message in messages:
+        text = "".join(chunk.get("text", "") for chunk in message.get("content", [])
+                       if chunk.get("type") == "output_text")
+        diagnostics["messages"].append({"phase": message.get("phase"),
+            "status": message.get("status"), "text_chars": len(text),
+            "text_sha256": hashlib.sha256(text.encode()).hexdigest()})
+        if any(chunk.get("type") == "refusal" for chunk in message.get("content", [])):
+            fail("Audit model refused the comparison")
+    finals = [message for message in messages if message.get("phase") == "final_answer"]
+    selected = finals or [message for message in messages if not message.get("phase")]
+    outputs = ["".join(chunk.get("text", "") for chunk in message.get("content", [])
+                       if chunk.get("type") == "output_text") for message in selected]
+    if not messages and isinstance(result.get("output_text"), str):
+        outputs = [result["output_text"]]
+    if not outputs:
+        fail("Audit model returned no final answer")
+    parsed_outputs = []
+    for output in outputs:
+        try:
+            parsed = json.loads(output)
+        except json.JSONDecodeError as error:
+            diagnostics["json_error_position"] = error.pos
+            fail("Audit model final answer is invalid JSON")
+        if (not isinstance(parsed, dict) or set(parsed) != {"issues"}
+                or not isinstance(parsed["issues"], list)
+                or any(not isinstance(issue, dict)
+                       or set(issue) != {"field", "kind", "evidence", "explanation"}
+                       or any(not isinstance(value, str) or not value.strip()
+                              for value in issue.values()) for issue in parsed["issues"])):
+            fail("Audit model returned no valid issue array")
+        parsed_outputs.append(parsed)
+    if any(parsed != parsed_outputs[0] for parsed in parsed_outputs[1:]):
+        fail("Audit model returned conflicting final answers")
+    return parsed_outputs[0]["issues"][:5]
 
 
 def audit_model(source, item, *, official_title=None, official_date=None):
@@ -202,20 +252,17 @@ def audit_model(source, item, *, official_title=None, official_date=None):
         data=json.dumps(request).encode("utf-8"),
         headers={"Authorization": "Bearer " + os.environ["OPENAI_API_KEY"],
                  "Content-Type": "application/json"})
-    with urllib.request.urlopen(http, timeout=100) as response:
-        result = json.load(response)
-    if result.get("status") != "completed":
-        raise RuntimeError("Audit model did not complete: " + str(result.get("status")))
-    output = result.get("output_text") or "".join(
-        chunk.get("text", "") for part in result.get("output", [])
-        for chunk in part.get("content", []) if chunk.get("type") == "output_text")
-    parsed = json.loads(output)
-    if (not isinstance(parsed, dict) or not isinstance(parsed.get("issues"), list)
-            or any(not isinstance(issue, dict) or any(not isinstance(issue.get(k), str)
-                   or not issue[k].strip() for k in ("field", "kind", "evidence", "explanation"))
-                   for issue in parsed["issues"])):
-        raise RuntimeError("Audit model returned no issue array")
-    return parsed["issues"][:5]
+    try:
+        with urllib.request.urlopen(http, timeout=100) as response:
+            result = json.load(response)
+    except urllib.error.HTTPError as error:
+        # Do not misreport a model request rejection as an inaccessible publisher.
+        raise AuditEvaluationError("Audit API HTTP " + str(error.code),
+            diagnostics={"stage": "model_request", "http_status": error.code}) from error
+    except json.JSONDecodeError as error:
+        raise AuditEvaluationError("Audit API response envelope is invalid JSON",
+            diagnostics={"stage": "response_envelope", "json_error_position": error.pos}) from error
+    return parse_audit_response(result)
 
 
 def classification_hold(item):
@@ -272,7 +319,8 @@ def audit_one(item):
     try:
         evaluated = audit_model(source, item, official_title=official_title, official_date=official_date)
     except Exception as error:
-        raise AuditEvaluationError(f"{type(error).__name__}: {error}", issues) from error
+        raise AuditEvaluationError(f"{type(error).__name__}: {error}", issues,
+                                   getattr(error, "diagnostics", None)) from error
     issues.extend(issue for issue in evaluated if supported_issue(item, issue,
                   official_title=official_title, official_date=official_date))
     return issues
@@ -291,7 +339,7 @@ def audit_fingerprint(item):
         ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()
 
 
-def select_batch(items, checked, attempted, limit, now, seen_ids=None):
+def select_batch(items, checked, attempted, limit, now, seen_ids=None, findings=None):
     seen_ids = set(seen_ids or ())
     def priority(item):
         ident = item.get("id", "")
@@ -318,6 +366,14 @@ def select_batch(items, checked, attempted, limit, now, seen_ids=None):
             continue
         previous = attempted.get(ident, {})
         if previous.get("fingerprint") == fingerprint:
+            finding = (findings or {}).get(ident, {})
+            # Waiting 24 hours does not repair malformed model output or a rejected
+            # request. Hold unchanged inputs until their source/record is corrected.
+            if (previous.get("outcome") in {"evaluation_incomplete", "started"}
+                    or finding.get("status") == "evaluation_incomplete"
+                    or any("JSONDecodeError" in issue.get("explanation", "")
+                           for issue in finding.get("issues", []))):
+                continue
             elapsed = now - dt.datetime.fromisoformat(previous["at"])
             if elapsed < dt.timedelta(hours=24):
                 continue
@@ -325,6 +381,20 @@ def select_batch(items, checked, attempted, limit, now, seen_ids=None):
         if len(pending) == limit:
             break
     return pending
+
+
+def audit_progress(items, checked, findings):
+    """Separate current comparisons from historical cursor and unresolved findings."""
+    current = {item["id"] for item in items
+               if checked.get(item["id"], {}).get("fingerprint") == audit_fingerprint(item)}
+    ids = {item["id"] for item in items}
+    open_ids = ids.intersection(findings)
+    return {"current_items": len(ids), "current_fingerprint_checked": len(current),
+            "current_without_findings": len(current - open_ids),
+            "awaiting_current_comparison": len(ids - current),
+            "current_open_findings": len(open_ids),
+            "held_model_evaluations": sum(findings[ident].get("status") ==
+                                          "evaluation_incomplete" for ident in open_ids)}
 
 
 def main():
@@ -345,7 +415,7 @@ def main():
     now = now_time.isoformat()
     seen_ids = set(state.get("seen_ids", []))
     batch = select_batch(snapshot["items"], checked, attempted, args.limit,
-                         now_time, seen_ids)
+                         now_time, seen_ids, findings)
     if args.plan:
         needs_malta = any(item.get("country_code") == "MT" for item in batch)
         output = os.environ.get("GITHUB_OUTPUT")
@@ -366,12 +436,14 @@ def main():
 
     for item in batch:
         ident = item["id"]
-        attempted[ident] = {"fingerprint": audit_fingerprint(item), "at": now}
+        attempted[ident] = {"fingerprint": audit_fingerprint(item), "at": now,
+                            "outcome": "started"}
+        save_progress()
         print("Auditing " + item.get("country_code", "") + " " + ident, flush=True)
         try:
             issues = audit_one(item)
         except Exception as error:
-            # Access/model failures are not approvals; retry on the next run.
+            # Access/model failures are not approvals. Failed model inputs stay held.
             evaluation_failed = isinstance(error, AuditEvaluationError)
             issues = [{"field": "audit_evaluation" if evaluation_failed else "full_source",
                 "kind": "audit_processing" if evaluation_failed else "source_extraction",
@@ -382,10 +454,14 @@ def main():
             findings[ident] = {"country_code": item.get("country_code"),
                 "source_url": item.get("url"), "issues": issues,
                 "status": "evaluation_incomplete" if evaluation_failed else "source_unverified", "checked_at": now}
+            attempted[ident]["outcome"] = findings[ident]["status"]
+            if evaluation_failed:
+                findings[ident]["diagnostics"] = error.diagnostics
             print("::warning::Government source audit deferred " + ident +
                   ": " + str(error), flush=True)
             save_progress()
             continue
+        attempted[ident]["outcome"] = "completed"
         checked[ident] = {"fingerprint": audit_fingerprint(item),
                           "checked_at": now, "source_url": item["url"],
                           "issue_count": len(issues)}
@@ -408,6 +484,7 @@ def main():
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n")
     REPORT.write_text(json.dumps({
         "snapshot_as_of": snapshot.get("as_of"), "checked_total": len(checked),
+        **audit_progress(snapshot["items"], checked, findings),
         "newly_attempted_ids": [item["id"] for item in batch],
         "open_candidate_findings": findings}, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps({"attempted": len(batch), "checked_total": len(checked),
@@ -416,4 +493,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 

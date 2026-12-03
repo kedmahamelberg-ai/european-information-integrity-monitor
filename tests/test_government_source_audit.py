@@ -26,6 +26,65 @@ class SourceAuditTests(unittest.TestCase):
                      "relevance": "not_related", "topics": [],
                      "source_text_chars": 100}
 
+    def test_final_answer_ignores_commentary_and_joins_only_its_chunks(self):
+        result = {"status": "completed", "output": [
+            {"type": "message", "role": "assistant", "phase": "commentary",
+             "content": [{"type": "output_text", "text": "I will compare the source."}]},
+            {"type": "message", "role": "assistant", "phase": "final_answer",
+             "content": [{"type": "output_text", "text": '{"issues":'},
+                         {"type": "output_text", "text": '[]}'}]}]}
+        self.assertEqual(audit.parse_audit_response(result), [])
+
+    def test_ambiguous_malformed_or_partial_model_answers_fail_closed(self):
+        def message(text):
+            return {"type": "message", "content": [{"type": "output_text", "text": text}]}
+        issue = {"field": "topics", "kind": "label", "evidence": "A quote",
+                 "explanation": "A concrete mismatch"}
+        for result in [
+            {"status": "incomplete", "output_text": '{"issues":[]}'},
+            {"status": "completed", "output": [message('1. {"issues":[]}')]},
+            {"status": "completed", "output": [message('{"issues":[]}'),
+                 message(json.dumps({"issues": [issue]}))]},
+            {"status": "completed", "output_text": '{"issues":"none"}'},
+            {"status": "completed", "output": [{"type": "message", "content": [
+                {"type": "refusal", "refusal": "Cannot compare"}]}]},
+        ]:
+            with self.subTest(result=result), self.assertRaises(audit.AuditEvaluationError):
+                audit.parse_audit_response(result)
+
+    def test_failed_response_retains_shape_without_saving_source_or_generated_text(self):
+        with self.assertRaises(audit.AuditEvaluationError) as failure:
+            audit.parse_audit_response({"status": "completed", "id": "resp-test", "output": [
+                {"phase": "final_answer", "content": [{"type": "output_text", "text": "broken"}]}]})
+        diagnostics = failure.exception.diagnostics
+        self.assertEqual(diagnostics["response_id"], "resp-test")
+        self.assertEqual(diagnostics["messages"][0]["text_chars"], 6)
+        self.assertNotIn("broken", json.dumps(diagnostics))
+
+    def test_unchanged_failed_model_input_is_not_retried_after_a_day(self):
+        now = dt.datetime.now(dt.timezone.utc)
+        old = (now - dt.timedelta(days=3)).isoformat()
+        attempted = {self.item["id"]: {"fingerprint": audit_fingerprint(self.item),
+                                      "at": old, "outcome": "evaluation_incomplete"}}
+        self.assertEqual(select_batch([self.item], {}, attempted, 15, now), [])
+        attempted[self.item["id"]].pop("outcome")
+        findings = {self.item["id"]: {"status": "evaluation_incomplete"}}
+        self.assertEqual(select_batch([self.item], {}, attempted, 15, now, findings=findings), [])
+        # Publisher-access failures can be checked again without repeating a failed model call.
+        self.assertEqual(select_batch([self.item], {}, attempted, 15, now), [self.item])
+        changed = dict(self.item, english_summary="Source-reviewed corrected summary.")
+        self.assertEqual(select_batch([changed], {}, attempted, 15, now, findings=findings), [changed])
+
+    def test_progress_does_not_count_stale_checks_or_open_findings_as_clean(self):
+        second = dict(self.item, id="second")
+        checked = {self.item["id"]: {"fingerprint": audit_fingerprint(self.item)},
+                   second["id"]: {"fingerprint": "old"}, "removed": {}}
+        progress = audit.audit_progress([self.item, second], checked,
+                                       {self.item["id"]: {"status": "candidate_requires_source_review"}})
+        self.assertEqual(progress["current_fingerprint_checked"], 1)
+        self.assertEqual(progress["current_without_findings"], 0)
+        self.assertEqual(progress["awaiting_current_comparison"], 1)
+
     def test_literal_english_quote_and_model_decode_failure_are_distinct(self):
         item = dict(self.item, country_code="US", viewpoints=[{"evidence_quote": "Funds one province"}])
         source = "The program funds all regions through federal development agencies."
@@ -241,4 +300,5 @@ class SourceAuditTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
 
