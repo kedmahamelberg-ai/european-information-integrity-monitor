@@ -143,6 +143,8 @@ def parse_audit_response(result):
                 if part.get("type", "message") == "message"
                 and part.get("role", "assistant") == "assistant"]
     for message in messages:
+        if message.get("status") in {"incomplete", "in_progress"}:
+            fail("Audit model output message did not complete")
         text = "".join(chunk.get("text", "") for chunk in message.get("content", [])
                        if chunk.get("type") == "output_text")
         diagnostics["messages"].append({"phase": message.get("phase"),
@@ -383,18 +385,21 @@ def select_batch(items, checked, attempted, limit, now, seen_ids=None, findings=
     return pending
 
 
-def audit_progress(items, checked, findings):
+def audit_progress(items, checked, findings, attempted=None):
     """Separate current comparisons from historical cursor and unresolved findings."""
-    current = {item["id"] for item in items
-               if checked.get(item["id"], {}).get("fingerprint") == audit_fingerprint(item)}
+    fingerprints = {item["id"]: audit_fingerprint(item) for item in items}
+    current = {ident for ident, fingerprint in fingerprints.items()
+               if checked.get(ident, {}).get("fingerprint") == fingerprint}
     ids = {item["id"] for item in items}
     open_ids = ids.intersection(findings)
+    held = {ident for ident in ids if (attempted or {}).get(ident, {}).get("fingerprint") == fingerprints[ident]
+            and ((attempted or {})[ident].get("outcome") in {"evaluation_incomplete", "started"}
+                 or findings.get(ident, {}).get("status") == "evaluation_incomplete")}
     return {"current_items": len(ids), "current_fingerprint_checked": len(current),
             "current_without_findings": len(current - open_ids),
             "awaiting_current_comparison": len(ids - current),
-            "current_open_findings": len(open_ids),
-            "held_model_evaluations": sum(findings[ident].get("status") ==
-                                          "evaluation_incomplete" for ident in open_ids)}
+            "stored_open_findings_on_present_records": len(open_ids),
+            "held_model_evaluations": len(held), "held_model_ids": sorted(held)}
 
 
 def main():
@@ -484,7 +489,7 @@ def main():
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n")
     REPORT.write_text(json.dumps({
         "snapshot_as_of": snapshot.get("as_of"), "checked_total": len(checked),
-        **audit_progress(snapshot["items"], checked, findings),
+        **audit_progress(snapshot["items"], checked, findings, attempted),
         "newly_attempted_ids": [item["id"] for item in batch],
         "open_candidate_findings": findings}, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps({"attempted": len(batch), "checked_total": len(checked),
