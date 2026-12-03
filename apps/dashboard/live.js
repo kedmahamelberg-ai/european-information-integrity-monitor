@@ -22,11 +22,12 @@
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let cameras = [], slots = [], paused = reduceMotion, hold = reduceMotion, booted = false;
   let playerApiPromise = null, playerApiRetryAfter = 0;
+  let wallVisible = !('IntersectionObserver' in window);
   const failures = new Map();
   const byId = id => document.getElementById(id);
   const safe = text => String(text ?? "").replace(/[&<>"']/g, c =>
     ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-  const active = () => !document.hidden && !byId("monitor").hidden && !paused;
+  const active = () => wallVisible && !document.hidden && !byId("monitor").hidden && !paused;
   function controls() {
     byId("camera-pause").textContent = paused ? "Play cameras" : "Pause cameras";
     byId("camera-pause").setAttribute("aria-pressed", String(paused));
@@ -170,7 +171,7 @@
   function resumeVisibility() {
     for (const slot of slots) {
       if (!active()) {
-        slot.player?.pauseVideo?.(); clearTimeout(slot.watchdog);
+        slot.generation++; destroy(slot);
       }
       else if (slot.apiUnavailable) { if (Date.now() >= playerApiRetryAfter) mount(slot); }
       else if (!slot.player && slot.index >= 0) mount(slot);
@@ -194,6 +195,7 @@
     slots[1].index = Math.max(-1, Math.floor(cameras.length / 2) - 1);
     advance(slots[1]);
     setInterval(() => {
+      if(!active())return;
       for (const s of slots) {
         if (s.index >= 0) {
           const clock=s.root.querySelector(".camera-clock");
@@ -217,6 +219,12 @@
   document.addEventListener("visibilitychange",resumeVisibility);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadCatalogue();});
   window.addEventListener("hashchange",()=>setTimeout(resumeVisibility,0));
+  window.addEventListener("pagehide",()=>{for(const slot of slots){slot.generation++;destroy(slot);}});
+  window.addEventListener("pageshow",resumeVisibility);
+  if ('IntersectionObserver' in window) new IntersectionObserver(entries=>{
+    wallVisible = entries.some(entry=>entry.isIntersecting);
+    resumeVisibility();
+  },{rootMargin:'150px'}).observe(wall);
   window.addEventListener("focus",loadCatalogue);
   controls();
   function showDirectory(catalogue) {

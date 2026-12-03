@@ -69,6 +69,12 @@ if not gov_public.exists():
     # even when the full-collection cursor and item count have not changed.
     snapshot["as_of"] = datetime.now(timezone.utc).isoformat()
     gov_public.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n")
+# The interactive dashboard needs display fields, not every research quotation/role.
+# Keep all IDs, labels, dates, source links and page copy; Brief keeps the full feed.
+from government_display import display_snapshot
+(out / "government-display.json").write_text(json.dumps(
+    display_snapshot(json.loads(gov_public.read_text())), ensure_ascii=False,
+    separators=(",", ":")) + "\n")
 if "--live" in sys.argv:
     sys.path.insert(0, str(ROOT / "src"))
     from eiim.hybrid_public import export_public
