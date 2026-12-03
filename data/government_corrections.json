@@ -5497,5 +5497,64 @@
         "evidence_quote": "Funding is available to heritage places that have been formally recognized, but are not administered, by the federal government."
       }
     ]
+  },
+  {
+    "id": "3c82a1e41d612f0e9c0d",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/global-affairs/news/2026/12/backgrounder-canadian-funding-to-strengthen-ukraines-security-and-protect-civilians.html",
+    "source_evidence_fingerprint": "82aea51a822638c6cd5daf3b49e0b39c681552f096d048dc6ef27854e17240c6",
+    "topics": [
+      "military_defence",
+      "armed_conflict",
+      "nuclear_cbrn",
+      "civil_protection",
+      "terrorism_organised_crime",
+      "artificial_intelligence"
+    ],
+    "ticker_message": "Canada funds civilian protection addressing military AI risks in Ukraine.",
+    "short_rationale": "Canada funds a concrete civilian-protection response to military AI risks: $2.5 million through Geneva Call for training, policy guidance and community engagement addressing drones, artificial intelligence and other emerging military technologies. This is substantive AI-risk protection in armed conflict. Separate grants address chemical threats and illicit weapons; the full $8.32 million is not an AI-only allocation.",
+    "english_summary": "Canada is funding civilian protection against risks from military AI and drones in Ukraine: $2.5 million through Geneva Call for 2026–2027. Separate grants provide up to $1.82 million for chemical-threat response and $4 million for National Guard checkpoint capacity."
+  },
+  {
+    "id": "69999d96b619824b7a35",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/global-affairs/news/2026/12/minister-anand-announces-new-funding-to-strengthen-ukraines-security-and-protect-civilians.html",
+    "source_evidence_fingerprint": "1395a6187d4a82f962cba0d3f387452ee100b1508d3f7ff195b5cd537ba51da0",
+    "topics": [
+      "military_defence",
+      "armed_conflict",
+      "nuclear_cbrn",
+      "terrorism_organised_crime",
+      "civil_protection",
+      "diplomacy_alliances",
+      "artificial_intelligence"
+    ],
+    "ticker_message": "Canada funds civilian protection addressing military AI risks in Ukraine.",
+    "short_rationale": "Canada funds a concrete civilian-protection response to military AI risks: $2.5 million through Geneva Call for training, policy guidance and community engagement addressing drones, artificial intelligence and other emerging military technologies. This is substantive AI-risk protection in armed conflict. Separate grants address chemical threats and illicit weapons; the full $8.32 million is not an AI-only allocation.",
+    "resolves_classification_error": "ai_topic_without_explicit_published_connection"
+  },
+  {
+    "id": "83570562038b2182027a",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.governo.it/it/articolo/consiglio-dei-ministri-n-201/33233",
+    "source_evidence_fingerprint": "b7ebd91ec7468948efb4a14932bf6aeb950a495524e94aeb227415f5804483c1",
+    "published_date": "2026-12-02",
+    "source_text_chars": 204,
+    "translated_text_chars": 165,
+    "source_text_sha256": "d53d4a46fb07f1c798b5c0f170c0d01e58c9771f35886c0bca0949954e590647",
+    "english_summary": "The Council of Ministers met at Palazzo Chigi. Deputy Economy and Finance Minister Maurizio Leo then briefed reporters on the measures approved.",
+    "ticker_message": "Italy’s Council of Ministers met at Palazzo Chigi; Maurizio Leo presented the approved measures.",
+    "evidence_quote": "The Council of Ministers met at Palazzo Chigi.",
+    "viewpoints": [
+      {
+        "speaker": "Italian government",
+        "summary": "The government reports that the Council of Ministers met at Palazzo Chigi, followed by a press conference about the approved measures.",
+        "target": "The Council of Ministers meeting and subsequent press conference",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "The Council of Ministers met at Palazzo Chigi."
+      }
+    ],
+    "short_rationale": "The revised page reports that the cabinet meeting took place and was followed by a press conference. It does not describe the approved measures in the article text; the page alone establishes no substantive security narrative. The original publication metadata is 2 December; the 3 December header corresponds to its update.",
+    "source_evidence_fingerprint_after": "4f0946527468d4aac8d28150da888c54da4a8be4d18edd8691045dcb1004d64e"
   }
 ]
