@@ -5384,5 +5384,102 @@
     "source_url": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/economia-comercio-empresa/Paginas/2026/301126-septimo-desembolso-plan-recuperacion.aspx",
     "source_evidence_fingerprint": "2cca0d1f236a031636f1ae87c5dc74fe84e64a78e1293f9b738f575bcc5f184d",
     "english_summary": "The European Commission positively assessed 141 milestones and targets in Spain’s €25.861 billion seventh Recovery Plan payment request, including AI research funding and Spain’s contribution to the EuroHPC AI Gigafactory; seven milestones remain partially fulfilled pending evidence within two months."
+  },
+  {
+    "id": "4122eb71b63ba08395b2",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.governo.it/it/articolo/attacchi-contro-i-luoghi-di-culto-cristiani-cisgiordania-nota-di-palazzo-chigi/33224",
+    "source_evidence_fingerprint": "bda87966266203ec0423f903311e0730a2995363bf3ba797743ba64b25d09fec",
+    "roles": [
+      {
+        "entity": "Palestinians",
+        "entity_code": "OTHER",
+        "role": "under_pressure",
+        "evidence_quote": "extremist settler violence against Palestinians in the West Bank",
+        "rationale": "Palestinians in the West Bank are portrayed as facing extremist settler violence."
+      },
+      {
+        "entity": "Italian Government",
+        "entity_code": "ITA",
+        "role": "readiness",
+        "evidence_quote": "ensure effective and sustained protection for local communities and all holy sites",
+        "rationale": "The government calls for sustained protection of local communities and holy sites, and says it will assess sanctions with European partners."
+      }
+    ]
+  },
+  {
+    "id": "673b618b2d9d4cc735e7",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://diplomatie.belgium.be/nl/nieuws/gezamenlijke-verklaring-van-de-ministers-van-buitenlandse-zaken-over-de-noodzaak-om-verkiezingen-te-organiseren-palestina",
+    "source_evidence_fingerprint": "117de063f51d87d14a3b9798d32fcd68f889bdd877e29113cc82382603759701",
+    "viewpoints": [
+      {
+        "speaker": "Foreign ministers issuing the joint statement",
+        "summary": "They criticize the postponement of Palestinian elections, call for elections in the first quarter of 2027, and offer EU-supported assistance, linking democratic renewal to Palestinian self-determination and the two-state solution.",
+        "target": "The Palestinian Authority and all parties involved in enabling elections throughout the occupied Palestinian territory",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "we once again express our deep disappointment at President Abbas’s decision to postpone the Palestinian parliamentary elections"
+      }
+    ]
+  },
+  {
+    "id": "f915380b560f6db5bf22",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://media.gov.gr/simeia-topothetisis-tou-yfypourgou-para-to-prothypourgo-kai-kyvernitikou-ekprosopou-pavlou-marinaki-sto-economic-summit-tou-ellinoamerikanikou-emporikou-epimelitiriou/",
+    "source_evidence_fingerprint": "e78eb300d321303da68fb0de0446bc3e2935520374b5db3cac7194510464715f",
+    "english_summary": "At the 1 December 2026 AmCham Greece Economic Summit, spokesperson Pavlos Marinakis warned that disinformation, including AI-generated or AI-assisted content, threatens public trust and elections. He cited media-literacy initiatives and called for stronger safeguards that protect press freedom."
+  },
+  {
+    "id": "139c3b85ce5fe531b487",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.whitehouse.gov/releases/2026/12/most-significant-bipartisan-victory-in-decades-congress-sends-landmark-permitting-reform-to-president-trumps-desk/",
+    "source_evidence_fingerprint": "a28dfc9d03c61e26c96277e6d282394a5a23cf391bd9ce1442c0c25a44156a43",
+    "topics": [
+      "energy",
+      "critical_minerals_resources",
+      "critical_infrastructure",
+      "economic_financial_security",
+      "artificial_intelligence"
+    ],
+    "english_summary": "Congress sent the Bipartisan American Affordability and Jobs Act to President Trump on December 1; it awaited his signature. Supporters linked permitting reform and data-center electricity-cost protections to energy security, infrastructure investment and U.S.–China competition in AI.",
+    "ticker_message": "Congress sends permitting reform to Trump; supporters link data-center power-cost protections to energy security and U.S.–China AI competition.",
+    "short_rationale": "The release presents permitting reform as strengthening energy security, critical infrastructure and economic security while reducing dependence on China for critical minerals. Supporters explicitly connect data-center generation and grid-cost protections to AI electricity demand and U.S.–China competition. This is a substantive AI-infrastructure and energy-policy role. Congress passed the legislation; it awaited the President’s signature."
+  },
+  {
+    "id": "be274176bb8e19304ba9",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://primeminister.kz/kz/news/kazakstan-ortalyk-aziya-kytay-kolik-logistikalyk-dalizderin-damytu-strategiyasyn-azirleudi-usyndy-32185",
+    "source_evidence_fingerprint": "1af65b744c1fb4a86a5fadb60729a45781e3a84f02d30ec42ea6f991caef0289",
+    "topics": [
+      "critical_infrastructure",
+      "water",
+      "artificial_intelligence"
+    ]
+  },
+  {
+    "id": "2fb3354e85ba4938bdca",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://portugal.gov.pt/pt/gc25/comunicacao/comunicados/portugal-entrega-a-comissao-europeia-pre-notificacao-do-mecanismo-de-capacidade-eletrica-",
+    "source_evidence_fingerprint": "28b55139d576bd0093a361c3985e1a20beb10a6155b8a07fa647acaa188bd0be",
+    "topics": [
+      "energy",
+      "critical_infrastructure",
+      "economic_financial_security"
+    ]
+  },
+  {
+    "id": "3ecf763b60e82dda0222",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.gov.si/novice/2026-12-02-odziv-slovenske-obvescevalno-varnostne-agencije-po-zadnji-seji-snav/",
+    "source_evidence_fingerprint": "7e60bd771b0c915d74d542ab972edd26ffd6455a37217afa00697a90b2eae0be",
+    "viewpoints": [
+      {
+        "speaker": "Slovenian government response",
+        "summary": "The response says the Prime Minister received written briefings on SOVA’s operational cooperation with Israeli intelligence services and states that those briefings did not discuss humanitarian projects concerning Gaza, evacuations, or rehabilitation.",
+        "target": "Public discussion and media questions following the National Security Council session",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "None of these written briefings referred to or discussed humanitarian projects concerning Gaza, evacuations, or rehabilitation."
+      }
+    ]
   }
 ]
