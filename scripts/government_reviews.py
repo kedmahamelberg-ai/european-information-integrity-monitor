@@ -19,6 +19,8 @@ REVIEW_FIELDS = (
     "published_at", "published_date",
     "url", "title", "full_source_url", "source_text_chars", "source_text_sha256",
     "translated_text_chars", "translation_complete",
+    "publication_precision", "source_extraction_version", "source_aliases",
+    "full_source_published_at", "original_notice_published_at", "original_notice_published_date",
 )
 
 

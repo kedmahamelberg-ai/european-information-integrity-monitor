@@ -28,3 +28,41 @@ class ItalyRevisionTests(unittest.TestCase):
   previous={'id':'same','source_text_chars':80,'classification_status':'provisional'}
   self.assertFalse(c.reconcile_italy_revision(previous,{'country_code':'IT','text':'x'*80,'source_text_sha256':'known'}))
   self.assertEqual(previous['classification_status'],'provisional')
+
+class ItalyFullCommuniqueTests(unittest.TestCase):
+ notice='https://www.governo.it/it/articolo/consiglio-dei-ministri-n-200/33184'
+ full='https://www.governo.it/it/articolo/comunicato-stampa-del-consiglio-dei-ministri-n-200/33190'
+ def notice_html(self,link=None):
+  return ('<meta property="article:published_time" content="2026-11-25T11:01:21+01:00">'
+   '<div class="field-name-body"><p>Si è svolta la riunione del Consiglio dei Ministri. Nel comunicato stampa i provvedimenti approvati.</p></div>'
+   '<aside><a href="'+(link or self.full)+'">Comunicato <em>stampa</em></a></aside>').encode()
+ def complete(self,number='200'):
+  return ('<meta property="article:published_time" content="2026-11-25T18:54:05+01:00"><h1>Comunicato stampa del Consiglio dei Ministri n. '+number+'</h1><div class="field-name-body">'
+          '<p>Il Consiglio dei Ministri ha approvato una riforma della protezione civile e misure di sicurezza informatica.</p></div>').encode()
+ def test_metadata_and_classifier_read_the_linked_full_body_and_keep_notice_date(self):
+  def read(url,**kwargs):return url,self.notice_html() if url==self.notice else self.complete()
+  with patch.object(c,'fetch',side_effect=read):
+   metadata=c.italy_article_metadata(self.notice)
+   row={'id':'stable','url':self.notice,'country_code':'IT'};text=c.article_text(row)
+  self.assertIn('sicurezza informatica',text);self.assertEqual(text,metadata['text'])
+  self.assertEqual(metadata['published_at'],'2026-11-25T17:54:05+00:00')
+  self.assertEqual(metadata['original_notice_published_at'],'2026-11-25T10:01:21+00:00')
+  self.assertEqual(metadata['full_source_url'],self.full);self.assertEqual(row['url'],self.notice)
+  self.assertEqual(row['id'],'stable');self.assertIn(self.full,row['source_aliases'])
+  self.assertIs(c.match_record({'url':self.full,'country_code':'IT'},c.index_records([row])),row)
+ def test_unavailable_full_source_is_not_silently_classified_as_short_notice(self):
+  with patch.object(c,'fetch',side_effect=TimeoutError()):
+   with self.assertRaisesRegex(RuntimeError,'short notice withheld'):c.italy_complete_article(self.notice_html(),self.notice)
+ def test_wrong_document_identity_is_rejected(self):
+  with patch.object(c,'fetch',return_value=(self.full,self.complete('201'))):
+   with self.assertRaisesRegex(RuntimeError,'title does not match'):c.italy_complete_article(self.notice_html(),self.notice)
+ def test_external_lookalike_is_rejected_without_fetching(self):
+  with patch.object(c,'fetch') as fetch:
+   with self.assertRaisesRegex(RuntimeError,'left the official source'):c.italy_complete_article(self.notice_html(self.full.replace('www.governo.it','example.com')),self.notice)
+   fetch.assert_not_called()
+ def test_missing_matching_document_does_not_pass_as_complete(self):
+  with self.assertRaisesRegex(RuntimeError,'without a matching'):c.italy_complete_article(self.notice_html(self.full.replace('n-200','n-201')),self.notice)
+ def test_unrelated_notice_without_explicit_document_reference_stays_a_notice(self):
+  raw=b'<div class="field-name-body">The cabinet met at Palazzo Chigi and the minister then held a press conference.</div>'
+  text,full,published=c.italy_complete_article(raw,self.notice)
+  self.assertIsNone(full);self.assertIn('press conference',text)
