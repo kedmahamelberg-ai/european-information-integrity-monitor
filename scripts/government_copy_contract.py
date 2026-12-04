@@ -44,8 +44,12 @@ def enumeration_facts(source):
     rows = list(_APPOINTMENT.finditer(source))
     if len(rows) < 2:
         return None
+    # One diplomat can cover several countries. Even a country name containing
+    # 'and' is ambiguous here; decline to infer its count rather than guess.
+    ambiguous_destinations = (any(re.search(r'\b(?:and|also|concurrently)\b|&', m[2], re.I) for m in rows)
+                              or re.search(r'\b(?:concurrently|non-resident)\b', source, re.I))
     return {'ambassadors':len({m[1].casefold() for m in rows}),
-            'countries':len({m[2].strip().casefold() for m in rows}),
+            'countries':None if ambiguous_destinations else len({m[2].strip().casefold() for m in rows}),
             'evidence':' '.join(m[0] for m in rows)}
 
 
@@ -58,6 +62,8 @@ def copy_fact_issues(source, fields):
         if not isinstance(value,str):
             continue
         for pattern,unit in ((_COUNTRIES,'countries'),(_PEOPLE,'ambassadors')):
+            if facts[unit] is None:
+                continue
             for match in pattern.finditer(value):
                 word=match[1].lower()
                 count=int(word) if word.isdigit() else _WORDS[word]
