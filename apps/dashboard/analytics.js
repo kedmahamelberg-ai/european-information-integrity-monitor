@@ -47,9 +47,11 @@
   }
   function setConsent(value) {
     if (!production || !['granted','denied'].includes(value)) return;
+    const previous = choice;
     choice = value;
     try { localStorage.setItem(CONSENT_KEY, value); } catch (_) {}
     window.gtag('consent', 'update', {analytics_storage:value});
+    if (value === 'granted' && previous !== 'granted' && tagStarted) sendView();
     if (value === 'denied') clearAnalyticsCookies();
     const banner = document.getElementById('monitor-cookie-choice');
     if (banner) banner.hidden = true;
