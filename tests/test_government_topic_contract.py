@@ -150,7 +150,8 @@ class TopicContractTests(unittest.TestCase):
                     "ticker_message": "Government plans strategic gas reserves."}
         review = self.topic_review_answer({"water": "p2", "cyber": "p3"})
         with patch.dict(os.environ, OPENAI_API_KEY="test"), self.call_classifier(
-                review, self.topic_confirmation(review, list(evidence))) as request:
+                review, {**self.topic_confirmation(review, ["energy", *evidence]),
+                         "ticker_message": "Government orders gas reserves, water restoration and cybersecurity controls."}) as request:
             result = collector.review_topic_coverage(source, original)
         payload = json.loads(request.call_args_list[0].args[0].data)
         passages = json.loads(payload["input"][1]["content"])["source_passages"]
@@ -166,7 +167,7 @@ class TopicContractTests(unittest.TestCase):
         self.assertEqual(original["topics"], ["energy"])
         self.assertEqual(result["topics"], ["energy", "water", "cyber"])
         self.assertEqual(result["roles"], original["roles"])
-        self.assertEqual(result["ticker_message"], original["ticker_message"])
+        self.assertEqual(result["ticker_message"], "Government orders gas reserves, water restoration and cybersecurity controls.")
         self.assertEqual(result["recovered_topic_evidence"], evidence)
 
     def test_confirmation_rejects_a_verbatim_but_incidental_connection(self):
@@ -208,7 +209,7 @@ class TopicContractTests(unittest.TestCase):
         with patch.dict(os.environ, OPENAI_API_KEY="test"), self.call_classifier(
                 answer, self.topic_confirmation(answer, ["food_security"])):
             result = collector.review_topic_coverage(source, original)
-        self.assertEqual(result["topics"], ["economic_financial_security", "food_security"])
+        self.assertEqual(result["topics"], ["food_security"])
         self.assertEqual(result["ticker_message"], answer["ticker_message"])
 
     def test_blind_review_can_leave_incidental_mentions_unlabelled(self):

@@ -23,3 +23,5 @@ Install the checked-in SQL through a reviewed migration. Verify the decision
 function with `check-government-source-audit-clock.sql`, the active cron job,
 its run history, HTTP outcomes and actual GitHub runs. Do not manually advance
 an audit cursor. The GitHub workflow owns the audit state and findings.
+
+A completed `skipped` audit does not start the 55-minute model-work cooldown. Active audits and completed attempted work, including failures and cancellations, still block another dispatch. The decision function is tested without invoking the dispatcher.

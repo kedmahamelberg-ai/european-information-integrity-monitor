@@ -70,6 +70,15 @@ jobs:
       cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 75
+    permissions:
+      contents: write
+      actions: read
+      pages: write
+      id-token: write
+      issues: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     env:
       DAILY_UNTIL: ${{ needs.prepare.outputs.until }}
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -205,63 +214,34 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && inputs.discovery_only != true
         with:
-          path: build
-  deploy:
-    needs: collect
-    if: github.ref == 'refs/heads/main' && inputs.discovery_only != true
-    permissions:
-      contents: read
-      actions: read
-      pages: write
-      id-token: write
-    concurrency:
-      group: pages
-      cancel-in-progress: false
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
+          path: build      # Publication and its exact verification share the collection's lock.
+      # Releasing it between jobs let another build replace the snapshot first.
       - uses: actions/configure-pages@v5
+        if: github.ref == 'refs/heads/main' && inputs.discovery_only != true
       - name: Deploy updated monitor
         id: deployment
+        if: github.ref == 'refs/heads/main' && inputs.discovery_only != true
         uses: ./.github/actions/deploy-monitor-pages
-  verify-coverage:
-    needs: deploy
-    if: github.ref == 'refs/heads/main' && inputs.discovery_only != true
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-      actions: read
-      issues: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
       - uses: actions/download-artifact@v4
+        if: github.ref == 'refs/heads/main' && inputs.discovery_only != true
         with:
           name: government-human-review-queue
           path: archive-proof
       - name: Load the exact saved archive proof
+        if: github.ref == 'refs/heads/main' && inputs.discovery_only != true
         run: |
-          mkdir -p build
           cp archive-proof/build/government-source-coverage.json build/government-source-coverage.json
           cp archive-proof/build/government-data.json government-expected-data.json
       - name: Verify official archive identities against live Monitor records
+        if: github.ref == 'refs/heads/main' && inputs.discovery_only != true
         run: python scripts/verify_government_source_coverage.py
       - name: Record incomplete sources without duplicate issues
-        if: always()
+        if: always() && github.ref == 'refs/heads/main' && inputs.discovery_only != true
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python scripts/publish_government_coverage_findings.py
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && github.ref == 'refs/heads/main' && inputs.discovery_only != true
         with:
           name: government-live-archive-coverage
           path: government-source-coverage-check.json

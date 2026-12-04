@@ -72,6 +72,11 @@ def apply_confirmed_corrections(items, corrections):
         if correction.get("review_origin") == "source_reviewed_agent" and item.get("human_reviewed"):
             stale.append(item["id"])
             continue
+        reviewed_hash = correction.get("reviewed_source_sha256")
+        if (reviewed_hash and item.get("source_text_sha256")
+                and reviewed_hash != item["source_text_sha256"]):
+            stale.append(item["id"])
+            continue
         resolved_error = correction.get("resolves_classification_error")
         if resolved_error and item.get("classification_error") not in (None, resolved_error):
             stale.append(item["id"])

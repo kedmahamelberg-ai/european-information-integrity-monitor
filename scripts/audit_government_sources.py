@@ -13,7 +13,8 @@ import urllib.error
 from collect_government_news import (ClassText, HYBRID, article_text, ask_openai,
                                      canada_release_date, fetch, is_english_government_source, source_contains_quotes)
 from government_reviews import source_evidence_fingerprint
-from government_topic_contract import TOPIC_GUIDANCE
+from government_topic_contract import (TOPIC_GUIDANCE, TOPIC_CONTRACT_VERSION,
+                                       TOPIC_REVIEW_VERSION, AI_COPY_GUIDANCE)
 from repair_government_full_speech import RECORD_ID, full_speech_text
 
 PUBLIC = "https://monitor.hamelberg-ai.com/government-data.json"
@@ -332,6 +333,8 @@ def audit_fingerprint(item):
     """Recheck a record when its source or any published field changes."""
     evidence = {"source": source_evidence_fingerprint(item),
                 "audit_ruleset_version": AUDIT_RULESET_VERSION,
+                "topic_policy": {"contract": TOPIC_CONTRACT_VERSION, "review": TOPIC_REVIEW_VERSION,
+                    "guidance_sha256": hashlib.sha256((TOPIC_GUIDANCE + AI_COPY_GUIDANCE).encode()).hexdigest()},
                 "fields": {key: item.get(key) for key in MODEL_FIELDS},
                 "full_source_url": item.get("full_source_url"),
                 "source_text_sha256": item.get("source_text_sha256")}
