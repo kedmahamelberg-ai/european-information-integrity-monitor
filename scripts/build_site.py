@@ -8,9 +8,9 @@ ROOT = Path(__file__).resolve().parents[1]
 source = ROOT / "apps/dashboard"
 out = ROOT / "build"
 out.mkdir(exist_ok=True)
-from collect_government_news import COLLECTOR_READY_CODES, canonical_government_items
+from collect_government_news import COLLECTOR_READY_CODES, canonical_government_items, SOURCE_TIMEZONES
 from government_reviews import apply_confirmed_corrections
-from government_freshness import stamp_collection_cutoffs
+from government_freshness import stamp_collection_cutoffs, retain_native_publication_day
 government_sources = json.loads((ROOT / "config/government_sources.json").read_text())["sources"]
 (out / "government-sources.json").write_text(json.dumps({"sources": [
     {"iso2": source["iso2"], "name": source["name"], "url": source["url"],
@@ -34,7 +34,7 @@ if not gov_public.exists():
         state = json.loads(gov_state.read_text())
         snapshot = {
             "as_of": state.get("last_successful_collection_end"),
-            "items": [{k: v for k, v in item.items() if k not in {"text", "english_translation", "translation_checkpoint"}}
+            "items": [{k: v for k, v in item.items() if k not in {"text", "english_translation", "translation_checkpoint", "model_recovery_version", "topic_evidence", "recovered_topic_evidence"}}
                       for item in state.get("items", [])],
         }
 if not gov_public.exists() and ("--live" in sys.argv or "--camera-only" in sys.argv or "--government-only" in sys.argv):
@@ -59,6 +59,8 @@ if not gov_public.exists():
     snapshot["items"] = list(canonical_government_items(snapshot["items"]).values())
     corrections_file = ROOT / "data" / "government_corrections.json"
     corrections = json.loads(corrections_file.read_text()) if corrections_file.exists() else []
+    for item in snapshot["items"]:
+        retain_native_publication_day(item, SOURCE_TIMEZONES)
     _, stale = apply_confirmed_corrections(snapshot["items"], corrections)
     if stale:
         print(f"Skipped {len(stale)} government reviews whose source evidence changed")

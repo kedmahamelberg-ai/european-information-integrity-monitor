@@ -5,7 +5,7 @@ Vocabulary helps find and describe candidates; it never assigns a topic.
 import re
 
 TOPIC_CONTRACT_VERSION = "government-topics-2"
-TOPIC_REVIEW_VERSION = "government-topic-review-3"
+TOPIC_REVIEW_VERSION = "government-topic-review-4"
 SECURITY_RELEVANCE_GUIDANCE = (
     "RELATED requires a substantive proposition about national or collective security, sovereignty, "
     "essential resources or systems, or collective resilience. The source must state a concrete "
@@ -43,7 +43,16 @@ TOPIC_GUIDANCE = (
     SECURITY_RELEVANCE_GUIDANCE + " Evaluate EVERY supplied topic independently against the COMPLETE source, including secondary topics, "
     "checking false positives AND false negatives. A primary topic must not suppress another directly "
     "evidenced topic. Preserve the existing security-relevance threshold and topic meanings. "
-    "Keep the rationale consistent with your topic decisions. "
+    "For EACH topic, first identify the specific qualifying proposition and then its literal evidence. "
+    "A matching technology word is evidence of a mention, not evidence that the topic qualifies. "
+    "Apply the exclusions before choosing a passage ID. The final rationale must positively explain "
+    "the accepted topics and must never reject a topic that remains selected. If the rationale says "
+    "a topic does not qualify, leave its passage ID empty. Check this in both directions. "
+    "For example, adapting ordinary vocational training to rapid AI development, while retaining "
+    "practical craft skills, is ordinary AI education and does not qualify. Teaching how to identify "
+    "AI-generated election misinformation as a concrete response to manipulation can qualify. "
+    "A funded AI study explicitly tied to strategic resilience or a policy safeguarding people from "
+    "AI harms can qualify; do not require a separate AI budget or an already implemented outcome. "
     "An explicit policy position, proposal, or call for safeguards can qualify; it need not already "
     "be implemented, funded, quantified, or produce a result. Describe its actual status accurately. "
     "A substantive source passage can suffice even if a term occurs only once. Mention frequency is "
@@ -73,6 +82,33 @@ TOPIC_GUIDANCE = (
     "with safeguards against misuse and cyber/data-security risks is an AI policy position; an "
     "unrelated industry list containing AI is insufficient."
 )
+
+
+def topic_rationale_conflicts(rationale, selected):
+    """Detect explicit rejection of a selected topic, including its public name.
+
+    The absence of one kind of risk is not a rejection of a valid governance
+    measure. Match qualification/selection denials, not every 'no risk' phrase.
+    """
+    aliases = {
+        'artificial_intelligence': r'(?:artificial[ _]intelligence|AI|GenAI|AGI|superintelligence)',
+        'cyber': r'(?:cyber|cybersecurity|cyber[ -]security)',
+        'health_biosecurity': r'(?:health[ _]biosecurity|public health|biosecurity)',
+        'civil_protection': r'civil[ _]protection',
+    }
+    denial = (r'(?:not\s+(?:selected|assigned|included|supported|justified|warranted)|'
+              r'excluded|omitted|unsupported|does not qualify|do not qualify|'
+              r'does not suffice|do not suffice|does not establish the required security narrative)')
+    clauses = re.split(r'[.;!?\n]|\b(?:but|whereas|while)\b', rationale, flags=re.I)
+    for code in selected:
+        name = aliases.get(code, re.escape(code).replace('_', r'[ _]'))
+        if any(re.search(r'(?<!\w)' + name + r'(?!\w)[^.;!?\n]{0,160}?\b' + denial,
+                     clause, re.I) for clause in clauses):
+            return True
+        if any(re.search(r'\b' + denial + r'[^.;!?\n]{0,100}?\b(?:for|as)\s+(?:the\s+)?' + name +
+                     r'(?:\s+topic)?\b', clause, re.I) for clause in clauses):
+            return True
+    return False
 
 
 def resolve_topic_decisions(result, topics, passages):
@@ -134,12 +170,8 @@ def validate_topic_checks(labels, topics, source):
     if (labels.get("relevance") == "related") != bool(positive):
         raise ValueError("topic_checks_disagree_with_relevance")
     rationale = str(labels.get("short_rationale") or "")
-    for code in chosen:
-        if re.search(r"(?<!\w)" + re.escape(code) +
-                     r"\s+(?:(?:is|was|should be|has been)\s+)?"
-                     r"(?:not\s+(?:selected|assigned|included)|excluded|omitted)\b",
-                     rationale, re.I):
-            raise ValueError("topic_checks_rationale_contradicts_topic")
+    if topic_rationale_conflicts(rationale, chosen):
+        raise ValueError("topic_checks_rationale_contradicts_topic")
     def normalized(value):
         return " ".join(value.translate(str.maketrans({"’": "'", "‘": "'", "“": '"', "”": '"', "–": "-", "—": "-"})).split())
     article = normalized(source)

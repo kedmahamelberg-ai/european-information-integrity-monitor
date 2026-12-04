@@ -28,8 +28,9 @@ begin
   end if;
   if exists (select 1 from jsonb_array_elements(payload->'workflow_runs') r
       where r->>'name'='Government full-source audit'
+        and not (r->>'status'='completed' and r->>'conclusion'='skipped')
         and (r->>'created_at')::timestamptz > at_time-interval '55 minutes') then
-    -- Includes failures: never blindly retry an unchanged model job.
+    -- Includes attempted failures/cancellations; a skipped workflow ran no audit.
     return 'recent audit exists';
   end if;
   return 'ready';

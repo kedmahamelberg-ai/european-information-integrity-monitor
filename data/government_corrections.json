@@ -5845,5 +5845,140 @@
     "ticker_message": "Malta’s president calls for direct parties and an active EU role in Russia–Ukraine peace talks.",
     "evidence_quote": "n-negozjati għall-paċi għandhom jinvolvu lill-partijiet direttament konċernati",
     "short_rationale": "During a credentials ceremony, the president took a substantive position on participation in Russia–Ukraine peace talks and on preventing the conflict from spreading. She also reaffirmed Malta’s commitment to assist people affected by the war. The release identifies no displacement and describes the ambassadors’ non-resident status."
+  },
+  {
+    "id": "4d32dbb095f5c4f71a3a",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.govern.ad/ca/w/el-govern-avanca-en-l-ampliacio-de-l-hospital-per-reforcar-la-capacitat-assistencial-i-donar-resposta-a-les-necessitats-de-futur",
+    "reviewed_at": "2026-12-04T11:10:43.577104+00:00",
+    "source_evidence_fingerprint": "c70fd36f1e3d2f0518d3ffc69cd4c8205e1fe9f6d3016492cb1cb228d3feed33",
+    "reviewed_source_sha256": "cfd8d44178741e6ceb3bd3abc0af8b330c546bf19aeaf123ec3c1ce5cd2febeb",
+    "source_text_sha256": "cfd8d44178741e6ceb3bd3abc0af8b330c546bf19aeaf123ec3c1ce5cd2febeb",
+    "english_summary": "Andorra approved an international tender to design and supervise the Meritxell Hospital expansion. The estimated €80 million total includes €4.8 million for design; the definitive executive project is due within 16 months.",
+    "source_evidence_fingerprint_after": "c70fd36f1e3d2f0518d3ffc69cd4c8205e1fe9f6d3016492cb1cb228d3feed33"
+  },
+  {
+    "id": "537487eb68a8642e1044",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.govern.ad/ca/w/el-govern-homenatja-el-cercle-de-les-arts-i-de-les-lletres-per-sis-decades-de-compromis-amb-la-cultura-andorrana",
+    "reviewed_at": "2026-12-04T11:10:43.577907+00:00",
+    "source_evidence_fingerprint": "eebfe0f27094b20f637542cc3e067a64dc1b1f496375dbd7f8f2d2ff6eaceeaa",
+    "reviewed_source_sha256": "b34bc8e4bd6b90d7a1a87c76ec2a0ad6e73c21891a0424d65e2bdb6c5ad169a0",
+    "source_text_sha256": "b34bc8e4bd6b90d7a1a87c76ec2a0ad6e73c21891a0424d65e2bdb6c5ad169a0",
+    "english_summary": "The Government honoured the Cercle de les Arts i de les Lletres at Ordino’s National Auditorium. Founded in 1969, the association helped shape Andorran cultural life; Xavier Espot announced work with the cultural sector to rethink literary awards.",
+    "source_evidence_fingerprint_after": "eebfe0f27094b20f637542cc3e067a64dc1b1f496375dbd7f8f2d2ff6eaceeaa"
+  },
+  {
+    "id": "77d60e5c2c298068a799",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.gov.bg/bg/prestsentar/novini/rumen-radev-pravitelstvoto-polaga-ogromni-usiliya-za-privlichane-na-investitsii-v-industriite-na-badeshteto-dokato-aktivisti-na-gerb-atakuvat-tendentsiozno-INSAIT",
+    "reviewed_at": "2026-12-04T11:10:43.578231+00:00",
+    "source_evidence_fingerprint": "102e2d0e9d2149543dd72db8c1ea990a933b46773d12afb73fefb33669c2211d",
+    "reviewed_source_sha256": "e6249e30abc1d327076d74d636a7d796f88c841ae0529e1a010dd37264b7f58c",
+    "source_text_sha256": "e6249e30abc1d327076d74d636a7d796f88c841ae0529e1a010dd37264b7f58c",
+    "english_summary": "Radev accused GERB activists and prosecutors of undermining the AI institute INSAIT and Bulgaria’s investment efforts. He also criticised unstarted Sofia Airport safety upgrades and deferred concession fees, and said Bulgaria left the money-laundering grey list on 30 October.",
+    "ticker_message": "Radev condemns alleged attacks on INSAIT, demands airport accountability and cites Bulgaria’s money-laundering grey-list exit.",
+    "short_rationale": "The central claim is Radev’s accusation that attacks on the AI institute INSAIT undermine investment and economic modernisation. This remains an attributed allegation. Separate passages support critical_infrastructure through delayed airport safety and infrastructure work, and economic_financial_security through removal from the money-laundering grey list. Generic research and investment benefits at INSAIT do not independently establish a security-related AI topic.",
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Prime Minister Rumen Radev",
+        "summary": "Radev accused GERB activists and prosecutors of attacking INSAIT and undermining efforts to modernise Bulgaria’s economy.",
+        "target": "Alleged attacks on INSAIT and investment efforts",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "Точно когато кабинетът полага огромни усилия за привличане на инвестиции в индустриите на бъдещето, активисти на ГЕРБ атакуват тенденциозно INSAIT"
+      },
+      {
+        "speaker": "Prime Minister Rumen Radev",
+        "summary": "Radev criticised delayed airport infrastructure and flight-safety work and demanded restoration of annual concession payments and stronger accountability.",
+        "target": "Sofia Airport concession and oversight",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "Необходимо е категорично да бъде поставено и изискване за възстановяване на ежегодните концесионни плащания."
+      },
+      {
+        "speaker": "Prime Minister Rumen Radev",
+        "summary": "Radev said his government secured Bulgaria’s removal from the money-laundering grey list on 30 October 2026.",
+        "target": "Bulgaria’s money-laundering grey-list status",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Нашето правителство, с огромни усилия успяхме да извадим България от този позорен списък на 30 октомври тази година"
+      }
+    ],
+    "source_evidence_fingerprint_after": "102e2d0e9d2149543dd72db8c1ea990a933b46773d12afb73fefb33669c2211d"
+  },
+  {
+    "id": "9544e407173d9f7718c8",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://vlada.gov.hr/nastavljamo-podizati-konkurentnost-hrvatskog-gospodarstva-i-zivotni-standard-gradjana/47699",
+    "reviewed_at": "2026-12-04T11:10:43.578538+00:00",
+    "source_evidence_fingerprint": "912f91e6cf72696925b8b69183b4731dacc21e103801f988d93e39f4f899278f",
+    "reviewed_source_sha256": "8a7a89720f930cac375511bbb6d0623479d20f8e72bf9342beac7c81ec348e45",
+    "source_text_sha256": "8a7a89720f930cac375511bbb6d0623479d20f8e72bf9342beac7c81ec348e45",
+    "relevance": "related",
+    "topics": [
+      "sovereignty_borders",
+      "diplomacy_alliances",
+      "armed_conflict"
+    ],
+    "english_summary": "Croatia will begin procedures for a land-border treaty with Montenegro and compensation for citizens forcibly detained there during the Homeland War. Plenković also projected 2.3% growth in 2026 and outlined public-service pay increases and €240 million for the Zaželi programme.",
+    "ticker_message": "Croatia initiates Montenegro land-border treaty and wartime-detainee compensation procedures.",
+    "short_rationale": "The source explicitly announces initiation of procedures for a land-border treaty with Montenegro and wartime-detainee compensation. These support sovereignty_borders, diplomacy_alliances and armed_conflict; they are prospective procedures, not a ratified border settlement or completed payments. The 2.3% forecast concerns this publication year, 2026. A passing AI-summit competitiveness reference does not independently establish an AI security topic.",
+    "evidence_quote": "Od točaka sa sjednice Vlade izdvojio je nekoliko točaka vezanih za odnose s Crnom Gorom, odnosno pokretanje postupka za sklapanje Ugovora o državnoj granici na kopnu te o obeštećenju prisilno zatočenih državljana Republike Hrvatske smještenima u Crnoj Gori u vrijeme Domovinskog rata.",
+    "roles": [],
+    "viewpoints": [
+      {
+        "speaker": "Prime Minister Andrej Plenković",
+        "summary": "Plenković announced initiation of Montenegro land-border treaty and wartime-detainee compensation procedures, alongside economic projections and domestic measures.",
+        "target": "Croatia–Montenegro border and wartime compensation procedures",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "Od točaka sa sjednice Vlade izdvojio je nekoliko točaka vezanih za odnose s Crnom Gorom, odnosno pokretanje postupka za sklapanje Ugovora o državnoj granici na kopnu te o obeštećenju prisilno zatočenih državljana Republike Hrvatske smještenima u Crnoj Gori u vrijeme Domovinskog rata."
+      }
+    ],
+    "source_evidence_fingerprint_after": "912f91e6cf72696925b8b69183b4731dacc21e103801f988d93e39f4f899278f"
+  },
+  {
+    "id": "b108ebaab322d5f35780",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.govern.ad/ca/w/el-govern-destina-mes-d-1-3-milions-d-euros-a-recuperar-22-especies-de-fauna-en-perill-d-extincio",
+    "reviewed_at": "2026-12-04T11:10:43.578819+00:00",
+    "source_evidence_fingerprint": "56f286cceeb35eed175ba49732bc9dbcebd60313b38b2c6e4be1c28e274802a3",
+    "reviewed_source_sha256": "7f42fc27a78774da33518c560594ced7b009a1802787d4be7c5f9b2d04a08864",
+    "source_text_sha256": "7f42fc27a78774da33518c560594ced7b009a1802787d4be7c5f9b2d04a08864",
+    "relevance": "related",
+    "topics": [
+      "climate_environment"
+    ],
+    "english_summary": "Andorra committed more than €1.3 million to 2024–2029 recovery plans for 22 endangered wildlife species. The plans address habitat and survival threats through scientific monitoring and targeted interventions to restore populations and ecosystem balance.",
+    "short_rationale": "The funded plans respond to stated extinction, habitat and survival threats to 22 wild species, including a restricted-range lizard, through monitoring and targeted population recovery. This supports climate_environment under the existing concrete environmental-risk threshold. Ecological food chains are not evidence of human food security, and the source contains no AI proposition.",
+    "evidence_quote": "Els plans, promoguts pel Departament de Medi Ambient i Sostenibilitat, permeten actuar de manera específica sobre algunes de les espècies més vulnerables d’Andorra, identificar les amenaces que en comprometen la supervivència i establir mesures per recuperar-ne les poblacions i conservar els espais naturals on viuen.",
+    "source_evidence_fingerprint_after": "56f286cceeb35eed175ba49732bc9dbcebd60313b38b2c6e4be1c28e274802a3"
+  },
+  {
+    "id": "37bedd5176c9121ed69a",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.gov.si/novice/2026-12-02-predsednik-vlade-janez-jansa-z-uspesnim-gospodarstvom-do-uspesne-slovenije/",
+    "reviewed_at": "2026-12-04T11:10:43.579059+00:00",
+    "source_evidence_fingerprint": "500aa94e2be509421f1e5ac943cc2be90ef0e348bc438e95a4801b0a4820b8f4",
+    "reviewed_source_sha256": "173f4b02bf1a09f55b530f02571b7a620bc1227a9786135ab30feb40089ab9ae",
+    "source_text_sha256": "173f4b02bf1a09f55b530f02571b7a620bc1227a9786135ab30feb40089ab9ae",
+    "relevance": "not_related",
+    "topics": [],
+    "roles": [],
+    "ticker_message": "Janša promotes business reforms and vocational education at Slovenia’s crafts and entrepreneurship awards.",
+    "short_rationale": "The speech concerns ordinary business reforms, awards and adaptation of vocational education to rapid AI development while retaining practical skills. It identifies no substantive AI security or governance safeguard, strategic dependency, or protective AI measure. Ordinary AI education and generic economic benefits are excluded by the agreed security threshold.",
+    "evidence_quote": "V času hitrega razvoja umetne inteligence bodo praktična znanja, obrtne veščine in strokovna usposobljenost še naprej izjemnega pomena, zato je treba izobraževalni sistem pravočasno prilagoditi potrebam prihodnosti.",
+    "source_evidence_fingerprint_after": "500aa94e2be509421f1e5ac943cc2be90ef0e348bc438e95a4801b0a4820b8f4"
+  },
+  {
+    "id": "295afe6eafaf2900447e",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://gouvernement.lu/fr/actualites/toutes_actualites/communiques/2026/12-decembre/02-luxembourg-decennie-numerique.html",
+    "reviewed_at": "2026-12-04T11:10:43.579330+00:00",
+    "source_evidence_fingerprint": "9d2457c41c194e8c8cfa2acc79b2e7ba3876375c4de8c4f89bb608f9da52b305",
+    "reviewed_source_sha256": "59419623386561bca996f462962dc6076463b592292b8c7507453d81da300eee",
+    "source_text_sha256": "59419623386561bca996f462962dc6076463b592292b8c7507453d81da300eee",
+    "published_date": "2026-12-02",
+    "publication_precision": "day",
+    "short_rationale": "The revised national roadmap explicitly links planned AI deployment, an AI Factory and cybersecurity capacity to technological sovereignty and economic resilience. These are concrete national AI-policy and cyber-capacity measures submitted for Commission review; implementation and outcomes are not established. General digital skills and sectoral health and justice initiatives do not independently establish further security labels.",
+    "source_evidence_fingerprint_after": "9d2457c41c194e8c8cfa2acc79b2e7ba3876375c4de8c4f89bb608f9da52b305"
   }
 ]

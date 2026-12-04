@@ -1,5 +1,39 @@
 """Keep successful source checks distinct from a later site publication."""
 from datetime import datetime
+from zoneinfo import ZoneInfo
+
+
+def fresh_pending(item):
+    """A cleared error is not proof that a previously failed model seed is new."""
+    return (item.get('classification_status') == 'pending_classification'
+            and not any(item.get(key) for key in (
+                'classification_error', 'model_recovery_version',
+                'classification_failure_history', 'withhold_reason',
+                'human_reviewed', 'source_reviewed')))
+
+
+def preserve_model_holds(items):
+    """Quarantine legacy version-only recoveries; never reset accepted reviews."""
+    for item in items:
+        if (item.get('classification_status') == 'pending_classification'
+                and item.get('model_recovery_version')
+                and not item.get('human_reviewed') and not item.get('source_reviewed')):
+            item['classification_status'] = 'needs_review'
+            item.setdefault('classification_error', 'legacy_recovery_requires_source_review')
+
+
+def retain_native_publication_day(item, timezones):
+    """Retain the publisher's day, never substitute an event or update date."""
+    if (item.get('human_reviewed') or item.get('published_date')
+            or not (zone := timezones.get(item.get('country_code')))):
+        return
+    try:
+        instant = datetime.fromisoformat(item['published_at'].replace('Z', '+00:00'))
+        if instant.tzinfo is None:
+            return
+        item['published_date'] = instant.astimezone(ZoneInfo(str(zone))).date().isoformat()
+    except (KeyError, TypeError, ValueError):
+        return
 
 
 def stamp_collection_cutoffs(snapshot, source_cursors):

@@ -85,8 +85,8 @@ class GovernmentPagesRecovery(unittest.TestCase):
 
     def test_deployment_retry_has_no_collection_or_model_step(self):
         workflow = (ROOT / '.github/workflows/government-news.yml').read_text()
-        deploy = workflow.split('\n  deploy:\n', 1)[1]
-        self.assertIn('needs: collect', deploy)
+        deploy = workflow.split('      - name: Deploy updated monitor', 1)[1]
+        self.assertIn('uses: ./.github/actions/deploy-monitor-pages', deploy)
         self.assertNotIn('collect_government_news.py', deploy)
         self.assertNotIn('OPENAI_API_KEY', deploy)
         recovery = (ROOT / '.github/workflows/recover-government-pages.yml').read_text()

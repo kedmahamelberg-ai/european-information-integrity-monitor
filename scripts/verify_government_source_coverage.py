@@ -14,6 +14,10 @@ ROOT=Path(__file__).resolve().parents[1]
 REPORT=ROOT/'build/government-source-coverage.json'
 
 
+class PublicationNotReady(ValueError):
+    """The edge still serves a different publication; never accept its fields."""
+
+
 def verify(report, snapshot, expected=None):
     if not isinstance(snapshot.get('items'),list) or not snapshot.get('as_of'):
         raise ValueError('Live government snapshot is invalid')
@@ -65,7 +69,7 @@ def verify(report, snapshot, expected=None):
         raise ValueError('Official archive records absent from live Monitor: '+json.dumps(missing[:8]))
     if expected is not None:
         if snapshot['as_of']!=expected['as_of']:
-            raise ValueError('The live government deployment does not match the saved publication cutoff')
+            raise PublicationNotReady('The live government deployment does not match the saved publication cutoff')
         saved={item['id']:item for item in expected['items']}
         live={item['id']:item for item in snapshot['items']}
         changed=[]
@@ -78,20 +82,33 @@ def verify(report, snapshot, expected=None):
     return result
 
 
+def verify_publication(report, expected, read_snapshot, attempts=6, pause=time.sleep):
+    """Bounded edge-propagation reads; field mismatches at the right cutoff fail."""
+    for attempt in range(attempts):
+        try:
+            return verify(report, read_snapshot(), expected)
+        except PublicationNotReady:
+            if attempt + 1 == attempts:
+                raise
+            pause(5)
+
+
 def main():
     if not REPORT.exists():
         raise SystemExit('Archive coverage proof is missing; a collection is required')
     report=json.loads(REPORT.read_text())
-    request=urllib.request.Request('https://monitor.hamelberg-ai.com/government-data.json?coverage='+str(int(time.time())),
-        headers={'Cache-Control':'no-cache','User-Agent':'EIIM-source-coverage/1.0'})
-    result_path=ROOT/'government-source-coverage-check.json'
-    try:
-        with urllib.request.urlopen(request,timeout=45) as response:
+    def read_snapshot():
+        request=urllib.request.Request('https://monitor.hamelberg-ai.com/government-data.json?coverage='+str(time.time_ns()),
+            headers={'Cache-Control':'no-cache','User-Agent':'EIIM-source-coverage/1.0'})
+        with urllib.request.urlopen(request,timeout=20) as response:
             payload=response.read(25_000_001)
         if len(payload)>25_000_000:
             raise ValueError('Live government snapshot exceeds the bounded 25 MB limit')
+        return json.loads(payload)
+    result_path=ROOT/'government-source-coverage-check.json'
+    try:
         expected=json.loads((ROOT/'government-expected-data.json').read_text())
-        result=verify(report,json.loads(payload),expected)
+        result=verify_publication(report, expected, read_snapshot)
     except Exception as error:
         result_path.write_text(json.dumps({'complete':False,'verification_error':str(error)},ensure_ascii=False,indent=2)+'\n')
         raise

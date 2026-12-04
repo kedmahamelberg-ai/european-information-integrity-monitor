@@ -119,6 +119,10 @@ jobs:
               'tests/test_italy_source_revisions.py',
               'tests/test_government_recovery.py',
               'tests/test_government_model_recovery.py',
+              'config/government_sources.json',
+              'tests/test_confirmed_government_fixes.py',
+              'tests/test_government_pages_recovery.py',
+              'data/government-source-repairs-2026-12-04.json',
           }
           try:
               changed = set(subprocess.check_output(

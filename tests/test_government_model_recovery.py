@@ -236,8 +236,9 @@ class GovernmentModelRecoveryTests(unittest.TestCase):
         # canonical_government_items uses URL-based IDs; match its processing order.
         records=list(collector.canonical_government_items(records).values())
         records.sort(key=lambda r:hashlib.sha256(r["id"].encode()).hexdigest())
-        records[0].update(classification_status="needs_review",
-                          classification_error="topic_review_topic_checks_evidence_not_in_source")
+        held = {**records[0], "id": "held-seed", "url": "https://example.gov/held",
+                "classification_status": "needs_review",
+                "classification_error": "topic_review_topic_checks_evidence_not_in_source"}
         labels={"relevance":"not_related","topics":[],"roles":[],"viewpoints":[]}
         source = "The ministry will restore drinking-water service after the floods."
         review = {**labels, "relevance": "related", "topics": ["water"],
@@ -256,11 +257,12 @@ class GovernmentModelRecoveryTests(unittest.TestCase):
             return source, None
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); state=root/"state.json"; public=root/"government-data.json"
-            state.write_text(json.dumps({"items":[*records, historical],"calibration_complete":True}))
+            state.write_text(json.dumps({"items":[*records, historical, held],"calibration_complete":True}))
             responses = [collector.TopicCoverageError("topic_checks_invalid_topic"), labels, review, confirmed]
             with patch.multiple(collector,STATE=state,PUBLIC=public,CORRECTIONS=root/"none.json",REVIEW_QUEUE=root/"review.json"),patch.object(sys,"argv",["collector","--classify-only"]),patch.object(collector,"article_text",side_effect=lambda item:item["url"]),patch.object(collector,"translate_document",side_effect=translate),patch.object(collector,"ask_openai",side_effect=responses) as requests,contextlib.redirect_stdout(io.StringIO()):
                 collector.main()
             self.assertIn("topic_checks_invalid_topic", requests.call_args_list[1].args[3])
+            self.assertEqual(next(row for row in json.loads(state.read_text())["items"] if row["url"] == held["url"])["classification_status"], "needs_review")
             saved={r["id"]:r for r in json.loads(state.read_text())["items"]}
             self.assertEqual(saved[records[0]["id"]]["classification_status"],"provisional")
             published = {r["id"]: r for r in json.loads(public.read_text())["items"]}
