@@ -2249,8 +2249,8 @@ def discover_ukraine(country,start,end):
 
 def discover_switzerland(country,start,end):
     """Use the Federal Council's own publisher ID, excluding other federal offices."""
-    entries=[]; seen=set(); total=None
-    for offset in range(0,10000,100):
+    entries=[]; seen=set(); total=None; offset=0
+    for _ in range(200):
         query=urllib.parse.urlencode({"languages":"de","publisherIDs":"89",
             "start_date":start.isoformat(timespec="milliseconds").replace("+00:00","Z"),
             "end_date":end.isoformat(timespec="milliseconds").replace("+00:00","Z"),
@@ -2261,6 +2261,8 @@ def discover_switzerland(country,start,end):
         page_total=payload.get("pageResults")
         if not isinstance(page_total,int) or not isinstance(payload.get("items"),list):
             raise RuntimeError("Swiss Federal Council search returned unexpected paging data")
+        if payload.get("offset",offset)!=offset:
+            raise RuntimeError("Swiss Federal Council archive returned an unexpected offset")
         if total is None: total=page_total
         elif page_total!=total: raise RuntimeError("Swiss Federal Council archive changed during paging")
         for row in payload["items"]:
@@ -2276,12 +2278,21 @@ def discover_switzerland(country,start,end):
             if not start<=published<=end: continue
             body_text=" ".join(re.sub(r"<[^>]+>"," ",part) for part in row.get("text",[]) if isinstance(part,str))
             body_text=re.sub(r"\s+"," ",html.unescape(body_text)).strip()
+            # This official API stores the published lead separately from body paragraphs.
+            # Retain both, without duplicating a lead already present in an older API body.
+            lead=re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",row.get("description") or ""))).strip()
+            if lead and not body_text.startswith(lead): body_text=(lead+" "+body_text).strip()
             entries.append({"country":country["name"],"country_code":"CH","url":article_url,
                             "title":row["title"].strip(),"published_at":published.isoformat(),"text":body_text})
-        if offset+len(payload["items"])>=total:
-            if offset+len(payload["items"])!=total: raise RuntimeError("Swiss release count does not match archive pages")
+        # The API can cap a requested limit=100 to 50. Advance by all rows
+        # actually returned, before the release-category filter, never the request size.
+        returned=len(payload["items"])
+        offset+=returned
+        if offset>=total:
+            if offset!=total: raise RuntimeError("Swiss release count does not match archive pages")
             break
-    else: raise RuntimeError("Swiss Federal Council archive exceeded 100 pages")
+        if not returned: raise RuntimeError("Swiss Federal Council archive ended before its declared total")
+    else: raise RuntimeError("Swiss Federal Council archive exceeded 200 pages")
     return entries,country["url"]
 
 

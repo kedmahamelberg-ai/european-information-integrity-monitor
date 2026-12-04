@@ -75,6 +75,55 @@ class GovernmentCoverageTests(unittest.TestCase):
         other={'country_code':'CA','url':'https://www.canada.ca/en/a/news/2026/11/two.html'}
         self.assertIsNone(coverage.match_record(other,coverage.index_records([first])))
 
+    def swiss_page(self, offset, total=170):
+        rows = [dict(publishers=["89"], newsCategory="medienmitteilung",
+                     langGroupId=f"release-{i}", publishDate=self.end.isoformat(),
+                     title=f"Release {i}", text=[f"Complete source {i}."])
+                for i in range(offset, min(offset+50, total))]
+        # The paging count includes non-release rows, even though we exclude them.
+        if offset == 50:
+            rows[0]["newsCategory"] = "rede"
+        return dict(offset=offset, limit=50, pageResults=total, items=rows)
+
+    def test_swiss_server_capped_page_size_never_skips_records(self):
+        pages = [self.swiss_page(offset) for offset in (0,50,100,150)]
+        responses = [("api", json.dumps(page).encode()) for page in pages]
+        with patch.object(collector, "fetch", side_effect=responses) as fetch:
+            items,_ = collector.discover_switzerland(dict(name="Switzerland",url="archive"),
+                                                     self.end-dt.timedelta(days=60),self.end)
+        from urllib.parse import urlsplit, parse_qs
+        offsets = [int(parse_qs(urlsplit(call.args[0]).query)["offset"][0]) for call in fetch.call_args_list]
+        self.assertEqual(offsets, [0,50,100,150])
+        self.assertEqual(len(items), 169)
+        expected = {f"https://www.admin.ch/de/newnsb/release-{i}" for i in range(170) if i!=50}
+        self.assertEqual({i["url"] for i in items}, expected)
+        self.assertTrue(all(i["country_code"]=="CH" for i in items))
+
+    def test_swiss_published_lead_and_full_body_are_both_retained_once(self):
+        page=self.swiss_page(0,1)
+        row=page["items"][0]
+        row["description"]="<p>The Federal Council approves a response to a concrete risk.</p>"
+        row["text"]=["<p>First body paragraph.</p>","<p>Final body paragraph.</p>"]
+        def extract():
+            with patch.object(collector,"fetch",return_value=("api",json.dumps(page).encode())):
+                return collector.discover_switzerland(dict(name="Switzerland",url="archive"),
+                                                       self.end-dt.timedelta(days=60),self.end)[0][0]["text"]
+        expected="The Federal Council approves a response to a concrete risk. First body paragraph. Final body paragraph."
+        self.assertEqual(extract(),expected)
+        row["text"].insert(0,row["description"])
+        self.assertEqual(extract(),expected)
+
+    def test_swiss_incomplete_or_repeated_pages_cannot_pass_as_complete(self):
+        first = self.swiss_page(0)
+        for second,error in [(dict(offset=50,limit=50,pageResults=170,items=[]),"ended before"),
+                             (self.swiss_page(0),"unexpected offset"),
+                             (self.swiss_page(50,171),"changed during paging")]:
+            with self.subTest(error=error), patch.object(collector,"fetch",side_effect=[
+                    ("api",json.dumps(first).encode()),("api",json.dumps(second).encode())]):
+                with self.assertRaisesRegex(RuntimeError,error):
+                    collector.discover_switzerland(dict(name="Switzerland",url="archive"),
+                                                   self.end-dt.timedelta(days=60),self.end)
+
     def proof(self):
         item={'id':'one','country_code':'US','url':'https://www.whitehouse.gov/releases/2026/11/ai/'}
         row=coverage.coverage_row({'iso2':'US','name':'United States','url':'https://www.whitehouse.gov/news/'},

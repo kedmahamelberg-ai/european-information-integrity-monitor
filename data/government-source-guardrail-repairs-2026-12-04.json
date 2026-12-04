@@ -213,5 +213,86 @@
       "stage_limitation": "Original extraction includes the decisive passage; accepted English translation is not retained, so translation versus classification loss is unproved.",
       "human_approval_implied": false
     }
+  ],
+  "collector_repairs": [
+    {
+      "country_code": "CH",
+      "source_url": "https://d-nsbc-p.admin.ch/v1/search",
+      "source_fault": "The API returns limit50 despite requested100; fixed100 strides skipped rows and then failed the declared-total check. The published lead is stored separately in description and was omitted from API body-only extraction.",
+      "fix": "Advance by all rows actually returned before filtering release categories; fail empty, duplicate or wrong-offset pages and changing totals. Prepend the separately published lead once to the complete body.",
+      "official_api_proof": {
+        "window_end": "2026-12-04T14:00:00+00:00",
+        "pages": [
+          {
+            "offset": 0,
+            "actual_count": 50,
+            "limit": 50,
+            "total": 170,
+            "sha256": "fe197aa5c84aa3f0e9a8c4dc61b622efe587aba1b9e5ff18cf78a06606f9144c"
+          },
+          {
+            "offset": 50,
+            "actual_count": 50,
+            "limit": 50,
+            "total": 170,
+            "sha256": "0fa224cf97254136187379b1d4a3034da73cc94954d5923ea9478cc463b199c1"
+          },
+          {
+            "offset": 100,
+            "actual_count": 50,
+            "limit": 50,
+            "total": 170,
+            "sha256": "1cc0e295d552d96f1c9cd14a1232b23e7f388206fdf5b1cf7dc945fb47f13abd"
+          },
+          {
+            "offset": 150,
+            "actual_count": 20,
+            "limit": 50,
+            "total": 170,
+            "sha256": "b5ba55e5f4df71c5139f713f1525e02ffdbcdde6c54a4ddee48c2396df8cb97d"
+          }
+        ],
+        "archive_unique_release_count": 169,
+        "unique": true,
+        "saved_ch_count": 137
+      },
+      "missing_release_urls": [
+        "https://www.admin.ch/de/newnsb/A0ZqKffYzARF",
+        "https://www.admin.ch/de/newnsb/cq2jPNX5-Uyy",
+        "https://www.admin.ch/de/newnsb/S8VcGMVYo9Gi",
+        "https://www.admin.ch/de/newnsb/hrcIW6TgXXe0",
+        "https://www.admin.ch/de/newnsb/OpQ-k-wuhiVs",
+        "https://www.admin.ch/de/newnsb/-MTyv7GzKdG0",
+        "https://www.admin.ch/de/newnsb/WErN918oCW9D",
+        "https://www.admin.ch/de/newnsb/bFYtSUh25rPp",
+        "https://www.admin.ch/de/newnsb/W1xCVeRHX8ZR",
+        "https://www.admin.ch/de/newnsb/qRDh9pMnvcex",
+        "https://www.admin.ch/de/newnsb/pMgK-wKtXzwk",
+        "https://www.admin.ch/de/newnsb/2igXsftrC3ov",
+        "https://www.admin.ch/de/newnsb/1UNCcDD9sKqn",
+        "https://www.admin.ch/de/newnsb/94LKfb8u-q3I",
+        "https://www.admin.ch/de/newnsb/Y2rInI0MFUcx",
+        "https://www.admin.ch/de/newnsb/3kAxwVQWDm5h",
+        "https://www.admin.ch/de/newnsb/RRpVna65IpS5",
+        "https://www.admin.ch/de/newnsb/tnZITfcNhUqy",
+        "https://www.admin.ch/de/newnsb/P8NWf9EsOJn9",
+        "https://www.admin.ch/de/newnsb/ig0xCrG9CHIh",
+        "https://www.admin.ch/de/newnsb/yo4VNFtQFm5V",
+        "https://www.admin.ch/de/newnsb/pybaPEByVIDy",
+        "https://www.admin.ch/de/newnsb/AV4NBsOxHM4K",
+        "https://www.admin.ch/de/newnsb/lLCJUGjhfHlL",
+        "https://www.admin.ch/de/newnsb/BaeKSPa8bydy",
+        "https://www.admin.ch/de/newnsb/dyQCgV7KPVFd",
+        "https://www.admin.ch/de/newnsb/ntB0r8DQIMsK",
+        "https://www.admin.ch/de/newnsb/gfo6A315iqVX",
+        "https://www.admin.ch/de/newnsb/m27qm-t5VQWB",
+        "https://www.admin.ch/de/newnsb/XlIzw9fFVw38",
+        "https://www.admin.ch/de/newnsb/pBuBazkiCIcN",
+        "https://www.admin.ch/de/newnsb/OjrLb1V7gKJc"
+      ],
+      "source_labels_reviewed": false,
+      "saved_backfill_status": "not_yet_collected",
+      "old_records_and_signed_reviews_preserved": true
+    }
   ]
 }
