@@ -6155,5 +6155,230 @@
         "evidence_quote": "Kazao je da smo zbog snažnije talijanske flote i prekomjernog izlova imali problem s rezervama mnogih ribljih vrsta u Jadranu. Napravljene su mjere za očuvanje bioresursa i traje jedno prirodno razdoblje oporavka."
       }
     ]
+  },
+  {
+    "id": "4726446d5dc4f2268ff0",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.admin.ch/de/newnsb/bFYtSUh25rPp",
+    "reviewed_at": "2026-12-04T15:13:53.905142+00:00",
+    "source_evidence_fingerprint": "b91ce478642af524afbe67abe21f6d2fee4f4595058c2784d489097ae952ff36",
+    "reviewed_source_sha256": "ae73e82f70403baa24b8e9d74b86c7a45dac2b2fb6ac10613e9997204d566f69",
+    "source_text_sha256": "ae73e82f70403baa24b8e9d74b86c7a45dac2b2fb6ac10613e9997204d566f69",
+    "source_text_chars": 2839,
+    "source_extraction_version": "swiss-official-api-v2",
+    "translated_text_chars": 2583,
+    "translation_complete": true,
+    "resolves_classification_error": "http_400_invalid_prompt",
+    "relevance": "related",
+    "topics": [
+      "cyber",
+      "diplomacy_alliances"
+    ],
+    "roles": [
+      {
+        "entity": "Swiss Federal Council",
+        "entity_code": "CHE",
+        "role": "readiness",
+        "evidence_quote": "Der Bundesrat hat dem Eidgenössischen Departement für auswärtige Angelegenheiten (EDA) entsprechend den Auftrag erteilt, die Konvention am Hauptsitz der UNO in New York unter Ratifikationsvorbehalt zu signieren.",
+        "rationale": "The Federal Council proposes a specific response to the security issue described in the source; implementation or ratification remains pending."
+      }
+    ],
+    "viewpoints": [
+      {
+        "speaker": "Swiss Federal Council",
+        "summary": "Switzerland decided to sign the UN Convention against Cybercrime, subject to ratification. The Federal Council will first examine domestic implementation and possible reservations; it says international cooperation must respect human rights and Swiss procedural safeguards.",
+        "target": "Switzerland’s participation in the UN Convention against Cybercrime",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "Die UNO-Konvention gegen Cyberkriminalität ist das erste globale Abkommen zur weltweiten Bekämpfung von Computerkriminalität."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "english_summary": "Switzerland decided to sign the UN Convention against Cybercrime, subject to ratification. The Federal Council will first examine domestic implementation and possible reservations; it says international cooperation must respect human rights and Swiss procedural safeguards.",
+    "ticker_message": "Switzerland decides to sign the UN cybercrime convention, subject to ratification.",
+    "short_rationale": "The release explicitly links combating cross-border cybercrime to Switzerland’s security and international cooperation under a specific UN convention. This supports cyber and diplomacy_alliances. The Federal Council decided to sign; ratification and domestic implementation remain subject to examination. The text does not establish an AI measure or an organised-crime organisation merely by listing cyber offences.",
+    "evidence_quote": "Die UNO-Konvention gegen Cyberkriminalität ist das erste globale Abkommen zur weltweiten Bekämpfung von Computerkriminalität.",
+    "evidence_status": "reported",
+    "confidence": 0.94,
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4",
+    "source_evidence_fingerprint_after": "f561fc971eda7ae0cf3b1a82db06b86e955b20facce3d7f0299bfd6105177ff5"
+  },
+  {
+    "id": "ce0ef2ddb8296784e11b",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.admin.ch/de/newnsb/W1xCVeRHX8ZR",
+    "reviewed_at": "2026-12-04T15:13:53.905814+00:00",
+    "source_evidence_fingerprint": "ff1c694e9849a7ebcf356f8574ee7512036d49fcf2fc842aa36a7548425fdb12",
+    "reviewed_source_sha256": "08f5373ed114e4b95eaa7bd29a792d4b1cc3253db388c028d753778734fff58c",
+    "source_text_sha256": "08f5373ed114e4b95eaa7bd29a792d4b1cc3253db388c028d753778734fff58c",
+    "source_text_chars": 2134,
+    "source_extraction_version": "swiss-official-api-v2",
+    "translated_text_chars": 1938,
+    "translation_complete": true,
+    "resolves_classification_error": "evidence_quote_not_in_supplied_source",
+    "relevance": "not_related",
+    "topics": [],
+    "roles": [],
+    "viewpoints": [],
+    "viewpoint_structure": "unclear",
+    "english_summary": "Switzerland proposes raising the minimum health-insurance deductible from CHF 300 to CHF 400 and adjusting it as insured people’s share of costs changes. Children would remain exempt.",
+    "ticker_message": "Switzerland proposes raising and indexing the minimum health-insurance deductible; children would remain exempt.",
+    "short_rationale": "The release describes ordinary health-insurance cost sharing and premium-control policy. It identifies no collective health threat or response, strategic financial vulnerability, attack or essential-service disruption. Routine financing changes do not independently meet the agreed security threshold.",
+    "evidence_quote": "Seit 2004 beläuft sich die Mindestfranchise in der Krankenversicherung auf 300 Franken.",
+    "evidence_status": "reported",
+    "confidence": 0.94,
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4",
+    "source_evidence_fingerprint_after": "e91ddb8828a8e7a4e414269fdabce1159842b604fb9628fe487be94b6ec85fc3"
+  },
+  {
+    "id": "797706fe2d62bfd96839",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.admin.ch/de/newnsb/94LKfb8u-q3I",
+    "reviewed_at": "2026-12-04T15:13:53.905915+00:00",
+    "source_evidence_fingerprint": "2df529254f48792cec9206f21f98debb0d404d5842f4bdf5ddaa06e7d663671a",
+    "reviewed_source_sha256": "c3f7840d5b890f976e168cff5e9e17335c3e43bab20efbf6a3223996f9a64dad",
+    "source_text_sha256": "c3f7840d5b890f976e168cff5e9e17335c3e43bab20efbf6a3223996f9a64dad",
+    "source_text_chars": 451,
+    "source_extraction_version": "swiss-official-api-v2",
+    "translated_text_chars": 459,
+    "translation_complete": true,
+    "resolves_classification_error": "evidence_quote_not_in_supplied_source",
+    "relevance": "not_related",
+    "topics": [],
+    "roles": [],
+    "viewpoints": [],
+    "viewpoint_structure": "unclear",
+    "english_summary": "The Swiss Federal Council adopted a survey of energy-storage technologies, their technological and economic potential, and the current regulatory framework.",
+    "ticker_message": "Switzerland publishes a survey of energy-storage technologies, potential and current conditions.",
+    "short_rationale": "The complete official publication notice announces a descriptive survey and names no specific supply threat, dependency, protective measure or resilience intervention. Studying storage technology alone does not establish an energy-security proposition. This decision classifies the notice, without inferring claims from the separately linked report.",
+    "evidence_quote": "Der Bundesrat hat am 4.",
+    "evidence_status": "reported",
+    "confidence": 0.94,
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4",
+    "source_evidence_fingerprint_after": "f10becc288f775cd8d2a01181b7c34591b0d6ab00b69246f61e48068974b9fed"
+  },
+  {
+    "id": "1f0f84a7b2370c411c3b",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.admin.ch/de/newnsb/P8NWf9EsOJn9",
+    "reviewed_at": "2026-12-04T15:13:53.905988+00:00",
+    "source_evidence_fingerprint": "d384d92daf42c2c1798f22333c60fd4fc5c03abaccbdb2ed5969a11367c7be42",
+    "reviewed_source_sha256": "66b9e2f63f3dc2b3e37ae06aac8a3b62746ac3de7ce17bc0e2713380539e12f8",
+    "source_text_sha256": "66b9e2f63f3dc2b3e37ae06aac8a3b62746ac3de7ce17bc0e2713380539e12f8",
+    "source_text_chars": 293,
+    "source_extraction_version": "swiss-official-api-v2",
+    "translated_text_chars": 249,
+    "translation_complete": true,
+    "resolves_classification_error": "http_400_invalid_prompt",
+    "relevance": "not_related",
+    "topics": [],
+    "roles": [],
+    "viewpoints": [],
+    "viewpoint_structure": "unclear",
+    "english_summary": "Switzerland approved an agreement with the European Forest Institute to share data on the genetic diversity of trees and forests.",
+    "ticker_message": "Switzerland approves sharing forest genetic-diversity data with the European Forest Institute.",
+    "short_rationale": "The complete official notice describes routine scientific data exchange under an existing agreement. It states no concrete threat to wild populations, conservation intervention, security dependency or AI use. Genetic diversity and international cooperation alone do not establish climate_environment or diplomacy_alliances under the agreed security threshold.",
+    "evidence_quote": "Der Bundesrat hat am 4.",
+    "evidence_status": "reported",
+    "confidence": 0.94,
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4",
+    "source_evidence_fingerprint_after": "572c89a4148b985256389adf87f3e1036cec5eab0fcc600fb6b79490667282e8"
+  },
+  {
+    "id": "8b61849c4d700c930710",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.admin.ch/de/newnsb/pybaPEByVIDy",
+    "reviewed_at": "2026-12-04T15:13:53.906174+00:00",
+    "source_evidence_fingerprint": "949ffc943bd9eb256c732a85484ef46d54d06b0d1dc8558d452f92bfc52b7d22",
+    "reviewed_source_sha256": "8cb60aeceb468eeedebe441e5474a197dd87ffa759c62bc3de8f82d02a3c1b15",
+    "source_text_sha256": "8cb60aeceb468eeedebe441e5474a197dd87ffa759c62bc3de8f82d02a3c1b15",
+    "source_text_chars": 3783,
+    "source_extraction_version": "swiss-official-api-v2",
+    "translated_text_chars": 3474,
+    "translation_complete": true,
+    "resolves_classification_error": "http_400_invalid_prompt",
+    "relevance": "not_related",
+    "topics": [],
+    "roles": [],
+    "viewpoints": [],
+    "viewpoint_structure": "unclear",
+    "english_summary": "Switzerland will examine whether healthcare IT suppliers or providers should meet mandatory interoperability standards. The Federal Council expects to report its findings with the planned health-data law in 2028.",
+    "ticker_message": "Switzerland examines mandatory interoperability standards for healthcare IT, with findings expected alongside legislation in 2028.",
+    "short_rationale": "The release addresses ordinary interoperability, repeated manual data entry, administrative burden and patient-care quality. It identifies no cyberattack, essential-service disruption, strategic dependency or collective health threat. General benefits from healthcare IT standards do not by themselves establish cyber, critical_infrastructure or health_biosecurity; no AI use is stated.",
+    "evidence_quote": "Einheitliche Standards von IT-Primärsystemen in Spitälern, Arztpraxen oder Laboren ermöglichen die Vernetzung zwischen IT-Systemen und damit den zuverlässigen, effizienten Austausch von Daten im Gesundheitswesen.",
+    "evidence_status": "reported",
+    "confidence": 0.94,
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4",
+    "source_evidence_fingerprint_after": "93df677a154e27c6ba2b269a0d7ef7940425f4c726d20f3b92ea46410282f851"
+  },
+  {
+    "id": "dd6da145407bc80737a5",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.admin.ch/de/newnsb/cq2jPNX5-Uyy",
+    "reviewed_at": "2026-12-04T15:13:53.906469+00:00",
+    "source_evidence_fingerprint": "c479cb07386f55d9c3e0fd38ec1f9a8e2843ad408d4b7a280cc7e711d20d8f0e",
+    "reviewed_source_sha256": "8b1d2f7bb102287be8914fdc9f4a67c8296e3eb1468769fdbac61e3f0d467e19",
+    "source_text_sha256": "8b1d2f7bb102287be8914fdc9f4a67c8296e3eb1468769fdbac61e3f0d467e19",
+    "source_text_chars": 8093,
+    "source_extraction_version": "swiss-official-api-v2",
+    "translated_text_chars": 8436,
+    "translation_complete": true,
+    "resolves_classification_error": "evidence_quote_not_in_supplied_source",
+    "relevance": "related",
+    "topics": [
+      "migration_displacement",
+      "diplomacy_alliances"
+    ],
+    "roles": [
+      {
+        "entity": "Swiss Federal Council",
+        "entity_code": "CHE",
+        "role": "readiness",
+        "evidence_quote": "Die Gesetzesanpassungen sollen die Verfahren beschleunigen, die Sicherheit erhöhen und die Integration von Geflüchteten weiter verbessern.",
+        "rationale": "The Federal Council proposes a specific response to the security issue described in the source; implementation or ratification remains pending."
+      }
+    ],
+    "viewpoints": [
+      {
+        "speaker": "Swiss Federal Council",
+        "summary": "Switzerland consults on asylum-law changes, including two-year trials of preliminary screening and simplified procedures, tougher detention rules and easier labour-market integration. The proposals retain appeal rights and free legal assistance; consultation runs until March 2027.",
+        "target": "Switzerland’s asylum system and international migration cooperation",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "Im Rahmen der Asylstrategie 2027 haben Bund, Kantone, Gemeinden und Städte den Handlungsbedarf im Asylsystem identifiziert und gemeinsame Grundlagen für Gesetzesanpassungen ausgearbeitet."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "english_summary": "Switzerland consults on asylum-law changes, including two-year trials of preliminary screening and simplified procedures, tougher detention rules and easier labour-market integration. The proposals retain appeal rights and free legal assistance; consultation runs until March 2027.",
+    "ticker_message": "Switzerland consults on asylum screening, detention, integration and protection-status reforms.",
+    "short_rationale": "The release proposes specific asylum, removal, detention, protection-status and refugee-integration rules, supporting migration_displacement. It also reports implementation of the Schengen/Dublin-related EU asylum pact and formal agreements with countries of origin and transit, supporting substantive international migration-security cooperation under diplomacy_alliances. Proposed domestic rules are under consultation until March 2027, not already enacted. Repeated individual offending does not itself establish organised crime. No AI measure is stated.",
+    "evidence_quote": "Im Rahmen der Asylstrategie 2027 haben Bund, Kantone, Gemeinden und Städte den Handlungsbedarf im Asylsystem identifiziert und gemeinsame Grundlagen für Gesetzesanpassungen ausgearbeitet.",
+    "evidence_status": "reported",
+    "confidence": 0.94,
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4",
+    "translation_repair": {
+      "source_text_sha256": "8b1d2f7bb102287be8914fdc9f4a67c8296e3eb1468769fdbac61e3f0d467e19",
+      "input_sha256": "f66f4d11664e8801eb199f302142f9f6e1d27d6f147deaa2019b4e5b2845bd42",
+      "output_sha256": "0260f80b2525607075309c76379660722050488edc8019af4202b90febe4eda6",
+      "replacements": [
+        {
+          "before": "Media release\nPublished on 4 December 2026\nAsylum Strategy 2027: The three levels of government take stock – Federal Council submits legislative package\n\nBern, 4 December 2026 — ",
+          "after": ""
+        },
+        {
+          "before": "This is intended to induce those concerned to\n…to encourage them to leave.",
+          "after": "This is intended to encourage those concerned to leave."
+        },
+        {
+          "before": "\nDocuments\nAsylum Strategy 2027 – Interim Report, PDF, 766.25 kB, 23 November 2026.\nAsylum Strategy 2027: Federal Act on Strengthening Security and Integration and Accelerating Procedures in the Asylum and Foreign Nationals Sector, and amendment of the Ordinance on Admission, Residence and Gainful Employment. Explanatory report for the opening of the consultation procedure, PDF, 557.61 kB, 4 December 2026.\nOrdinance on Admission, Residence and Gainful Employment (VZAE). Preliminary draft, PDF, 167.73 kB, 4 December 2026.\nFederal Act on Strengthening Security and Integration and Accelerating Procedures in the Asylum and Foreign Nationals Sector. Preliminary draft, PDF, 321.09 kB, 4 December 2026.",
+          "after": "\nDocuments"
+        }
+      ]
+    },
+    "source_evidence_fingerprint_after": "b19fcc286c63b57ed808cd1dd94da11caa0988b60c2ceeb67d143975fc2b0804"
   }
 ]

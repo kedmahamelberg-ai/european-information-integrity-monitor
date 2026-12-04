@@ -110,6 +110,19 @@ class GovernmentCoverageTests(unittest.TestCase):
                                                        self.end-dt.timedelta(days=60),self.end)[0][0]["text"]
         expected="The Federal Council approves a response to a concrete risk. First body paragraph. Final body paragraph."
         self.assertEqual(extract(),expected)
+        import hashlib
+        with patch.object(collector,"fetch",return_value=("api",json.dumps(page).encode())):
+            item=collector.discover_switzerland(dict(name="Switzerland",url="archive"),
+                                               self.end-dt.timedelta(days=60),self.end)[0][0]
+        self.assertEqual(item["source_text_sha256"],hashlib.sha256(expected.encode()).hexdigest())
+        with patch.object(collector,"fetch") as fetch:
+            self.assertEqual(collector.article_text(item),expected)
+        fetch.assert_not_called()
+        item["text"]+=" A changed source."
+        with patch.object(collector,"fetch") as fetch:
+            with self.assertRaisesRegex(RuntimeError,"cached full source changed"):
+                collector.article_text(item)
+        fetch.assert_not_called()
         row["text"].insert(0,row["description"])
         self.assertEqual(extract(),expected)
 

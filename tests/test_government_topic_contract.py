@@ -34,7 +34,8 @@ class TopicContractTests(unittest.TestCase):
         for field in ("relevance", "topics", "topic_checks"):
             del labels[field]
         decisions = self.topic_review_answer({"water": "p1", "artificial_intelligence": "p1"})
-        return {**labels, **{key: decisions[key] for key in ("source_sufficient", "topic_checks")}}
+        return {**labels, "evidence_quote":"p1",
+                **{key: decisions[key] for key in ("source_sufficient", "topic_checks")}}
 
     def test_expanded_terms_are_consistent_in_priority_and_published_copy(self):
         for term in ("GenAI", "generative artificial intelligence", "generative AI", "AGI",
@@ -160,6 +161,44 @@ class TopicContractTests(unittest.TestCase):
         self.assertEqual(item["classification_status"], "provisional")
         self.assertFalse(item["human_reviewed"])
         self.assertNotIn("artificial_intelligence", item["topics"])
+
+    def test_classifier_quotation_prose_is_replaced_by_exact_source_passages(self):
+        labels=self.classification_answer()
+        labels["roles"]=[dict(entity="Government",entity_code="CHE",role="readiness",
+                              evidence_quote="p1",rationale="The policy prepares for AI misuse.")]
+        labels["viewpoints"]=[dict(speaker="Government",summary="The policy addresses AI misuse.",
+            target="AI systems",speaker_sentiment="neutral",evidence_quote="p1")]
+        with patch.dict(os.environ,OPENAI_API_KEY="test"),self.call_classifier(labels) as request:
+            result=collector.ask_openai(self.source)
+        properties=json.loads(request.call_args.args[0].data)["text"]["format"]["schema"]["properties"]
+        for schema in [properties["evidence_quote"],properties["roles"]["items"]["properties"]["evidence_quote"],
+                       properties["viewpoints"]["items"]["properties"]["evidence_quote"]]:
+            self.assertEqual(schema["enum"],["","p1"])
+        self.assertEqual(result["evidence_quote"],self.source)
+        self.assertEqual(result["roles"][0]["evidence_quote"],self.source)
+        self.assertEqual(result["viewpoints"][0]["evidence_quote"],self.source)
+
+    def test_unknown_quote_anchor_is_held_without_an_identical_retry(self):
+        for anchor in ("p999", "A paraphrase invented by the model."):
+            labels=self.classification_answer();labels["evidence_quote"]=anchor
+            with self.subTest(anchor=anchor),patch.dict(os.environ,OPENAI_API_KEY="test"),self.call_classifier(labels) as request:
+                with self.assertRaisesRegex(collector.ModelOutputError,"classification_quote_invalid_passage_id"):
+                    collector.ask_openai(self.source)
+            self.assertEqual(request.call_count,1)
+
+    def test_quote_schema_stays_within_provider_enum_budget_for_long_sources(self):
+        def enum_count(value):
+            if isinstance(value,dict):
+                return len(value.get("enum",[]))+sum(enum_count(v) for k,v in value.items() if k!="enum")
+            return sum(enum_count(v) for v in value) if isinstance(value,list) else 0
+        for count in (200,201,400):
+            source=" ".join(f"Complete source sentence {i}." for i in range(count))
+            with self.subTest(count=count),patch.dict(os.environ,OPENAI_API_KEY="test"),self.call_classifier(self.classification_answer()) as request:
+                collector.ask_openai(source)
+            payload=json.loads(request.call_args.args[0].data)
+            self.assertLessEqual(enum_count(payload["text"]["format"]["schema"]),1000)
+            supplied=json.loads(payload["input"][1]["content"])["source_passages"]
+            self.assertEqual(" ".join(supplied.values()),source)
 
     def call_classifier(self, *answers):
         responses = [io.BytesIO(json.dumps({"status": "completed", "output_text": json.dumps(answer)}).encode())
@@ -375,6 +414,9 @@ class TopicContractTests(unittest.TestCase):
                 collector.ask_openai(self.source, examples=examples)
         self.assertEqual(request.call_count, 1)
         self.assertEqual(raised.exception.stage, "classification")
+        self.assertEqual(raised.exception.diagnostics["provider_code"],"invalid_prompt")
+        self.assertTrue(raised.exception.diagnostics["policy_denial"])
+        self.assertIn("source_sha256",raised.exception.diagnostics)
 
     def test_focused_review_catches_missed_secondary_ai_and_repairs_held_copy(self):
         review = dict(evidence_quote="AI misuse", short_rationale="The policy addresses AI risk.",

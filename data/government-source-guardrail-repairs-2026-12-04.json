@@ -291,8 +291,106 @@
         "https://www.admin.ch/de/newnsb/OjrLb1V7gKJc"
       ],
       "source_labels_reviewed": false,
-      "saved_backfill_status": "not_yet_collected",
+      "saved_backfill_status": "169 archive releases saved and deployed by47359188704; automatic continuation47360679599 left zero fresh pending. Six held records source-reviewed in this follow-up, without model replay.",
       "old_records_and_signed_reviews_preserved": true
     }
-  ]
+  ],
+  "swiss_held_source_reviews": [
+    {
+      "id": "4726446d5dc4f2268ff0",
+      "url": "https://www.admin.ch/de/newnsb/bFYtSUh25rPp",
+      "error": "http_400_invalid_prompt",
+      "source_sha256": "ae73e82f70403baa24b8e9d74b86c7a45dac2b2fb6ac10613e9997204d566f69",
+      "source_chars": 2839,
+      "exact_original_seed_verified_by_cached_translation_key": true,
+      "source_scope": "complete official API press release or publication notice, not the contents of linked reports",
+      "full_original_reviewed": true,
+      "accepted_english_reviewed": true,
+      "translation_scope_repair": false,
+      "topics": [
+        "cyber",
+        "diplomacy_alliances"
+      ],
+      "model_retry": false
+    },
+    {
+      "id": "ce0ef2ddb8296784e11b",
+      "url": "https://www.admin.ch/de/newnsb/W1xCVeRHX8ZR",
+      "error": "evidence_quote_not_in_supplied_source",
+      "source_sha256": "08f5373ed114e4b95eaa7bd29a792d4b1cc3253db388c028d753778734fff58c",
+      "source_chars": 2134,
+      "exact_original_seed_verified_by_cached_translation_key": true,
+      "source_scope": "complete official API press release or publication notice, not the contents of linked reports",
+      "full_original_reviewed": true,
+      "accepted_english_reviewed": true,
+      "translation_scope_repair": false,
+      "topics": [],
+      "model_retry": false
+    },
+    {
+      "id": "797706fe2d62bfd96839",
+      "url": "https://www.admin.ch/de/newnsb/94LKfb8u-q3I",
+      "error": "evidence_quote_not_in_supplied_source",
+      "source_sha256": "c3f7840d5b890f976e168cff5e9e17335c3e43bab20efbf6a3223996f9a64dad",
+      "source_chars": 451,
+      "exact_original_seed_verified_by_cached_translation_key": true,
+      "source_scope": "complete official API press release or publication notice, not the contents of linked reports",
+      "full_original_reviewed": true,
+      "accepted_english_reviewed": true,
+      "translation_scope_repair": false,
+      "topics": [],
+      "model_retry": false
+    },
+    {
+      "id": "1f0f84a7b2370c411c3b",
+      "url": "https://www.admin.ch/de/newnsb/P8NWf9EsOJn9",
+      "error": "http_400_invalid_prompt",
+      "source_sha256": "66b9e2f63f3dc2b3e37ae06aac8a3b62746ac3de7ce17bc0e2713380539e12f8",
+      "source_chars": 293,
+      "exact_original_seed_verified_by_cached_translation_key": true,
+      "source_scope": "complete official API press release or publication notice, not the contents of linked reports",
+      "full_original_reviewed": true,
+      "accepted_english_reviewed": true,
+      "translation_scope_repair": false,
+      "topics": [],
+      "model_retry": false
+    },
+    {
+      "id": "8b61849c4d700c930710",
+      "url": "https://www.admin.ch/de/newnsb/pybaPEByVIDy",
+      "error": "http_400_invalid_prompt",
+      "source_sha256": "8cb60aeceb468eeedebe441e5474a197dd87ffa759c62bc3de8f82d02a3c1b15",
+      "source_chars": 3783,
+      "exact_original_seed_verified_by_cached_translation_key": true,
+      "source_scope": "complete official API press release or publication notice, not the contents of linked reports",
+      "full_original_reviewed": true,
+      "accepted_english_reviewed": true,
+      "translation_scope_repair": false,
+      "topics": [],
+      "model_retry": false
+    },
+    {
+      "id": "dd6da145407bc80737a5",
+      "url": "https://www.admin.ch/de/newnsb/cq2jPNX5-Uyy",
+      "error": "evidence_quote_not_in_supplied_source",
+      "source_sha256": "8b1d2f7bb102287be8914fdc9f4a67c8296e3eb1468769fdbac61e3f0d467e19",
+      "source_chars": 8093,
+      "exact_original_seed_verified_by_cached_translation_key": false,
+      "source_scope": "complete official API press release or publication notice, not the contents of linked reports",
+      "full_original_reviewed": true,
+      "accepted_english_reviewed": true,
+      "translation_scope_repair": true,
+      "topics": [
+        "migration_displacement",
+        "diplomacy_alliances"
+      ],
+      "model_retry": false
+    }
+  ],
+  "swiss_guardrail_followup": {
+    "classification_quotes": "Source passage IDs only, materialized verbatim in code for main evidence, roles and viewpoints; unknown IDs held without replay. All passages retained, schema enum budget bounded.",
+    "private_source_retention": "Keep exact SHA-bound full Swiss API source for pending/held records so classify-only continuation does not switch to a different HTML seed.",
+    "provider_rejection_diagnostics": "Save request stage, provider code, policy-denial flag, input character count and source hash privately; never retry policy rejections by stripping source text.",
+    "scope": "No new taxonomy labels or blind model retries; underlying reports linked from publication notices are not claimed as reviewed."
+  }
 }
