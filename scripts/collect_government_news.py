@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT / "src"))
 from eiim.storage import Store
 from government_reviews import apply_confirmed_corrections
+from government_copy_contract import COPY_FACT_GUIDANCE, copy_fact_issues, invented_translation_notice
 from government_freshness import (stamp_collection_cutoffs, fresh_pending, preserve_model_holds,
                                   retain_native_publication_day)
 from government_topic_contract import (AI_TERMS, AI_COPY_GUIDANCE, TOPIC_CONTRACT_VERSION, TOPIC_GUIDANCE,
@@ -3232,7 +3233,8 @@ class ModelProcessingError(RuntimeError):
 
 
 class ModelOutputError(ModelProcessingError):
-    def __init__(self, code, *, splittable=False):
+    def __init__(self, code, *, splittable=False, diagnostics=None):
+        self.diagnostics = diagnostics or {}
         self.splittable = splittable
         super().__init__(code)
 
@@ -3445,7 +3447,7 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
              " Keep each amount with its named program, geography, and funding period. "
              "Distinguish national allocations from regional eligibility and separate funds from their components. "
              "Preserve official initiative names and distinguish commitments to dialogue from commitments to action.")
-    task += " " + AI_COPY_GUIDANCE
+    task += " " + AI_COPY_GUIDANCE + " " + COPY_FACT_GUIDANCE
     if ORIENTAL_HORNET.search(text):
         task += (" Preserve the species identified in the source. The Maltese name "
                  "bagħal taż-żunżan refers to the Oriental hornet (Vespa orientalis).")
@@ -3507,6 +3509,10 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                 for key in ("short_english_summary", "ticker_message", "short_rationale"):
                     if isinstance(parsed.get(key), str):
                         parsed[key] = verified_hornet_name(text, parsed[key])
+                if invented_translation_notice(text, parsed.get("english_translation", "")):
+                    raise ModelOutputError("invented_translation_truncation_notice")
+                if copy_fact_issues(text, {key: parsed.get(key) for key in ("short_english_summary", "ticker_message")}):
+                    raise ModelOutputError("copy_count_contradicts_complete_source_list")
                 return parsed
             raise ModelOutputError("empty_model_output",splittable=True)
         except TopicCoverageError:
@@ -3605,9 +3611,27 @@ def review_topic_coverage(source, labels):
         raise TopicCoverageError("topic_review_ai_evidence_not_explicit")
     rationale = confirmation["short_rationale"].strip()
     ticker = usable_government_copy(confirmation["ticker_message"], 18)
-    if (not rationale or review["evidence_status"] not in HYBRID["evidence_status"]
-            or not ticker or summary_reports_source_access(rationale)):
-        raise TopicCoverageError("topic_review_invalid_rationale_or_ticker")
+    if not rationale or summary_reports_source_access(rationale):
+        raise TopicCoverageError("topic_confirmation_invalid_rationale", diagnostics={
+            "stage":"topic_confirmation", "confirmed_topics":confirmed,
+            "rationale":rationale[:2000], "source_sha256":hashlib.sha256(source.encode()).hexdigest()})
+    if review["evidence_status"] not in HYBRID["evidence_status"]:
+        raise TopicCoverageError("topic_confirmation_invalid_evidence_status")
+    if not ticker:
+        # Reuse only independently accepted copy for the EXACT final topic set.
+        # A first-pass ticker for a removed false-positive topic cannot survive.
+        for candidate in (review, labels):
+            if set(candidate.get("topics", [])) == set(confirmed):
+                ticker = usable_government_copy(candidate.get("ticker_message"), 18)
+                if ticker and not copy_fact_issues(source, {"ticker_message":ticker}):
+                    break
+                ticker = None
+        if not ticker:
+            raise TopicCoverageError("topic_confirmation_invalid_ticker", diagnostics={
+                "stage":"topic_confirmation", "confirmed_topics":confirmed,
+                "ticker_message":str(confirmation.get("ticker_message") or "")[:2000],
+                "ticker_words":len(str(confirmation.get("ticker_message") or "").split()),
+                "source_sha256":hashlib.sha256(source.encode()).hexdigest()})
     if topic_rationale_conflicts(rationale, list(evidence)):
         raise TopicCoverageError("topic_review_rationale_contradicts_topic")
 
@@ -3662,7 +3686,11 @@ def translate_document(source_text, checkpoint=None, on_progress=None, *, source
     checkpoint=checkpoint if checkpoint is not None else {}
     def translate_chunk(chunk,depth=0):
         key=hashlib.sha256((os.getenv("GOVERNMENT_MODEL","gpt-6-luna")+"\ntranslation-v2\n"+chunk).encode()).hexdigest()
-        if key in checkpoint: return checkpoint[key]
+        if key in checkpoint:
+            result=checkpoint[key]
+            if invented_translation_notice(chunk,result.get("english_translation", "")):
+                raise ModelOutputError("cached_translation_contains_invented_truncation_notice")
+            return result
         try:
             result=ask_openai(chunk,False)
         except ModelOutputError as error:
@@ -3675,6 +3703,8 @@ def translate_document(source_text, checkpoint=None, on_progress=None, *, source
             right=translate_chunk(chunk[middle:],depth+1)
             result={"english_translation":left["english_translation"].strip()+"\n"+right["english_translation"].strip(),
                     "short_english_summary":left["short_english_summary"].strip()+"\n"+right["short_english_summary"].strip()}
+        if invented_translation_notice(chunk,result.get("english_translation", "")):
+            raise ModelOutputError("invented_translation_truncation_notice")
         checkpoint[key]=result
         if on_progress: on_progress()
         return result
@@ -3978,7 +4008,13 @@ def main():
                         item["english_summary"] = usable_government_copy(draft["short_english_summary"], 45)
                         if not item["english_summary"]:
                             raise ModelOutputError("summary_and_ticker_unavailable")
+                if copy_fact_issues(item["english_translation"], {
+                        "english_summary":item["english_summary"], "ticker_message":labels.get("ticker_message")}):
+                    raise ModelOutputError("copy_count_contradicts_complete_source_list")
             except (ModelRateLimit,ModelProcessingError) as error:
+                if getattr(error, "diagnostics", None):
+                    # Rejected model prose stays in the private checkpoint only.
+                    item["classification_diagnostics"] = error.diagnostics
                 # A rejected article should enter the review queue once the
                 # same run has proved that the model configuration works.
                 item["classification_status"]="needs_review" if isinstance(error,ModelProcessingError) else "pending_classification"
@@ -4061,7 +4097,7 @@ def main():
     STATE.parent.mkdir(exist_ok=True); state["last_successful_collection_end"]=cursor; save_government_checkpoint(state,out["items"],source_cursors,calibration_complete)
     PUBLIC.parent.mkdir(exist_ok=True)
     private_fields = {"text", "english_translation", "translation_checkpoint", "recovered_topic_evidence",
-                      "model_recovery_version", "topic_evidence"}
+                      "model_recovery_version", "topic_evidence", "classification_diagnostics"}
     public={**out,"items":[{k:v for k,v in item.items() if k not in private_fields} for item in out["items"]]}
     PUBLIC.write_text(json.dumps(public,ensure_ascii=False,indent=2)+"\n")
     (PUBLIC.parent / "government-source-diagnostics.json").write_text(json.dumps({
