@@ -13,6 +13,7 @@ import urllib.error
 from collect_government_news import (ClassText, HYBRID, article_text, ask_openai,
                                      canada_release_date, fetch, is_english_government_source, source_contains_quotes)
 from government_reviews import source_evidence_fingerprint
+from government_copy_contract import COPY_FACT_GUIDANCE, copy_fact_issues
 from government_topic_contract import (TOPIC_GUIDANCE, TOPIC_CONTRACT_VERSION,
                                        TOPIC_REVIEW_VERSION, AI_COPY_GUIDANCE)
 from repair_government_full_speech import RECORD_ID, full_speech_text
@@ -227,7 +228,7 @@ def audit_model(source, item, *, official_title=None, official_date=None):
         "Use kind from source_extraction, date, issuer, location, translation, "
         "editorial, label. Do not suggest publishing corrections automatically."
     )
-    task += (" " + TOPIC_GUIDANCE + " Topic codes and meanings: " +
+    task += (" " + TOPIC_GUIDANCE + " " + COPY_FACT_GUIDANCE + " Topic codes and meanings: " +
              json.dumps(HYBRID["topic_labels"], ensure_ascii=False))
     schema = {
         "type": "object", "properties": {"issues": {
@@ -292,7 +293,7 @@ def audit_one(item):
             # must not turn an accessible source into an unverified record.
             pass
     hold = classification_hold(item)
-    issues = [hold] if hold else []
+    issues = ([hold] if hold else []) + copy_fact_issues(source, {key:item.get(key) for key in ("english_summary", "ticker_message")})
     if item.get("country_code") == "CA":
         article_day = canada_release_date(item["url"]).isoformat()
         official_date = article_day
@@ -334,7 +335,7 @@ def audit_fingerprint(item):
     evidence = {"source": source_evidence_fingerprint(item),
                 "audit_ruleset_version": AUDIT_RULESET_VERSION,
                 "topic_policy": {"contract": TOPIC_CONTRACT_VERSION, "review": TOPIC_REVIEW_VERSION,
-                    "guidance_sha256": hashlib.sha256((TOPIC_GUIDANCE + AI_COPY_GUIDANCE).encode()).hexdigest()},
+                    "guidance_sha256": hashlib.sha256((TOPIC_GUIDANCE + AI_COPY_GUIDANCE + COPY_FACT_GUIDANCE).encode()).hexdigest()},
                 "fields": {key: item.get(key) for key in MODEL_FIELDS},
                 "full_source_url": item.get("full_source_url"),
                 "source_text_sha256": item.get("source_text_sha256")}

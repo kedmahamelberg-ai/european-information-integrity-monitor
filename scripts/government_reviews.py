@@ -14,6 +14,7 @@ SOURCE_EVIDENCE_FIELDS = (
     "translated_text_chars",
 )
 REVIEW_FIELDS = (
+    "confidence", "topic_contract_version", "topic_review_version",
     "roles", "viewpoint_structure", "viewpoints", "evidence_status",
     "evidence_quote", "short_rationale", "ticker_message", "english_summary",
     "published_at", "published_date",
@@ -77,6 +78,36 @@ def apply_confirmed_corrections(items, corrections):
                 and reviewed_hash != item["source_text_sha256"]):
             stale.append(item["id"])
             continue
+        translation = correction.get("translation_evidence")
+        if translation:
+            value = translation.get("english_translation", "")
+            if (not value or translation.get("source_text_sha256") != correction.get("source_text_sha256")
+                    or hashlib.sha256(value.encode()).hexdigest() != translation.get("translation_sha256")
+                    or len(value) != correction.get("translated_text_chars")):
+                stale.append(item["id"])
+                continue
+        repaired_translation = None
+        repair = correction.get("translation_repair")
+        if repair:
+            if repair.get("source_text_sha256") != correction.get("source_text_sha256"):
+                stale.append(item["id"])
+                continue
+            if "english_translation" in item:
+                repaired_translation = item["english_translation"]
+                current_sha = hashlib.sha256(repaired_translation.encode()).hexdigest()
+                if current_sha != repair.get("output_sha256"):
+                    if current_sha != repair.get("input_sha256"):
+                        stale.append(item["id"])
+                        continue
+                    for replacement in repair.get("replacements", []):
+                        old, new = replacement["before"], replacement["after"]
+                        if repaired_translation.count(old) != 1:
+                            break
+                        repaired_translation = repaired_translation.replace(old, new)
+                if (hashlib.sha256(repaired_translation.encode()).hexdigest() != repair.get("output_sha256")
+                        or len(repaired_translation) != correction.get("translated_text_chars")):
+                    stale.append(item["id"])
+                    continue
         resolved_error = correction.get("resolves_classification_error")
         if resolved_error and item.get("classification_error") not in (None, resolved_error):
             stale.append(item["id"])
@@ -148,6 +179,14 @@ def apply_confirmed_corrections(items, corrections):
         })
         if resolved_error:
             item.pop("classification_error", None)
+            item.pop("classification_diagnostics", None)
+            item.pop("translation_checkpoint", None)
+        if repaired_translation is not None:
+            item["english_translation"] = repaired_translation
+        if translation and "english_translation" in item:
+            # Replace a damaged PRIVATE checkpoint without adding full translations
+            # to public snapshots which intentionally omit this field.
+            item["english_translation"] = translation["english_translation"]
         if correction.get("restores_full_source") and item.get("source_text_sha256") and item.get("full_source_url"):
             item.pop("withhold_reason", None)
         applied.append(item["id"])

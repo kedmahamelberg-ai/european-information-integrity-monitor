@@ -1,0 +1,180 @@
+{
+  "scope": "Four bounded source-reviewed corrections; not a full historical audit",
+  "items": [
+    {
+      "id": "16af5f2ae8c379504a6e",
+      "source_url": "https://english.www.gov.cn/news/202612/02/content_WS6b101663c6d00ca5f9a0ebba.html",
+      "source_text_sha256": "84e516271b231f4e37ab043b845be46b16d5affda46117763a9bb5d70bdb217a",
+      "source_text_chars": 785,
+      "fields": [
+        "english_summary",
+        "ticker_message"
+      ],
+      "before": {
+        "ticker_message": "China announces ambassador appointments to nine countries.",
+        "english_summary": "China’s NPC Standing Committee decided to appoint eight ambassadors: Xu Wei to Afghanistan, Liu Jun to Bahrain, Sun Wei to Djibouti, Liu Wei to Madagascar, Xiao Yewen to Gambia, Yao Wen to Malaysia, Li Qinfeng to Croatia and Hu Bin to Finland, replacing their predecessors."
+      },
+      "after": {
+        "ticker_message": "China announces ambassador appointments to eight countries.",
+        "english_summary": "President Xi Jinping appointed eight ambassadors following a decision by China’s NPC Standing Committee: to Afghanistan, Bahrain, Djibouti, Madagascar, Gambia, Malaysia, Croatia and Finland."
+      },
+      "resolved_error": null,
+      "full_original_reviewed": true,
+      "accepted_translation_reviewed": true,
+      "human_approval_implied": false
+    },
+    {
+      "id": "148074948eca196b142f",
+      "source_url": "https://diplomatie.belgium.be/nl/nieuws/toespraak-van-minister-prevot-tijdens-het-bbnj-slotevent",
+      "source_text_sha256": "ad95d340597918acf546979314477944f72beab7d545b4e50867f34ce512da5b",
+      "source_text_chars": 4866,
+      "fields": [
+        "english_summary",
+        "evidence_quote",
+        "relevance",
+        "roles",
+        "short_rationale",
+        "ticker_message",
+        "topics",
+        "viewpoints"
+      ],
+      "before": {
+        "relevance": null,
+        "topics": null,
+        "roles": null,
+        "english_summary": "Belgium’s foreign minister invited support for Belgium and Chile’s joint bid to host the BBNJ Agreement Secretariat, proposing a single body drawing on both countries’ expertise and serving all Parties; both support protecting 30% of the ocean by 2030.",
+        "ticker_message": null,
+        "short_rationale": null,
+        "evidence_quote": null,
+        "viewpoints": null
+      },
+      "after": {
+        "relevance": "related",
+        "topics": [
+          "climate_environment",
+          "diplomacy_alliances"
+        ],
+        "roles": [],
+        "english_summary": "Belgium and Chile seek support for their joint bid to host the BBNJ Secretariat. Prévot linked the proposal to protecting at least 30% of the ocean by 2030, citing its role in regulating climate and feeding billions.",
+        "ticker_message": "Belgium and Chile propose a joint BBNJ Secretariat to support ocean protection.",
+        "short_rationale": "The speech links a specific joint Secretariat proposal and BBNJ cooperation to protecting at least 30% of the ocean by 2030. It explicitly identifies collective dependence on the ocean for climate regulation, food and livelihoods and says no country can protect these waters alone. This supports climate_environment and diplomacy_alliances under the existing essential-resource and collective-protection threshold. The bid remains a proposal, not an awarded host mandate; there is no AI proposition.",
+        "evidence_quote": "The ocean connects our continents, regulates our climate, feeds billions of people and sustains entire economies.",
+        "viewpoints": [
+          {
+            "speaker": "Foreign Minister Maxime Prévot",
+            "summary": "Prévot invited support for Belgium and Chile’s joint BBNJ Secretariat bid, linking it to ocean protection and multilateral cooperation.",
+            "target": "BBNJ parties and the joint Belgium–Chile Secretariat bid",
+            "speaker_sentiment": "positive",
+            "evidence_quote": "On behalf of Belgium and alongside our Chilean friends, I warmly invite you to support our joint candidature."
+          }
+        ]
+      },
+      "resolved_error": "topic_review_invalid_rationale_or_ticker",
+      "full_original_reviewed": true,
+      "accepted_translation_reviewed": true,
+      "human_approval_implied": false
+    },
+    {
+      "id": "14eba3b00aa4ccf7b120",
+      "source_url": "https://www.bundeskanzleramt.gv.at/bundeskanzleramt/nachrichten-der-bundesregierung/2026/11/kipppunkt-proell-legt-oesterreichische-agenda-fuer-kuenstliche-intelligenz-vor.html",
+      "source_text_sha256": "242f0eacc063d46161ecfcb05436a08a148a243c47a6aafd4566399cb415a785",
+      "source_text_chars": 12749,
+      "fields": [
+        "english_summary",
+        "evidence_quote",
+        "relevance",
+        "roles",
+        "short_rationale",
+        "ticker_message",
+        "topics",
+        "viewpoints"
+      ],
+      "before": {
+        "relevance": null,
+        "topics": null,
+        "roles": null,
+        "english_summary": null,
+        "ticker_message": null,
+        "short_rationale": null,
+        "evidence_quote": null,
+        "viewpoints": null
+      },
+      "after": {
+        "relevance": "related",
+        "topics": [
+          "artificial_intelligence",
+          "technology_supply_chains",
+          "information_influence",
+          "sovereignty_borders",
+          "diplomacy_alliances"
+        ],
+        "roles": [],
+        "english_summary": "Austria’s proposed AI agenda calls for shared European computing capacity, European control of TikTok, a UN-linked AI centre in Vienna and human responsibility for consequential AI decisions. Public consultation will inform a coordinated strategy targeted for the first half of 2027.",
+        "ticker_message": "Austria proposes shared European AI computing, international risk cooperation and safeguards for human control.",
+        "short_rationale": "Specific proposals address control of strategic computing resources and dependence on infrastructure and platforms, influence over information and the digital public sphere, and international coordination on AI risks. The proposed Vienna centre and human-responsibility safeguards substantiate the AI connection. These support artificial_intelligence, technology_supply_chains, information_influence, sovereignty_borders and diplomacy_alliances. They are proposals and a consultation programme, not an implemented EU community, a completed TikTok acquisition or an established UN centre. Routine education, green data-centre efficiency and passing health examples do not independently establish additional security topics.",
+        "evidence_quote": "Die Entwicklung der KI schreitet schneller voran als unsere Fähigkeit, sie zu kontrollieren. Kein einzelner Staat und kein einzelnes Unternehmen kann diese Risiken allein bewältigen.",
+        "viewpoints": [
+          {
+            "speaker": "State Secretary Alexander Pröll",
+            "summary": "Pröll proposed shared European AI computing resources, greater European control over platforms, international risk research and human accountability for consequential AI decisions.",
+            "target": "Austria’s AI agenda and European and international partners",
+            "speaker_sentiment": "positive",
+            "evidence_quote": "Wir passen den Menschen nicht an die Maschine an. Wir stellen die Maschine in den Dienst des Menschen. Der Mensch bleibt der Zweck. Die KI bleibt das Mittel."
+          }
+        ]
+      },
+      "resolved_error": "topic_review_invalid_rationale_or_ticker",
+      "full_original_reviewed": true,
+      "accepted_translation_reviewed": true,
+      "human_approval_implied": false
+    },
+    {
+      "id": "159b8477adbba6082c04",
+      "source_url": "https://english.www.gov.cn/news/202612/02/content_WS6b0f73eac6d00ca5f9a0eb35.html",
+      "source_text_sha256": "15687b396129019808b5da165ea5548b8afda77101d760da218e38497a1a3e2e",
+      "source_text_chars": 1874,
+      "fields": [
+        "english_summary",
+        "evidence_quote",
+        "relevance",
+        "roles",
+        "short_rationale",
+        "ticker_message",
+        "topics",
+        "viewpoints"
+      ],
+      "before": {
+        "relevance": null,
+        "topics": null,
+        "roles": null,
+        "english_summary": null,
+        "ticker_message": null,
+        "short_rationale": null,
+        "evidence_quote": null,
+        "viewpoints": null
+      },
+      "after": {
+        "relevance": "not_related",
+        "topics": [],
+        "roles": [],
+        "english_summary": "China’s fourth agricultural census will use AI, drones and satellite remote sensing. Registration starts on 1 January 2027, covering farming households and agricultural businesses; the results will support agricultural and rural policy.",
+        "ticker_message": "China’s fourth agricultural census will use AI, drones and satellites; registration starts on 1 January 2027.",
+        "short_rationale": "The source describes routine census preparation and statistical support for agricultural and rural modernisation. AI is genuinely one of the census methods, so the copy preserves that fact, but the article states no concrete security risk, protective AI policy, essential-system vulnerability or resilience intervention. Background grain and population figures alone do not turn routine statistical administration into a qualifying food-security or AI-security proposition. No security topic is assigned under the existing threshold.",
+        "evidence_quote": "The census aims to provide a comprehensive and accurate picture of China's agriculture, rural areas and farmers, and offer statistical support for policy formulation and efforts to accelerate agricultural and rural modernization.",
+        "viewpoints": [
+          {
+            "speaker": "Census authorities, as reported by Xinhua",
+            "summary": "The authorities described the census scope, AI and remote-sensing methods, registration timetable and statistical-policy purpose.",
+            "target": "The fourth national agricultural census",
+            "speaker_sentiment": "neutral",
+            "evidence_quote": "It will also make use of modern technologies including satellite remote sensing, drones and artificial intelligence."
+          }
+        ]
+      },
+      "resolved_error": "topic_review_invalid_rationale_or_ticker",
+      "full_original_reviewed": true,
+      "accepted_translation_reviewed": true,
+      "human_approval_implied": false
+    }
+  ]
+}

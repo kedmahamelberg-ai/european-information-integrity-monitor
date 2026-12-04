@@ -1,0 +1,76 @@
+"""Source-bound copy checks; words and numbers never assign topic labels."""
+import re
+
+COPY_FACT_GUIDANCE = (
+    "Before returning copy, check each number against its exact source proposition: "
+    "actor, action, unit, programme, place and time period. Count a complete enumeration "
+    "instead of guessing its length. Keep summary and ticker counts consistent. "
+    "A number appearing elsewhere in the source is not evidence for another claim. "
+    "Preserve totals versus components and proposals versus completed actions; name the "
+    "actual appointing or approving authority, not merely the body authorising it. "
+    "Do not invent completion, signed agreements, or irrelevant claims about their absence. "
+    "Translate every supplied passage, including its ending. Never insert an invented "
+    "source-ending, truncation or omitted-text notice. A literal source quotation may "
+    "contain such words, but do not add them yourself. For short tickers, omit a nonessential "
+    "number rather than invent or change it to meet the word limit. "
+    "When auditing, first read the saved sentence with its full grammatical scope. "
+    "Do not allege programme-count conflation where the sentence already separates them. "
+    "A correctly stated aggregate such as 46 plus 3 equals 49 is not an error. "
+    "Omitting a secondary detail from a short summary is not itself a false claim."
+)
+
+_WORDS = dict(zip(('one','two','three','four','five','six','seven','eight','nine','ten',
+                  'eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen',
+                  'eighteen','nineteen','twenty'), range(1,21)))
+_NUMBER = r'(?:\d+|' + '|'.join(_WORDS) + r')'
+_APPOINTMENT = re.compile(
+    r'\b([A-Z][\w\-]+(?:\s+[A-Z][\w\-]+){0,4})\s+was appointed\s+(?:as\s+)?ambassador to\s+'
+    r'([^.,;\n]+?)(?=,|\.|;|\n|$)')
+_COUNTRIES = re.compile(r'\b(?:appointments?|ambassadors?)\s+to\s+('+_NUMBER+r')\s+countries\b',re.I)
+_PEOPLE = re.compile(r'\b(?:appoints?|appointed|appointing)\s+('+_NUMBER+r')\s+(?:new\s+)?ambassadors?\b',re.I)
+_TRUNCATION = re.compile(
+    r'\[\s*(?:the\s+)?(?:source\s+text\s+ends\s+here|translation\s+(?:is\s+)?truncated|'
+    r'(?:remaining|rest\s+of\s+the)\s+text\s+omitted)\s*[.!]?\s*\]',re.I)
+
+
+def enumeration_facts(source):
+    """Only a publisher's explicitly complete appointment list is countable.
+
+    A generic mention, historical total or partial example list is insufficient.
+    Keep people and distinct destination counts separate.
+    """
+    if not re.search(r'\bappointed the following ambassadors\b',source,re.I):
+        return None
+    rows = list(_APPOINTMENT.finditer(source))
+    if len(rows) < 2:
+        return None
+    return {'ambassadors':len({m[1].casefold() for m in rows}),
+            'countries':len({m[2].strip().casefold() for m in rows}),
+            'evidence':' '.join(m[0] for m in rows)}
+
+
+def copy_fact_issues(source, fields):
+    facts = enumeration_facts(source)
+    if facts is None:
+        return []
+    issues = []
+    for field, value in fields.items():
+        if not isinstance(value,str):
+            continue
+        for pattern,unit in ((_COUNTRIES,'countries'),(_PEOPLE,'ambassadors')):
+            for match in pattern.finditer(value):
+                word=match[1].lower()
+                count=int(word) if word.isdigit() else _WORDS[word]
+                if count != facts[unit]:
+                    issues.append({'field':field,'kind':'editorial',
+                        'evidence':facts['evidence'],
+                        'explanation':f'Complete official list gives {facts[unit]} {unit}; saved copy says {count}.'})
+    return issues
+
+
+def invented_translation_notice(source, translated):
+    """Reject fabricated omission markers without rejecting quoted originals."""
+    for match in _TRUNCATION.finditer(translated or ''):
+        if match[0].casefold() not in source.casefold():
+            return True
+    return False

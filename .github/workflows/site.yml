@@ -123,6 +123,9 @@ jobs:
               'tests/test_confirmed_government_fixes.py',
               'tests/test_government_pages_recovery.py',
               'data/government-source-repairs-2026-12-04.json',
+              'scripts/government_copy_contract.py',
+              'tests/test_government_copy_contract.py',
+              'data/government-source-guardrail-repairs-2026-12-04.json',
           }
           try:
               changed = set(subprocess.check_output(

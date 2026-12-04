@@ -5980,5 +5980,146 @@
     "publication_precision": "day",
     "short_rationale": "The revised national roadmap explicitly links planned AI deployment, an AI Factory and cybersecurity capacity to technological sovereignty and economic resilience. These are concrete national AI-policy and cyber-capacity measures submitted for Commission review; implementation and outcomes are not established. General digital skills and sectoral health and justice initiatives do not independently establish further security labels.",
     "source_evidence_fingerprint_after": "9d2457c41c194e8c8cfa2acc79b2e7ba3876375c4de8c4f89bb608f9da52b305"
+  },
+  {
+    "id": "16af5f2ae8c379504a6e",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://english.www.gov.cn/news/202612/02/content_WS6b101663c6d00ca5f9a0ebba.html",
+    "reviewed_at": "2026-12-04T13:06:19.031415+00:00",
+    "source_evidence_fingerprint": "01c6bcbddaa17cf44376446d9cdac469bf75aee86160131616f1db059fe34258",
+    "reviewed_source_sha256": "84e516271b231f4e37ab043b845be46b16d5affda46117763a9bb5d70bdb217a",
+    "source_text_sha256": "84e516271b231f4e37ab043b845be46b16d5affda46117763a9bb5d70bdb217a",
+    "ticker_message": "China announces ambassador appointments to eight countries.",
+    "english_summary": "President Xi Jinping appointed eight ambassadors following a decision by China’s NPC Standing Committee: to Afghanistan, Bahrain, Djibouti, Madagascar, Gambia, Malaysia, Croatia and Finland.",
+    "source_evidence_fingerprint_after": "01c6bcbddaa17cf44376446d9cdac469bf75aee86160131616f1db059fe34258"
+  },
+  {
+    "id": "148074948eca196b142f",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://diplomatie.belgium.be/nl/nieuws/toespraak-van-minister-prevot-tijdens-het-bbnj-slotevent",
+    "reviewed_at": "2026-12-04T13:06:19.032223+00:00",
+    "source_evidence_fingerprint": "b51b5e19d68e2c2707009253956dd10ddb223c02466f754ebffc00545c850cca",
+    "reviewed_source_sha256": "ad95d340597918acf546979314477944f72beab7d545b4e50867f34ce512da5b",
+    "source_text_sha256": "ad95d340597918acf546979314477944f72beab7d545b4e50867f34ce512da5b",
+    "resolves_classification_error": "topic_review_invalid_rationale_or_ticker",
+    "source_text_chars": 4866,
+    "translated_text_chars": 4886,
+    "translation_complete": true,
+    "evidence_status": "reported",
+    "viewpoint_structure": "single_viewpoint",
+    "confidence": 0.96,
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4",
+    "relevance": "related",
+    "topics": [
+      "climate_environment",
+      "diplomacy_alliances"
+    ],
+    "roles": [],
+    "english_summary": "Belgium and Chile seek support for their joint bid to host the BBNJ Secretariat. Prévot linked the proposal to protecting at least 30% of the ocean by 2030, citing its role in regulating climate and feeding billions.",
+    "ticker_message": "Belgium and Chile propose a joint BBNJ Secretariat to support ocean protection.",
+    "short_rationale": "The speech links a specific joint Secretariat proposal and BBNJ cooperation to protecting at least 30% of the ocean by 2030. It explicitly identifies collective dependence on the ocean for climate regulation, food and livelihoods and says no country can protect these waters alone. This supports climate_environment and diplomacy_alliances under the existing essential-resource and collective-protection threshold. The bid remains a proposal, not an awarded host mandate; there is no AI proposition.",
+    "evidence_quote": "The ocean connects our continents, regulates our climate, feeds billions of people and sustains entire economies.",
+    "viewpoints": [
+      {
+        "speaker": "Foreign Minister Maxime Prévot",
+        "summary": "Prévot invited support for Belgium and Chile’s joint BBNJ Secretariat bid, linking it to ocean protection and multilateral cooperation.",
+        "target": "BBNJ parties and the joint Belgium–Chile Secretariat bid",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "On behalf of Belgium and alongside our Chilean friends, I warmly invite you to support our joint candidature."
+      }
+    ],
+    "source_evidence_fingerprint_after": "ca87d91f1c8d9db90a4b99a381655b4a81af95cd4a3d4c92599978e6310f73e9"
+  },
+  {
+    "id": "14eba3b00aa4ccf7b120",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.bundeskanzleramt.gv.at/bundeskanzleramt/nachrichten-der-bundesregierung/2026/11/kipppunkt-proell-legt-oesterreichische-agenda-fuer-kuenstliche-intelligenz-vor.html",
+    "reviewed_at": "2026-12-04T13:06:19.032768+00:00",
+    "source_evidence_fingerprint": "d4ee1110324fe2138eee319cf15da51562186a1b3b8d97340dbbf8d78071b632",
+    "reviewed_source_sha256": "242f0eacc063d46161ecfcb05436a08a148a243c47a6aafd4566399cb415a785",
+    "source_text_sha256": "242f0eacc063d46161ecfcb05436a08a148a243c47a6aafd4566399cb415a785",
+    "resolves_classification_error": "topic_review_invalid_rationale_or_ticker",
+    "source_text_chars": 12749,
+    "translated_text_chars": 12067,
+    "translation_complete": true,
+    "evidence_status": "reported",
+    "viewpoint_structure": "single_viewpoint",
+    "confidence": 0.96,
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4",
+    "translation_repair": {
+      "source_text_sha256": "242f0eacc063d46161ecfcb05436a08a148a243c47a6aafd4566399cb415a785",
+      "input_sha256": "e38ff9bc27ba21cd1273bb82236d7bad4156f7e6a359cb4c74a3bcd84e651d20",
+      "output_sha256": "43a0a396b9a6d0e790ab61ef7342bba941849c556d28d1b2fce78176fdaddc5a",
+      "replacements": [
+        {
+          "before": "and identifying risks in time to… [The source text ends here.]\nto build recognition and trust between states.",
+          "after": "and identifying risks in good time and building trust between states."
+        },
+        {
+          "before": "The human being remains the end. AI…\n“The measure remains in place.” State Secretary Alexander Pröll",
+          "after": "The human being remains the end. AI remains the means.”\n\nState Secretary Alexander Pröll"
+        }
+      ]
+    },
+    "relevance": "related",
+    "topics": [
+      "artificial_intelligence",
+      "technology_supply_chains",
+      "information_influence",
+      "sovereignty_borders",
+      "diplomacy_alliances"
+    ],
+    "roles": [],
+    "english_summary": "Austria’s proposed AI agenda calls for shared European computing capacity, European control of TikTok, a UN-linked AI centre in Vienna and human responsibility for consequential AI decisions. Public consultation will inform a coordinated strategy targeted for the first half of 2027.",
+    "ticker_message": "Austria proposes shared European AI computing, international risk cooperation and safeguards for human control.",
+    "short_rationale": "Specific proposals address control of strategic computing resources and dependence on infrastructure and platforms, influence over information and the digital public sphere, and international coordination on AI risks. The proposed Vienna centre and human-responsibility safeguards substantiate the AI connection. These support artificial_intelligence, technology_supply_chains, information_influence, sovereignty_borders and diplomacy_alliances. They are proposals and a consultation programme, not an implemented EU community, a completed TikTok acquisition or an established UN centre. Routine education, green data-centre efficiency and passing health examples do not independently establish additional security topics.",
+    "evidence_quote": "Die Entwicklung der KI schreitet schneller voran als unsere Fähigkeit, sie zu kontrollieren. Kein einzelner Staat und kein einzelnes Unternehmen kann diese Risiken allein bewältigen.",
+    "viewpoints": [
+      {
+        "speaker": "State Secretary Alexander Pröll",
+        "summary": "Pröll proposed shared European AI computing resources, greater European control over platforms, international risk research and human accountability for consequential AI decisions.",
+        "target": "Austria’s AI agenda and European and international partners",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Wir passen den Menschen nicht an die Maschine an. Wir stellen die Maschine in den Dienst des Menschen. Der Mensch bleibt der Zweck. Die KI bleibt das Mittel."
+      }
+    ],
+    "source_evidence_fingerprint_after": "37e1d701ca46ae91fd2d5bc7d7fa587450db816b23e15a78133ba46b8be1ecb1"
+  },
+  {
+    "id": "159b8477adbba6082c04",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://english.www.gov.cn/news/202612/02/content_WS6b0f73eac6d00ca5f9a0eb35.html",
+    "reviewed_at": "2026-12-04T13:06:19.033092+00:00",
+    "source_evidence_fingerprint": "b46fe55fb5b06f24f44bdbb13778b1cac5e9a3d9443476ee0c1cefa86a8c9bb0",
+    "reviewed_source_sha256": "15687b396129019808b5da165ea5548b8afda77101d760da218e38497a1a3e2e",
+    "source_text_sha256": "15687b396129019808b5da165ea5548b8afda77101d760da218e38497a1a3e2e",
+    "resolves_classification_error": "topic_review_invalid_rationale_or_ticker",
+    "source_text_chars": 1874,
+    "translated_text_chars": 1874,
+    "translation_complete": true,
+    "evidence_status": "reported",
+    "viewpoint_structure": "single_viewpoint",
+    "confidence": 0.96,
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4",
+    "relevance": "not_related",
+    "topics": [],
+    "roles": [],
+    "english_summary": "China’s fourth agricultural census will use AI, drones and satellite remote sensing. Registration starts on 1 January 2027, covering farming households and agricultural businesses; the results will support agricultural and rural policy.",
+    "ticker_message": "China’s fourth agricultural census will use AI, drones and satellites; registration starts on 1 January 2027.",
+    "short_rationale": "The source describes routine census preparation and statistical support for agricultural and rural modernisation. AI is genuinely one of the census methods, so the copy preserves that fact, but the article states no concrete security risk, protective AI policy, essential-system vulnerability or resilience intervention. Background grain and population figures alone do not turn routine statistical administration into a qualifying food-security or AI-security proposition. No security topic is assigned under the existing threshold.",
+    "evidence_quote": "The census aims to provide a comprehensive and accurate picture of China's agriculture, rural areas and farmers, and offer statistical support for policy formulation and efforts to accelerate agricultural and rural modernization.",
+    "viewpoints": [
+      {
+        "speaker": "Census authorities, as reported by Xinhua",
+        "summary": "The authorities described the census scope, AI and remote-sensing methods, registration timetable and statistical-policy purpose.",
+        "target": "The fourth national agricultural census",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "It will also make use of modern technologies including satellite remote sensing, drones and artificial intelligence."
+      }
+    ],
+    "source_evidence_fingerprint_after": "031ad89f6c3b55365ddedb4c836102259cc5a6241e501dbe15856706b628bddb"
   }
 ]
