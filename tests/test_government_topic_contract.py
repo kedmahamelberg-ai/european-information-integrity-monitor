@@ -93,6 +93,74 @@ class TopicContractTests(unittest.TestCase):
                 collector.ask_openai(self.source)
         self.assertEqual(request.call_count,1)
 
+    def test_late_fish_stock_protection_survives_extraction_and_full_source_review(self):
+        # A long sector release must not hide a later independently qualifying topic.
+        food = "Our goal is agricultural self-sufficiency."
+        late = "Conservation measures respond to Adriatic fish stocks depleted by overfishing."
+        filler = "The minister discussed routine sector production and funding. " * 130
+        page = ('<div class="article-intro">' + food + '</div>'
+                '<div class="article-content"><p>' + filler + '</p><p>' + late + '</p></div>')
+        item = dict(country_code="HR", url="https://vlada.gov.hr/example/47706")
+        with patch.object(collector, "fetch", return_value=(item["url"], page.encode())):
+            source = collector.article_text(item)
+        self.assertGreater(source.index(late), 6000)
+        self.assertTrue(source.endswith(late))
+        passages = collector.topic_source_passages(source)
+        anchor = next(key for key, text in passages.items() if text == late)
+        decisions = self.topic_review_answer({"food_security": "p1", "climate_environment": anchor})
+        classification = self.classification_answer()
+        classification.update({key: decisions[key] for key in ("source_sufficient", "topic_checks")},
+                              short_rationale="Food self-sufficiency and protection of depleted wild fish stocks.")
+        review = dict(decisions, short_rationale=classification["short_rationale"],
+                      ticker_message="Croatia supports food self-sufficiency and protection of depleted Adriatic fish stocks.")
+        confirmation = self.topic_confirmation(review, ["food_security", "climate_environment"])
+        with patch.dict(os.environ, OPENAI_API_KEY="test"), self.call_classifier(
+                classification, review, confirmation) as request:
+            classified = collector.ask_openai(source)
+            result = collector.review_topic_coverage(source, {"topics": ["food_security"]})
+        self.assertEqual(classified["topics"], ["food_security", "climate_environment"])
+        self.assertEqual(result["topics"], classified["topics"])
+        for call in request.call_args_list[:2]:
+            payload = json.loads(call.args[0].data)
+            supplied = json.loads(payload["input"][1]["content"])["source_passages"]
+            self.assertEqual(" ".join(supplied.values()), source)
+            self.assertEqual(supplied[anchor], late)
+        payload = json.loads(request.call_args_list[-1].args[0].data)
+        self.assertEqual(json.loads(payload["input"][1]["content"])["full_official_source"], source)
+
+    def test_natural_environment_topic_rejection_is_held_without_a_model_replay(self):
+        labels = self.classification_answer()
+        for decision in labels["topic_checks"]:
+            decision["passage_id"] = "p1" if decision["topic"] == "climate_environment" else ""
+        labels["short_rationale"] = "Climate and environment is not supported."
+        with patch.dict(os.environ, OPENAI_API_KEY="test"), self.call_classifier(labels) as request:
+            with self.assertRaisesRegex(collector.TopicCoverageError, "rationale_contradicts_topic"):
+                collector.ask_openai("Conservation measures protect fish stocks from overfishing.")
+        self.assertEqual(request.call_count, 1)
+
+    def test_source_confirmed_fish_correction_is_bounded_and_preserves_signed_reviews(self):
+        corrections = json.loads((Path(__file__).resolve().parents[1] /
+                                 "data/government_corrections.json").read_text())
+        correction = next(c for c in corrections if c["id"] == "1ae6945a573a31bc47e8")
+        item = dict(id=correction["id"], human_reviewed=True, topics=["food_security"])
+        before = copy.deepcopy(item)
+        self.assertEqual(apply_confirmed_corrections([item], [correction]), ([], [item["id"]]))
+        self.assertEqual(item, before)
+        item = dict(id=correction["id"], source_text_sha256="changed-source", topics=["food_security"])
+        self.assertEqual(apply_confirmed_corrections([item], [correction]), ([], [item["id"]]))
+        item = dict(id=correction["id"], source_text_sha256=correction["reviewed_source_sha256"],
+                    url=correction["source_url"], title="Saved title", published_at="saved-date",
+                    source_text_chars=9439, translated_text_chars=9881, topics=["food_security"])
+        # The exact source evidence binding must also match before a correction is applied.
+        from government_reviews import source_evidence_fingerprint
+        bound = dict(correction, source_evidence_fingerprint=source_evidence_fingerprint(item))
+        self.assertEqual(apply_confirmed_corrections([item], [bound]), ([item["id"]], []))
+        self.assertEqual(item["topics"], ["food_security", "climate_environment"])
+        self.assertEqual(item["published_at"], "saved-date")
+        self.assertEqual(item["classification_status"], "provisional")
+        self.assertFalse(item["human_reviewed"])
+        self.assertNotIn("artificial_intelligence", item["topics"])
+
     def call_classifier(self, *answers):
         responses = [io.BytesIO(json.dumps({"status": "completed", "output_text": json.dumps(answer)}).encode())
                      for answer in answers]
