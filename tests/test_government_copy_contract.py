@@ -47,6 +47,14 @@ class CopyContractTests(unittest.TestCase):
         self.assertEqual(copy_fact_issues(source,{'summary':'The president appointed two ambassadors.'}),[])
         self.assertTrue(copy_fact_issues(source,{'ticker_message':'Ambassador appointments to two countries.'}))
 
+    def test_dual_accreditation_does_not_confuse_people_and_countries(self):
+        source=SOURCE.replace('Bahrain','Italy and San Marino')
+        self.assertEqual(enumeration_facts(source)['ambassadors'],2)
+        self.assertIsNone(enumeration_facts(source)['countries'])
+        self.assertEqual(copy_fact_issues(source,{'summary':'The president appointed two ambassadors.',
+                                                'ticker_message':'Ambassador appointments to three countries.'}),[])
+        self.assertTrue(copy_fact_issues(source,{'summary':'The president appointed three ambassadors.'}))
+
     def test_fabricated_truncation_marker_is_not_a_completed_translation(self):
         marker='[The source text ends here.]'
         self.assertTrue(invented_translation_notice('The complete source has more paragraphs.',marker+' More invented text.'))
