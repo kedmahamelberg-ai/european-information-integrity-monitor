@@ -1,5 +1,5 @@
 {
-  "scope": "Five bounded source-reviewed corrections; not a full historical audit",
+  "scope": "Source-reviewed bounded corrections and collector guardrails; not a full historical audit",
   "items": [
     {
       "id": "16af5f2ae8c379504a6e",
@@ -211,6 +211,38 @@
       "full_original_reviewed": true,
       "accepted_translation_reviewed": false,
       "stage_limitation": "Original extraction includes the decisive passage; accepted English translation is not retained, so translation versus classification loss is unproved.",
+      "human_approval_implied": false
+    },
+    {
+      "id": "2165a16aefd454d06a62",
+      "source_url": "https://www.canada.ca/en/department-finance/news/2026/11/minister-champagne-signs-the-articles-of-agreement-to-establish-the-dsrb-and-strengthens-economic-ties-with-europe.html",
+      "source_text_sha256": "852f2ae8d3a19011967df71a752c09826b686e35d2557f37834d763e404a49f8",
+      "source_text_chars": 5688,
+      "fields": [
+        "topics",
+        "short_rationale"
+      ],
+      "before": {
+        "topics": [
+          "military_defence",
+          "diplomacy_alliances",
+          "economic_financial_security"
+        ],
+        "short_rationale": "The source describes Canada leading a new multilateral financial institution to mobilize long-term public and private capital for defence and security, lower financing costs, and address financing gaps. The supply-chain reference is not specific enough to establish a technology or supply-chain security measure, and the Bank’s general resilience mandate does not establish a concrete civil-protection action."
+      },
+      "after": {
+        "topics": [
+          "military_defence",
+          "diplomacy_alliances",
+          "economic_financial_security",
+          "technology_supply_chains"
+        ],
+        "short_rationale": "The signed founding articles and transition memorandum establish a concrete financing initiative for defence production and the supply chains participating states rely on. Its stated collective-security purpose, international cooperation and defence-financing role support military_defence, diplomacy_alliances, economic_financial_security and technology_supply_chains. The bank is being established; authorised capital is not a claim that funds have already been disbursed."
+      },
+      "source_evidence": "defence industries and supply chains we rely on",
+      "full_original_reviewed": true,
+      "original_language": "en",
+      "english_original_used_verbatim": true,
       "human_approval_implied": false
     }
   ],

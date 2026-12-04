@@ -20,7 +20,11 @@ SECURITY_RELEVANCE_GUIDANCE = (
     "dependence or supply-chain security, including food-supply-chain resilience. Routine adoption, "
     "general technology-sector growth, innovation and AI sovereignty alone do not establish "
     "technology_supply_chains. Require a specific dependency, vulnerability or supply-chain measure. "
-    "Apply the same "
+    "A specific financing institution that addresses defence-production financing gaps and "
+    "strengthens supply chains explicitly relied on for collective security can support "
+    "technology_supply_chains. It need not name a separate technology or have disbursed funds "
+    "already. A generic bank, sector investment or resilience slogan without that source-supported "
+    "supply-chain protection connection does not qualify. Apply the same "
     "threshold to every topic, including other_security."
 )
 AI_COPY_GUIDANCE = (
@@ -103,6 +107,7 @@ def topic_rationale_conflicts(rationale, selected):
         'health_biosecurity': r'(?:health[ _]biosecurity|public health|biosecurity)',
         'civil_protection': r'civil[ _]protection',
         'climate_environment': r'(?:climate[ _]environment|climate and environment)',
+        'technology_supply_chains': r'(?:technology[ _]supply[ _]chains|technology and supply chains)',
     }
     denial = (r'(?:not\s+(?:selected|assigned|included|supported|justified|warranted)|'
               r'excluded|omitted|unsupported|does not qualify|do not qualify|'
