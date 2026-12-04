@@ -238,3 +238,16 @@ test('tab changes send one safe virtual page view with the preceding page', () =
  assert.equal(views().at(-1)[2].page_location,'https://monitor.hamelberg-ai.com/');
  assert.equal(p.ctx.dataLayer.find(x=>x[0]==='config')[2].send_page_view,false);
 });
+
+
+test('accepting analytics records the current page once after consent', () => {
+  const p = page();
+  const views = () => p.ctx.dataLayer.filter(x => x[0] === 'event' && x[1] === 'page_view').length;
+  assert.equal(views(), 1);
+  p.ctx.MonitorAnalytics.setConsent('granted');
+  assert.equal(views(), 2);
+  p.ctx.MonitorAnalytics.setConsent('granted');
+  assert.equal(views(), 2);
+  p.ctx.MonitorAnalytics.setConsent('denied');
+  assert.equal(views(), 2);
+});
