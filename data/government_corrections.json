@@ -6380,5 +6380,24 @@
       ]
     },
     "source_evidence_fingerprint_after": "b19fcc286c63b57ed808cd1dd94da11caa0988b60c2ceeb67d143975fc2b0804"
+  },
+  {
+    "id": "2165a16aefd454d06a62",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/department-finance/news/2026/11/minister-champagne-signs-the-articles-of-agreement-to-establish-the-dsrb-and-strengthens-economic-ties-with-europe.html",
+    "reviewed_at": "2026-12-04T16:46:13.248348+00:00",
+    "source_evidence_fingerprint": "a3ad0cc72915eba75222da1553f53826de071e29365442d3276b682c8dbd7879",
+    "reviewed_source_sha256": "852f2ae8d3a19011967df71a752c09826b686e35d2557f37834d763e404a49f8",
+    "source_text_sha256": "852f2ae8d3a19011967df71a752c09826b686e35d2557f37834d763e404a49f8",
+    "relevance": "related",
+    "topics": [
+      "military_defence",
+      "diplomacy_alliances",
+      "economic_financial_security",
+      "technology_supply_chains"
+    ],
+    "short_rationale": "The signed founding articles and transition memorandum establish a concrete financing initiative for defence production and the supply chains participating states rely on. Its stated collective-security purpose, international cooperation and defence-financing role support military_defence, diplomacy_alliances, economic_financial_security and technology_supply_chains. The bank is being established; authorised capital is not a claim that funds have already been disbursed.",
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4"
   }
 ]

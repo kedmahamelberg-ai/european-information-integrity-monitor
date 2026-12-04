@@ -200,6 +200,38 @@ class TopicContractTests(unittest.TestCase):
             supplied=json.loads(payload["input"][1]["content"])["source_passages"]
             self.assertEqual(" ".join(supplied.values()),source)
 
+    def test_dsrb_source_correction_retains_existing_topics_roles_and_native_day(self):
+        corrections=json.loads((Path(__file__).resolve().parents[1]/"data/government_corrections.json").read_text())
+        correction=next(c for c in corrections if c["id"]=="2165a16aefd454d06a62")
+        item=dict(id=correction["id"],url=correction["source_url"],
+            title="Minister Champagne signs the Articles of Agreement to establish the DSRB and strengthens economic ties with Europe",
+            published_at="2026-11-30T05:00:00+00:00",published_date="2026-11-30",
+            source_text_chars=5688,translated_text_chars=5688,
+            source_text_sha256=correction["reviewed_source_sha256"],
+            relevance="related",topics=["military_defence","diplomacy_alliances","economic_financial_security"],
+            roles=[dict(entity="Canada",entity_code="CAN",role="readiness")])
+        roles=copy.deepcopy(item["roles"])
+        changed_source=dict(item,source_text_sha256="changed-original")
+        self.assertEqual(apply_confirmed_corrections([changed_source],[correction]),([],[item["id"]]))
+        signed=dict(item,human_reviewed=True);before=copy.deepcopy(signed)
+        self.assertEqual(apply_confirmed_corrections([signed],[correction]),([],[item["id"]]))
+        self.assertEqual(signed,before)
+        self.assertEqual(apply_confirmed_corrections([item],[correction]),([item["id"]],[]))
+        self.assertEqual(item["topics"],["military_defence","diplomacy_alliances","economic_financial_security","technology_supply_chains"])
+        self.assertEqual(item["roles"],roles)
+        self.assertEqual(item["published_date"],"2026-11-30")
+        self.assertFalse(item["human_reviewed"])
+        self.assertEqual(item["classification_status"],"provisional")
+        self.assertNotIn("artificial_intelligence",item["topics"])
+
+    def test_public_supply_chain_topic_name_cannot_be_denied_while_selected(self):
+        from government_topic_contract import topic_rationale_conflicts
+        self.assertTrue(topic_rationale_conflicts(
+            "Technology and supply chains is not supported.",["technology_supply_chains"]))
+        self.assertFalse(topic_rationale_conflicts(
+            "Technology and supply chains is supported; civil_protection is not selected.",
+            ["technology_supply_chains"]))
+
     def call_classifier(self, *answers):
         responses = [io.BytesIO(json.dumps({"status": "completed", "output_text": json.dumps(answer)}).encode())
                      for answer in answers]
