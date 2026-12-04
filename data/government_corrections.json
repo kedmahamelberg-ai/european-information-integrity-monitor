@@ -6121,5 +6121,39 @@
       }
     ],
     "source_evidence_fingerprint_after": "031ad89f6c3b55365ddedb4c836102259cc5a6241e501dbe15856706b628bddb"
+  },
+  {
+    "id": "1ae6945a573a31bc47e8",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://vlada.gov.hr/mladi-poljoprivrednici-jedan-su-od-kljuceva-demografske-revitalizacije-drustva/47706",
+    "reviewed_at": "2026-12-04T14:43:26.959703+00:00",
+    "source_evidence_fingerprint": "12010bdc516f9bbd2bfe0780f389510c9b856936e7fee0b6a60197faf996e8e5",
+    "reviewed_source_sha256": "430db44abf6151cb652db0284d5390ce1d6f53a548ad2129a2f15a034825f4a4",
+    "source_text_sha256": "430db44abf6151cb652db0284d5390ce1d6f53a548ad2129a2f15a034825f4a4",
+    "source_text_chars": 9439,
+    "relevance": "related",
+    "topics": [
+      "food_security",
+      "climate_environment"
+    ],
+    "english_summary": "Plenković links support for young farmers to Croatia’s rural renewal and food self-sufficiency. He says conservation measures are helping Adriatic fish stocks recover after overfishing.",
+    "ticker_message": "Croatia promotes food self-sufficiency and measures to help Adriatic fish stocks recover after overfishing.",
+    "short_rationale": "Agricultural self-sufficiency is an explicit food-supply objective. Separately, Plenković describes depleted Adriatic fish stocks caused by overfishing, implemented conservation measures and ongoing natural recovery. That concrete ecological threat and protective response support climate_environment alongside food_security. Nearly €400 million covers fisheries policy overall, not just stock conservation; €100 million combines farmer aid for African swine fever and natural-disaster losses. Routine sector growth and subsidies alone do not establish another security topic.",
+    "evidence_quote": "Kazao je da smo zbog snažnije talijanske flote i prekomjernog izlova imali problem s rezervama mnogih ribljih vrsta u Jadranu. Napravljene su mjere za očuvanje bioresursa i traje jedno prirodno razdoblje oporavka.",
+    "evidence_status": "reported",
+    "confidence": 0.94,
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4",
+    "viewpoint_structure": "single_viewpoint",
+    "roles": [],
+    "viewpoints": [
+      {
+        "speaker": "Prime Minister Andrej Plenković",
+        "summary": "Plenković advocates agricultural self-sufficiency and support for young farmers, and reports conservation measures to help depleted Adriatic fish stocks recover.",
+        "target": "Croatian agriculture and Adriatic fish stocks",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Kazao je da smo zbog snažnije talijanske flote i prekomjernog izlova imali problem s rezervama mnogih ribljih vrsta u Jadranu. Napravljene su mjere za očuvanje bioresursa i traje jedno prirodno razdoblje oporavka."
+      }
+    ]
   }
 ]

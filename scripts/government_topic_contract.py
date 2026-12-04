@@ -60,7 +60,14 @@ TOPIC_GUIDANCE = (
     "economic benefit alone still does not establish a security narrative or topic. "
     "A ward expansion for routine demand does not establish a collective health threat simply "
     "because it treats emergencies. Habitat recovery that responds to a stated threat to a wild "
-    "population can support climate_environment. A restoration project can also support water "
+    "population can support climate_environment. This includes conserving depleted fish stocks "
+    "in response to stated overfishing: identify the ecological pressure and the conservation "
+    "response, even in a farming or fisheries release headed by production or funding. Routine "
+    "fishery subsidies, sector growth or a sustainability adjective alone do not qualify. Before "
+    "dismissing the remaining material as routine sector support, read every substantive section "
+    "for independently qualifying protection measures; a short summary is not the classification "
+    "source. Do not assign the whole fisheries budget to a specific conservation action unless "
+    "the source does so. A restoration project can also support water "
     "if it specifically improves water retention, infiltration or flood protection. In a cabinet "
     "roundup, assess separate substantive decisions, such as seismic reconstruction and a land-border "
     "treaty proposal, even when only one appears in the headline. "
@@ -95,6 +102,7 @@ def topic_rationale_conflicts(rationale, selected):
         'cyber': r'(?:cyber|cybersecurity|cyber[ -]security)',
         'health_biosecurity': r'(?:health[ _]biosecurity|public health|biosecurity)',
         'civil_protection': r'civil[ _]protection',
+        'climate_environment': r'(?:climate[ _]environment|climate and environment)',
     }
     denial = (r'(?:not\s+(?:selected|assigned|included|supported|justified|warranted)|'
               r'excluded|omitted|unsupported|does not qualify|do not qualify|'
