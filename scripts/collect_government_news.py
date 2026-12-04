@@ -2283,7 +2283,9 @@ def discover_switzerland(country,start,end):
             lead=re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",row.get("description") or ""))).strip()
             if lead and not body_text.startswith(lead): body_text=(lead+" "+body_text).strip()
             entries.append({"country":country["name"],"country_code":"CH","url":article_url,
-                            "title":row["title"].strip(),"published_at":published.isoformat(),"text":body_text})
+                            "title":row["title"].strip(),"published_at":published.isoformat(),"text":body_text,
+                            "source_extraction_version":"swiss-official-api-v2",
+                            "source_text_sha256":hashlib.sha256(body_text.encode()).hexdigest()})
         # The API can cap a requested limit=100 to 50. Advance by all rows
         # actually returned, before the release-category filter, never the request size.
         returned=len(payload["items"])
@@ -2935,6 +2937,12 @@ def article_text(item):
                     phrase not in text for phrase in source["required_phrases"]):
                 raise RuntimeError("Reviewed official PDF failed full-text identity checks")
             return text
+    if item["country_code"]=="CH" and item.get("text"):
+        cached=item["text"]
+        if (item.get("source_extraction_version")!="swiss-official-api-v2"
+                or hashlib.sha256(cached.encode()).hexdigest()!=item.get("source_text_sha256")):
+            raise RuntimeError("Swiss cached full source changed; source review required")
+        return cached
     if item["country_code"]=="CA":
         if not CANADA_ARTICLE.fullmatch(item["url"]): raise RuntimeError("Canada release URL is outside the official feed")
         cached=item.get("text", "")
@@ -3253,8 +3261,9 @@ class ModelOutputError(ModelProcessingError):
 class ModelRequestError(ModelProcessingError):
     """One source was rejected by the model API; retain it for later review."""
 
-    def __init__(self, code, *, stage=None):
+    def __init__(self, code, *, stage=None, diagnostics=None):
         self.stage = stage
+        self.diagnostics = diagnostics or {}
         super().__init__(code)
 
 
@@ -3278,6 +3287,23 @@ def source_contains_quotes(source, labels):
         if quote and normalize(quote) not in article:
             return False
     return True
+
+
+def materialize_classification_quotes(labels, passages):
+    """Resolve selected source IDs locally; never accept generated quotation prose."""
+    records=[("item",labels)]
+    records.extend((f"roles[{index}]",record) for index,record in enumerate(labels.get("roles",[])))
+    records.extend((f"viewpoints[{index}]",record) for index,record in enumerate(labels.get("viewpoints",[])))
+    for field,record in records:
+        anchor=record.get("evidence_quote")
+        if not isinstance(anchor,str) or (anchor not in passages and anchor!="") or (field!="item" and not anchor):
+            raise ModelOutputError("classification_quote_invalid_passage_id",diagnostics={
+                "stage":"classification","field":field,"requested_passage_id":anchor})
+        record["evidence_quote"]=passages.get(anchor,"")
+    # The leading accepted topic provides the main evidence passage.
+    if labels.get("topics"):
+        labels["evidence_quote"]=labels["topic_checks"][labels["topics"][0]]
+    return labels
 
 
 def final_response_json(result):
@@ -3375,7 +3401,9 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
         passage_id = {"type": "string"}
         # Constrain ordinary releases in the schema. Longer documents still
         # retain every passage and are checked against the exact IDs locally.
-        if len(passages) <= 300:
+        # Classification reuses this ID schema for topic, main, role and viewpoint
+        # evidence. Bound the total enum size while keeping every source passage.
+        if len(passages) <= (200 if classification else 300):
             passage_id["enum"] = ["", *passages]
         topic_decisions = {
             "source_sufficient": {"type": "boolean"},
@@ -3384,9 +3412,9 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
         }
     if classification:
         stage = "classification"
-        role=obj({"entity":string,"entity_code":{"type":"string","enum":sorted(ROLE_ENTITY_CODES)},"role":{"type":"string","enum":HYBRID["roles"]},"evidence_quote":string,"rationale":string})
-        viewpoint=obj({"speaker":string,"summary":string,"target":string,"speaker_sentiment":{"type":"string","enum":HYBRID["sentiment"]},"evidence_quote":string})
-        schema=obj({**topic_decisions,"evidence_status":{"type":"string","enum":HYBRID["evidence_status"]},"evidence_quote":string,"roles":{"type":"array","items":role},"viewpoint_structure":{"type":"string","enum":HYBRID["viewpoint_structure"]},"viewpoints":{"type":"array","items":viewpoint},"confidence":{"type":"number"},"short_rationale":string,"ticker_message":string})
+        role=obj({"entity":string,"entity_code":{"type":"string","enum":sorted(ROLE_ENTITY_CODES)},"role":{"type":"string","enum":HYBRID["roles"]},"evidence_quote":passage_id,"rationale":string})
+        viewpoint=obj({"speaker":string,"summary":string,"target":string,"speaker_sentiment":{"type":"string","enum":HYBRID["sentiment"]},"evidence_quote":passage_id})
+        schema=obj({**topic_decisions,"evidence_status":{"type":"string","enum":HYBRID["evidence_status"]},"evidence_quote":passage_id,"roles":{"type":"array","items":role},"viewpoint_structure":{"type":"string","enum":HYBRID["viewpoint_structure"]},"viewpoints":{"type":"array","items":viewpoint},"confidence":{"type":"number"},"short_rationale":string,"ticker_message":string})
     elif topic_review:
         stage = "topic_review"
         schema = obj({**topic_decisions,
@@ -3471,6 +3499,10 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                  "in that field. Set source_sufficient to false only when the source gives too little "
                  "information to decide relevance, and explain what is missing.")
     if classification:
+        task += (" For EVERY evidence_quote field, including actor roles and attributed viewpoints, "
+                 "return a supplied passage ID, never quotation prose. Code will insert that passage's "
+                 "exact source wording. Roles and viewpoints require a nonempty evidence passage; "
+                 "omit an unsupported role or viewpoint. The item evidence may be empty when no topic qualifies.")
         source_iso3=COUNTRY_ISO3.get(source_country_code, "")
         task += (" Role entity_code must be a valid ISO3 country code, EU for an EU-wide actor, or OTHER for a named actor outside the coded countries; never leave it empty."
                  + (f" This official source is from {source_country_code} ({source_iso3}); use {source_iso3} for a clearly domestic public service, but do not assign its code to foreign actors."
@@ -3515,6 +3547,7 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                 if not (classification or ai_review or topic_review or topic_candidates) and any(not isinstance(parsed[key],str) or not parsed[key].strip() for key in schema["required"]):
                     raise ModelOutputError("empty_summary" if summary_only else "empty_translation_or_summary",splittable=True)
                 if classification:
+                    parsed = materialize_classification_quotes(parsed, passages)
                     parsed["topic_evidence"] = parsed.pop("topic_checks")
                     parsed["topic_contract_version"] = TOPIC_CONTRACT_VERSION
                 for key in ("short_english_summary", "ticker_message", "short_rationale"):
@@ -3571,7 +3604,10 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                     req["input"][0]["content"] = base_prompt
                     example_text = ""
                     continue
-                raise ModelRequestError("http_400_"+code, stage=stage) from None
+                raise ModelRequestError("http_400_"+code, stage=stage, diagnostics={
+                    "stage":stage,"provider_code":code,"policy_denial":policy_denial,
+                    "input_chars":len(text),"source_sha256":hashlib.sha256(text.encode()).hexdigest(),
+                    "optional_calibration_examples":bool(example_text)}) from None
             last_problem=f"HTTP Error {exc.code}"
             exc.close()
             if exc.code<500:
@@ -4035,9 +4071,9 @@ def main():
                 if isinstance(error, ModelRequestError) and error.stage:
                     diagnostic["stage"] = error.stage
                 model_failures.append(diagnostic)
-                # Malta's article body comes from the archive response. Keep it
-                # in the private checkpoint for a later classify-only retry.
-                if item["country_code"]!="MT": item.pop("text",None)
+                # Retain the exact complete API source privately for source review;
+                # a later continuation must not switch to a different HTML seed.
+                if item["country_code"] not in {"MT","CH"}: item.pop("text",None)
                 existing[item["id"]]=item
                 save_government_checkpoint(state,existing.values(),source_cursors,calibration_complete)
                 print(f"::warning::Model processing deferred {item['country_code']} {item['id']}: {item['classification_error']}",flush=True)
@@ -4089,7 +4125,7 @@ def main():
             successful_classifications+=1
         for item in candidates[cap:]:
             item["classification_status"]="awaiting_calibration" if calibrating else "pending_classification"
-            if item["country_code"]!="MT": item.pop("text",None)
+            if item["country_code"] not in {"MT","CH"}: item.pop("text",None)
             existing[item["id"]]=item
     calibration_ids={x["id"] for x in existing.values() if x.get("calibration_item")}
     calibration_complete=bool(correction_map) or bool(state.get("calibration_complete")) or bool(calibration_ids and calibration_ids.issubset(correction_map))
