@@ -6448,5 +6448,136 @@
     "topic_contract_version": "government-topics-2",
     "topic_review_version": "government-topic-review-4",
     "source_evidence_fingerprint_after": "c0a14933e05add2aa631fc83c4d7bbcd217ca67b3cb75582c0b1997cd876dfd5"
+  },
+  {
+    "id": "9f884ac27bdac1e0d48a",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-05T01:22:50.489003+00:00",
+    "source_url": "https://www.canada.ca/en/department-national-defence/news/2026/12/advancing-canadas-naval-mine-countermeasures-capability-through-canadian-innovation.html",
+    "source_evidence_fingerprint": "58b04901e78e18346d3c019b68ea4bfeb93f16179aab70ee66b1e5b0e5f2de07",
+    "reviewed_source_sha256": "2b05e6ae7fe664509d9dd8b81dc512d55fca4db9883d1829e7d87e164bce0a1b",
+    "source_text_sha256": "2b05e6ae7fe664509d9dd8b81dc512d55fca4db9883d1829e7d87e164bce0a1b",
+    "source_text_chars": 4920,
+    "translated_text_chars": 4920,
+    "translation_complete": true,
+    "resolves_classification_error": "http_400_invalid_prompt",
+    "relevance": "related",
+    "topics": [
+      "military_defence",
+      "maritime_security"
+    ],
+    "english_summary": "Canada’s $17 million mine-countermeasures project will develop an autonomous vessel to detect underwater mines and reduce risks to naval personnel. Testing through the Maritime Defence Innovation Secure Hub will support an initial capability by October 2027.",
+    "ticker_message": "Canada funds an autonomous vessel to detect underwater mines and reduce risks to naval personnel.",
+    "short_rationale": "The complete backgrounder describes a naval capability against underwater-mine threats and protection of navigation and personnel, supporting military_defence and maritime_security. AI-enabled maritime analytics appears only in the hub’s broader priority list; the release does not establish AI use in this mine-detection project. Canadian design alone does not establish a specific technology dependency or territorial claim.",
+    "evidence_quote": "Underwater mines pose a significant threat to naval vessels",
+    "evidence_status": "reported",
+    "roles": [
+      {
+        "entity": "Royal Canadian Navy",
+        "entity_code": "CAN",
+        "role": "readiness",
+        "evidence_quote": "improve mine detection and identification while reducing risks",
+        "rationale": "Developing and testing a mine-countermeasures capability prepares naval personnel to address a specific maritime threat."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "National Defence Canada",
+        "summary": "Canada’s $17 million mine-countermeasures project will develop an autonomous vessel to detect underwater mines and reduce risks to naval personnel. Testing through the Maritime Defence Innovation Secure Hub will support an initial capability by October 2027.",
+        "target": "Naval mine-countermeasures capability",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "freedom of navigation"
+      }
+    ],
+    "confidence": 0.94,
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4",
+    "source_evidence_fingerprint_after": "a6e28e867b3c7506c036d55240c26a47bb0b14c6d5e0f6debeeb3d7f4fbcd6fb"
+  },
+  {
+    "id": "594ccb10a29f76f9aece",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-05T01:22:50.489462+00:00",
+    "source_url": "https://www.canada.ca/en/department-national-defence/news/2026/12/minister-mcguinty-announces-17-million-contract-to-canadian-defence-company-dominion-dynamics-to-build-remote-marine-drone-technology-for-the-royal.html",
+    "source_evidence_fingerprint": "9cb200e351d15d2618d5e08d3e46e61eaaf70f02a016d701e2c48c6bd039e23f",
+    "reviewed_source_sha256": "2ce6f1d8f5710e6ccd241c67a10c0bb5b904242ab15e7e4f9da0c6c70e1e4fe6",
+    "source_text_sha256": "2ce6f1d8f5710e6ccd241c67a10c0bb5b904242ab15e7e4f9da0c6c70e1e4fe6",
+    "source_text_chars": 6419,
+    "translated_text_chars": 6419,
+    "translation_complete": true,
+    "resolves_classification_error": "topic_confirmation_invalid_ticker",
+    "relevance": "related",
+    "topics": [
+      "military_defence",
+      "maritime_security",
+      "technology_supply_chains"
+    ],
+    "english_summary": "Canada awarded Dominion Dynamics a $17 million contract to develop a marine drone for detecting underwater mines, with a working prototype planned by October 2027. Naval testing will guide development and acquisition decisions while building domestic expertise and reducing reliance on foreign defence technology.",
+    "ticker_message": "Canada awards $17 million for a naval mine-detection drone and domestic defence expertise.",
+    "short_rationale": "The contract develops a naval capability against mine threats and explicitly reduces dependence on foreign technologies for critical defence capabilities, supporting military_defence, maritime_security and technology_supply_chains. A prototype and later acquisition decisions remain prospective. Autonomous and remotely controlled systems alone do not establish artificial_intelligence. References to sovereign industrial capabilities do not establish a distinct territorial or border measure.",
+    "evidence_quote": "$17 million contract awarded to Canadian defence company, Dominion Dynamics",
+    "evidence_status": "reported",
+    "roles": [
+      {
+        "entity": "Royal Canadian Navy",
+        "entity_code": "CAN",
+        "role": "readiness",
+        "evidence_quote": "strengthen the Navy's operational capabilities",
+        "rationale": "The project develops and tests a naval mine-detection capability intended to protect personnel."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "National Defence Canada",
+        "summary": "Canada awarded Dominion Dynamics a $17 million contract to develop a marine drone for detecting underwater mines, with a working prototype planned by October 2027. Naval testing will guide development and acquisition decisions while building domestic expertise and reducing reliance on foreign defence technology.",
+        "target": "Naval mine-countermeasures capability",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "reducing reliance on foreign technologies"
+      }
+    ],
+    "confidence": 0.94,
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4",
+    "source_evidence_fingerprint_after": "477e849e48b0b95e36996991bfeab3273e3803a97ada3f06a875c06c37a8eae9"
+  },
+  {
+    "id": "48879347725d2772a042",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-05T01:22:50.489544+00:00",
+    "source_url": "https://www.canada.ca/en/prairies-economic-development/news/2026/12/backgrounder-government-of-canada-supports-growth-of-saskatchewan-forest-sector.html",
+    "source_evidence_fingerprint": "46cc7ad51d4fb384306f344d5c837ef79996b0aa27ce8cb40aa4f4adb5d510bb",
+    "reviewed_source_sha256": "553c31f9370afb38b44003b0391e858cf12be7259923dda23cc30501025f8133",
+    "source_text_sha256": "553c31f9370afb38b44003b0391e858cf12be7259923dda23cc30501025f8133",
+    "source_text_chars": 3508,
+    "translated_text_chars": 3508,
+    "translation_complete": true,
+    "resolves_classification_error": "topic_confirmation_invalid_ticker",
+    "relevance": "related",
+    "topics": [
+      "economic_financial_security",
+      "technology_supply_chains"
+    ],
+    "english_summary": "Canada announced over $6.1 million for NorSask sawmill projects, including a $1 million tariff-response investment, plus conditional funding of up to $500,000 for MLTC’s mass-timber venture planning. The support aims to diversify production and address tariff exposure.",
+    "ticker_message": "Canada backs Saskatchewan sawmill upgrades through funding that includes a tariff-response investment.",
+    "short_rationale": "The backgrounder identifies a $1 million Regional Tariff Response Initiative investment in specific sawmill upgrades and explains its purpose of protecting Canadian jobs, industries and supply chains against tariff impacts. This is a concrete response to an economic vulnerability and supply-chain risk, supporting economic_financial_security and technology_supply_chains. Preserve conditional NRCan funding and do not infer an AI use, territorial claim or environmental-risk measure from forestry alone.",
+    "evidence_quote": "$1,000,000 non-repayable under Regional Tariff Response Initiative (RTRI)",
+    "evidence_status": "reported",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Prairies Economic Development Canada",
+        "summary": "Canada announced over $6.1 million for NorSask sawmill projects, including a $1 million tariff-response investment, plus conditional funding of up to $500,000 for MLTC’s mass-timber venture planning. The support aims to diversify production and address tariff exposure.",
+        "target": "Tariff-exposed forestry production and supply chains",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "defend Canadian jobs, industries, and supply chains from the impacts of tariffs"
+      }
+    ],
+    "confidence": 0.94,
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4",
+    "source_evidence_fingerprint_after": "938c8c0f85c4cb2155d925e48dede864fbdd22fa416180d28c49f2441878e1ac"
   }
 ]
