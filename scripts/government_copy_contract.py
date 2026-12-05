@@ -1,7 +1,24 @@
 """Source-bound copy checks; words and numbers never assign topic labels."""
 import re
 
+SOURCE_EVIDENCE_GUIDANCE = (
+    "An evidence_quote is a continuous literal passage, not a paraphrase or reconstructed "
+    "sentence. Keep its words and their order; only whitespace and typographic quotation "
+    "variants may differ. If the official source is already English, preserve its complete "
+    "wording in english_translation; write any paraphrase only in the separate summary or "
+    "ticker. For a non-English source, translate faithfully without adding security claims, "
+    "and quote the supplied English translation literally when classifying. When auditing, "
+    "equivalent wording can be correct in unquoted summaries but is not sufficient for an "
+    "evidence quotation. Do not repair a purported quote by silently rewriting the source. "
+    "A rationale that explicitly describes a qualifying fact, such as nuclear threats, "
+    "already explains that label without spelling out its topic code. Do not report that "
+    "semantic match as a mismatch. To meet copy limits, omit secondary detail instead of "
+    "joining an ordinary phrase with invented hyphens or changing its spaces. Retain "
+    "natural established compounds and the source's actual proposal/approval status."
+)
+
 COPY_FACT_GUIDANCE = (
+    SOURCE_EVIDENCE_GUIDANCE + " " +
     "Before returning copy, check each number against its exact source proposition: "
     "actor, action, unit, programme, place and time period. Count a complete enumeration "
     "instead of guessing its length. Keep summary and ticker counts consistent. "

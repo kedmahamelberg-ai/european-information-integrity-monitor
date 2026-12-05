@@ -27,6 +27,32 @@ SECURITY_RELEVANCE_GUIDANCE = (
     "supply-chain protection connection does not qualify. Apply the same "
     "threshold to every topic, including other_security."
 )
+
+TOPIC_QUALIFICATION_GUIDANCE = (
+    "Before selecting EACH topic, identify the source-stated qualifying threat, dependency, "
+    "territorial claim or protective action. A sector, intended benefit or reassuring adjective "
+    "is not that proposition. Explain the qualifying connection in the rationale, in plain "
+    "language; a topic code need not be repeated verbatim. Health_biosecurity requires a "
+    "collective health threat, biosecurity risk, or prevention/response to such a threat. "
+    "Routine personalised medicine, genomic research, medical-data sharing and ordinary "
+    "health-service improvement do not qualify merely because they concern health. "
+    "Secure or responsible access to health data does not by itself establish a health threat. "
+    "Technology_supply_chains requires an explicit technology dependency, strategic vulnerability "
+    "or supply-chain protection/resilience measure. Long-term operation of a data infrastructure, "
+    "a trusted-data platform, research partnership or proposed consortium does not itself "
+    "establish technology dependence or supply-chain security. For example, an application "
+    "to create a European genomic-data consortium for personalised medicine, with an offer "
+    "to host its seat, alone supports neither of these two topics. Do not transfer a generic "
+    "data-security adjective to an unrelated security label or use other_security as a fallback. "
+    "Read the COMPLETE article before excluding a topic: an explicit outbreak response, "
+    "protection against a stated data attack, or dependency-reduction measure elsewhere can "
+    "independently qualify. A source-explicit protective proposal can qualify before approval "
+    "or implementation; ordinary research coordination cannot acquire a security connection "
+    "by inference. Preserve the existing positive cases, including defence-supply-chain "
+    "financing and substantive AI-governance safeguards. Apply this proposition-first test "
+    "to every topic and country, not just health, technology or the headline topic."
+)
+
 AI_COPY_GUIDANCE = (
     "When the source substantively discusses AI in a security or governance policy, use, risk, "
     "investment, research or cooperation, retain that AI connection explicitly in the English "
@@ -44,7 +70,7 @@ AI_TERMS = re.compile(
 AMBIGUOUS_AI_ACRONYMS = re.compile(r"(?<!\w)(?:SAI|ASI|SI)(?!\w)")
 
 TOPIC_GUIDANCE = (
-    SECURITY_RELEVANCE_GUIDANCE + " Evaluate EVERY supplied topic independently against the COMPLETE source, including secondary topics, "
+    SECURITY_RELEVANCE_GUIDANCE + " " + TOPIC_QUALIFICATION_GUIDANCE + " Evaluate EVERY supplied topic independently against the COMPLETE source, including secondary topics, "
     "checking false positives AND false negatives. A primary topic must not suppress another directly "
     "evidenced topic. Preserve the existing security-relevance threshold and topic meanings. "
     "For EACH topic, first identify the specific qualifying proposition and then its literal evidence. "

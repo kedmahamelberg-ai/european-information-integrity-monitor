@@ -302,6 +302,25 @@ class ClassText(HTMLParser):
         if self.depth and not self.skip_depth and data.strip(): self.parts.append(data.strip())
 
 
+class SourceDocumentLanguage(HTMLParser):
+    """Use publisher-declared article language ahead of navigation language."""
+    def __init__(self):
+        super().__init__(); self.document_language = None; self.article_language = None
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        language = values.get('lang') or values.get('xml:lang')
+        if tag == 'html' and language:
+            self.document_language = language
+        if language and (tag == 'article' or 'govspeak' in values.get('class', '').split()):
+            self.article_language = language
+    def language(self):
+        value = self.article_language or self.document_language or ''
+        code = re.split('[-_]', value.strip().lower(), maxsplit=1)[0]
+        if not re.fullmatch('[a-z]{2,3}', code):
+            return None
+        return 'en' if code == 'eng' else code
+
+
 class GreekArticleText(HTMLParser):
     """Follow the article div boundary even when the publisher leaves a p open."""
     def __init__(self):
@@ -3183,9 +3202,12 @@ def article_text(item):
         return article
     if item["country_code"]=="GB":
         _,body=fetch(item["url"])
-        parser=ClassText("govspeak"); parser.feed(body.decode("utf-8","replace"))
+        markup=body.decode("utf-8","replace")
+        parser=ClassText("govspeak"); parser.feed(markup)
         article=re.sub(r'\s+',' ',' '.join(parser.parts)).strip()
         if len(article)<40: raise RuntimeError("UK government communication has no usable body text")
+        language=SourceDocumentLanguage(); language.feed(markup)
+        if language.language(): item['source_language']=language.language()
         return article
     if item["country_code"]=="BG":
         _,body=fetch(item["url"])
