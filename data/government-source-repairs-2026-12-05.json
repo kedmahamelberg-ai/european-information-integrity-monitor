@@ -16,7 +16,55 @@
         "short_rationale"
       ],
       "reason": "Named media AI ethics code endorsed within democratic-rights/press-freedom protection. Prior model API400 held record; exact old response payload unavailable. Greek reader also included a changing view count and footer after malformed p; div boundary now removes these without trimming article prose."
+    },
+    {
+      "id": "9f884ac27bdac1e0d48a",
+      "source_url": "https://www.canada.ca/en/department-national-defence/news/2026/12/advancing-canadas-naval-mine-countermeasures-capability-through-canadian-innovation.html",
+      "complete_original_read": true,
+      "complete_cached_English_reviewed": true,
+      "source_sha256": "2b05e6ae7fe664509d9dd8b81dc512d55fca4db9883d1829e7d87e164bce0a1b",
+      "source_chars": 4920,
+      "fields": [
+        "topics",
+        "english_summary",
+        "ticker_message",
+        "short_rationale",
+        "roles"
+      ],
+      "reason": "Exact source/seed reviewed after http_400_invalid_prompt; original English equals full saved translation. No model replay; no AI inferred from autonomous systems or ministry names."
+    },
+    {
+      "id": "594ccb10a29f76f9aece",
+      "source_url": "https://www.canada.ca/en/department-national-defence/news/2026/12/minister-mcguinty-announces-17-million-contract-to-canadian-defence-company-dominion-dynamics-to-build-remote-marine-drone-technology-for-the-royal.html",
+      "complete_original_read": true,
+      "complete_cached_English_reviewed": true,
+      "source_sha256": "2ce6f1d8f5710e6ccd241c67a10c0bb5b904242ab15e7e4f9da0c6c70e1e4fe6",
+      "source_chars": 6419,
+      "fields": [
+        "topics",
+        "english_summary",
+        "ticker_message",
+        "short_rationale",
+        "roles"
+      ],
+      "reason": "Exact source/seed reviewed after topic_confirmation_invalid_ticker; original English equals full saved translation. No model replay; no AI inferred from autonomous systems or ministry names."
+    },
+    {
+      "id": "48879347725d2772a042",
+      "source_url": "https://www.canada.ca/en/prairies-economic-development/news/2026/12/backgrounder-government-of-canada-supports-growth-of-saskatchewan-forest-sector.html",
+      "complete_original_read": true,
+      "complete_cached_English_reviewed": true,
+      "source_sha256": "553c31f9370afb38b44003b0391e858cf12be7259923dda23cc30501025f8133",
+      "source_chars": 3508,
+      "fields": [
+        "topics",
+        "english_summary",
+        "ticker_message",
+        "short_rationale",
+        "roles"
+      ],
+      "reason": "Exact source/seed reviewed after topic_confirmation_invalid_ticker; original English equals full saved translation. No model replay; no AI inferred from autonomous systems or ministry names."
     }
   ],
-  "scope": "One source-reviewed Dec4 correction; no blanket certification and no invented Dec5 record."
+  "scope": "Four source-bound Dec4 corrections. Full historical audit remains incomplete; no invented Dec5 AI entry."
 }

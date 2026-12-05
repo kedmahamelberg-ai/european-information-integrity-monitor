@@ -3413,6 +3413,10 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
     if summary_only and classification:
         raise ValueError("Summary-only requests cannot classify")
     string={"type":"string"}
+    # Enforce the existing presentation bound during constrained generation,
+    # rather than discarding a complete classification for a 19-word ticker.
+    # Empty copy remains valid for an AI review that rejects the AI connection.
+    ticker={"type":"string","pattern":r"^(?:\S+(?:\s+\S+){0,17})?$"}
     def obj(fields): return {"type":"object","properties":fields,"required":list(fields),"additionalProperties":False}
     topic={"type":"string","enum":TOPICS}
     checks_topics = classification or topic_review
@@ -3434,20 +3438,20 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
         stage = "classification"
         role=obj({"entity":string,"entity_code":{"type":"string","enum":sorted(ROLE_ENTITY_CODES)},"role":{"type":"string","enum":HYBRID["roles"]},"evidence_quote":passage_id,"rationale":string})
         viewpoint=obj({"speaker":string,"summary":string,"target":string,"speaker_sentiment":{"type":"string","enum":HYBRID["sentiment"]},"evidence_quote":passage_id})
-        schema=obj({**topic_decisions,"evidence_status":{"type":"string","enum":HYBRID["evidence_status"]},"evidence_quote":passage_id,"roles":{"type":"array","items":role},"viewpoint_structure":{"type":"string","enum":HYBRID["viewpoint_structure"]},"viewpoints":{"type":"array","items":viewpoint},"confidence":{"type":"number"},"short_rationale":string,"ticker_message":string})
+        schema=obj({**topic_decisions,"evidence_status":{"type":"string","enum":HYBRID["evidence_status"]},"evidence_quote":passage_id,"roles":{"type":"array","items":role},"viewpoint_structure":{"type":"string","enum":HYBRID["viewpoint_structure"]},"viewpoints":{"type":"array","items":viewpoint},"confidence":{"type":"number"},"short_rationale":string,"ticker_message":ticker})
     elif topic_review:
         stage = "topic_review"
         schema = obj({**topic_decisions,
                       "evidence_status": {"type": "string", "enum": HYBRID["evidence_status"]},
-                      "short_rationale": string, "ticker_message": string})
+                      "short_rationale": string, "ticker_message": ticker})
     elif topic_candidates:
         stage = "topic_confirmation"
         schema = obj({"confirmed_topics": {"type": "array", "items": {"type": "string", "enum": list(topic_candidates)}},
-                      "short_rationale": string, "ticker_message": string})
+                      "short_rationale": string, "ticker_message": ticker})
     elif ai_review:
         stage = "ai_review"
         schema = obj({"evidence_quote": string, "short_rationale": string,
-                      "short_english_summary": string, "ticker_message": string})
+                      "short_english_summary": string, "ticker_message": ticker})
     elif summary_only:
         stage = "summary"
         schema=obj({"short_english_summary":string})
