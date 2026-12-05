@@ -25,5 +25,14 @@
     "evidence_run": 47560522497,
     "evidence_artifact": 15950321317,
     "reason": "Completed comparison received reader-mutated publication metadata instead of the published record. Recompare only this exact repaired input; preserve old findings until comparison succeeds."
+  },
+  "1e359cfc370d0e548373": {
+    "published_fingerprint": "9c561b82793cded573f2b7c4aa7c48613380f9eafb210925616366a777ae6b14",
+    "mutated_fingerprint": "1d3031db95e513e90a5c4b62e161c563c7f30c40a20d7cdebdbfb79f7a3019bd",
+    "source_url": "https://www.governo.it/it/articolo/convocazione-del-consiglio-dei-ministri-n-201/33231",
+    "source_sha256": "94c70aebf1e9dfa6cb3446d327621cfe26c221f5755bb80e443af853798b4528",
+    "evidence_run": 47554672245,
+    "evidence_artifact": 15948381290,
+    "reason": "Completed comparison received reader-mutated publication metadata instead of the published record. Recompare only this exact repaired input; preserve old findings until comparison succeeds."
   }
 }

@@ -52,7 +52,7 @@ continue to prevent review completion. Signed human reviews are not modified.
 
 The audit passes a deep working copy to collection readers. Fetched publication
 metadata is source evidence; the saved record remains the model comparison and
-checkpoint input. `config/government_audit_input_repairs.json` binds three
+checkpoint input. `config/government_audit_input_repairs.json` binds four
 completed comparisons affected by the earlier Italy reader mutation to their
 exact published and erroneous checkpoint fingerprints. Only those proven
 corrected inputs bypass the normal 24-hour completed-work cooldown once. Failed
