@@ -61,7 +61,7 @@ if not gov_public.exists():
     corrections = json.loads(corrections_file.read_text()) if corrections_file.exists() else []
     for item in snapshot["items"]:
         retain_native_publication_day(item, SOURCE_TIMEZONES)
-    _, stale = apply_confirmed_corrections(snapshot["items"], corrections)
+    _, stale = apply_confirmed_corrections(snapshot["items"], corrections, public=True)
     if stale:
         print(f"Skipped {len(stale)} government reviews whose source evidence changed")
     # Keep real per-source collection cutoffs: a repair/rebuild is not a collection.

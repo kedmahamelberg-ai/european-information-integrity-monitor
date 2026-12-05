@@ -66,5 +66,24 @@ class SourceTransportAndEnglishTests(unittest.TestCase):
         self.assertEqual(apply_confirmed_corrections([signed], [correction]), ([], [signed['id']]))
         self.assertEqual(signed, original)
 
+    def test_public_correction_cleans_existing_internal_fields_and_does_not_restore_them(self):
+        corrections = json.loads((ROOT / 'data/government_corrections.json').read_text())
+        correction = next(c for c in corrections if c['id'] == '7e1004058fd363c66a72')
+        row = dict(id=correction['id'], url=correction['source_url'], title='Led by the Prime Minister, heads of a number of state bodies participate in Oxford University program on artificial intelligence', published_at='2026-12-03T20:00:00+00:00', source_text_chars=987, translated_text_chars=961, topics=['artificial_intelligence'], topic_evidence={'old': 'internal'}, recovered_topic_evidence={'old': 'internal'}, english_translation='private retained input', classification_diagnostics={'private': 'model output'})
+        private = copy.deepcopy(row)
+        public = copy.deepcopy(row)
+        apply_confirmed_corrections([private], [correction])
+        self.assertIn('topic_evidence', private)
+        self.assertEqual(private['english_translation'], correction['translation_evidence']['english_translation'])
+        apply_confirmed_corrections([public], [correction], public=True)
+        self.assertEqual(public['topics'], ['artificial_intelligence'])
+        self.assertEqual(public['english_summary'], correction['english_summary'])
+        self.assertIn(correction['ai_topic_evidence_quote'], correction['translation_evidence']['english_translation'])
+        for field in ('topic_evidence', 'recovered_topic_evidence', 'english_translation', 'classification_diagnostics'):
+            self.assertNotIn(field, public)
+        unrelated = dict(id='uncorrected', topic_evidence={'old':'internal'})
+        apply_confirmed_corrections([unrelated], [], public=True)
+        self.assertNotIn('topic_evidence', unrelated)
+
 if __name__ == '__main__':
     unittest.main()
