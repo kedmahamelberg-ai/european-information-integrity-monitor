@@ -346,6 +346,24 @@ def audit_fingerprint(item):
         ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()
 
 
+def record_fingerprint(item):
+    """Record changes can justify reviewing a hold; a prompt edit alone cannot."""
+    evidence = {key: item.get(key) for key in MODEL_FIELDS}
+    evidence.update(url=item.get('url'), full_source_url=item.get('full_source_url'),
+                    source_text_sha256=item.get('source_text_sha256'))
+    return hashlib.sha256(json.dumps(evidence, sort_keys=True, ensure_ascii=False,
+        separators=(",", ":")).encode()).hexdigest()
+
+
+def held_model_input(item, previous, finding):
+    failed = (previous.get('outcome') in {'evaluation_incomplete', 'started'}
+              or finding.get('status') == 'evaluation_incomplete'
+              or any('JSONDecodeError' in issue.get('explanation', '')
+                     for issue in finding.get('issues', [])))
+    return failed and (not previous.get('record_fingerprint') or
+                      previous['record_fingerprint'] == record_fingerprint(item))
+
+
 def select_batch(items, checked, attempted, limit, now, seen_ids=None, findings=None):
     seen_ids = set(seen_ids or ())
     def priority(item):
@@ -372,8 +390,12 @@ def select_batch(items, checked, attempted, limit, now, seen_ids=None, findings=
         if checked.get(ident, {}).get("fingerprint") == fingerprint:
             continue
         previous = attempted.get(ident, {})
+        finding = (findings or {}).get(ident, {})
+        if held_model_input(item, previous, finding):
+            # Legacy failures lack enough retained input to prove a repair.
+            # Neither a policy hash change nor a larger backlog run releases them.
+            continue
         if previous.get("fingerprint") == fingerprint:
-            finding = (findings or {}).get(ident, {})
             # Waiting 24 hours does not repair malformed model output or a rejected
             # request. Hold unchanged inputs until their source/record is corrected.
             if (previous.get("outcome") in {"evaluation_incomplete", "started"}
@@ -397,9 +419,8 @@ def audit_progress(items, checked, findings, attempted=None):
                if checked.get(ident, {}).get("fingerprint") == fingerprint}
     ids = {item["id"] for item in items}
     open_ids = ids.intersection(findings)
-    held = {ident for ident in ids if (attempted or {}).get(ident, {}).get("fingerprint") == fingerprints[ident]
-            and ((attempted or {})[ident].get("outcome") in {"evaluation_incomplete", "started"}
-                 or findings.get(ident, {}).get("status") == "evaluation_incomplete")}
+    held = {item['id'] for item in items if held_model_input(item,
+            (attempted or {}).get(item['id'], {}), findings.get(item['id'], {}))}
     return {"current_items": len(ids), "current_fingerprint_checked": len(current),
             "current_without_findings": len(current - open_ids),
             "awaiting_current_comparison": len(ids - current),
@@ -412,6 +433,7 @@ def main():
     parser.add_argument("--limit", type=int, default=15)
     parser.add_argument("--plan", action="store_true",
                         help="Print the next batch and whether its Malta sources need WARP")
+    parser.add_argument("--cohort-state", help="Restrict selection to a pinned saved cohort")
     args = parser.parse_args()
     if not 1 <= args.limit <= 30:
         parser.error("limit must be 1..30")
@@ -424,7 +446,12 @@ def main():
     now_time = dt.datetime.now(dt.timezone.utc)
     now = now_time.isoformat()
     seen_ids = set(state.get("seen_ids", []))
-    batch = select_batch(snapshot["items"], checked, attempted, args.limit,
+    selection = snapshot['items']
+    if args.cohort_state:
+        cohort = json.loads(Path(args.cohort_state).read_text())
+        allowed = set(cohort['ids']) - set(cohort.get('exclude_ids', []))
+        selection = [item for item in selection if item['id'] in allowed]
+    batch = select_batch(selection, checked, attempted, args.limit,
                          now_time, seen_ids, findings)
     if args.plan:
         needs_malta = any(item.get("country_code") == "MT" for item in batch)
@@ -444,10 +471,16 @@ def main():
         STATE.parent.mkdir(parents=True, exist_ok=True)
         STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n")
 
+    processed = []
+    deadline = os.environ.get('GOVERNMENT_AUDIT_STOP_STARTING_AT')
+    stop_starting_at = dt.datetime.fromisoformat(deadline) if deadline else None
     for item in batch:
+        if stop_starting_at and dt.datetime.now(dt.timezone.utc) >= stop_starting_at:
+            break
         ident = item["id"]
+        processed.append(ident)
         attempted[ident] = {"fingerprint": audit_fingerprint(item), "at": now,
-                            "outcome": "started"}
+                            "record_fingerprint": record_fingerprint(item), "outcome": "started"}
         save_progress()
         print("Auditing " + item.get("country_code", "") + " " + ident, flush=True)
         try:
@@ -495,9 +528,9 @@ def main():
     REPORT.write_text(json.dumps({
         "snapshot_as_of": snapshot.get("as_of"), "checked_total": len(checked),
         **audit_progress(snapshot["items"], checked, findings, attempted),
-        "newly_attempted_ids": [item["id"] for item in batch],
+        "newly_attempted_ids": processed,
         "open_candidate_findings": findings}, ensure_ascii=False, indent=2) + "\n")
-    print(json.dumps({"attempted": len(batch), "checked_total": len(checked),
+    print(json.dumps({"attempted": len(processed), "checked_total": len(checked),
                       "open_candidates": len(findings)}))
 
 

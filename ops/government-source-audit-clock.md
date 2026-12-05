@@ -25,3 +25,27 @@ its run history, HTTP outcomes and actual GitHub runs. Do not manually advance
 an audit cursor. The GitHub workflow owns the audit state and findings.
 
 A completed `skipped` audit does not start the 55-minute model-work cooldown. Active audits and completed attempted work, including failures and cancellations, still block another dispatch. The decision function is tested without invoking the dispatcher.
+
+## Owner-requested historical comparisons
+
+`config/government_source_audit_backfill.json` enables the fixed 6,306-record
+historical cohort requested on 5 December. The first run verifies its ID digest
+and pins the IDs in the private checkpoint. Later collected records do not expand
+that cohort. The saved guidance digest prevents a prompt edit from silently
+restarting the historical audit.
+
+The existing hourly worker runs its normal priority batch first, then resumes
+historical comparisons in chunks of at most 30. Each job starts at most 300
+comparisons, stops starting work after 27 minutes, and reserves three minutes
+for the final request and checkpoint. The existing concurrency, preflight and
+collection exclusion windows still apply. No additional dispatcher, service or
+automatic correction is introduced. Disable the profile to return to the normal
+15-record routine limit.
+
+Every started ID is checkpointed. An unchanged failed model input stays held,
+including legacy failures without a stable input fingerprint; changing the
+guidance alone does not retry it. A source-reviewed input correction is required
+before another model attempt. Reports list actual attempts, remaining comparisons,
+open findings, classification holds and missing IDs separately. Comparison
+completion is not editorial approval: open findings and inaccessible sources
+continue to prevent review completion. Signed human reviews are not modified.

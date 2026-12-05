@@ -1,0 +1,81 @@
+import copy
+import datetime as dt
+import hashlib
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+import audit_government_sources as audit
+import government_audit_backfill as backfill
+
+
+class AuditBackfillTests(unittest.TestCase):
+    def setUp(self):
+        self.items=[{'id':str(i),'country_code':'US','url':f'https://example.test/{i}',
+                     'published_date':'2026-12-05','classification_status':'provisional',
+                     'english_summary':'A saved statement.','topics':[],'relevance':'not_related'}
+                    for i in range(7)]
+        self.profile={'version':1,'cohort':'owner-reviewed-history','enabled':True,
+            'initial_item_count':7,'initial_ids_sha256':backfill.ids_hash([x['id'] for x in self.items]),
+            'policy_sha256':backfill.policy_hash(),'max_items_per_run':5,
+            'time_budget_seconds':300,'reserve_seconds':120}
+
+    def test_cohort_is_pinned_and_cannot_silently_expand_or_reset_policy(self):
+        state={};cohort=backfill.pin_cohort(self.profile,state,self.items)
+        self.assertEqual(len(cohort['ids']),7)
+        self.assertEqual(backfill.pin_cohort(self.profile,state,self.items+[{'id':'new'}]),cohort)
+        with self.assertRaisesRegex(RuntimeError,'changed before'):
+            backfill.pin_cohort(self.profile,{},self.items[:-1])
+        with patch.object(backfill,'policy_hash',return_value='new-policy'):
+            with self.assertRaisesRegex(RuntimeError,'policy changed'):
+                backfill.pin_cohort(self.profile,state,self.items)
+
+    def test_processed_ids_and_open_findings_never_imply_a_completed_review(self):
+        cohort={'ids':[i['id'] for i in self.items]}
+        state={'checked':{i['id']:{'fingerprint':audit.audit_fingerprint(i)} for i in self.items},
+               'findings':{'0':{'status':'candidate_requires_source_review'}}}
+        result=backfill.progress(cohort,self.items,state)
+        self.assertTrue(result['comparison_complete']);self.assertFalse(result['review_complete'])
+        self.assertEqual(result['unresolved_finding_ids'],['0'])
+        state['findings']={};held=copy.deepcopy(self.items);held[0]['classification_status']='needs_review'
+        self.assertFalse(backfill.progress(cohort,held,state)['review_complete'])
+        self.assertFalse(backfill.progress(cohort,self.items[:-1],state)['review_complete'])
+
+    def test_large_run_resumes_checkpoint_without_replaying_ids_or_models(self):
+        with tempfile.TemporaryDirectory() as folder:
+            folder=Path(folder);profile=folder/'profile.json';profile.write_text(json.dumps(self.profile))
+            state=folder/'state.json';report=folder/'report.json'
+            with patch.object(backfill,'PROFILE',profile),patch.object(audit,'STATE',state), \
+                 patch.object(audit,'REPORT',report),patch.object(audit,'fetch_snapshot',return_value={
+                    'as_of':'2026-12-05T14:00:00Z','items':self.items}), \
+                 patch.object(audit,'audit_one',return_value=[]) as model, \
+                 patch.object(sys,'argv',['backfill','--limit','2']):
+                backfill.main();first=json.loads(report.read_text())
+                self.assertEqual(len(first['newly_attempted_ids']),5)
+                self.assertEqual(len(set(first['newly_attempted_ids'])),5)
+                self.assertEqual(model.call_count,5)
+                backfill.main();second=json.loads(report.read_text())
+                self.assertEqual(model.call_count,7)
+                self.assertEqual(second['historical_backfill']['current_comparisons'],7)
+                backfill.main();self.assertEqual(model.call_count,7)
+
+    def test_deadline_never_marks_planned_unstarted_records_as_checked(self):
+        with tempfile.TemporaryDirectory() as folder:
+            state=Path(folder)/'state.json';report=Path(folder)/'report.json'
+            with patch.object(audit,'STATE',state),patch.object(audit,'REPORT',report), \
+                 patch.object(audit,'fetch_snapshot',return_value={'as_of':'now','items':self.items}), \
+                 patch.object(audit,'audit_one') as model, \
+                 patch.object(sys,'argv',['audit','--limit','3']), \
+                 patch.dict(os.environ,{'GOVERNMENT_AUDIT_STOP_STARTING_AT':'2020-01-01T00:00:00+00:00'}):
+                audit.main()
+            model.assert_not_called()
+            self.assertEqual(json.loads(report.read_text())['newly_attempted_ids'],[])
+            self.assertEqual(json.loads(state.read_text())['checked'],{})
+
+
+if __name__=='__main__':unittest.main()

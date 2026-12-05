@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "cohort": "government-history-through-2026-12-05",
+  "enabled": true,
+  "authorisation": "Owner requested completion of the broader historical source audit on5December2026. Existing API/model and scheduler only; no new paid service.",
+  "initial_item_count": 6306,
+  "initial_ids_sha256": "b3310c966469b09bdaff4187460daefadeb8c3970cca392279f7ca585bd2e03c",
+  "policy_sha256": "9922bad6525b340d5f671dfbb03d219d27abed5046a98b83bdabbd2fe999413f",
+  "max_items_per_run": 300,
+  "time_budget_seconds": 1800,
+  "reserve_seconds": 180,
+  "limits": "A completed comparison is not approval. Source access failures, held model errors, classification holds and open candidate findings keep review_complete false. No classification or publication writes and no automatic corrections."
+}
