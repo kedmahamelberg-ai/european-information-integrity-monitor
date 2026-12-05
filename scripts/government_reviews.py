@@ -15,6 +15,7 @@ SOURCE_EVIDENCE_FIELDS = (
 )
 REVIEW_FIELDS = (
     "confidence", "topic_contract_version", "topic_review_version",
+    "ai_topic_evidence_quote", "recovered_topic_evidence", "topic_evidence",
     "roles", "viewpoint_structure", "viewpoints", "evidence_status",
     "evidence_quote", "short_rationale", "ticker_message", "english_summary",
     "published_at", "published_date",

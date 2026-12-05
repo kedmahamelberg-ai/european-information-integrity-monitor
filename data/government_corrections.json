@@ -6621,5 +6621,51 @@
       "english_translation": "Andorra has highlighted its educational model, based on youth participation, critical thinking and democratic values, at the Council of Europe’s 27th Standing Conference of Ministers of Education, taking place in Podgorica, Montenegro. The Secretary of State for Education and Universities, Josep Anton Bardina, led the Andorran delegation at the meeting, which brought together representatives of 40 European countries.\n\nThe conference was marked by the launch of the new European Space for Citizenship Education, an initiative to promote democratic values in schools and encourage cooperation between countries. In this context, Andorra shared experiences such as class assemblies, children’s councils in the seven parishes and the General Council of Young People, which enable pupils to learn to debate, defend proposals and participate in decisions affecting them. “Democracy is also learned at school, when pupils can express their opinions, listen to others and participate in decisions,” Bardina stressed.\n\nAndorra also highlighted its contribution to the Council of Europe’s reference framework of competences for a democratic culture, promoted during Andorra’s presidency of the Committee of Ministers in 2013, which the Government has recently translated into Catalan to facilitate its use in educational establishments.\n\nTeachers at the centre of digital transformation\n\nFaced with the challenges of artificial intelligence, Andorra advocated the gradual and responsible incorporation of technology into classrooms, with teachers playing a key role. “We must give teachers the training, time and confidence they need to prepare young people to face the future with their own judgement, freedom and responsibility,” Bardina said.\n\nIn this regard, the Secretary of State presented the Comprehensive Plan for the Good Use of Technology in Education, which prioritises teacher training, pupils’ wellbeing and the protection of personal data. He also highlighted the Catalan translation of the Council of Europe’s planner for digital citizenship education.\n\nThe conference concluded with the adoption of a ministerial resolution supporting the new European Space for Citizenship Education, setting the Council of Europe’s educational priorities for 2027–2030.\n\nEducational cooperation with San Marino\n\nDuring the meeting, Bardina met San Marino’s Secretary of State for Education, Teodoro Lonfernini, to explore new avenues of cooperation in peace education, global citizenship and educational inclusion. The two delegations considered exchanges of good practices, study visits and the possibility of formalising cooperation through a specific memorandum."
     },
     "source_evidence_fingerprint_after": "bd041f54cc49bbcc470b52ad0b62cc48567e12209ebdd2c4e331788b964a2b47"
+  },
+  {
+    "id": "7e1004058fd363c66a72",
+    "relevance": "related",
+    "topics": [
+      "artificial_intelligence"
+    ],
+    "english_summary": "Prime Minister Nikol Pashinyan and Armenian public-authority leaders joined the online launch of the Oxford Internet Institute’s “AI for Policymaking” programme, which explores AI’s role in governance, evidence-based policymaking and public services, alongside responsible adoption and related risks.",
+    "ticker_message": "Armenia launches Oxford-designed AI policymaking programme on responsible adoption, governance benefits and ethical and technological risks.",
+    "short_rationale": "Armenia’s AI for Policymaking programme explicitly addresses responsible AI adoption and management of ethical and technological risks, alongside AI’s use in governance and public services.",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Government of Armenia",
+        "summary": "The programme aims to examine responsible AI adoption in policymaking, including how to manage ethical and technological risks.",
+        "target": "Public authorities and policymaking",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "while supporting the effective and responsible adoption of AI and managing the potential ethical and technological risks associated with its implementation."
+      }
+    ],
+    "confidence": 0.93,
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4",
+    "evidence_status": "reported",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-05T08:22:33.368339+00:00",
+    "source_url": "https://www.primeminister.am/en/press-release/item/2026/12/04/Nikol-Pashinyan-online-course/",
+    "source_evidence_fingerprint": "32bc51561153b4183672b2eea7a66f6116b25518d92d9de8d124f78a292c0a3f",
+    "reviewed_source_sha256": "c6ac7159d3c53511bdf5038dfa5f0068526976e8fa6c9d5d97ecadd03103472b",
+    "source_text_sha256": "c6ac7159d3c53511bdf5038dfa5f0068526976e8fa6c9d5d97ecadd03103472b",
+    "source_text_chars": 987,
+    "translated_text_chars": 987,
+    "translation_complete": true,
+    "evidence_quote": "while supporting the effective and responsible adoption of AI and managing the potential ethical and technological risks associated with its implementation.",
+    "ai_topic_evidence_quote": "while supporting the effective and responsible adoption of AI and managing the potential ethical and technological risks associated with its implementation.",
+    "recovered_topic_evidence": {
+      "artificial_intelligence": "while supporting the effective and responsible adoption of AI and managing the potential ethical and technological risks associated with its implementation."
+    },
+    "topic_evidence": {},
+    "translation_evidence": {
+      "source_text_sha256": "c6ac7159d3c53511bdf5038dfa5f0068526976e8fa6c9d5d97ecadd03103472b",
+      "translation_sha256": "c6ac7159d3c53511bdf5038dfa5f0068526976e8fa6c9d5d97ecadd03103472b",
+      "english_translation": "Led by Prime Minister Nikol Pashinyan, the leadership of several public authorities participated in the online launch of a programme entitled \"AI for Policymaking\", designed and delivered by the Oxford Internet Institute at the University of Oxford. Developed for the Government of Armenia, the programme aims to explore one of the most pressing issues facing governments: how to harness the potential of AI to enhance governance efficiency, make policymaking more evidence-based, and improve the quality of services provided to citizens, while supporting the effective and responsible adoption of AI and managing the potential ethical and technological risks associated with its implementation. Bringing together leading scholars from Oxford, experts in the field, and senior government officials from Armenian public authorities, the programme combines research-based discussions with a focus on practical application. Further sessions will take place as part of the ongoing programme."
+    },
+    "source_evidence_fingerprint_after": "7dbfbc00bceff77c21beaa24ee949666d0b73630fafe226d52829c073d4b45fd"
   }
 ]

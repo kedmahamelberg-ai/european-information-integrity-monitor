@@ -413,7 +413,7 @@ def fetch(url, limit=2_000_000, timeout=8, user_agent=UA):
         except urllib.error.HTTPError as error:
             if error.code not in {408,429,500,502,503,504} or attempt==2: raise
             error.close()
-        except (urllib.error.URLError,TimeoutError,ConnectionError):
+        except (urllib.error.URLError,TimeoutError,ConnectionError,http.client.IncompleteRead):
             if attempt==2: raise
         time.sleep(2**attempt)
 
@@ -494,6 +494,8 @@ def source_failure_diagnostic(error):
         category = "dns_failure"
     elif isinstance(reason, (TimeoutError, socket.timeout)) or "timed out" in str(error).lower():
         category = "timeout_or_network_path"
+    elif isinstance(reason, http.client.IncompleteRead):
+        category = "incomplete_response"
     elif isinstance(reason, http.client.RemoteDisconnected):
         category = "connection_closed"
     elif isinstance(error, RuntimeError):
@@ -3292,8 +3294,12 @@ class TopicCoverageError(ModelOutputError):
 
 
 def is_english_government_source(item):
-    return (item.get("country_code") in {"US", "CN"} or item.get("source_language") == "en"
-            or (item.get("country_code") == "CA" and item.get("url", "").startswith("https://www.canada.ca/en/")))
+    return bool(item.get("country_code") in {"US", "CN"} or item.get("source_language") == "en"
+            or (item.get("country_code") == "CA" and item.get("url", "").startswith("https://www.canada.ca/en/"))
+            or (item.get("country_code") == "AM" and re.fullmatch(
+                r"https://www\.primeminister\.am/en/press-release/item/20\d{2}/\d{2}/\d{2}/[^/?#]+/", item.get("url", "")))
+            or (item.get("country_code") == "MT" and re.fullmatch(
+                r"https://departmentofinformation\.gov\.mt/press-release/20\d{2}/pr\d{6}en", item.get("url", ""))))
 
 
 def source_contains_quotes(source, labels):
