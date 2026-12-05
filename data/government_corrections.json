@@ -6399,5 +6399,54 @@
     "short_rationale": "The signed founding articles and transition memorandum establish a concrete financing initiative for defence production and the supply chains participating states rely on. Its stated collective-security purpose, international cooperation and defence-financing role support military_defence, diplomacy_alliances, economic_financial_security and technology_supply_chains. The bank is being established; authorised capital is not a claim that funds have already been disbursed.",
     "topic_contract_version": "government-topics-2",
     "topic_review_version": "government-topic-review-4"
+  },
+  {
+    "id": "6cd0b4437ab11eee529c",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-05T00:53:20.608465+00:00",
+    "source_url": "https://media.gov.gr/omilia-yfypourgou-para-to-prothypourgo-kai-kyvernitikou-ekprosopou-pavlou-marinaki-stin-ekpaideftiki-imerida-tou-symvouliou-tis-evropis-kai-tis-poesy-gia-tis-katachristikes-agoges-slapps/",
+    "source_evidence_fingerprint": "fa9988c25cc312f93636524f69d6b815de8dd5d42ec1486783b3d657d9db2267",
+    "reviewed_source_sha256": "ec23fa9d63132c82dc15cb5ac6dd8ec60a109726e272a1fdf93b87063cc8ac74",
+    "source_text_sha256": "ec23fa9d63132c82dc15cb5ac6dd8ec60a109726e272a1fdf93b87063cc8ac74",
+    "source_text_chars": 5511,
+    "translated_text_chars": 4984,
+    "translation_complete": true,
+    "translation_repair": {
+      "source_text_sha256": "ec23fa9d63132c82dc15cb5ac6dd8ec60a109726e272a1fdf93b87063cc8ac74",
+      "input_sha256": "2f083ebb0391e9e71bf0daf2933d2b6ea44fbafbb53d1cd30f38355d7afc9c8d",
+      "output_sha256": "da7fb2b5b9ae34da51b094e6b980b70d9d0a3fa2647b4800ba6b5a6487021e3b",
+      "replacements": [
+        {
+          "before": "\n\n8\nTags: lawsuits, SLAPPs, Press Release, journalists, ESIEA, abusive lawsuits, POESY\nShare | Tweet | Share | Share",
+          "after": ""
+        }
+      ]
+    },
+    "resolves_classification_error": "http_400_invalid_prompt",
+    "relevance": "related",
+    "topics": [
+      "political_institutions",
+      "artificial_intelligence"
+    ],
+    "confidence": 0.94,
+    "english_summary": "Greek spokesperson Pavlos Marinakis endorsed POESY’s code of ethics for AI use in media while defending press freedom and safeguards against abusive lawsuits. He also cited joint training for war correspondents.",
+    "ticker_message": "Greek spokesperson endorses a media AI code of ethics alongside press-freedom safeguards.",
+    "evidence_status": "reported",
+    "evidence_quote": "πήραν μια πολύ σημαντική πρωτοβουλία για τον τρόπο χρήσης της τεχνητής νοημοσύνης στα Μέσα.",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Pavlos Marinakis, Greek government spokesperson",
+        "summary": "Endorses an ethical code governing AI use in media and rules against abusive lawsuits while preserving press freedom.",
+        "target": "Journalistic ethics and democratic press rights",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Κώδικας Δεοντολογίας"
+      }
+    ],
+    "short_rationale": "The speech endorses a specific code of ethics governing AI use in journalism in an explicit discussion of protecting democratic rights and press freedom. This supports artificial_intelligence alongside political_institutions. It is an endorsement of POESY’s initiative, not a claim that the government enacted an AI law. Ordinary training or a passing AI reference alone would not qualify.",
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4",
+    "source_evidence_fingerprint_after": "c0a14933e05add2aa631fc83c4d7bbcd217ca67b3cb75582c0b1997cd876dfd5"
   }
 ]
