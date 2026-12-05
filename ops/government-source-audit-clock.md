@@ -49,3 +49,12 @@ before another model attempt. Reports list actual attempts, remaining comparison
 open findings, classification holds and missing IDs separately. Comparison
 completion is not editorial approval: open findings and inaccessible sources
 continue to prevent review completion. Signed human reviews are not modified.
+
+The audit passes a deep working copy to collection readers. Fetched publication
+metadata is source evidence; the saved record remains the model comparison and
+checkpoint input. `config/government_audit_input_repairs.json` binds three
+completed comparisons affected by the earlier Italy reader mutation to their
+exact published and erroneous checkpoint fingerprints. Only those proven
+corrected inputs bypass the normal 24-hour completed-work cooldown once. Failed
+or interrupted evaluations remain held, and existing findings remain candidates
+until a successful corrected comparison. No audit policy or cohort reset is used.

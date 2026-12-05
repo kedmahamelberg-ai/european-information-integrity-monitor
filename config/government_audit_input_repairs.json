@@ -1,0 +1,29 @@
+{
+  "128a9ad7ac21940e23af": {
+    "published_fingerprint": "364e7595eaaec99917f141b44ee5a73bc1270f848e9b0e6929a4f7c2ac43aded",
+    "mutated_fingerprint": "7f4006b5d48d386a712328844a72bce119cc663f9448e6c188943dc18370983a",
+    "source_url": "https://www.governo.it/it/articolo/conversazione-telefonica-con-il-presidente-degli-emirati-arabi-uniti/32745",
+    "source_sha256": "e6a0b2a9f0a8138231d508c9796259bf2578b9b05f0e5686f34b6fef3ae51674",
+    "evidence_run": 47560522497,
+    "evidence_artifact": 15950321317,
+    "reason": "Completed comparison received reader-mutated publication metadata instead of the published record. Recompare only this exact repaired input; preserve old findings until comparison succeeds."
+  },
+  "15df4df0396e5c2d730c": {
+    "published_fingerprint": "d094679603e48fbefcc503580f2592c0e3427462899b21e9f3343ca1b161b8c4",
+    "mutated_fingerprint": "b965e23f45af11db8698fbd30fdbaaacc06338fed3c3ee993a0cdba803e353a4",
+    "source_url": "https://www.governo.it/it/articolo/il-presidente-meloni-allassemblea-generale-assolombarda/32816",
+    "source_sha256": "5847adadd706184764af6610e59b4b138a6da60098cc7beb40aec6fb1cab6c12",
+    "evidence_run": 47560522497,
+    "evidence_artifact": 15950321317,
+    "reason": "Completed comparison received reader-mutated publication metadata instead of the published record. Recompare only this exact repaired input; preserve old findings until comparison succeeds."
+  },
+  "1b999f0f79d4ba9a9517": {
+    "published_fingerprint": "8d54f587803551280b0a8c6640530ddbdac05a4ef02558659aff947506752c4c",
+    "mutated_fingerprint": "885c858e0ef1dee9c9d860c4bc1c4da82e92264d9831f0788f15c304cc46c5de",
+    "source_url": "https://www.governo.it/it/articolo/convocazione-del-consiglio-dei-ministri-n-192/32831",
+    "source_sha256": "7321c769469ecc7ffc18da5f6c0d4e2cd91c89242bf607c73c9d9066697a2a19",
+    "evidence_run": 47560522497,
+    "evidence_artifact": 15950321317,
+    "reason": "Completed comparison received reader-mutated publication metadata instead of the published record. Recompare only this exact repaired input; preserve old findings until comparison succeeds."
+  }
+}
