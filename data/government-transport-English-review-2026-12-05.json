@@ -1,0 +1,19 @@
+{
+  "review_origin": "source_reviewed_agent",
+  "human_approval_implied": false,
+  "id": "7e1004058fd363c66a72",
+  "source_url": "https://www.primeminister.am/en/press-release/item/2026/12/04/Nikol-Pashinyan-online-course/",
+  "source_sha256": "c6ac7159d3c53511bdf5038dfa5f0068526976e8fa6c9d5d97ecadd03103472b",
+  "source_chars": 987,
+  "complete_original_read": true,
+  "native_publication_date": "2026-12-04",
+  "finding": "An official English article was unnecessarily treated as translated input, allowing paraphrased English wording to become evidence quotations. The actual AI governance connection and published summary/ticker are supported and retained.",
+  "fix": "Preserve original English for explicitly English Armenian URLs and publisher English Malta release variants. Replace this item’s main/viewpoint/AI evidence with literal original wording and retain a complete hash-bound English source proof. No model replay or reclassification of historical records.",
+  "italy_transport_finding": {
+    "run": 47496812379,
+    "exception": "IncompleteRead",
+    "partial_bytes": 48562,
+    "fix": "Retry the same read-only GET within the existing three-attempt bound; discard the partial response and diagnose persistent failures as incomplete_response. Never accept partial HTML or retry access denials."
+  },
+  "limits": "This is a bounded transport repair and one source quotation correction. San Marino, Montenegro and Moldova remain unverified in the morning run; full all-country and item-by-item source QA remains incomplete."
+}

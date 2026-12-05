@@ -64,6 +64,8 @@ jobs:
           allowed = {
               '.github/workflows/site.yml',
               'data/government_corrections.json',
+              'data/government-transport-English-review-2026-12-05.json',
+              'tests/test_partial_reads_and_English_sources.py',
               'data/government-andorra-review-2026-12-05.json',
               'tests/test_andorra_ai_safeguard_review.py',
               'data/government_full_sources.json',
