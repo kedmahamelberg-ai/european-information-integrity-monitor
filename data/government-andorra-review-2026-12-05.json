@@ -1,0 +1,26 @@
+{
+  "review_origin": "source_reviewed_agent",
+  "human_approval_implied": false,
+  "id": "4382e3d7c0f6a2acc89d",
+  "source_url": "https://www.govern.ad/ca/w/andorra-defensa-davant-del-consell-d-europa-un-model-educatiu-que-dona-veu-als-joves-i-els-fa-particips-de-les-decisions",
+  "source_sha256": "cc96d29bae5cc8a738df45601c56e0345853bc4550741352a2c4eb2bd789761a",
+  "source_chars": 2821,
+  "complete_original_read": true,
+  "full_English_translation_reviewed": true,
+  "publication_date": "2026-12-04",
+  "fault": "Model HTTP400 hold left a source-supported AI-governance position unpublished; saved summary omitted the specific personal-data safeguard.",
+  "root_cause_limits": "The old private API response and seed are not retained here; no claim about the provider’s exact rejection cause. No model retry or taxonomy change.",
+  "source_evidence": [
+    "Davant dels reptes de la intel·ligència artificial",
+    "En aquest sentit, el secretari d’Estat ha exposat el Pla integral per al bon ús de la tecnologia en l’àmbit educatiu, que prioritza la formació del professorat, el benestar de l’alumnat i la protecció de les dades personals."
+  ],
+  "correction_fields": [
+    "topics",
+    "english_summary",
+    "ticker_message",
+    "short_rationale",
+    "viewpoints",
+    "translation_evidence"
+  ],
+  "audit_scope": "This exact item only. Other held records and the full historical audit remain incomplete."
+}
