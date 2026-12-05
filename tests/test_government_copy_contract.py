@@ -11,7 +11,7 @@ from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 import collect_government_news as c
 import audit_government_sources as audit
-from government_copy_contract import copy_fact_issues, enumeration_facts, invented_translation_notice
+from government_copy_contract import COPY_FACT_GUIDANCE, copy_fact_issues, enumeration_facts, invented_translation_notice
 from government_reviews import apply_confirmed_corrections
 
 SOURCE = ('The president has appointed the following ambassadors. '
@@ -19,6 +19,54 @@ SOURCE = ('The president has appointed the following ambassadors. '
           'Liu Jun was appointed ambassador to Bahrain, replacing Ni Ruchi.')
 
 class CopyContractTests(unittest.TestCase):
+    def test_period_rules_reach_existing_model_stages_without_extra_requests(self):
+        source = 'Each donor contributes 90 million over 2027–2029, totaling 180 million.'
+        modes = ({}, {'classification':False}, {'classification':False,'summary_only':True},
+                 {'classification':False,'topic_review':True},
+                 {'classification':False,'topic_candidates':{'technology_supply_chains':source}},
+                 {'classification':False,'ai_review':True})
+        for kwargs in modes:
+            with self.subTest(kwargs=kwargs), patch.dict(os.environ,OPENAI_API_KEY='no-network'), patch(
+                    'urllib.request.urlopen',side_effect=RuntimeError('capture')) as request:
+                with self.assertRaises(RuntimeError):c.ask_openai(source,**kwargs)
+                payload=json.loads(request.call_args.args[0].data)
+                self.assertIn(COPY_FACT_GUIDANCE,json.dumps(payload,ensure_ascii=False))
+                self.assertEqual(request.call_count,1)
+        with patch.dict(os.environ,OPENAI_API_KEY='no-network'), patch(
+                'urllib.request.urlopen',side_effect=RuntimeError('capture')) as request:
+            with self.assertRaises(RuntimeError):audit.audit_model(source,{'id':'period','url':'https://example.test'})
+            self.assertIn(COPY_FACT_GUIDANCE,json.dumps(json.loads(request.call_args.args[0].data),ensure_ascii=False))
+            self.assertEqual(request.call_count,1)
+
+    def test_Iceland_period_correction_is_bound_idempotent_and_preserves_labels(self):
+        root=Path(__file__).resolve().parents[1]
+        correction=next(x for x in json.loads((root/'data/government_corrections.json').read_text())
+                        if x['id']=='30e9d71a8f1e33eb87e2')
+        receipt=json.loads((root/'data/government-funding-period-review-2026-12-05.json').read_text())
+        item={'id':correction['id'],'url':correction['source_url'],
+              'title':'Fullt hús á ráðstefnu um menningu og listir á Vestfjörðum',
+              'published_at':'2026-12-04T00:00:00+00:00','published_date':'2026-12-04',
+              'source_text_chars':3113,'translated_text_chars':3552,'topics':[],
+              'relevance':'not_related','ticker_message':'Existing correct ticker.',
+              'english_summary':receipt['fault']['before']}
+        self.assertIn('annually',item['english_summary'])
+        self.assertEqual(apply_confirmed_corrections([item],[correction]),([item['id']],[]))
+        self.assertEqual(item['english_summary'],receipt['fault']['after'])
+        self.assertIn('over 2027–2029',item['english_summary'])
+        self.assertNotIn('annually',item['english_summary'])
+        self.assertEqual(item['topics'],[]);self.assertEqual(item['relevance'],'not_related')
+        self.assertEqual(item['published_date'],'2026-12-04')
+        self.assertEqual(item['ticker_message'],'Existing correct ticker.')
+        self.assertFalse(item['human_reviewed'])
+        corrected=copy.deepcopy(item)
+        self.assertEqual(apply_confirmed_corrections([item],[correction]),([item['id']],[]))
+        self.assertEqual(item,corrected)
+        for changed in ({'human_reviewed':True},{'source_text_sha256':'source-changed'},
+                        {'published_at':'2026-12-05T00:00:00+00:00'}):
+            held={**item,**changed};before=copy.deepcopy(held)
+            self.assertEqual(apply_confirmed_corrections([held],[correction]),([],[item['id']]))
+            self.assertEqual(held,before)
+
     def test_complete_source_list_controls_count_not_unrelated_numbers(self):
         source=SOURCE+' Last year the office had nine projects.'
         issues=copy_fact_issues(source,{'ticker_message':'China announces ambassador appointments to nine countries.'})
