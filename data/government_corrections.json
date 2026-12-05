@@ -6667,5 +6667,99 @@
       "english_translation": "Led by Prime Minister Nikol Pashinyan, the leadership of several public authorities participated in the online launch of a programme entitled \"AI for Policymaking\", designed and delivered by the Oxford Internet Institute at the University of Oxford. Developed for the Government of Armenia, the programme aims to explore one of the most pressing issues facing governments: how to harness the potential of AI to enhance governance efficiency, make policymaking more evidence-based, and improve the quality of services provided to citizens, while supporting the effective and responsible adoption of AI and managing the potential ethical and technological risks associated with its implementation. Bringing together leading scholars from Oxford, experts in the field, and senior government officials from Armenian public authorities, the programme combines research-based discussions with a focus on practical application. Further sessions will take place as part of the ongoing programme."
     },
     "source_evidence_fingerprint_after": "7dbfbc00bceff77c21beaa24ee949666d0b73630fafe226d52829c073d4b45fd"
+  },
+  {
+    "id": "1027d517d8ff4b56f2f1",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Stéphanie Obertin, Luxembourg Minister for Research and Higher Education",
+        "summary": "Luxembourg supports more targeted and results-oriented European research partnerships, with full Member State involvement and fair participation conditions.",
+        "target": "European partnerships under the next Horizon Europe Framework Programme",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Stéphanie Obertin expressed Luxembourg’s support for simplifying the landscape of European partnerships by prioritising partnerships that are more targeted and more results-oriented."
+      }
+    ],
+    "evidence_status": "reported",
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4",
+    "confidence": 0.98,
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-05T09:16:43.132822+00:00",
+    "source_url": "https://gouvernement.lu/fr/actualites/toutes_actualites/communiques/2026/12-decembre/03-04-obertin-bruxelles-munich.html",
+    "source_evidence_fingerprint": "25aed97d22cd88738f7e7df5ce3539c937c9b22b7e6444a0d01ffbbc23bfa98b",
+    "reviewed_source_sha256": "d1021e6b763df1f8e207328988c5d08c2cdf73a383ffca371cd4d1c229ab9932",
+    "source_text_sha256": "d1021e6b763df1f8e207328988c5d08c2cdf73a383ffca371cd4d1c229ab9932",
+    "source_text_chars": 2902,
+    "relevance": "not_related",
+    "topics": [],
+    "english_summary": "Luxembourg, Czechia, Finland and Spain applied to create Genome EDIC to sustain European genomic-data infrastructure. Luxembourg proposed hosting its seat. Stéphanie Obertin also advocated targeted European research partnerships and presented programmes to attract scientific talent.",
+    "ticker_message": "Luxembourg and three partners applied to create Genome EDIC; Luxembourg offered to host its seat.",
+    "evidence_quote": "",
+    "short_rationale": "The release reports European research coordination, a proposed genomic-data consortium and scientific-talent programmes. Personalised medicine and secure data access alone do not establish a collective health threat, biosecurity response, technology dependency or supply-chain protection. No security topic is supported by this complete source.",
+    "topic_evidence": {},
+    "recovered_topic_evidence": {},
+    "source_evidence_fingerprint_after": "25aed97d22cd88738f7e7df5ce3539c937c9b22b7e6444a0d01ffbbc23bfa98b"
+  },
+  {
+    "id": "33ae6edef2e6a5d81e81",
+    "roles": [
+      {
+        "entity": "United Kingdom",
+        "entity_code": "GBR",
+        "role": "under_pressure",
+        "evidence_quote": "The claims made by the Russian Federation, and the subsequent summoning of the British and French Ambassadors in Moscow today, is a new low for the Kremlin and clearly a tactic to distract from our efforts to secure a just and lasting peace in Ukraine and Russia’s ongoing attacks on Ukrainian civilians.",
+        "rationale": "The statement reports Russian attacks on Ukrainian civilians and claims directed at the UK, while rejecting the accusations."
+      },
+      {
+        "entity": "Russia",
+        "entity_code": "RUS",
+        "role": "projecting_power",
+        "evidence_quote": "The claims made by the Russian Federation, and the subsequent summoning of the British and French Ambassadors in Moscow today, is a new low for the Kremlin and clearly a tactic to distract from our efforts to secure a just and lasting peace in Ukraine and Russia’s ongoing attacks on Ukrainian civilians.",
+        "rationale": "Russia is described as conducting ongoing attacks in Ukraine and advancing claims characterized as disinformation."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "United Kingdom",
+        "summary": "Rejects Russian accusations as disinformation, says Russia’s invasion and attacks must end, and calls for ceasefire and peace talks.",
+        "target": "Russia",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "Our position could not be clearer, we want an immediate ceasefire in Ukraine, an end to Russia’s barbaric invasion, and the cessation of escalation across Europe."
+      }
+    ],
+    "evidence_status": "reported",
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4",
+    "confidence": 0.95,
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-05T09:16:43.132822+00:00",
+    "source_url": "https://www.gov.uk/government/news/a-joint-statement-from-downing-street-and-the-elysee-palace-4-december-2026",
+    "source_evidence_fingerprint": "850e76107fde7bdd0f75e9659281a46b2390be7eda619f08fe228c6c3bb4af42",
+    "reviewed_source_sha256": "4ca1f905fee741acb2d63d1b2a2122edce46d49f4fad99026966921f97d1a299",
+    "source_text_sha256": "4ca1f905fee741acb2d63d1b2a2122edce46d49f4fad99026966921f97d1a299",
+    "source_text_chars": 827,
+    "relevance": "related",
+    "topics": [
+      "armed_conflict",
+      "information_influence",
+      "nuclear_cbrn",
+      "diplomacy_alliances"
+    ],
+    "english_summary": "The statement rejected Russian claims and called the summoning of British and French ambassadors in Moscow a distraction. It urged an immediate ceasefire, an end to Russia’s invasion and escalation, and serious peace talks, including another round with Ukraine, the US and Europe’s negotiating team.",
+    "ticker_message": "UK denounces Russian disinformation, invasion and nuclear threats, and urges a ceasefire and peace talks on Ukraine.",
+    "short_rationale": "The statement addresses Russia’s invasion and attacks on Ukrainian civilians, denies Russian accusations as disinformation, condemns Russia’s nuclear threats, and calls for serious peace talks involving Ukraine, the US, and Europe’s negotiating team. The call to end escalation does not establish a separate other-security topic.",
+    "evidence_quote": "The claims made by the Russian Federation, and the subsequent summoning of the British and French Ambassadors in Moscow today, is a new low for the Kremlin and clearly a tactic to distract from our efforts to secure a just and lasting peace in Ukraine and Russia’s ongoing attacks on Ukrainian civilians.",
+    "source_language": "en",
+    "translated_text_chars": 827,
+    "translation_complete": true,
+    "translation_evidence": {
+      "source_text_sha256": "4ca1f905fee741acb2d63d1b2a2122edce46d49f4fad99026966921f97d1a299",
+      "translation_sha256": "4ca1f905fee741acb2d63d1b2a2122edce46d49f4fad99026966921f97d1a299",
+      "english_translation": "The claims made by the Russian Federation, and the subsequent summoning of the British and French Ambassadors in Moscow today, is a new low for the Kremlin and clearly a tactic to distract from our efforts to secure a just and lasting peace in Ukraine and Russia’s ongoing attacks on Ukrainian civilians. We vehemently deny the existence of this call, and all the accusations relating to this crude attempt at disinformation. Our position could not be clearer, we want an immediate ceasefire in Ukraine, an end to Russia’s barbaric invasion, and the cessation of escalation across Europe. We call on Russia to stop their blatant stalling tactics and irresponsible nuclear threats, and to engage seriously in peace talks, including committing to the next round of discussions with Ukraine, the US, and Europe’s negotiating team."
+    },
+    "source_evidence_fingerprint_after": "ef204cdafb0433d10d679e2b84b218002c67944a536d0230ccec5248399788f7"
   }
 ]

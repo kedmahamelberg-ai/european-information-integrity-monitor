@@ -1,0 +1,37 @@
+{
+  "review_origin": "source_reviewed_agent",
+  "human_approval_implied": false,
+  "scope": "Shared classifier/independent topic review/confirmation/AI review and source-auditor prompt rules, publisher-declared English evidence handling, and two bounded source-reviewed corrections. No taxonomy change, classifier version bump, historical model replay, new scheduler or added model call.",
+  "items": [
+    {
+      "id": "1027d517d8ff4b56f2f1",
+      "source_url": "https://gouvernement.lu/fr/actualites/toutes_actualites/communiques/2026/12-decembre/03-04-obertin-bruxelles-munich.html",
+      "native_date": "2026-12-04",
+      "review_origin": "source_reviewed_agent",
+      "human_approval_implied": false,
+      "complete_original_read": true,
+      "source_sha256": "d1021e6b763df1f8e207328988c5d08c2cdf73a383ffca371cd4d1c229ab9932",
+      "source_chars": 2902,
+      "reason": "Complete French original supports research coordination and a four-country request/hosting proposal, without the qualifying health or technology-supply-chain security propositions. Remove both unsupported labels and artificial word packing. The earlier word supports alone did not falsely claim approval; that audit allegation is rejected.",
+      "old_private_input_limit": "Old full translated input is not retained. No claim about its exact historical text or provider reasoning. The current complete official original and published fields establish the correction.",
+      "summary_words": 35,
+      "ticker_words": 15
+    },
+    {
+      "id": "33ae6edef2e6a5d81e81",
+      "source_url": "https://www.gov.uk/government/news/a-joint-statement-from-downing-street-and-the-elysee-palace-4-december-2026",
+      "native_date": "2026-12-04",
+      "review_origin": "source_reviewed_agent",
+      "human_approval_implied": false,
+      "complete_original_read": true,
+      "source_sha256": "4ca1f905fee741acb2d63d1b2a2122edce46d49f4fad99026966921f97d1a299",
+      "source_chars": 827,
+      "reason": "Official English GOV.UK wording must be the classification and quotation source. Replace only nonliteral main/role/viewpoint evidence and bind the full original; preserve supported topics and public summary/ticker. The old nuclear-rationale allegation is false; the rationale already explains nuclear threats.",
+      "old_private_input_limit": "Old full translated input is not retained. No claim about its exact historical text or provider reasoning. The current complete official original and published fields establish the correction.",
+      "summary_words": 45,
+      "ticker_words": 17
+    }
+  ],
+  "rules": "A topic needs its own source-stated qualifying proposition rather than sector/benefit/adjective cues. English originals remain literal classification evidence; translated prose cannot become quotations from an English publisher. Proposals can qualify where the source supplies the existing security connection; no blanket ban on data research or governance safeguards.",
+  "limits": "The full historical source audit remains incomplete; the changes strengthen future checks, without claiming that all existing records have passed review."
+}
