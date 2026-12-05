@@ -66,6 +66,7 @@ class SourceAuditTests(unittest.TestCase):
         now = dt.datetime.now(dt.timezone.utc)
         old = (now - dt.timedelta(days=3)).isoformat()
         attempted = {self.item["id"]: {"fingerprint": audit_fingerprint(self.item),
+                                      "record_fingerprint": audit.record_fingerprint(self.item),
                                       "at": old, "outcome": "evaluation_incomplete"}}
         self.assertEqual(select_batch([self.item], {}, attempted, 15, now), [])
         attempted[self.item["id"]].pop("outcome")
@@ -75,6 +76,14 @@ class SourceAuditTests(unittest.TestCase):
         self.assertEqual(select_batch([self.item], {}, attempted, 15, now), [self.item])
         changed = dict(self.item, english_summary="Source-reviewed corrected summary.")
         self.assertEqual(select_batch([changed], {}, attempted, 15, now, findings=findings), [changed])
+
+    def test_prompt_change_alone_never_releases_an_unchanged_model_failure(self):
+        now=dt.datetime.now(dt.timezone.utc)
+        attempted={self.item['id']:{'fingerprint':'prior-policy','at':now.isoformat(),
+                    'outcome':'evaluation_incomplete'}}
+        self.assertEqual(select_batch([self.item],{},attempted,15,now),[])
+        attempted[self.item['id']]['record_fingerprint']=audit.record_fingerprint(self.item)
+        self.assertEqual(select_batch([self.item],{},attempted,15,now),[])
 
     def test_progress_does_not_count_stale_checks_or_open_findings_as_clean(self):
         second = dict(self.item, id="second")
@@ -87,7 +96,8 @@ class SourceAuditTests(unittest.TestCase):
         self.assertEqual(progress["awaiting_current_comparison"], 1)
 
     def test_reported_holds_require_current_inputs_and_include_interrupted_attempts(self):
-        attempted = {self.item['id']: {'fingerprint': audit_fingerprint(self.item), 'outcome': 'started'}}
+        attempted = {self.item['id']: {'fingerprint': audit_fingerprint(self.item),
+            'record_fingerprint': audit.record_fingerprint(self.item), 'outcome': 'started'}}
         progress = audit.audit_progress([self.item], {}, {}, attempted)
         self.assertEqual(progress['held_model_ids'], [self.item['id']])
         changed = dict(self.item, english_summary='Corrected from the original source.')

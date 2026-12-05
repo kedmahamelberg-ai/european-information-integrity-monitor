@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       limit:
-        description: Maximum new or changed government records to audit (1-30)
+        description: Routine priority batch (1-30); approved historical backlog uses its bounded profile
         required: false
         default: "15"
         type: string
@@ -46,7 +46,7 @@ jobs:
             government-source-audit-v1-${{ github.ref_name }}-
       - name: Plan exact source access
         id: source_plan
-        run: python scripts/audit_government_sources.py --limit "$AUDIT_LIMIT" --plan
+        run: python scripts/government_audit_backfill.py --limit "$AUDIT_LIMIT" --plan
       - name: Connect the Malta archive route when needed
         id: malta_warp
         if: steps.source_plan.outputs.needs_malta == 'true' && vars.MALTA_WARP_TERMS_APPROVED == 'true'
@@ -55,7 +55,7 @@ jobs:
           MALTA_WARP_TERMS_APPROVED: ${{ vars.MALTA_WARP_TERMS_APPROVED }}
         run: bash scripts/setup_malta_warp.sh
       - name: Compare exact official sources and saved labels
-        run: python scripts/audit_government_sources.py --limit "$AUDIT_LIMIT"
+        run: python scripts/government_audit_backfill.py --limit "$AUDIT_LIMIT"
       - name: Disconnect the Malta archive route
         if: always() && steps.malta_warp.outcome == 'success'
         run: sudo warp-cli --accept-tos disconnect
