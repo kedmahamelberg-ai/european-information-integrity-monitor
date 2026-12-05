@@ -1,0 +1,22 @@
+{
+  "review_origin": "source_reviewed_agent",
+  "human_approval_implied": false,
+  "items": [
+    {
+      "id": "6cd0b4437ab11eee529c",
+      "source_url": "https://media.gov.gr/omilia-yfypourgou-para-to-prothypourgo-kai-kyvernitikou-ekprosopou-pavlou-marinaki-stin-ekpaideftiki-imerida-tou-symvouliou-tis-evropis-kai-tis-poesy-gia-tis-katachristikes-agoges-slapps/",
+      "complete_original_read": true,
+      "complete_cached_English_reviewed": true,
+      "source_sha256": "ec23fa9d63132c82dc15cb5ac6dd8ec60a109726e272a1fdf93b87063cc8ac74",
+      "source_chars": 5511,
+      "fields": [
+        "topics",
+        "english_summary",
+        "ticker_message",
+        "short_rationale"
+      ],
+      "reason": "Named media AI ethics code endorsed within democratic-rights/press-freedom protection. Prior model API400 held record; exact old response payload unavailable. Greek reader also included a changing view count and footer after malformed p; div boundary now removes these without trimming article prose."
+    }
+  ],
+  "scope": "One source-reviewed Dec4 correction; no blanket certification and no invented Dec5 record."
+}

@@ -302,6 +302,26 @@ class ClassText(HTMLParser):
         if self.depth and not self.skip_depth and data.strip(): self.parts.append(data.strip())
 
 
+class GreekArticleText(HTMLParser):
+    """Follow the article div boundary even when the publisher leaves a p open."""
+    def __init__(self):
+        super().__init__(); self.depth=0; self.ignored_div=None; self.hidden=0; self.parts=[]
+    def handle_starttag(self, tag, attrs):
+        classes=dict(attrs).get('class','').split()
+        if tag=='div':
+            if self.depth: self.depth+=1
+            elif 'entry-content' in classes: self.depth=1
+            if self.depth and 'post-views' in classes: self.ignored_div=self.depth
+        if self.depth and tag in {'script','style'}: self.hidden+=1
+    def handle_endtag(self, tag):
+        if self.depth and tag in {'script','style'}: self.hidden=max(0,self.hidden-1)
+        if tag=='div' and self.depth:
+            if self.ignored_div==self.depth: self.ignored_div=None
+            self.depth-=1
+    def handle_data(self, data):
+        if self.depth and self.ignored_div is None and not self.hidden and data.strip(): self.parts.append(data.strip())
+
+
 class BelarusCards(HTMLParser):
     """Read only dated article cards from the presidency's Events section."""
     def __init__(self):
@@ -3195,7 +3215,7 @@ def article_text(item):
         return article
     if item["country_code"]=="GR":
         _,body=fetch(item["url"])
-        parser=ClassText("entry-content"); parser.feed(body.decode("utf-8","replace"))
+        parser=GreekArticleText(); parser.feed(body.decode("utf-8","replace"))
         article=re.sub(r'\s+',' ',' '.join(parser.parts)).strip()
         if len(article)<40: raise RuntimeError("Greek official press article has no usable text")
         return article
