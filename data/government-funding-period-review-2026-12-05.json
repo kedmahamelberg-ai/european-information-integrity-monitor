@@ -1,0 +1,28 @@
+{
+  "review_origin": "source_reviewed_agent",
+  "human_approval_implied": false,
+  "id": "30e9d71a8f1e33eb87e2",
+  "source_url": "https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-04-fullt-hus-a-radstefnu-um-menningu-og-listir-a-vestfjordum",
+  "source_sha256": "041a7a46f11910606e418228a48fd8fcc5e660cfd863fe64373f29f74d0a79c1",
+  "source_chars": 3113,
+  "complete_original_read": true,
+  "exact_source_passage": "Ráðuneytið og Ísafjarðarbær leggja hvort um sig 90 milljónir króna til rekstrarins á tímabilinu, samtals 180 milljónir króna.",
+  "source_period": "2027–2029",
+  "fault": {
+    "field": "english_summary",
+    "before": "The ministry and local partners organized a culture and arts conference in Ísafjörður on 26 November 2026. At its opening, the ministry and Ísafjarðarbær each agreed to contribute 90 million krónur annually to Edinborgarhúsið’s operating support for 2027–2029, totaling 180 million annually.",
+    "after": "The ministry, Ísafjarðarbær and Edinborgarhúsið signed an operating-support agreement at the 26 November culture conference in Ísafjörður. The ministry and municipality will each contribute 90 million krónur over 2027–2029, totaling 180 million for the three-year period.",
+    "kind": "editorial",
+    "explanation": "Each donor contributes 90 million over the period, a combined three-year total of 180 million. The source does not state an annual payment."
+  },
+  "preserved": [
+    "publication date 4 December 2026",
+    "conference date 26 November 2026",
+    "not_related and empty topics",
+    "ticker",
+    "stable ID and source URL",
+    "all signed human reviews"
+  ],
+  "root_fix": "Shared translation, classification, confirmation, summary and independent-audit copy rules explicitly distinguish annual rates from multi-year totals and each donor from each year. No taxonomy change, extra model call, version reset or historical replay.",
+  "limits": "The old full private translation is not retained. The complete original establishes the public-copy correction; no unsupported claim about that historical translation or a completed historical audit."
+}

@@ -6761,5 +6761,16 @@
       "english_translation": "The claims made by the Russian Federation, and the subsequent summoning of the British and French Ambassadors in Moscow today, is a new low for the Kremlin and clearly a tactic to distract from our efforts to secure a just and lasting peace in Ukraine and Russia’s ongoing attacks on Ukrainian civilians. We vehemently deny the existence of this call, and all the accusations relating to this crude attempt at disinformation. Our position could not be clearer, we want an immediate ceasefire in Ukraine, an end to Russia’s barbaric invasion, and the cessation of escalation across Europe. We call on Russia to stop their blatant stalling tactics and irresponsible nuclear threats, and to engage seriously in peace talks, including committing to the next round of discussions with Ukraine, the US, and Europe’s negotiating team."
     },
     "source_evidence_fingerprint_after": "ef204cdafb0433d10d679e2b84b218002c67944a536d0230ccec5248399788f7"
+  },
+  {
+    "id": "30e9d71a8f1e33eb87e2",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-05T16:47:01.314507+00:00",
+    "source_url": "https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-04-fullt-hus-a-radstefnu-um-menningu-og-listir-a-vestfjordum",
+    "source_evidence_fingerprint": "9c7047380aa1120190326fb9e6823dfac30c075a9e53f0e569b692f0221ba856",
+    "reviewed_source_sha256": "041a7a46f11910606e418228a48fd8fcc5e660cfd863fe64373f29f74d0a79c1",
+    "source_text_sha256": "041a7a46f11910606e418228a48fd8fcc5e660cfd863fe64373f29f74d0a79c1",
+    "source_text_chars": 3113,
+    "english_summary": "The ministry, Ísafjarðarbær and Edinborgarhúsið signed an operating-support agreement at the 26 November culture conference in Ísafjörður. The ministry and municipality will each contribute 90 million krónur over 2027–2029, totaling 180 million for the three-year period."
   }
 ]
