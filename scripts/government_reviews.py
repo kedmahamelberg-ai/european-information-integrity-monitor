@@ -26,6 +26,12 @@ REVIEW_FIELDS = (
 )
 
 
+PRIVATE_CHECKPOINT_FIELDS = frozenset({
+    "text", "english_translation", "translation_checkpoint", "model_recovery_version",
+    "topic_evidence", "recovered_topic_evidence", "classification_diagnostics",
+})
+
+
 def source_fingerprint(item):
     """Bind a review to the saved source evidence, independent of AI labels."""
     source = {key: item.get(key) for key in SOURCE_FIELDS}
@@ -61,12 +67,15 @@ def citation_fingerprints(item, fingerprint):
     return values
 
 
-def apply_confirmed_corrections(items, corrections):
+def apply_confirmed_corrections(items, corrections, *, public=False):
     """Mutate matching items and return (applied IDs, stale IDs)."""
     by_id = {correction["id"]: correction for correction in corrections
              if correction.get("id")}
     applied, stale = [], []
     for item in items:
+        if public:
+            for field in PRIVATE_CHECKPOINT_FIELDS:
+                item.pop(field, None)
         correction = by_id.get(item.get("id"))
         if not correction:
             continue
@@ -157,7 +166,7 @@ def apply_confirmed_corrections(items, corrections):
                                *correction.get("secondary_narratives", [])]
                               if correction.get("related") else [])
         for key in REVIEW_FIELDS:
-            if key in correction:
+            if key in correction and not (public and key in PRIVATE_CHECKPOINT_FIELDS):
                 item[key] = correction[key]
         if correction.get("source_repair_only"):
             # Repair access without claiming that the article's classification
