@@ -6579,5 +6579,47 @@
     "topic_contract_version": "government-topics-2",
     "topic_review_version": "government-topic-review-4",
     "source_evidence_fingerprint_after": "938c8c0f85c4cb2155d925e48dede864fbdd22fa416180d28c49f2441878e1ac"
+  },
+  {
+    "id": "4382e3d7c0f6a2acc89d",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-05T07:50:10.925391+00:00",
+    "source_url": "https://www.govern.ad/ca/w/andorra-defensa-davant-del-consell-d-europa-un-model-educatiu-que-dona-veu-als-joves-i-els-fa-particips-de-les-decisions",
+    "source_evidence_fingerprint": "c5a8291dfd0412f3a195507b5e5b4b23796ef8e2d0fcbc6bb7c1e93ab7e1ed94",
+    "reviewed_source_sha256": "cc96d29bae5cc8a738df45601c56e0345853bc4550741352a2c4eb2bd789761a",
+    "source_text_sha256": "cc96d29bae5cc8a738df45601c56e0345853bc4550741352a2c4eb2bd789761a",
+    "source_text_chars": 2821,
+    "translated_text_chars": 2661,
+    "translation_complete": true,
+    "resolves_classification_error": "http_400_invalid_prompt",
+    "relevance": "related",
+    "topics": [
+      "artificial_intelligence"
+    ],
+    "english_summary": "Andorra called for responsible classroom AI use at a Council of Europe education conference, presenting a technology-use plan that prioritises teacher training, student wellbeing and personal-data protection. It also presented its model of democratic participation in education.",
+    "ticker_message": "Andorra backs safeguards for classroom AI use, including personal-data protection and teacher training.",
+    "short_rationale": "The complete source connects its classroom-AI position to a named technology-use plan prioritising student wellbeing and personal-data protection. This is a substantive AI-governance safeguard, supporting artificial_intelligence under the existing scope. Ordinary teacher training, democratic participation and an education conference alone would not qualify. The release presents a policy position and plan, not measured implementation outcomes; it does not establish a separate cyber threat or defence role.",
+    "evidence_quote": "Faced with the challenges of artificial intelligence, Andorra advocated the gradual and responsible incorporation of technology into classrooms, with teachers playing a key role.",
+    "evidence_status": "reported",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Andorran Secretary of State for Education and Universities Josep Anton Bardina",
+        "summary": "Andorra called for responsible classroom AI use at a Council of Europe education conference, presenting a technology-use plan that prioritises teacher training, student wellbeing and personal-data protection. It also presented its model of democratic participation in education.",
+        "target": "Responsible classroom AI use and safeguards for students",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Faced with the challenges of artificial intelligence, Andorra advocated the gradual and responsible incorporation of technology into classrooms, with teachers playing a key role."
+      }
+    ],
+    "confidence": 0.93,
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4",
+    "translation_evidence": {
+      "source_text_sha256": "cc96d29bae5cc8a738df45601c56e0345853bc4550741352a2c4eb2bd789761a",
+      "translation_sha256": "7c83e32b5d18953eb3a5093b3a68474640590f7b1df88b8c8ce65c873bc87b0a",
+      "english_translation": "Andorra has highlighted its educational model, based on youth participation, critical thinking and democratic values, at the Council of Europe’s 27th Standing Conference of Ministers of Education, taking place in Podgorica, Montenegro. The Secretary of State for Education and Universities, Josep Anton Bardina, led the Andorran delegation at the meeting, which brought together representatives of 40 European countries.\n\nThe conference was marked by the launch of the new European Space for Citizenship Education, an initiative to promote democratic values in schools and encourage cooperation between countries. In this context, Andorra shared experiences such as class assemblies, children’s councils in the seven parishes and the General Council of Young People, which enable pupils to learn to debate, defend proposals and participate in decisions affecting them. “Democracy is also learned at school, when pupils can express their opinions, listen to others and participate in decisions,” Bardina stressed.\n\nAndorra also highlighted its contribution to the Council of Europe’s reference framework of competences for a democratic culture, promoted during Andorra’s presidency of the Committee of Ministers in 2013, which the Government has recently translated into Catalan to facilitate its use in educational establishments.\n\nTeachers at the centre of digital transformation\n\nFaced with the challenges of artificial intelligence, Andorra advocated the gradual and responsible incorporation of technology into classrooms, with teachers playing a key role. “We must give teachers the training, time and confidence they need to prepare young people to face the future with their own judgement, freedom and responsibility,” Bardina said.\n\nIn this regard, the Secretary of State presented the Comprehensive Plan for the Good Use of Technology in Education, which prioritises teacher training, pupils’ wellbeing and the protection of personal data. He also highlighted the Catalan translation of the Council of Europe’s planner for digital citizenship education.\n\nThe conference concluded with the adoption of a ministerial resolution supporting the new European Space for Citizenship Education, setting the Council of Europe’s educational priorities for 2027–2030.\n\nEducational cooperation with San Marino\n\nDuring the meeting, Bardina met San Marino’s Secretary of State for Education, Teodoro Lonfernini, to explore new avenues of cooperation in peace education, global citizenship and educational inclusion. The two delegations considered exchanges of good practices, study visits and the possibility of formalising cooperation through a specific memorandum."
+    },
+    "source_evidence_fingerprint_after": "bd041f54cc49bbcc470b52ad0b62cc48567e12209ebdd2c4e331788b964a2b47"
   }
 ]
