@@ -77,5 +77,29 @@ class AuditBackfillTests(unittest.TestCase):
             self.assertEqual(json.loads(report.read_text())['newly_attempted_ids'],[])
             self.assertEqual(json.loads(state.read_text())['checked'],{})
 
+    def test_mutating_reader_does_not_change_cohort_counts_or_repeat_models(self):
+        items=[dict(item,country_code='IT') for item in self.items]
+        original=copy.deepcopy(items)
+        def reader(working):
+            working['published_at']='2026-12-05T12:00:00+00:00'
+            working['source_text_sha256']='retrieved-metadata'
+            return 'A complete Italian government communiqué. ' * 4
+        with tempfile.TemporaryDirectory() as folder:
+            folder=Path(folder);profile=folder/'profile.json';profile.write_text(json.dumps(self.profile))
+            state=folder/'state.json';report=folder/'report.json'
+            with patch.object(backfill,'PROFILE',profile),patch.object(audit,'STATE',state), \
+                 patch.object(audit,'REPORT',report),patch.object(audit,'fetch_snapshot',return_value={
+                    'as_of':'2026-12-05T14:00:00Z','items':items}), \
+                 patch.object(audit,'article_text',side_effect=reader), \
+                 patch.object(audit,'audit_model',return_value=[]) as model, \
+                 patch.object(sys,'argv',['backfill','--limit','2']):
+                backfill.main();backfill.main();backfill.main()
+            result=json.loads(report.read_text())
+            self.assertEqual(items,original)
+            self.assertEqual(model.call_count,7)
+            self.assertEqual(result['current_fingerprint_checked'],7)
+            self.assertEqual(result['historical_backfill']['current_comparisons'],7)
+            self.assertTrue(result['historical_backfill']['comparison_complete'])
+
 
 if __name__=='__main__':unittest.main()

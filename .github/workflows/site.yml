@@ -118,6 +118,7 @@ jobs:
               'tests/test_austria_collector.py',
               'tests/test_government_reviews.py',
               'scripts/audit_government_sources.py',
+              'config/government_audit_input_repairs.json',
               'tests/test_government_source_audit.py',
               'scripts/government_audit_backfill.py',
               'config/government_source_audit_backfill.json',

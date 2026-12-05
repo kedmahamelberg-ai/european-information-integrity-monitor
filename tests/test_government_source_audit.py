@@ -1,5 +1,6 @@
 """Verify source-audit cursor, date checks and change detection."""
 import datetime as dt
+import copy
 import json
 import sys
 import tempfile
@@ -317,6 +318,86 @@ class SourceAuditTests(unittest.TestCase):
             self.assertEqual(json.loads(state.read_text())["checked"]["example-id"]
                              ["fingerprint"], audit_fingerprint(self.item))
             self.assertEqual(json.loads(state.read_text())["seen_ids"], ["example-id"])
+
+    def test_source_reader_cannot_replace_saved_fields_or_nested_quotes(self):
+        item = dict(self.item, country_code='IT', roles=[{'evidence_quote':'Saved quote'}])
+        original = copy.deepcopy(item)
+        def reader(working):
+            working.update(published_at='2026-10-30T12:00:00+00:00',
+                           published_date='2026-10-30', source_text_sha256='retrieved-hash')
+            working['roles'][0]['evidence_quote'] = 'Reader-side change'
+            return 'Complete official communiqué. ' * 4
+        with patch.object(audit, 'article_text', side_effect=reader), \
+             patch.object(audit, 'audit_model', return_value=[]) as model:
+            audit_one(item)
+        self.assertEqual(item, original)
+        self.assertEqual(model.call_args.args[1], original)
+        self.assertEqual(model.call_args.kwargs['official_date'], '2026-10-30')
+        self.assertEqual(model.call_args.kwargs['source_metadata']['published_at'],
+                         '2026-10-30T12:00:00+00:00')
+        self.assertEqual(audit_fingerprint(item), audit_fingerprint(original))
+
+    def test_exact_completed_mutation_repair_is_compared_once_then_stays_current(self):
+        item = dict(self.item, country_code='IT')
+        original = copy.deepcopy(item)
+        fingerprint = audit_fingerprint(item)
+        repair = {'published_fingerprint':fingerprint, 'mutated_fingerprint':'bad-reader-input'}
+        recent = dt.datetime.now(dt.timezone.utc).isoformat()
+        finding = {'field':'published_date', 'kind':'date', 'evidence':'30 October',
+                   'explanation':'The source publication date differs from the saved date.'}
+        def reader(working):
+            working.update(published_at='2026-10-30T12:00:00+00:00', published_date='2026-10-30')
+            return 'Complete official communiqué. ' * 4
+        with tempfile.TemporaryDirectory() as directory:
+            state = Path(directory)/'state.json'; report = Path(directory)/'report.json'
+            state.write_text(json.dumps({'version':1,
+                'checked':{item['id']:{'fingerprint':'bad-reader-input'}}, 'findings':{},
+                'attempted':{item['id']:{'fingerprint':fingerprint,'at':recent,'outcome':'completed'}}}))
+            with patch.object(audit,'STATE',state), patch.object(audit,'REPORT',report), \
+                 patch.object(audit,'SOURCE_INPUT_REPAIRS',{item['id']:repair}), \
+                 patch.object(audit,'fetch_snapshot',return_value={'items':[item]}), \
+                 patch.object(audit,'article_text',side_effect=reader), \
+                 patch.object(audit,'audit_model',return_value=[finding]) as model, \
+                 patch.object(sys,'argv',['audit','--limit','1']):
+                audit.main(); audit.main()
+            saved = json.loads(state.read_text())
+            self.assertEqual(model.call_count,1)
+            self.assertEqual(item,original)
+            self.assertEqual(saved['checked'][item['id']]['fingerprint'],fingerprint)
+            self.assertEqual(saved['findings'][item['id']]['issues'],[finding])
+            self.assertEqual(json.loads(report.read_text())['current_fingerprint_checked'],1)
+            later = dt.datetime.now(dt.timezone.utc)+dt.timedelta(days=3)
+            self.assertEqual(select_batch([item],saved['checked'],saved['attempted'],1,later),[])
+
+    def test_input_repair_never_releases_failures_or_unmatched_checkpoint(self):
+        now = dt.datetime.now(dt.timezone.utc); fingerprint=audit_fingerprint(self.item)
+        repair={'published_fingerprint':fingerprint,'mutated_fingerprint':'known-bad'}
+        attempted={self.item['id']:{'fingerprint':fingerprint,'at':now.isoformat(),
+                    'record_fingerprint':audit.record_fingerprint(self.item),'outcome':'completed'}}
+        checked={self.item['id']:{'fingerprint':'known-bad'}}
+        with patch.object(audit,'SOURCE_INPUT_REPAIRS',{self.item['id']:repair}):
+            self.assertEqual(select_batch([self.item],checked,attempted,1,now),[self.item])
+            checked[self.item['id']]['fingerprint']='unreviewed-old-check'
+            self.assertEqual(select_batch([self.item],checked,attempted,1,now),[])
+            checked[self.item['id']]['fingerprint']='known-bad'
+            attempted[self.item['id']]['outcome']='evaluation_incomplete'
+            self.assertEqual(select_batch([self.item],checked,attempted,1,now+dt.timedelta(days=3)),[])
+        attempted[self.item['id']]['outcome']='completed'
+        with patch.object(audit,'SOURCE_INPUT_REPAIRS',{}):
+            self.assertEqual(select_batch([self.item],checked,attempted,1,now),[])
+
+    def test_exact_input_repairs_follow_fresh_items_before_the_historical_backlog(self):
+        now=dt.datetime(2026,12,5,tzinfo=dt.timezone.utc)
+        repaired=dict(self.item,country_code='IT')
+        fresh=dict(self.item,id='fresh',published_date='2026-12-05')
+        backlog=dict(self.item,id='backlog')
+        fingerprint=audit_fingerprint(repaired)
+        checked={repaired['id']:{'fingerprint':'known-bad'}}
+        attempted={repaired['id']:{'fingerprint':fingerprint,'at':now.isoformat(),'outcome':'completed'}}
+        with patch.object(audit,'SOURCE_INPUT_REPAIRS',{repaired['id']:{
+                'published_fingerprint':fingerprint,'mutated_fingerprint':'known-bad'}}):
+            batch=select_batch([backlog,repaired,fresh],checked,attempted,3,now)
+        self.assertEqual([x['id'] for x in batch],['fresh',repaired['id'],'backlog'])
 
 
 if __name__ == "__main__":

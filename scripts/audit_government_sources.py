@@ -1,5 +1,6 @@
 """Checkpointed source audit for government records. Runs in GitHub Actions."""
 import argparse
+import copy
 import datetime as dt
 import hashlib
 import html
@@ -21,6 +22,8 @@ from repair_government_full_speech import RECORD_ID, full_speech_text
 PUBLIC = "https://monitor.hamelberg-ai.com/government-data.json"
 STATE = Path("data/government_source_audit.json")
 REPORT = Path("government-source-audit-report.json")
+INPUT_REPAIRS_PATH = Path(__file__).resolve().parents[1] / "config/government_audit_input_repairs.json"
+SOURCE_INPUT_REPAIRS = json.loads(INPUT_REPAIRS_PATH.read_text()) if INPUT_REPAIRS_PATH.exists() else {}
 MODEL_FIELDS = ("title", "published_at", "published_date", "publication_precision",
                 "country", "english_summary",
                 "ticker_message", "relevance", "topics", "roles",
@@ -182,7 +185,7 @@ def parse_audit_response(result):
     return parsed_outputs[0]["issues"][:5]
 
 
-def audit_model(source, item, *, official_title=None, official_date=None):
+def audit_model(source, item, *, official_title=None, official_date=None, source_metadata=None):
     """An independent comparison; findings are candidates, never auto-approved."""
     fields = {key: item.get(key) for key in MODEL_FIELDS}
     task = (
@@ -239,14 +242,15 @@ def audit_model(source, item, *, official_title=None, official_date=None):
                 "required": ["field", "kind", "evidence", "explanation"],
                 "additionalProperties": False}}},
         "required": ["issues"], "additionalProperties": False}
+    evidence = {"saved_record": fields, "official_source_url": item["url"],
+                "official_page_title": official_title,
+                "official_local_date": official_date, "full_official_article": source}
+    if source_metadata:
+        evidence["retrieved_source_metadata"] = source_metadata
     request = {
         "model": os.getenv("GOVERNMENT_AUDIT_MODEL", "gpt-6-luna"),
         "input": [{"role": "system", "content": task},
-                  {"role": "user", "content": json.dumps({
-                      "saved_record": fields, "official_source_url": item["url"],
-                      "official_page_title": official_title,
-                      "official_local_date": official_date,
-                      "full_official_article": source}, ensure_ascii=False)}],
+                  {"role": "user", "content": json.dumps(evidence, ensure_ascii=False)}],
         "text": {"format": {"type": "json_schema", "name": "government_source_audit",
                              "strict": True, "schema": schema}},
         "max_output_tokens": 2500,
@@ -279,13 +283,22 @@ def classification_hold(item):
 
 
 def audit_one(item):
-    source = full_speech_text() if item.get("id") == RECORD_ID else article_text(item)
+    # Collection readers may update metadata when following a full communiqué.
+    # Those updates are source evidence, not replacements for the saved record
+    # whose dates, fields and fingerprint this independent audit must check.
+    source_item = copy.deepcopy(item)
+    source = full_speech_text() if item.get("id") == RECORD_ID else article_text(source_item)
     if not source or len(source) < 40:
         raise RuntimeError("Full official article text is unavailable")
     # The verified full English CPC resolution is 97,802 characters. Send it whole.
     if len(source) > 120_000:
         raise RuntimeError("Full official article exceeds audit model limit")
-    official_title = official_date = None
+    official_title = official_date = source_metadata = None
+    if item.get("country_code") == "IT":
+        official_date = source_item.get("published_date")
+        source_metadata = {key:source_item[key] for key in (
+            "published_at", "published_date", "full_source_url", "source_text_sha256")
+            if key in source_item}
     if item.get("country_code") in {"CN", "LU", "KZ"}:
         try:
             official_title, official_date = official_page_metadata(item)
@@ -322,7 +335,8 @@ def audit_one(item):
                     issues.append({"field": field, "kind": "editorial", "evidence": quote,
                                    "explanation": name + " is not a continuous quotation in the retrieved original."})
     try:
-        evaluated = audit_model(source, item, official_title=official_title, official_date=official_date)
+        evaluated = audit_model(source, item, official_title=official_title,
+                                official_date=official_date, source_metadata=source_metadata)
     except Exception as error:
         raise AuditEvaluationError(f"{type(error).__name__}: {error}", issues,
                                    getattr(error, "diagnostics", None)) from error
@@ -364,12 +378,22 @@ def held_model_input(item, previous, finding):
                       previous['record_fingerprint'] == record_fingerprint(item))
 
 
+def corrected_source_input_due(item, checked, previous):
+    """One comparison of a proven repaired input; never release failed work."""
+    repair = SOURCE_INPUT_REPAIRS.get(item.get('id'), {})
+    return bool(repair and previous.get('outcome') == 'completed'
+                and checked.get('fingerprint') == repair['mutated_fingerprint']
+                and previous.get('fingerprint') == repair['published_fingerprint']
+                and audit_fingerprint(item) == repair['published_fingerprint'])
+
+
 def select_batch(items, checked, attempted, limit, now, seen_ids=None, findings=None):
     seen_ids = set(seen_ids or ())
     def priority(item):
         ident = item.get("id", "")
         fingerprint = audit_fingerprint(item)
         changed = ident in checked and checked[ident].get("fingerprint") != fingerprint
+        repaired = corrected_source_input_due(item, checked.get(ident, {}), attempted.get(ident, {}))
         newly_seen = ident not in seen_ids
         try:
             recent = (dt.date.fromisoformat(item.get("published_date") or str(item.get("published_at", ""))[:10])
@@ -378,7 +402,7 @@ def select_batch(items, checked, attempted, limit, now, seen_ids=None, findings=
             recent = False
         # A coverage/ruleset upgrade reopens older checks too. It must not
         # postpone new publications behind the entire historical backlog.
-        return (not recent, ident in checked, not changed, not newly_seen,
+        return (not recent, not repaired, ident in checked, not changed, not newly_seen,
                 item.get("country_code") not in BENCHMARKS, ident)
     ordered = sorted(items, key=priority)
     pending = []
@@ -404,7 +428,8 @@ def select_batch(items, checked, attempted, limit, now, seen_ids=None, findings=
                            for issue in finding.get("issues", []))):
                 continue
             elapsed = now - dt.datetime.fromisoformat(previous["at"])
-            if elapsed < dt.timedelta(hours=24):
+            if elapsed < dt.timedelta(hours=24) and not corrected_source_input_due(
+                    item, checked.get(ident, {}), previous):
                 continue
         pending.append(item)
         if len(pending) == limit:
@@ -478,8 +503,9 @@ def main():
         if stop_starting_at and dt.datetime.now(dt.timezone.utc) >= stop_starting_at:
             break
         ident = item["id"]
+        input_fingerprint = audit_fingerprint(item)
         processed.append(ident)
-        attempted[ident] = {"fingerprint": audit_fingerprint(item), "at": now,
+        attempted[ident] = {"fingerprint": input_fingerprint, "at": now,
                             "record_fingerprint": record_fingerprint(item), "outcome": "started"}
         save_progress()
         print("Auditing " + item.get("country_code", "") + " " + ident, flush=True)
@@ -505,7 +531,7 @@ def main():
             save_progress()
             continue
         attempted[ident]["outcome"] = "completed"
-        checked[ident] = {"fingerprint": audit_fingerprint(item),
+        checked[ident] = {"fingerprint": input_fingerprint,
                           "checked_at": now, "source_url": item["url"],
                           "issue_count": len(issues)}
         if issues:
