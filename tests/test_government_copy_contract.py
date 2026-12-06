@@ -22,6 +22,43 @@ SOURCE = ('The president has appointed the following ambassadors. '
           'Liu Jun was appointed ambassador to Bahrain, replacing Ni Ruchi.')
 
 class CopyContractTests(unittest.TestCase):
+    def test_bare_judgment_compliance_is_not_a_state_victim_role(self):
+        role=dict(entity='Myanmar',entity_code='MMR',role='under_pressure',
+                  rationale='Myanmar is portrayed as legally bound by the Court’s judgment and called on to comply.')
+        self.assertTrue(c.role_rationale_conflicts({'roles':[role]}))
+        for reason in ['Myanmar is portrayed as facing sanctions for non-compliance.',
+                       'Myanmar is portrayed as legally bound by the Court’s judgment and called on to comply, while facing sanctions.',
+                       'Myanmar faces asset seizure and threats of force.']:
+            self.assertFalse(c.role_rationale_conflicts({'roles':[{**role,'rationale':reason}]}))
+        from test_government_topic_contract import TopicContractTests
+        fixture=TopicContractTests();answer=fixture.classification_answer();answer['evidence_status']='reported'
+        answer['roles']=[{**role,'evidence_quote':'p1'}]
+        with patch.dict(c.os.environ,OPENAI_API_KEY='test'),fixture.call_classifier(answer) as request:
+            with self.assertRaisesRegex(c.TopicCoverageError,'role_rationale_contradicts_assigned_role'):
+                c.ask_openai('The Court rules on water protection, and policy addresses AI misuse.')
+        self.assertEqual(request.call_count,1)
+        payload=json.loads(request.call_args.args[0].data)
+        self.assertIn('bare legal obligation',payload['input'][0]['content'])
+
+    def test_italian_unchanged_complete_article_repairs_the_publication_instant(self):
+        old=dict(id='old',country_code='IT',url='https://www.governo.it/it/articolo/test/123',
+                 published_at='2026-11-26T23:00:00+00:00',published_date='2026-11-27',
+                 publication_precision='instant',source_text_sha256='same',
+                 english_summary='Approved copy',classification_status='provisional')
+        fresh={**old,'published_at':'2026-11-27T18:34:43+00:00',
+               'source_extraction_version':c.ITALY_TEXT_POLICY,'text':'Complete source body.'}
+        item=copy.deepcopy(old);c.update_discovered_date(item,fresh)
+        self.assertEqual(item['published_at'],fresh['published_at'])
+        self.assertEqual(item['english_summary'],old['english_summary'])
+        self.assertEqual(item['classification_status'],'provisional')
+        for change in [{'human_reviewed':True},{'source_reviewed':True},
+                       {'source_text_sha256':'changed'}]:
+            item={**old,**change};before=copy.deepcopy(item)
+            c.update_discovered_date(item,fresh)
+            self.assertEqual(item,before)
+        item=copy.deepcopy(old);c.update_discovered_date(item,{**fresh,'source_extraction_version':'old-prefix-reader'})
+        self.assertEqual(item['published_at'],old['published_at'])
+
     def test_active_threat_rationale_cannot_support_a_passive_victim_role(self):
         role=dict(entity='Iran',entity_code='IRN',role='under_pressure',
                   rationale='Iran is explicitly portrayed as threatening the Strait of Hormuz.')
