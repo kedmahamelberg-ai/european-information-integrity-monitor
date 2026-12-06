@@ -3615,6 +3615,14 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
              "Distinguish national allocations from regional eligibility and separate funds from their components. "
              "Preserve official initiative names and distinguish commitments to dialogue from commitments to action.")
     task += " " + AI_COPY_GUIDANCE + " " + COPY_FACT_GUIDANCE
+    if stage == "translation":
+        task += (" Preserve the counted noun and the attachment of each amount or qualifier: "
+                 "criminal organizations dismantled are not cases, and a refinery contribution "
+                 "to heating-oil support must not move to diesel support. Translate polysemy "
+                 "in context: Greek akriveia in a discussion of prices means the cost of living, "
+                 "not accuracy. A split passage can begin or end inside a sentence; translate "
+                 "the supplied fragment without inventing ellipses, quotation marks, bracketed "
+                 "connecting words or a claim that the original source ends there.")
     task += (" Preserve each named person's actual office and distinguish a prime minister "
              "from a president. A media update after a committee meeting is addressed to "
              "the media, not automatically to that committee. Preserve publication versus "
@@ -3900,6 +3908,26 @@ def review_ai_connection(source, labels, summary):
     return updated, new_summary
 
 
+def translation_chunks(source_text, *, sentence_boundaries=False):
+    """Keep every source word; prefer complete propositions for fresh translations."""
+    chunks=[]; position=0
+    while position<len(source_text):
+        end=min(len(source_text),position+6000)
+        if end<len(source_text):
+            boundary=source_text.rfind(" ",position+3000,end)
+            if sentence_boundaries:
+                paragraph=list(re.finditer(r"\n\s*\n",source_text[position+3000:end]))
+                sentences=list(re.finditer(r"[.!?;·]\s+(?=[A-ZΑ-Ω«“])",source_text[position+3000:end]))
+                if paragraph:
+                    boundary=position+3000+paragraph[-1].end()
+                elif sentences:
+                    boundary=position+3000+sentences[-1].end()
+            if boundary>position: end=boundary
+        chunks.append(source_text[position:end].strip())
+        position=end
+    return chunks
+
+
 def translate_document(source_text, checkpoint=None, on_progress=None, *, source_bound_summary=None):
     """Translate the whole document; a word-limit failure leaves the summary empty."""
     checkpoint=checkpoint if checkpoint is not None else {}
@@ -3927,14 +3955,15 @@ def translate_document(source_text, checkpoint=None, on_progress=None, *, source
         checkpoint[key]=result
         if on_progress: on_progress()
         return result
-    chunks=[]; position=0
-    while position<len(source_text):
-        end=min(len(source_text),position+6000)
-        if end<len(source_text):
-            boundary=source_text.rfind(" ",position+3000,end)
-            if boundary>position: end=boundary
-        chunks.append(source_text[position:end].strip())
-        position=end
+    legacy_chunks=translation_chunks(source_text)
+    plan_key="translation-plan-sentence-v1:"+hashlib.sha256(source_text.encode()).hexdigest()
+    # Never repartition a retained legacy/failed input to bypass its rejection or
+    # repeat completed model calls. New plans are pinned before the first request.
+    fresh_plan=not checkpoint or plan_key in checkpoint
+    chunks=translation_chunks(source_text,sentence_boundaries=True) if fresh_plan else legacy_chunks
+    if fresh_plan and chunks!=legacy_chunks and plan_key not in checkpoint:
+        checkpoint[plan_key]={"boundary_policy":"sentence-v1"}
+        if on_progress: on_progress()
     translated=[]; summaries=[]
     for index,chunk in enumerate(chunks,1):
         print(f"Translating chunk {index}/{len(chunks)} ({len(chunk)} source characters)",flush=True)
