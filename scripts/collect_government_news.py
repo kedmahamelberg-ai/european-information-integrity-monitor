@@ -46,7 +46,15 @@ TOPICS = HYBRID["topics"]
 COUNTRY_ISO3 = {country["iso2"]: country["iso3"] for country in
                 json.loads((ROOT / "config/countries.json").read_text())["countries"]}
 COUNTRY_ISO3.update({"US": "USA", "CA": "CAN", "CN": "CHN"})
-ROLE_ENTITY_CODES = set(COUNTRY_ISO3.values()) | {"EU", "OTHER"}
+# Actor identifiers are independent of which governments are collected.
+# Iran must not be forced into the similar-looking Ireland code or OTHER.
+ROLE_COUNTRY_NAMES = {name.casefold(): country['iso3'] for country in
+    json.loads((ROOT / 'config/countries.json').read_text())['countries']
+    for name in (country['country_name'], country['common_english_name'], *country.get('variants', []))}
+ROLE_COUNTRY_NAMES.update({'iran': 'IRN', 'iranian government': 'IRN',
+    'islamic republic of iran': 'IRN', 'united states': 'USA',
+    'united states of america': 'USA', 'canada': 'CAN', 'china': 'CHN'})
+ROLE_ENTITY_CODES = set(COUNTRY_ISO3.values()) | set(ROLE_COUNTRY_NAMES.values()) | {"EU", "OTHER"}
 STATE = ROOT / "data/government_state.json"
 PUBLIC = ROOT / "build/government-data.json"
 CORRECTIONS = ROOT / "data/government_corrections.json"
@@ -473,7 +481,21 @@ def _fetch_once(url, limit=2_000_000, timeout=8, user_agent=UA):
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             if r.status >= 400: raise RuntimeError(f"HTTP {r.status}")
-            return r.geturl(), r.read(limit)
+            headers = getattr(r, 'headers', {})
+            content_range = headers.get('Content-Range', '')
+            full_range = re.fullmatch(r'bytes 0-(\d+)/(\d+)', content_range) if content_range else None
+            if (r.status == 206 or content_range) and not (
+                    full_range and int(full_range[1]) + 1 == int(full_range[2])):
+                raise http.client.IncompleteRead(b'')
+            body = r.read(limit + 1)
+            if len(body) > limit:
+                raise RuntimeError('Official source exceeds the bounded reader limit')
+            length = headers.get('Content-Length', '')
+            if str(length).isdigit() and len(body) != int(length):
+                raise http.client.IncompleteRead(body, max(0, int(length) - len(body)))
+            if full_range and len(body) != int(full_range[2]):
+                raise http.client.IncompleteRead(body, max(0, int(full_range[2]) - len(body)))
+            return r.geturl(), body
     except urllib.error.URLError as error:
         # Some official servers omit a chain that Python's CA bundle needs,
         # while the runner's curl trust store validates it. Keep TLS enabled.
@@ -1163,6 +1185,8 @@ def italy_complete_article(body, url):
     """Follow only the publisher's matching cabinet communiqué, once."""
     page=body.decode('utf-8','replace')
     parser=ClassText('field-name-body'); parser.feed(page)
+    if parser.depth:
+        raise RuntimeError('Italian article body is incomplete; full-source review required')
     text=re.sub(r'\s+',' ',' '.join(parser.parts)).strip()
     if len(text)<40: raise RuntimeError('Italian cabinet news article has no usable text')
     notice=re.fullmatch(r'/it/articolo/consiglio-dei-ministri-n-(\d{1,4})/\d+/?',urllib.parse.urlsplit(url).path)
@@ -1192,6 +1216,8 @@ def italy_complete_article(body, url):
     if not re.fullmatch(r'Comunicato stampa del Consiglio dei Ministri n\.?\s*'+notice[1],title,re.I):
         raise RuntimeError('Italian full communiqué title does not match the cabinet meeting')
     reader=ClassText('field-name-body');reader.feed(markup)
+    if reader.depth:
+        raise RuntimeError('Italian full communiqué body is incomplete; short notice withheld')
     complete=re.sub(r'\s+',' ',' '.join(reader.parts)).strip()
     if len(complete)<80 or complete==text:
         raise RuntimeError('Italian full communiqué has no complete body')
@@ -3337,6 +3363,18 @@ def source_contains_quotes(source, labels):
     return True
 
 
+def role_country_codes_match(labels):
+    """Reject a known country's wrong code, never infer or rewrite its role."""
+    for role in labels.get('roles', []):
+        entity = ' '.join(str(role.get('entity') or '').casefold().split())
+        if entity.startswith('government of '):
+            entity = entity.removeprefix('government of ')
+        expected = ROLE_COUNTRY_NAMES.get(entity)
+        if expected and role.get('entity_code') != expected:
+            return False
+    return True
+
+
 def materialize_classification_quotes(labels, passages):
     """Resolve selected source IDs locally; never accept generated quotation prose."""
     records=[("item",labels)]
@@ -3404,6 +3442,11 @@ def verified_hornet_name(source, copy):
 
 
 def topic_repair_feedback(error):
+    if str(error) == 'role_country_code_mismatch':
+        return ('\nThe named role actor and its country code disagree. Use the named actor’s '
+                'own allowed ISO3 code: Iran is IRN and Ireland is IRL. Do not copy the '
+                'publisher’s code or choose a similar spelling. Recheck the source; '
+                'omit an unsupported role rather than changing the country.')
     return (
         f"\nThe previous checklist failed validation ({error}). Re-read the complete source. "
         "Return each topic code exactly once and use a supplied passage ID only when that passage "
@@ -3557,6 +3600,7 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                  "omit an unsupported role or viewpoint. The item evidence may be empty when no topic qualifies.")
         source_iso3=COUNTRY_ISO3.get(source_country_code, "")
         task += (" Role entity_code must be a valid ISO3 country code, EU for an EU-wide actor, or OTHER for a named actor outside the coded countries; never leave it empty."
+                 " Iran uses IRN; Ireland uses IRL. The code must match the named actor, not a similar spelling."
                  + (f" This official source is from {source_country_code} ({source_iso3}); use {source_iso3} for a clearly domestic public service, but do not assign its code to foreign actors."
                     if source_iso3 else ""))
     context=("\nTopic codes and meanings: "+json.dumps(HYBRID["topic_labels"],ensure_ascii=False)+validation_note) if checks_topics or topic_candidates else ""
@@ -3600,6 +3644,8 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                     raise ModelOutputError("empty_summary" if summary_only else "empty_translation_or_summary",splittable=True)
                 if classification:
                     parsed = materialize_classification_quotes(parsed, passages)
+                    if not role_country_codes_match(parsed):
+                        raise TopicCoverageError('role_country_code_mismatch')
                     parsed["topic_evidence"] = parsed.pop("topic_checks")
                     parsed["topic_contract_version"] = TOPIC_CONTRACT_VERSION
                 for key in ("short_english_summary", "ticker_message", "short_rationale"):
@@ -3700,8 +3746,11 @@ def review_topic_coverage(source, labels):
         raise TopicCoverageError("topic_review_invalid_confirmation")
     evidence = {code: quote for code, quote in evidence.items() if code in confirmed}
     if not evidence:
+        # The final confirmation owns the final rationale. Borrowing the
+        # independent review's positive rationale can publish 'water qualifies'
+        # beside an empty topic set after that topic was rejected.
         updated.update(relevance="not_related", topics=[], roles=[],
-                       short_rationale=review.get("short_rationale") or
+                       short_rationale=confirmation.get("short_rationale") or
                        "The complete source does not establish a qualifying security proposition.")
         return updated
 
