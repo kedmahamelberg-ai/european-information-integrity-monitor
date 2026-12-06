@@ -62,17 +62,60 @@ def stamp_collection_cutoffs(snapshot, source_cursors):
 
 
 def choose_public_government_snapshot(saved, published):
-    """Keep newer live labels when a site rebuild has an equal-sized old checkpoint."""
+    """Compare content cutoffs before a later repair's publication timestamp."""
     if saved is None or len(published["items"]) > len(saved["items"]):
         return published
     if len(published["items"]) < len(saved["items"]):
         return saved
-    def cutoff(snapshot):
-        value = snapshot.get("as_of")
+    def instant(value):
         try:
-            instant = datetime.fromisoformat(value.replace("Z", "+00:00"))
-            return instant if instant.tzinfo else None
+            parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+            return parsed if parsed.tzinfo else None
         except (AttributeError, TypeError, ValueError):
             return None
-    live_at, saved_at = cutoff(published), cutoff(saved)
+    live_cutoff = instant(published.get("window_end")) or instant(published.get("as_of"))
+    saved_cutoff = instant(saved.get("window_end")) or instant(saved.get("as_of"))
+    if live_cutoff and saved_cutoff and live_cutoff != saved_cutoff:
+        return published if live_cutoff > saved_cutoff else saved
+    live_at, saved_at = instant(published.get("as_of")), instant(saved.get("as_of"))
     return published if live_at and (not saved_at or live_at >= saved_at) else saved
+
+
+def publication_checkpoint_run(cache_key, repository, api):
+    """Select only a main collector checkpoint whose source work and build passed."""
+    import re
+    match = re.fullmatch(r"government-checkpoint-hybrid-v3-main-(\d+)", cache_key or "")
+    if not match:
+        raise ValueError("Government publication requires a main checkpoint cache key")
+    run_id = int(match.group(1))
+    run = api(f"repos/{repository}/actions/runs/{run_id}")
+    if (run.get('head_branch') != 'main'
+            or run.get('repository', {}).get('full_name') != repository
+            or run.get('head_repository', {}).get('full_name') != repository
+            or run.get('path') != '.github/workflows/government-news.yml'
+            or run.get('status') != 'completed'
+            or run.get('conclusion') not in ('success', 'failure')):
+        raise ValueError("Government publication checkpoint is not a completed main collector")
+    jobs = api(f"repos/{repository}/actions/runs/{run_id}/jobs?per_page=100").get('jobs', [])
+    collect = next((job for job in jobs if job.get('name') == 'collect'), {})
+    steps = {step.get('name'): step.get('conclusion') for step in collect.get('steps', [])}
+    required = ('Collect, translate and classify official government news',
+                'Save collection checkpoint', 'Build public dashboard')
+    if collect.get('status') != 'completed' or any(steps.get(name) != 'success' for name in required):
+        raise ValueError("Government source work, checkpoint and public build must have succeeded")
+    return run_id
+
+
+if __name__ == '__main__':
+    import argparse
+    import json
+    import os
+    import subprocess
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--publication-checkpoint', required=True)
+    args = parser.parse_args()
+    def api(path):
+        return json.loads(subprocess.check_output(['gh', 'api', path], text=True))
+    run_id = publication_checkpoint_run(args.publication_checkpoint,
+                                        os.environ['GITHUB_REPOSITORY'], api)
+    print(f'run_id={run_id}')

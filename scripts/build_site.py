@@ -27,10 +27,16 @@ gov_state = ROOT / "data" / "government_state.json"
 gov_public = out / "government-data.json"
 MAX_GOVERNMENT_SNAPSHOT_BYTES = 25_000_000
 if not gov_public.exists():
-    # A normal site rebuild must publish the committed government checkpoint.
-    # Keep a newer live snapshot when the daily collector has advanced beyond it.
+    # Prefer the exact public snapshot matching the latest saved main checkpoint.
+    # A successful source review can be followed by a failed cache-parity check;
+    # its complete public artifact is still newer than an edge-cached live feed.
     snapshot = None
-    if gov_state.exists():
+    saved_public = ROOT / "saved-government" / "build" / "government-data.json"
+    if saved_public.exists():
+        snapshot = json.loads(saved_public.read_text())
+        if not isinstance(snapshot, dict) or not isinstance(snapshot.get("items"), list) or not snapshot.get("as_of"):
+            raise RuntimeError("Saved government publication is invalid")
+    elif gov_state.exists():
         state = json.loads(gov_state.read_text())
         snapshot = {
             "as_of": state.get("last_successful_collection_end"),

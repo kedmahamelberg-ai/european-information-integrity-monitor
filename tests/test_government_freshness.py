@@ -3,10 +3,41 @@ from pathlib import Path
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from government_freshness import stamp_collection_cutoffs, choose_public_government_snapshot
+from government_freshness import (stamp_collection_cutoffs, choose_public_government_snapshot,
+                                  publication_checkpoint_run)
 
 
 class FreshnessTests(unittest.TestCase):
+    def test_republication_time_cannot_hide_a_newer_saved_content_checkpoint(self):
+        saved = {'as_of':'2026-12-06T22:53:25Z','window_end':'2026-12-06T22:53:25Z',
+                 'items':[{'id':'one','ai_announcement':{'status':'included'}}]}
+        stale = {'as_of':'2026-12-06T23:05:52Z','window_end':'2026-12-06T22:22:12Z',
+                 'items':[{'id':'one','ai_announcement':{'status':'unverified'}}]}
+        self.assertIs(choose_public_government_snapshot(saved,stale),saved)
+        self.assertIs(choose_public_government_snapshot(stale,saved),saved)
+        corrected = {**saved,'as_of':'2026-12-06T23:10:00Z'}
+        self.assertIs(choose_public_government_snapshot(saved,corrected),corrected)
+        self.assertIs(choose_public_government_snapshot(saved,{**stale,'items':[]}),saved)
+
+    def test_publication_uses_exact_completed_main_cache_even_after_late_parity_failure(self):
+        repository='owner/monitor';run={'head_branch':'main','repository':{'full_name':repository},
+            'head_repository':{'full_name':repository},'path':'.github/workflows/government-news.yml',
+            'status':'completed','conclusion':'failure'}
+        job={'name':'collect','status':'completed','steps':[{'name':name,'conclusion':'success'} for name in
+            ['Collect, translate and classify official government news','Save collection checkpoint','Build public dashboard']]}
+        def api(path):return {'jobs':[job]} if '/jobs?' in path else run
+        self.assertEqual(publication_checkpoint_run('government-checkpoint-hybrid-v3-main-123',repository,api),123)
+        for field,value in [('head_branch','candidate'),('status','in_progress'),('conclusion','cancelled')]:
+            changed={**run,field:value}
+            with self.assertRaises(ValueError):
+                publication_checkpoint_run('government-checkpoint-hybrid-v3-main-123',repository,
+                    lambda path: {'jobs':[job]} if '/jobs?' in path else changed)
+        for key in ['government-checkpoint-hybrid-v3-branch-123','government-checkpoint-hybrid-v3-main-x']:
+            with self.assertRaises(ValueError):publication_checkpoint_run(key,repository,api)
+        job['steps'][0]['conclusion']='failure'
+        with self.assertRaisesRegex(ValueError,'source work'):
+            publication_checkpoint_run('government-checkpoint-hybrid-v3-main-123',repository,api)
+
     def test_rebuild_keeps_publication_separate_and_retains_failed_source_cursor(self):
         snapshot = {"as_of": "2026-12-01T07:00:00Z"}
         stamp_collection_cutoffs(snapshot, {"CA": "2026-11-30T14:00:00Z", "MT": "2026-11-29T14:00:00Z"})

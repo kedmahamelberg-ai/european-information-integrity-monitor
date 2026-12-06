@@ -26,6 +26,18 @@ class GovernmentPagesRecovery(unittest.TestCase):
         self.assertIn('    concurrency:\n      group: pages\n      cancel-in-progress: false', publish)
         self.assertNotIn('cancel-in-progress: true', publish)
 
+    def test_site_restores_the_public_artifact_matching_its_main_checkpoint(self):
+        workflow = (ROOT / '.github/workflows/site.yml').read_text()
+        self.assertIn('id: government-checkpoint', workflow)
+        self.assertIn('restore-keys: government-checkpoint-hybrid-v3-main-', workflow)
+        self.assertIn('--publication-checkpoint "$GOVERNMENT_CHECKPOINT_KEY"', workflow)
+        self.assertIn('run-id: ${{ steps.government-publication.outputs.run_id }}', workflow)
+        self.assertIn('path: saved-government', workflow)
+        self.assertLess(workflow.index('Restore matching public government snapshot'),
+                        workflow.index('Select publication source'))
+        build = (ROOT / 'scripts/build_site.py').read_text()
+        self.assertIn('ROOT / "saved-government" / "build" / "government-data.json"', build)
+
     def setUp(self):
         self.repository = 'owner/monitor'
         self.run = {'id': 123, 'head_sha': 'checked-commit', 'head_branch': 'main',
