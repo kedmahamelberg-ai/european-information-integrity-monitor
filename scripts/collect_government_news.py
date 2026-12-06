@@ -4601,7 +4601,6 @@ def main():
     # This separate label cannot change the Monitor's security-topic analysis.
     ai_backlog=[item for item in existing.values()
                 if item.get("classification_status") in {"provisional", "human_reviewed"}
-                and item.get("translation_complete") is True
                 and not item.get("source_revision_pending")
                 and (not selected_codes or item.get("country_code") in selected_codes)
                 and item.get("ai_announcement_review_version") != 1]
@@ -4622,8 +4621,13 @@ def main():
             item["ai_announcement_review_version"]=1
         except (TimeoutError, urllib.error.URLError, OSError, RuntimeError,
                 UnicodeError, ValueError, http.client.InvalidURL) as error:
-            item["ai_announcement"]={"status":"unverified", "reason":type(error).__name__}
+            reason=type(error).__name__
+            detail=str(error).strip()
+            if isinstance(error, ModelOutputError) and detail:
+                reason=f"{reason}:{detail[:100]}"
+            item["ai_announcement"]={"status":"unverified", "reason":reason}
             item.pop("ai_announcement_review_version",None)
+            print(f"::warning::AI archive review unverified {item.get('country_code')} {item.get('id')}: {reason}",flush=True)
         existing[item["id"]]=item
         if checked_source or ai_reviewed_this_run % 50 == 0:
             save_government_checkpoint(state,existing.values(),source_cursors,calibration_complete)
@@ -4634,11 +4638,9 @@ def main():
             item["ai_announcement"]={"status":"unverified",
                                      "reason":"classification_incomplete"}
     ai_remaining=sum(item.get("classification_status") in {"provisional", "human_reviewed"}
-                     and item.get("translation_complete") is True
                      and item.get("ai_announcement_review_version") != 1
                      for item in existing.values())
     ai_unattempted=sum(item.get("classification_status") in {"provisional", "human_reviewed"}
-                       and item.get("translation_complete") is True
                        and not item.get("source_revision_pending")
                        and not item.get("ai_announcement")
                        for item in existing.values())
