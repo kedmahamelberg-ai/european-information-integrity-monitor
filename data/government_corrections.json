@@ -8055,5 +8055,155 @@
       ]
     },
     "source_evidence_fingerprint_after": "49f8de9f2ae1f72eaf8bb52e00487b67cf0d3d648eefa83551d5311d908404f2"
+  },
+  {
+    "id": "212a7aa2e658d65a3633",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T13:42:58.128126+00:00",
+    "source_url": "https://vlada.gov.hr/obnovit-cemo-i-zgradu-matice-hrvatske/47692",
+    "reviewed_source_sha256": "f33a98c7120c031c64cbeb2558548879025c683965007f9cd3321acccd30f3d3",
+    "source_text_sha256": "f33a98c7120c031c64cbeb2558548879025c683965007f9cd3321acccd30f3d3",
+    "source_evidence_fingerprint": "3dbfe18972caa9d5de30067f74782198a98c65159a1566146f7c2299f69759d5",
+    "source_text_chars": 27726,
+    "translated_text_chars": 30943,
+    "translation_complete": true,
+    "source_language": "hr",
+    "published_date": "2026-12-02",
+    "publication_precision": "day",
+    "confidence": 0.95,
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4",
+    "relevance": "related",
+    "topics": [
+      "civil_protection",
+      "armed_conflict",
+      "military_defence",
+      "sovereignty_borders",
+      "diplomacy_alliances",
+      "political_institutions",
+      "migration_displacement",
+      "energy"
+    ],
+    "roles": [
+      {
+        "entity": "Croatia",
+        "entity_code": "HRV",
+        "role": "readiness",
+        "evidence_quote": "We have delivered strategic projects—the Pelješac Bridge, Rafale fighter jets and other major investments in the Croatian Armed Forces, and the construction and expansion of LNG terminal capacity.",
+        "rationale": "The source describes delivered Rafale fighter jets and other major investments strengthening the Croatian Armed Forces."
+      },
+      {
+        "entity": "Russia",
+        "entity_code": "RUS",
+        "role": "projecting_power",
+        "evidence_quote": "Russia’s aggression against Ukraine has reminded us that war on European soil is not a thing of the past, and that freedom, security and territorial integrity are not values that can be taken for granted.",
+        "rationale": "Russia is portrayed as conducting aggression against Ukraine."
+      },
+      {
+        "entity": "Ukraine",
+        "entity_code": "UKR",
+        "role": "under_pressure",
+        "evidence_quote": "Russia’s aggression against Ukraine has reminded us that war on European soil is not a thing of the past, and that freedom, security and territorial integrity are not values that can be taken for granted.",
+        "rationale": "Ukraine is portrayed as the target of Russian aggression, with its freedom, security and territorial integrity at stake."
+      },
+      {
+        "entity": "Croatia (Banovina, historical wartime account)",
+        "entity_code": "HRV",
+        "role": "under_pressure",
+        "evidence_quote": "Banovina bore an enormous burden of Greater Serbian aggression, occupation and displacement.",
+        "rationale": "The interview retrospectively portrays Banovina as suffering wartime aggression, occupation and displacement."
+      }
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "When I said that ten seconds would require ten years of restoration, I had in mind the responsibility to leave behind safer buildings and better living conditions. That is why we opted for structural reinforcement and comprehensive restoration, while preserving the value of our heritage.",
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Prime Minister Andrej Plenković",
+        "summary": "Structural reinforcement and comprehensive earthquake reconstruction should leave safer buildings and better living conditions.",
+        "target": "Post-earthquake reconstruction and public safety",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "When I said that ten seconds would require ten years of restoration, I had in mind the responsibility to leave behind safer buildings and better living conditions. That is why we opted for structural reinforcement and comprehensive restoration, while preserving the value of our heritage."
+      },
+      {
+        "speaker": "Prime Minister Andrej Plenković",
+        "summary": "Russian aggression threatens Ukraine’s freedom, security and territorial integrity; forced border changes must not be accepted.",
+        "target": "Russian aggression and forced border changes",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "Russia’s aggression against Ukraine has reminded us that war on European soil is not a thing of the past, and that freedom, security and territorial integrity are not values that can be taken for granted."
+      },
+      {
+        "speaker": "Prime Minister Andrej Plenković",
+        "summary": "Croatian security and development depend on Europe’s stability, a strong NATO and transatlantic ties.",
+        "target": "European and transatlantic security cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Our security and development are inextricably linked to Europe’s stability, a strong NATO and the preservation of transatlantic ties."
+      },
+      {
+        "speaker": "Prime Minister Andrej Plenković",
+        "summary": "Constitutional equality and legitimate representation of Bosnia and Herzegovina’s constituent peoples underpin trust and stable institutions.",
+        "target": "Bosnia and Herzegovina constitutional equality and electoral safeguards",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Croatia consistently advocates respect for the constitutional equality of Croats, Bosniaks and Serbs as the three constituent peoples, while fully respecting the rights of all citizens of Bosnia and Herzegovina. This is not merely a matter of political representation, but also a prerequisite for trust among the peoples and for the stable functioning of the state."
+      },
+      {
+        "speaker": "Prime Minister Andrej Plenković",
+        "summary": "Returnee support includes five years of employment-income tax relief under the prescribed conditions, alongside residence and integration measures.",
+        "target": "Croatian emigrant return and integration measures",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Subject to the prescribed conditions, returnees have been given five years of tax relief on employment income."
+      }
+    ],
+    "english_summary": "Plenković outlined earthquake reconstruction, returnee integration, defence and LNG investments, support for Ukraine’s territorial integrity and Bosnia and Herzegovina electoral equality. He described Pantheon as a proposed AI and digital-infrastructure centre, estimated above €50 billion, for technology development and jobs.",
+    "ticker_message": "Plenković outlines earthquake reconstruction, defence investment and Bosnia and Herzegovina electoral safeguards.",
+    "short_rationale": "Structural earthquake reconstruction protects homes; defence and strategic LNG investment address security. Russia’s war, territorial integrity and EU–NATO ties establish armed-conflict, sovereignty and alliance narratives. Bosnia and Herzegovina electoral safeguards address institutional stability. Historical wartime displacement and separate concrete returnee-integration measures support migration coding.",
+    "recovered_topic_evidence": {
+      "civil_protection": "When I said that ten seconds would require ten years of restoration, I had in mind the responsibility to leave behind safer buildings and better living conditions. That is why we opted for structural reinforcement and comprehensive restoration, while preserving the value of our heritage.",
+      "armed_conflict": "Russia’s aggression against Ukraine has reminded us that war on European soil is not a thing of the past, and that freedom, security and territorial integrity are not values that can be taken for granted.",
+      "military_defence": "We have delivered strategic projects—the Pelješac Bridge, Rafale fighter jets and other major investments in the Croatian Armed Forces, and the construction and expansion of LNG terminal capacity.",
+      "sovereignty_borders": "If we accept that borders can be changed by force, the consequences will be felt by a much wider group of states than those directly affected by war today.",
+      "diplomacy_alliances": "Our security and development are inextricably linked to Europe’s stability, a strong NATO and the preservation of transatlantic ties.",
+      "political_institutions": "Croatia consistently advocates respect for the constitutional equality of Croats, Bosniaks and Serbs as the three constituent peoples, while fully respecting the rights of all citizens of Bosnia and Herzegovina. This is not merely a matter of political representation, but also a prerequisite for trust among the peoples and for the stable functioning of the state.",
+      "migration_displacement": "Banovina bore an enormous burden of Greater Serbian aggression, occupation and displacement.",
+      "energy": "We have delivered strategic projects—the Pelješac Bridge, Rafale fighter jets and other major investments in the Croatian Armed Forces, and the construction and expansion of LNG terminal capacity. In the long term, these projects mean Croatia has a very different role on the transport, energy and security map."
+    },
+    "resolves_classification_error": "http_400_invalid_prompt",
+    "translation_repair": {
+      "source_text_sha256": "f33a98c7120c031c64cbeb2558548879025c683965007f9cd3321acccd30f3d3",
+      "input_sha256": "7eba6ab0038dff0b946348ed32ef386ed3f03c083b451d518ce23dfec044d08d",
+      "output_sha256": "f25a04173aafa1dca99953abf3f53da23965c4a04ccf13ccf1db3801b42655c8",
+      "replacements": [
+        {
+          "before": "They sustain …\n…cultural life",
+          "after": "They sustain cultural life"
+        },
+        {
+          "before": "the homeland with Cro Croats outside Croatia",
+          "after": "the homeland with Croats outside Croatia"
+        },
+        {
+          "before": "Banovina bore an enormous burden…\n…of Greater Serbian aggression",
+          "after": "Banovina bore an enormous burden of Greater Serbian aggression"
+        },
+        {
+          "before": "connecting Central Europe and…\nThe Mediterranean.",
+          "after": "connecting Central Europe and the Mediterranean."
+        },
+        {
+          "before": "Our foreign…\nPolitics must be principled",
+          "after": "Our foreign policy must be principled"
+        },
+        {
+          "before": "strategic capacity and international…\n…interests.",
+          "after": "strategic capacity and international role."
+        },
+        {
+          "before": "returnees have been given a five-year exemption from income tax on employment income",
+          "after": "returnees have been given five years of tax relief on employment income"
+        }
+      ]
+    },
+    "review_note": "The complete27726character Croatian original and30976character retained English were read and compared, all25topics/roles/viewpoints assessed, and the current original re-fetched unchanged. Official visible publication date02.12.2026 and exact archived identity match; retain native2Dec/UTC1Dec23:00. Restore damaged chunk joins, remove duplicated Cro, translate international role faithfully, and preserve five-year tax relief under the stated conditions without strengthening it to an unsupported full exemption. Preserve quantities, institutions, interview attribution to Vijenac/Goran Galić, prospective restoration/funding conditions and planned2030 completion. Pantheon is described as a proposed AI/digital-infrastructure investment estimated aboveEUR50b for technological development, investment and jobs. The generic regional-connectivity resilience statement does not explicitly assign a protective AI role to that project; do not transfer a security adjective from the adjacent summit/war discussion. AI and technology-supply-chain labels therefore remain excluded under the unchanged proposition-first threshold, not because the AI mention is short or the project is merely proposed. Routine welfare, growth, cultural/language policy, listed environmental subjects, health-service improvement, broad strategic-resource references and book discussion do not establish additional security topics. Concrete earthquake protection, defence, energy-security capacity, Ukraine aggression/territorial integrity, EU–NATO cooperation, BiH electoral safeguards and actual displacement/returnee measures support the eight selected topics. Croatia’s under-pressure role is explicitly historical Banovina, distinct from current defence preparedness; no state actor is inferred from Greater Serbian ideology. The old raw HTTP400 invalid-prompt response is unavailable; its exact provider cause is not inferred from translation defects. Agent source review only, not signed human review. No provider replay.",
+    "source_evidence_fingerprint_after": "07837f23cc1e115955b25fd9a328d8ba82e0eb401ceeecebe19961bb781018ec"
   }
 ]

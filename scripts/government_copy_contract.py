@@ -154,4 +154,11 @@ def invented_translation_notice(source, translated):
     for match in _TRUNCATION.finditer(translated or ''):
         if ' '.join(match[0].casefold().split()) not in original:
             return True
+    # Legacy fragments can be individually well formed yet invent a cutoff at
+    # their join: "Our foreign…\nPolitics" or "sustain …\n…cultural life".
+    # Keep genuine source ellipses quotable rather than banning punctuation.
+    if not re.search(r'…|\.{3}', source) and re.search(
+            r'(?:…|\.{3})[ \t]*\r?\n[ \t]*(?:(?:…|\.{3})[ \t]*)?(?=\w)',
+            translated or ''):
+        return True
     return False
