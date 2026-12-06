@@ -13,6 +13,19 @@ from recover_government_pages import validate_archive, validate_source
 
 
 class GovernmentPagesRecovery(unittest.TestCase):
+    def test_ineligible_workflow_run_cannot_replace_a_pending_pages_publication(self):
+        workflow = (ROOT / '.github/workflows/site.yml').read_text()
+        header, jobs = workflow.split('\njobs:\n', 1)
+        # A workflow-level lock is acquired even when its only job will skip;
+        # GitHub's single pending slot then cancels a legitimate queued push.
+        self.assertNotIn('\nconcurrency:', header)
+        publish = jobs.split('  publish:\n', 1)[1].split('    steps:\n', 1)[0]
+        self.assertIn("github.event.workflow_run.conclusion == 'success'", publish)
+        self.assertIn("github.ref == 'refs/heads/main'", publish)
+        self.assertIn('[saved-pages-recovery]', publish)
+        self.assertIn('    concurrency:\n      group: pages\n      cancel-in-progress: false', publish)
+        self.assertNotIn('cancel-in-progress: true', publish)
+
     def setUp(self):
         self.repository = 'owner/monitor'
         self.run = {'id': 123, 'head_sha': 'checked-commit', 'head_branch': 'main',
