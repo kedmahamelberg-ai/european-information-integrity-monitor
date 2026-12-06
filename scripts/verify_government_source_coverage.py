@@ -82,7 +82,7 @@ def verify(report, snapshot, expected=None):
     return result
 
 
-def verify_publication(report, expected, read_snapshot, attempts=75, pause=time.sleep):
+def verify_publication(report, expected, read_snapshot, attempts=150, pause=time.sleep):
     """Wait through the public JSON cache TTL; exact field mismatches still fail."""
     for attempt in range(attempts):
         try:
@@ -90,7 +90,7 @@ def verify_publication(report, expected, read_snapshot, attempts=75, pause=time.
         except PublicationNotReady:
             if attempt + 1 == attempts:
                 raise
-            pause(10)
+            pause(5)
 
 
 def main():
