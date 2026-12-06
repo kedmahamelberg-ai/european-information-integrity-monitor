@@ -2772,6 +2772,15 @@ def update_discovered_date(previous, item):
         previous["published_at"] = item["published_at"]
         if item.get("title"):
             previous["title"] = item["title"]
+    elif (item["country_code"] == "IT" and item["url"] == previous["url"]
+            and item.get("publication_precision") == "instant"
+            and item.get("source_extraction_version") == ITALY_TEXT_POLICY
+            and item.get("source_text_sha256")
+            and item["source_text_sha256"] == previous.get("source_text_sha256")):
+        # A legacy midnight placeholder must not acquire "instant" precision
+        # while retaining the wrong time. The complete unchanged article is
+        # sufficient evidence for this metadata repair; never reclassify it.
+        previous["published_at"] = item["published_at"]
     for key in ("published_date", "publication_precision"):
         if key in item:
             previous[key] = item[key]
@@ -3387,6 +3396,16 @@ def role_rationale_conflicts(labels):
             return True
         name = role.get('role', '')
         entity = str(role.get('entity') or '').strip()
+        # A bare demand to obey a judgment is not an attack/coercion against
+        # that state. Hold only this single unqualified rationale; sanctions,
+        # force or a separate threat need their own source-bound assessment.
+        if (name == 'under_pressure' and entity and re.fullmatch(
+                re.escape(entity) + r'\s+is\s+portrayed\s+as\s+'
+                r'(?:legally\s+bound\s+by|subject\s+to)\s+'
+                r'(?:a\s+binding\s+(?:court\s+)?judgment|the\s+Court[’\']s\s+judgment)'
+                r'\s+and\s+(?:called\s+on\s+to\s+comply|calls\s+to\s+comply)[.!]?',
+                rationale, re.I)):
+            return True
         # Hold a single active-threat proposition mislabeled as its victim.
         # Do not infer a new role or reject nuanced explanations of dual roles.
         if (name == 'under_pressure' and entity
@@ -3500,7 +3519,9 @@ def topic_repair_feedback(error):
                 'a single proposition portraying that actor as threatening or attacking '
                 'does not support its victim role. Check the named actor and full source. '
                 'Do not transfer attacks on U.S. agencies to the home governments of '
-                'accused foreign nationals. Omit an unsupported role instead of guessing.')
+                'accused foreign nationals. A bare court judgment and demand for compliance '
+                'alone do not establish an attack, threat or coercive measure against '
+                'the respondent. Omit an unsupported role instead of guessing.')
     if str(error) == 'role_country_code_mismatch':
         return ('\nThe named role actor and its country code disagree. Use the named actor’s '
                 'own allowed ISO3 code: Iran is IRN and Ireland is IRL; Rwanda is RWA, '
@@ -3693,6 +3714,14 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                  "a role for their home government. A report that foreign nationals targeted U.S. "
                  "agencies portrays those agencies as targets; it does not portray the accused "
                  "persons' home countries as the victims.")
+        task += (" A binding court judgment or a call to comply alone is not an attack, "
+                 "threat or coercive act against the respondent state. Atrocities against "
+                 "a population in that state do not make the state their victim. "
+                 "Distinguish a bare legal obligation from explicit sanctions, asset seizure "
+                 "or force, and cite any actual coercive measure for an under_pressure role. "
+                 "Welcoming accountability, a judgment and safe refugee return is a positive "
+                 "stance toward those outcomes; do not turn it negative because the source "
+                 "also describes the abuses it condemns.")
         task += (" Legal certainty in a cadastral boundary consultation and generic support "
                  "for forest management or risk prevention do not establish other_security "
                  "without a specified hazard, protective measure or essential-system dependency. "
