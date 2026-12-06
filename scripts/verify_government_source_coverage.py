@@ -82,15 +82,15 @@ def verify(report, snapshot, expected=None):
     return result
 
 
-def verify_publication(report, expected, read_snapshot, attempts=6, pause=time.sleep):
-    """Bounded edge-propagation reads; field mismatches at the right cutoff fail."""
+def verify_publication(report, expected, read_snapshot, attempts=75, pause=time.sleep):
+    """Wait through the public JSON cache TTL; exact field mismatches still fail."""
     for attempt in range(attempts):
         try:
             return verify(report, read_snapshot(), expected)
         except PublicationNotReady:
             if attempt + 1 == attempts:
                 raise
-            pause(5)
+            pause(10)
 
 
 def main():
