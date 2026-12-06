@@ -22,6 +22,59 @@ SOURCE = ('The president has appointed the following ambassadors. '
           'Liu Jun was appointed ambassador to Bahrain, replacing Ni Ruchi.')
 
 class CopyContractTests(unittest.TestCase):
+    def test_global_role_country_catalog_does_not_expand_collection(self):
+        self.assertEqual(len(c.ROLE_COUNTRY_CATALOG['countries']),248)
+        for country in c.ROLE_COUNTRY_CATALOG['countries']:
+            self.assertRegex(country['iso3'],r'^[A-Z]{3}$')
+            self.assertIn(country['iso3'],c.ROLE_ENTITY_CODES)
+        for entity,code,wrong in [('Rwanda','RWA','RUS'),
+                                 ('Government of Rwanda','RWA','RUS'),
+                                 ('Democratic Republic of the Congo','COD','OTHER'),
+                                 ('Republic of the Congo','COG','COD'),
+                                 ('Australia','AUS','AUT'),('Mexico','MEX','MDA'),
+                                 ('Cuba','CUB','CZE'),('Mauritius','MUS','MCO')]:
+            with self.subTest(entity=entity):
+                self.assertTrue(c.role_country_codes_match({'roles':[dict(entity=entity,entity_code=code)]}))
+                self.assertFalse(c.role_country_codes_match({'roles':[dict(entity=entity,entity_code=wrong)]}))
+        self.assertTrue(c.role_country_codes_match({'roles':[dict(entity='Congo',entity_code='COD')]}))
+        self.assertTrue(c.role_country_codes_match({'roles':[dict(entity='International Contact Group',entity_code='OTHER')]}))
+        self.assertTrue(c.role_country_codes_match({'roles':[dict(entity='Front pour la refondation de la nation',entity_code='OTHER')]}))
+        self.assertNotIn('RW',c.COLLECTOR_READY_CODES)
+        self.assertNotIn('CD',c.COLLECTOR_READY_CODES)
+
+    def test_global_actor_schema_holds_the_observed_Rwanda_mismatch_without_replay(self):
+        from test_government_topic_contract import TopicContractTests
+        fixture=TopicContractTests();answer=fixture.classification_answer()
+        answer['evidence_status']='reported'
+        answer['roles']=[dict(entity='Rwanda',entity_code='RUS',role='projecting_power',
+                              evidence_quote='p1',rationale='Rwandan forces threaten essential supplies.')]
+        source='Rwanda’s attacks threaten water supply security, and policy addresses AI misuse.'
+        with patch.dict(c.os.environ,OPENAI_API_KEY='test'),fixture.call_classifier(answer) as request:
+            with self.assertRaisesRegex(c.TopicCoverageError,'role_country_code_mismatch'):
+                c.ask_openai(source)
+        self.assertEqual(request.call_count,1)
+        answer['roles'][0]['entity_code']='RWA'
+        with patch.dict(c.os.environ,OPENAI_API_KEY='test'),fixture.call_classifier(answer) as request:
+            result=c.ask_openai(source)
+        self.assertEqual(result['roles'][0]['entity_code'],'RWA')
+        payload=json.loads(request.call_args.args[0].data)
+        codes=payload['text']['format']['schema']['properties']['roles']['items']['properties']['entity_code']['enum']
+        self.assertIn('RWA',codes);self.assertIn('COD',codes)
+        self.assertIn('not non-compliance or harm to civilians',payload['input'][0]['content'])
+
+    def test_belgian_repairs_are_bound_to_source_and_preserve_signed_decisions(self):
+        corrections=json.loads((Path(__file__).resolve().parents[1]/'data/government_corrections.json').read_text())
+        for ident in ['feb3b1a87806e79079bd','67d544a9c13e558995c6']:
+            fix=next(x for x in corrections if x['id']==ident)
+            signed={'id':ident,'human_reviewed':True,'roles':[]}
+            original=copy.deepcopy(signed)
+            self.assertEqual(apply_confirmed_corrections([signed],[fix]),([],[ident]))
+            self.assertEqual(signed,original)
+            changed={'id':ident,'url':'https://example.org/a-different-source'}
+            original=copy.deepcopy(changed)
+            self.assertEqual(apply_confirmed_corrections([changed],[fix]),([],[ident]))
+            self.assertEqual(changed,original)
+
     def test_retained_fragment_join_is_held_before_summary_or_classifier_replay(self):
         source='Complete official sentence. '*270
         chunks=c.translation_chunks(source)
@@ -398,7 +451,7 @@ class CopyContractTests(unittest.TestCase):
 
     def test_observed_garbled_copy_is_held_but_literal_source_remains_quotable(self):
         bad = ('Cooperation on energy security,.json', 'stability andEU𐄂',
-               'EU restrictive-measures’25.000', 'A replacement � appeared.')
+               'EU restrictive-measures’25.000', 'A replacement � appeared.', 'sovereignty and|peaceful|settlement.')
         for value in bad:
             with self.subTest(value=value):
                 self.assertTrue(unsupported_copy_artifacts('Ordinary complete source.', {'ticker_message': value}))

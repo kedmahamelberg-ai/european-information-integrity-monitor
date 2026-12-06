@@ -8205,5 +8205,65 @@
     },
     "review_note": "The complete27726character Croatian original and30976character retained English were read and compared, all25topics/roles/viewpoints assessed, and the current original re-fetched unchanged. Official visible publication date02.12.2026 and exact archived identity match; retain native2Dec/UTC1Dec23:00. Restore damaged chunk joins, remove duplicated Cro, translate international role faithfully, and preserve five-year tax relief under the stated conditions without strengthening it to an unsupported full exemption. Preserve quantities, institutions, interview attribution to Vijenac/Goran Galić, prospective restoration/funding conditions and planned2030 completion. Pantheon is described as a proposed AI/digital-infrastructure investment estimated aboveEUR50b for technological development, investment and jobs. The generic regional-connectivity resilience statement does not explicitly assign a protective AI role to that project; do not transfer a security adjective from the adjacent summit/war discussion. AI and technology-supply-chain labels therefore remain excluded under the unchanged proposition-first threshold, not because the AI mention is short or the project is merely proposed. Routine welfare, growth, cultural/language policy, listed environmental subjects, health-service improvement, broad strategic-resource references and book discussion do not establish additional security topics. Concrete earthquake protection, defence, energy-security capacity, Ukraine aggression/territorial integrity, EU–NATO cooperation, BiH electoral safeguards and actual displacement/returnee measures support the eight selected topics. Croatia’s under-pressure role is explicitly historical Banovina, distinct from current defence preparedness; no state actor is inferred from Greater Serbian ideology. The old raw HTTP400 invalid-prompt response is unavailable; its exact provider cause is not inferred from translation defects. Agent source review only, not signed human review. No provider replay.",
     "source_evidence_fingerprint_after": "07837f23cc1e115955b25fd9a328d8ba82e0eb401ceeecebe19961bb781018ec"
+  },
+  {
+    "id": "feb3b1a87806e79079bd",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T15:41:31.444505+00:00",
+    "source_url": "https://diplomatie.belgium.be/nl/nieuws/gezamenlijke-verklaring-van-de-internationale-contactgroep-voor-het-gebied-van-de-grote-meren-icg-0",
+    "reviewed_source_sha256": "fe6a72688de373b614ed035fc8b5b7563d3c3d86793505ee97429582f633a59b",
+    "source_text_sha256": "fe6a72688de373b614ed035fc8b5b7563d3c3d86793505ee97429582f633a59b",
+    "source_evidence_fingerprint": "cad452f4df1588f2555510f1b01f19cb01c283df6b6ee850225d57a6d7f3c574",
+    "roles": [
+      {
+        "entity": "International Contact Group for the Great Lakes Region",
+        "entity_code": "OTHER",
+        "role": "readiness",
+        "evidence_quote": "Furthermore, the ICG calls on the authorities of the Democratic Republic of the Congo (DRC) and the FRN to immediately facilitate the establishment of humanitarian corridors and to accept and implement a humanitarian pause to scale up the safe, unhindered and unimpeded delivery of aid, as well as to ensure the protection of civilians and humanitarian workers.",
+        "rationale": "Calls for humanitarian corridors, safe aid delivery, and protection of civilians and humanitarian workers to strengthen collective resilience during conflict."
+      },
+      {
+        "entity": "Rwanda",
+        "entity_code": "RWA",
+        "role": "projecting_power",
+        "evidence_quote": "In accordance with UN Security Council resolutions 2773 and 2808, the ICG calls on Rwanda to immediately cease all military support to the FRN, and to withdraw its forces from Congolese territory without preconditions.",
+        "rationale": "The statement says Rwanda provides military support to the FRN and has forces on Congolese territory; the ICG calls for those actions to cease and withdraw."
+      },
+      {
+        "entity": "Democratic Republic of the Congo",
+        "entity_code": "COD",
+        "role": "under_pressure",
+        "evidence_quote": "(ICG) condemns the intensification of the military hostilities, in particular the offensive by the Front pour la refondation de la nation (FRN) in the Ruzizi plain and the escalation of combat operations around Minembwe and the “Hauts Plateaux”.",
+        "rationale": "The DRC is portrayed as facing escalating military hostilities and an offensive in its territory."
+      },
+      {
+        "entity": "Front pour la refondation de la nation",
+        "entity_code": "OTHER",
+        "role": "projecting_power",
+        "evidence_quote": "(ICG) condemns the intensification of the military hostilities, in particular the offensive by the Front pour la refondation de la nation (FRN) in the Ruzizi plain and the escalation of combat operations around Minembwe and the “Hauts Plateaux”.",
+        "rationale": "The FRN is reported to be conducting an offensive and escalating combat operations."
+      }
+    ],
+    "ticker_message": "ICG condemns eastern DRC fighting and urges civilian protection, a humanitarian pause and peace talks.",
+    "review_note": "Complete English original and exact official Dutch archive identity/date read. Correct only the source-explicit Rwanda and Democratic Republic of the Congo country identifiers (RWA/COD) and replace the invented vertical-bar joins with concise source-supported prose. Named FRN and ICG remain OTHER. The limited collection-derived actor catalog excluded RWA/COD and therefore permitted the mismatch; the semantic cause of the model choosing RUS is not proved. Add the separate UN M49 actor catalog and reject mismatched known-country codes. Extend the existing source-aware output-artifact guard to invented word-internal vertical bars. Preserve topics, roles/actions, all other copy, native6Dec day, stableID and provisional status. This scoped repair does not certify every retained topic or the unavailable original provider translation; the full all-field audit remains incomplete."
+  },
+  {
+    "id": "67d544a9c13e558995c6",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T15:41:31.444505+00:00",
+    "source_url": "https://diplomatie.belgium.be/nl/nieuws/130-gewapende-conflicten-wereldwijd-belgie-roept-op-tot-meer-respect-voor-het-humanitair-recht",
+    "reviewed_source_sha256": "d582a54710db1a76f0dfd6c70bf38fae76923414bf2cb645bb2141b64cc5b03a",
+    "source_text_sha256": "d582a54710db1a76f0dfd6c70bf38fae76923414bf2cb645bb2141b64cc5b03a",
+    "source_evidence_fingerprint": "e2187a5d356877dbc6273cc62b9e6a0f60c4e2a44e08af1dc309a1eac8a92560",
+    "viewpoints": [
+      {
+        "speaker": "Belgium",
+        "summary": "Supports stronger compliance with existing international humanitarian law to protect civilians in armed conflicts.",
+        "target": "Stronger compliance with international humanitarian law and protection of civilians.",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Belgium will also endorse the final declaration, in which the participating states reaffirm their commitment to better protect civilians and strengthen compliance with international humanitarian law."
+      }
+    ],
+    "review_note": "Complete3083character Dutch original, exact archive/date and every currently published field read. The quoted endorsement supports humanitarian-law compliance and protecting civilians. Correct the target to that positive proposition; retain the positive stance and source-supported statement. The old target incorrectly made the positive stance refer to non-compliance and harm. Existing generic target/stance guidance was insufficient on this output; add the specific compliance/non-compliance contrast to the classifier/reviewer guidance, without claiming that prompt refinement guarantees semantic correctness. Preserve all topics, othercopy, roles, native6Decday, sourceURL and stableID. The retained full2830character provider English is absent from the artifact, so complete translation QA is not claimed."
   }
 ]
