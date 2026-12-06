@@ -3479,27 +3479,53 @@ def ai_reference(text):
 
 
 def review_ai_announcement(source, summary_hint=""):
-    """Independent AI-news label; security relevance remains a separate decision."""
+    """Independently review AI news and retry malformed copy once with feedback."""
     if not (ai_reference(source) or has_explicit_ai_copy(summary_hint)):
         return {"status": "excluded", "reason": "no_explicit_ai_reference"}
-    result = ask_openai(source, False, ai_announcement=True)
+    failure=""
+    for attempt in range(2):
+        kwargs={"ai_announcement": True}
+        if failure:
+            kwargs["validation_note"]=failure
+        result=ask_openai(source, False, **kwargs)
+        try:
+            return validate_ai_announcement_output(source, result)
+        except ModelOutputError as error:
+            if attempt:
+                raise
+            failure=str(error)
+    raise ModelOutputError("ai_announcement_retry_exhausted")
+
+
+def validate_ai_announcement_output(source, result):
+    """Hold unsupported AI copy until a source-bound answer passes every check."""
     if not result["substantive"]:
         if any(result[key].strip() for key in ("evidence_quote", "headline", "summary")):
             raise ModelOutputError("excluded_ai_announcement_has_copy")
         return {"status": "excluded", "reason": "incidental_ai_reference"}
     quote, headline, summary = (result[key].strip() for key in
                                 ("evidence_quote", "headline", "summary"))
-    if (not quote or not source_contains_quotes(source, {"evidence_quote": quote})
-            or not ai_reference(quote)
-            or not 1 <= len(headline.split()) <= 18
-            or not 1 <= len(summary.split()) <= 45
-            or not has_explicit_ai_copy(headline) or not has_explicit_ai_copy(summary)
-            or summary_reports_source_access(summary)
-            or unsupported_copy_artifacts(source, {"ticker_message": headline,
-                                                   "short_english_summary": summary})
-            or copy_fact_issues(source, {"ticker_message": headline,
-                                         "short_english_summary": summary})):
-        raise ModelOutputError("invalid_ai_announcement_evidence_or_copy")
+    if not quote:
+        raise ModelOutputError("ai_announcement_missing_quote")
+    if not source_contains_quotes(source, {"evidence_quote": quote}):
+        raise ModelOutputError("ai_announcement_quote_not_in_source")
+    if not ai_reference(quote):
+        raise ModelOutputError("ai_announcement_quote_lacks_ai")
+    if not 1 <= len(headline.split()) <= 18:
+        raise ModelOutputError("ai_announcement_headline_length")
+    if not 1 <= len(summary.split()) <= 45:
+        raise ModelOutputError("ai_announcement_summary_length")
+    if not has_explicit_ai_copy(headline):
+        raise ModelOutputError("ai_announcement_headline_lacks_ai")
+    if not has_explicit_ai_copy(summary):
+        raise ModelOutputError("ai_announcement_summary_lacks_ai")
+    if summary_reports_source_access(summary):
+        raise ModelOutputError("ai_announcement_source_access_copy")
+    copy = {"ticker_message": headline, "short_english_summary": summary}
+    if unsupported_copy_artifacts(source, copy):
+        raise ModelOutputError("ai_announcement_unsupported_copy")
+    if copy_fact_issues(source, copy):
+        raise ModelOutputError("ai_announcement_copy_fact_conflict")
     return {"status": "included", "evidence_quote": quote,
             "headline": headline, "summary": summary}
 
@@ -3775,6 +3801,10 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
             "and distinguish proposal from implementation. If not substantive, return false and "
             "empty strings for the other three fields."
         )
+    if ai_announcement and validation_note:
+        task += (" A previous AI-review answer failed source-bound validation: " + validation_note +
+                 ". Correct it using one exact continuous quote from the supplied source that explicitly names AI; "
+                 "make the headline at most 18 words and summary at most 45 words. Do not invent a quote or fact.")
     task += (" Identify who proposed, approved, organized or spoke, and distinguish targets from allocations. "
              "Separate earlier announcements and background from the action taken on the release date. "
              "Keep dates with what happened, including the endpoint of historical counts. "
@@ -4612,7 +4642,7 @@ def main():
     # saved decision is durable; failed source reads remain UNVERIFIED for retry.
     # This separate label cannot change the Monitor's security-topic analysis.
     ai_backlog=[item for item in existing.values()
-                if item.get("classification_status") in {"provisional", "human_reviewed"}
+                if item.get("classification_status") in {"provisional", "human_reviewed", "needs_review"}
                 and not item.get("source_revision_pending")
                 and (not selected_codes or item.get("country_code") in selected_codes)
                 and item.get("ai_announcement_review_version") != 1]
@@ -4645,14 +4675,14 @@ def main():
             save_government_checkpoint(state,existing.values(),source_cursors,calibration_complete)
         ai_reviewed_this_run+=1
     for item in existing.values():
-        if (item.get("ai_announcement_review_version") != 1
-                and item.get("classification_status") not in {"provisional", "human_reviewed"}):
+        if item.get("ai_announcement_review_version") != 1 and not item.get("ai_announcement"):
             item["ai_announcement"]={"status":"unverified",
-                                     "reason":"classification_incomplete"}
-    ai_remaining=sum(item.get("classification_status") in {"provisional", "human_reviewed"}
+                                     "reason":"source_revision_pending" if item.get("source_revision_pending")
+                                              else "classification_incomplete"}
+    ai_remaining=sum(item.get("classification_status") in {"provisional", "human_reviewed", "needs_review"}
                      and item.get("ai_announcement_review_version") != 1
                      for item in existing.values())
-    ai_unattempted=sum(item.get("classification_status") in {"provisional", "human_reviewed"}
+    ai_unattempted=sum(item.get("classification_status") in {"provisional", "human_reviewed", "needs_review"}
                        and not item.get("source_revision_pending")
                        and not item.get("ai_announcement")
                        for item in existing.values())
@@ -4666,7 +4696,7 @@ def main():
     _, stale_after_discovery=apply_confirmed_corrections(existing.values(),corrections)
     if stale_after_discovery:
         print(f"Skipped {len(stale_after_discovery)} government reviews after discovery because source evidence changed",flush=True)
-    out={"as_of":end.isoformat(),"window_start":start.isoformat(),"window_end":end.isoformat(),"taxonomy_version":HYBRID["version"],"sources":sources_status,"items":sorted(existing.values(),key=lambda x:x.get("published_at",""),reverse=True),"review":{"routine_sample_percent":3,"calibration_tranche_percent":10,"calibration_ready":calibration_complete,"ai_announcement_archive_remaining":ai_remaining,"ai_announcement_archive_unattempted":ai_unattempted,"ai_announcement_unverified":ai_unverified,"ai_announcement_reviewed_this_run":ai_reviewed_this_run}}
+    out={"as_of":end.isoformat(),"window_start":start.isoformat(),"window_end":end.isoformat(),"taxonomy_version":HYBRID["version"],"sources":sources_status,"items":sorted(existing.values(),key=lambda x:x.get("published_at",""),reverse=True),"review":{"routine_sample_percent":3,"calibration_tranche_percent":10,"calibration_ready":calibration_complete,"ai_announcement_archive_remaining":ai_remaining,"ai_announcement_archive_unattempted":ai_unattempted,"ai_announcement_unverified":ai_unverified,"ai_announcement_reviewed_this_run":ai_reviewed_this_run,"checkpoint_run_id":os.getenv("GITHUB_RUN_ID")}}
     stamp_collection_cutoffs(out, source_cursors)
     collection_complete=not args.classify_only and not selected_codes and not skipped_codes and bool(selected_sources) and len(sources_status)==len(selected_sources) and all(x["status"]=="discovered" for x in sources_status)
     cursor=end.isoformat() if collection_complete else state.get("last_successful_collection_end")

@@ -62,60 +62,51 @@ def stamp_collection_cutoffs(snapshot, source_cursors):
 
 
 def choose_public_government_snapshot(saved, published):
-    """Compare content cutoffs before a later repair's publication timestamp."""
+    """Keep newer live labels when a site rebuild has an equal-sized old checkpoint."""
     if saved is None or len(published["items"]) > len(saved["items"]):
         return published
     if len(published["items"]) < len(saved["items"]):
         return saved
-    def instant(value):
+    saved_ids={item["id"] for item in saved["items"]}
+    live_ids={item["id"] for item in published["items"]}
+    if saved_ids == live_ids:
+        reviewed={"included", "excluded", "legacy_security_ai"}
+        def reviewed_count(snapshot):
+            return sum((item.get("ai_announcement") or {}).get("status") in reviewed
+                       for item in snapshot["items"])
+        def run_id(value):
+            return int(value) if str(value).isdigit() else 0
+        saved_run=run_id(saved.get("checkpoint_run_id"))
+        live_run=run_id((published.get("review") or {}).get("checkpoint_run_id"))
+        if (saved_run > live_run or
+                (saved_run == live_run and reviewed_count(saved) > reviewed_count(published))):
+            # The collector checkpoint can be newer than the still-cached
+            # Pages JSON. Preserve live source metadata and replace its
+            # equal-identity records with the source-reviewed checkpoint.
+            chosen={**published, "items":saved["items"]}
+            review=dict(published.get("review") or {})
+            review["ai_announcement_archive_remaining"]=sum(
+                item.get("classification_status") in {"provisional", "human_reviewed", "needs_review"}
+                and item.get("ai_announcement_review_version") != 1
+                for item in saved["items"])
+            review["ai_announcement_archive_unattempted"]=sum(
+                item.get("classification_status") in {"provisional", "human_reviewed"}
+                and not item.get("source_revision_pending")
+                and not item.get("ai_announcement")
+                for item in saved["items"])
+            review["ai_announcement_unverified"]=sum(
+                (item.get("ai_announcement") or {}).get("status") == "unverified"
+                for item in saved["items"])
+            review["ai_announcement_reviewed_this_run"]=0
+            review["checkpoint_run_id"]=saved.get("checkpoint_run_id")
+            chosen["review"]=review
+            return chosen
+    def cutoff(snapshot):
+        value = snapshot.get("as_of")
         try:
-            parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
-            return parsed if parsed.tzinfo else None
+            instant = datetime.fromisoformat(value.replace("Z", "+00:00"))
+            return instant if instant.tzinfo else None
         except (AttributeError, TypeError, ValueError):
             return None
-    live_cutoff = instant(published.get("window_end")) or instant(published.get("as_of"))
-    saved_cutoff = instant(saved.get("window_end")) or instant(saved.get("as_of"))
-    if live_cutoff and saved_cutoff and live_cutoff != saved_cutoff:
-        return published if live_cutoff > saved_cutoff else saved
-    live_at, saved_at = instant(published.get("as_of")), instant(saved.get("as_of"))
+    live_at, saved_at = cutoff(published), cutoff(saved)
     return published if live_at and (not saved_at or live_at >= saved_at) else saved
-
-
-def publication_checkpoint_run(cache_key, repository, api):
-    """Select only a main collector checkpoint whose source work and build passed."""
-    import re
-    match = re.fullmatch(r"government-checkpoint-hybrid-v3-main-(\d+)", cache_key or "")
-    if not match:
-        raise ValueError("Government publication requires a main checkpoint cache key")
-    run_id = int(match.group(1))
-    run = api(f"repos/{repository}/actions/runs/{run_id}")
-    if (run.get('head_branch') != 'main'
-            or run.get('repository', {}).get('full_name') != repository
-            or run.get('head_repository', {}).get('full_name') != repository
-            or run.get('path') != '.github/workflows/government-news.yml'
-            or run.get('status') != 'completed'
-            or run.get('conclusion') not in ('success', 'failure')):
-        raise ValueError("Government publication checkpoint is not a completed main collector")
-    jobs = api(f"repos/{repository}/actions/runs/{run_id}/jobs?per_page=100").get('jobs', [])
-    collect = next((job for job in jobs if job.get('name') == 'collect'), {})
-    steps = {step.get('name'): step.get('conclusion') for step in collect.get('steps', [])}
-    required = ('Collect, translate and classify official government news',
-                'Save collection checkpoint', 'Build public dashboard')
-    if collect.get('status') != 'completed' or any(steps.get(name) != 'success' for name in required):
-        raise ValueError("Government source work, checkpoint and public build must have succeeded")
-    return run_id
-
-
-if __name__ == '__main__':
-    import argparse
-    import json
-    import os
-    import subprocess
-    parser = argparse.ArgumentParser()
-    parser.add_argument('--publication-checkpoint', required=True)
-    args = parser.parse_args()
-    def api(path):
-        return json.loads(subprocess.check_output(['gh', 'api', path], text=True))
-    run_id = publication_checkpoint_run(args.publication_checkpoint,
-                                        os.environ['GITHUB_REPOSITORY'], api)
-    print(f'run_id={run_id}')

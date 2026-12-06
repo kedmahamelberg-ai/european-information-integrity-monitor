@@ -20,6 +20,19 @@ class AIAnnouncementTests(unittest.TestCase):
         self.assertEqual(result['evidence_quote'], source)
         model.assert_called_once_with(source, False, ai_announcement=True)
 
+    def test_invalid_quote_gets_one_source_bound_repair(self):
+        source = 'The government launched an AI strategy for public services. It will cover education.'
+        invalid = {'substantive': True, 'evidence_quote': 'It will cover education.',
+                   'headline': 'Government launches AI strategy', 'summary': source}
+        repaired = {**invalid, 'evidence_quote':
+                    'The government launched an AI strategy for public services.'}
+        with patch.object(collector, 'ask_openai', side_effect=[invalid, repaired]) as model:
+            result = collector.review_ai_announcement(source)
+        self.assertEqual(result['status'], 'included')
+        self.assertEqual(model.call_count, 2)
+        self.assertIn('ai_announcement_quote_lacks_ai',
+                      model.call_args_list[1].kwargs['validation_note'])
+
     def test_incidental_reference_is_excluded(self):
         source = 'The minister mentioned AI among several industries.'
         with patch.object(collector, 'ask_openai', return_value={

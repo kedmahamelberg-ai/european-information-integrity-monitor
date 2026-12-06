@@ -23,8 +23,7 @@ jobs:
   publish:
     # A reviewed saved-artifact recovery owns publication for that commit.
     if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') && !(github.event_name == 'push' && contains(github.event.head_commit.message, '[saved-pages-recovery]'))
-    # A failed upstream run must skip before it can replace a pending Pages
-    # publisher. Keep this lock on the eligible job, not on the workflow.
+    # Skip ineligible events before they can replace a pending Pages publisher.
     concurrency:
       group: pages
       cancel-in-progress: false
@@ -36,31 +35,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Restore newest saved government checkpoint
-        id: government-checkpoint
+      - name: Restore latest saved government checkpoint
         uses: actions/cache/restore@v4
         with:
           path: data/government_state.json
           key: government-checkpoint-hybrid-v3-main-${{ github.run_id }}
-          restore-keys: government-checkpoint-hybrid-v3-main-
-      - name: Validate saved government publication provenance
-        id: government-publication
-        if: steps.government-checkpoint.outputs.cache-matched-key != ''
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GOVERNMENT_CHECKPOINT_KEY: ${{ steps.government-checkpoint.outputs.cache-matched-key }}
-        run: python scripts/government_freshness.py --publication-checkpoint "$GOVERNMENT_CHECKPOINT_KEY" >> "$GITHUB_OUTPUT"
-      - name: Restore matching public government snapshot
-        if: steps.government-publication.outputs.run_id != ''
-        uses: actions/download-artifact@v4
+          restore-keys: |
+            government-checkpoint-hybrid-v3-main-
+      - uses: actions/setup-python@v5
         with:
-          name: government-human-review-queue
-          run-id: ${{ steps.government-publication.outputs.run_id }}
-          github-token: ${{ github.token }}
-          path: saved-government
+          python-version: "3.12"
       - name: Install edition graphics dependency
         run: python -m pip install '.[publish]'
       - name: Restore permanent Field Wire editions
