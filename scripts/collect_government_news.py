@@ -3479,10 +3479,26 @@ def ai_reference(text):
 
 
 def review_ai_announcement(source, summary_hint=""):
-    """Independent AI-news label; security relevance remains a separate decision."""
+    """Independently review AI news and retry malformed copy once with feedback."""
     if not (ai_reference(source) or has_explicit_ai_copy(summary_hint)):
         return {"status": "excluded", "reason": "no_explicit_ai_reference"}
-    result = ask_openai(source, False, ai_announcement=True)
+    failure=""
+    for attempt in range(2):
+        kwargs={"ai_announcement": True}
+        if failure:
+            kwargs["validation_note"]=failure
+        result=ask_openai(source, False, **kwargs)
+        try:
+            return validate_ai_announcement_output(source, result)
+        except ModelOutputError as error:
+            if attempt:
+                raise
+            failure=str(error)
+    raise ModelOutputError("ai_announcement_retry_exhausted")
+
+
+def validate_ai_announcement_output(source, result):
+    """Hold unsupported AI copy until a source-bound answer passes every check."""
     if not result["substantive"]:
         if any(result[key].strip() for key in ("evidence_quote", "headline", "summary")):
             raise ModelOutputError("excluded_ai_announcement_has_copy")
@@ -3785,6 +3801,10 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
             "and distinguish proposal from implementation. If not substantive, return false and "
             "empty strings for the other three fields."
         )
+    if ai_announcement and validation_note:
+        task += (" A previous AI-review answer failed source-bound validation: " + validation_note +
+                 ". Correct it using one exact continuous quote from the supplied source that explicitly names AI; "
+                 "make the headline at most 18 words and summary at most 45 words. Do not invent a quote or fact.")
     task += (" Identify who proposed, approved, organized or spoke, and distinguish targets from allocations. "
              "Separate earlier announcements and background from the action taken on the release date. "
              "Keep dates with what happened, including the endpoint of historical counts. "
