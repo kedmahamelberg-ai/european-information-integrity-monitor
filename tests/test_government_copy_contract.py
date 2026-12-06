@@ -20,6 +20,60 @@ SOURCE = ('The president has appointed the following ambassadors. '
           'Liu Jun was appointed ambassador to Bahrain, replacing Ni Ruchi.')
 
 class CopyContractTests(unittest.TestCase):
+    def test_unbracketed_mid_sentence_notice_is_source_bound(self):
+        marker='The source text ends mid-sentence after “the law of the …”.'
+        self.assertTrue(invented_translation_notice('The complete source continues with four more laws.',marker))
+        self.assertFalse(invented_translation_notice('The editor wrote: '+marker,marker))
+        self.assertTrue(invented_translation_notice('Complete original.','The source ends mid sentence.'))
+        self.assertFalse(invented_translation_notice('Ordinary source.','He paused mid-sentence and continued.'))
+
+    def test_invented_notice_in_chunk_summary_is_held_without_cache_or_model_replay(self):
+        source='Full original with its actual continuation and ending.'
+        result={'english_translation':'Full English original with its continuation and ending.',
+                'short_english_summary':'The source text ends mid-sentence.'}
+        key=hashlib.sha256((os.getenv('GOVERNMENT_MODEL','gpt-6-luna')+'\ntranslation-v2\n'+source).encode()).hexdigest()
+        checkpoint={key:copy.deepcopy(result)}
+        with patch.object(c,'ask_openai') as model,self.assertRaisesRegex(c.ModelOutputError,'cached_translation_contains'):
+            c.translate_document(source,checkpoint)
+        model.assert_not_called();self.assertEqual(checkpoint[key],result)
+        with patch.object(c,'ask_openai',return_value=result) as model,self.assertRaisesRegex(c.ModelOutputError,'invented_translation_truncation_notice'):
+            c.translate_document(source,{})
+        model.assert_called_once_with(source,False)
+
+    def test_retained_combined_summary_notice_is_checked_against_complete_original(self):
+        source='a'*6000+'b'*1409
+        checkpoint={}
+        for chunk,label in zip(c.translation_chunks(source),('First.','Second.')):
+            key=hashlib.sha256((os.getenv('GOVERNMENT_MODEL','gpt-6-luna')+'\ntranslation-v2\n'+chunk).encode()).hexdigest()
+            checkpoint[key]={'english_translation':label,'short_english_summary':label}
+        summary_key=hashlib.sha256((os.getenv('GOVERNMENT_MODEL','gpt-6-luna')+'\nsummary-v1\nFirst.\nSecond.').encode()).hexdigest()
+        checkpoint[summary_key]={'short_english_summary':'The source ends mid-sentence.'}
+        with patch.object(c,'ask_openai') as model,self.assertRaisesRegex(c.ModelOutputError,'invented_translation_summary_truncation_notice'):
+            c.translate_document(source,checkpoint)
+        model.assert_not_called();self.assertIn(summary_key,checkpoint)
+
+    def test_review_resolves_only_the_exact_pending_source_revision(self):
+        correction={'id':'held','review_origin':'source_reviewed_agent',
+                    'reviewed_source_sha256':'reviewed-body','source_text_sha256':'reviewed-body',
+                    'resolves_source_revision_sha256':'reviewed-body',
+                    'resolves_classification_error':'topic_review_invalid_rationale_or_ticker',
+                    'relevance':'related','topics':['civil_protection']}
+        item={'id':'held','source_text_sha256':'reviewed-body',
+              'source_revision_pending':True,'source_revision_sha256':'reviewed-body',
+              'classification_error':'topic_review_invalid_rationale_or_ticker'}
+        reviewed=copy.deepcopy(item)
+        self.assertEqual(apply_confirmed_corrections([reviewed],[correction]),(['held'],[]))
+        self.assertNotIn('source_revision_pending',reviewed)
+        self.assertNotIn('source_revision_sha256',reviewed)
+        self.assertEqual(apply_confirmed_corrections([reviewed],[correction]),(['held'],[]))
+        for changed in ({**item,'source_revision_sha256':'later-body'},
+                        {**item,'human_reviewed':True}):
+            before=copy.deepcopy(changed)
+            self.assertEqual(apply_confirmed_corrections([changed],[correction]),([],['held']))
+            self.assertEqual(changed,before)
+        mismatch={**correction,'resolves_source_revision_sha256':'unreviewed-body'}
+        self.assertEqual(apply_confirmed_corrections([copy.deepcopy(item)],[mismatch]),([],['held']))
+
     def test_fresh_translation_keeps_the_counted_noun_and_minister_title_in_one_chunk(self):
         prefix='Αρχή. '+('λέξη '*1174)+'Τέλος προηγούμενης πρότασης. '
         proposition=('Ο Υπουργός Προστασίας του Πολίτη είπε ότι έχουν εξαρθρωθεί '

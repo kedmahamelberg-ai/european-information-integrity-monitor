@@ -64,7 +64,9 @@ _COUNTRIES = re.compile(r'\b(?:appointments?|ambassadors?)\s+to\s+('+_NUMBER+r')
 _PEOPLE = re.compile(r'\b(?:appoints?|appointed|appointing)\s+('+_NUMBER+r')\s+(?:new\s+)?ambassadors?\b',re.I)
 _TRUNCATION = re.compile(
     r'\[\s*(?:the\s+)?(?:(?:(?:supplied|provided)\s+)?source(?:\s+text)?\s+ends\s+here|translation\s+(?:is\s+)?truncated|'
-    r'(?:remaining|rest\s+of\s+the)\s+text\s+omitted)\s*[.!]?\s*\]',re.I)
+    r'(?:remaining|rest\s+of\s+the)\s+text\s+omitted)\s*[.!]?\s*\]|'
+    r'\b(?:the\s+)?(?:(?:supplied|provided)\s+)?source(?:\s+text)?\s+ends\s+mid[- ]sentence'
+    r'(?:\s+after\s+[“"\'][^”"\'\n]*[”"\'])?\s*[.!]?',re.I)
 
 
 def enumeration_facts(source):
