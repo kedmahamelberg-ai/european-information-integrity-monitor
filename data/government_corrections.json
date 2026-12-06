@@ -7359,5 +7359,109 @@
     "review_note": "The complete 3868-character Albanian original and retained 4008-character faithful English input were read in full. Retained input hash exactly matches the topic_review HTTP400 invalid_prompt policy-denial diagnostics. The provider trigger is unexplained: do not infer a size/extraction remedy or retry unchanged input. This source-reviewed agent classification resolves the saved hold without a provider call; it does not claim that provider policy behavior is fixed. Prior denial provenance remains in the retained artifact and dated review receipt.",
     "source_evidence_fingerprint_after": "bd9183360b7b25f4e106a92c1d94b6346a58a7e402b212a9e0b159f41262d16a",
     "confidence": 0.95
+  },
+  {
+    "id": "204a652a69c8f521a5f9",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T08:29:18.706057+00:00",
+    "source_url": "https://media.gov.gr/simeia-synentefksis-tou-yfypourgou-para-to-prothypourgo-kai-kyvernitikou-ekprosopou-pavlou-marinaki-stin-ekpompi-i-epomeni-kinisi-sto-action24-me-tous-dimosiografous-katerina-douka-niko-eleftheroglou/",
+    "reviewed_source_sha256": "a1f851175d4e12a0aba7a29aa536546144d907da5e96ef7022f3eb896dbdc9a3",
+    "source_text_sha256": "a1f851175d4e12a0aba7a29aa536546144d907da5e96ef7022f3eb896dbdc9a3",
+    "source_evidence_fingerprint": "71805458ad3ae5052c61f2df889acd3037a534f6b02b9bd4973c621312310d57",
+    "resolves_classification_error": "invalid_focused_ai_evidence_or_copy",
+    "source_text_chars": 23624,
+    "translated_text_chars": 22423,
+    "translation_complete": true,
+    "source_language": "el",
+    "confidence": 0.95,
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4",
+    "relevance": "related",
+    "topics": [
+      "sovereignty_borders",
+      "military_defence",
+      "energy",
+      "terrorism_organised_crime",
+      "diplomacy_alliances",
+      "maritime_security"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "Greece has its plans and strategy. It will never forfeit any of its rights and will exercise them at the appropriate time, as the Prime Minister and Foreign Minister have said many times.",
+    "roles": [
+      {
+        "entity": "Greece",
+        "role": "readiness",
+        "evidence_quote": "Greece was outside the F-16 and F-35 programmes, whereas now both are moving forward and are secured: the F-16 upgrade programme and the procurement of F-35s.",
+        "entity_code": "GRC",
+        "rationale": "Marinakis describes the F-16 upgrade programme and F-35 procurement as moving forward and secured, strengthening Greek defence capability."
+      }
+    ],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Government spokesman Pavlos Marinakis",
+        "summary": "Marinakis defends Greece’s maritime rights, existing EEZ agreements and plans concerning Egypt; future extensions remain plans.",
+        "target": "Greek maritime rights and territorial strategy",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Greece has its plans and strategy. It will never forfeit any of its rights and will exercise them at the appropriate time, as the Prime Minister and Foreign Minister have said many times."
+      },
+      {
+        "speaker": "Government spokesman Pavlos Marinakis",
+        "summary": "Marinakis defends targeted energy-crisis relief as the most the government can provide while acknowledging that it cannot cover all costs.",
+        "target": "Government energy-crisis relief measures",
+        "speaker_sentiment": "mixed",
+        "evidence_quote": "They will never be sufficient, and we are not one of those governments that, when announcing measures, believe—or delude themselves—that they have solved the very significant and numerous problems citizens face. They are, however, the most we can provide, and they follow many interventions to support disposable income."
+      },
+      {
+        "speaker": "Government spokesman Pavlos Marinakis",
+        "summary": "Marinakis credits police coordination, political will and legal changes for action against organised crime, citing the minister’s reported count.",
+        "target": "Police action against organised crime",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "As the Minister for Citizen Protection said, more than 300 criminal organizations have been dismantled by the Directorate for Combating Organized Crime (DAOE) alone—I am not including other units of the Hellenic Police."
+      }
+    ],
+    "english_summary": "Greek spokesman Pavlos Marinakis defended maritime rights and defence procurement, described energy-crisis relief, and credited police action against organised crime. He also discussed judicial investigations and domestic politics.",
+    "ticker_message": "Marinakis defends Greek maritime rights and defence procurement, outlines energy relief and credits organised-crime enforcement.",
+    "short_rationale": "Marinakis discusses sovereign maritime rights, EEZ agreements with Italy and Egypt, territorial-water plans and Greek defence procurement. Targeted gas and electricity support responds to the stated energy crisis, while DAOE action addresses criminal organisations. These directly support the territorial, maritime, defence, diplomatic, energy and organised-crime topics.",
+    "translation_repair": {
+      "source_text_sha256": "a1f851175d4e12a0aba7a29aa536546144d907da5e96ef7022f3eb896dbdc9a3",
+      "input_sha256": "1421ce09e06ee3566758c436e0467545da906cf8d4bbd49df2f94ac9c2d783e3",
+      "output_sha256": "f15b0dafb88bcc22a0f5e1278ca3006a24bcbd2c65c281666122dfa03c532869",
+      "replacements": [
+        {
+          "before": "On accuracy and the measures that have been taken",
+          "after": "On the cost of living and the measures that have been taken"
+        },
+        {
+          "before": "We introduced a series of measures in the spring, which will continue for another 15 days: heating oil support of 40 cents; diesel support of 20 cents, including the contributions from refineries; and unleaded petrol support of 10 cents.",
+          "after": "We introduced a series of measures in the spring, continuing for another 15 days: heating oil support of 40 cents when refinery contributions are included; diesel support of 20 cents; and unleaded petrol support of 10 cents."
+        },
+        {
+          "before": " [The supplied source ends here.]\n…combating tax evasion.",
+          "after": ""
+        },
+        {
+          "before": "As the Minister for Citizen Protection said, more than 300 cases have been dismantled by the Directorate for Combating Organized Crime (DAOE) alone—I am not including other units of the Hellenic Police. I think he said 300; it was 262 a few weeks ago, and he said 300…\n“...of the citizen, [and] criminal organizations: we have had so many arrests and pretrial detentions of members of criminal organizations throughout Greece. This did not happen by chance. It was coordinated by the Hellenic Police; there was political will, and the legal framework for criminal treatment was also changed. From the point of arrest onward, all these criminal-organization cases—those handled by the Directorate for Combating Organized Crime (DAOE), which is what I mean—are taken to justice.",
+          "after": "As the Minister for Citizen Protection said, more than 300 criminal organizations have been dismantled by the Directorate for Combating Organized Crime (DAOE) alone—I am not including other units of the Hellenic Police. I think he said 300; it was 262 a few weeks ago, and the Minister for Citizen Protection said 300 criminal organizations. There have been so many arrests and pretrial detentions involving members of criminal organizations throughout Greece. This did not happen by chance. It was coordinated by the Hellenic Police; there was political will, and the legal framework for criminal treatment was also changed. From the point of arrest onward, all these criminal organizations—those handled by DAOE, which is what I mean—are brought before the courts."
+        },
+        {
+          "before": "That is the goal.”\nCitizens will decide.",
+          "after": "That is the goal.\nCitizens will decide."
+        }
+      ]
+    },
+    "review_note": "Complete Greek original, retained English and official archive reviewed. Corrected cost-of-living polysemy, the refinery contribution’s attachment to 40-cent heating-oil support, a fabricated source-ending/repeated join, the 300 criminal-organisations noun and damaged minister-title join, and a stray chunk-end quote. Future territorial extensions remain plans; counts are attributed claims, not independently verified facts. AI appears only in an event heading; the answer describes general critical-thinking/social-media initiatives without a specific AI risk, use or safeguard, so no artificial_intelligence label is assigned. Ordinary tax policy, party politics and incidental sectors do not add security topics. Retained raw focused-AI rejection response is unavailable; the exact subcause of that hold is not claimed. Source reviewed by an agent, not a signed human decision; no model replay.",
+    "source_evidence_fingerprint_after": "c483b1dbfdddbc278cfb3519d1dd3f816e11c3a6ed5a42160880fb44b2f21d00"
+  },
+  {
+    "id": "653d3407f19d455f18af",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T08:36:39.376466+00:00",
+    "source_url": "https://www.whitehouse.gov/releases/2026/12/president-trump-delivers-historic-investment-in-american-technological-dominance-227b/",
+    "reviewed_source_sha256": "7239ba414f83453308045b48a0c43eec0ed5a98f7f368af535cff8dc5388b2f6",
+    "source_text_sha256": "7239ba414f83453308045b48a0c43eec0ed5a98f7f368af535cff8dc5388b2f6",
+    "source_evidence_fingerprint": "953cb9f91152edefe7de1886ac2275cf16556471cc89f4d51fffb5c6ad3b86fa",
+    "short_rationale": "The release explicitly links domestic semiconductor production to averting a national-security catastrophe, supporting technology_supply_chains. It expands Super Intelligence (SI), so the identity is clear, but names it only among chip-dependent products. That list supplies no substantive AI security policy, risk or protective action.",
+    "review_note": "Complete current official English release read and compared with all saved fields. This repairs the inaccurate ambiguity explanation; the expanded superintelligence reference remains an incidental product list, so no artificial_intelligence label is added. No new event/date, model request, changed taxonomy or import is inferred."
   }
 ]

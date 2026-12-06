@@ -20,6 +20,65 @@ SOURCE = ('The president has appointed the following ambassadors. '
           'Liu Jun was appointed ambassador to Bahrain, replacing Ni Ruchi.')
 
 class CopyContractTests(unittest.TestCase):
+    def test_fresh_translation_keeps_the_counted_noun_and_minister_title_in_one_chunk(self):
+        prefix='Αρχή. '+('λέξη '*1174)+'Τέλος προηγούμενης πρότασης. '
+        proposition=('Ο Υπουργός Προστασίας του Πολίτη είπε ότι έχουν εξαρθρωθεί '
+                     'παραπάνω από 300 εγκληματικές οργανώσεις. ')
+        source=prefix+proposition+('Συνέχεια. '*170)
+        legacy=c.translation_chunks(source)
+        fresh=c.translation_chunks(source,sentence_boundaries=True)
+        self.assertNotEqual(fresh,legacy)
+        self.assertTrue(any(proposition.strip() in x for x in fresh))
+        self.assertEqual(' '.join(source.split()),' '.join(' '.join(fresh).split()))
+        self.assertTrue(all(len(x)<=6000 for x in fresh))
+
+    def test_new_boundary_plan_is_retained_before_failure_and_reuses_completed_translation(self):
+        source=('First complete sentence. '*180)+('A long second sentence with many words '*70)+'. '+('Continuation. '*180)
+        fresh=c.translation_chunks(source,sentence_boundaries=True)
+        self.assertNotEqual(fresh,c.translation_chunks(source))
+        checkpoint={};progress=[]
+        first={'english_translation':'Translated first complete passage.','short_english_summary':'First.'}
+        with patch.object(c,'ask_openai',side_effect=[first,c.ModelRateLimit('rate limit')]),self.assertRaises(c.ModelRateLimit):
+            c.translate_document(source,checkpoint,lambda:progress.append(copy.deepcopy(checkpoint)))
+        self.assertTrue(any(x.startswith('translation-plan-sentence-v1:') for x in checkpoint))
+        self.assertTrue(progress)
+        with patch.object(c,'ask_openai',side_effect=[{'english_translation':'Translated continuation.','short_english_summary':'Second.'},{'short_english_summary':'Complete summary.'}]) as model:
+            translated,_=c.translate_document(source,checkpoint)
+        self.assertEqual(translated,'Translated first complete passage.\nTranslated continuation.')
+        self.assertEqual(model.call_args_list[0].args[0],fresh[1])
+        self.assertEqual(model.call_count,2)
+
+    def test_retained_legacy_plan_and_failed_input_are_not_repartitioned(self):
+        source=('First complete sentence. '*180)+('A long second sentence with many words '*70)+'. '+('Continuation. '*180)
+        legacy=c.translation_chunks(source)
+        key=hashlib.sha256((os.getenv('GOVERNMENT_MODEL','gpt-6-luna')+'\ntranslation-v2\n'+legacy[0]).encode()).hexdigest()
+        cached={key:{'english_translation':'Retained first passage.','short_english_summary':'First.'}}
+        with patch.object(c,'ask_openai',side_effect=c.ModelRateLimit('held')) as model,self.assertRaises(c.ModelRateLimit):
+            c.translate_document(source,cached)
+        model.assert_called_once_with(legacy[1],False)
+        self.assertEqual(set(cached),{key})
+        cached[key]['english_translation']='[The supplied source ends here.]'
+        with patch.object(c,'ask_openai') as model,self.assertRaisesRegex(c.ModelOutputError,'cached_translation_contains'):
+            c.translate_document(source,cached)
+        model.assert_not_called()
+
+    def test_translation_prompt_preserves_units_attachment_and_cost_of_living_context(self):
+        with patch.dict(os.environ,OPENAI_API_KEY='test'),patch.object(c.urllib.request,'urlopen',side_effect=RuntimeError('capture')) as request:
+            with self.assertRaises(RuntimeError):c.ask_openai('Πετρέλαιο θέρμανσης 40 λεπτά. Για την ακρίβεια.',False)
+        payload=json.dumps(json.loads(request.call_args.args[0].data),ensure_ascii=False)
+        for phrase in ('criminal organizations dismantled are not cases','must not move to diesel support','prices means the cost of living','without inventing ellipses'):
+            self.assertIn(phrase,payload)
+        request.assert_called_once()
+
+    def test_expanded_superintelligence_is_identified_without_promoting_a_sector_list(self):
+        source='Phones, defensive weapons, Super Intelligence (SI), and consumer electronics rely on advanced chips.'
+        with patch.dict(os.environ,OPENAI_API_KEY='test'),patch.object(c.urllib.request,'urlopen',side_effect=RuntimeError('capture')) as request:
+            with self.assertRaises(RuntimeError):c.ask_openai(source)
+        payload=json.dumps(json.loads(request.call_args.args[0].data),ensure_ascii=False)
+        self.assertIn("the acronym's identity is established; do not call it ambiguous",payload)
+        self.assertIn('does not alone establish an AI security policy or protective action',payload)
+        request.assert_called_once()
+
     def test_supplied_source_ending_marker_variant_is_held_without_cache_replay(self):
         source='Complete official source with a real continuation and ending.'
         marker='[The supplied source ends here.]'
