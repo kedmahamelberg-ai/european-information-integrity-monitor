@@ -3511,7 +3511,8 @@ def review_saved_ai_announcement(item, cached_source=None):
     if "artificial_intelligence" in item.get("topics", []):
         return {"status":"legacy_security_ai", "reason":"existing_ai_topic"}, False
     saved_copy=" ".join(str(item.get(key) or "") for key in
-                        ("title", "english_summary", "ticker_message", "short_rationale"))
+                        ("title", "english_summary", "ticker_message", "short_rationale",
+                         "evidence_quote", "ai_topic_evidence_quote"))
     if not ai_reference(saved_copy):
         return {"status":"excluded", "reason":"no_ai_in_saved_monitor_record"}, False
     source=article_text(item)
@@ -4596,6 +4597,17 @@ def main():
             item["classification_status"]="awaiting_calibration" if calibrating else "pending_classification"
             if item["country_code"] not in {"MT","CH"}: item.pop("text",None)
             existing[item["id"]]=item
+    # Earlier archive screening omitted retained evidence quotes. Reopen only
+    # old exclusions whose quote contains an AI signal absent from the fields
+    # that were screened, then verify the exact official source.
+    for item in existing.values():
+        if (item.get("ai_announcement_review_version") == 1
+                and (item.get("ai_announcement") or {}).get("status") == "excluded"
+                and ai_reference(item.get("evidence_quote"))
+                and not ai_reference(" ".join(str(item.get(key) or "") for key in
+                    ("title", "english_summary", "ticker_message", "short_rationale")))):
+            item.pop("ai_announcement",None)
+            item.pop("ai_announcement_review_version",None)
     # Review the entire retained archive, beginning with recent releases. Each
     # saved decision is durable; failed source reads remain UNVERIFIED for retry.
     # This separate label cannot change the Monitor's security-topic analysis.
