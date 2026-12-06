@@ -22,6 +22,15 @@ SOURCE = ('The president has appointed the following ambassadors. '
           'Liu Jun was appointed ambassador to Bahrain, replacing Ni Ruchi.')
 
 class CopyContractTests(unittest.TestCase):
+    def test_fresh_translation_keeps_former_minister_name_in_one_source_chunk(self):
+        phrase='former Minister Romain Schneider'
+        source=('Complete sentence. '*400)[:5966]+'The film features '+phrase+'. Issued by ADEM.'
+        # A legacy word-only partition cuts this actual office/name pattern.
+        self.assertFalse(any(phrase in x for x in c.translation_chunks(source)))
+        chunks=c.translation_chunks(source,sentence_boundaries=True)
+        self.assertTrue(any(phrase in x for x in chunks))
+        self.assertEqual(''.join(chunks).replace(' ',''),source.replace(' ',''))
+
     def test_collector_classifies_the_literal_English_body_without_translation_calls(self):
         source=('The department announces a routine public meeting. '*145)+'The actual final sentence.'
         labels={'relevance':'not_related','topics':[],'roles':[],'viewpoints':[],
