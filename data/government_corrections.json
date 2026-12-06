@@ -6772,5 +6772,68 @@
     "source_text_sha256": "041a7a46f11910606e418228a48fd8fcc5e660cfd863fe64373f29f74d0a79c1",
     "source_text_chars": 3113,
     "english_summary": "The ministry, Ísafjarðarbær and Edinborgarhúsið signed an operating-support agreement at the 26 November culture conference in Ísafjörður. The ministry and municipality will each contribute 90 million krónur over 2027–2029, totaling 180 million for the three-year period."
+  },
+  {
+    "id": "358e1296b7c84431a78a",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T01:23:40.577364+00:00",
+    "source_url": "https://portugal.gov.pt/pt/gc25/comunicacao/comunicados/orientacoes-para-uso-responsavel-da-inteligencia-artificial-na-educacao-em-consulta-publica-por-30-dias",
+    "source_evidence_fingerprint": "8c6f2413f934378ea6de330598da4dca7e8ea417e82a302ca370c760a0083584",
+    "reviewed_source_sha256": "57f54a344de7986c854e0ce33f22f2e23c91e91951325ab68f595ae8f1a91304",
+    "source_text_sha256": "57f54a344de7986c854e0ce33f22f2e23c91e91951325ab68f595ae8f1a91304",
+    "source_text_chars": 7005,
+    "topics": [
+      "artificial_intelligence"
+    ],
+    "english_summary": "Portugal’s EduQA opened a 30-day consultation on school AI guidance covering pupils’ data privacy, age-appropriate use and safeguards against harmful synthetic media. The final version was due to reach schools from 4 January 2027; schools could already try the draft.",
+    "ticker_message": "Portugal consults on school AI safeguards before final guidance due in January 2027.",
+    "short_rationale": "The draft proposes safeguards for pupils’ data privacy and against harmful synthetic media in school AI use. The announcement opens a public consultation, with final guidance due in January 2027.",
+    "evidence_quote": "O Instituto de Educação, Qualidade e Avaliação (EduQA) colocou hoje em consulta pública, durante 30 dias, o documento Inteligência Artificial na Educação — Orientações para a utilização responsável da IA em contexto educativo, destinado à Educação Pré-escolar e aos Ensinos Básico e Secundário."
+  },
+  {
+    "id": "453b12bee87e642ba1ea",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T01:23:40.577812+00:00",
+    "source_url": "https://www.gov.uk/government/news/uk-and-norway-further-boost-ukrainian-navy-at-coalition-of-the-willing-meeting--2",
+    "source_evidence_fingerprint": "12b86165912cc06cfc48d3519808b9c300422847052530bf9f3ce21979f6428c",
+    "reviewed_source_sha256": "8dc6fc479e412d37419f3eade73392ed7f459b64c6bc4eaa0cda8c942b43a753",
+    "source_text_sha256": "8dc6fc479e412d37419f3eade73392ed7f459b64c6bc4eaa0cda8c942b43a753",
+    "source_text_chars": 3729,
+    "topics": [
+      "military_defence",
+      "armed_conflict",
+      "maritime_security",
+      "food_security",
+      "diplomacy_alliances",
+      "artificial_intelligence"
+    ],
+    "english_summary": "The UK and Norway announced joint funding for two UK-built fast attack boats for Ukraine, protecting Black Sea defences and grain routes. They also committed to deeper artificial intelligence cooperation, including defensive battlefield AI.",
+    "ticker_message": "The UK and Norway back Ukrainian naval defences and deepen cooperation on defensive battlefield AI.",
+    "short_rationale": "Joint naval funding protects Ukraine’s Black Sea defences, trade and grain exports against Russian attacks. Bilateral security cooperation also explicitly includes defensive battlefield AI.",
+    "evidence_quote": "UK and Norway will also deepen cooperation on artificial intelligence, including on defensive AI for the battlefield",
+    "ai_topic_evidence_quote": "UK and Norway will also deepen cooperation on artificial intelligence, including on defensive AI for the battlefield"
+  },
+  {
+    "id": "3de396828d8b7fa9825c",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T01:23:40.577850+00:00",
+    "source_url": "https://primeminister.kz/kz/news/olzhas-bektenov-zan-men-tartip-konstituciyalyk-kagidatyn-zhuzege-asyru-turaly-kukyktyk-tartipti-saktamay-eldin-ekonomikalyk-zhane-aleumettik-maksattaryna-kol-zhetkizu-mumkin-emes-32037",
+    "source_evidence_fingerprint": "aa5e985c1fa2df04dd5b3a2648d7c131e9cdcf76800c5de30d0b693ac21783c5",
+    "reviewed_source_sha256": "2638080f99054a38b7ea521a75657ac5bd20ba5b7b5a8cae52b0e466eba5fb66",
+    "source_text_sha256": "2638080f99054a38b7ea521a75657ac5bd20ba5b7b5a8cae52b0e466eba5fb66",
+    "source_text_chars": 11463,
+    "topics": [
+      "civil_protection",
+      "political_institutions",
+      "health_biosecurity",
+      "terrorism_organised_crime",
+      "artificial_intelligence",
+      "cyber"
+    ],
+    "english_summary": "Kazakhstan is equipping police with smart badges enabling AI use and rapid coordination. Its AntiCallCentre project targets internet fraud, blocking over 1.6 million scam calls and 766 loans worth 389 million tenge. The measures form part of a wider law-and-order programme.",
+    "ticker_message": "Kazakhstan equips police with AI-enabled smart badges and blocks scam calls through AntiCallCentre.",
+    "short_rationale": "The public-safety programme includes ongoing equipping of police with smart badges enabling AI use. AntiCallCentre specifically protects citizens from internet and cyber fraud. The wider programme coordinates crime prevention and measures addressing intoxication-related offences.",
+    "evidence_quote": "Қоғамдық қауіпсіздік жүйесін цифрландыру шеңберінде полиция қызметкерлерін олардың іс-қимылдарын жедел үйлестіруге және ЖИ технологияларын қолдануға мүмкіндік беретін смарт-жетондармен жарақтандыру жалғасуда.",
+    "ai_topic_evidence_quote": "Қоғамдық қауіпсіздік жүйесін цифрландыру шеңберінде полиция қызметкерлерін олардың іс-қимылдарын жедел үйлестіруге және ЖИ технологияларын қолдануға мүмкіндік беретін смарт-жетондармен жарақтандыру жалғасуда."
   }
 ]
