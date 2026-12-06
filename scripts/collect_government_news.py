@@ -4286,6 +4286,10 @@ def main():
     # available while the independent source audit reviews archived releases.
     for item in existing.values():
         retain_native_publication_day(item, SOURCE_TIMEZONES)
+        if item.get("source_revision_pending"):
+            item["ai_announcement"]={"status":"unverified",
+                                     "reason":"source_revision_pending"}
+            item.pop("ai_announcement_review_version",None)
     _, stale_corrections=apply_confirmed_corrections(existing.values(),corrections)
     if stale_corrections:
         print(f"Skipped {len(stale_corrections)} government reviews whose source evidence changed",flush=True)
@@ -4578,6 +4582,10 @@ def main():
                 save_government_checkpoint(state,existing.values(),source_cursors,calibration_complete)
                 print(f"::warning::Held {item['country_code']} {item['id']}: AI topic absent from published copy",flush=True)
                 continue
+            # A reclassified source needs a fresh AI-news decision even if its
+            # previous security topics or ID were retained.
+            item.pop("ai_announcement",None)
+            item.pop("ai_announcement_review_version",None)
             ai_source_cache[item["id"]]=item["english_translation"]
             item.pop("source_revision_pending",None); item.update(labels); item["related"]=labels["relevance"]=="related"; item["primary_narrative"]=(labels["topics"] or ["none_unclear"])[0]; item["secondary_narratives"]=labels["topics"][1:]; item["classification_status"]="provisional"; item["classifier_prompt_version"]=CLASSIFIER_PROMPT_VERSION; item["review_sample"]=(int(item["id"][:8],16)%100<3); item["calibration_item"]=bool(calibrating and not calibration_ids); item["source_text_chars"]=len(text); item["translated_text_chars"]=len(item["english_translation"]); item["translation_complete"]=True; item.pop("text",None); item.pop("english_translation",None); existing[item["id"]]=item; STATE.parent.mkdir(exist_ok=True); save_government_checkpoint(state,existing.values(),source_cursors,calibration_complete)
             print(f"Classified {position}/{cap}: {item['country_code']} {item['id']} "
