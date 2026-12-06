@@ -7682,5 +7682,49 @@
     "source_extraction_version": "italy-full-communique-v3-complete-response",
     "full_source_url": "https://www.governo.it/it/articolo/comunicato-stampa-del-consiglio-dei-ministri-n-196/33042",
     "source_evidence_fingerprint_after": "ffb31c9536d4c43e738f07dde34d79dfac9b6185f00c170c017ab905ecbf9a99"
+  },
+  {
+    "id": "21da2bed650987ad80ea",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T09:43:59.209777+00:00",
+    "source_url": "https://mfa.gov.ge/news/765328-sagareo-saqmeta-ministris-moadgile-lasha-darsalia-saqartveloshi-tsiteli-jvris-saertashoriso-komiteti",
+    "reviewed_source_sha256": "15d123e96afb97acb25a97ee672fb8bf23dfd1e742e0c7e651f676b3938331d0",
+    "source_text_sha256": "15d123e96afb97acb25a97ee672fb8bf23dfd1e742e0c7e651f676b3938331d0",
+    "source_evidence_fingerprint": "b6ac109a9469c21a26c44e3fafeaab83419a22f6c4962ef6c33dbb93fcc409bf",
+    "source_text_chars": 742,
+    "translated_text_chars": 673,
+    "translation_complete": true,
+    "source_language": "ka",
+    "confidence": 0.95,
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4",
+    "relevance": "related",
+    "topics": [
+      "armed_conflict",
+      "diplomacy_alliances"
+    ],
+    "roles": [],
+    "evidence_status": "reported",
+    "evidence_quote": "The discussion also concerned the progress of efforts to find people missing as a result of the armed hostilities of the 1990s and the August 2008 Russia–Georgia war.",
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Georgian Foreign Ministry account of the Darsalia–Barton meeting",
+        "summary": "The parties discussed humanitarian support and tracing missing people, and confirmed their readiness for close cooperation.",
+        "target": "Georgia–ICRC cooperation on conflict-related humanitarian needs",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "At the end of the meeting, the parties confirmed their readiness for close cooperation."
+      }
+    ],
+    "english_summary": "Deputy Foreign Minister Lasha Darsalia and ICRC delegation head Joanna Barton discussed humanitarian support in occupied regions and for people affected by the Russia-Georgia war, efforts to trace those missing from the 1990s hostilities and August 2008 war, and reaffirmed readiness for close cooperation.",
+    "ticker_message": "Georgia and the ICRC discussed humanitarian support and tracing people missing from past wars.",
+    "short_rationale": "The report describes humanitarian assistance for people affected by the Russia–Georgia war and tracing people missing from past hostilities. Georgia–ICRC cooperation addresses these conflict-related humanitarian needs.",
+    "translation_evidence": {
+      "source_text_sha256": "15d123e96afb97acb25a97ee672fb8bf23dfd1e742e0c7e651f676b3938331d0",
+      "english_translation": "Deputy Foreign Minister Lasha Darsalia met Joanna Barton, head of the International Committee of the Red Cross (ICRC) delegation in Georgia. At the meeting, the parties discussed the existing cooperation between Georgia and the ICRC. The organisation’s humanitarian efforts in Georgia were highlighted, particularly support for people living in Georgia’s occupied regions and people affected by the Russia–Georgia war. The discussion also concerned the progress of efforts to find people missing as a result of the armed hostilities of the 1990s and the August 2008 Russia–Georgia war. At the end of the meeting, the parties confirmed their readiness for close cooperation.",
+      "translation_sha256": "1a1a981e1a9e1d1113a79bccd24a711788dcd8f3ca5000c7011a96231b8c0454"
+    },
+    "review_note": "The complete current 742-character Georgian original and every published field were compared, and the exact archive identity verified. The legacy ticker exceeds the existing 18-word contract at 19 words; replace it with a faithful 14-word line and remove irrelevant negative rationale boilerplate. The old full provider translation is not retained, so no claim is made about its wording or the origin of the old length violation. A complete faithful agent-reviewed English evidence text is now source-bound; existing armed-conflict/diplomacy labels are retained, without inferring migration from people affected by war, sovereignty from a location alone, or AI. Readiness for close cooperation alone does not establish an actor role. Not signed human review; no model replay.",
+    "source_evidence_fingerprint_after": "cba271f3cd9be614b81c22228f9ea4ef73e607d3dfae56481cc32fd4e4da4048"
   }
 ]
