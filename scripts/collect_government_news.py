@@ -3029,6 +3029,22 @@ def article_text(item):
                 or hashlib.sha256(cached.encode()).hexdigest()!=item.get("source_text_sha256")):
             raise RuntimeError("Swiss cached full source changed; source review required")
         return cached
+    if item["country_code"]=="CH":
+        # A cacheless review must read the same publisher-bound lead/body as
+        # collection, not generic page furniture from the HTML fallback.
+        if not re.fullmatch(r"https://www\.admin\.ch/de/newnsb/[A-Za-z0-9_-]+", item["url"]):
+            raise RuntimeError("Swiss article is outside the official Federal Council archive")
+        published = date_value(item.get("published_at"))
+        if not published:
+            raise RuntimeError("Swiss full-source lookup requires its saved publication date")
+        local = dt.datetime.combine(published.astimezone(ZURICH).date(), dt.time.min, ZURICH)
+        country = next(source for source in SOURCES if source["iso2"] == "CH")
+        entries, _ = discover_switzerland(country, local.astimezone(dt.timezone.utc),
+                                          (local + dt.timedelta(days=1)).astimezone(dt.timezone.utc))
+        match = next((entry for entry in entries if entry["url"] == item["url"]), None)
+        if not match or match["title"] != item["title"]:
+            raise RuntimeError("Swiss complete source identity changed or is absent from its dated archive")
+        return match["text"]
     if item["country_code"]=="CA":
         if not CANADA_ARTICLE.fullmatch(item["url"]): raise RuntimeError("Canada release URL is outside the official feed")
         cached=item.get("text", "")
