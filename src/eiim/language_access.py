@@ -1,6 +1,7 @@
 """Versioned English review eligibility; source language is never overwritten."""
 
 import math
+import re
 
 from .core import now
 
@@ -15,6 +16,15 @@ QUARANTINED_TRANSCRIPT_HASHES = frozenset({
 QUARANTINED_LABEL_IDS = frozenset({
     "2026-W40:hybrid:hybrid-framing-1.4:-vCnvdiXv2s:388d431769301e06d69e",
 })
+
+
+def lexical_transcript(segments):
+    """Humming and non-speech captions cannot support a content label."""
+    text = " ".join(s.get("text", "") for s in segments)
+    text = re.sub(r"\[(?:music|humming|laughter|applause|silence|inaudible)\]|\((?:music|humming|laughter|applause|silence|inaudible)\)", " ", text, flags=re.I)
+    words = re.findall(r"[a-z]+", text.casefold())
+    return any(not re.fullmatch(r"h+m+|m+|u+h+|u+m+|a+h+|o+h+", word)
+               for word in words)
 
 
 def credible_whisper_speech(access):
@@ -40,7 +50,7 @@ def usable_english_transcript(access):
         and access.get("transcript_complete") is not False
         and access.get("_payload_hash") not in QUARANTINED_TRANSCRIPT_HASHES
         and credible_whisper_speech(access)
-        and any(s.get("text", "").strip() for s in access.get("transcript_english", []))
+        and lexical_transcript(access.get("transcript_english", []))
     )
 
 

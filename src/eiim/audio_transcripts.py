@@ -12,7 +12,7 @@ import time
 from pathlib import Path
 
 from .core import now
-from .language_access import credible_whisper_speech, declared_access, primary_language
+from .language_access import credible_whisper_speech, declared_access, lexical_transcript, primary_language
 from .youtube_session import cookie_file
 
 VERSION = "whisper-audio-1.1"
@@ -117,7 +117,7 @@ def english_result(video, speech):
             return dict(result, failure_reason="AudioInvalidSegments")
         clean.append({"text": text, "start": start, "duration": end - start})
     words = re.findall(r"\w+", " ".join(s["text"] for s in clean).casefold())
-    if not words or (len(words) >= 20 and len(set(words)) < 10):
+    if not lexical_transcript(clean) or (len(words) >= 20 and len(set(words)) < 10):
         return dict(result, failure_reason="AudioNoUsableSpeech")
     if result["original_language"] == "und":
         result.update(original_language=language, language_basis="whisper_language_detection")

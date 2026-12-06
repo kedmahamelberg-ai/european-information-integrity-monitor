@@ -21,6 +21,25 @@ SPEECH = {"language": "de", "language_probability": .95, "duration": 20,
 
 
 class AudioTests(unittest.TestCase):
+    def test_vocalisation_only_output_is_never_english_evidence(self):
+        for text in ["HMMMMMMMMMMMMMMMMMMMMMMMMM", "[Music]", "(humming)", "uh, um, hmmm"]:
+            with self.subTest(text=text):
+                speech = dict(SPEECH, duration=5, segments=[
+                    {"text": text, "start": 1, "end": 3}
+                ], speech_coverage={"complete": True, "speech_seconds": 2})
+                result = english_result(VIDEO, speech)
+                self.assertEqual(result["failure_reason"], "AudioNoUsableSpeech")
+                older = dict(result, eligible=True, transcript_complete=True,
+                             transcript_english=[{"text": text, "start": 1, "duration": 2}])
+                self.assertFalse(usable_english_transcript(older))
+
+    def test_brief_lexical_answer_and_mixed_humming_remain_eligible(self):
+        for text in ["No.", "Hmm. Stop war.", "[Music] We demand fair elections.", "(We demand fair elections.)"]:
+            speech = dict(SPEECH, duration=5, segments=[
+                {"text": text, "start": 1, "end": 3}
+            ], speech_coverage={"complete": True, "speech_seconds": 2})
+            self.assertTrue(usable_english_transcript(english_result(VIDEO, speech)))
+
     def test_tiny_speech_detection_cannot_validate_full_audio(self):
         speech = dict(SPEECH, duration=15, segments=[
             {"text": "You", "start": 3, "end": 3.192}
