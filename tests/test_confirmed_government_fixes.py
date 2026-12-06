@@ -258,5 +258,29 @@ class SourceIntegrityAndFinalDecision(unittest.TestCase):
         self.assertEqual(apply_confirmed_corrections([row],[correction]),([],[row['id']]))
         self.assertFalse(again['human_reviewed'])
 
+    def test_old_Italian_cache_cannot_bypass_complete_response_checks(self):
+        import hashlib
+        prefix = 'A plausible but incomplete official source prefix. ' * 4
+        complete = prefix + 'The complete original also protects maritime navigation.'
+        row = dict(id='same',country_code='IT',url='https://www.governo.it/it/articolo/example/1',
+                   text=prefix,source_extraction_version='italy-full-communique-v2',
+                   source_text_sha256=hashlib.sha256(prefix.encode()).hexdigest())
+        metadata=dict(text=complete,source_extraction_version=collector.ITALY_TEXT_POLICY,
+                      source_text_sha256=hashlib.sha256(complete.encode()).hexdigest())
+        with patch.object(collector,'italy_article_metadata',return_value=metadata.copy()) as read:
+            self.assertEqual(collector.article_text(row),complete)
+        read.assert_called_once()
+        cached={**row,'text':complete}
+        with patch.object(collector,'italy_article_metadata') as read:
+            self.assertEqual(collector.article_text(cached),complete)
+        read.assert_not_called()
+        # A reader-policy transition alone must not trigger classification.
+        prior=dict(id='same',country_code='IT',topics=['energy'],classification_status='provisional',
+                   source_text_chars=len(complete),source_text_sha256=metadata['source_text_sha256'],
+                   source_extraction_version='italy-full-communique-v2')
+        before=copy.deepcopy(prior)
+        self.assertFalse(collector.reconcile_italy_revision(prior,dict(country_code='IT',**metadata)))
+        self.assertEqual(prior,before)
+
 
 if __name__ == '__main__': unittest.main()

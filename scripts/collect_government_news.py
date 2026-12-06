@@ -1178,7 +1178,7 @@ def discover_moldova(country,start,end):
     return entries,country["url"]
 
 
-ITALY_TEXT_POLICY = 'italy-full-communique-v2'
+ITALY_TEXT_POLICY = 'italy-full-communique-v3-complete-response'
 
 
 def italy_complete_article(body, url):
