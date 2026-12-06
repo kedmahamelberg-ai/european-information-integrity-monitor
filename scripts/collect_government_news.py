@@ -3583,7 +3583,20 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
              "Distinguish national allocations from regional eligibility and separate funds from their components. "
              "Preserve official initiative names and distinguish commitments to dialogue from commitments to action.")
     task += " " + AI_COPY_GUIDANCE + " " + COPY_FACT_GUIDANCE
+    task += (" Preserve the unit of a count: nominations, distinct people, terms and board "
+             "positions are different. One person nominated for an unfinished term and "
+             "reappointment is two nominations for one person. Preserve every material "
+             "qualification on a policy pledge's affected group; do not broaden a pledge "
+             "about criminal noncitizens unlawfully in a country who harm people into "
+             "deportation of criminal offenders generally. Keep detention and deportation "
+             "propositions separate, and retain attribution and proposed versus enacted status.")
     if classification or topic_review or topic_candidates or ai_review:
+        task += (" Legal certainty in a cadastral boundary consultation and generic support "
+                 "for forest management or risk prevention do not establish other_security "
+                 "without a specified hazard, protective measure or essential-system dependency. "
+                 "Community control of food systems or food sovereignty does not establish "
+                 "sovereignty_borders without a separate territorial, border or state-sovereignty "
+                 "proposition. Keep independently supported food security and other topics.")
         task += (" Apply the security threshold to the AI proposition itself: funding research "
                  "on AI adoption or business growth does not qualify merely because a separate "
                  "quote mentions sovereignty, security, critical sectors or economic resilience. "

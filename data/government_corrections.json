@@ -7091,5 +7091,60 @@
       "english_translation": "Chinese Premier Li Qiang holds the \"1+10\" Dialogue with heads of major international economic organizations in Xiamen, southeast China's Fujian Province, Dec. 2, 2026. [Photo/Xinhua] XIAMEN, Dec. 2 -- China remains committed to integrating its economy with the world economy and pursuing common development with the rest of the world, regardless of changes in the external environment, Chinese Premier Li Qiang said Wednesday. Li made the remarks when holding the \"1+10\" Dialogue with heads of major international economic organizations in Xiamen, east China's Fujian Province. China stands ready to work with all parties to uphold the right direction of openness and cooperation, intensify efforts to improve the quality and efficiency of economic governance, actively foster an inclusive environment for development, better harness the enabling role of scientific and technological innovation, and jointly expand the global economic and trade pie for the benefit of people around the world, Li said. The dialogue was attended by President of the New Development Bank Dilma Rousseff, President of the World Bank Group Ajay Banga, Managing Director of the International Monetary Fund Kristalina Georgieva, Director General of the World Trade Organization Ngozi Okonjo-Iweala, Acting Secretary General of the U.N. Conference on Trade and Development Pedro Manuel Moreno, Assistant Director General of the International Labor Organization Laura Thompson, Secretary General of the Organization for Economic Cooperation and Development Mathias Cormann, General Manager of the Bank for International Settlements Pablo Hernández de Cos, Chair of the Financial Stability Board Andrew Bailey, and President of the Asian Infrastructure Investment Bank Zou Jiayi. Looking back on the past year, Li noted that the world economy experienced both ups and downs. While demonstrating resilience amid turbulence, it also showed signs of vulnerability. \"With in-depth analysis, we can find some deep-seated contradictions and problems in the world economy that deserve our special attention,\" Li said. First, slow progress of structural reform is dragging on economic growth. We need to take more forceful measures to advance structural reform, conduct global economic governance through coordination and foster a more sustainable development model. Second, rising technology barriers are widening the development divide. We need to muster the courage to break barriers, facilitate the dissemination and sharing of new technologies, and promote open cooperation on new industries to better translate technological progress into a driving force for development that benefits all sides. Third, over-concentration of capital is building up systemic risks. We need to resolutely promote the diversified and balanced allocation of capital, strengthen prevention and control of international financial risks, and enhance regulatory cooperation to build a stronger firewall against systemic risks. Li pointed out that in recent years, China's high-quality development has produced growing results. Its contribution to the world economy is being elevated from \"scale and quantity\" to \"quality and efficiency.\" As a super buyer, China is constantly expanding its market for global trade, contributing to market expansion in emerging sectors, providing a predictable force of certainty for the world economy, Li said. As a super seller, China has leveraged its full-fledged and fast-responding supply capability to fill the gap in the global industrial and supply chains when they face the risk of \"severing,\" and lend assistance and support to developing countries that aspire for industrial upgrade, providing a reliable stabilizing force for the world economy, he added. As a major innovator, China has pursued an open-source technology route to increase the accessibility of technologies, and shared its innovations in intelligent and green development to lower the technology threshold and costs of global industrial transformation, providing an affordable empowering force for the world economy, Li said. The heads of the participating organizations applauded China's new achievements in high-quality development, and said that the Chinese economy, with its resilience and growth, provides a stabilizing force and an important engine for the world economy. They both agreed that China's 15th Five-Year Plan offers cooperation opportunities to the world. The participating organizations also expressed readiness to strengthen cooperation with China in such areas as trade, finance, AI, green transition and poverty alleviation, uphold multilateralism and supply chain stability, and promote sustainable development. Chinese Premier Li Qiang holds the \"1+10\" Dialogue with heads of major international economic organizations in Xiamen, southeast China's Fujian Province, Dec. 2, 2026. [Photo/Xinhua]",
       "translation_sha256": "185466ce119a8b9cb65d720a1e047455068a299b37e2526302f9d9876d3fef54"
     }
+  },
+  {
+    "id": "f72ecb57a6737a7283eb",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T05:26:17.104228+00:00",
+    "source_url": "https://portugal.gov.pt/pt/gc25/comunicacao/comunicados/cadastro-predial-consulta-publica-a-decorrer-para-verificacao-dos-limites-dos-predios",
+    "reviewed_source_sha256": "c847dff09bf392232a2a3944a9d48884d826fa3b29c7d500f81684f5e16ef7be",
+    "source_text_sha256": "c847dff09bf392232a2a3944a9d48884d826fa3b29c7d500f81684f5e16ef7be",
+    "source_evidence_fingerprint": "778aead30e33c6656a05b4c910679f45ce15e4670c19dc9fcadee35bcacc6c32",
+    "relevance": "not_related",
+    "topics": [],
+    "roles": [],
+    "topic_evidence": {},
+    "recovered_topic_evidence": {},
+    "short_rationale": "The release describes a cadastral boundary consultation and legal certainty. Its general references to forest management, risk prevention and spatial planning identify no specific security hazard, protection measure or essential-system dependency.",
+    "review_note": "Complete Portuguese original and unchanged saved source length reviewed. Generic risk-prevention benefits do not meet the existing other_security threshold. Accurate consultation summary, native date and source URL retained; historical model-output cause is unavailable."
+  },
+  {
+    "id": "25d9de679b9754145ed0",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T05:26:17.104447+00:00",
+    "source_url": "https://www.canada.ca/en/crown-indigenous-relations-northern-affairs/news/2026/12/significant-nutrition-north-canada-reforms-help-lower-food-costs-and-strengthen-food-security-in-the-north.html",
+    "reviewed_source_sha256": "14156e420f16930e00ed2bfc528b25e5c291f3f70e8c46a9ac851fa1b4e53fe5",
+    "source_text_sha256": "14156e420f16930e00ed2bfc528b25e5c291f3f70e8c46a9ac851fa1b4e53fe5",
+    "source_evidence_fingerprint": "3c03823af143b4c6db3241b0502d2a4a4496554e12f9deba25b804f621814e95",
+    "topics": [
+      "food_security",
+      "economic_financial_security",
+      "critical_infrastructure",
+      "climate_environment"
+    ],
+    "short_rationale": "The funded reforms address severe northern food insecurity and high costs linked to fragile supply chains and climate change. Food-distribution infrastructure reduces dependence on large retail chains. The stated food-sovereignty objective concerns community control of food systems; government and Indigenous representatives give distinct positions.",
+    "review_note": "Complete English original matches the saved source hash. Food sovereignty concerns community-led food systems, not a territorial or state-sovereignty proposition. Remove only sovereignty_borders; preserve independently supported labels, exact funding periods, quotations and native date."
+  },
+  {
+    "id": "2722b7ca469367568d6d",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T05:26:17.104458+00:00",
+    "source_url": "https://www.whitehouse.gov/presidential-actions/2026/12/nominations-sent-to-the-senate-d0e6/",
+    "reviewed_source_sha256": "b1d883ac156810df25f0e14cff9b7976f9fff56582d2f91c556e3444efbb6a69",
+    "source_text_sha256": "b1d883ac156810df25f0e14cff9b7976f9fff56582d2f91c556e3444efbb6a69",
+    "source_evidence_fingerprint": "1e95571a3c82be4b5d01a35563287f8482fd2bb0815fee7e0d26ccbd6600f0fb",
+    "ticker_message": "The President sent five Tennessee Valley Authority board nominations for four people, including Inman’s reappointment.",
+    "review_note": "Complete English list has five nominations for four named people: Nelwyn Inman appears for the unfinished term and a subsequent reappointment. Preserve correct existing summary and empty security labels; do not conflate terms, nominations, people or board positions."
+  },
+  {
+    "id": "3e91792bfd699e0f8c91",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T05:26:17.104468+00:00",
+    "source_url": "https://www.whitehouse.gov/briefings-statements/2026/12/presidential-message-on-national-impaired-driving-prevention-month-dd44/",
+    "reviewed_source_sha256": "fb5dbfc6a797a6a3bd19d49d87b21eb065ecb228ea6a939146f7194f668b7755",
+    "source_text_sha256": "fb5dbfc6a797a6a3bd19d49d87b21eb065ecb228ea6a939146f7194f668b7755",
+    "source_evidence_fingerprint": "b0ce7daf4dd0785026e02f5d2afa702f95260281f77a15d76d29ada21b6e494c",
+    "english_summary": "The President marked National Impaired Driving Prevention Month, cited nearly 12,000 annual alcohol-impaired-driving deaths, backed enforcement campaigns, and pledged to deport criminal noncitizens unlawfully in the United States who harm innocent Americans.",
+    "review_note": "Complete English source distinguishes detention under Sarah’s Law from the attributed deportation pledge covering criminal illegal aliens who harm innocent Americans. Preserve that immigration category and harm condition; existing ticker and labels retained."
   }
 ]

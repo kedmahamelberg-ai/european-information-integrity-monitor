@@ -88,10 +88,10 @@ def enumeration_facts(source):
 
 
 def copy_fact_issues(source, fields):
+    issues = nomination_count_issues(source, fields)
     facts = enumeration_facts(source)
     if facts is None:
-        return []
-    issues = []
+        return issues
     for field, value in fields.items():
         if not isinstance(value,str):
             continue
@@ -105,6 +105,44 @@ def copy_fact_issues(source, fields):
                     issues.append({'field':field,'kind':'editorial',
                         'evidence':facts['evidence'],
                         'explanation':f'Complete official list gives {facts[unit]} {unit}; saved copy says {count}.'})
+    return issues
+
+
+def nomination_count_issues(source, fields):
+    """Count only a complete, uniform board-membership nomination list.
+
+    Reappointment for a second term is another nomination, not another person
+    or another occupied board position. Mixed roles or unparsed text abstain.
+    """
+    marker = 'NOMINATIONS SENT TO THE SENATE:'
+    if marker not in source:
+        return []
+    tail = source.split(marker, 1)[1].strip()
+    row = re.compile(r"\b([A-Z][\w’'-]+(?:\s+[A-Z][\w’'-]+){1,4}), of [^.,]+, "
+                     r"to be a Member of the Board of Directors of the ([^.]+?) for "
+                     r"(?:the remainder of the term|a term) expiring [^.]+\.")
+    rows = list(row.finditer(tail))
+    remainder = re.sub(r'\(Reappointment\)', '', row.sub('', tail)).strip()
+    if not rows or remainder or len({m[2] for m in rows}) != 1:
+        return []
+    people = len({m[1] for m in rows})
+    board = re.escape(rows[0][2])
+    counts = [(re.compile(r'\b('+_NUMBER+r')\s+(?:'+board+r'\s+)?(?:board\s+)?nominations\b', re.I),len(rows),'nominations'),
+              (re.compile(r'\b('+_NUMBER+r')\s+(?:distinct\s+)?(?:people|persons|nominees)\b', re.I),people,'people')]
+    if people < len(rows) and '(Reappointment)' in tail:
+        counts.append((re.compile(r'\b('+_NUMBER+r')\s+(?:'+board+r'\s+)?board positions\b',re.I),
+                       people,'board positions'))
+    issues = []
+    for field, value in fields.items():
+        if not isinstance(value, str):
+            continue
+        for pattern, expected, unit in counts:
+            for match in pattern.finditer(value):
+                word = match[1].lower()
+                count = int(word) if word.isdigit() else _WORDS[word]
+                if count != expected:
+                    issues.append({'field':field,'kind':'editorial','evidence':tail,
+                                   'explanation':f'Complete board list gives {len(rows)} nominations for {people} people; copy says {count} {unit}.'})
     return issues
 
 
