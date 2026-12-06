@@ -6929,5 +6929,167 @@
       "translation_sha256": "4f34325e77fd77ce86985a5b18704141c52fc6c0f328965e8d39c5ad91a98e09"
     },
     "review_note": "The saved source is exactly the first 2002 characters of the complete 2760-character English original. Raw old transport/input is unavailable; its historical cause is not certified. Reader framing/bounds and Italian body-closure checks now reject demonstrated partial-input failure modes; the actor enum and actor/code agreement guard now support Iran as IRN."
+  },
+  {
+    "id": "660a87019ebde50d9db4",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T04:16:39.854827+00:00",
+    "source_url": "https://gouvernement.lu/fr/actualites/toutes_actualites/communiques/2026/12-decembre/04-margue-conseil-justice.html",
+    "reviewed_source_sha256": "37d1a42aeb9b0612289d6fafec83eb66724375679f62d41bcda19378b2b624d4",
+    "source_text_sha256": "37d1a42aeb9b0612289d6fafec83eb66724375679f62d41bcda19378b2b624d4",
+    "source_evidence_fingerprint": "04d49c1f8888bbe83fae588d486ef53e4c56a533123f8c9929fcce1ce228d7dc",
+    "english_summary": "EU ministers agreed a general approach on firearms-trafficking rules. Luxembourg supported extending the European Public Prosecutor’s Office mandate to violations of EU restrictive measures.",
+    "ticker_message": "Luxembourg backs extending European Public Prosecutor’s Office powers to violations of EU restrictive measures.",
+    "review_note": "Complete French original supports a targeted extension to violations of restrictive measures. Removed unsupported numeric suffix; existing labels and other fields retained. Historical raw model output is unavailable."
+  },
+  {
+    "id": "6a81574b21194cf3b3c2",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T04:16:39.855181+00:00",
+    "source_url": "https://vlada.gov.hr/nastavljamo-snazno-podupirati-gospodarski-razvoj-energetsku-sigurnost-prometnu-povezanost-i-europski-put-bih/47710",
+    "reviewed_source_sha256": "b9582d31226dc9b541a27ca9ef30dac648657d9927337864abc0aac3c1a557d6",
+    "source_text_sha256": "b9582d31226dc9b541a27ca9ef30dac648657d9927337864abc0aac3c1a557d6",
+    "source_evidence_fingerprint": "81ebd63c14c55d52f0ee341534baf73c563898e36960857840392d73cb142670",
+    "english_summary": "Croatia urged government formation and electoral reform in Bosnia and Herzegovina, while pledging continued support for its economic development, energy security, transport connections and EU path.",
+    "ticker_message": "Croatia urges institutional reform in Bosnia and Herzegovina and pledges continued support for its EU path.",
+    "review_note": "Complete Croatian original supports government formation, electoral reform and continued cooperation. Removed unsupported JSON suffix; existing labels and other fields retained."
+  },
+  {
+    "id": "8e9d2086c38029b65b8e",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T04:16:39.855195+00:00",
+    "source_url": "https://vlada.gov.hr/u-interesu-vlade-republike-hrvatske-jacanje-je-stabilnosti-i-suradnje-te-rjesavanje-otvorenih-pitanja-u-susjedstvu/47712",
+    "reviewed_source_sha256": "01385f827660cc89818fef5b4d4252ec6b97de6ccfa4dbd46f512ec17d0ef25c",
+    "source_text_sha256": "01385f827660cc89818fef5b4d4252ec6b97de6ccfa4dbd46f512ec17d0ef25c",
+    "source_evidence_fingerprint": "e44ba2fe9001fb475002ffec2d797934d9790cc5f453dd6f3937c8960fff6636",
+    "ticker_message": "Plenković calls for electoral reform in Bosnia and Herzegovina and backs its EU path and regional cooperation.",
+    "review_note": "Complete Croatian original supports electoral reform, EU accession and regional stability. Removed joined words and unrelated Aegean glyph; existing summary, labels and viewpoints retained."
+  },
+  {
+    "id": "1c15621d5086e47a1d81",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T04:16:39.855205+00:00",
+    "source_url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/minister-valdez-announces-funding-for-the-women-entrepreneurship-knowledge-hub-and-launches-the-2026-state-of-womens-entrepreneurship-in-canada-report.html",
+    "reviewed_source_sha256": "1ac7f6e6212879ca6a4af6d8078a45c54ff4f4a78b617d83bb810dec736d55b7",
+    "source_text_sha256": "1ac7f6e6212879ca6a4af6d8078a45c54ff4f4a78b617d83bb810dec736d55b7",
+    "source_evidence_fingerprint": "1ddcb7fb0da910739c39c267384b05371a4747098d4eb92ffcd402a15f694589",
+    "relevance": "not_related",
+    "topics": [],
+    "roles": [],
+    "topic_evidence": {},
+    "recovered_topic_evidence": {},
+    "ai_topic_evidence_quote": "",
+    "short_rationale": "The funding supports entrepreneurship research, including AI’s impact on business growth. Generic references to resilience, sovereignty and critical sectors do not connect this research to a specific security risk, safeguard, strategic dependency or collective-resilience measure.",
+    "review_note": "AI research is substantive but outside the unchanged security-narrative scope. Preserve the accurate AI-business-research summary, date, issuer and viewpoints. Brief must withdraw this qualification mechanically, preserving its stable route."
+  },
+  {
+    "id": "26da0837661c36258ead",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T04:16:39.855216+00:00",
+    "source_url": "https://www.canada.ca/en/global-affairs/news/2026/12/update-on-the-global-affairs-canada-cyber-security-breach.html",
+    "reviewed_source_sha256": "8177e244bb6ce15a89747915551708269854d0eca07db5563407196aff971cbc",
+    "source_text_sha256": "8177e244bb6ce15a89747915551708269854d0eca07db5563407196aff971cbc",
+    "source_evidence_fingerprint": "ecc6e79237182cb58d85761bb14783c14ebe9645afee1c4c1553695d5eca4066",
+    "relevance": "related",
+    "topics": [
+      "cyber",
+      "artificial_intelligence",
+      "diplomacy_alliances"
+    ],
+    "roles": [
+      {
+        "entity": "Canada",
+        "entity_code": "CAN",
+        "role": "readiness",
+        "evidence_quote": "We continue to work closely with the Canadian Centre for Cyber Security to protect our cyber networks.",
+        "rationale": "Canada describes cooperation to protect its cyber networks."
+      }
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "Cyber attacks are a global issue that will become more pervasive with new technologies and AI.",
+    "ai_topic_evidence_quote": "Cyber attacks are a global issue that will become more pervasive with new technologies and AI.",
+    "topic_evidence": {
+      "cyber": "We continue to work closely with the Canadian Centre for Cyber Security to protect our cyber networks.",
+      "artificial_intelligence": "Cyber attacks are a global issue that will become more pervasive with new technologies and AI.",
+      "diplomacy_alliances": "As such, I look forward to discussing our collective response to cyber and hybrid threats with my colleagues at the NATO Foreign Ministers’ meeting tomorrow."
+    },
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Global Affairs Canada",
+        "summary": "Canada expects AI and new technologies to make cyber attacks more pervasive and plans NATO talks on a collective response.",
+        "target": "Cyber and hybrid threats",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "Cyber attacks are a global issue that will become more pervasive with new technologies and AI. As such, I look forward to discussing our collective response to cyber and hybrid threats with my colleagues at the NATO Foreign Ministers’ meeting tomorrow."
+      }
+    ],
+    "confidence": 0.95,
+    "short_rationale": "The statement reports a cyber breach and network protection. It explicitly forecasts AI making cyber attacks more pervasive and links that risk to planned NATO discussions of a collective cyber and hybrid-threat response. It does not attribute the existing breach to AI.",
+    "english_summary": "Global Affairs Canada says its NEXCOL breach affected approximately 4,600 individuals or organizations and 125,000 documents. It warns AI will make cyber attacks more pervasive and plans NATO talks on a collective response.",
+    "ticker_message": "Canada warns of growing AI cyber risks and plans NATO talks after a Global Affairs breach.",
+    "source_text_chars": 1091,
+    "translated_text_chars": 1091,
+    "translation_complete": true,
+    "source_language": "en",
+    "resolves_classification_error": "invalid_focused_ai_evidence_or_copy",
+    "review_note": "Exact retained accepted English source matches the full official 1091-character original. Retained error was invalid_focused_ai_evidence_or_copy; a prior translation checkpoint held an overlong summary. Raw rejected focused-review output is unavailable, so its precise subfailure is not certified. Source-bound correction resolves the hold without a model retry; AI risk forecast is not breach causation.",
+    "source_evidence_fingerprint_after": "8cfcd70628c7f44df283b220db74a813ee38e4977ed4b9e5fd4fa175fd856e5a",
+    "translation_evidence": {
+      "source_text_sha256": "8177e244bb6ce15a89747915551708269854d0eca07db5563407196aff971cbc",
+      "english_translation": "Update on the Global Affairs Canada Cyber Security Breach From: Global Affairs Canada Statement Upon further investigation and as part of our commitment to transparency, we are now able to provide the following update on our efforts to address the cyber security breach against Global Affairs Canada’s systems. At this point, officials have identified approximately 4,600 individuals or organizations that have been affected through the breach of the NEXCOL system. Approximately 125,000 documents from the system have been affected. Global Affairs Canada directly contacted all affected individuals and organizations to notify them of the data breach. We continue to work closely with the Canadian Centre for Cyber Security to protect our cyber networks. Cyber attacks are a global issue that will become more pervasive with new technologies and AI. As such, I look forward to discussing our collective response to cyber and hybrid threats with my colleagues at the NATO Foreign Ministers’ meeting tomorrow. We will continue to provide more information to Canadians as it becomes available.",
+      "translation_sha256": "8177e244bb6ce15a89747915551708269854d0eca07db5563407196aff971cbc"
+    }
+  },
+  {
+    "id": "6a6ce3219f5e8c2a0d12",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T04:16:39.855237+00:00",
+    "source_url": "https://english.www.gov.cn/news/202612/02/content_WS6b0fbcebc6d00ca5f9a0eb49.html",
+    "reviewed_source_sha256": "185466ce119a8b9cb65d720a1e047455068a299b37e2526302f9d9876d3fef54",
+    "source_text_sha256": "185466ce119a8b9cb65d720a1e047455068a299b37e2526302f9d9876d3fef54",
+    "source_evidence_fingerprint": "05d2eb80e229fd1d7cda0a2e2051d86704f3d5618ae778c70dffda2c91af2c2e",
+    "relevance": "related",
+    "topics": [
+      "economic_financial_security",
+      "technology_supply_chains"
+    ],
+    "roles": [],
+    "evidence_status": "reported",
+    "evidence_quote": "Third, over-concentration of capital is building up systemic risks. We need to resolutely promote the diversified and balanced allocation of capital, strengthen prevention and control of international financial risks, and enhance regulatory cooperation to build a stronger firewall against systemic risks.",
+    "topic_evidence": {
+      "economic_financial_security": "Third, over-concentration of capital is building up systemic risks. We need to resolutely promote the diversified and balanced allocation of capital, strengthen prevention and control of international financial risks, and enhance regulatory cooperation to build a stronger firewall against systemic risks.",
+      "technology_supply_chains": "As a super seller, China has leveraged its full-fledged and fast-responding supply capability to fill the gap in the global industrial and supply chains when they face the risk of \"severing,\" and lend assistance and support to developing countries that aspire for industrial upgrade, providing a reliable stabilizing force for the world economy, he added."
+    },
+    "short_rationale": "Li identifies capital concentration as a systemic financial risk and calls for preventive regulation and diversified allocation. He also describes China’s supply capability as protecting global industrial and supply chains against severing risks. AI appears only in a cooperation-sector list and does not qualify separately.",
+    "english_summary": "At the “1+10” Dialogue, Li Qiang called for regulatory cooperation against systemic financial risks and greater technology sharing. He said China’s supply capacity helps stabilize industrial and supply chains facing disruption, while reaffirming economic openness.",
+    "ticker_message": "Li urges cooperation against systemic financial risks and says China helps stabilize threatened supply chains.",
+    "source_text_chars": 4876,
+    "translated_text_chars": 4876,
+    "translation_complete": true,
+    "source_language": "en",
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Chinese Premier Li Qiang",
+        "summary": "Li calls for diversified capital allocation and regulatory cooperation to prevent systemic financial risks.",
+        "target": "Systemic financial risks",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "Third, over-concentration of capital is building up systemic risks. We need to resolutely promote the diversified and balanced allocation of capital, strengthen prevention and control of international financial risks, and enhance regulatory cooperation to build a stronger firewall against systemic risks."
+      },
+      {
+        "speaker": "Heads of the participating international economic organizations",
+        "summary": "The participating organizations praise China’s economic resilience and growth as a stabilizing force for the world economy.",
+        "target": "China’s economic resilience and growth",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "The heads of the participating organizations applauded China's new achievements in high-quality development, and said that the Chinese economy, with its resilience and growth, provides a stabilizing force and an important engine for the world economy."
+      }
+    ],
+    "review_note": "Complete official English report is 4876 characters; saved metadata represented 818. Earlier full seed and source hash are unavailable, so publisher expansion versus historical extraction loss is unresolved. Restore source-bound full English evidence and the explicit financial/supply-chain risk propositions without relabelling a sector-list AI mention.",
+    "source_evidence_fingerprint_after": "31273c2a28e2eefc502f23ad5d3f714f0765040442c240e771260ca8ed927efa",
+    "translation_evidence": {
+      "source_text_sha256": "185466ce119a8b9cb65d720a1e047455068a299b37e2526302f9d9876d3fef54",
+      "english_translation": "Chinese Premier Li Qiang holds the \"1+10\" Dialogue with heads of major international economic organizations in Xiamen, southeast China's Fujian Province, Dec. 2, 2026. [Photo/Xinhua] XIAMEN, Dec. 2 -- China remains committed to integrating its economy with the world economy and pursuing common development with the rest of the world, regardless of changes in the external environment, Chinese Premier Li Qiang said Wednesday. Li made the remarks when holding the \"1+10\" Dialogue with heads of major international economic organizations in Xiamen, east China's Fujian Province. China stands ready to work with all parties to uphold the right direction of openness and cooperation, intensify efforts to improve the quality and efficiency of economic governance, actively foster an inclusive environment for development, better harness the enabling role of scientific and technological innovation, and jointly expand the global economic and trade pie for the benefit of people around the world, Li said. The dialogue was attended by President of the New Development Bank Dilma Rousseff, President of the World Bank Group Ajay Banga, Managing Director of the International Monetary Fund Kristalina Georgieva, Director General of the World Trade Organization Ngozi Okonjo-Iweala, Acting Secretary General of the U.N. Conference on Trade and Development Pedro Manuel Moreno, Assistant Director General of the International Labor Organization Laura Thompson, Secretary General of the Organization for Economic Cooperation and Development Mathias Cormann, General Manager of the Bank for International Settlements Pablo Hernández de Cos, Chair of the Financial Stability Board Andrew Bailey, and President of the Asian Infrastructure Investment Bank Zou Jiayi. Looking back on the past year, Li noted that the world economy experienced both ups and downs. While demonstrating resilience amid turbulence, it also showed signs of vulnerability. \"With in-depth analysis, we can find some deep-seated contradictions and problems in the world economy that deserve our special attention,\" Li said. First, slow progress of structural reform is dragging on economic growth. We need to take more forceful measures to advance structural reform, conduct global economic governance through coordination and foster a more sustainable development model. Second, rising technology barriers are widening the development divide. We need to muster the courage to break barriers, facilitate the dissemination and sharing of new technologies, and promote open cooperation on new industries to better translate technological progress into a driving force for development that benefits all sides. Third, over-concentration of capital is building up systemic risks. We need to resolutely promote the diversified and balanced allocation of capital, strengthen prevention and control of international financial risks, and enhance regulatory cooperation to build a stronger firewall against systemic risks. Li pointed out that in recent years, China's high-quality development has produced growing results. Its contribution to the world economy is being elevated from \"scale and quantity\" to \"quality and efficiency.\" As a super buyer, China is constantly expanding its market for global trade, contributing to market expansion in emerging sectors, providing a predictable force of certainty for the world economy, Li said. As a super seller, China has leveraged its full-fledged and fast-responding supply capability to fill the gap in the global industrial and supply chains when they face the risk of \"severing,\" and lend assistance and support to developing countries that aspire for industrial upgrade, providing a reliable stabilizing force for the world economy, he added. As a major innovator, China has pursued an open-source technology route to increase the accessibility of technologies, and shared its innovations in intelligent and green development to lower the technology threshold and costs of global industrial transformation, providing an affordable empowering force for the world economy, Li said. The heads of the participating organizations applauded China's new achievements in high-quality development, and said that the Chinese economy, with its resilience and growth, provides a stabilizing force and an important engine for the world economy. They both agreed that China's 15th Five-Year Plan offers cooperation opportunities to the world. The participating organizations also expressed readiness to strengthen cooperation with China in such areas as trade, finance, AI, green transition and poverty alleviation, uphold multilateralism and supply chain stability, and promote sustainable development. Chinese Premier Li Qiang holds the \"1+10\" Dialogue with heads of major international economic organizations in Xiamen, southeast China's Fujian Province, Dec. 2, 2026. [Photo/Xinhua]",
+      "translation_sha256": "185466ce119a8b9cb65d720a1e047455068a299b37e2526302f9d9876d3fef54"
+    }
   }
 ]

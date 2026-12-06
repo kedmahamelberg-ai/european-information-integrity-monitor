@@ -21,6 +21,113 @@ from government_reviews import apply_confirmed_corrections
 
 
 class ConfirmedGovernmentFixes(unittest.TestCase):
+    def test_six_source_bound_repairs_are_idempotent_and_preserve_signed_decisions(self):
+        corrections = {row['id']:row for row in json.loads(
+            (Path(__file__).resolve().parents[1]/'data/government_corrections.json').read_text())}
+        fixtures = [{'classification_error': None,
+          'classification_status': 'provisional',
+          'id': '660a87019ebde50d9db4',
+          'published_at': '2026-12-04T15:50:00+00:00',
+          'relevance': 'related',
+          'source_text_chars': 1981,
+          'source_text_sha256': None,
+          'title': 'Elisabeth Margue a participé au Conseil "Justice et affaires intérieures" à Bruxelles',
+          'topics': ['terrorism_organised_crime', 'political_institutions', 'economic_financial_security'],
+          'translated_text_chars': 1728,
+          'url': 'https://gouvernement.lu/fr/actualites/toutes_actualites/communiques/2026/12-decembre/04-margue-conseil-justice.html'},
+         {'classification_error': None,
+          'classification_status': 'provisional',
+          'id': '8e9d2086c38029b65b8e',
+          'published_at': '2026-12-03T23:00:00+00:00',
+          'relevance': 'related',
+          'source_text_chars': 4976,
+          'source_text_sha256': None,
+          'title': 'U interesu Vlade Republike Hrvatske jačanje je stabilnosti i suradnje te rješavanje otvorenih '
+                   'pitanja u susjedstvu',
+          'topics': ['sovereignty_borders', 'diplomacy_alliances'],
+          'translated_text_chars': 5624,
+          'url': 'https://vlada.gov.hr/u-interesu-vlade-republike-hrvatske-jacanje-je-stabilnosti-i-suradnje-te-rjesavanje-otvorenih-pitanja-u-susjedstvu/47712'},
+         {'classification_error': None,
+          'classification_status': 'provisional',
+          'id': '6a81574b21194cf3b3c2',
+          'published_at': '2026-12-03T23:00:00+00:00',
+          'relevance': 'related',
+          'source_text_chars': 10313,
+          'source_text_sha256': None,
+          'title': 'Nastavljamo snažno podupirati gospodarski razvoj, energetsku sigurnost, prometnu povezanost i '
+                   'europski put BiH',
+          'topics': ['political_institutions', 'diplomacy_alliances'],
+          'translated_text_chars': 11611,
+          'url': 'https://vlada.gov.hr/nastavljamo-snazno-podupirati-gospodarski-razvoj-energetsku-sigurnost-prometnu-povezanost-i-europski-put-bih/47710'},
+         {'classification_error': None,
+          'classification_status': 'provisional',
+          'id': '1c15621d5086e47a1d81',
+          'published_at': '2026-12-03T05:00:00+00:00',
+          'relevance': 'related',
+          'source_text_chars': 6093,
+          'source_text_sha256': '1ac7f6e6212879ca6a4af6d8078a45c54ff4f4a78b617d83bb810dec736d55b7',
+          'title': 'Minister Valdez announces funding for the Women Entrepreneurship Knowledge Hub and launches the '
+                   '2026 State of Women’s Entrepreneurship in Canada report',
+          'topics': ['artificial_intelligence'],
+          'translated_text_chars': 6093,
+          'url': 'https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/minister-valdez-announces-funding-for-the-women-entrepreneurship-knowledge-hub-and-launches-the-2026-state-of-womens-entrepreneurship-in-canada-report.html'},
+         {'classification_error': 'invalid_focused_ai_evidence_or_copy',
+          'classification_status': 'needs_review',
+          'id': '26da0837661c36258ead',
+          'published_at': '2026-12-02T05:00:00+00:00',
+          'relevance': None,
+          'source_text_chars': None,
+          'source_text_sha256': '8177e244bb6ce15a89747915551708269854d0eca07db5563407196aff971cbc',
+          'title': 'Update on the Global Affairs Canada Cyber Security Breach',
+          'topics': None,
+          'translated_text_chars': None,
+          'url': 'https://www.canada.ca/en/global-affairs/news/2026/12/update-on-the-global-affairs-canada-cyber-security-breach.html'},
+         {'classification_error': None,
+          'classification_status': 'provisional',
+          'id': '6a6ce3219f5e8c2a0d12',
+          'published_at': '2026-12-01T16:00:00+00:00',
+          'relevance': 'not_related',
+          'source_text_chars': 818,
+          'source_text_sha256': None,
+          'title': 'China remains committed to integrating with world economy for shared development: premier',
+          'topics': [],
+          'translated_text_chars': 818,
+          'url': 'https://english.www.gov.cn/news/202612/02/content_WS6b0fbcebc6d00ca5f9a0eb49.html'}]
+        for original in fixtures:
+            with self.subTest(id=original['id']):
+                correction=corrections[original['id']]
+                item=copy.deepcopy(original)
+                if 'translation_evidence' in correction:
+                    item['english_translation']=correction['translation_evidence']['english_translation']
+                    item['translation_checkpoint']={'rejected':'retained input'}
+                applied,stale=apply_confirmed_corrections([item],[correction])
+                self.assertEqual((applied,stale),([item['id']],[]))
+                self.assertEqual(item['published_at'],original['published_at'])
+                self.assertFalse(item['human_reviewed'])
+                before=copy.deepcopy(item)
+                self.assertEqual(apply_confirmed_corrections([item],[correction]),([item['id']],[]))
+                self.assertEqual(item,before)
+                public=copy.deepcopy(original)
+                self.assertEqual(apply_confirmed_corrections([public],[correction],public=True),([item['id']],[]))
+                self.assertNotIn('english_translation',public)
+                for change in ({'human_reviewed':True},{'source_text_sha256':'different full source'},
+                               {'published_at':'2027-01-01T00:00:00Z'}):
+                    changed={**original,**change};before=copy.deepcopy(changed)
+                    self.assertEqual(apply_confirmed_corrections([changed],[correction]),([],[item['id']]))
+                    self.assertEqual(changed,before)
+                if item['id']=='1c15621d5086e47a1d81':
+                    self.assertEqual(item['topics'],[]);self.assertEqual(item['relevance'],'not_related')
+                if item['id']=='26da0837661c36258ead':
+                    self.assertIn('artificial_intelligence',item['topics'])
+                    self.assertNotIn('classification_error',item)
+                    self.assertNotIn('translation_checkpoint',item)
+                    self.assertIn('AI will make cyber attacks more pervasive',item['english_summary'])
+                    self.assertIn('plans NATO',item['english_summary'])
+                if item['id']=='6a6ce3219f5e8c2a0d12':
+                    self.assertEqual(item['source_text_chars'],4876)
+                    self.assertIn('economic_financial_security',item['topics'])
+                    self.assertNotIn('artificial_intelligence',item['topics'])
+
     def test_independent_review_can_remove_false_positive_and_keep_secondary_topic(self):
         source = 'Vocational training must adapt to AI. A strategic water reserve will protect drinking water.'
         original = dict(topics=['artificial_intelligence', 'water'], relevance='related', roles=[],

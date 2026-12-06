@@ -11,7 +11,8 @@ from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 import collect_government_news as c
 import audit_government_sources as audit
-from government_copy_contract import COPY_FACT_GUIDANCE, copy_fact_issues, enumeration_facts, invented_translation_notice
+from government_copy_contract import (COPY_FACT_GUIDANCE, copy_fact_issues, enumeration_facts,
+                                      invented_translation_notice, unsupported_copy_artifacts)
 from government_reviews import apply_confirmed_corrections
 
 SOURCE = ('The president has appointed the following ambassadors. '
@@ -19,6 +20,42 @@ SOURCE = ('The president has appointed the following ambassadors. '
           'Liu Jun was appointed ambassador to Bahrain, replacing Ni Ruchi.')
 
 class CopyContractTests(unittest.TestCase):
+    def test_observed_garbled_copy_is_held_but_literal_source_remains_quotable(self):
+        bad = ('Cooperation on energy security,.json', 'stability andEU𐄂',
+               'EU restrictive-measures’25.000', 'A replacement � appeared.')
+        for value in bad:
+            with self.subTest(value=value):
+                self.assertTrue(unsupported_copy_artifacts('Ordinary complete source.', {'ticker_message': value}))
+                self.assertEqual(unsupported_copy_artifacts(value, {'ticker_message': value}), [])
+        for value in ('Croatia supports Bosnia and Herzegovina’s EU path.',
+                      'The JSON file lists 25,000 records.', '2027–2029 funding totals €25.000.'):
+            self.assertEqual(unsupported_copy_artifacts('Complete source.', {'english_summary': value}), [])
+
+    def test_garbled_model_copy_stops_after_one_request_without_retry(self):
+        for field in ('short_english_summary', 'ticker_message'):
+            response={'status':'completed','output_text':json.dumps({
+                'evidence_quote':'AI cyber risk.', 'short_rationale':'AI threatens networks.',
+                'short_english_summary':'Canada warns of AI cyber risks.',
+                'ticker_message':'Canada warns of AI cyber risks.', field:'Cooperation on energy security,.json'})}
+            with self.subTest(field=field), patch.dict(os.environ,OPENAI_API_KEY='test'), patch.object(
+                    c.urllib.request,'urlopen',return_value=io.BytesIO(json.dumps(response).encode())) as request:
+                with self.assertRaisesRegex(c.ModelOutputError,'unsupported_generated_copy_artifact'):
+                    c.ask_openai('AI cyber risk.',False,ai_review=True)
+            self.assertEqual(request.call_count,1)
+
+    def test_ai_scope_and_prospective_risk_examples_reach_existing_review_stages(self):
+        modes=({}, {'classification':False,'topic_review':True},
+               {'classification':False,'topic_candidates':{'artificial_intelligence':'AI cyber risk.'}},
+               {'classification':False,'ai_review':True})
+        for mode in modes:
+            with self.subTest(mode=mode), patch.dict(os.environ,OPENAI_API_KEY='test'), patch.object(
+                    c.urllib.request,'urlopen',side_effect=RuntimeError('capture')) as request:
+                with self.assertRaises(RuntimeError):c.ask_openai('Complete official source.',**mode)
+            payload=json.dumps(json.loads(request.call_args.args[0].data),ensure_ascii=False)
+            self.assertIn('funding research on AI adoption or business growth',payload)
+            self.assertIn('never turn the forecast into a claim that AI caused an existing cyber breach',payload)
+            self.assertEqual(request.call_count,1)
+
     def test_period_rules_reach_existing_model_stages_without_extra_requests(self):
         source = 'Each donor contributes 90 million over 2027–2029, totaling 180 million.'
         modes = ({}, {'classification':False}, {'classification':False,'summary_only':True},

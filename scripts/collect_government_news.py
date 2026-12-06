@@ -30,7 +30,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT / "src"))
 from eiim.storage import Store
 from government_reviews import apply_confirmed_corrections
-from government_copy_contract import COPY_FACT_GUIDANCE, copy_fact_issues, invented_translation_notice
+from government_copy_contract import (COPY_FACT_GUIDANCE, copy_fact_issues,
+                                      invented_translation_notice, unsupported_copy_artifacts)
 from government_freshness import (stamp_collection_cutoffs, fresh_pending, preserve_model_holds,
                                   retain_native_publication_day)
 from government_topic_contract import (AI_TERMS, AI_COPY_GUIDANCE, TOPIC_CONTRACT_VERSION, TOPIC_GUIDANCE,
@@ -3582,6 +3583,15 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
              "Distinguish national allocations from regional eligibility and separate funds from their components. "
              "Preserve official initiative names and distinguish commitments to dialogue from commitments to action.")
     task += " " + AI_COPY_GUIDANCE + " " + COPY_FACT_GUIDANCE
+    if classification or topic_review or topic_candidates or ai_review:
+        task += (" Apply the security threshold to the AI proposition itself: funding research "
+                 "on AI adoption or business growth does not qualify merely because a separate "
+                 "quote mentions sovereignty, security, critical sectors or economic resilience. "
+                 "Require an explicit link to a concrete risk, safeguard, strategic dependency "
+                 "or collective-resilience action. Conversely, an explicit forecast that AI "
+                 "will worsen cyber threats, linked to a planned collective response, can "
+                 "qualify before implementation. Preserve that prospective status; never "
+                 "turn the forecast into a claim that AI caused an existing cyber breach.")
     if ORIENTAL_HORNET.search(text):
         task += (" Preserve the species identified in the source. The Maltese name "
                  "bagħal taż-żunżan refers to the Oriental hornet (Vespa orientalis).")
@@ -3653,6 +3663,9 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                         parsed[key] = verified_hornet_name(text, parsed[key])
                 if invented_translation_notice(text, parsed.get("english_translation", "")):
                     raise ModelOutputError("invented_translation_truncation_notice")
+                if unsupported_copy_artifacts(text, {key: parsed.get(key) for key in
+                                                    ("short_english_summary", "ticker_message")}):
+                    raise ModelOutputError("unsupported_generated_copy_artifact")
                 if copy_fact_issues(text, {key: parsed.get(key) for key in ("short_english_summary", "ticker_message")}):
                     raise ModelOutputError("copy_count_contradicts_complete_source_list")
                 return parsed
@@ -4156,6 +4169,9 @@ def main():
                         item["english_summary"] = usable_government_copy(draft["short_english_summary"], 45)
                         if not item["english_summary"]:
                             raise ModelOutputError("summary_and_ticker_unavailable")
+                if unsupported_copy_artifacts(item["english_translation"], {
+                        "english_summary":item["english_summary"], "ticker_message":labels.get("ticker_message")}):
+                    raise ModelOutputError("unsupported_generated_copy_artifact")
                 if copy_fact_issues(item["english_translation"], {
                         "english_summary":item["english_summary"], "ticker_message":labels.get("ticker_message")}):
                     raise ModelOutputError("copy_count_contradicts_complete_source_list")
