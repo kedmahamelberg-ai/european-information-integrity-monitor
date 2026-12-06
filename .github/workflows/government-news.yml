@@ -2,6 +2,13 @@ name: Daily government communications
 on:
   # Supabase pg_cron dispatches the early pass and 15:00 full pass in Amsterdam.
   # See ops/government-daily-clock.md; no duplicate GitHub cron triggers.
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/government-news.yml'
+      - 'scripts/collect_government_news.py'
+      - 'scripts/government_topic_contract.py'
+      - 'scripts/continue_government_ai_archive.py'
   workflow_dispatch:
     inputs:
       daily_phase:
@@ -88,7 +95,7 @@ jobs:
       COLLECTION_SINCE: ${{ inputs.since }}
       COLLECTION_UNTIL: ${{ inputs.until }}
       COLLECTION_COUNTRIES: ${{ inputs.countries }}
-      CLASSIFY_ONLY: ${{ inputs.classify_only }}
+      CLASSIFY_ONLY: ${{ inputs.classify_only || github.event_name == 'push' }}
       DISCOVERY_ONLY: ${{ inputs.discovery_only }}
       FRESH_PENDING_ONLY: ${{ inputs.fresh_pending_only }}
       DAILY_PHASE: ${{ inputs.daily_phase }}
