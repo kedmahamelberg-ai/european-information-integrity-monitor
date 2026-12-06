@@ -21,6 +21,370 @@ from government_reviews import apply_confirmed_corrections
 
 
 class ConfirmedGovernmentFixes(unittest.TestCase):
+    def test_primary_English_is_source_bound_and_courtesy_text_is_retained(self):
+        item={'country_code':'DE','url':'https://www.bundesregierung.de/breg-de/aktuelles/pressemitteilungen/pressemitteilungen/e5-nato-eu-ukraine-statement-on-today-s-ukraine-peace-and-security-consultation-2463910'}
+        source='Today, we joined a virtual meeting as part of ongoing efforts to end the war in Ukraine. National Security Advisors from France, Germany, Italy, Poland, and the United Kingdom, Ukrainian negotiators and senior representatives of the European Union and NATO, took part in talks with Special Envoy Steve Witkoff, Jared Kushner, and General Alexus Grynkewich, Commander of U.S. European Command, representing the United States. We reviewed progress across the diplomatic, military, and economic lines of effort including on post-war security guarantees, which are essential to a comprehensive settlement of the war and will keep Ukraine secure, sovereign, and prosperous. We are fully aligned and fully prepared for peace talks with Russia to end the war in Ukraine. Talks should commence as soon as possible at the level of envoys from Ukraine and Russia as well as from the United States and Europe. Talks should cover all relevant questions in the framework of a structured, substantive agenda. Our teamwork has a shared objective: peace in Ukraine, security for the Euro-Atlantic area. We appreciate the hard work by President Trump and his team to reach a just and lasting peace in Ukraine. We call on Russia to agree on a date and to engage meaningfully in negotiations without further delay. We are firmly committed to the enduring strength of the Euro-Atlantic partnership. - Deutsche Höflichkeitsübersetzung - Erklärung der E5, der NATO, der EU und der Ukraine zu den heutigen Beratungen zu Frieden und Sicherheit in der Ukraine Wir sind heute im Rahmen unserer fortwährenden Anstrengungen zur Beendigung des Krieges in der Ukraine zu einem virtuellen Treffen zusammengekommen. An den Gesprächen nahmen die nationalen Sicherheitsberater aus Deutschland, Frankreich, Italien, Polen und dem Vereinigten Königreich, Unterhändler der Ukraine und hochrangige Vertreter der Europäischen Union und der NATO sowie auf Seiten der Vereinigten Staaten die Sondergesandten Steve Witkoff und Jared Kushner sowie General Alexus Grynkewich, Befehlshaber der US-Streitkräfte in Europa, teil. Wir haben die Fortschritte bei den Bemühungen im diplomatischen, militärischen und wirtschaftlichen Bereich überprüft, auch in Bezug auf Sicherheitsgarantien nach Kriegsende, die unabdingbar für eine umfassende Beendigung des Krieges sind und durch die die Sicherheit, die Souveränität und der Wohlstand der Ukraine dauerhaft gewährleistet sein werden. Wir sind gänzlich einer Meinung in Bezug auf und in vollem Umfang bereit für Friedensgespräche mit Russland, um den Krieg in der Ukraine zu beenden. Die Gespräche sollten so schnell wie möglich auf Ebene der Gesandten der Ukraine und Russlands sowie der Vereinigten Staaten und Europas aufgenommen werden. Die Gespräche sollten alle relevanten Fragen im Rahmen einer strukturierten, substanziellen Agenda abdecken. Mit unserer Zusammenarbeit verfolgen wir ein gemeinsames Ziel: Frieden in der Ukraine und Sicherheit im euroatlantischen Raum. Wir würdigen die harte Arbeit von Präsident Trump und seinem Team für die Herbeiführung eines gerechten und dauerhaften Friedens in der Ukraine. Wir fordern Russland auf, unverzüglich einem Termin zuzustimmen und ernsthaft in Verhandlungen einzutreten. Wir bekennen uns nachdrücklich zur unveränderten Stärke der euroatlantischen Partnerschaft.'
+        primary=source.split(' - Deutsche Höflichkeitsübersetzung - ',1)[0]
+        self.assertEqual(len(source),3321)
+        self.assertEqual(len(primary),1378)
+        self.assertEqual(collector.literal_publisher_english(item,source),primary)
+        self.assertIn('Deutsche Höflichkeitsübersetzung',source)
+        for changed in (source+' Changed.',source.replace('Today,','Yesterday,',1)):
+            with self.assertRaisesRegex(collector.ModelOutputError,'reviewed_primary_english_source_changed'):
+                collector.literal_publisher_english(item,changed)
+        self.assertIsNone(collector.literal_publisher_english({'country_code':'DE','url':'https://example.test/other'},source))
+        self.assertEqual(collector.literal_publisher_english({'country_code':'GB','source_language':'en'},'Original.'),'Original.')
+
+    def test_explicit_self_rejection_of_role_is_held_without_model_replay(self):
+        from test_government_topic_contract import TopicContractTests
+        fixture=TopicContractTests();answer=fixture.classification_answer();answer['evidence_status']='reported'
+        answer['roles']=[dict(entity='Russia',entity_code='RUS',role='under_pressure',evidence_quote='p1',
+            rationale='Russia is asked to negotiate, but is not portrayed as attacked; role unsupported.')]
+        self.assertTrue(collector.role_rationale_conflicts(answer))
+        for reason in ('No military attack is described; the protective preparation establishes readiness.',
+                       'Projecting power is not supported, but readiness is evidenced.'):
+            self.assertFalse(collector.role_rationale_conflicts({'roles':[{'role':'readiness','rationale':reason}]}))
+        with patch.dict(collector.os.environ,OPENAI_API_KEY='test'),fixture.call_classifier(answer) as request:
+            with self.assertRaisesRegex(collector.TopicCoverageError,'role_rationale_contradicts_assigned_role'):
+                collector.ask_openai('Russia discusses water supply security and policy addressing AI misuse.')
+        self.assertEqual(request.call_count,1)
+
+    def test_reader_language_metadata_enables_literal_audit_without_mutating_record(self):
+        item={'id':'old','country_code':'GB','url':'https://example.test','source_text_chars':80,
+              'evidence_quote':'Rewritten quote.','classification_status':'provisional'}
+        original=copy.deepcopy(item);fingerprint=audit.audit_fingerprint(item)
+        def read(working):
+            working['source_language']='en'
+            return 'The original English statement preserves its actual wording and every substantive sentence.'
+        with patch.object(audit,'article_text',side_effect=read),patch.object(audit,'audit_model',return_value=[]):
+            issues=audit.audit_one(item)
+        self.assertIn('evidence_quote',{i['field'] for i in issues})
+        self.assertEqual(item,original);self.assertEqual(audit.audit_fingerprint(item),fingerprint)
+
+    def test_new_attribution_and_audience_examples_use_existing_requests(self):
+        for mode in ({},{'classification':False,'topic_review':True},
+                     {'classification':False,'topic_candidates':{'other_security':'Safety.'}},
+                     {'classification':False,'summary_only':True}):
+            with self.subTest(mode=mode),patch.dict(collector.os.environ,OPENAI_API_KEY='test'),patch.object(
+                    collector.urllib.request,'urlopen',side_effect=RuntimeError('capture')) as request:
+                with self.assertRaises(RuntimeError):collector.ask_openai('Complete official source.',**mode)
+            payload=json.dumps(json.loads(request.call_args.args[0].data),ensure_ascii=False)
+            self.assertIn('distinguish a prime minister from a president',payload)
+            self.assertIn('the media, not automatically to that committee',payload)
+            if not mode.get('summary_only'):
+                self.assertIn('A future speaking slot does not supply their',payload.replace('a future','A future'))
+                self.assertIn('approval of contraband-prevention measures is not approval of contraband',payload)
+            self.assertEqual(request.call_count,1)
+
+    def test_conjunction_corruption_is_held_but_real_possessives_remain_valid(self):
+        from government_copy_contract import unsupported_copy_artifacts
+        self.assertTrue(unsupported_copy_artifacts('Original source.',{'ticker_message':'Security and’sovereignty.'}))
+        self.assertEqual(unsupported_copy_artifacts('Original source.',{'ticker_message':'Ukraine’s sovereignty.'}),[])
+        self.assertEqual(unsupported_copy_artifacts('Quoted security and’sovereignty.',{'ticker_message':'Security and’sovereignty.'}),[])
+
+    def test_seven_source_bound_attribution_repairs_preserve_identity_topics_and_signed_history(self):
+        corrections={x['id']:x for x in json.loads((Path(__file__).resolve().parents[1]/'data/government_corrections.json').read_text())}
+        fixtures=[{'classification_status': 'provisional',
+          'country_code': 'GB',
+          'english_summary': 'Representatives of European countries, Ukraine, the EU and NATO met with U.S. '
+                             'officials to review diplomatic, military and economic efforts, including post-war '
+                             'security guarantees. They expressed readiness for structured peace talks with Russia '
+                             'and urged Moscow to agree on a date and negotiate without delay.',
+          'evidence_quote': 'We reviewed progress across diplomatic, military and economic lines of effort, '
+                            'including post-war security guarantees, which are essential to a comprehensive '
+                            'settlement of the war and will keep Ukraine secure, sovereign and prosperous.',
+          'id': '7145c685eb003f6bcc95',
+          'published_at': '2026-12-04T21:51:46+00:00',
+          'roles': [{'entity': 'Ukraine',
+                     'entity_code': 'UKR',
+                     'evidence_quote': 'We reviewed progress across diplomatic, military and economic lines of '
+                                       'effort, including post-war security guarantees, which are essential to a '
+                                       'comprehensive settlement of the war and will keep Ukraine secure, sovereign '
+                                       'and prosperous.',
+                     'rationale': 'Ukraine is described as needing post-war security guarantees to remain secure and '
+                                  'sovereign amid the war.',
+                     'role': 'under_pressure'}],
+          'source_text_chars': 1289,
+          'source_text_sha256': None,
+          'title': "E5/NATO/EU/Ukraine Statement on Today's Ukraine Peace and Security Consultation",
+          'topics': ['armed_conflict', 'diplomacy_alliances', 'military_defence', 'sovereignty_borders'],
+          'translated_text_chars': 1267,
+          'url': 'https://www.gov.uk/government/news/e5natoeuukraine-statement-on-todays-ukraine-peace-and-security-consultation',
+          'viewpoints': [{'evidence_quote': 'We reviewed progress across diplomatic, military and economic lines of '
+                                            'effort, including post-war security guarantees, which are essential to '
+                                            'a comprehensive settlement of the war and will keep Ukraine secure, '
+                                            'sovereign and prosperous.',
+                          'speaker': 'The participating national security advisers and representatives of the EU and '
+                                     'NATO, as summarized by the joint statement',
+                          'speaker_sentiment': 'positive',
+                          'summary': 'They say post-war security guarantees are essential to a comprehensive '
+                                     'settlement and that talks should begin promptly with a structured agenda.',
+                          'target': 'Ukraine and Russia; the proposed talks are intended to end the war in Ukraine.'},
+                         {'evidence_quote': 'We call on Russia to agree on a date and engage meaningfully in '
+                                            'negotiations without further delay.',
+                          'speaker': 'The participating national security advisers and representatives of the EU and '
+                                     'NATO, as summarized by the joint statement',
+                          'speaker_sentiment': 'negative',
+                          'summary': 'They call on Russia to agree on a date and engage meaningfully in negotiations '
+                                     'without delay.',
+                          'target': 'Russia'}]},
+         {'classification_status': 'provisional',
+          'country_code': 'DE',
+          'english_summary': 'Participants from France, Germany, Italy, Poland, the UK, Ukraine, the EU, NATO and '
+                             'the United States reviewed diplomatic, military and economic progress, including '
+                             'post-war security guarantees. They called for prompt, structured peace talks with '
+                             'Russia and reaffirmed commitment to Euro-Atlantic partnership.',
+          'evidence_quote': 'Today, we joined a virtual meeting as part of ongoing efforts to end the war in '
+                            'Ukraine.',
+          'id': 'da15a89265ec2c2699b2',
+          'published_at': '2026-12-04T21:23:00+00:00',
+          'roles': [{'entity': 'Ukraine',
+                     'entity_code': 'UKR',
+                     'evidence_quote': 'We reviewed progress across the diplomatic, military, and economic lines of '
+                                       'effort, including post-war security guarantees, which are essential to a '
+                                       'comprehensive settlement of the war and will ensure Ukraine remains secure, '
+                                       'sovereign, and prosperous.',
+                     'rationale': 'Ukraine is portrayed as requiring post-war security guarantees to remain secure '
+                                  'and sovereign after the war.',
+                     'role': 'under_pressure'},
+                    {'entity': 'Russia',
+                     'entity_code': 'RUS',
+                     'evidence_quote': 'We call on Russia to agree on a date without delay and to engage '
+                                       'meaningfully in negotiations.',
+                     'rationale': 'Russia is called on to agree to negotiations, but this does not portray it as '
+                                  'attacked or threatened; role unsupported.',
+                     'role': 'under_pressure'}],
+          'source_text_chars': 3321,
+          'source_text_sha256': None,
+          'title': "E5/NATO/EU/Ukraine Statement on Today's Ukraine Peace and Security Consultation",
+          'topics': ['armed_conflict',
+                     'diplomacy_alliances',
+                     'sovereignty_borders',
+                     'military_defence',
+                     'other_security'],
+          'translated_text_chars': 1378,
+          'url': 'https://www.bundesregierung.de/breg-de/aktuelles/pressemitteilungen/pressemitteilungen/e5-nato-eu-ukraine-statement-on-today-s-ukraine-peace-and-security-consultation-2463910',
+          'viewpoints': [{'evidence_quote': 'We reviewed progress across the diplomatic, military, and economic '
+                                            'lines of effort, including post-war security guarantees, which are '
+                                            'essential to a comprehensive settlement of the war and will ensure '
+                                            'Ukraine remains secure, sovereign, and prosperous.',
+                          'speaker': 'Joint participants in the meeting',
+                          'speaker_sentiment': 'positive',
+                          'summary': 'They support negotiations to end the war and post-war security guarantees to '
+                                     'preserve Ukraine’s security and sovereignty.',
+                          'target': 'Russia and the parties to the Ukraine war'}]},
+         {'classification_status': 'provisional',
+          'country_code': 'AZ',
+          'english_summary': 'On December 4 in Tehran, Azerbaijani Prime Minister Ali Asadov met Iraqi President '
+                             'Nizar Amidi during the Economic Cooperation Organization summit to discuss prospects '
+                             'for expanding bilateral cooperation.',
+          'evidence_quote': '',
+          'id': '52e18079ee10b888754d',
+          'published_at': '2026-12-04T17:47:00+00:00',
+          'roles': [],
+          'source_text_chars': 345,
+          'source_text_sha256': None,
+          'title': 'Baş nazir Əli Əsədov Tehranda İraqın Prezidenti ilə görüşüb',
+          'topics': [],
+          'translated_text_chars': 322,
+          'url': 'https://nk.gov.az/az/xeberler/matbuat-xidmatinin-malumati/bas-nazir-eli-esedov-tehranda-iraqin-prezidenti-il-3590',
+          'viewpoints': []},
+         {'classification_status': 'provisional',
+          'country_code': 'CA',
+          'english_summary': 'Correctional Service Canada reported that staff seized packages containing tobacco, '
+                             'marijuana, cell phones and accessories at Beaver Creek Institution on December 1, '
+                             '2026. The seizures’ estimated institutional value was $110,177. CSC described its '
+                             'contraband-prevention measures and security tip line.',
+          'evidence_quote': 'CSC has heightened measures to prevent contraband from entering its institutions in '
+                            'order to help ensure a safe and secure environment for everyone.',
+          'id': '9535841cb19c6f45b96d',
+          'published_at': '2026-12-04T05:00:00+00:00',
+          'roles': [{'entity': 'Correctional Service Canada',
+                     'entity_code': 'CAN',
+                     'evidence_quote': 'CSC has heightened measures to prevent contraband from entering its '
+                                       'institutions in order to help ensure a safe and secure environment for '
+                                       'everyone.',
+                     'rationale': 'CSC reports heightened measures to prevent contraband from entering federal '
+                                  'institutions and support a safe, secure environment.',
+                     'role': 'readiness'}],
+          'source_text_chars': 1751,
+          'source_text_sha256': '07d6a09775ffc1785a7523086aeb8210d426aa1d30d70440ee2c0b2d9f5ee087',
+          'title': 'Seizure of contraband and unauthorized items at Beaver Creek Institution',
+          'topics': ['other_security'],
+          'translated_text_chars': 1751,
+          'url': 'https://www.canada.ca/en/correctional-service/news/2026/12/seizure-of-contraband-and-unauthorized-items-at-beaver-creek-institution.html',
+          'viewpoints': [{'evidence_quote': 'CSC has heightened measures to prevent contraband from entering its '
+                                            'institutions in order to help ensure a safe and secure environment for '
+                                            'everyone.',
+                          'speaker': 'Correctional Service Canada',
+                          'speaker_sentiment': 'positive',
+                          'summary': 'CSC says it uses heightened measures and security tools to prevent contraband '
+                                     'from entering its institutions and help keep visitors, inmates, and staff '
+                                     'safe.',
+                          'target': 'Contraband introduction and related drug use or trafficking at CSC '
+                                    'institutions'}]},
+         {'classification_status': 'provisional',
+          'country_code': 'CA',
+          'english_summary': 'On December 4, 2026, Minister Dominic LeBlanc is scheduled to update the media on '
+                             'progress to remove internal trade barriers after a Committee on Internal Trade '
+                             'meeting. The announcement is a planned media availability, not a reported policy '
+                             'measure.',
+          'evidence_quote': 'will provide an update on progress to remove internal trade barriers',
+          'id': '663c39da2e5539f2f416',
+          'published_at': '2026-12-03T05:00:00+00:00',
+          'roles': [],
+          'source_text_chars': 750,
+          'source_text_sha256': '42ce13d07c86887c02ee794a1a38c36e1e90f05ade7f04985fc740a37a4f7f01',
+          'title': 'Minister LeBlanc to update on progress to remove internal trade barriers',
+          'topics': [],
+          'translated_text_chars': 750,
+          'url': 'https://www.canada.ca/en/intergovernmental-affairs/news/2026/12/minister-leblanc-to-update-on-progress-to-remove-internal-trade-barriers.html',
+          'viewpoints': []},
+         {'classification_status': 'provisional',
+          'country_code': 'AM',
+          'english_summary': 'The Government approved a 2027 SME-support pilot, allocating AMD 100 million for '
+                             'training, business-plan development, grants and a public-private conference. It also '
+                             'approved bills on temporary state administration of property during proceedings and '
+                             'reallocated AMD 905.219 million within the state budget for capital projects.',
+          'evidence_quote': 'The Government approved bills amending and supplementing the Civil Procedure Code of '
+                            'the Republic of Armenia and the Law on Management of State Property.',
+          'id': 'cf632c2a8eaa38b20073',
+          'published_at': '2026-12-02T20:00:00+00:00',
+          'roles': [],
+          'source_text_chars': 4149,
+          'source_text_sha256': None,
+          'title': 'The Government approves support program for aspiring entrepreneurs through business education '
+                   'and financial assistance',
+          'topics': ['political_institutions'],
+          'translated_text_chars': 4057,
+          'url': 'https://www.primeminister.am/en/press-release/item/2026/12/03/Cabinet-meeting/',
+          'viewpoints': [{'evidence_quote': 'Deputy Minister of Justice Tigran Dadunts said the changes are intended '
+                                            'to ensure more effective protection of the property interests of the '
+                                            'state and communities during judicial proceedings.',
+                          'speaker': 'Deputy Minister of Justice Tigran Dadunts',
+                          'speaker_sentiment': 'positive',
+                          'summary': 'The amendments are intended to protect state and community property interests '
+                                     'in judicial proceedings.',
+                          'target': 'State and community property interests'}]},
+         {'classification_status': 'provisional',
+          'country_code': 'CA',
+          'english_summary': 'On December 3, 2026, Inuit Tapiriit Kanatami President Natan Obed and Crown-Indigenous '
+                             'Relations Minister Rebecca Alty will deliver opening remarks as co-chairs at the '
+                             'Inuit-Crown Partnership Committee meeting in Ottawa. Media access is limited to '
+                             'cameras.',
+          'evidence_quote': 'will provide opening remarks at the meeting of the Inuit-Crown Partnership Committee',
+          'id': '0b9da89810892b5dc885',
+          'published_at': '2026-12-02T05:00:00+00:00',
+          'roles': [],
+          'source_text_chars': 863,
+          'source_text_sha256': '22210e668a3eb78d71239dd89f008ce8c85da5c143471134dccda84dac4c6089',
+          'title': 'Canada and Inuit Tapiriit Kanatami to provide opening remarks at the meeting of the Inuit-Crown '
+                   'Partnership Committee',
+          'topics': [],
+          'translated_text_chars': 863,
+          'url': 'https://www.canada.ca/en/crown-indigenous-relations-northern-affairs/news/2026/12/canada-and-inuit-tapiriit-kanatami-to-provide-opening-remarks-at-the-meeting-of-the-inuit-crown-partnership-committee.html',
+          'viewpoints': [{'evidence_quote': 'will provide opening remarks at the meeting of the Inuit-Crown '
+                                            'Partnership Committee',
+                          'speaker': 'Natan Obed and Rebecca Alty',
+                          'speaker_sentiment': 'neutral',
+                          'summary': 'The Inuit Tapiriit Kanatami president and Minister of Crown-Indigenous '
+                                     'Relations will provide opening remarks at an Inuit-Crown Partnership Committee '
+                                     'meeting.',
+                          'target': 'Meeting of the Inuit-Crown Partnership Committee'}]}]
+        for original in fixtures:
+            with self.subTest(id=original['id']):
+                correction=corrections[original['id']];item=copy.deepcopy(original)
+                self.assertEqual(apply_confirmed_corrections([item],[correction]),([item['id']],[]))
+                self.assertFalse(item['human_reviewed']);self.assertEqual(item['topics'],original['topics'])
+                self.assertEqual(item['published_at'],original['published_at']);self.assertEqual(item['url'],original['url'])
+                after=copy.deepcopy(item);self.assertEqual(apply_confirmed_corrections([item],[correction]),([item['id']],[]));self.assertEqual(item,after)
+                for change in ({'human_reviewed':True},{'source_text_sha256':'different full source'},{'published_at':'2027-01-01T00:00:00Z'}):
+                    changed={**original,**change};before=copy.deepcopy(changed)
+                    self.assertEqual(apply_confirmed_corrections([changed],[correction]),([],[item['id']]))
+                    self.assertEqual(changed,before)
+                if 'translation_evidence' in correction:
+                    self.assertTrue(collector.source_contains_quotes(correction['translation_evidence']['english_translation'],item))
+                if item['id']=='9535841cb19c6f45b96d':
+                    self.assertEqual(item['viewpoints'][0]['speaker_sentiment'],'positive');self.assertIn('prevention',item['viewpoints'][0]['target'])
+                if item['id']=='0b9da89810892b5dc885':
+                    self.assertEqual(item['viewpoints'][0]['speaker'],'Crown-Indigenous Relations and Northern Affairs Canada')
+                if item['id']=='da15a89265ec2c2699b2':
+                    self.assertEqual([x['entity_code'] for x in item['roles']],['UKR']);self.assertFalse(collector.role_rationale_conflicts(item))
+
+    def test_bilingual_audit_detects_legacy_role_and_quote_faults_without_model_findings(self):
+        correction=next(x for x in json.loads((Path(__file__).resolve().parents[1]/'data/government_corrections.json').read_text()) if x['id']=='da15a89265ec2c2699b2')
+        item={'calibration_item': False,
+         'classification_status': 'provisional',
+         'classifier_prompt_version': 'government-hybrid-7',
+         'confidence': 0.94,
+         'country': 'Germany',
+         'country_code': 'DE',
+         'english_summary': 'Participants from France, Germany, Italy, Poland, the UK, Ukraine, the EU, NATO and the '
+                            'United States reviewed diplomatic, military and economic progress, including post-war '
+                            'security guarantees. They called for prompt, structured peace talks with Russia and '
+                            'reaffirmed commitment to Euro-Atlantic partnership.',
+         'evidence_quote': 'Today, we joined a virtual meeting as part of ongoing efforts to end the war in Ukraine.',
+         'evidence_status': 'reported',
+         'id': 'da15a89265ec2c2699b2',
+         'primary_narrative': 'armed_conflict',
+         'publication_precision': 'instant',
+         'published_at': '2026-12-04T21:23:00+00:00',
+         'published_date': '2026-12-04',
+         'related': True,
+         'relevance': 'related',
+         'review_sample': False,
+         'roles': [{'entity': 'Ukraine',
+                    'entity_code': 'UKR',
+                    'evidence_quote': 'We reviewed progress across the diplomatic, military, and economic lines of '
+                                      'effort, including post-war security guarantees, which are essential to a '
+                                      'comprehensive settlement of the war and will ensure Ukraine remains secure, '
+                                      'sovereign, and prosperous.',
+                    'rationale': 'Ukraine is portrayed as requiring post-war security guarantees to remain secure '
+                                 'and sovereign after the war.',
+                    'role': 'under_pressure'},
+                   {'entity': 'Russia',
+                    'entity_code': 'RUS',
+                    'evidence_quote': 'We call on Russia to agree on a date without delay and to engage meaningfully '
+                                      'in negotiations.',
+                    'rationale': 'Russia is called on to agree to negotiations, but this does not portray it as '
+                                 'attacked or threatened; role unsupported.',
+                    'role': 'under_pressure'}],
+         'secondary_narratives': ['diplomacy_alliances', 'sovereignty_borders', 'military_defence', 'other_security'],
+         'short_rationale': 'The meeting addresses ending the war in Ukraine and calls for negotiations with Russia. '
+                            'It brings together U.S., Ukrainian, European and NATO representatives in substantive '
+                            'security diplomacy; participants discuss post-war security guarantees to keep Ukraine '
+                            'secure and sovereign, alongside diplomatic and military efforts. The stated objective '
+                            'includes security for the Euro-Atlantic area.',
+         'source_text_chars': 3321,
+         'ticker_message': 'U.S., Ukrainian, European and NATO representatives discuss peace talks, post-war '
+                           'security guarantees and Euro-Atlantic security.',
+         'title': "E5/NATO/EU/Ukraine Statement on Today's Ukraine Peace and Security Consultation",
+         'topic_contract_version': 'government-topics-2',
+         'topic_review_version': 'government-topic-review-4',
+         'topics': ['armed_conflict',
+                    'diplomacy_alliances',
+                    'sovereignty_borders',
+                    'military_defence',
+                    'other_security'],
+         'translated_text_chars': 1378,
+         'translation_complete': True,
+         'url': 'https://www.bundesregierung.de/breg-de/aktuelles/pressemitteilungen/pressemitteilungen/e5-nato-eu-ukraine-statement-on-today-s-ukraine-peace-and-security-consultation-2463910',
+         'viewpoint_structure': 'single_viewpoint',
+         'viewpoints': [{'evidence_quote': 'We reviewed progress across the diplomatic, military, and economic lines '
+                                           'of effort, including post-war security guarantees, which are essential '
+                                           'to a comprehensive settlement of the war and will ensure Ukraine remains '
+                                           'secure, sovereign, and prosperous.',
+                         'speaker': 'Joint participants in the meeting',
+                         'speaker_sentiment': 'positive',
+                         'summary': 'They support negotiations to end the war and post-war security guarantees to '
+                                    'preserve Ukraine’s security and sovereignty.',
+                         'target': 'Russia and the parties to the Ukraine war'}]}
+        with patch.object(audit,'article_text',return_value='Today, we joined a virtual meeting as part of ongoing efforts to end the war in Ukraine. National Security Advisors from France, Germany, Italy, Poland, and the United Kingdom, Ukrainian negotiators and senior representatives of the European Union and NATO, took part in talks with Special Envoy Steve Witkoff, Jared Kushner, and General Alexus Grynkewich, Commander of U.S. European Command, representing the United States. We reviewed progress across the diplomatic, military, and economic lines of effort including on post-war security guarantees, which are essential to a comprehensive settlement of the war and will keep Ukraine secure, sovereign, and prosperous. We are fully aligned and fully prepared for peace talks with Russia to end the war in Ukraine. Talks should commence as soon as possible at the level of envoys from Ukraine and Russia as well as from the United States and Europe. Talks should cover all relevant questions in the framework of a structured, substantive agenda. Our teamwork has a shared objective: peace in Ukraine, security for the Euro-Atlantic area. We appreciate the hard work by President Trump and his team to reach a just and lasting peace in Ukraine. We call on Russia to agree on a date and to engage meaningfully in negotiations without further delay. We are firmly committed to the enduring strength of the Euro-Atlantic partnership. - Deutsche Höflichkeitsübersetzung - Erklärung der E5, der NATO, der EU und der Ukraine zu den heutigen Beratungen zu Frieden und Sicherheit in der Ukraine Wir sind heute im Rahmen unserer fortwährenden Anstrengungen zur Beendigung des Krieges in der Ukraine zu einem virtuellen Treffen zusammengekommen. An den Gesprächen nahmen die nationalen Sicherheitsberater aus Deutschland, Frankreich, Italien, Polen und dem Vereinigten Königreich, Unterhändler der Ukraine und hochrangige Vertreter der Europäischen Union und der NATO sowie auf Seiten der Vereinigten Staaten die Sondergesandten Steve Witkoff und Jared Kushner sowie General Alexus Grynkewich, Befehlshaber der US-Streitkräfte in Europa, teil. Wir haben die Fortschritte bei den Bemühungen im diplomatischen, militärischen und wirtschaftlichen Bereich überprüft, auch in Bezug auf Sicherheitsgarantien nach Kriegsende, die unabdingbar für eine umfassende Beendigung des Krieges sind und durch die die Sicherheit, die Souveränität und der Wohlstand der Ukraine dauerhaft gewährleistet sein werden. Wir sind gänzlich einer Meinung in Bezug auf und in vollem Umfang bereit für Friedensgespräche mit Russland, um den Krieg in der Ukraine zu beenden. Die Gespräche sollten so schnell wie möglich auf Ebene der Gesandten der Ukraine und Russlands sowie der Vereinigten Staaten und Europas aufgenommen werden. Die Gespräche sollten alle relevanten Fragen im Rahmen einer strukturierten, substanziellen Agenda abdecken. Mit unserer Zusammenarbeit verfolgen wir ein gemeinsames Ziel: Frieden in der Ukraine und Sicherheit im euroatlantischen Raum. Wir würdigen die harte Arbeit von Präsident Trump und seinem Team für die Herbeiführung eines gerechten und dauerhaften Friedens in der Ukraine. Wir fordern Russland auf, unverzüglich einem Termin zuzustimmen und ernsthaft in Verhandlungen einzutreten. Wir bekennen uns nachdrücklich zur unveränderten Stärke der euroatlantischen Partnerschaft.'),patch.object(audit,'audit_model',return_value=[]):
+            issues=audit.audit_one(item)
+            self.assertIn('roles',{x['field'] for x in issues})
+            apply_confirmed_corrections([item],[correction])
+            self.assertEqual(audit.audit_one(item),[])
+
     def test_six_source_bound_repairs_are_idempotent_and_preserve_signed_decisions(self):
         corrections = {row['id']:row for row in json.loads(
             (Path(__file__).resolve().parents[1]/'data/government_corrections.json').read_text())}

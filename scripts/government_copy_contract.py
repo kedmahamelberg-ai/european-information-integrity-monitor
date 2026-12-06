@@ -3,7 +3,7 @@ import re
 
 # These are observed output-corruption shapes, not language or topic filters.
 # A literal occurrence in the supplied source remains quotable.
-_COPY_ARTIFACT = re.compile(r"[,;]\s*\.json\b|[\ufffd\U00010102]|[A-Za-z][’']\d{2,}(?:[.,]\d+)+\b", re.I)
+_COPY_ARTIFACT = re.compile(r"[,;]\s*\.json\b|[\ufffd\U00010102]|[A-Za-z][’']\d{2,}(?:[.,]\d+)+\b|\b(?:and|or|but)[’'][A-Za-z]{2,}\b", re.I)
 
 
 def unsupported_copy_artifacts(source, fields):
