@@ -22,6 +22,22 @@ SOURCE = ('The president has appointed the following ambassadors. '
           'Liu Jun was appointed ambassador to Bahrain, replacing Ni Ruchi.')
 
 class CopyContractTests(unittest.TestCase):
+    def test_war_affected_rationale_does_not_identify_a_hostile_action_target(self):
+        role=dict(entity='Qatar',entity_code='QAT',role='under_pressure',
+                  rationale='Qatar is explicitly described as affected by the war with Iran.')
+        self.assertTrue(c.role_rationale_conflicts({'roles':[role]}))
+        for reason in ['Qatar is described as targeted by missile attacks.',
+                       'Qatar is explicitly described as affected by the war with Iran and targeted by attacks.',
+                       'Qatar faces threats to its territory.']:
+            self.assertFalse(c.role_rationale_conflicts({'roles':[{**role,'rationale':reason}]}))
+        from test_government_topic_contract import TopicContractTests
+        fixture=TopicContractTests();answer=fixture.classification_answer();answer['evidence_status']='reported'
+        answer['roles']=[{**role,'evidence_quote':'p1'}]
+        with patch.dict(c.os.environ,OPENAI_API_KEY='test'),fixture.call_classifier(answer) as request:
+            with self.assertRaisesRegex(c.TopicCoverageError,'role_rationale_contradicts_assigned_role'):
+                c.ask_openai('The war affects water supplies, and policy addresses AI misuse.')
+        self.assertEqual(request.call_count,1)
+
     def test_bare_judgment_compliance_is_not_a_state_victim_role(self):
         role=dict(entity='Myanmar',entity_code='MMR',role='under_pressure',
                   rationale='Myanmar is portrayed as legally bound by the Court’s judgment and called on to comply.')
