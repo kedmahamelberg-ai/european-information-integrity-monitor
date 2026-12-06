@@ -22,6 +22,40 @@ SOURCE = ('The president has appointed the following ambassadors. '
           'Liu Jun was appointed ambassador to Bahrain, replacing Ni Ruchi.')
 
 class CopyContractTests(unittest.TestCase):
+    def test_active_threat_rationale_cannot_support_a_passive_victim_role(self):
+        role=dict(entity='Iran',entity_code='IRN',role='under_pressure',
+                  rationale='Iran is explicitly portrayed as threatening the Strait of Hormuz.')
+        self.assertTrue(c.role_rationale_conflicts({'roles':[role]}))
+        self.assertFalse(c.role_rationale_conflicts({'roles':[{**role,'role':'projecting_power'}]}))
+        for reason in ['Iran is portrayed as facing sanctions and military attacks.',
+                       'Iran is explicitly portrayed as threatening shipping while facing sanctions.',
+                       'Iran condemns threats against its territory.']:
+            self.assertFalse(c.role_rationale_conflicts({'roles':[{**role,'rationale':reason}]}))
+        from test_government_topic_contract import TopicContractTests
+        fixture=TopicContractTests();answer=fixture.classification_answer();answer['evidence_status']='reported'
+        answer['roles']=[{**role,'evidence_quote':'p1'}]
+        with patch.dict(c.os.environ,OPENAI_API_KEY='test'),fixture.call_classifier(answer) as request:
+            with self.assertRaisesRegex(c.TopicCoverageError,'role_rationale_contradicts_assigned_role'):
+                c.ask_openai('Iran threatens water security, and policy addresses AI misuse.')
+        self.assertEqual(request.call_count,1)
+        self.assertIn('attacked, coerced or threatened',c.topic_repair_feedback('role_rationale_contradicts_assigned_role'))
+
+    def test_canadian_fresh_and_cached_readers_share_bilingual_footer_boundaries(self):
+        url='https://www.canada.ca/fr/affaires-mondiales/nouvelles/2026/11/test.html'
+        body='Official title. '+('Complete substantive proposition. '*5)+'The actual final proposition.'
+        for heading in ['Contacts','Personnes-ressources']:
+            markup=('<meta name="dcterms.issued" content="2026-11-11">'
+                    '<div class="news-release-container"><p>'+body+'</p><h2>'+heading+
+                    '</h2><p>Media contacts and keyword footer.</p></div>').encode()
+            with patch.object(c,'fetch',return_value=(None,markup)):
+                info=c.canada_news_metadata(url);fresh=c.article_text({'country_code':'CA','url':url})
+            self.assertEqual(fresh,info['text']);self.assertEqual(fresh,body)
+            item={'country_code':'CA','url':url,'source_extraction_version':c.CANADA_TEXT_POLICY,
+                  'text':info['text'],'source_text_sha256':hashlib.sha256(info['text'].encode()).hexdigest()}
+            with patch.object(c,'fetch') as network:
+                self.assertEqual(c.article_text(item),fresh)
+            network.assert_not_called()
+
     def test_complete_foreign_minister_signatory_list_is_counted_without_guessing(self):
         corrections=json.loads((Path(__file__).resolve().parents[1]/'data/government_corrections.json').read_text())
         fixed=next(x for x in corrections if x['id']=='4ae29c7771c120159173')
