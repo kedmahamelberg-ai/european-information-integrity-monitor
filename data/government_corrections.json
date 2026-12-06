@@ -8347,15 +8347,15 @@
       {
         "speaker": "The White House",
         "summary": "The White House presents northbound migrant caravans and Democrats’ stated immigration positions as a renewed border threat, and says the administration will maintain enforcement and prevent entry.",
-        "target": "Migrant caravans, Democratic immigration positions, and border enforcement",
+        "target": "Northbound migrant caravans and the Democratic immigration positions characterized in the release.",
         "speaker_sentiment": "negative",
         "evidence_quote": "President Donald J. Trump isn’t letting Democrats bring it back."
       },
       {
         "speaker": "Democratic lawmakers and officials quoted in the release",
         "summary": "The quoted Democrats advocate abolishing or limiting ICE, changing immigration enforcement, extending temporary protected status, and reducing cooperation with federal enforcement.",
-        "target": "ICE, DHS, deportations, and immigration enforcement",
-        "speaker_sentiment": "mixed",
+        "target": "ICE and the deportation and enforcement practices criticized by the quoted Democrats.",
+        "speaker_sentiment": "negative",
         "evidence_quote": "We need to put an end to Donald Trump’s violent mass deportation machine."
       },
       {
@@ -8368,14 +8368,14 @@
       {
         "speaker": "President Donald J. Trump",
         "summary": "Trump calls the caravans an invasion, says they will not be accepted, and threatens doubled tariffs on Mexico unless it stops them.",
-        "target": "Caravans approaching the United States and Mexico’s response",
+        "target": "Caravan entry and any failure by Mexico to stop the caravans.",
         "speaker_sentiment": "negative",
         "evidence_quote": "But they will not be accepted!"
       },
       {
         "speaker": "White House Border Czar Tom Homan",
         "summary": "Homan says the caravans will not be released into the United States and that the administration will maintain its border stance.",
-        "target": "Border entry and enforcement",
+        "target": "Admission and release of the approaching caravans into the United States.",
         "speaker_sentiment": "negative",
         "evidence_quote": "They’re not going to be released into the United States"
       },
@@ -8389,7 +8389,7 @@
     ],
     "evidence_quote": "Days after the midterms, caravans of illegal aliens are already marching north to the U.S. — and they’re counting on Democrats to let them in.",
     "ticker_message": "The White House pledges border enforcement and threatens doubled tariffs unless Mexico stops migrant caravans.",
-    "review_note": "Mexico is MEX, not Moldova’s MDA. Preserve the pressure role because the complete source explicitly threatens doubled tariffs; a demand alone would not prove coercion. Restore literal original evidence and shorten the24word ticker without inventing word joins. Complete English original, official archive identity and every published field read. Literal original English replaces the old paraphrased private translation only when that private field exists; it is not added to public snapshots. Source-bound agent correction, not signed human review. The previous provider seed/rejection is unavailable, so no provider subcause is inferred and no model input is replayed. Existing global actor/quote/original-English guards remain; clarify actor-specific attribution and use the exact complete country enumeration for count validation. The historical all-item audit remains incomplete.",
+    "review_note": "Mexico is MEX, not Moldova’s MDA. Preserve the pressure role because the complete source explicitly threatens doubled tariffs; a demand alone would not prove coercion. Restore literal original evidence and shorten the24word ticker without inventing word joins. Complete English original, official archive identity and every published field read. Literal original English replaces the old paraphrased private translation only when that private field exists; it is not added to public snapshots. Source-bound agent correction, not signed human review. The previous provider seed/rejection is unavailable, so no provider subcause is inferred and no model input is replayed. Existing global actor/quote/original-English guards remain; clarify actor-specific attribution and use the exact complete country enumeration for count validation. The historical all-item audit remains incomplete. Keep each negative stance aimed at the criticized entry/obstruction/enforcement proposition; do not make a border-enforcement pledge itself a negative target.",
     "source_evidence_fingerprint_after": "83637b0ccc77e1b46d13ecfc269c2bac984511a0ccec30fc041f528741d47d4b"
   },
   {
@@ -8716,7 +8716,7 @@
       {
         "speaker": "Pete Hegseth",
         "summary": "Hegseth defends U.S. military operations as lawful and successful, argues impeachment is a political spectacle that threatens servicemembers and signals weakness to adversaries, and cites border enforcement, counter-cartel action and military readiness as achievements.",
-        "target": "The impeachment resolution and the legality and consequences of U.S. military operations",
+        "target": "The impeachment resolution and its claimed harm to U.S. military operations.",
         "speaker_sentiment": "negative",
         "evidence_quote": "It tells our enemies — Iran, the cartels, every adversary watching — that the United States will actually punish its own warriors and its own civilian leadership for successfully executing lawful military operations…"
       },
@@ -8748,7 +8748,7 @@
     ],
     "english_summary": "A White House release presents Secretary of War Pete Hegseth’s defence of U.S. military operations and criticism of an impeachment effort. It quotes supporters defending the operations’ legality, and describes efforts to strengthen defence supply chains and military readiness.",
     "short_rationale": "The communication defends military operations, counter-cartel and border actions, nuclear deterrence and control of the Strait of Hormuz amid a constitutional dispute over war powers. It explicitly links small manufacturers and defence supply chains to military readiness. Attributed claims remain claims by the named speakers.",
-    "review_note": "Iran is IRN. A hostile description of Massie by the White House is not a quotation by Massie; remove that falsely attributed viewpoint while retaining the distinct actually quoted positions. Exact full source also supports omitted technology_supply_chains through defence-industrial readiness and maritime_security through reported control of Hormuz. Restore literal evidence and the source’s Secretary of War title. No AI label is inferred from generic military innovation. Complete English original, official archive identity and every published field read. Literal original English replaces the old paraphrased private translation only when that private field exists; it is not added to public snapshots. Source-bound agent correction, not signed human review. The previous provider seed/rejection is unavailable, so no provider subcause is inferred and no model input is replayed. Existing global actor/quote/original-English guards remain; clarify actor-specific attribution and use the exact complete country enumeration for count validation. The historical all-item audit remains incomplete.",
+    "review_note": "Iran is IRN. A hostile description of Massie by the White House is not a quotation by Massie; remove that falsely attributed viewpoint while retaining the distinct actually quoted positions. Exact full source also supports omitted technology_supply_chains through defence-industrial readiness and maritime_security through reported control of Hormuz. Restore literal evidence and the source’s Secretary of War title. No AI label is inferred from generic military innovation. Complete English original, official archive identity and every published field read. Literal original English replaces the old paraphrased private translation only when that private field exists; it is not added to public snapshots. Source-bound agent correction, not signed human review. The previous provider seed/rejection is unavailable, so no provider subcause is inferred and no model input is replayed. Existing global actor/quote/original-English guards remain; clarify actor-specific attribution and use the exact complete country enumeration for count validation. The historical all-item audit remains incomplete. Hegseth’s negative stance targets the impeachment challenge, while his defence of military operations remains attributed support rather than negative sentiment toward their legality.",
     "source_evidence_fingerprint_after": "b6ae4cffa02e1627ee8c1db69fca0d9b4c4a0afff61ab094844f07313ba42b3e"
   }
 ]
