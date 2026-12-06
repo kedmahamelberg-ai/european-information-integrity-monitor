@@ -3489,17 +3489,27 @@ def review_ai_announcement(source, summary_hint=""):
         return {"status": "excluded", "reason": "incidental_ai_reference"}
     quote, headline, summary = (result[key].strip() for key in
                                 ("evidence_quote", "headline", "summary"))
-    if (not quote or not source_contains_quotes(source, {"evidence_quote": quote})
-            or not ai_reference(quote)
-            or not 1 <= len(headline.split()) <= 18
-            or not 1 <= len(summary.split()) <= 45
-            or not has_explicit_ai_copy(headline) or not has_explicit_ai_copy(summary)
-            or summary_reports_source_access(summary)
-            or unsupported_copy_artifacts(source, {"ticker_message": headline,
-                                                   "short_english_summary": summary})
-            or copy_fact_issues(source, {"ticker_message": headline,
-                                         "short_english_summary": summary})):
-        raise ModelOutputError("invalid_ai_announcement_evidence_or_copy")
+    if not quote:
+        raise ModelOutputError("ai_announcement_missing_quote")
+    if not source_contains_quotes(source, {"evidence_quote": quote}):
+        raise ModelOutputError("ai_announcement_quote_not_in_source")
+    if not ai_reference(quote):
+        raise ModelOutputError("ai_announcement_quote_lacks_ai")
+    if not 1 <= len(headline.split()) <= 18:
+        raise ModelOutputError("ai_announcement_headline_length")
+    if not 1 <= len(summary.split()) <= 45:
+        raise ModelOutputError("ai_announcement_summary_length")
+    if not has_explicit_ai_copy(headline):
+        raise ModelOutputError("ai_announcement_headline_lacks_ai")
+    if not has_explicit_ai_copy(summary):
+        raise ModelOutputError("ai_announcement_summary_lacks_ai")
+    if summary_reports_source_access(summary):
+        raise ModelOutputError("ai_announcement_source_access_copy")
+    copy = {"ticker_message": headline, "short_english_summary": summary}
+    if unsupported_copy_artifacts(source, copy):
+        raise ModelOutputError("ai_announcement_unsupported_copy")
+    if copy_fact_issues(source, copy):
+        raise ModelOutputError("ai_announcement_copy_fact_conflict")
     return {"status": "included", "evidence_quote": quote,
             "headline": headline, "summary": summary}
 
