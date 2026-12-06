@@ -7959,5 +7959,101 @@
       ]
     },
     "source_evidence_fingerprint_after": "57f35dd86edb5f503fa1f4d667849d7c2868bf90a378917dfb846bbf628efbd7"
+  },
+  {
+    "id": "30c54a1f8f4df1f5cfb0",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T12:30:50.764213+00:00",
+    "source_url": "https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-02-franska-sendiradid-og-business-france-heimsottu-stafraent-island",
+    "reviewed_source_sha256": "df568173f8619459389cebbea39f43a36583e64494458027d64417ee840ce854",
+    "source_text_sha256": "df568173f8619459389cebbea39f43a36583e64494458027d64417ee840ce854",
+    "source_evidence_fingerprint": "99dd42f0bca29ddd924a29aa58989cffe68210adffe4ad1ff8e35b3693e1bbe8",
+    "source_text_chars": 1535,
+    "translated_text_chars": 1615,
+    "translation_complete": true,
+    "source_language": "is",
+    "published_date": "2026-12-02",
+    "confidence": 0.95,
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4",
+    "relevance": "related",
+    "topics": [
+      "technology_supply_chains",
+      "artificial_intelligence"
+    ],
+    "roles": [],
+    "evidence_status": "reported",
+    "evidence_quote": "Digital sovereignty is likewise widely discussed in France, where steps have been taken to reduce reliance on technological solutions from outside Europe. The French have thus used the services of Mistral AI, one of Europe’s leading artificial-intelligence companies, in various ways.",
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Iceland’s Ministry of Finance and Economic Affairs",
+        "summary": "The ministry reports discussion of digital sovereignty and cites French use of Mistral AI in reducing reliance on non-European technology.",
+        "target": "Digital sovereignty and technology dependence",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "Digital sovereignty is likewise widely discussed in France, where steps have been taken to reduce reliance on technological solutions from outside Europe. The French have thus used the services of Mistral AI, one of Europe’s leading artificial-intelligence companies, in various ways."
+      }
+    ],
+    "english_summary": "France’s ambassador and Business France representatives visited Digital Iceland on 1 December. They discussed digital sovereignty and dependence on non-European technology, with France’s use of Mistral AI cited as a way to reduce that dependence, and explored possible digital-services cooperation.",
+    "ticker_message": "Iceland and French visitors discuss Mistral AI use to reduce dependence on non-European technology.",
+    "short_rationale": "The source explicitly connects French use of Mistral AI to reducing reliance on technology from outside Europe. This is a concrete AI use within a stated dependency-reduction measure. Discussion of identification services alone does not establish a disruption risk, and exploring possible digital cooperation does not establish an alliance or security agreement.",
+    "resolves_classification_error": "ai_topic_without_explicit_published_connection",
+    "review_note": "Complete official original, native publication date and archive identity reviewed. The article published2Dec says yesterday, so the visit was1Dec; correct the old summary’s event date without changing the publication day. The old full provider English is absent; a complete faithful agent English evidence text is now bound to the exact current source. The causal Þannig (thus/in this way) explicitly ties Mistral use to reducing non-European technology reliance; this is more than adjacency or an AI name. Do not invent a named deploying agency, a model/product, a new signed partnership, an AI purchase or an already implemented bilateral programme. Remove critical-infrastructure and alliance overreach, retain directly supported supply-chain dependence and AI. No actor role follows from this visit. Old source body1391characters and rejected raw response are unavailable; the current complete1535character source is verified, but a historical publisher revision or provider cause is not inferred. Agent source review only; no model replay.",
+    "translation_evidence": {
+      "source_text_sha256": "df568173f8619459389cebbea39f43a36583e64494458027d64417ee840ce854",
+      "english_translation": "2 December 2026 / Ministry of Finance and Economic Affairs\nThe French Embassy and Business France visited Digital Iceland\nMarie-Gaëlle Robles, France’s ambassador to Iceland, and Birna Íris Jónsdóttir, Director of Digital Iceland\nMarie-Gaëlle Robles, the new French ambassador to Iceland, together with representatives of the French Embassy and Business France, visited Digital Iceland yesterday to learn about the project office’s work and how Ísland.is makes it easier for people to access public services.\nAll public services in one place\nAt the meeting, Digital Iceland presented how public institutions can use shared digital infrastructure to provide services on Ísland.is, where all public services will be accessible in one place. The discussion covered electronic identification for the public and how important identification services are as infrastructure for the operation of government and other service providers in Iceland.\nDigital sovereignty and artificial intelligence\nThe discussion also covered open-source software and Iceland’s challenges in digital sovereignty. Digital sovereignty is likewise widely discussed in France, where steps have been taken to reduce reliance on technological solutions from outside Europe. The French have thus used the services of Mistral AI, one of Europe’s leading artificial-intelligence companies, in various ways. The visit provided an opportunity to compare the two countries’ experiences, describe Digital Iceland’s projects and discuss possible areas for cooperation in digital services.\nDigital Iceland\nPublic services\nBack\nWas the content helpful? No Yes",
+      "translation_sha256": "195406948fc17feb271adc5ed45e8b8b10fd0707ac01152c17d38314cc7ba2a8"
+    },
+    "ai_topic_evidence_quote": "The French have thus used the services of Mistral AI, one of Europe’s leading artificial-intelligence companies, in various ways.",
+    "source_evidence_fingerprint_after": "9b46e67045f80fd113d5afbe75b42baeef005635549d0f805f2b4c74adb22560"
+  },
+  {
+    "id": "66ff0d83c9f1eb31af06",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T12:30:50.764213+00:00",
+    "source_url": "https://gouvernement.lu/fr/actualites/toutes_actualites/communiques/2026/12-decembre/01-anniversaire-adem.html",
+    "reviewed_source_sha256": "bccad7453c32dcb25e357fbfba8820429fe9aa52aa7ce3a3748c4c8c062a1101",
+    "source_text_sha256": "bccad7453c32dcb25e357fbfba8820429fe9aa52aa7ce3a3748c4c8c062a1101",
+    "source_evidence_fingerprint": "3ac7a89bb0e6222047137345c3035e7f25773cc93a9c8ec081d65691d76942f5",
+    "source_text_chars": 6080,
+    "translated_text_chars": 5156,
+    "translation_complete": true,
+    "source_language": "fr",
+    "published_date": "2026-12-01",
+    "confidence": 0.95,
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4",
+    "relevance": "not_related",
+    "topics": [],
+    "roles": [],
+    "evidence_status": "reported",
+    "evidence_quote": "The discussion covered artificial intelligence’s effects on employment and skills; workers’ expectations as the world of work changes; training and career-transition needs (“upskilling” and “reskilling”); and businesses’ recruitment and staff-retention challenges.",
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Luxembourg’s Employment Development Agency",
+        "summary": "ADEM reports an anniversary panel on AI, employment, skills and training alongside commemoration of the agency’s history.",
+        "target": "Employment-service development and labour-market change",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "The discussion covered artificial intelligence’s effects on employment and skills; workers’ expectations as the world of work changes; training and career-transition needs (“upskilling” and “reskilling”); and businesses’ recruitment and staff-retention challenges."
+      }
+    ],
+    "english_summary": "ADEM marked its 50th anniversary at a 30 November ceremony in Luxembourg-Hollerich. Director Isabelle Schlesser and Labour Minister Marc Spautz discussed employment-service challenges; a panel considered AI’s effects on jobs and skills, training and recruitment. ADEM also presented a video and commemorative website.",
+    "ticker_message": "ADEM marks 50 years with a ceremony, employment discussion, anniversary film and commemorative website.",
+    "short_rationale": "The anniversary discusses labour-market change, ordinary training and recruitment. AI effects on employment are substantive but no concrete AI-related security threat, safeguard or essential-system dependency is stated. General geopolitical uncertainty and the financial or administrative challenges of a welfare regulation do not establish an independent security proposition.",
+    "resolves_classification_error": "evidence_quote_not_in_supplied_source",
+    "review_note": "Complete French original and retained English compared, including all people, dates, offices and the final issuer. Publication remains1Dec; the ceremony was30Nov. Repair the damaged former-Minister seam; Romain Schneider is a former minister appearing in the film, not the current minister or the notice’s issuer. Marc Spautz is identified as Labour Minister and ADEM as issuer. No accepted AI security label: routine jobs/skills discussion, cross-border-worker welfare administration and general geopolitical uncertainty do not meet the unchanged security threshold. The raw rejected evidence quotation is unavailable; do not claim a provider subcause. Complete source-bound agent classification resolves the retained hold without replay. Fresh sentence-boundary translation plans already protect new inputs; add a regression for the observed office/name seam and preserve legacy checkpoints.",
+    "translation_repair": {
+      "source_text_sha256": "bccad7453c32dcb25e357fbfba8820429fe9aa52aa7ce3a3748c4c8c062a1101",
+      "input_sha256": "02c05dd15e99247f0be400019a6f26fedf306605c34cd9a4e6a3769dec53fbd9",
+      "output_sha256": "491e69fcb6b871abaf0dda0d2b485a0e31e8329064f62be5fe55a89cf1d38a7e",
+      "replacements": [
+        {
+          "before": "including the former…\nMinister Romain Schneider.",
+          "after": "including former Minister Romain Schneider."
+        }
+      ]
+    },
+    "source_evidence_fingerprint_after": "49f8de9f2ae1f72eaf8bb52e00487b67cf0d3d648eefa83551d5311d908404f2"
   }
 ]
