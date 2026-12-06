@@ -67,6 +67,40 @@ def choose_public_government_snapshot(saved, published):
         return published
     if len(published["items"]) < len(saved["items"]):
         return saved
+    saved_ids={item["id"] for item in saved["items"]}
+    live_ids={item["id"] for item in published["items"]}
+    if saved_ids == live_ids:
+        reviewed={"included", "excluded", "legacy_security_ai"}
+        def reviewed_count(snapshot):
+            return sum((item.get("ai_announcement") or {}).get("status") in reviewed
+                       for item in snapshot["items"])
+        def run_id(value):
+            return int(value) if str(value).isdigit() else 0
+        saved_run=run_id(saved.get("checkpoint_run_id"))
+        live_run=run_id((published.get("review") or {}).get("checkpoint_run_id"))
+        if (saved_run > live_run or
+                (saved_run == live_run and reviewed_count(saved) > reviewed_count(published))):
+            # The collector checkpoint can be newer than the still-cached
+            # Pages JSON. Preserve live source metadata and replace its
+            # equal-identity records with the source-reviewed checkpoint.
+            chosen={**published, "items":saved["items"]}
+            review=dict(published.get("review") or {})
+            review["ai_announcement_archive_remaining"]=sum(
+                item.get("classification_status") in {"provisional", "human_reviewed"}
+                and item.get("ai_announcement_review_version") != 1
+                for item in saved["items"])
+            review["ai_announcement_archive_unattempted"]=sum(
+                item.get("classification_status") in {"provisional", "human_reviewed"}
+                and not item.get("source_revision_pending")
+                and not item.get("ai_announcement")
+                for item in saved["items"])
+            review["ai_announcement_unverified"]=sum(
+                (item.get("ai_announcement") or {}).get("status") == "unverified"
+                for item in saved["items"])
+            review["ai_announcement_reviewed_this_run"]=0
+            review["checkpoint_run_id"]=saved.get("checkpoint_run_id")
+            chosen["review"]=review
+            return chosen
     def cutoff(snapshot):
         value = snapshot.get("as_of")
         try:

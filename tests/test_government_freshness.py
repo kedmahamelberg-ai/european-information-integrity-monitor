@@ -42,6 +42,25 @@ class FreshnessTests(unittest.TestCase):
         self.assertIs(choose_public_government_snapshot(saved, live), live)
         self.assertIs(choose_public_government_snapshot(live, saved), live)
         self.assertIs(choose_public_government_snapshot(saved, {**live, "items": []}), saved)
+        checkpoint = {"as_of": "2026-12-06T14:00:00Z",
+                      "items": [{"id": "one", "classification_status": "provisional",
+                                 "ai_announcement_review_version": 1,
+                                 "ai_announcement": {"status": "included"}}]}
+        edge = {"as_of": "2026-12-06T23:00:00Z",
+                "items": [{"id": "one", "classification_status": "provisional",
+                           "ai_announcement": {"status": "unverified"}}],
+                "sources": [{"country_code": "CA", "status": "discovered"}],
+                "review": {"routine_sample_percent": 3}}
+        chosen = choose_public_government_snapshot(checkpoint, edge)
+        self.assertEqual(chosen["items"], checkpoint["items"])
+        self.assertEqual(chosen["sources"], edge["sources"])
+        self.assertEqual(chosen["review"]["ai_announcement_archive_remaining"], 0)
+        self.assertEqual(chosen["review"]["ai_announcement_unverified"], 0)
+        checkpoint["checkpoint_run_id"] = "47712387993"
+        edge["review"]["checkpoint_run_id"] = "47709525350"
+        self.assertEqual(choose_public_government_snapshot(checkpoint, edge)["items"], checkpoint["items"])
+        edge["review"]["checkpoint_run_id"] = "47714014554"
+        self.assertIs(choose_public_government_snapshot(checkpoint, edge), edge)
 
 
 if __name__ == "__main__":

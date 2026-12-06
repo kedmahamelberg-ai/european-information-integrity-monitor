@@ -34,6 +34,7 @@ if not gov_public.exists():
         state = json.loads(gov_state.read_text())
         snapshot = {
             "as_of": state.get("last_successful_collection_end"),
+            "checkpoint_run_id": (state.get("classification_progress") or {}).get("run_id"),
             "items": [{k: v for k, v in item.items() if k not in {"text", "english_translation", "translation_checkpoint", "model_recovery_version", "topic_evidence", "recovered_topic_evidence", "classification_diagnostics"}}
                       for item in state.get("items", [])],
         }
