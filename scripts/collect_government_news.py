@@ -3396,6 +3396,14 @@ def role_rationale_conflicts(labels):
             return True
         name = role.get('role', '')
         entity = str(role.get('entity') or '').strip()
+        # War exposure alone does not identify a target of hostile action.
+        # This narrow single-proposition hold leaves concrete attacks intact.
+        if (name == 'under_pressure' and entity and re.fullmatch(
+                re.escape(entity) + r'\s+is\s+(?:explicitly\s+)?described\s+as\s+'
+                r'affected\s+by\s+the\s+war\s+with\s+[^.;\n]+[.!]?', rationale, re.I)
+                and not re.search(r'\b(?:and|while|but|although|attacks?|attacked|targeted|'
+                                  r'threatened|coerced|sanctions?)\b', rationale, re.I)):
+            return True
         # A bare demand to obey a judgment is not an attack/coercion against
         # that state. Hold only this single unqualified rationale; sanctions,
         # force or a separate threat need their own source-bound assessment.
@@ -3521,7 +3529,8 @@ def topic_repair_feedback(error):
                 'Do not transfer attacks on U.S. agencies to the home governments of '
                 'accused foreign nationals. A bare court judgment and demand for compliance '
                 'alone do not establish an attack, threat or coercive measure against '
-                'the respondent. Omit an unsupported role instead of guessing.')
+                'the respondent. Being affected by a war alone also does not identify a '
+                'target of hostile action. Omit an unsupported role instead of guessing.')
     if str(error) == 'role_country_code_mismatch':
         return ('\nThe named role actor and its country code disagree. Use the named actor’s '
                 'own allowed ISO3 code: Iran is IRN and Ireland is IRL; Rwanda is RWA, '
@@ -3722,6 +3731,14 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                  "Welcoming accountability, a judgment and safe refugee return is a positive "
                  "stance toward those outcomes; do not turn it negative because the source "
                  "also describes the abuses it condemns.")
+        task += (" A statement that a country is affected by a war, or receives solidarity, "
+                 "does not alone identify it as a target of hostile action. Name the actual "
+                 "attack, coercion or threat before assigning under_pressure. Freedom of "
+                 "navigation and the international legal order do not alone establish a "
+                 "territorial or border claim for sovereignty_borders. Distinguish that "
+                 "topic from maritime_security and from armed fighting expressly reported "
+                 "in the source. Keep a negative stance toward obstruction targeted at "
+                 "obstruction, rather than at the shipping protection it supports.")
         task += (" Legal certainty in a cadastral boundary consultation and generic support "
                  "for forest management or risk prevention do not establish other_security "
                  "without a specified hazard, protective measure or essential-system dependency. "
