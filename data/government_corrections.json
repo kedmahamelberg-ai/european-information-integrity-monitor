@@ -9186,5 +9186,103 @@
     ],
     "review_note": "Complete official original and exact dated archive verified. Remove the unsupported Myanmar under_pressure role rather than just recoding OTHER to MMR: its own rationale cites only a binding court judgment and a call to comply, with no sanctions, force or threat against the respondent. Atrocities/displacement concern Rohingya victims, not Myanmar as their victim. The statement positively supports accountability, judgment compliance and safe return; align sentiment with that actual target rather than abuses it condemns. Preserve the14country list and source-native dates: Canada24Nov, Belgium23Nov. Belgium article body is English on Dutch navigation; the only Dutch contact heading is translated in the complete retained English overlay. The footer has no substantive classification evidence; no blanket body-language inference or source-hash reset is made. Source-bound provisional agent correction; no human-review flag, broad reclassification or provider replay. Name/code admission is already protected globally. New conservative bare-judgment rationale admission and clarified prompt address the observed role/sentiment failure; unavailable historical provider subcause is not inferred.",
     "source_evidence_fingerprint_after": "0ec0b7a0b308d4ec75d102eec08f1397c0b85cd373dc2668156cf9c13b2e12ad"
+  },
+  {
+    "id": "a2ba7e2cdc8e18064be3",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T21:59:55.151673+00:00",
+    "source_url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/11/20/zr.ms.-evertsen-helpt-schepen-beschermen-in-de-rode-zee",
+    "reviewed_source_sha256": "60f0599849d055955151318e2a7982fd1342fb4b2beba3f06bb44d802241c4a0",
+    "source_text_sha256": "60f0599849d055955151318e2a7982fd1342fb4b2beba3f06bb44d802241c4a0",
+    "source_evidence_fingerprint": "b6dd3149531e760234f49b029ddd9ae0e51d9b5dbb77fcb24c35b97bc5f50240",
+    "source_language": "nl",
+    "source_text_chars": 2596,
+    "translated_text_chars": 2397,
+    "translation_complete": true,
+    "translation_evidence": {
+      "source_text_sha256": "60f0599849d055955151318e2a7982fd1342fb4b2beba3f06bb44d802241c4a0",
+      "english_translation": "News item 20 November 2026 | 13:30. From mid-December until early January, the naval ship HNLMS Evertsen will contribute to Operation Aspides, a European Union mission. The air-defence and command frigate will help protect cargo ships in the Red Sea. Foreign Affairs Minister Berendsen and Defence Minister Yesilgöz-Zegerius report this in a letter to the House of Representatives. The security situation in the Red Sea, and more specifically the shipping route through the Bab al-Mandeb, is under pressure. The Bab al-Mandeb is part of an important maritime route and offers Saudi ports an alternative to the Strait of Hormuz for bringing Gulf oil to the world market. In this context, the EU has called on member states to make additional contributions to Operation Aspides. Dutch prosperity is linked to free passage. Any further obstruction of free traffic through the Red Sea undermines the international legal order and could have negative economic consequences for Dutch and European shipowners, industry and consumers. Escalation in the Middle East has major consequences for the maritime security of straits such as the Strait of Hormuz and the Red Sea. In Yemen, the Houthis are fighting the country's government. They also attack Saudi ships. The Houthis say they will leave Western ships alone. Nevertheless, the volatile situation poses an increased threat to shipping. Free passage. HNLMS Evertsen will escort ships and protect them against possible attacks. The mission's task is solely defensive, not to carry out attacks itself. The Netherlands also uses the ship's presence to show that it will not accept obstruction of free passage. Under international agreements, every ship has the right to pass through straits. The situation in the Red Sea remains unpredictable, but the Evertsen is well prepared. The frigate has additional systems on board to defend itself and other ships against various forms of threat. The ship can also build and maintain a picture of threats to the naval formation. Strait of Hormuz. The Evertsen has already been in the region for a month and a half in preparation for a possible international mission in the Strait of Hormuz, and also has an international staff on board. That mission has not yet been activated. If it is, the Netherlands can decide to send the ship there. The European Union is aware of this. Was this information helpful? Yes No",
+      "translation_sha256": "24a7513ee7dc1ab2ac50fea9837c6c7cd9ce705e16258c2170751c952b8dfcce"
+    },
+    "roles": [
+      {
+        "entity": "Netherlands",
+        "entity_code": "NLD",
+        "role": "readiness",
+        "evidence_quote": "The frigate has additional systems on board to defend itself and other ships against various forms of threat.",
+        "rationale": "The Netherlands is deploying a prepared frigate with defensive systems to protect shipping and support maritime security."
+      },
+      {
+        "entity": "Houthis",
+        "entity_code": "OTHER",
+        "role": "projecting_power",
+        "evidence_quote": "They also attack Saudi ships.",
+        "rationale": "The article reports attacks on ships attributed to the Houthis."
+      },
+      {
+        "entity": "Saudi Arabia",
+        "entity_code": "SAU",
+        "role": "under_pressure",
+        "evidence_quote": "They also attack Saudi ships.",
+        "rationale": "Saudi ships are described as targets of Houthi attacks."
+      }
+    ],
+    "viewpoints": [
+      {
+        "speaker": "Dutch government",
+        "summary": "The Netherlands will contribute a defensive frigate deployment to protect cargo ships and uphold freedom of passage amid threats to Red Sea shipping.",
+        "target": "Obstruction of free passage through the Red Sea and its economic consequences",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "Any further obstruction of free traffic through the Red Sea undermines the international legal order and could have negative economic consequences for Dutch and European shipowners, industry and consumers."
+      }
+    ],
+    "topics": [
+      "maritime_security",
+      "military_defence",
+      "diplomacy_alliances",
+      "energy",
+      "economic_financial_security",
+      "armed_conflict"
+    ],
+    "short_rationale": "The Dutch defensive naval deployment protects shipping and maritime energy routes amid reported Houthi attacks and fighting in Yemen. The EU operation is substantive defence cooperation, while obstruction of passage is expressly linked to economic harm. Those passages support maritime_security, military_defence, diplomacy_alliances, energy, economic_financial_security and armed_conflict. General passage rights and the international legal order do not establish a territorial or border claim.",
+    "topic_evidence": {
+      "armed_conflict": "In Yemen, the Houthis are fighting the country's government."
+    },
+    "review_note": "Complete2596character Dutch original, exact official archive title/20Nov12:30UTC instant and complete replacement English read. Saudi Arabia=SAU, not OTHER; actual Saudi ships are named as Houthi targets. Preserve the defensive Aspides mission, mid-December/early-January window, the separate unactivated Hormuz mission and attributed Houthi claim about Western ships. Add the source-explicit armed fighting; remove a sovereignty/borders inference based only on navigation rights. Keep negative sentiment directed at obstruction and its consequences, not the maritime protection the government supports. The unavailable old2539character provider English is not retrospectively certified. Source-bound provisional agent correction, signed decisions protected; no new model input, broad reclassification or human-review flag. Existing global code/name and literal-source-evidence admission remain. A conservative war-affected-only rationale guard and navigation/territory/sentiment guidance address the observed classification failure without claiming semantic perfection.",
+    "source_evidence_fingerprint_after": "203b700f02ad05e172198b09fd9fc8bf3d697b568cbf6cda822645720572c60d"
+  },
+  {
+    "id": "28d7860974a4fe676a22",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T21:59:55.152493+00:00",
+    "source_url": "https://www.admin.ch/de/newnsb/pO3OKwqL2w-5",
+    "reviewed_source_sha256": "522d817f416c49103462435d8991d3934e83ef7a857eb7bc7e02c478a13e6631",
+    "source_text_sha256": "522d817f416c49103462435d8991d3934e83ef7a857eb7bc7e02c478a13e6631",
+    "source_evidence_fingerprint": "eb66b1155f6ccaf358d45d9956903c435a20777f4c654de6e652577b2be84eef",
+    "source_language": "de",
+    "source_text_chars": 3403,
+    "translated_text_chars": 2998,
+    "translation_complete": true,
+    "translation_evidence": {
+      "source_text_sha256": "522d817f416c49103462435d8991d3934e83ef7a857eb7bc7e02c478a13e6631",
+      "english_translation": "On Wednesday, 18 November 2026, the Swiss federal government, led by President Guy Parmelin, received the Emir of Qatar, Sheikh Tamim bin Hamad Al Thani, on the Bundesplatz in Bern. The subsequent official speeches and talks focused particularly on cooperation in economic and scientific matters and at the international level. On the Swiss side, President Guy Parmelin was joined in the official talks by Federal Councillor Ignazio Cassis, Vice President of the Federal Council and head of the Federal Department of Foreign Affairs (FDFA), Federal Councillor Karin Keller-Sutter, head of the Federal Department of Finance (FDF), and Federal Councillor Albert Rösti, head of the Federal Department of the Environment, Transport, Energy and Communications (DETEC). The Emir of Qatar, Sheikh Tamim bin Hamad Al Thani, was accompanied, among others, by Prime Minister and Foreign Minister Sheikh Mohammed bin Abdulrahman bin Jassim Al Thani, Minister of Commerce and Industry Sheikh Faisal bin Thani Al Thani and Finance Minister Ali bin Ahmed Al Kuwari. Both sides discussed how to further expand the very good and varied bilateral relations between Switzerland and Qatar. They focused on potential in infrastructure, finance, logistics, energy and water management, Swiss investments in Qatar, and exchanges between the two countries' educational and scientific institutions. In 2025, the Swiss National Science Foundation (SNSF) and the Qatar Research, Development and Innovation Council (QRDI) signed a corresponding letter of intent. The programme also included an exchange on research and development in artificial intelligence. Another focus of the talks was partnership in mediation and international cooperation. The delegations praised the successful cooperation aimed at resolving conflicts and thereby promoting peace and security. They discussed how to expand cooperation on these matters. Reform of labour migration in Qatar was also discussed. Finally, the security situation in Europe and the Middle East was on the agenda, with the Swiss side expressing solidarity with the Emirate affected by the war with Iran. Agreements on international cooperation and tourism. Two agreements were signed during the state visit: a letter of intent on international cooperation between the Swiss Agency for Development and Cooperation (SDC) and the Qatar Fund for Development, paving the way for additional joint projects, and a letter of intent on tourism cooperation between Switzerland Tourism and Qatar Tourism. Before the state visit, the Joint Finance and Economic Commission met in Bern on Tuesday, 17 November, with the participation of the Swiss President and Qatari Finance Minister Ali bin Ahmed Al Kuwari. The Swiss-Qatari AI Forum also took place in Zurich, attended by researchers and investors. On Thursday, the second day of the state visit, President Parmelin and Emir Al Thani will meet leading business representatives in Bern. Bilateral relations between Switzerland and Qatar.",
+      "translation_sha256": "2735231cf4512a1d8f2958f396435c4cfd65e9cdaa7915a874d92bfa36593ed5"
+    },
+    "roles": [],
+    "viewpoints": [
+      {
+        "speaker": "Swiss side",
+        "summary": "The Swiss side expresses solidarity with war-affected Qatar; the delegations support expanding mediation cooperation to resolve conflicts and promote peace and security.",
+        "target": "Solidarity with war-affected Qatar and cooperation to resolve conflicts",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "The delegations praised the successful cooperation aimed at resolving conflicts and thereby promoting peace and security."
+      }
+    ],
+    "source_extraction_version": "swiss-official-api-v2",
+    "evidence_quote": "the Swiss side expressing solidarity with the Emirate affected by the war with Iran.",
+    "english_summary": "During the Emir’s state visit to Bern, Switzerland and Qatar discussed expanding mediation cooperation to resolve conflicts and promote peace and security. Switzerland expressed solidarity with war-affected Qatar; the two sides signed letters of intent on development cooperation and tourism.",
+    "short_rationale": "The source expressly links mediation cooperation to resolving conflicts and promoting peace and security, and discusses the Iran war and Swiss solidarity with Qatar. Those support armed_conflict and diplomacy_alliances. War-affected status alone does not identify a hostile action targeting Qatar, so no under_pressure role is inferred. AI research exchanges and the Swiss-Qatari forum lack a specific protective security action, so artificial_intelligence remains excluded.",
+    "review_note": "Complete3403character German API article (382character lead plus3021body) and exact Federal Council publisher89 archive identity/native18Nov16:35:59.764UTC read, also matched inside the accessible official HTML. Restore the separately stored lead and complete reviewed English. Saved source count3021 equals the present body excluding its lead, consistent with the older omission, but the retained collection artifact contains neither original body nor old2774character English, so exact historical extraction/provider provenance is unavailable and no publisher revision is inferred. The current collector already retains the separate lead exactly once with existing regressions; no policy/version reset is needed. Remove Qatar’s unsupported victim role rather than just recoding OTHER to QAT: this release says war-affected, without describing an attack, coercion or threat targeting Qatar. Keep solidarity positive and targeted at Qatar/mediation, not approval of war. Preserve18Novvisit,17Novpre-events and Thursday’s planned business talks. Generic AI research/forum participation remains below the security threshold. Source-bound provisional agent correction, signed decisions protected; no new model input, broad reclassification or human-review flag. Existing global code/name and literal-source-evidence admission remain. A conservative war-affected-only rationale guard and navigation/territory/sentiment guidance address the observed classification failure without claiming semantic perfection.",
+    "source_evidence_fingerprint_after": "d308e0035b13950ad3c6dd30a24380f15d0edd52ad0f6cc830d3f2fc4be8934a"
   }
 ]
