@@ -22,6 +22,41 @@ SOURCE = ('The president has appointed the following ambassadors. '
           'Liu Jun was appointed ambassador to Bahrain, replacing Ni Ruchi.')
 
 class CopyContractTests(unittest.TestCase):
+    def test_swiss_cacheless_reader_uses_the_same_complete_archive_body(self):
+        body='Full separately stored lead. Complete substantive body.'
+        item=dict(country_code='CH',url='https://www.admin.ch/de/newnsb/known-id',
+                  title='Exact official title',published_at='2026-11-18T16:35:59+00:00')
+        entry={**item,'text':body}
+        before=copy.deepcopy(item)
+        with patch.object(c,'discover_switzerland',return_value=([entry],'archive')) as lookup,patch.object(c,'fetch') as generic:
+            self.assertEqual(c.article_text(item),body)
+        generic.assert_not_called();lookup.assert_called_once();self.assertEqual(item,before)
+        cached={**item,'text':body,'source_extraction_version':'swiss-official-api-v2',
+                'source_text_sha256':hashlib.sha256(body.encode()).hexdigest()}
+        with patch.object(c,'discover_switzerland') as lookup:
+            self.assertEqual(c.article_text(cached),body)
+        lookup.assert_not_called()
+        for entries in [[],[{**entry,'title':'Different article'}]]:
+            with patch.object(c,'discover_switzerland',return_value=(entries,'archive')):
+                with self.assertRaisesRegex(RuntimeError,'source identity changed'):
+                    c.article_text(item)
+
+    def test_war_affected_rationale_does_not_identify_a_hostile_action_target(self):
+        role=dict(entity='Qatar',entity_code='QAT',role='under_pressure',
+                  rationale='Qatar is explicitly described as affected by the war with Iran.')
+        self.assertTrue(c.role_rationale_conflicts({'roles':[role]}))
+        for reason in ['Qatar is described as targeted by missile attacks.',
+                       'Qatar is explicitly described as affected by the war with Iran and targeted by attacks.',
+                       'Qatar faces threats to its territory.']:
+            self.assertFalse(c.role_rationale_conflicts({'roles':[{**role,'rationale':reason}]}))
+        from test_government_topic_contract import TopicContractTests
+        fixture=TopicContractTests();answer=fixture.classification_answer();answer['evidence_status']='reported'
+        answer['roles']=[{**role,'evidence_quote':'p1'}]
+        with patch.dict(c.os.environ,OPENAI_API_KEY='test'),fixture.call_classifier(answer) as request:
+            with self.assertRaisesRegex(c.TopicCoverageError,'role_rationale_contradicts_assigned_role'):
+                c.ask_openai('The war affects water supplies, and policy addresses AI misuse.')
+        self.assertEqual(request.call_count,1)
+
     def test_bare_judgment_compliance_is_not_a_state_victim_role(self):
         role=dict(entity='Myanmar',entity_code='MMR',role='under_pressure',
                   rationale='Myanmar is portrayed as legally bound by the Court’s judgment and called on to comply.')
