@@ -3,7 +3,7 @@ import re
 
 # These are observed output-corruption shapes, not language or topic filters.
 # A literal occurrence in the supplied source remains quotable.
-_COPY_ARTIFACT = re.compile(r"[,;]\s*\.json\b|[\ufffd\U00010102]|[A-Za-z][’']\d{2,}(?:[.,]\d+)+\b", re.I)
+_COPY_ARTIFACT = re.compile(r"[,;]\s*\.json\b|[\ufffd\U00010102]|[A-Za-z][’']\d{2,}(?:[.,]\d+)+\b|\b(?:and|or|but)[’'][A-Za-z]{2,}\b", re.I)
 
 
 def unsupported_copy_artifacts(source, fields):
@@ -63,7 +63,7 @@ _APPOINTMENT = re.compile(
 _COUNTRIES = re.compile(r'\b(?:appointments?|ambassadors?)\s+to\s+('+_NUMBER+r')\s+countries\b',re.I)
 _PEOPLE = re.compile(r'\b(?:appoints?|appointed|appointing)\s+('+_NUMBER+r')\s+(?:new\s+)?ambassadors?\b',re.I)
 _TRUNCATION = re.compile(
-    r'\[\s*(?:the\s+)?(?:source\s+text\s+ends\s+here|translation\s+(?:is\s+)?truncated|'
+    r'\[\s*(?:the\s+)?(?:(?:(?:supplied|provided)\s+)?source(?:\s+text)?\s+ends\s+here|translation\s+(?:is\s+)?truncated|'
     r'(?:remaining|rest\s+of\s+the)\s+text\s+omitted)\s*[.!]?\s*\]',re.I)
 
 
@@ -148,7 +148,8 @@ def nomination_count_issues(source, fields):
 
 def invented_translation_notice(source, translated):
     """Reject fabricated omission markers without rejecting quoted originals."""
+    original = ' '.join(source.casefold().split())
     for match in _TRUNCATION.finditer(translated or ''):
-        if match[0].casefold() not in source.casefold():
+        if ' '.join(match[0].casefold().split()) not in original:
             return True
     return False

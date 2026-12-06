@@ -20,6 +20,18 @@ SOURCE = ('The president has appointed the following ambassadors. '
           'Liu Jun was appointed ambassador to Bahrain, replacing Ni Ruchi.')
 
 class CopyContractTests(unittest.TestCase):
+    def test_supplied_source_ending_marker_variant_is_held_without_cache_replay(self):
+        source='Complete official source with a real continuation and ending.'
+        marker='[The supplied source ends here.]'
+        self.assertTrue(invented_translation_notice(source,'First part. '+marker+' Continued part.'))
+        self.assertFalse(invented_translation_notice('The author quoted '+marker,'[The supplied\nsource ends here.]'))
+        key=hashlib.sha256((os.getenv('GOVERNMENT_MODEL','gpt-6-luna')+'\ntranslation-v2\n'+source).encode()).hexdigest()
+        cached={key:{'english_translation':'First part. '+marker+' Continued part.', 'short_english_summary':'Summary.'}}
+        with patch.object(c,'ask_openai') as model:
+            with self.assertRaisesRegex(c.ModelOutputError,'cached_translation_contains'):
+                c.translate_document(source,cached)
+        model.assert_not_called();self.assertIn(key,cached)
+
     def test_complete_reappointment_list_keeps_nomination_people_and_position_units_separate(self):
         source = 'Presidential Actions Nominations Sent to the Senate Nominations & Appointments December 3, 2026 NOMINATIONS SENT TO THE SENATE: Nelwyn Inman, of Tennessee, to be a Member of the Board of Directors of the Tennessee Valley Authority for the remainder of the term expiring May 18, 2027. Nelwyn Inman, of Tennessee, to be a Member of the Board of Directors of the Tennessee Valley Authority for a term expiring May 18, 2032. (Reappointment) Timothy Smith, of Mississippi, to be a Member of the Board of Directors of the Tennessee Valley Authority for a term expiring May 18, 2031. Michael Tagert, of Mississippi, to be a Member of the Board of Directors of the Tennessee Valley Authority for a term expiring May 18, 2032. Michael Turner, of Tennessee, to be a Member of the Board of Directors of the Tennessee Valley Authority for a term expiring May 18, 2031.'
         for text in ('Five nominations for four people.',

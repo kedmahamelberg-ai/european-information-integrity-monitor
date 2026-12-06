@@ -3351,6 +3351,38 @@ def is_english_government_source(item):
                 r"https://departmentofinformation\.gov\.mt/press-release/20\d{2}/pr\d{6}en", item.get("url", ""))))
 
 
+def literal_publisher_english(item, source):
+    """Keep the verified primary English text of a bilingual joint statement.
+
+    The German courtesy translation remains in the retained complete original.
+    This is source-bound, never a country-wide language inference.
+    """
+    if item.get('url') == ('https://www.bundesregierung.de/breg-de/aktuelles/pressemitteilungen/'
+                           'pressemitteilungen/e5-nato-eu-ukraine-statement-on-today-s-ukraine-peace-and-security-consultation-2463910'):
+        prefix, separator, courtesy = source.partition(' - Deutsche Höflichkeitsübersetzung - ')
+        if (not separator or not courtesy or hashlib.sha256(source.encode()).hexdigest() !=
+                '76e0d598eca23d70c3dd5222e782e4d6adfe222119abc94d4ba81fe5cf753053'
+                or hashlib.sha256(prefix.encode()).hexdigest() !=
+                '8dcb00c946f39e90df65b6e4ac94d291fb99f67db5b5302588068b8ad36e85a6'):
+            raise ModelOutputError('reviewed_primary_english_source_changed')
+        return prefix
+    return source if is_english_government_source(item) else None
+
+
+def role_rationale_conflicts(labels):
+    """Reject an explicit denial of its own assigned role, not nuanced prose."""
+    for role in labels.get('roles', []):
+        rationale = role.get('rationale', '')
+        if re.search(r'(?:^|[;.!?]\s*)(?:(?:this|the assigned|the selected)\s+)?'
+                     r'role\s+(?:is\s+)?(?:unsupported|not supported)\b', rationale, re.I):
+            return True
+        name = role.get('role', '')
+        if name and re.search(r'\b'+re.escape(name)+r'\s+(?:is\s+)?(?:unsupported|not supported)\b',
+                              rationale, re.I):
+            return True
+    return False
+
+
 def source_contains_quotes(source, labels):
     # Respect wording while allowing whitespace and typographic quote variants.
     punctuation = str.maketrans({"’": "'", "‘": "'", "“": '"', "”": '"'})
@@ -3583,6 +3615,10 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
              "Distinguish national allocations from regional eligibility and separate funds from their components. "
              "Preserve official initiative names and distinguish commitments to dialogue from commitments to action.")
     task += " " + AI_COPY_GUIDANCE + " " + COPY_FACT_GUIDANCE
+    task += (" Preserve each named person's actual office and distinguish a prime minister "
+             "from a president. A media update after a committee meeting is addressed to "
+             "the media, not automatically to that committee. Preserve publication versus "
+             "event dates and whether remarks are scheduled or have been delivered.")
     task += (" Preserve the unit of a count: nominations, distinct people, terms and board "
              "positions are different. One person nominated for an unfinished term and "
              "reappointment is two nominations for one person. Preserve every material "
@@ -3591,6 +3627,13 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
              "deportation of criminal offenders generally. Keep detention and deportation "
              "propositions separate, and retain attribution and proposed versus enacted status.")
     if classification or topic_review or topic_candidates or ai_review:
+        task += (" Attribute a scheduling advisory to its issuing office, not to people "
+                 "merely scheduled to speak; a future speaking slot does not supply their "
+                 "policy position. Sentiment is the speaker's stance toward the named target: "
+                 "approval of contraband-prevention measures is not approval of contraband. "
+                 "Name the actual policy or threat as the target and keep its sentiment "
+                 "consistent. A request to negotiate alone does not portray its recipient "
+                 "as attacked or threatened; do not assign a role its own rationale rejects.")
         task += (" Legal certainty in a cadastral boundary consultation and generic support "
                  "for forest management or risk prevention do not establish other_security "
                  "without a specified hazard, protective measure or essential-system dependency. "
@@ -3669,6 +3712,8 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                     parsed = materialize_classification_quotes(parsed, passages)
                     if not role_country_codes_match(parsed):
                         raise TopicCoverageError('role_country_code_mismatch')
+                    if role_rationale_conflicts(parsed):
+                        raise TopicCoverageError('role_rationale_contradicts_assigned_role')
                     parsed["topic_evidence"] = parsed.pop("topic_checks")
                     parsed["topic_contract_version"] = TOPIC_CONTRACT_VERSION
                 for key in ("short_english_summary", "ticker_message", "short_rationale"):
@@ -4128,6 +4173,7 @@ def main():
             item.pop("classification_error",None)
             if not text: item["classification_status"]="no_text"; existing[item["id"]]=item; continue
             try:
+                publisher_english = literal_publisher_english(item, text)
                 def save_translation_progress():
                     existing[item["id"]]=item
                     save_government_checkpoint(state,existing.values(),source_cursors,calibration_complete)
@@ -4139,8 +4185,8 @@ def main():
                     print(f"Used source-bound summary for {item['country_code']} {item['id']}",flush=True)
                 else:
                     item["english_translation"],item["english_summary"]=translate_document(text,item.setdefault("translation_checkpoint",{}),save_translation_progress)
-                if is_english_government_source(item):
-                    item["english_translation"] = text
+                if publisher_english is not None:
+                    item["english_translation"] = publisher_english
                 if summary_reports_source_access(item['english_summary']):
                     item.pop('english_summary',None)
                     raise ModelOutputError('summary_source_access_diagnostic')

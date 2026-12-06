@@ -12,7 +12,8 @@ import urllib.request
 import urllib.error
 
 from collect_government_news import (ClassText, HYBRID, article_text, ask_openai,
-                                     canada_release_date, fetch, is_english_government_source, source_contains_quotes)
+                                     canada_release_date, fetch, literal_publisher_english,
+                                     role_rationale_conflicts, source_contains_quotes)
 from government_reviews import source_evidence_fingerprint
 from government_copy_contract import COPY_FACT_GUIDANCE, copy_fact_issues
 from government_topic_contract import (TOPIC_GUIDANCE, TOPIC_CONTRACT_VERSION,
@@ -325,15 +326,19 @@ def audit_one(item):
                            " characters; source may have changed or extraction was incomplete"})
     # English originals can be checked literally. Translated evidence needs a
     # bilingual comparison, so it remains part of the independent audit.
-    if is_english_government_source(item):
+    literal_source = literal_publisher_english(source_item, source)
+    if literal_source is not None:
         for field, records in (("evidence_quote", [item]), ("roles", item.get("roles") or []),
                                ("viewpoints", item.get("viewpoints") or [])):
             for index, record in enumerate(records):
                 quote = record.get("evidence_quote", "")
-                if quote and not source_contains_quotes(source, {"evidence_quote": quote}):
+                if quote and not source_contains_quotes(literal_source, {"evidence_quote": quote}):
                     name = field if field == "evidence_quote" else f"{field}[{index}].evidence_quote"
                     issues.append({"field": field, "kind": "editorial", "evidence": quote,
                                    "explanation": name + " is not a continuous quotation in the retrieved original."})
+    if role_rationale_conflicts(item):
+        issues.append({"field":"roles", "kind":"label", "evidence":json.dumps(item.get('roles'),ensure_ascii=False),
+                       "explanation":"An assigned role is explicitly rejected by its own saved rationale."})
     try:
         evaluated = audit_model(source, item, official_title=official_title,
                                 official_date=official_date, source_metadata=source_metadata)

@@ -7146,5 +7146,218 @@
     "source_evidence_fingerprint": "b0ce7daf4dd0785026e02f5d2afa702f95260281f77a15d76d29ada21b6e494c",
     "english_summary": "The President marked National Impaired Driving Prevention Month, cited nearly 12,000 annual alcohol-impaired-driving deaths, backed enforcement campaigns, and pledged to deport criminal noncitizens unlawfully in the United States who harm innocent Americans.",
     "review_note": "Complete English source distinguishes detention under Sarah’s Law from the attributed deportation pledge covering criminal illegal aliens who harm innocent Americans. Preserve that immigration category and harm condition; existing ticker and labels retained."
+  },
+  {
+    "id": "9535841cb19c6f45b96d",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T06:30:20.491732+00:00",
+    "source_url": "https://www.canada.ca/en/correctional-service/news/2026/12/seizure-of-contraband-and-unauthorized-items-at-beaver-creek-institution.html",
+    "reviewed_source_sha256": "07d6a09775ffc1785a7523086aeb8210d426aa1d30d70440ee2c0b2d9f5ee087",
+    "source_text_sha256": "07d6a09775ffc1785a7523086aeb8210d426aa1d30d70440ee2c0b2d9f5ee087",
+    "source_evidence_fingerprint": "55e120339362452ee6c3b332942e85d0c13c2ffe0ddc9aa35f5db1ac6f28d3a9",
+    "viewpoints": [
+      {
+        "speaker": "Correctional Service Canada",
+        "summary": "CSC says it uses heightened measures and security tools to prevent contraband from entering its institutions and help keep visitors, inmates, and staff safe.",
+        "target": "CSC contraband-prevention and institutional-safety measures",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "CSC has heightened measures to prevent contraband from entering its institutions in order to help ensure a safe and secure environment for everyone."
+      }
+    ],
+    "review_note": "Keep the source-supported positive stance toward prevention and institutional safety, naming those measures as its target rather than naming contraband as the positively evaluated target. Exact full English hash matches saved source; other fields retained."
+  },
+  {
+    "id": "0b9da89810892b5dc885",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T06:30:20.492106+00:00",
+    "source_url": "https://www.canada.ca/en/crown-indigenous-relations-northern-affairs/news/2026/12/canada-and-inuit-tapiriit-kanatami-to-provide-opening-remarks-at-the-meeting-of-the-inuit-crown-partnership-committee.html",
+    "reviewed_source_sha256": "22210e668a3eb78d71239dd89f008ce8c85da5c143471134dccda84dac4c6089",
+    "source_text_sha256": "22210e668a3eb78d71239dd89f008ce8c85da5c143471134dccda84dac4c6089",
+    "source_evidence_fingerprint": "8cdc8a8fd6f53d75e1dd3871060a64c4a2c59f6b429bb251975d73e6def13ea4",
+    "viewpoints": [
+      {
+        "speaker": "Crown-Indigenous Relations and Northern Affairs Canada",
+        "summary": "The Inuit Tapiriit Kanatami president and Minister of Crown-Indigenous Relations will provide opening remarks at an Inuit-Crown Partnership Committee meeting.",
+        "target": "Meeting of the Inuit-Crown Partnership Committee",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "will provide opening remarks at the meeting of the Inuit-Crown Partnership Committee"
+      }
+    ],
+    "review_note": "The issuing department announces a future speaking slot; the two scheduled co-chairs have no attributed policy statement in this advisory. Preserve neutral scheduling position, future tense, Dec2 publication and Dec3 event date."
+  },
+  {
+    "id": "663c39da2e5539f2f416",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T06:30:20.492118+00:00",
+    "source_url": "https://www.canada.ca/en/intergovernmental-affairs/news/2026/12/minister-leblanc-to-update-on-progress-to-remove-internal-trade-barriers.html",
+    "reviewed_source_sha256": "42ce13d07c86887c02ee794a1a38c36e1e90f05ade7f04985fc740a37a4f7f01",
+    "source_text_sha256": "42ce13d07c86887c02ee794a1a38c36e1e90f05ade7f04985fc740a37a4f7f01",
+    "source_evidence_fingerprint": "03b542467c3d3486510f2329fc65009897e52b9aa83d70e58a7c0c6551973f83",
+    "ticker_message": "LeBlanc will brief media on internal trade barriers after the Committee on Internal Trade meeting.",
+    "english_summary": "On December 4, 2026, Minister Dominic LeBlanc is scheduled to update the media on progress to remove internal trade barriers after a Committee on Internal Trade meeting.",
+    "short_rationale": "The advisory schedules a media update after the Committee on Internal Trade meeting. It announces routine internal-trade discussions without a concrete security risk, protective measure or essential-system dependency.",
+    "review_note": "Correct the audience to media, not the Committee. Preserve future status and publication/event dates. Remove the unnecessary defensive final summary sentence; existing not-related decision and empty topics retained."
+  },
+  {
+    "id": "52e18079ee10b888754d",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T06:30:20.492129+00:00",
+    "source_url": "https://nk.gov.az/az/xeberler/matbuat-xidmatinin-malumati/bas-nazir-eli-esedov-tehranda-iraqin-prezidenti-il-3590",
+    "reviewed_source_sha256": "da94987aa0889138db85c7f9e2d29e8ff04f6908a0494c0eac96c56ed9d75959",
+    "source_text_sha256": "da94987aa0889138db85c7f9e2d29e8ff04f6908a0494c0eac96c56ed9d75959",
+    "source_evidence_fingerprint": "b4c771ca6db2c3ac70589eb9cfac6707d3cfc013c722f7d305b4a80e8ee05d07",
+    "ticker_message": "Azerbaijani Prime Minister Ali Asadov met Iraqi President Nizar Amidi to discuss expanding bilateral cooperation.",
+    "review_note": "Complete Azerbaijani original explicitly distinguishes Azerbaijan’s Prime Minister from Iraq’s President. The prior summary/title already identified both offices correctly; repair only the ticker. Historical English seed unavailable; no extraction cause claimed."
+  },
+  {
+    "id": "7145c685eb003f6bcc95",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T06:30:20.492150+00:00",
+    "source_url": "https://www.gov.uk/government/news/e5natoeuukraine-statement-on-todays-ukraine-peace-and-security-consultation",
+    "reviewed_source_sha256": "5cd574779e39729e68cc39bee2545d1d23b7c1ca6f763c4e269878b4b0fd2011",
+    "source_text_sha256": "5cd574779e39729e68cc39bee2545d1d23b7c1ca6f763c4e269878b4b0fd2011",
+    "source_evidence_fingerprint": "53fa007758d48ec0af44387e8649032cda6c483740d4af1b0c2697e515cf2311",
+    "evidence_quote": "We reviewed progress across the diplomatic, military, and economic lines of effort including on post-war security guarantees, which are essential to a comprehensive settlement of the war and will keep Ukraine secure, sovereign, and prosperous.",
+    "roles": [
+      {
+        "entity": "Ukraine",
+        "entity_code": "UKR",
+        "role": "under_pressure",
+        "evidence_quote": "We reviewed progress across the diplomatic, military, and economic lines of effort including on post-war security guarantees, which are essential to a comprehensive settlement of the war and will keep Ukraine secure, sovereign, and prosperous.",
+        "rationale": "Ukraine is described as needing post-war security guarantees to remain secure and sovereign amid the war."
+      }
+    ],
+    "viewpoints": [
+      {
+        "speaker": "The participating national security advisers and representatives of the EU and NATO, as summarized by the joint statement",
+        "summary": "They say post-war security guarantees are essential to a comprehensive settlement and that talks should begin promptly with a structured agenda.",
+        "target": "Post-war security guarantees and structured peace negotiations for Ukraine",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "We reviewed progress across the diplomatic, military, and economic lines of effort including on post-war security guarantees, which are essential to a comprehensive settlement of the war and will keep Ukraine secure, sovereign, and prosperous."
+      },
+      {
+        "speaker": "The participating national security advisers and representatives of the EU and NATO, as summarized by the joint statement",
+        "summary": "They call on Russia to agree on a date and engage meaningfully in negotiations without delay.",
+        "target": "Russia",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "We call on Russia to agree on a date and to engage meaningfully in negotiations without further delay."
+      }
+    ],
+    "ticker_message": "European, Ukrainian and U.S. representatives back peace negotiations with Russia and post-war security guarantees for Ukraine.",
+    "source_language": "en",
+    "translated_text_chars": 1289,
+    "translation_complete": true,
+    "review_note": "Replace reconstructed English evidence with literal publisher wording, retain the four supported topics and faithful summary, retarget approval to the security arrangements, and remove malformed conjunction/apostrophe copy. Old full seed unavailable; existing UK language/source-ID guards already address future quotation generation.",
+    "source_evidence_fingerprint_after": "37d64c8d47a390f34ed220dd6ee94e53c50e2d155309b9a16aae16436f9c7fd1",
+    "translation_evidence": {
+      "source_text_sha256": "5cd574779e39729e68cc39bee2545d1d23b7c1ca6f763c4e269878b4b0fd2011",
+      "english_translation": "National Security Advisors from France, Germany, Italy, Poland, and the United Kingdom, Ukrainian negotiators and senior representatives of the European Union and NATO, took part in talks with Special Envoy Steve Witkoff, Jared Kushner, and General Alexus Grynkewich, Commander of U.S. European Command, representing the United States. We reviewed progress across the diplomatic, military, and economic lines of effort including on post-war security guarantees, which are essential to a comprehensive settlement of the war and will keep Ukraine secure, sovereign, and prosperous. We are fully aligned and fully prepared for peace talks with Russia to end the war in Ukraine. Talks should commence as soon as possible at the level of envoys from Ukraine and Russia as well as from the United States and Europe. Talks should cover all relevant questions in the framework of a structured, substantive agenda. Our teamwork has a shared objective: peace in Ukraine, security for the Euro-atlantic area. We appreciate the hard work by President Trump and his team to reach a just and lasting peace in Ukraine. We call on Russia to agree on a date and to engage meaningfully in negotiations without further delay. We are firmly committed to the enduring strength of the Euro-Atlantic partnership.",
+      "translation_sha256": "5cd574779e39729e68cc39bee2545d1d23b7c1ca6f763c4e269878b4b0fd2011"
+    }
+  },
+  {
+    "id": "cf632c2a8eaa38b20073",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T06:30:20.492168+00:00",
+    "source_url": "https://www.primeminister.am/en/press-release/item/2026/12/03/Cabinet-meeting/",
+    "reviewed_source_sha256": "8de0a2520604d3f888edb9c2d582b66cf653f49441942c8d0fc9defff4b2e85a",
+    "source_text_sha256": "8de0a2520604d3f888edb9c2d582b66cf653f49441942c8d0fc9defff4b2e85a",
+    "source_evidence_fingerprint": "279506411e5f473b11f635e879e8e4cbccbff56fef9a579524486471110a51fd",
+    "evidence_quote": "The Government approved bills on making amendments and additions to the Civil Procedure Code of the Republic of Armenia and to the Law on Management of State Property.",
+    "viewpoints": [
+      {
+        "speaker": "Deputy Minister of Justice Tigran Dadunts",
+        "summary": "The amendments are intended to protect state and community property interests in judicial proceedings.",
+        "target": "State and community property interests",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "As Deputy Minister of Justice Tigran Dadunts noted, the purpose of these changes is to ensure more effective protection of the property interests of the state and communities during judicial proceedings."
+      }
+    ],
+    "source_language": "en",
+    "translated_text_chars": 4149,
+    "translation_complete": true,
+    "review_note": "Use continuous literal English passages for the approval and attributed purpose. Preserve the supported institutional-protection topic and distinguish approval of bills from enacted law. Complete English source length matches retained extraction; exact old seed unavailable.",
+    "source_evidence_fingerprint_after": "e35795b9477241d93cf23b57b50cb9faa9a4934770573bd04823c63fee04cdaf",
+    "translation_evidence": {
+      "source_text_sha256": "8de0a2520604d3f888edb9c2d582b66cf653f49441942c8d0fc9defff4b2e85a",
+      "english_translation": "A regular Cabinet meeting took place today, chaired by Prime Minister Nikol Pashinyan. The Government approved the annual program for the measure titled \"Coordination and Management of Support Programs for Small and Medium-Sized Enterprises.\" As noted by Minister of Economy Gevorg Papoyan, this is a pilot program: \"We are proposing a support program for aspiring entrepreneurs that includes pre-incubation, business education, and financial assistance based on a competitive selection of business projects.\" According to the Minister, the program aims to provide practical business education, lasting at least 30 hours, to at least 100 participants; facilitate the development and evaluation of at least 50 business plans; and provide funding to at least 30 beneficiaries. Each beneficiary will receive a state grant of up to 2.5 million AMD, matched by at least an equivalent amount of funding from the operator, totaling a minimum of 5 million AMD (or more). \"Financial support will be provided to start-up business entities that meet SME criteria. It is projected that at least 80 percent of the beneficiaries who receive funding will operate in the regions, and at least half of the participants in the pre-incubation and business education components will be women,\" the Minister of Economy stated, adding that in 2027, 100 million drams have been allocated for the implementation of the program: 15 million drams for pre-incubation and business education, 75 million drams for financial support, and 10 million drams for organizing a public-private conference. Addressing the decision, Nikol Pashinyan noted that such programs hold ideological and conceptual significance. The Prime Minister noted that the ruling team’s political commitment is to ensure the well-being of the citizens of the Republic of Armenia, and that citizens can achieve such well-being through education and employment. The Government approved bills on making amendments and additions to the Civil Procedure Code of the Republic of Armenia and to the Law on Management of State Property. As Deputy Minister of Justice Tigran Dadunts noted, the purpose of these changes is to ensure more effective protection of the property interests of the state and communities during judicial proceedings. The Deputy Minister reported that the Civil Procedure Code now includes a new measure for securing a claim: the possibility of placing property—including shares, equity stakes, and other ownership interests—under temporary state administration. Addressing the bills, Nikol Pashinyan emphasized: \"We are taking consistent steps to ensure the institutional establishment of the system for the confiscation of illicit assets. This is another significant step, one that is also informed by practical realities. In many instances, we observe risks where individuals, lacking confidence in their own defense tactics and strategies, and foreseeing the likely outcome of the proceedings, take actions during the process specifically aimed at devaluing the property. Ultimately, nothing of value remains; such a risk exists, and it is our task to manage it.\" The Government reallocated 905 million 219 thousand drams within the state budget to facilitate the implementation of several capital projects. As noted by Zhanna Andreasyan, Minister of Education, Science, Culture and Sport, a surplus of over 217 million drams, resulting from this reallocation, will be directed to the Government’s reserve fund. \"We will ensure the execution of construction works for a number of educational, sports, and cultural institutions, as well as the necessary design work and the provision of equipment and furnishings,\" the Minister stated. Zhanna Andreasyan noted that planned expenses in education system amount to 300.5 million drams, specifically for ongoing projects. In the cultural sector, 578.9 million drams have been earmarked, primarily for the restoration of historical and cultural monuments, as well as for initiatives to equip theaters. Planned expenditures for sports amount to 25.8 million drams. Nikol Pashinyan listed the programs for which funding is planned to be allocated.",
+      "translation_sha256": "8de0a2520604d3f888edb9c2d582b66cf653f49441942c8d0fc9defff4b2e85a"
+    }
+  },
+  {
+    "id": "da15a89265ec2c2699b2",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T06:30:20.492195+00:00",
+    "source_url": "https://www.bundesregierung.de/breg-de/aktuelles/pressemitteilungen/pressemitteilungen/e5-nato-eu-ukraine-statement-on-today-s-ukraine-peace-and-security-consultation-2463910",
+    "reviewed_source_sha256": "76e0d598eca23d70c3dd5222e782e4d6adfe222119abc94d4ba81fe5cf753053",
+    "source_text_sha256": "76e0d598eca23d70c3dd5222e782e4d6adfe222119abc94d4ba81fe5cf753053",
+    "source_evidence_fingerprint": "59fd940072c337bf81307b9e199353b98075c355ae778eabffde7b1927dc21a2",
+    "roles": [
+      {
+        "entity": "Ukraine",
+        "entity_code": "UKR",
+        "role": "under_pressure",
+        "evidence_quote": "We reviewed progress across the diplomatic, military, and economic lines of effort including on post-war security guarantees, which are essential to a comprehensive settlement of the war and will keep Ukraine secure, sovereign, and prosperous.",
+        "rationale": "Ukraine is portrayed as requiring post-war security guarantees to remain secure and sovereign after the war."
+      }
+    ],
+    "viewpoints": [
+      {
+        "speaker": "Joint participants in the meeting",
+        "summary": "They support negotiations to end the war and post-war security guarantees to preserve Ukraine’s security and sovereignty.",
+        "target": "Peace negotiations and post-war security guarantees for Ukraine",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "We reviewed progress across the diplomatic, military, and economic lines of effort including on post-war security guarantees, which are essential to a comprehensive settlement of the war and will keep Ukraine secure, sovereign, and prosperous."
+      }
+    ],
+    "translated_text_chars": 1378,
+    "translation_complete": true,
+    "review_note": "Remove only the Russia role explicitly rejected by its own rationale; a request to negotiate does not portray Russia as attacked or threatened. Keep the literal main quote and existing topics/summary. Replace role/viewpoint paraphrases with the primary English original and name the positively evaluated arrangements as target. Full native body retains the explicitly labelled German courtesy translation. New reader/validator handling is hash-bound to this exact verified bilingual release, not to all German sources; historical old seed cause unproved.",
+    "source_evidence_fingerprint_after": "59fd940072c337bf81307b9e199353b98075c355ae778eabffde7b1927dc21a2",
+    "translation_evidence": {
+      "source_text_sha256": "76e0d598eca23d70c3dd5222e782e4d6adfe222119abc94d4ba81fe5cf753053",
+      "english_translation": "Today, we joined a virtual meeting as part of ongoing efforts to end the war in Ukraine. National Security Advisors from France, Germany, Italy, Poland, and the United Kingdom, Ukrainian negotiators and senior representatives of the European Union and NATO, took part in talks with Special Envoy Steve Witkoff, Jared Kushner, and General Alexus Grynkewich, Commander of U.S. European Command, representing the United States. We reviewed progress across the diplomatic, military, and economic lines of effort including on post-war security guarantees, which are essential to a comprehensive settlement of the war and will keep Ukraine secure, sovereign, and prosperous. We are fully aligned and fully prepared for peace talks with Russia to end the war in Ukraine. Talks should commence as soon as possible at the level of envoys from Ukraine and Russia as well as from the United States and Europe. Talks should cover all relevant questions in the framework of a structured, substantive agenda. Our teamwork has a shared objective: peace in Ukraine, security for the Euro-Atlantic area. We appreciate the hard work by President Trump and his team to reach a just and lasting peace in Ukraine. We call on Russia to agree on a date and to engage meaningfully in negotiations without further delay. We are firmly committed to the enduring strength of the Euro-Atlantic partnership.",
+      "translation_sha256": "8dcb00c946f39e90df65b6e4ac94d291fb99f67db5b5302588068b8ad36e85a6"
+    }
+  },
+  {
+    "id": "73f56a7e583366c2b117",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T06:40:55.455538+00:00",
+    "source_url": "https://kryeministri.rks-gov.net/news/kryeministri-kurti-le-te-jete-viti-2027-vit-kur-vullnetarizmi-njihet-praktikohet-dhe-vleresohet-kudo-ne-kosove/",
+    "reviewed_source_sha256": "3035eaa6550ed39eed0a29cc6ad9f524ce46c90f0459a9b348d7e7fdd313162f",
+    "source_text_sha256": "3035eaa6550ed39eed0a29cc6ad9f524ce46c90f0459a9b348d7e7fdd313162f",
+    "source_evidence_fingerprint": "21d6c5dc7bc51edb56cf7b60a30e3b73f5a36655c5e3ee2cf06046f932841cc0",
+    "resolves_classification_error": "http_400_invalid_prompt",
+    "source_text_chars": 3868,
+    "translated_text_chars": 4008,
+    "translation_complete": true,
+    "source_language": "sq",
+    "relevance": "not_related",
+    "topics": [],
+    "roles": [],
+    "evidence_status": "reported",
+    "evidence_quote": "For this reason, the Government of the Republic of Kosovo declared 2027 the Year of Volunteering at its meeting the previous day.",
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Prime Minister Albin Kurti",
+        "summary": "Kurti supports recognizing volunteer engagement, including certification as work experience through the KoVo platform.",
+        "target": "Recognition of volunteer engagement as work experience",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "This is our duty, and the KoVo Platform, where volunteer work is registered and certified as work experience, is a step in that direction."
+      }
+    ],
+    "english_summary": "At an International Volunteer Day event, Albin Kurti said Kosovo had declared 2027 the Year of Volunteering the previous day. He described KoVo work experience certification and said Minister Gashani would sign a commitments charter.",
+    "ticker_message": "Kurti promotes KoVo work experience certification and a planned Charter of Commitments for Volunteering 2027.",
+    "short_rationale": "The release describes civic volunteering, work experience certification and a commitments charter. General community-strength language and institutional participation establish no specific security threat, safeguard, essential-system dependency or territorial proposition.",
+    "translation_evidence": {
+      "source_text_sha256": "3035eaa6550ed39eed0a29cc6ad9f524ce46c90f0459a9b348d7e7fdd313162f",
+      "english_translation": "Pristina, 5 December 2026\n\nThe Prime Minister of the Republic of Kosovo, Albin Kurti, took part in an event organized on the occasion of International Volunteer Day by the Ministry of Sport and Youth in cooperation with UNICEF in Kosovo, under the motto “Every contribution matters.”\n\nIn his opening remarks, Prime Minister Kurti said that at the previous day’s meeting of the Government of the Republic of Kosovo, a decision had been made to declare 2027 the Year of Volunteering, or a year of special commitment. Valuing volunteering as one of the highest forms of citizenship, the Prime Minister said that volunteer engagement deserves recognition, and that in the Republic of Kosovo it will be registered and certified as work experience through the KoVo Platform.\n\n“This year we begin with a concrete step. Today, Minister Gashani will sign the Charter of Commitments for Volunteering 2027, which turns your recommendations into our institutional commitment. Thank you to Minister Gashani and the team of the Ministry of Sport and Youth for this initiative. Thank you to UNICEF for the partnership. Thank you to the civil society organizations that work every day in communities, often with few resources and a great deal of goodwill,” he said.\n\nPrime Minister Kurti wished that 2027 would be a year in which volunteering is recognized, practiced and valued everywhere in Kosovo.\n\nThe full speech of Prime Minister Kurti:\n\nHonourable Minister of Youth and Sport, Mr Blerim Gashani,\nHonourable United Nations Development Coordinator, Mr Stephen O’Malley,\nHonourable Mr Benjamin Fisher, Deputy Head of the UNICEF Office in Kosovo,\nHonourable representatives of institutions and civil society,\nDear volunteers, citizens, young men and women,\n\nGood morning and welcome to the Government of the Republic of Kosovo,\n\nToday we have gathered together to thank volunteers, those who do not wait for thanks. A volunteer is someone who does what nobody compels them to do, but who sees that it needs to be done. Without pay, without obligation, without applause. That is why volunteering is one of the highest forms of citizenship: a person does not expect the state to solve everything for them, but feels that they too are part of the state.\n\nThe Republic is sustained not only by institutions. It is sustained by citizens who care for one another. And a society is strong when everyone knows that the other person is not a stranger.\n\nVolunteering has no age, profession or place. Volunteers are students who help their friends, teachers after hours, doctors who go out into the field, older people who pass on their experience to others, and the neighbour who keeps the neighbourhood clean. At school and in social centres, in sports teams, in environmental actions—wherever a helping hand is needed, there is a volunteer.\n\nBut the citizen’s goodwill is not enough if the state stands aside. The person who gives should receive recognition. The person who offers should have doors opened to them. This is our duty, and the KoVo Platform, where volunteer work is registered and certified as work experience, is a step in that direction. Volunteers do not do it for a certificate, but the state must not leave them unrecognized.\n\nFor this reason, the Government of the Republic of Kosovo declared 2027 the Year of Volunteering at its meeting the previous day. A year, then, of special commitment from all of us, each and every one.\n\nThis year we begin with a concrete step. Today, Minister Gashani will sign the Charter of Commitments for Volunteering 2027, which turns your recommendations into our institutional commitment. Thank you to Minister Gashani and the team of the Ministry of Sport and Youth for this initiative. Thank you to UNICEF for the partnership. Thank you to the civil society organizations that work every day in communities, often with few resources and a great deal of goodwill.\n\nMay 2027 be a year in which volunteering is recognized, practiced and valued everywhere in Kosovo.\n\nThank you!",
+      "translation_sha256": "dba07eed45d8b35fe5eaf763b3580cebd0cb327d66ac7f2f80150f4aba0a4987"
+    },
+    "review_note": "The complete 3868-character Albanian original and retained 4008-character faithful English input were read in full. Retained input hash exactly matches the topic_review HTTP400 invalid_prompt policy-denial diagnostics. The provider trigger is unexplained: do not infer a size/extraction remedy or retry unchanged input. This source-reviewed agent classification resolves the saved hold without a provider call; it does not claim that provider policy behavior is fixed. Prior denial provenance remains in the retained artifact and dated review receipt.",
+    "source_evidence_fingerprint_after": "bd9183360b7b25f4e106a92c1d94b6346a58a7e402b212a9e0b159f41262d16a",
+    "confidence": 0.95
   }
 ]
