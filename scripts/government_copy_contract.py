@@ -1,6 +1,19 @@
 """Source-bound copy checks; words and numbers never assign topic labels."""
 import re
 
+# These are observed output-corruption shapes, not language or topic filters.
+# A literal occurrence in the supplied source remains quotable.
+_COPY_ARTIFACT = re.compile(r"[,;]\s*\.json\b|[\ufffd\U00010102]|[A-Za-z][’']\d{2,}(?:[.,]\d+)+\b", re.I)
+
+
+def unsupported_copy_artifacts(source, fields):
+    """Hold garbled generated prose without rewriting or retrying it."""
+    original = (source or '').casefold()
+    return [{'field': field, 'artifact': match[0]}
+            for field, value in fields.items() if isinstance(value, str)
+            for match in _COPY_ARTIFACT.finditer(value)
+            if match[0].casefold() not in original]
+
 SOURCE_EVIDENCE_GUIDANCE = (
     "An evidence_quote is a continuous literal passage, not a paraphrase or reconstructed "
     "sentence. Keep its words and their order; only whitespace and typographic quotation "
