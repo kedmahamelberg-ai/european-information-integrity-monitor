@@ -19,13 +19,15 @@ permissions:
   actions: read
   pages: write
   id-token: write
-concurrency:
-  group: pages
-  cancel-in-progress: false
 jobs:
   publish:
     # A reviewed saved-artifact recovery owns publication for that commit.
     if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') && !(github.event_name == 'push' && contains(github.event.head_commit.message, '[saved-pages-recovery]'))
+    # A failed upstream run must skip before it can replace a pending Pages
+    # publisher. Keep this lock on the eligible job, not on the workflow.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     environment:
       name: github-pages
