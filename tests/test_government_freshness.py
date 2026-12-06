@@ -56,6 +56,11 @@ class FreshnessTests(unittest.TestCase):
         self.assertEqual(chosen["sources"], edge["sources"])
         self.assertEqual(chosen["review"]["ai_announcement_archive_remaining"], 0)
         self.assertEqual(chosen["review"]["ai_announcement_unverified"], 0)
+        checkpoint["checkpoint_run_id"] = "47712387993"
+        edge["review"]["checkpoint_run_id"] = "47709525350"
+        self.assertEqual(choose_public_government_snapshot(checkpoint, edge)["items"], checkpoint["items"])
+        edge["review"]["checkpoint_run_id"] = "47714014554"
+        self.assertIs(choose_public_government_snapshot(checkpoint, edge), edge)
 
 
 if __name__ == "__main__":
