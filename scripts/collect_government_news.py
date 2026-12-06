@@ -3030,7 +3030,7 @@ def article_text(item):
         markup=re.sub(r'<p class="teaser hidden">.*?</p>',"",body.decode("utf-8","replace"),flags=re.S)
         parser=ClassText("news-release-container");parser.feed(markup)
         article=re.sub(r"\s+"," "," ".join(parser.parts)).strip()
-        article=article.split(" Contacts ",1)[0]
+        article=re.split(r"\s+(?:Contacts|Personnes-ressources)\s+",article,maxsplit=1)[0]
         if len(article)<80: raise RuntimeError("Canada release has no usable full article body")
         return article
     if item["country_code"]=="CN":
@@ -3386,6 +3386,16 @@ def role_rationale_conflicts(labels):
                      r'role\s+(?:is\s+)?(?:unsupported|not supported)\b', rationale, re.I):
             return True
         name = role.get('role', '')
+        entity = str(role.get('entity') or '').strip()
+        # Hold a single active-threat proposition mislabeled as its victim.
+        # Do not infer a new role or reject nuanced explanations of dual roles.
+        if (name == 'under_pressure' and entity
+                and re.fullmatch(re.escape(entity) +
+                    r'\s+is\s+(?:explicitly\s+)?portrayed\s+as\s+'
+                    r'(?:threatening|attacking|coercing)\s+[^.;\n]+[.!]?', rationale, re.I)
+                and not re.search(r'\b(?:while|but|although|despite|however|sanctions?|'
+                                  r'attacked|facing|threatened|targeted|under pressure)\b', rationale, re.I)):
+            return True
         if name and re.search(r'\b'+re.escape(name)+r'\s+(?:is\s+)?(?:unsupported|not supported)\b',
                               rationale, re.I):
             return True
@@ -3484,6 +3494,13 @@ def verified_hornet_name(source, copy):
 
 
 def topic_repair_feedback(error):
+    if str(error) == 'role_rationale_contradicts_assigned_role':
+        return ('\nThe role evidence or rationale contradicts the selected role. '
+                'under_pressure describes the attacked, coerced or threatened actor; '
+                'a single proposition portraying that actor as threatening or attacking '
+                'does not support its victim role. Check the named actor and full source. '
+                'Do not transfer attacks on U.S. agencies to the home governments of '
+                'accused foreign nationals. Omit an unsupported role instead of guessing.')
     if str(error) == 'role_country_code_mismatch':
         return ('\nThe named role actor and its country code disagree. Use the named actor’s '
                 'own allowed ISO3 code: Iran is IRN and Ireland is IRL; Rwanda is RWA, '
@@ -3671,7 +3688,11 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                  "countries under pressure. Willingness or readiness to cooperate is not preparedness "
                  "without an actual preparation, protection-capacity or resilience action. "
                  "A hostile characterization by one speaker is not evidence spoken by the criticized "
-                 "person. Keep reported allegations attributed to the actual reporting speaker.")
+                 "person. Keep reported allegations attributed to the actual reporting speaker. "
+                 "The nationality of charged hackers or sanctioned people alone does not establish "
+                 "a role for their home government. A report that foreign nationals targeted U.S. "
+                 "agencies portrays those agencies as targets; it does not portray the accused "
+                 "persons' home countries as the victims.")
         task += (" Legal certainty in a cadastral boundary consultation and generic support "
                  "for forest management or risk prevention do not establish other_security "
                  "without a specified hazard, protective measure or essential-system dependency. "
