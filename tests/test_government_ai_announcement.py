@@ -1,0 +1,68 @@
+"""Independent AI-news labels do not change the security taxonomy."""
+import sys
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+import collect_government_news as collector
+
+
+class AIAnnouncementTests(unittest.TestCase):
+    def test_substantive_civilian_ai_is_included_with_literal_evidence(self):
+        source = 'The government launched an AI strategy for public services.'
+        answer = {'substantive': True, 'evidence_quote': source,
+                  'headline': 'Government launches AI strategy',
+                  'summary': source}
+        with patch.object(collector, 'ask_openai', return_value=answer) as model:
+            result = collector.review_ai_announcement(source)
+        self.assertEqual(result['status'], 'included')
+        self.assertEqual(result['evidence_quote'], source)
+        model.assert_called_once_with(source, False, ai_announcement=True)
+
+    def test_incidental_reference_is_excluded(self):
+        source = 'The minister mentioned AI among several industries.'
+        with patch.object(collector, 'ask_openai', return_value={
+                'substantive': False, 'evidence_quote': '', 'headline': '', 'summary': ''}):
+            self.assertEqual(collector.review_ai_announcement(source)['status'], 'excluded')
+
+    def test_unsupported_claim_is_not_published(self):
+        source = 'The government discussed AI education.'
+        with patch.object(collector, 'ask_openai', return_value={
+                'substantive': True, 'evidence_quote': 'It enacted a binding AI law.',
+                'headline': 'Government enacted an AI law',
+                'summary': 'The government enacted an AI law.'}):
+            with self.assertRaises(collector.ModelOutputError):
+                collector.review_ai_announcement(source)
+
+    def test_non_english_source_can_be_screened(self):
+        self.assertTrue(collector.ai_reference('中国发布人工智能政策。'))
+        self.assertTrue(collector.ai_reference('Il governo presenta una strategia di intelligenza artificiale.'))
+        self.assertFalse(collector.ai_reference('The government opened a road.'))
+
+    def test_existing_monitor_records_avoid_a_second_full_crawl(self):
+        plain = {'title': 'A road opens', 'english_summary': 'A road opened.',
+                 'ticker_message': 'Road opened', 'topics': []}
+        security_ai = {**plain, 'topics': ['artificial_intelligence']}
+        with patch.object(collector, 'article_text') as fetch:
+            self.assertEqual(collector.review_saved_ai_announcement(plain)[0]['status'], 'excluded')
+            self.assertEqual(collector.review_saved_ai_announcement(security_ai)[0]['status'],
+                             'legacy_security_ai')
+            fetch.assert_not_called()
+
+    def test_saved_nonsecurity_ai_signal_checks_exact_official_source(self):
+        item = {'title': 'Government announces AI strategy', 'topics': [],
+                'english_summary': 'The government announced an AI strategy.'}
+        source = 'The government launched an AI strategy for public services.'
+        answer = {'substantive': True, 'evidence_quote': source,
+                  'headline': 'Government launches AI strategy', 'summary': source}
+        with patch.object(collector, 'article_text', return_value=source) as fetch, \
+                patch.object(collector, 'ask_openai', return_value=answer):
+            result, checked = collector.review_saved_ai_announcement(item)
+        self.assertTrue(checked)
+        self.assertEqual(result['status'], 'included')
+        fetch.assert_called_once_with(item)
+
+
+if __name__ == '__main__':
+    unittest.main()
