@@ -3466,12 +3466,14 @@ AI_ANNOUNCEMENT_TERMS = re.compile(
     r"umělá inteligence|umelá inteligencia|umjetna inteligencija|"
     r"umetna inteligenca|veštačka inteligencija|"
     r"mesterséges intelligencia|inteligența artificială|yapay zek[aâ]|"
+    r"gervigreind\w*|intelliġenza artifiċjali|inteligjenc[ëa]s? artificiale|"
+    r"intel[·.]ligència artificial|вештачк[а-я]* интелигенциј[а-я]*|"
     r"süni intellekt|жасанды интеллект|"
     r"artifici[eë]le intelligentie|tehn[aă] inteligenc[eë]|"
     r"τεχνητ[ήη] νοημοσ[ύυ]νη|искусственн(?:ый|ого) интеллект|"
     r"изкуствен интелект|штучн(?:ий|ого) інтелект|"
     r"ხელოვნური ინტელექტი|արհեստական բանականություն|"
-    r"(?-i:IA|ИИ))\b|人工智能|人工知能|الذكاء الاصطناعي|בינה מלאכותית", re.I)
+    r"(?-i:IA|ИИ|KI|ЖИ))\b|人工智能|人工知能|الذكاء الاصطناعي|בינה מלאכותית", re.I)
 
 
 def ai_reference(text):
