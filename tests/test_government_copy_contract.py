@@ -20,6 +20,125 @@ SOURCE = ('The president has appointed the following ambassadors. '
           'Liu Jun was appointed ambassador to Bahrain, replacing Ni Ruchi.')
 
 class CopyContractTests(unittest.TestCase):
+    def test_complete_reappointment_list_keeps_nomination_people_and_position_units_separate(self):
+        source = 'Presidential Actions Nominations Sent to the Senate Nominations & Appointments December 3, 2026 NOMINATIONS SENT TO THE SENATE: Nelwyn Inman, of Tennessee, to be a Member of the Board of Directors of the Tennessee Valley Authority for the remainder of the term expiring May 18, 2027. Nelwyn Inman, of Tennessee, to be a Member of the Board of Directors of the Tennessee Valley Authority for a term expiring May 18, 2032. (Reappointment) Timothy Smith, of Mississippi, to be a Member of the Board of Directors of the Tennessee Valley Authority for a term expiring May 18, 2031. Michael Tagert, of Mississippi, to be a Member of the Board of Directors of the Tennessee Valley Authority for a term expiring May 18, 2032. Michael Turner, of Tennessee, to be a Member of the Board of Directors of the Tennessee Valley Authority for a term expiring May 18, 2031.'
+        for text in ('Five nominations for four people.',
+                     'The President sent five Tennessee Valley Authority board nominations for four people.',
+                     'Four people submitted five nominations.',
+                     'Four nominees include one reappointment.'):
+            self.assertEqual(copy_fact_issues(source,{'ticker_message':text}),[])
+        for text in ('Five Tennessee Valley Authority board positions.',
+                     'Five people were nominated.', 'Four board nominations were sent.'):
+            self.assertTrue(copy_fact_issues(source,{'ticker_message':text}),text)
+        for partial in (source+' Additional nominees will follow.',
+                        source.replace('NOMINATIONS SENT TO THE SENATE:','Examples of nominees:'),
+                        source.replace('of the Tennessee Valley Authority for a term expiring May 18, 2031.',
+                                       'of a Different Board for a term expiring May 18, 2031.',1)):
+            self.assertEqual(copy_fact_issues(partial,{'ticker_message':'Five people were nominated.'}),[])
+        response={'status':'completed','output_text':json.dumps({
+            'short_english_summary':'The President sent nominations for five Tennessee Valley Authority board positions.'})}
+        with patch.dict(os.environ,OPENAI_API_KEY='test'), patch.object(c.urllib.request,'urlopen',
+                return_value=io.BytesIO(json.dumps(response).encode())) as request:
+            with self.assertRaisesRegex(c.ModelOutputError,'copy_count_contradicts_complete_source_list'):
+                c.ask_openai(source,False,summary_only=True)
+        self.assertEqual(request.call_count,1)
+
+    def test_scope_and_count_examples_reach_existing_stages_without_extra_requests(self):
+        for mode in ({},{'classification':False,'topic_review':True},
+                     {'classification':False,'topic_candidates':{'other_security':'Legal certainty.'}},
+                     {'classification':False,'summary_only':True}):
+            with self.subTest(mode=mode), patch.dict(os.environ,OPENAI_API_KEY='test'), patch.object(
+                    c.urllib.request,'urlopen',side_effect=RuntimeError('capture')) as request:
+                with self.assertRaises(RuntimeError):c.ask_openai('Complete official source.',**mode)
+            payload=json.dumps(json.loads(request.call_args.args[0].data),ensure_ascii=False)
+            self.assertIn('nominations, distinct people, terms and board positions are different',payload)
+            self.assertIn('criminal noncitizens unlawfully in a country who harm people',payload)
+            if not mode.get('summary_only'):
+                self.assertIn('food sovereignty does not establish sovereignty_borders',payload)
+                self.assertIn('Legal certainty in a cadastral boundary consultation',payload)
+            self.assertEqual(request.call_count,1)
+
+    def test_four_corrections_are_bound_to_source_and_preserve_unaffected_labels_and_dates(self):
+        corrections={x['id']:x for x in json.loads(
+            (Path(__file__).resolve().parents[1]/'data/government_corrections.json').read_text())}
+        fixtures = [{'english_summary': 'Launched on 21 October, the “Beira Atlântico” BUPi consultation lets rural and '
+                             'mixed-use landowners in Ílhavo, Mira, Santa Maria da Feira and Vagos verify boundaries '
+                             'and submit complaints until 18 January 2027; accepted or uncontested submissions may '
+                             'enter the Cadastral Map, without establishing ownership.',
+          'id': 'f72ecb57a6737a7283eb',
+          'published_at': '2026-12-04T12:10:00+00:00',
+          'relevance': 'related',
+          'source_text_chars': 3111,
+          'source_text_sha256': None,
+          'title': 'Cadastro Predial. Consulta pública a decorrer para verificação dos limites dos prédios',
+          'topics': ['other_security'],
+          'translated_text_chars': 3140,
+          'url': 'https://portugal.gov.pt/pt/gc25/comunicacao/comunicados/cadastro-predial-consulta-publica-a-decorrer-para-verificacao-dos-limites-dos-predios'},
+         {'english_summary': 'On December 3, 2026, the President marked National Impaired Driving Prevention Month, '
+                             'citing nearly 12,000 annual deaths and nationwide enforcement campaigns, and pledged '
+                             'continued enforcement while calling for deportation of criminal offenders and support '
+                             'for law enforcement.',
+          'id': '3e91792bfd699e0f8c91',
+          'published_at': '2026-12-03T22:45:13+00:00',
+          'relevance': 'related',
+          'source_text_chars': 2991,
+          'source_text_sha256': None,
+          'title': 'Presidential Message on National Impaired Driving Prevention Month',
+          'topics': ['civil_protection', 'migration_displacement'],
+          'translated_text_chars': 2991,
+          'url': 'https://www.whitehouse.gov/briefings-statements/2026/12/presidential-message-on-national-impaired-driving-prevention-month-dd44/'},
+         {'english_summary': 'On December 3, 2026, the President sent the Senate nominations of Nelwyn Inman, '
+                             'Timothy Smith, Michael Tagert, and Michael Turner to the Tennessee Valley Authority '
+                             'Board; Inman was nominated to complete a term ending May 18, 2027, and for '
+                             'reappointment through May 18, 2032.',
+          'id': '2722b7ca469367568d6d',
+          'published_at': '2026-12-03T20:24:00+00:00',
+          'relevance': 'not_related',
+          'source_text_chars': 856,
+          'source_text_sha256': None,
+          'title': 'Nominations Sent to the Senate',
+          'topics': [],
+          'translated_text_chars': 856,
+          'url': 'https://www.whitehouse.gov/presidential-actions/2026/12/nominations-sent-to-the-senate-d0e6/'},
+         {'english_summary': 'On December 1, 2026, Minister Rebecca Chartrand announced phased Nutrition North '
+                             'Canada subsidy-rate recalibration and expanded eligibility from spring 2027. Budget '
+                             '2026 allocates $610.3 million over four years from 2027–28, plus $118.1 million in '
+                             '2031–32 and $117 million annually thereafter.',
+          'id': '25d9de679b9754145ed0',
+          'published_at': '2026-12-01T05:00:00+00:00',
+          'relevance': 'related',
+          'source_text_chars': 12071,
+          'source_text_sha256': '14156e420f16930e00ed2bfc528b25e5c291f3f70e8c46a9ac851fa1b4e53fe5',
+          'title': 'Significant Nutrition North Canada Reforms Help Lower Food Costs and Strengthen Food Security in '
+                   'the North',
+          'topics': ['food_security',
+                     'economic_financial_security',
+                     'critical_infrastructure',
+                     'climate_environment',
+                     'sovereignty_borders'],
+          'translated_text_chars': 12071,
+          'url': 'https://www.canada.ca/en/crown-indigenous-relations-northern-affairs/news/2026/12/significant-nutrition-north-canada-reforms-help-lower-food-costs-and-strengthen-food-security-in-the-north.html'}]
+        for original in fixtures:
+            with self.subTest(id=original['id']):
+                correction=corrections[original['id']];item=copy.deepcopy(original)
+                self.assertEqual(apply_confirmed_corrections([item],[correction]),([item['id']],[]))
+                self.assertFalse(item['human_reviewed']);self.assertEqual(item['published_at'],original['published_at'])
+                self.assertEqual(item['id'],original['id']);self.assertEqual(item['url'],original['url'])
+                after=copy.deepcopy(item);self.assertEqual(apply_confirmed_corrections([item],[correction]),([item['id']],[]));self.assertEqual(item,after)
+                for change in ({'human_reviewed':True},{'source_text_sha256':'changed body'},{'published_at':'2027-01-01T00:00:00Z'}):
+                    changed={**original,**change};before=copy.deepcopy(changed)
+                    self.assertEqual(apply_confirmed_corrections([changed],[correction]),([],[item['id']]))
+                    self.assertEqual(changed,before)
+                if item['id']=='f72ecb57a6737a7283eb':
+                    self.assertEqual(item['topics'],[]);self.assertEqual(item['relevance'],'not_related')
+                elif item['id']=='25d9de679b9754145ed0':
+                    self.assertEqual(item['topics'],[x for x in original['topics'] if x!='sovereignty_borders'])
+                    self.assertEqual(item['english_summary'],original['english_summary'])
+                else:
+                    self.assertEqual(item['topics'],original['topics'])
+                if item['id']=='3e91792bfd699e0f8c91':
+                    self.assertIn('criminal noncitizens unlawfully in the United States who harm innocent Americans',item['english_summary'])
+
     def test_observed_garbled_copy_is_held_but_literal_source_remains_quotable(self):
         bad = ('Cooperation on energy security,.json', 'stability andEU𐄂',
                'EU restrictive-measures’25.000', 'A replacement � appeared.')
