@@ -22,6 +22,29 @@ SOURCE = ('The president has appointed the following ambassadors. '
           'Liu Jun was appointed ambassador to Bahrain, replacing Ni Ruchi.')
 
 class CopyContractTests(unittest.TestCase):
+    def test_retained_fragment_join_is_held_before_summary_or_classifier_replay(self):
+        source='Complete official sentence. '*270
+        chunks=c.translation_chunks(source)
+        self.assertEqual(len(chunks),2)
+        for fragments in [('They sustain …','…cultural life.'),
+                          ('Our foreign…','Politics must be principled.')]:
+            cache={hashlib.sha256((os.getenv('GOVERNMENT_MODEL','gpt-6-luna')+'\ntranslation-v2\n'+chunk).encode()).hexdigest():
+                   {'english_translation':fragment,'short_english_summary':'A complete passage.'}
+                   for chunk,fragment in zip(chunks,fragments)}
+            original=copy.deepcopy(cache)
+            with patch.object(c,'ask_openai') as model,self.assertRaisesRegex(
+                    c.ModelOutputError,'combined_translation_contains'):
+                c.translate_document(source,cache)
+            model.assert_not_called();self.assertEqual(cache,original)
+
+    def test_chunk_seam_guard_preserves_actual_source_ellipses(self):
+        self.assertTrue(invented_translation_notice('Complete original without omissions.',
+                                                   'Our foreign…\nPolitics must be principled.'))
+        self.assertFalse(invented_translation_notice('The speaker paused… then continued.',
+                                                    'The speaker paused…\nthen continued.'))
+        self.assertFalse(invented_translation_notice('A complete original.',
+                                                    'He described a pause… and continued.'))
+
     def test_fresh_translation_keeps_former_minister_name_in_one_source_chunk(self):
         phrase='former Minister Romain Schneider'
         source=('Complete sentence. '*400)[:5966]+'The film features '+phrase+'. Issued by ADEM.'

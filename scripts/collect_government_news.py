@@ -4018,6 +4018,11 @@ def translate_document(source_text, checkpoint=None, on_progress=None, *, source
         translated.append(result["english_translation"].strip())
         summaries.append(result["short_english_summary"].strip())
     if not summaries: raise ModelOutputError("empty_source_text")
+    combined_translation = verified_hornet_name(source_text, "\n".join(translated))
+    if invented_translation_notice(source_text, combined_translation):
+        # Inspect the complete join before spending another summary/classifier
+        # request. Retained fragment checkpoints remain unchanged for review.
+        raise ModelOutputError("combined_translation_contains_invented_truncation_notice")
     if source_bound_summary:
         summary=source_bound_summary
     elif len(summaries)==1 and len(summaries[0].split())<=45:
@@ -4034,13 +4039,13 @@ def translate_document(source_text, checkpoint=None, on_progress=None, *, source
                     break
                 summary_input=result["short_english_summary"]
             else:
-                return verified_hornet_name(source_text, "\n".join(translated)), None
+                return combined_translation, None
             checkpoint[summary_key]=result
             if on_progress: on_progress()
         summary=checkpoint[summary_key]["short_english_summary"].strip()
     if invented_translation_notice(source_text,summary):
         raise ModelOutputError("invented_translation_summary_truncation_notice")
-    return verified_hornet_name(source_text, "\n".join(translated)), verified_hornet_name(source_text, summary)
+    return combined_translation, verified_hornet_name(source_text, summary)
 
 
 def main():
