@@ -3656,6 +3656,10 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                  "will worsen cyber threats, linked to a planned collective response, can "
                  "qualify before implementation. Preserve that prospective status; never "
                  "turn the forecast into a claim that AI caused an existing cyber breach.")
+        task += (" When the source expands SI as Super Intelligence, the acronym's identity "
+                 "is established; do not call it ambiguous. Still apply the substantive-topic "
+                 "threshold: naming superintelligence in a list of products relying on chips "
+                 "does not alone establish an AI security policy or protective action.")
     if ORIENTAL_HORNET.search(text):
         task += (" Preserve the species identified in the source. The Maltese name "
                  "bagħal taż-żunżan refers to the Oriental hornet (Vespa orientalis).")

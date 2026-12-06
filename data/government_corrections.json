@@ -7452,5 +7452,16 @@
     },
     "review_note": "Complete Greek original, retained English and official archive reviewed. Corrected cost-of-living polysemy, the refinery contribution’s attachment to 40-cent heating-oil support, a fabricated source-ending/repeated join, the 300 criminal-organisations noun and damaged minister-title join, and a stray chunk-end quote. Future territorial extensions remain plans; counts are attributed claims, not independently verified facts. AI appears only in an event heading; the answer describes general critical-thinking/social-media initiatives without a specific AI risk, use or safeguard, so no artificial_intelligence label is assigned. Ordinary tax policy, party politics and incidental sectors do not add security topics. Retained raw focused-AI rejection response is unavailable; the exact subcause of that hold is not claimed. Source reviewed by an agent, not a signed human decision; no model replay.",
     "source_evidence_fingerprint_after": "c483b1dbfdddbc278cfb3519d1dd3f816e11c3a6ed5a42160880fb44b2f21d00"
+  },
+  {
+    "id": "653d3407f19d455f18af",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T08:36:39.376466+00:00",
+    "source_url": "https://www.whitehouse.gov/releases/2026/12/president-trump-delivers-historic-investment-in-american-technological-dominance-227b/",
+    "reviewed_source_sha256": "7239ba414f83453308045b48a0c43eec0ed5a98f7f368af535cff8dc5388b2f6",
+    "source_text_sha256": "7239ba414f83453308045b48a0c43eec0ed5a98f7f368af535cff8dc5388b2f6",
+    "source_evidence_fingerprint": "953cb9f91152edefe7de1886ac2275cf16556471cc89f4d51fffb5c6ad3b86fa",
+    "short_rationale": "The release explicitly links domestic semiconductor production to averting a national-security catastrophe, supporting technology_supply_chains. It expands Super Intelligence (SI), so the identity is clear, but names it only among chip-dependent products. That list supplies no substantive AI security policy, risk or protective action.",
+    "review_note": "Complete current official English release read and compared with all saved fields. This repairs the inaccurate ambiguity explanation; the expanded superintelligence reference remains an incidental product list, so no artificial_intelligence label is added. No new event/date, model request, changed taxonomy or import is inferred."
   }
 ]

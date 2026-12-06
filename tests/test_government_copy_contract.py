@@ -70,6 +70,15 @@ class CopyContractTests(unittest.TestCase):
             self.assertIn(phrase,payload)
         request.assert_called_once()
 
+    def test_expanded_superintelligence_is_identified_without_promoting_a_sector_list(self):
+        source='Phones, defensive weapons, Super Intelligence (SI), and consumer electronics rely on advanced chips.'
+        with patch.dict(os.environ,OPENAI_API_KEY='test'),patch.object(c.urllib.request,'urlopen',side_effect=RuntimeError('capture')) as request:
+            with self.assertRaises(RuntimeError):c.ask_openai(source)
+        payload=json.dumps(json.loads(request.call_args.args[0].data),ensure_ascii=False)
+        self.assertIn("the acronym's identity is established; do not call it ambiguous",payload)
+        self.assertIn('does not alone establish an AI security policy or protective action',payload)
+        request.assert_called_once()
+
     def test_supplied_source_ending_marker_variant_is_held_without_cache_replay(self):
         source='Complete official source with a real continuation and ending.'
         marker='[The supplied source ends here.]'
