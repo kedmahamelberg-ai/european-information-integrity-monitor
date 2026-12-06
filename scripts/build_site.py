@@ -10,7 +10,7 @@ out = ROOT / "build"
 out.mkdir(exist_ok=True)
 from collect_government_news import COLLECTOR_READY_CODES, canonical_government_items, SOURCE_TIMEZONES
 from government_reviews import apply_confirmed_corrections
-from government_freshness import stamp_collection_cutoffs, retain_native_publication_day
+from government_freshness import stamp_collection_cutoffs, retain_native_publication_day, choose_public_government_snapshot
 government_sources = json.loads((ROOT / "config/government_sources.json").read_text())["sources"]
 (out / "government-sources.json").write_text(json.dumps({"sources": [
     {"iso2": source["iso2"], "name": source["name"], "url": source["url"],
@@ -50,8 +50,7 @@ if not gov_public.exists() and ("--live" in sys.argv or "--camera-only" in sys.a
         published=json.loads(payload)
         if not isinstance(published,dict) or not isinstance(published.get("items"),list):
             raise RuntimeError("Published government snapshot is invalid")
-        if snapshot is None or len(published["items"]) > len(snapshot["items"]):
-            snapshot = published
+        snapshot = choose_public_government_snapshot(snapshot, published)
     except urllib.error.HTTPError as error:
         if error.code!=404 or "--camera-only" in sys.argv: raise
 if not gov_public.exists():

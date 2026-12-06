@@ -59,3 +59,20 @@ def stamp_collection_cutoffs(snapshot, source_cursors):
         snapshot["latest_source_collection_cutoff"] = max(
             cursors.values(), key=lambda value: datetime.fromisoformat(value.replace("Z", "+00:00")))
     return snapshot
+
+
+def choose_public_government_snapshot(saved, published):
+    """Keep newer live labels when a site rebuild has an equal-sized old checkpoint."""
+    if saved is None or len(published["items"]) > len(saved["items"]):
+        return published
+    if len(published["items"]) < len(saved["items"]):
+        return saved
+    def cutoff(snapshot):
+        value = snapshot.get("as_of")
+        try:
+            instant = datetime.fromisoformat(value.replace("Z", "+00:00"))
+            return instant if instant.tzinfo else None
+        except (AttributeError, TypeError, ValueError):
+            return None
+    live_at, saved_at = cutoff(published), cutoff(saved)
+    return published if live_at and (not saved_at or live_at >= saved_at) else saved
