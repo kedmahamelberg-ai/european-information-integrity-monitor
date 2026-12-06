@@ -21,6 +21,31 @@ from government_reviews import apply_confirmed_corrections
 
 
 class ConfirmedGovernmentFixes(unittest.TestCase):
+    def test_source_reviewed_Kosovo_hold_resolves_only_matching_source_and_error_without_model(self):
+        correction=next(x for x in json.loads((Path(__file__).resolve().parents[1]/'data/government_corrections.json').read_text()) if x['id']=='73f56a7e583366c2b117')
+        original={'id':correction['id'],'url':correction['source_url'],
+            'title':'Kryeministri Kurti: Le të jetë viti 2027, vit kur vullnetarizmi njihet, praktikohet dhe vlerësohet kudo në Kosovë',
+            'published_at':'2026-12-04T23:00:00+00:00','classification_status':'needs_review',
+            'classification_error':'http_400_invalid_prompt'}
+        private={**original,'english_translation':correction['translation_evidence']['english_translation'],
+                 'classification_diagnostics':{'stage':'topic_review','policy_denial':True},
+                 'translation_checkpoint':{'retained':'input'}}
+        with patch.object(collector,'ask_openai') as model:
+            self.assertEqual(apply_confirmed_corrections([private],[correction]),([original['id']],[]))
+        model.assert_not_called();self.assertEqual(private['classification_status'],'provisional')
+        self.assertEqual(private['relevance'],'not_related');self.assertEqual(private['topics'],[])
+        self.assertFalse(private['human_reviewed']);self.assertTrue(private['translation_complete'])
+        self.assertEqual(private['confidence'],0.95)
+        self.assertEqual(private['source_text_chars'],3868);self.assertEqual(private['translated_text_chars'],4008)
+        self.assertNotIn('classification_error',private);self.assertNotIn('classification_diagnostics',private)
+        self.assertNotIn('translation_checkpoint',private)
+        before=copy.deepcopy(private);self.assertEqual(apply_confirmed_corrections([private],[correction]),([original['id']],[]));self.assertEqual(private,before)
+        public=copy.deepcopy(original);self.assertEqual(apply_confirmed_corrections([public],[correction],public=True),([original['id']],[]));self.assertNotIn('english_translation',public)
+        for change in ({'classification_error':'another_rejection'},{'source_text_sha256':'changed body'},{'human_reviewed':True}):
+            changed={**original,**change};before=copy.deepcopy(changed)
+            self.assertEqual(apply_confirmed_corrections([changed],[correction]),([],[original['id']]))
+            self.assertEqual(changed,before)
+
     def test_primary_English_is_source_bound_and_courtesy_text_is_retained(self):
         item={'country_code':'DE','url':'https://www.bundesregierung.de/breg-de/aktuelles/pressemitteilungen/pressemitteilungen/e5-nato-eu-ukraine-statement-on-today-s-ukraine-peace-and-security-consultation-2463910'}
         source='Today, we joined a virtual meeting as part of ongoing efforts to end the war in Ukraine. National Security Advisors from France, Germany, Italy, Poland, and the United Kingdom, Ukrainian negotiators and senior representatives of the European Union and NATO, took part in talks with Special Envoy Steve Witkoff, Jared Kushner, and General Alexus Grynkewich, Commander of U.S. European Command, representing the United States. We reviewed progress across the diplomatic, military, and economic lines of effort including on post-war security guarantees, which are essential to a comprehensive settlement of the war and will keep Ukraine secure, sovereign, and prosperous. We are fully aligned and fully prepared for peace talks with Russia to end the war in Ukraine. Talks should commence as soon as possible at the level of envoys from Ukraine and Russia as well as from the United States and Europe. Talks should cover all relevant questions in the framework of a structured, substantive agenda. Our teamwork has a shared objective: peace in Ukraine, security for the Euro-Atlantic area. We appreciate the hard work by President Trump and his team to reach a just and lasting peace in Ukraine. We call on Russia to agree on a date and to engage meaningfully in negotiations without further delay. We are firmly committed to the enduring strength of the Euro-Atlantic partnership. - Deutsche Höflichkeitsübersetzung - Erklärung der E5, der NATO, der EU und der Ukraine zu den heutigen Beratungen zu Frieden und Sicherheit in der Ukraine Wir sind heute im Rahmen unserer fortwährenden Anstrengungen zur Beendigung des Krieges in der Ukraine zu einem virtuellen Treffen zusammengekommen. An den Gesprächen nahmen die nationalen Sicherheitsberater aus Deutschland, Frankreich, Italien, Polen und dem Vereinigten Königreich, Unterhändler der Ukraine und hochrangige Vertreter der Europäischen Union und der NATO sowie auf Seiten der Vereinigten Staaten die Sondergesandten Steve Witkoff und Jared Kushner sowie General Alexus Grynkewich, Befehlshaber der US-Streitkräfte in Europa, teil. Wir haben die Fortschritte bei den Bemühungen im diplomatischen, militärischen und wirtschaftlichen Bereich überprüft, auch in Bezug auf Sicherheitsgarantien nach Kriegsende, die unabdingbar für eine umfassende Beendigung des Krieges sind und durch die die Sicherheit, die Souveränität und der Wohlstand der Ukraine dauerhaft gewährleistet sein werden. Wir sind gänzlich einer Meinung in Bezug auf und in vollem Umfang bereit für Friedensgespräche mit Russland, um den Krieg in der Ukraine zu beenden. Die Gespräche sollten so schnell wie möglich auf Ebene der Gesandten der Ukraine und Russlands sowie der Vereinigten Staaten und Europas aufgenommen werden. Die Gespräche sollten alle relevanten Fragen im Rahmen einer strukturierten, substanziellen Agenda abdecken. Mit unserer Zusammenarbeit verfolgen wir ein gemeinsames Ziel: Frieden in der Ukraine und Sicherheit im euroatlantischen Raum. Wir würdigen die harte Arbeit von Präsident Trump und seinem Team für die Herbeiführung eines gerechten und dauerhaften Friedens in der Ukraine. Wir fordern Russland auf, unverzüglich einem Termin zuzustimmen und ernsthaft in Verhandlungen einzutreten. Wir bekennen uns nachdrücklich zur unveränderten Stärke der euroatlantischen Partnerschaft.'

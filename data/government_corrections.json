@@ -7319,5 +7319,45 @@
       "english_translation": "Today, we joined a virtual meeting as part of ongoing efforts to end the war in Ukraine. National Security Advisors from France, Germany, Italy, Poland, and the United Kingdom, Ukrainian negotiators and senior representatives of the European Union and NATO, took part in talks with Special Envoy Steve Witkoff, Jared Kushner, and General Alexus Grynkewich, Commander of U.S. European Command, representing the United States. We reviewed progress across the diplomatic, military, and economic lines of effort including on post-war security guarantees, which are essential to a comprehensive settlement of the war and will keep Ukraine secure, sovereign, and prosperous. We are fully aligned and fully prepared for peace talks with Russia to end the war in Ukraine. Talks should commence as soon as possible at the level of envoys from Ukraine and Russia as well as from the United States and Europe. Talks should cover all relevant questions in the framework of a structured, substantive agenda. Our teamwork has a shared objective: peace in Ukraine, security for the Euro-Atlantic area. We appreciate the hard work by President Trump and his team to reach a just and lasting peace in Ukraine. We call on Russia to agree on a date and to engage meaningfully in negotiations without further delay. We are firmly committed to the enduring strength of the Euro-Atlantic partnership.",
       "translation_sha256": "8dcb00c946f39e90df65b6e4ac94d291fb99f67db5b5302588068b8ad36e85a6"
     }
+  },
+  {
+    "id": "73f56a7e583366c2b117",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T06:40:55.455538+00:00",
+    "source_url": "https://kryeministri.rks-gov.net/news/kryeministri-kurti-le-te-jete-viti-2027-vit-kur-vullnetarizmi-njihet-praktikohet-dhe-vleresohet-kudo-ne-kosove/",
+    "reviewed_source_sha256": "3035eaa6550ed39eed0a29cc6ad9f524ce46c90f0459a9b348d7e7fdd313162f",
+    "source_text_sha256": "3035eaa6550ed39eed0a29cc6ad9f524ce46c90f0459a9b348d7e7fdd313162f",
+    "source_evidence_fingerprint": "21d6c5dc7bc51edb56cf7b60a30e3b73f5a36655c5e3ee2cf06046f932841cc0",
+    "resolves_classification_error": "http_400_invalid_prompt",
+    "source_text_chars": 3868,
+    "translated_text_chars": 4008,
+    "translation_complete": true,
+    "source_language": "sq",
+    "relevance": "not_related",
+    "topics": [],
+    "roles": [],
+    "evidence_status": "reported",
+    "evidence_quote": "For this reason, the Government of the Republic of Kosovo declared 2027 the Year of Volunteering at its meeting the previous day.",
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Prime Minister Albin Kurti",
+        "summary": "Kurti supports recognizing volunteer engagement, including certification as work experience through the KoVo platform.",
+        "target": "Recognition of volunteer engagement as work experience",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "This is our duty, and the KoVo Platform, where volunteer work is registered and certified as work experience, is a step in that direction."
+      }
+    ],
+    "english_summary": "At an International Volunteer Day event, Albin Kurti said Kosovo had declared 2027 the Year of Volunteering the previous day. He described KoVo work experience certification and said Minister Gashani would sign a commitments charter.",
+    "ticker_message": "Kurti promotes KoVo work experience certification and a planned Charter of Commitments for Volunteering 2027.",
+    "short_rationale": "The release describes civic volunteering, work experience certification and a commitments charter. General community-strength language and institutional participation establish no specific security threat, safeguard, essential-system dependency or territorial proposition.",
+    "translation_evidence": {
+      "source_text_sha256": "3035eaa6550ed39eed0a29cc6ad9f524ce46c90f0459a9b348d7e7fdd313162f",
+      "english_translation": "Pristina, 5 December 2026\n\nThe Prime Minister of the Republic of Kosovo, Albin Kurti, took part in an event organized on the occasion of International Volunteer Day by the Ministry of Sport and Youth in cooperation with UNICEF in Kosovo, under the motto “Every contribution matters.”\n\nIn his opening remarks, Prime Minister Kurti said that at the previous day’s meeting of the Government of the Republic of Kosovo, a decision had been made to declare 2027 the Year of Volunteering, or a year of special commitment. Valuing volunteering as one of the highest forms of citizenship, the Prime Minister said that volunteer engagement deserves recognition, and that in the Republic of Kosovo it will be registered and certified as work experience through the KoVo Platform.\n\n“This year we begin with a concrete step. Today, Minister Gashani will sign the Charter of Commitments for Volunteering 2027, which turns your recommendations into our institutional commitment. Thank you to Minister Gashani and the team of the Ministry of Sport and Youth for this initiative. Thank you to UNICEF for the partnership. Thank you to the civil society organizations that work every day in communities, often with few resources and a great deal of goodwill,” he said.\n\nPrime Minister Kurti wished that 2027 would be a year in which volunteering is recognized, practiced and valued everywhere in Kosovo.\n\nThe full speech of Prime Minister Kurti:\n\nHonourable Minister of Youth and Sport, Mr Blerim Gashani,\nHonourable United Nations Development Coordinator, Mr Stephen O’Malley,\nHonourable Mr Benjamin Fisher, Deputy Head of the UNICEF Office in Kosovo,\nHonourable representatives of institutions and civil society,\nDear volunteers, citizens, young men and women,\n\nGood morning and welcome to the Government of the Republic of Kosovo,\n\nToday we have gathered together to thank volunteers, those who do not wait for thanks. A volunteer is someone who does what nobody compels them to do, but who sees that it needs to be done. Without pay, without obligation, without applause. That is why volunteering is one of the highest forms of citizenship: a person does not expect the state to solve everything for them, but feels that they too are part of the state.\n\nThe Republic is sustained not only by institutions. It is sustained by citizens who care for one another. And a society is strong when everyone knows that the other person is not a stranger.\n\nVolunteering has no age, profession or place. Volunteers are students who help their friends, teachers after hours, doctors who go out into the field, older people who pass on their experience to others, and the neighbour who keeps the neighbourhood clean. At school and in social centres, in sports teams, in environmental actions—wherever a helping hand is needed, there is a volunteer.\n\nBut the citizen’s goodwill is not enough if the state stands aside. The person who gives should receive recognition. The person who offers should have doors opened to them. This is our duty, and the KoVo Platform, where volunteer work is registered and certified as work experience, is a step in that direction. Volunteers do not do it for a certificate, but the state must not leave them unrecognized.\n\nFor this reason, the Government of the Republic of Kosovo declared 2027 the Year of Volunteering at its meeting the previous day. A year, then, of special commitment from all of us, each and every one.\n\nThis year we begin with a concrete step. Today, Minister Gashani will sign the Charter of Commitments for Volunteering 2027, which turns your recommendations into our institutional commitment. Thank you to Minister Gashani and the team of the Ministry of Sport and Youth for this initiative. Thank you to UNICEF for the partnership. Thank you to the civil society organizations that work every day in communities, often with few resources and a great deal of goodwill.\n\nMay 2027 be a year in which volunteering is recognized, practiced and valued everywhere in Kosovo.\n\nThank you!",
+      "translation_sha256": "dba07eed45d8b35fe5eaf763b3580cebd0cb327d66ac7f2f80150f4aba0a4987"
+    },
+    "review_note": "The complete 3868-character Albanian original and retained 4008-character faithful English input were read in full. Retained input hash exactly matches the topic_review HTTP400 invalid_prompt policy-denial diagnostics. The provider trigger is unexplained: do not infer a size/extraction remedy or retry unchanged input. This source-reviewed agent classification resolves the saved hold without a provider call; it does not claim that provider policy behavior is fixed. Prior denial provenance remains in the retained artifact and dated review receipt.",
+    "source_evidence_fingerprint_after": "bd9183360b7b25f4e106a92c1d94b6346a58a7e402b212a9e0b159f41262d16a",
+    "confidence": 0.95
   }
 ]
