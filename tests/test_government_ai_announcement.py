@@ -64,5 +64,20 @@ class AIAnnouncementTests(unittest.TestCase):
         fetch.assert_called_once_with(item)
 
 
+    def test_retained_evidence_quote_reopens_official_source(self):
+        item = {'title': 'Leaders discuss innovation', 'topics': [],
+                'english_summary': 'The countries agreed to cooperate on innovation.',
+                'evidence_quote': 'The countries will cooperate on artificial intelligence.'}
+        source = 'The countries will cooperate on artificial intelligence.'
+        answer = {'substantive': True, 'evidence_quote': source,
+                  'headline': 'Governments agree on AI cooperation', 'summary': source}
+        with patch.object(collector, 'article_text', return_value=source) as fetch, \
+                patch.object(collector, 'ask_openai', return_value=answer):
+            result, checked = collector.review_saved_ai_announcement(item)
+        self.assertTrue(checked)
+        self.assertEqual(result['status'], 'included')
+        fetch.assert_called_once_with(item)
+
+
 if __name__ == '__main__':
     unittest.main()
