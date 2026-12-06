@@ -14,7 +14,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 import collect_government_news as c
 import audit_government_sources as audit
 from government_copy_contract import (COPY_FACT_GUIDANCE, copy_fact_issues, enumeration_facts,
-                                      invented_translation_notice, unsupported_copy_artifacts)
+                                      invented_translation_notice, unsupported_copy_artifacts, foreign_minister_count_issues)
 from government_reviews import apply_confirmed_corrections
 
 SOURCE = ('The president has appointed the following ambassadors. '
@@ -22,6 +22,40 @@ SOURCE = ('The president has appointed the following ambassadors. '
           'Liu Jun was appointed ambassador to Bahrain, replacing Ni Ruchi.')
 
 class CopyContractTests(unittest.TestCase):
+    def test_complete_foreign_minister_signatory_list_is_counted_without_guessing(self):
+        corrections=json.loads((Path(__file__).resolve().parents[1]/'data/government_corrections.json').read_text())
+        fixed=next(x for x in corrections if x['id']=='4ae29c7771c120159173')
+        source=fixed['translation_evidence']['english_translation']
+        issue=foreign_minister_count_issues(source,{'english_summary':'Foreign ministers from 30 countries condemn the attacks.'})
+        self.assertEqual(len(issue),1);self.assertIn('29 countries',issue[0]['explanation'])
+        self.assertEqual(copy_fact_issues(source,{'english_summary':fixed['english_summary']}),[])
+        self.assertTrue(copy_fact_issues(source,{'ticker_message':'Ministers from 30 countries condemn attacks.'}))
+        self.assertEqual(copy_fact_issues(source,{'english_summary':'Ministers from 30 countries meet separately on trade.'}),[])
+        for ambiguous in ['The Foreign Ministers of Canada, Australia and Trinidad and Tobago condemn the attacks.',
+                          'The Foreign Ministers of Canada and the European Union condemn the attacks.']:
+            self.assertEqual(foreign_minister_count_issues(ambiguous,{'english_summary':'Ministers from 30 countries condemn attacks.'}),[])
+        self.assertEqual(foreign_minister_count_issues('The Foreign Ministers of Canada and Australia condemn attacks.',
+                         {'english_summary':'Ministers from 2 countries condemn attacks; 30 projects continue.'}),[])
+
+    def test_scoped_historical_role_repairs_keep_source_quotes_and_human_protection(self):
+        corrections=json.loads((Path(__file__).resolve().parents[1]/'data/government_corrections.json').read_text())
+        ids=['4283e42169ab35e06d70','70cb396453d05324cbbd','aaeb67e10ba010163335',
+             'e5fa7a4dc7d50ff79164','080a7894bf76af05fa49','4ae29c7771c120159173',
+             'ef6a3ec8ed059fad3f1d','de8ec3d0324192011e4c']
+        for ident in ids:
+            fix=next(x for x in corrections if x['id']==ident)
+            self.assertTrue(c.source_contains_quotes(fix['translation_evidence']['english_translation'],fix))
+            self.assertTrue(c.role_country_codes_match(fix))
+            original={'id':ident,'human_reviewed':True};signed=copy.deepcopy(original)
+            self.assertEqual(apply_confirmed_corrections([signed],[fix]),([],[ident]));self.assertEqual(original,signed)
+            self.assertEqual(copy_fact_issues(fix['translation_evidence']['english_translation'],
+                             {k:v for k,v in fix.items() if k in ['english_summary','ticker_message']}),[])
+        by={x['id']:x for x in corrections}
+        self.assertEqual(by[ids[0]]['roles'],[]);self.assertNotIn('migration_displacement',by[ids[0]]['topics'])
+        self.assertEqual(by[ids[2]]['roles'],[])
+        self.assertNotIn('Thomas Massie',[x['speaker'] for x in by[ids[-1]]['viewpoints']])
+        self.assertIn('technology_supply_chains',by[ids[-1]]['topics'])
+
     def test_global_role_country_catalog_does_not_expand_collection(self):
         self.assertEqual(len(c.ROLE_COUNTRY_CATALOG['countries']),248)
         for country in c.ROLE_COUNTRY_CATALOG['countries']:

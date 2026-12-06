@@ -3665,7 +3665,13 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                  "Name the actual policy or threat as the target and keep its sentiment "
                  "consistent. A positive stance toward compliance with humanitarian law and civilian protection "
                  "must target that compliance/protection, not non-compliance or harm to civilians. A request to negotiate alone does not portray its recipient "
-                 "as attacked or threatened; do not assign a role its own rationale rejects.")
+                 "as attacked or threatened; do not assign a role its own rationale rejects. "
+                 "A role's evidence must describe that named actor, not a different affected population. "
+                 "For example, suffering of people in Gaza does not place the statement's signatory "
+                 "countries under pressure. Willingness or readiness to cooperate is not preparedness "
+                 "without an actual preparation, protection-capacity or resilience action. "
+                 "A hostile characterization by one speaker is not evidence spoken by the criticized "
+                 "person. Keep reported allegations attributed to the actual reporting speaker.")
         task += (" Legal certainty in a cadastral boundary consultation and generic support "
                  "for forest management or risk prevention do not establish other_security "
                  "without a specified hazard, protective measure or essential-system dependency. "

@@ -1,5 +1,7 @@
 """Source-bound copy checks; words and numbers never assign topic labels."""
 import re
+import json
+from pathlib import Path
 
 # These are observed output-corruption shapes, not language or topic filters.
 # A literal occurrence in the supplied source remains quotable.
@@ -89,8 +91,49 @@ def enumeration_facts(source):
             'evidence':' '.join(m[0] for m in rows)}
 
 
+def foreign_minister_count_issues(source, fields):
+    """Count only an explicitly complete, recognized-country signatory list.
+
+    This is a copy check, never a topic or actor-role decision. Ambiguous
+    conjunctions, organizations and unfamiliar names make the count unavailable.
+    """
+    match = re.search(r'\bForeign Ministers of ([^.;:]{1,1600}?)\s+condemn\b', source, re.I)
+    if not match:
+        return []
+    root = Path(__file__).resolve().parents[1]
+    catalog = json.loads((root / 'config/government_role_countries.json').read_text())
+    names = {x['name'].casefold():x['iso3'] for x in catalog['countries']}
+    names.update({'united states':'USA'})
+    for country in json.loads((root / 'config/countries.json').read_text())['countries']:
+        names.update({x.casefold():country['iso3'] for x in
+                      (country['country_name'],country['common_english_name'],*country.get('variants',[]))})
+    pieces = match[1].split(',')
+    last, separator, final = pieces.pop().rpartition(' and ')
+    if not separator:
+        return []
+    pieces.extend([last,final])
+    countries=[]
+    for piece in pieces:
+        name=' '.join(piece.casefold().split()).removeprefix('the ')
+        if name not in names:
+            return []
+        countries.append(names[name])
+    total=len(set(countries))
+    if total < 2:
+        return []
+    issues=[]
+    for field,value in fields.items():
+        if not isinstance(value,str):
+            continue
+        for number in re.finditer(r'\b(?:foreign\s+)?ministers\s+(?:from|of)\s+(\d+)\s+countries\s+(?:jointly\s+)?condemn\b',value,re.I):
+            if int(number[1]) != total:
+                issues.append({'field':field,'kind':'editorial','evidence':match[0],
+                               'explanation':f'The complete named-country list gives {total} countries; copy says {number[1]}.'})
+    return issues
+
+
 def copy_fact_issues(source, fields):
-    issues = nomination_count_issues(source, fields)
+    issues = nomination_count_issues(source, fields) + foreign_minister_count_issues(source, fields)
     facts = enumeration_facts(source)
     if facts is None:
         return issues

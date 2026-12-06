@@ -8265,5 +8265,490 @@
       }
     ],
     "review_note": "Complete3083character Dutch original, exact archive/date and every currently published field read. The quoted endorsement supports humanitarian-law compliance and protecting civilians. Correct the target to that positive proposition; retain the positive stance and source-supported statement. The old target incorrectly made the positive stance refer to non-compliance and harm. Existing generic target/stance guidance was insufficient on this output; add the specific compliance/non-compliance contrast to the classifier/reviewer guidance, without claiming that prompt refinement guarantees semantic correctness. Preserve all topics, othercopy, roles, native6Decday, sourceURL and stableID. The retained full2830character provider English is absent from the artifact, so complete translation QA is not claimed."
+  },
+  {
+    "id": "4283e42169ab35e06d70",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T16:46:07.428424+00:00",
+    "source_url": "https://www.canada.ca/en/global-affairs/news/2026/11/joint-foreign-ministers-statement-on-gaza.html",
+    "reviewed_source_sha256": "d0c2cb043426abd22a95fef5afab3fa7ca01701228269709882f94278bbcb693",
+    "source_text_sha256": "d0c2cb043426abd22a95fef5afab3fa7ca01701228269709882f94278bbcb693",
+    "source_evidence_fingerprint": "a1665c71b9fe0b140f4f99427188f4b5acf69ef7549013f80982af72985f3a7b",
+    "source_language": "en",
+    "source_text_chars": 1206,
+    "translated_text_chars": 1206,
+    "translation_complete": true,
+    "translation_evidence": {
+      "source_text_sha256": "d0c2cb043426abd22a95fef5afab3fa7ca01701228269709882f94278bbcb693",
+      "english_translation": "Joint Foreign Ministers’ Statement on Gaza From: Global Affairs Canada Statement November 15, 2026 - Ottawa, Ontario - Global Affairs Canada We, the Foreign Ministers of Australia, Canada, Italy and the United Kingdom are clear that as winter takes hold in Gaza, the humanitarian situation on the ground is dire. The recent floods have brought further suffering - and this was only the first storm of the winter. People in Gaza desperately need shelter and humanitarian assistance. Yet 150,000 tents and other vital supplies are being held at the border and prevented from entering Gaza. This situation is entirely reversible – and there is still time to act before the winter fully sets in. So we today urge the Government of Israel to stop the delays now and allow immediate, rapid and unimpeded humanitarian access throughout Gaza. The crossings must be opened, and the tents allowed in. Dual-use items necessary for humanitarian operations and early recovery must be granted entry before it is too late. And all parties must implement the Comprehensive Plan for Gaza, respecting the ceasefire and their obligations under international humanitarian law, and allowing aid to reach the people who need it.",
+      "translation_sha256": "d0c2cb043426abd22a95fef5afab3fa7ca01701228269709882f94278bbcb693"
+    },
+    "roles": [],
+    "viewpoints": [
+      {
+        "speaker": "Foreign Ministers of Australia, Canada, Italy and the United Kingdom",
+        "summary": "The ministers say Gaza’s humanitarian situation is dire, urge Israel to allow immediate humanitarian access and supplies, and call on all parties to implement the Comprehensive Plan, respect the ceasefire and comply with international humanitarian law.",
+        "target": "Delays and obstruction of humanitarian access and aid delivery in Gaza.",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "So we today urge the Government of Israel to stop the delays now and allow immediate, rapid and unimpeded humanitarian access throughout Gaza."
+      }
+    ],
+    "topics": [
+      "armed_conflict",
+      "civil_protection",
+      "diplomacy_alliances"
+    ],
+    "evidence_quote": "People in Gaza desperately need shelter and humanitarian assistance.",
+    "short_rationale": "The ministers call for humanitarian access, shelter and supplies amid Gaza’s conflict-related deprivation and winter floods. They urge observance of the ceasefire and international humanitarian law. Their joint diplomatic position supports armed-conflict, civil-protection and international-security cooperation topics.",
+    "review_note": "Remove the three roles that assigned Gaza civilians’ suffering to Australia, Italy and the UK; the remaining Canadian role also inferred preparedness from a diplomatic appeal. Co-signing this appeal establishes no signatory military/resilience-preparedness action. The source states no actual migration movement, as the old rationale itself recognized, so remove migration_displacement. Align negative sentiment with obstruction, not humanitarian access. Restore exact original quotations. Complete English original, official archive identity and every published field read. Literal original English replaces the old paraphrased private translation only when that private field exists; it is not added to public snapshots. Source-bound agent correction, not signed human review. The previous provider seed/rejection is unavailable, so no provider subcause is inferred and no model input is replayed. Existing global actor/quote/original-English guards remain; clarify actor-specific attribution and use the exact complete country enumeration for count validation. The historical all-item audit remains incomplete.",
+    "source_evidence_fingerprint_after": "b3db9c8feb6abaec38a287915e5caed492beee7e0a5f32320e96c5e53939f27c"
+  },
+  {
+    "id": "70cb396453d05324cbbd",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T16:46:07.428874+00:00",
+    "source_url": "https://www.whitehouse.gov/releases/2026/11/democrats-will-help-us-caravans-march-north-as-dems-vow-to-reopen-the-border-president-trump-wont-let-it-happen/",
+    "reviewed_source_sha256": "3b8af37ea0745121d179b30f20060214706644435a2f593b77cb5a135251f5c8",
+    "source_text_sha256": "3b8af37ea0745121d179b30f20060214706644435a2f593b77cb5a135251f5c8",
+    "source_evidence_fingerprint": "b0807c79dbf44ca726882a175e5955906208f30ce961610e6e6859542f46e478",
+    "source_language": "en",
+    "source_text_chars": 4254,
+    "translated_text_chars": 4254,
+    "translation_complete": true,
+    "translation_evidence": {
+      "source_text_sha256": "3b8af37ea0745121d179b30f20060214706644435a2f593b77cb5a135251f5c8",
+      "english_translation": "Releases “Democrats Will Help Us”: Caravans March North as Dems Vow to Reopen the Border. President Trump Won’t Let It Happen. The White House November 12, 2026 Days after the midterms, caravans of illegal aliens are already marching north to the U.S. — and they’re counting on Democrats to let them in. Why wouldn’t they? Congressional Democrats are vowing to abolish ICE, dismantle DHS, stop deportations, and hand out amnesty while border-state Democrats cut off cooperation on immigration enforcement. It’s the same open borders agenda that unleashed the worst border crisis in American history, but President Donald J. Trump isn’t letting Democrats bring it back. The caravan, in its own words: “There might be a light at the end of the tunnel, a way for us to get in… We believe the Democrats will help us,” said a Nicaraguan migrant who had already been deported once from the United States. “We know that the Democrats are not going to let a point as big as the Latino vote be lost and I think they are going to give us the opportunity to reach to our new homes,” said a migrant traveling with the caravan. “We hear that […] now that Congress has changed, the border has to be open. We have faith in God that [Democrats] will help us,” said a migrant heading for the border. “From what we’ve seen in the news, yes, that is [Democrats’] intention,” said a Guatemalan migrant traveling north. Since the election, Democrats have reinforced those expectations: Rep. Hakeem Jeffries (11/9/26) : “ICE is way out of control. We need to put an end to Donald Trump’s violent mass deportation machine.” Rep. Ayanna Pressley (11/12/26) : “With our new Democratic majority, we must defend our immigrant neighbors… abolish ICE, and extend TPS.” Rep. Rashida Tlaib (11/10/26) : “Abolish ICE now.” Rep.-elect Claire Valdez (11/8/26) : “We have the mandate to… abolish ICE.” Rep. Delia Ramirez (11/8/26) : “Together, we will dismantle DHS and abolish ICE.” Rep. Pramila Jayapal (11/8/26) : “Reining in ICE and getting ICE off of our streets is another massive priority…” Rep. Ayanna Pressley (11/8/26) : “Democrats have a mandate to abolish ICE, shut down detention centers…” Rep. Juan Vargas (11/8/26) : “We need the people that are being deported.” Sen. Alex Padilla (11/4/26) : “Americans have spoken. We’re sick of ICE and DHS’ lawlessness and cruelty. It’s time to rein them in…” Border-state Democrats are already tearing down enforcement: Texas Gov.-elect Gina Hinojosa (11/6/26) : Strict border enforcement “was a dog-and-pony show. It was political theater and nonsense.” Texas Lt. Gov.-elect Vikki Goodwin (11/9/26) : “We need to make sure law enforcement is not aiding and abetting ICE here in Texas.” Houston Mayor John Whitmire (11/9/26) : “We will change our policy regarding contact with ICE… Elections matter.” San Antonio Mayor Gina Ortiz Jones (11/6/26) : “Elections matter.” Austin Mayor Kirk Watson (11/6/26) : “I’ve said Austin ‘cannot and will not play into or perpetuate a policy of fear’ when it comes to immigration… With the change in state leadership, I anticipate being able to better partner with the state on issues… including those related to civil immigration enforcement.” President Trump shut the border down — and it’s staying shut: President Donald J. Trump (11/12/26) : “Here we go again! With the perceived loss by the Republicans in the Midterms – I WAS NOT ON THE BALLOT- the INVASION of our Country is taking place again. Huge CARAVANS are forming and beginning their illegal march through Mexico… But they will not be accepted! MEXICO MUST STOP THEM, NOW, and if they do not do so, the Tariffs on Mexico will be IMMEDIATELY DOUBLED… There will be no leniency!” White House Border Czar Tom Homan (11/11/26) : “Congress may be more blue, Texas may be more blue, but the White House is red, bright red… These caravans [can] come to the border all they want. They’re not going to be released into the United States… We’re not giving one inch on this border.” DHS General Counsel James Percival (11/12/26) : “If they do reach the southern border, they’re going to find a Border Patrol that is extremely ready. The President is still the President. The midterms don’t change that — and we are very prepared to deal with this.”",
+      "translation_sha256": "3b8af37ea0745121d179b30f20060214706644435a2f593b77cb5a135251f5c8"
+    },
+    "roles": [
+      {
+        "entity": "United States",
+        "entity_code": "USA",
+        "role": "readiness",
+        "evidence_quote": "we are very prepared to deal with this.",
+        "rationale": "The White House says Border Patrol is prepared to respond to caravans approaching the southern border."
+      },
+      {
+        "entity": "United States",
+        "entity_code": "USA",
+        "role": "under_pressure",
+        "evidence_quote": "the INVASION of our Country is taking place again.",
+        "rationale": "The president portrays the country as facing an invasion by caravans approaching its border."
+      },
+      {
+        "entity": "Mexico",
+        "entity_code": "MEX",
+        "role": "under_pressure",
+        "evidence_quote": "MEXICO MUST STOP THEM, NOW, and if they do not do so, the Tariffs on Mexico will be IMMEDIATELY DOUBLED",
+        "rationale": "Trump threatens to double tariffs unless Mexico stops the caravans; this explicit coercive threat portrays Mexico as under pressure."
+      }
+    ],
+    "viewpoints": [
+      {
+        "speaker": "The White House",
+        "summary": "The White House presents northbound migrant caravans and Democrats’ stated immigration positions as a renewed border threat, and says the administration will maintain enforcement and prevent entry.",
+        "target": "Migrant caravans, Democratic immigration positions, and border enforcement",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "President Donald J. Trump isn’t letting Democrats bring it back."
+      },
+      {
+        "speaker": "Democratic lawmakers and officials quoted in the release",
+        "summary": "The quoted Democrats advocate abolishing or limiting ICE, changing immigration enforcement, extending temporary protected status, and reducing cooperation with federal enforcement.",
+        "target": "ICE, DHS, deportations, and immigration enforcement",
+        "speaker_sentiment": "mixed",
+        "evidence_quote": "We need to put an end to Donald Trump’s violent mass deportation machine."
+      },
+      {
+        "speaker": "Migrants quoted in the release",
+        "summary": "Several caravan members say they expect Democrats to help them enter the United States.",
+        "target": "Prospects of entering the United States",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "We believe the Democrats will help us"
+      },
+      {
+        "speaker": "President Donald J. Trump",
+        "summary": "Trump calls the caravans an invasion, says they will not be accepted, and threatens doubled tariffs on Mexico unless it stops them.",
+        "target": "Caravans approaching the United States and Mexico’s response",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "But they will not be accepted!"
+      },
+      {
+        "speaker": "White House Border Czar Tom Homan",
+        "summary": "Homan says the caravans will not be released into the United States and that the administration will maintain its border stance.",
+        "target": "Border entry and enforcement",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "They’re not going to be released into the United States"
+      },
+      {
+        "speaker": "DHS General Counsel James Percival",
+        "summary": "Percival says Border Patrol is prepared to respond if the caravans reach the southern border.",
+        "target": "Border Patrol preparedness",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "we are very prepared to deal with this."
+      }
+    ],
+    "evidence_quote": "Days after the midterms, caravans of illegal aliens are already marching north to the U.S. — and they’re counting on Democrats to let them in.",
+    "ticker_message": "The White House pledges border enforcement and threatens doubled tariffs unless Mexico stops migrant caravans.",
+    "review_note": "Mexico is MEX, not Moldova’s MDA. Preserve the pressure role because the complete source explicitly threatens doubled tariffs; a demand alone would not prove coercion. Restore literal original evidence and shorten the24word ticker without inventing word joins. Complete English original, official archive identity and every published field read. Literal original English replaces the old paraphrased private translation only when that private field exists; it is not added to public snapshots. Source-bound agent correction, not signed human review. The previous provider seed/rejection is unavailable, so no provider subcause is inferred and no model input is replayed. Existing global actor/quote/original-English guards remain; clarify actor-specific attribution and use the exact complete country enumeration for count validation. The historical all-item audit remains incomplete.",
+    "source_evidence_fingerprint_after": "83637b0ccc77e1b46d13ecfc269c2bac984511a0ccec30fc041f528741d47d4b"
+  },
+  {
+    "id": "aaeb67e10ba010163335",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T16:46:07.429268+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/12/content_WS6af520ebc6d00ca5f9a0e3a5.html",
+    "reviewed_source_sha256": "e7c80555dc3b9791539ace291d669d3e434a43f320c658698c8250399cf1783f",
+    "source_text_sha256": "e7c80555dc3b9791539ace291d669d3e434a43f320c658698c8250399cf1783f",
+    "source_evidence_fingerprint": "04d91864d85132cdfd6117b0e66be0b104598d2ac800201e82c6272a990ef55d",
+    "source_language": "en",
+    "source_text_chars": 1676,
+    "translated_text_chars": 1676,
+    "translation_complete": true,
+    "translation_evidence": {
+      "source_text_sha256": "e7c80555dc3b9791539ace291d669d3e434a43f320c658698c8250399cf1783f",
+      "english_translation": "BEIJING, Nov. 11 -- Chinese Foreign Minister Wang Yi held talks with Cuban Minister of Foreign Affairs Bruno Rodriguez Parrilla in Beijing on Wednesday. Wang, also a member of the Political Bureau of the Communist Party of China Central Committee, said that the world is facing unprecedented changes in a century, and no matter how the situation evolves, China will firmly support Cuba in safeguarding its national sovereignty and legitimate rights and interests, and in opposing sanctions, blockades and external interference. China stands ready to work with Cuba to deliver on the important consensus reached by the two heads of state, and continuously consolidate and develop the friendly relations between China and Cuba, Wang said. Wang said China is willing to strengthen communication and coordination with Cuba in multilateral fields, continue to support and cooperate with each other on multilateral platforms, and jointly oppose power politics and unilateral acts. Rodriguez said Cuba appreciates China's support and consistently adheres firmly to the one-China principle, opposing interference in China's internal affairs by any external forces. Noting that China plays an important role in safeguarding world peace, championing multilateralism and building a more democratic international order, Rodriguez said Cuba and China share common ground and broad consensus on international and regional issues. Cuba supports the vision of building a community with a shared future for humanity and the four global initiatives put forward by China, and stands ready to further strengthen coordination with China in multilateral areas and deliver more cooperation outcomes.",
+      "translation_sha256": "e7c80555dc3b9791539ace291d669d3e434a43f320c658698c8250399cf1783f"
+    },
+    "roles": [],
+    "viewpoints": [
+      {
+        "speaker": "Wang Yi",
+        "summary": "China will support Cuba’s sovereignty and oppose sanctions, blockades and external interference, while strengthening bilateral and multilateral cooperation.",
+        "target": "Cuba’s national sovereignty, legitimate rights and interests.",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "China will firmly support Cuba in safeguarding its national sovereignty and legitimate rights and interests, and in opposing sanctions, blockades and external interference."
+      },
+      {
+        "speaker": "Bruno Rodríguez Parrilla",
+        "summary": "Cuba appreciates China’s support, endorses the one-China principle, and seeks stronger coordination and cooperation with China.",
+        "target": "China and bilateral cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Cuba appreciates China's support and consistently adheres firmly to the one-China principle, opposing interference in China's internal affairs by any external forces."
+      }
+    ],
+    "review_note": "The Cuba/CZE mismatch led to exact-source review. Both readiness roles were based solely on willingness to cooperate or coordinate, not a stated preparedness or protective-capacity action; remove them rather than merely changing Cuba’s code. Keep the substantive sovereignty/security-diplomacy topics and positive support for Cuba’s rights, without implying approval of external interference. Preserve12Novpublication versus11Novmeeting. Complete English original, official archive identity and every published field read. Literal original English replaces the old paraphrased private translation only when that private field exists; it is not added to public snapshots. Source-bound agent correction, not signed human review. The previous provider seed/rejection is unavailable, so no provider subcause is inferred and no model input is replayed. Existing global actor/quote/original-English guards remain; clarify actor-specific attribution and use the exact complete country enumeration for count validation. The historical all-item audit remains incomplete.",
+    "source_evidence_fingerprint_after": "79e60ce330c3b40f522e0e6a9b5c9d2055b8e8f0593e91a904cc3af520d17d0f"
+  },
+  {
+    "id": "e5fa7a4dc7d50ff79164",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T16:46:07.429407+00:00",
+    "source_url": "https://www.gov.uk/government/news/pm-meetings-with-world-leaders-at-chogm",
+    "reviewed_source_sha256": "cb8d81aec7da84e2fd2d54cea5ceeb81d8a6912588bc8729a19b7e7607472894",
+    "source_text_sha256": "cb8d81aec7da84e2fd2d54cea5ceeb81d8a6912588bc8729a19b7e7607472894",
+    "source_evidence_fingerprint": "91050b130fa8789d9ba8720899642ab2fff4720651e294b625e86d96dfa19720",
+    "source_language": "en",
+    "source_text_chars": 1137,
+    "translated_text_chars": 1137,
+    "translation_complete": true,
+    "translation_evidence": {
+      "source_text_sha256": "cb8d81aec7da84e2fd2d54cea5ceeb81d8a6912588bc8729a19b7e7607472894",
+      "english_translation": "The Prime Minister met a series of world leaders during the retreat at the Commonwealth Heads of Government Meeting in Antigua yesterday. That included meeting the Indian Minister of External Affairs, Subrahmanyam Jaishankar. The Prime Minister underscored his commitment to the close friendship between the UK and India, and both reiterated their desire to end the bloodshed in Ukraine. He also met the Prime Minister of Mauritius, Navin Ramgoolam. During the discussion, the Prime Minister underlined his commitment to working with Mauritius and the United States on a way forward that secured the operation of the Diego Garcia base and protected national security for all three countries. They agreed to work on a shared plan to make further progress by the end of the year. Ahead of the retreat the Prime Minister spoke to the President of the World Bank Ajay Banga. They discussed the Prime Minister’s reset on debt and his focus on ensuring accessible, sustainable finance for small and developing nations through both the Commonwealth and the UK’s Presidency of G20. The Prime Minister returned to the United Kingdom this morning.",
+      "translation_sha256": "cb8d81aec7da84e2fd2d54cea5ceeb81d8a6912588bc8729a19b7e7607472894"
+    },
+    "roles": [
+      {
+        "entity": "United Kingdom",
+        "entity_code": "GBR",
+        "role": "readiness",
+        "evidence_quote": "During the discussion, the Prime Minister underlined his commitment to working with Mauritius and the United States on a way forward that secured the operation of the Diego Garcia base and protected national security for all three countries.",
+        "rationale": "The UK is pursuing a shared plan to secure continued operation of a military base and protect national security."
+      },
+      {
+        "entity": "Mauritius",
+        "entity_code": "MUS",
+        "role": "readiness",
+        "evidence_quote": "During the discussion, the Prime Minister underlined his commitment to working with Mauritius and the United States on a way forward that secured the operation of the Diego Garcia base and protected national security for all three countries.",
+        "rationale": "Mauritius is described as collaborating on a plan to secure the base's operation."
+      },
+      {
+        "entity": "United States",
+        "entity_code": "USA",
+        "role": "readiness",
+        "evidence_quote": "During the discussion, the Prime Minister underlined his commitment to working with Mauritius and the United States on a way forward that secured the operation of the Diego Garcia base and protected national security for all three countries.",
+        "rationale": "The United States is described as collaborating on a plan to secure the base's operation."
+      }
+    ],
+    "viewpoints": [
+      {
+        "speaker": "UK Prime Minister",
+        "summary": "The Prime Minister reaffirmed the UK's commitment to close relations with India and to working with Mauritius and the United States on a plan to secure Diego Garcia's base operations and protect national security.",
+        "target": "UK-India relations and security of the Diego Garcia base",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "During the discussion, the Prime Minister underlined his commitment to working with Mauritius and the United States on a way forward that secured the operation of the Diego Garcia base and protected national security for all three countries."
+      },
+      {
+        "speaker": "UK Prime Minister and India's Minister of External Affairs",
+        "summary": "Both expressed a desire to end the bloodshed in Ukraine.",
+        "target": "Ending the bloodshed in Ukraine.",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "both reiterated their desire to end the bloodshed in Ukraine."
+      }
+    ],
+    "evidence_quote": "During the discussion, the Prime Minister underlined his commitment to working with Mauritius and the United States on a way forward that secured the operation of the Diego Garcia base and protected national security for all three countries.",
+    "ticker_message": "The UK and Mauritius plan further work to secure Diego Garcia base operations and national security.",
+    "review_note": "Mauritius is MUS, not Monaco’s MCO, and the US is USA. The concrete shared plan protects base operations/national security, unlike ordinary diplomatic willingness. Preserve planned rather than completed status. Positive sentiment targets ending bloodshed rather than the war itself; restore literal quotes and shorten the20word ticker. Complete English original, official archive identity and every published field read. Literal original English replaces the old paraphrased private translation only when that private field exists; it is not added to public snapshots. Source-bound agent correction, not signed human review. The previous provider seed/rejection is unavailable, so no provider subcause is inferred and no model input is replayed. Existing global actor/quote/original-English guards remain; clarify actor-specific attribution and use the exact complete country enumeration for count validation. The historical all-item audit remains incomplete.",
+    "source_evidence_fingerprint_after": "edfcbbe53ad81b3f23c8c73c3b64871628d3285b019e77868727630ee5d0adec"
+  },
+  {
+    "id": "080a7894bf76af05fa49",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T16:46:07.429614+00:00",
+    "source_url": "https://www.canada.ca/en/global-affairs/news/2026/10/joint-statement-on-democratic-peoples-republic-of-korea-dprk-sanctions.html",
+    "reviewed_source_sha256": "464e565703f3ef9f2dd8832cf5dde3600914fe5de8daad1e49f7f5df6da24aed",
+    "source_text_sha256": "464e565703f3ef9f2dd8832cf5dde3600914fe5de8daad1e49f7f5df6da24aed",
+    "source_evidence_fingerprint": "9815733be9dffa98395939eddfc1d3d4f743264958c04249df45206ead2dc90b",
+    "source_language": "en",
+    "source_text_chars": 2227,
+    "translated_text_chars": 2227,
+    "translation_complete": true,
+    "translation_evidence": {
+      "source_text_sha256": "464e565703f3ef9f2dd8832cf5dde3600914fe5de8daad1e49f7f5df6da24aed",
+      "english_translation": "Joint Statement on Democratic People’s Republic of Korea (DPRK) Sanctions From: Global Affairs Canada Statement October 28, 2026 – Ottawa, Ontario - Global Affairs Canada The text of the following statement was released by Australia, Canada, France, Germany, Italy, Japan, the Netherlands, New Zealand, the Republic of Korea, the United Kingdom, the United States, and the European Union. “Throughout October and today, the European Union (EU) and the governments of Australia and the United States have implemented sanctions to target the Democratic People’s Republic of Korea’s (DPRK) use of overseas workers, malicious cyber activities, and actors involved in unlawful DPRK-Russia cooperation. Their actions represent their efforts to disrupt the DPRK’s ability to support its unlawful development of weapons of mass destruction (WMD) and ballistic missiles, and to counter unlawful DPRK-Russia military cooperation. “These designations build on detailed reporting published by the Multilateral Sanctions Monitoring Team (MSMT), which monitors and reports on DPRK’s non-compliance with UN Security Council resolutions in the absence of the UNSCR 1718 Committee Panel of Experts, whose mandate renewal was vetoed by Russia in 2024. The MSMT’s first and second reports outlined the DPRK’s unlawful military cooperation with Russia, along with cyber-enabled IT worker fraud, both of which serve to fund Pyongyang’s unlawful weapons programs. In September 2026, the MSMT released its third report detailing the DPRK’s deployment of overseas workers to generate revenue for its WMD and ballistic missile programs. The MSMT will continue to monitor, expose, and report on attempts to violate and evade UN sanctions by the DPRK. “The MSMT and EU reaffirm our commitment to the complete, verifiable, and irreversible denuclearization of the DPRK, calling on it to abandon its unlawful WMD and ballistic missile programs, and taking action to counter DPRK attempts to violate and evade UN sanctions. We continue to strongly support the implementation of all DPRK-related UN Security Council resolutions. We call on all UN Member States, and especially permanent members of the Security Council, to fully implement these resolutions.”",
+      "translation_sha256": "464e565703f3ef9f2dd8832cf5dde3600914fe5de8daad1e49f7f5df6da24aed"
+    },
+    "roles": [
+      {
+        "entity": "Australia",
+        "entity_code": "AUS",
+        "role": "readiness",
+        "evidence_quote": "Throughout October and today, the European Union (EU) and the governments of Australia and the United States have implemented sanctions to target the Democratic People’s Republic of Korea’s (DPRK) use of overseas workers, malicious cyber activities, and actors involved in unlawful DPRK-Russia cooperation.",
+        "rationale": "Australia is explicitly reported to have imposed sanctions targeting DPRK activities."
+      },
+      {
+        "entity": "United States",
+        "entity_code": "USA",
+        "role": "readiness",
+        "evidence_quote": "Throughout October and today, the European Union (EU) and the governments of Australia and the United States have implemented sanctions to target the Democratic People’s Republic of Korea’s (DPRK) use of overseas workers, malicious cyber activities, and actors involved in unlawful DPRK-Russia cooperation.",
+        "rationale": "The United States is explicitly reported to have imposed sanctions targeting DPRK activities."
+      },
+      {
+        "entity": "European Union",
+        "entity_code": "EU",
+        "role": "readiness",
+        "evidence_quote": "Throughout October and today, the European Union (EU) and the governments of Australia and the United States have implemented sanctions to target the Democratic People’s Republic of Korea’s (DPRK) use of overseas workers, malicious cyber activities, and actors involved in unlawful DPRK-Russia cooperation.",
+        "rationale": "The EU is explicitly reported to have imposed sanctions targeting DPRK activities."
+      }
+    ],
+    "viewpoints": [
+      {
+        "speaker": "Joint statement signatories",
+        "summary": "The signatories report sanctions targeting DPRK overseas-worker operations, malicious cyber activity and unlawful DPRK-Russia cooperation, intended to disrupt support for WMD and ballistic-missile programmes. They call for denuclearization and full implementation of UN Security Council resolutions.",
+        "target": "DPRK weapons programmes, sanctions evasion and military cooperation with Russia",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "We call on all UN Member States, and especially permanent members of the Security Council, to fully implement these resolutions."
+      }
+    ],
+    "evidence_quote": "Their actions represent their efforts to disrupt the DPRK’s ability to support its unlawful development of weapons of mass destruction (WMD) and ballistic missiles, and to counter unlawful DPRK-Russia military cooperation.",
+    "topics": [
+      "nuclear_cbrn",
+      "cyber",
+      "economic_financial_security",
+      "military_defence",
+      "diplomacy_alliances"
+    ],
+    "short_rationale": "The statement reports sanctions targeting overseas-worker revenue, cyber activity and unlawful DPRK–Russia military cooperation to disrupt funding for WMD and ballistic-missile programmes. These are concrete nuclear, cyber, economic-security, military and international-security measures.",
+    "review_note": "Australia is AUS, not Austria’s AUT. The source reports implemented sanctions by AU/US/EU; Canada’s co-signature is not proof of Canadian implementation. Generic DPRK–Russia military cooperation and weapons development establish military/WMD topics but no particular attack, threat or demonstration supporting the two projecting-power roles; remove those unsupported roles and replace armed_conflict with military_defence. Restore every retained quotation to the exact English original. Complete English original, official archive identity and every published field read. Literal original English replaces the old paraphrased private translation only when that private field exists; it is not added to public snapshots. Source-bound agent correction, not signed human review. The previous provider seed/rejection is unavailable, so no provider subcause is inferred and no model input is replayed. Existing global actor/quote/original-English guards remain; clarify actor-specific attribution and use the exact complete country enumeration for count validation. The historical all-item audit remains incomplete.",
+    "source_evidence_fingerprint_after": "03d1b633a13b68f569fe65421f1a1b199a091031dc7aea240d2930334f1eedfd"
+  },
+  {
+    "id": "4ae29c7771c120159173",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T16:46:07.429909+00:00",
+    "source_url": "https://www.canada.ca/en/global-affairs/news/2026/10/joint-statement-on-iran-october-12.html",
+    "reviewed_source_sha256": "a6bd4ba716a40e06bedee305ccadb8a592eddb8e1625f26ba8311bebfe7be932",
+    "source_text_sha256": "a6bd4ba716a40e06bedee305ccadb8a592eddb8e1625f26ba8311bebfe7be932",
+    "source_evidence_fingerprint": "75eea6d64d33f3c9eff78ca2de921a59a777c9b19e379422c348d17c7b8fde34",
+    "source_language": "en",
+    "source_text_chars": 1732,
+    "translated_text_chars": 1732,
+    "translation_complete": true,
+    "translation_evidence": {
+      "source_text_sha256": "a6bd4ba716a40e06bedee305ccadb8a592eddb8e1625f26ba8311bebfe7be932",
+      "english_translation": "Joint statement on Iran, October 12 From: Global Affairs Canada Statement October 12, 2026 - Ottawa, Ontario - Global Affairs Canada “The Foreign Ministers of Australia, Austria, Belgium, Bulgaria, Canada, Croatia, Czech Republic, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Ireland, Latvia, Lithuania, Luxembourg, Netherlands, New Zealand, Norway, Portugal, Romania, Slovakia, Slovenia, Spain, Sweden, the United Kingdom and the United States condemn in the strongest terms Iran’s use of violent attacks, including the acts of lethal plotting, arson, sabotage, cyber-attacks, and other hybrid activities against us and our partners. “We recognise the United Kingdom’s attribution of Iran’s involvement in the incident at RAF Fairford on 27 September. The UK has also confirmed this event demonstrates the IRGC's continued willingness to project hostile activity beyond its borders through covert networks and proxy actors. “This comes soon after the recent campaign of attacks across Europe targeting Jewish communities, Iranian journalists and U.S. interests, claimed by Harakat Ashab al-Yamin al-Islamiya (HAYI). “Any attempt by Iran to threaten, silence, intimidate, harass, harm, or coerce people on our territory through proxies or any other means is unacceptable. Anyone who conducts hostile activities on behalf of Iran, or any other state, should know that we will take action to identify, investigate, disrupt and prosecute these acts. Iran should be in no doubt that we are united and remain committed to safeguarding our sovereignty and strengthening our international coordination, bolstering our national resilience, protecting our communities and ensuring that those responsible are held to account.”",
+      "translation_sha256": "a6bd4ba716a40e06bedee305ccadb8a592eddb8e1625f26ba8311bebfe7be932"
+    },
+    "roles": [
+      {
+        "entity": "Iran",
+        "entity_code": "IRN",
+        "role": "projecting_power",
+        "evidence_quote": "condemn in the strongest terms Iran’s use of violent attacks, including the acts of lethal plotting, arson, sabotage, cyber-attacks, and other hybrid activities against us and our partners.",
+        "rationale": "The statement attributes attacks and coercive hostile activity beyond Iran’s borders to Iran."
+      },
+      {
+        "entity": "United Kingdom",
+        "entity_code": "GBR",
+        "role": "under_pressure",
+        "evidence_quote": "We recognise the United Kingdom’s attribution of Iran’s involvement in the incident at RAF Fairford on 27 September.",
+        "rationale": "The UK is portrayed as affected by an incident attributed to Iran."
+      },
+      {
+        "entity": "Canada",
+        "entity_code": "CAN",
+        "role": "readiness",
+        "evidence_quote": "Anyone who conducts hostile activities on behalf of Iran, or any other state, should know that we will take action to identify, investigate, disrupt and prosecute these acts.",
+        "rationale": "Canada is among the signatories committing to coordinated action against hostile activity and to strengthening resilience and protecting communities."
+      },
+      {
+        "entity": "Signatory foreign ministers",
+        "entity_code": "OTHER",
+        "role": "readiness",
+        "evidence_quote": "Iran should be in no doubt that we are united and remain committed to safeguarding our sovereignty and strengthening our international coordination, bolstering our national resilience, protecting our communities and ensuring that those responsible are held to account.",
+        "rationale": "The signatory states collectively commit to coordination, resilience and protection against hostile activity."
+      }
+    ],
+    "viewpoints": [
+      {
+        "speaker": "Foreign ministers of the listed signatory states",
+        "summary": "The signatories condemn attacks and coercive activity attributed to Iran and commit to coordinated investigation, disruption, prosecution, sovereignty protection and resilience.",
+        "target": "Iran-attributed hostile activities against the signatories and their partners.",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "condemn in the strongest terms Iran’s use of violent attacks, including the acts of lethal plotting, arson, sabotage, cyber-attacks, and other hybrid activities against us and our partners."
+      }
+    ],
+    "evidence_quote": "condemn in the strongest terms Iran’s use of violent attacks, including the acts of lethal plotting, arson, sabotage, cyber-attacks, and other hybrid activities against us and our partners.",
+    "topics": [
+      "sovereignty_borders",
+      "cyber",
+      "terrorism_organised_crime",
+      "diplomacy_alliances",
+      "civil_protection"
+    ],
+    "english_summary": "Foreign ministers from 29 countries condemn Iran-attributed violent and covert activities, including the incident at RAF Fairford and attacks claimed by HAYI. They pledge coordinated efforts to protect communities, investigate and disrupt hostile acts, and hold those responsible accountable.",
+    "review_note": "Iran is IRN, not Ireland’s IRL. The source’s explicit complete country enumeration has29distinct countries, not30. Hybrid activities alone do not establish information operations; no separate residual threat supports other_security beyond the specific selected topics. Restore literal quotes and target the negative stance at hostile activity rather than community protection. Complete English original, official archive identity and every published field read. Literal original English replaces the old paraphrased private translation only when that private field exists; it is not added to public snapshots. Source-bound agent correction, not signed human review. The previous provider seed/rejection is unavailable, so no provider subcause is inferred and no model input is replayed. Existing global actor/quote/original-English guards remain; clarify actor-specific attribution and use the exact complete country enumeration for count validation. The historical all-item audit remains incomplete.",
+    "source_evidence_fingerprint_after": "bd76c663c71340bf52f7052edc58a2ae70c0a3a75c0762dc9b915d1f9e10311c"
+  },
+  {
+    "id": "ef6a3ec8ed059fad3f1d",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T16:46:07.430150+00:00",
+    "source_url": "https://www.canada.ca/en/global-affairs/news/2026/10/minister-anand-meets-with-united-arab-emirates-deputy-prime-minister-and-minister-of-foreign-affairs.html",
+    "reviewed_source_sha256": "3348f97431f2493667f49a94d03d06f9688247a754c6414c88cef97fd3efb899",
+    "source_text_sha256": "3348f97431f2493667f49a94d03d06f9688247a754c6414c88cef97fd3efb899",
+    "source_evidence_fingerprint": "5da03f07a039276f6d1052b9f6422d94f177c7cd75b37fd98dad5b32af55db84",
+    "source_language": "en",
+    "source_text_chars": 1907,
+    "translated_text_chars": 1907,
+    "translation_complete": true,
+    "translation_evidence": {
+      "source_text_sha256": "3348f97431f2493667f49a94d03d06f9688247a754c6414c88cef97fd3efb899",
+      "english_translation": "Minister Anand meets with United Arab Emirates’ Deputy Prime Minister and Minister of Foreign Affairs From: Global Affairs Canada Readout October 16, 2026 - Abu Dhabi, United Arab Emirates - Global Affairs Canada The Honourable Anita Anand, Minister of Foreign Affairs, met with His Highness Sheikh Abdullah bin Zayed Al Nahyan, Deputy Prime Minister and Minister of Foreign Affairs of the United Arab Emirates (UAE). Minister Anand reiterated Canada’s steadfast solidarity with the UAE and other Gulf partners as they continue to face Iran’s attacks on their territory. She underscored the importance of pursuing diplomatic de-escalation efforts and promoting lasting peace and security in the Middle East. The Minister also emphasized Canada’s unwavering commitment to working with the UAE to advance these shared objectives. The ministers welcomed the significant momentum generated by Prime Minister Carney’s historic visit to the UAE in November 2025, which set the two countries on an ambitious path toward deeper cooperation. The ministers reaffirmed their shared commitment to advancing a sustained future-focused partnership that delivers prosperity, security and opportunity for both countries across sectors including diplomacy, trade, investment, defence and security, artificial intelligence and innovation, infrastructure and people-to-people ties. The ministers highlighted the growing importance of the Canada-UAE relationship in supporting economic growth and resilience, regional stability and long-term prosperity. Minister Anand welcomed Emirati partners, investors, students and visitors to Canada, highlighting the important role they play in building an enduring friendship between the two countries. The ministers agreed to remain in close contact. Related products Minister Anand to travel to India and the United Arab Emirates Associated links Canada-United Arab Emirates relations",
+      "translation_sha256": "3348f97431f2493667f49a94d03d06f9688247a754c6414c88cef97fd3efb899"
+    },
+    "roles": [
+      {
+        "entity": "United Arab Emirates",
+        "entity_code": "ARE",
+        "role": "under_pressure",
+        "evidence_quote": "Minister Anand reiterated Canada’s steadfast solidarity with the UAE and other Gulf partners as they continue to face Iran’s attacks on their territory.",
+        "rationale": "The UAE is explicitly described as facing attacks on its territory."
+      },
+      {
+        "entity": "Iran",
+        "entity_code": "IRN",
+        "role": "projecting_power",
+        "evidence_quote": "Minister Anand reiterated Canada’s steadfast solidarity with the UAE and other Gulf partners as they continue to face Iran’s attacks on their territory.",
+        "rationale": "Iran is reported to be conducting attacks against Gulf partners."
+      }
+    ],
+    "viewpoints": [
+      {
+        "speaker": "Canada’s Minister of Foreign Affairs, Anita Anand",
+        "summary": "Anand expressed solidarity with the UAE and Gulf partners facing Iranian attacks, and emphasized diplomatic de-escalation, lasting regional peace and security, and continued Canada-UAE cooperation.",
+        "target": "Iran’s attacks on the UAE and other Gulf partners’ territory.",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "Minister Anand reiterated Canada’s steadfast solidarity with the UAE and other Gulf partners as they continue to face Iran’s attacks on their territory."
+      }
+    ],
+    "evidence_quote": "Minister Anand reiterated Canada’s steadfast solidarity with the UAE and other Gulf partners as they continue to face Iran’s attacks on their territory.",
+    "review_note": "The UAE is ARE and Iran is IRN, not Ireland’s IRL. Restore the exact English original for all evidence and make the negative stance target the attacks, not diplomatic de-escalation. Retain the incidental-AI-sector exclusion: a broad cooperation list does not establish a substantive AI security proposition. Complete English original, official archive identity and every published field read. Literal original English replaces the old paraphrased private translation only when that private field exists; it is not added to public snapshots. Source-bound agent correction, not signed human review. The previous provider seed/rejection is unavailable, so no provider subcause is inferred and no model input is replayed. Existing global actor/quote/original-English guards remain; clarify actor-specific attribution and use the exact complete country enumeration for count validation. The historical all-item audit remains incomplete.",
+    "source_evidence_fingerprint_after": "ee6840d281563dfb5c28e2b73a4894fc17857cc472721a55e046b5650944f5cb"
+  },
+  {
+    "id": "de8ec3d0324192011e4c",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T16:46:07.430356+00:00",
+    "source_url": "https://www.whitehouse.gov/releases/2026/11/secretary-hegseth-torches-baseless-impeachment-stunt-this-is-not-patriotism-this-is-sabotage/",
+    "reviewed_source_sha256": "8e8381b424930273986c3cc955ec49849a24a2038ccaad95d3488c6bab75bda7",
+    "source_text_sha256": "8e8381b424930273986c3cc955ec49849a24a2038ccaad95d3488c6bab75bda7",
+    "source_evidence_fingerprint": "db70630ef215d95edf1b90e7038155a8843e84f615c1981458719095959f9765",
+    "source_language": "en",
+    "source_text_chars": 24325,
+    "translated_text_chars": 24325,
+    "translation_complete": true,
+    "translation_evidence": {
+      "source_text_sha256": "8e8381b424930273986c3cc955ec49849a24a2038ccaad95d3488c6bab75bda7",
+      "english_translation": "Releases Secretary Hegseth Torches Baseless Impeachment Stunt: “This Is Not Patriotism; This Is Sabotage” The White House November 10, 2026 This morning, Secretary of War Pete Hegseth systematically dismantled the desperate, ego-driven impeachment hoax by a disgruntled and defeated Congressman. Secretary Hegseth made clear that every operation targeted in the eight articles was lawful, ordered by the Commander-in-Chief, properly notified to Congress, and carried out by warriors who delivered decisive results. He also made clear that this is not oversight; it is a political spectacle aimed at President Donald J. Trump and the men and women who defend our country. “What one disgruntled and defeated Congressman is attempting is not oversight and it’s not accountability. It’s a political spectacle — a personal manifesto driven by ego and resentment, timed for one man’s final days in Congress to try to do damage to this President, this country, and most irresponsibly, the Warriors who defend it. It’s a farce and it’s a stunt, and everybody knows it.” ( Watch ) “In the 250 years of our American Republic, no Secretary of War or Secretary of Defense has ever been impeached for carrying out lawful military operations — and in our case, successful ones at that — not once, War Powers resolution or not. Not under Reagan in Lebanon; not under Clinton in Kosovo; not under Obama in Iraq and Syria; not under Biden in Iraq and Syria. That’s the standard… And one disgruntled Congressman wants to shred it over policy disagreements.” ( Watch ) “That’s what it is: policy disagreements — not high crimes, not misdemeanors, not treason, not bribery, not the kinds of offenses the founders intended when they wrote the impeachment clause. The proper remedy for a policy disagreement? It’s legislation. It’s debate. It’s the next Presidential election. It’s not handing the House and Senate floor to the Democrats so that they can run a show trial against the President and the Secretary of War while Republicans still control Congress and should be delivering wins for the American people.” ( Watch ) “For the first time in American history, a Cabinet secretary overseeing America’s military is being attacked not for losing conflicts with our enemies, but for winning them. Condemned not for defeat, but for military victory.” ( Watch ) “As for the articles themselves — Iran, the cartels, Maduro, Yemen — every one was a lawful operation ordered by the Commander-in-Chief, then ordered by myself, notified to Congress, and executed by American warriors who did their jobs.” ( Watch ) “This is not about me. Politicians in Washington have accused the sailors and the pilots who struck narcoterrorist boats of war crimes for doing their job. Senators, in cute videos, have suggested the same. This resolution is the next step: put the Secretary on trial today and the men and women who carried out those orders tomorrow. If they want to come for the warriors, they’re going to have to come through me.” ( Watch ) “We’ve seen this show before. They impeached President Trump over a perfect phone call; they impeached him again in his final week in office. Both times they failed, both times he came back stronger, and the American people sent him back to the White House. Now, they’re trying a third time — this time against a member of his Cabinet. They will fail again.” ( Watch ) “Let’s be clear about what this resolution actually does. It tells our enemies — Iran, the cartels, every adversary watching — that the United States will actually punish its own warriors and its own civilian leadership for successfully executing lawful military operations… It puts a target on the backs of American warriors by signaling that Congress will undermine their missions in real time. This is not patriotism; this is sabotage.” ( Watch ) “In Operation Epic Fury, by every measure, we achieved a historic military victory… We control the Strait of Hormuz. Crazy Islamists in Tehran will never, ever have a nuclear weapon. A historic effort, only made possible by a courageous Commander-in-Chief.” ( Watch ) “From Day One, President Trump made homeland security national security. We sent American troops to lock down the southwest border and choked off the cartel pipeline of human smuggling, of drugs, and death. Then, we took the fight to them… Thousands of American lives saved with every drug boat sunk and every shipment prevented.” ( Watch ) “President Trump gave this Department what it has not had in a generation: a Commander-in-Chief with the courage to lead and the resolve to win. I stand behind every one of these operations. I was proud to execute them — and I would do it again tomorrow.” ( Watch ) “We will not apologize for putting American lives first. We will not apologize for stopping the flow of drugs that kill our citizens. We will not apologize for destroying the capabilities of a regime that chants ‘death to America.’” ( Watch ) “We’ve never had a better Commander-in-Chief, full stop. I get to watch him every single day. He lives and breathes America First and it’s the honor of a lifetime to be his Secretary of War.” ( Watch ) The support for Secretary Hegseth has been swift and unambiguous: President Donald J. Trump : “Pete Hegseth gets an ‘A’ PLUS, PLUS, PLUS for his defense against a disgruntled, angry, defeated, former Congressman, Thomas Massie, a TOTAL LOSER!” Vice President JD Vance : “Has Pete Hegseth committed impeachable crimes? The question is absurd and the answer is: obviously not. Like so much of Congress, impeachment has become a ridiculous show that stands in for actual policymaking. Congress has so many tools for registering its policy disagreements. Rather than use them, they’re going to try to impeach Pete Hegseth. They did the same to Donald Trump. Legislation is hard. Impeachments are easy (and ultimately, inconsequential). The irony is that legislators are most angry at Pete on the issues where he’s most correct: repositioning forces away from Europe/Ukraine and reorganizing the general officer corps. This isn’t about Iran, this is about the fact that Pete took on the bureaucracy at the Pentagon.” Speaker of the House of Representatives Mike Johnson : “The impeachment effort is a political gambit for attention… The idea that you would impeach the Secretary of War at a time of international conflict sends a terrible message to our enemies and our allies, and we’re not going to play that game… It’s just purely for people to get attention, and it’s shameful.” Secretary of State Marco Rubio : “Not only did Pete execute on a direct order from the Commander-in-Chief [who], in our Constitution, is empowered and trusted with the job of keeping Americans safe, but they did it quite effectively…” Attorney General Todd Blanche : “He is executing on President Trump’s mission… When you hear [this] rhetoric coming out of the Hill that he’s doing something illegal or wrong, that’s not true — and guess what? Every single Congressman knows that… We very much support Pete and we very much support the work that he’s doing working for this Administration.” Secretary of Veterans Affairs Doug Collins : “@SecWar has defended vital U.S. interests and helped inspire record-high recruiting levels in America’s Armed Forces. He’s also been a great partner as @DeptofWar and @DeptVetAffairs work together to support servicemembers as they transition to Veterans. Proud to call him a colleague and friend.” Secretary of the Interior Doug Burgum : “Together with @POTUS, @SecWar has overseen historically successful military operations, for which America, and the entire world, are safer. He has cut red tape to unleash innovation and modernize our military technologies. He has sent thousands of troops to secure the Southern Border. He has deployed the National Guard to make our cities, including our capital, safe again. And he has strengthened relationships with our allies to deter adversaries and protect the United States. This is America-First leadership in action.” Secretary of Agriculture Brooke Rollins : “Secretary Hegseth is doing exactly what President Trump promised for the American people: putting AMERICA FIRST and Making our Military STRONG Again. Our brave men and women in uniform deserve LEADERSHIP focused on defending our nation, not being dragged into political games. Alongside @SecWar: We will stand. We will fight. We will defend this republic.” Secretary of Homeland Security Markwayne Mullin : “Under the historic leadership of President Trump, @DHSgov has had NO stronger partner on border security than @PeteHegseth and @DeptofWar. Together, we have locked down the border, choked off the cartels’ pipeline, and saved American lives. Pete is a patriot and a warfighter, and I am proud to call him a friend.” Secretary of Housing and Urban Development Scott Turner : “Under @SecWar’s leadership, our military has eliminated top threats to our homeland and modernized our warfighting capabilities to protect the American people. Impeaching the Secretary of War for lawful military action sets a dangerous precedent. Congress should be focused on representing and delivering real results for the American people.” Administrator of the Small Business Administration Kelly Loeffler : “Thanks to @SecWar, military recruitment has reached record highs, the U.S. has eliminated dangerous terrorists and cartel leaders around the world, our border is secure, and our warfighters are stronger than ever – that’s what @POTUS promised his Admin would deliver. Secretary Hegseth has also already strengthened our supply chains by recognizing that small businesses comprise over 70% of the defense industrial base and are essential to American military readiness. It is my honor to work with him on our Smaller War Plants Commission, which is making historic investments in small manufacturers to bolster our capabilities, advance innovation, and grow the Arsenal of Freedom that secures peace through strength. I’m proud to stand with @SecWar and this vital mission.” Administrator of the Environmental Protection Agency Lee Zeldin : “Pete Hegseth is an American patriot and an exceptional Secretary of War! Military recruitment has been hitting record numbers and troop morale has been surging with @PeteHegseth at the tip of the spear.” Sen. Bernie Moreno : “The idea that a failed Congressman wants to make a political point just because he’s bitter about a defeat is gross.” Rep. Andrew Clyde : “As a 28-year Navy combat veteran, I know what it takes to protect our nation and preserve our freedoms. Secretary of War Pete Hegseth has my full support.” Rep. Randy Fine : “I trusted Pete Hegseth with my oldest son this summer when he joined the @USNavy. I don’t regret that decision one bit. Thomas Massie’s almost illiterate motion is a fitting disgrace for a petulant loser. Or what I’d expect from someone with the mental capacity of a pinecone. I stand with @SecWar.” Rep. Nancy Mace : “Vote on Hegseth impeachment is at 5:30pm today – I will not be voting to impeach. The Iran war is through no fault of his own and he should not be the one scapegoated for it. I fully support the changes Hegseth has made to the DoW to make our fighting force the very best it can be.” Rep. Cory Mills : “I will be supporting our @SecWar as he’s done an amazing job returning our military to its full strength and living the warrior ethos!” Rep. Ralph Norman : “@SecWar has my full support, and I remain opposed to efforts to impeach him. He has worked tirelessly to restore strength at the Department of War by putting military readiness and our warfighters FIRST. No one has done more to reestablish the strength and credibility of our military on the world stage.” Rep. Andy Ogles : “I stand with @SecWar… He’s a patriot who has delivered great results for our armed forces.” Rep. Burgess Owens : “And for years we actually thought Massie was a ‘principled’ Republican… in the end, truth prevails. He’s always been a slick Democrat. Now an unhinged, angry one.” Rep. William Timmons : “I stand firmly with Secretary Hegseth. Impeachment is one of the most serious powers entrusted to Congress, and Massie’s rush to bring these charges directly to the House floor treats that responsibility like a political stunt.” Rep. Derrick Van Orden : “Massie is a shameless contrarian who is begging for attention by trying to impeach @secwar before he loses the platform he had as a member of congress. In FOURTEEN YEARS he has never got a bill signed into law. So what the hell has he been doing? Show Boating.” Rep. Ryan Zinke : “I think it’s a classic case of showboating by a largely discredited, defeated, and disgraced lawmaker—Thomas Massie… I think Pete Hegseth has done a great job. This is unfortunate showboating from Thomas Massie.” The Wall Street Journal Editorial Board : “Mr. Jeffries may think this is a free vote he can give his left-wingers before Democrats take control in January. But voters will see through this and notice that Democrats are more preoccupied with shooting at Mr. Hegseth than bringing the war in Iran to a victorious end.” Macdonald-Laurier Institute Senior Fellow Brian L. Cox : “Hey Rep Massie. International law prof & retired military lawyer here. I read the articles of impeachment you filed against @SecWar today. And it’s clear you don’t have a clue what you’re talking about… Each of the articles includes an assertion that SECWAR Hegseth ‘will remain a threat to the Constitution if allowed to remain in office,’ or words to that effect. In reality, the articles of impeachment are a sham – from beginning to end. And it is Rep Massie, not Sec Hegseth, who IS a clear & present threat to the Constitution – for abusing the impeachment powers vested in Congress by distorting international AND domestic law to create the false appearance that Hegseth’s conduct amounts to ‘high Crimes and Misdemeanors.’” Former White House Chief of Staff Reince Priebus : “What order did Pete Hegseth order or not follow-through on that is impeachable? Massie is a grandstanding axe grinder. This is all for show… There’s nothing here.” Former Department of Justice Chief of Staff Chad Mizelle : “The War Powers Resolution of 1973 never names the Secretary of War or imposes any duties on him. Charging Hegseth with violating it for executing the President’s orders is a farce and a waste of time. Congress could be doing real work right now instead of staging a political spectacle over a statute that does not even apply to the person they are targeting.” Fox News Channel Legal Editor Kerri Urbahn : “These Articles of Impeachment, particularly the ones saying that Secretary Hegseth violated the federal statute that talks about notifying Congress and the like, I think they just fall so short.” The Washington Examiner Chief Political Correspondent Byron York : “Reading through Thomas Massie’s articles of impeachment against Pete Hegseth. There are 8 articles. Articles 1, 2, and 3 all accuse Hegseth of violating the War Powers Resolution by waging war in Iran. You might ask yourself: Did Pete Hegseth order US forces into action in Iran? I thought President Trump did that. That’s a good question; from the very beginning, Hegseth appears to serve as a stand-in for Massie’s real desire, which is to impeach Trump… Massie is clearly pushing these articles because he is racing the clock against his own departure from Congress on January 3, having been defeated in a Republican primary in his home state of Kentucky. There is only so much time left to do damage, and with this BS impeachment, Massie is trying to make the most of it.” Nassau County (NY) Executive Bruce Blakeman : “On the anniversary of the Marine Corps I find it disgraceful that Thomas Massie would move to impeach Pete Hegseth a military veteran and Patriot who restored our military capabilities. Massie is a petulant and small man not worthy of serving in the House of Representatives.” Veteran Action Founder Mark Lucas : “Side with Massie and Jeffries to impeach Pete Hegseth, and you won’t have a future in the Republican Party. @VeteranAction is watching every vote. Vote NO.” Veteran Action : “Thomas Massie is a disgruntled, angry, defeated, former Congressman. Veteran Action stands with @PeteHegseth. Tell Congress to vote NO on the impeachment.” Article III Project Founder and President Mike Davis : “This Hegseth impeachment is garbage. Congress declares war. The president makes war. He can repel sudden attack. He can protect American troops, assets, and allies. He does not need a declaration of war. Where were Massie’s articles of impeachment against Lloyd Austin after Afghanistan? They won’t go after Trump. So they go after Pete. Pete Hegseth is a bold and fearless warrior for the Constitution. He is highly effective. He is doing his job. Call your House Rep. Oppose this bogus impeachment.” Former Deputy National Security Adviser Victoria Coates : “It’s political theater at its worst because the subject is deadly serious. These are our warfighters and they’re being used as pawns. Unfortunately, I think this is a preview of what we’re going to see out of the next Democrat Congress. Congressman Massie should be ashamed of himself for trying to take advantage of these last couple of weeks for this kind of performance.” NewsNation host Katie Pavlich : “After months of claiming they care about affordability, Democrats in Congress, along with Republican losers like Thomas Massie and Thom Tillis, have their sights focused on Secretary of War Pete Hegseth. They’re demanding impeachment, citing an array of emotional reasons and international law that doesn’t exist… Hegseth is a patriot fulfilling his oath.” Harvard Law Professor Emeritus Alan Dershowitz : “I would be honored to help defend him because these are not impeachable offenses… None of the grounds that are in the Massie allegations come even close to meeting that standard.” Attorney Mehek Cooke : “As an attorney my advice to @RepThomasMassie: @SecWar isn’t going anywhere. YOU are. SCOTUS rejected Congress bypassing the President to issue binding orders. You can’t impeach Hegseth for defying an order Congress lacked power to issue. Your articles lack legal foundation.” Article III Project Senior Counsel Will Chamberlain : “Everything about this Hegseth impeachment is like a perfect microcosm of @RepThomasMassie’s passive-aggressiveness, cowardice, resentment, and envy. – He’s trying to get Hegseth impeached instead of Trump, who he’s still too cowardly to go after personally. – He’s going after Hegseth because Hegseth endorsed against him in his primary. – He’s using legal arguments he knows are frivolous. Thomas Massie has been in the House for well over a decade, he knows concurrent resolutions are non-binding, but he’s saying that failing to defy his commander-in-chief and adhere to a non-binding Congressional resolution is an impeachable offense. – And to top it all off, he’s saying ‘this is all for Hegseth’s own good’ with a smug insinuation that the evidence Massie does not possess will doom him. – This, from the guy who talked about ‘how much work he and Trump still had to do together’ during his primary, and who published an out-of-date Trump endorsement when Trump had endorsed his opponent. Thomas Massie is a weak, pathetic excuse for a man.” Journalist Lara Logan : “The Sec of War has not committed any crime. Massie cannot possibly be so ignorant to the functioning of govt that he does not know the principal military advisors to the President on war in Iran are the Chairman of the Joint Chiefs & the Centcom Commander. So if the Iran war is his issue, he is going after the wrong man. Punishing Pete Hegseth for restoring the U.S. Military to the strength & organization needed to defend this country from all enemies both foreign & domestic is an odd choice. I relish all the attacks that will come at me for saying this – bring it on. Massie is wrong.” Samaritan’s Purse President Franklin Graham : “I believe the real reason they are coming after Secretary Hegseth is because he has taken on the anti-God, woke, and DEI initiatives that the Biden administration had pushed down the throats of our military. Since Secretary Hegseth has been at the Pentagon, he’s been cleaning house—and millions of Americans are grateful. I encourage everyone to pray for him, that God would give him strength for this difficult hour.” Article III Project Senior Counsel Josh Hammer : “Patriots stand with @PeteHegseth.” Lieutenant Colonel Robert “Buzz” Patterson, USAF (Ret.) : “Massie is trying to impeach him and @PeteHegseth is changing our military for the better! This is huge! I support Pete. He’s a great dude and we need him.” Center for Renewing America Executive Director Wade Miller : “The good news is that voters already impeached Massie. He was one of the biggest facilitators of big spending in DC all while he fakely postured on it to Americans. His entire sham impeachment effort is merely revenge because Trump endorsed against him. Weaponizing impeachments like this is exceedingly corrupt and Congress will now be less corrupt once Massie is out of office.” The Dossier Publisher Jordan Schachtel : “Would be beyond absurd for any GOP rep to vote for impeachment. SecWar has done a terrific job revitalizing the military and has served his country admirably.” Advancing American Freedom Senior Legal Fellow Hans von Spakovsky : “Massie is abusing impeachment power; it’s not intended to be used as political weapon when you disagree with policy but only for serious misconduct” Article III Project : “Rep. Thomas Massie filed an impeachment resolution against Secretary of War Pete Hegseth, and Democrats are itching to run with it. The House must kill it. Hegseth committed no treason. He took no bribe. No evidence shows corruption or any other crime.” California Post Opinion Editor Joel Pollak : “Impeachment of a cabinet member for doing his job, even badly (not the case here), is unconstitutional. It’s why I opposed the impeachment of the (truly awful) Mayorkas under Biden. Media cheerleaders remind us they are siding with one party — and with America’s enemy in wartime.” Commentator Glenn Beck : “Pete Hegseth is everything the DC establishment hates, and that’s why they’re making him a scapegoat. He transformed the Department of War from a gay, woke, weak cesspool into a deadly fighting force once again. He has inspired our warriors to serve their country, not their ideology. He has made it clear to our enemies that the United States military will not be mocked. That is his real ‘crime’ against the establishment that was managing America’s decline. They’re trying to make this all about the Iran War. But that’s Trump’s conflict. If you think it’s an illegal war, your argument is with the man we elected as Commander-in-Chief, not the man he chose to run the department.” Commentator Mark Levin : “Seeking the impeachment of the Secretary of War in the middle of military operations against the Iranian regime, without a single legitimate impeachable allegation, is among the evilest and most diabolical acts of any political majority/party in our history! The entire Democrat Party and a freak Republican on his way out of Congress giving aid and comfort to the enemy– an enemy that has killed and maimed thousands of Americans, sought the assassination of the president and others, and will get nuclear weapons if it is not defeated. History will remember this, depending on how long this republic survives.” America First Policy Institute : “Under @SECWAR’s leadership, the U.S. military hit a 15-YEAR recruiting high across all 5 branches. Americans are PROUD to wear the uniform and serve our great Nation.” Tea Party Patriots Co-Founder Jenny Beth Martin : “Hegseth just laid it out. This impeachment push tells Iran and every adversary that we will punish our own warriors for winning a lawful fight. One rogue legislator with a personal grudge does not get to veto the commander in chief. This is not patriotism. This is sabotage.” Tea Party Patriots : “The House votes at 5:30 tonight on impeaching Secretary of War Pete Hegseth. Thomas Massie, who lost his primary for re-election, forced the vote. ‘None of these are high crimes or misdemeanors.’ Pete Hegseth is right.”",
+      "translation_sha256": "8e8381b424930273986c3cc955ec49849a24a2038ccaad95d3488c6bab75bda7"
+    },
+    "roles": [
+      {
+        "entity": "United States",
+        "entity_code": "USA",
+        "role": "projecting_power",
+        "evidence_quote": "We control the Strait of Hormuz. Crazy Islamists in Tehran will never, ever have a nuclear weapon.",
+        "rationale": "Hegseth describes U.S. military operations and control of a strategic maritime passage, and asserts that Iran will be prevented from obtaining nuclear weapons."
+      },
+      {
+        "entity": "United States",
+        "entity_code": "USA",
+        "role": "readiness",
+        "evidence_quote": "Secretary Hegseth has also already strengthened our supply chains by recognizing that small businesses comprise over 70% of the defense industrial base and are essential to American military readiness.",
+        "rationale": "The statement explicitly describes strengthening the defence industrial base and military readiness."
+      },
+      {
+        "entity": "Iran",
+        "entity_code": "IRN",
+        "role": "under_pressure",
+        "evidence_quote": "We will not apologize for destroying the capabilities of a regime that chants ‘death to America.’",
+        "rationale": "Iran is portrayed by Hegseth as the target of U.S. military action against its regime capabilities."
+      },
+      {
+        "entity": "United States",
+        "entity_code": "USA",
+        "role": "readiness",
+        "evidence_quote": "We sent American troops to lock down the southwest border and choked off the cartel pipeline of human smuggling, of drugs, and death.",
+        "rationale": "The communication presents troop deployment and border enforcement as actions to secure the U.S. border."
+      }
+    ],
+    "viewpoints": [
+      {
+        "speaker": "Pete Hegseth",
+        "summary": "Hegseth defends U.S. military operations as lawful and successful, argues impeachment is a political spectacle that threatens servicemembers and signals weakness to adversaries, and cites border enforcement, counter-cartel action and military readiness as achievements.",
+        "target": "The impeachment resolution and the legality and consequences of U.S. military operations",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "It tells our enemies — Iran, the cartels, every adversary watching — that the United States will actually punish its own warriors and its own civilian leadership for successfully executing lawful military operations…"
+      },
+      {
+        "speaker": "Donald Trump and administration supporters",
+        "summary": "Trump, Vice President Vance and other administration figures reject the impeachment effort as politically motivated and argue Congress should address policy disagreements through legislation rather than impeachment.",
+        "target": "The impeachment effort against Hegseth",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "Like so much of Congress, impeachment has become a ridiculous show that stands in for actual policymaking."
+      },
+      {
+        "speaker": "Mike Johnson",
+        "summary": "The House Speaker calls the impeachment effort a political gambit and says it sends a harmful signal to adversaries and allies during international conflict.",
+        "target": "The impeachment effort during international conflict",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "The idea that you would impeach the Secretary of War at a time of international conflict sends a terrible message to our enemies and our allies"
+      }
+    ],
+    "evidence_quote": "As for the articles themselves — Iran, the cartels, Maduro, Yemen — every one was a lawful operation ordered by the Commander-in-Chief, then ordered by myself, notified to Congress, and executed by American warriors who did their jobs.",
+    "topics": [
+      "military_defence",
+      "armed_conflict",
+      "nuclear_cbrn",
+      "sovereignty_borders",
+      "terrorism_organised_crime",
+      "political_institutions",
+      "technology_supply_chains",
+      "maritime_security"
+    ],
+    "english_summary": "A White House release presents Secretary of War Pete Hegseth’s defence of U.S. military operations and criticism of an impeachment effort. It quotes supporters defending the operations’ legality, and describes efforts to strengthen defence supply chains and military readiness.",
+    "short_rationale": "The communication defends military operations, counter-cartel and border actions, nuclear deterrence and control of the Strait of Hormuz amid a constitutional dispute over war powers. It explicitly links small manufacturers and defence supply chains to military readiness. Attributed claims remain claims by the named speakers.",
+    "review_note": "Iran is IRN. A hostile description of Massie by the White House is not a quotation by Massie; remove that falsely attributed viewpoint while retaining the distinct actually quoted positions. Exact full source also supports omitted technology_supply_chains through defence-industrial readiness and maritime_security through reported control of Hormuz. Restore literal evidence and the source’s Secretary of War title. No AI label is inferred from generic military innovation. Complete English original, official archive identity and every published field read. Literal original English replaces the old paraphrased private translation only when that private field exists; it is not added to public snapshots. Source-bound agent correction, not signed human review. The previous provider seed/rejection is unavailable, so no provider subcause is inferred and no model input is replayed. Existing global actor/quote/original-English guards remain; clarify actor-specific attribution and use the exact complete country enumeration for count validation. The historical all-item audit remains incomplete.",
+    "source_evidence_fingerprint_after": "b6ae4cffa02e1627ee8c1db69fca0d9b4c4a0afff61ab094844f07313ba42b3e"
   }
 ]
