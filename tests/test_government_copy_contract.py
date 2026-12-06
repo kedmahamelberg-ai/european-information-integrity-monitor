@@ -1,11 +1,13 @@
 """Exercise the reported count, translation and held-review failure paths."""
 import copy
+import contextlib
 import hashlib
 import io
 import os
 import json
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
@@ -20,6 +22,94 @@ SOURCE = ('The president has appointed the following ambassadors. '
           'Liu Jun was appointed ambassador to Bahrain, replacing Ni Ruchi.')
 
 class CopyContractTests(unittest.TestCase):
+    def test_collector_classifies_the_literal_English_body_without_translation_calls(self):
+        source=('The department announces a routine public meeting. '*145)+'The actual final sentence.'
+        labels={'relevance':'not_related','topics':[],'roles':[],'viewpoints':[],
+                'evidence_status':'reported','evidence_quote':'','confidence':0.99,
+                'viewpoint_structure':'single_viewpoint','short_rationale':'Routine meeting logistics.',
+                'ticker_message':'The department announces a routine public meeting.'}
+        review={**labels,'topic_checks':dict.fromkeys(c.TOPICS,'')}
+        def model(text,classification=True,*args,**kwargs):
+            self.assertEqual(text,source)
+            if kwargs.get('summary_only'):
+                return {'short_english_summary':'The department announces a routine public meeting.'}
+            return labels if classification else review
+        record={'id':'1234567890abcdef1234','country':'Canada','country_code':'CA','source_language':'en',
+                'url':'https://www.canada.ca/en/department-finance/news/2026/12/test.html',
+                'title':'Routine meeting','published_at':'2026-12-01T05:00:00+00:00',
+                'classification_status':'pending_classification'}
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);state=root/'state.json';public=root/'government-data.json'
+            state.write_text(json.dumps({'items':[record],'calibration_complete':True}))
+            with patch.multiple(c,STATE=state,PUBLIC=public,CORRECTIONS=root/'none.json',
+                                SUMMARY_OVERRIDES=root/'overrides.json',REVIEW_QUEUE=root/'review.json'),patch.object(
+                    sys,'argv',['collector','--classify-only']),patch.object(c,'article_text',return_value=source),patch.object(
+                    c,'translate_document',side_effect=AssertionError('English original was translated')),patch.object(
+                    c,'ask_openai',side_effect=model) as requests,contextlib.redirect_stdout(io.StringIO()):
+                c.main()
+            item=json.loads(public.read_text())['items'][0]
+            self.assertEqual(item['classification_status'],'provisional')
+            self.assertEqual(item['source_text_chars'],len(source))
+            self.assertEqual(item['translated_text_chars'],len(source))
+            self.assertEqual(requests.call_count,3)
+            self.assertEqual(sum(bool(x.kwargs.get('summary_only')) for x in requests.call_args_list),1)
+
+    def test_verified_English_original_uses_one_summary_request_and_reuses_it(self):
+        source='First complete official proposition. '*190+'The actual final proposition.'
+        checkpoint={};progress=[]
+        with patch.object(c,'ask_openai',return_value={'short_english_summary':'The government announces a new financial stability dialogue.'}) as model:
+            summary=c.summarize_publisher_english(source,checkpoint,lambda:progress.append(copy.deepcopy(checkpoint)))
+            self.assertEqual(c.summarize_publisher_english(source,checkpoint),summary)
+        model.assert_called_once_with(source,False,summary_only=True,english_source_summary=True)
+        self.assertTrue(next(iter(progress[0].values()))['pending'])
+        self.assertFalse(any(v.get('pending') for v in checkpoint.values()))
+        self.assertEqual(source,'First complete official proposition. '*190+'The actual final proposition.')
+
+    def test_uncertain_English_summary_is_held_even_if_the_model_setting_changes(self):
+        source='Complete official English original.';checkpoint={}
+        with patch.object(c,'ask_openai',side_effect=c.ModelRateLimit('rate limit')):
+            with self.assertRaises(c.ModelRateLimit):c.summarize_publisher_english(source,checkpoint)
+        retained=copy.deepcopy(checkpoint)
+        with patch.dict(os.environ,GOVERNMENT_MODEL='another-model'),patch.object(c,'ask_openai') as model:
+            with self.assertRaisesRegex(c.ModelOutputError,'pending_inspection'):
+                c.summarize_publisher_english(source,checkpoint)
+        model.assert_not_called();self.assertEqual(checkpoint,retained)
+
+    def test_retained_English_summary_must_pass_current_source_copy_checks(self):
+        source='Complete English original without broken conjunctions.'
+        key=c.publisher_english_summary_key(source)
+        checkpoint={key:{'short_english_summary':'Plans protect and’sovereignty.'}}
+        retained=copy.deepcopy(checkpoint)
+        with patch.object(c,'ask_openai') as model,self.assertRaisesRegex(c.ModelOutputError,'invalid_source_facts'):
+            c.summarize_publisher_english(source,checkpoint)
+        model.assert_not_called();self.assertEqual(checkpoint,retained)
+
+    def test_English_summary_keeps_invented_notice_and_reader_bounds_held(self):
+        source='Complete original with a real continuation.'
+        for summary in ('The supplied text ends mid-sentence.', 'word '*46):
+            checkpoint={}
+            with patch.object(c,'ask_openai',return_value={'short_english_summary':summary}) as model:
+                with self.assertRaises(c.ModelOutputError):c.summarize_publisher_english(source,checkpoint)
+            model.assert_called_once_with(source,False,summary_only=True,english_source_summary=True)
+            self.assertTrue(next(iter(checkpoint.values()))['pending'])
+        with patch.object(c,'ask_openai') as model:
+            with self.assertRaisesRegex(c.ModelOutputError,'outside_bound'):
+                c.summarize_publisher_english('x'*75_001,{})
+        model.assert_not_called()
+        marker='The supplied text ends mid-sentence.'
+        self.assertFalse(invented_translation_notice('The original author wrote: '+marker,marker))
+
+    def test_publisher_summary_request_identifies_complete_original_and_requests_no_translation(self):
+        source='Complete official English original with a real ending.'
+        with patch.dict(os.environ,OPENAI_API_KEY='test'),patch.object(c.urllib.request,'urlopen',side_effect=RuntimeError('capture')) as request:
+            with self.assertRaises(RuntimeError):c.summarize_publisher_english(source,{})
+        payload=json.loads(request.call_args.args[0].data)
+        rendered=json.dumps(payload,ensure_ascii=False)
+        self.assertIn('complete original official communication, already in English',rendered)
+        self.assertIn('Do not translate or rewrite its body',rendered)
+        self.assertEqual(payload['text']['format']['schema']['required'],['short_english_summary'])
+        request.assert_called_once()
+
     def test_unbracketed_mid_sentence_notice_is_source_bound(self):
         marker='The source text ends mid-sentence after “the law of the …”.'
         self.assertTrue(invented_translation_notice('The complete source continues with four more laws.',marker))

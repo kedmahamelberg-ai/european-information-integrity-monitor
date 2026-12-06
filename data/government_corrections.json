@@ -7726,5 +7726,238 @@
     },
     "review_note": "The complete current 742-character Georgian original and every published field were compared, and the exact archive identity verified. The legacy ticker exceeds the existing 18-word contract at 19 words; replace it with a faithful 14-word line and remove irrelevant negative rationale boilerplate. The old full provider translation is not retained, so no claim is made about its wording or the origin of the old length violation. A complete faithful agent-reviewed English evidence text is now source-bound; existing armed-conflict/diplomacy labels are retained, without inferring migration from people affected by war, sovereignty from a location alone, or AI. Readiness for close cooperation alone does not establish an actor role. Not signed human review; no model replay.",
     "source_evidence_fingerprint_after": "cba271f3cd9be614b81c22228f9ea4ef73e607d3dfae56481cc32fd4e4da4048"
+  },
+  {
+    "id": "3ef2b4b146c58f9b4739",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T11:35:47.662563+00:00",
+    "source_url": "https://www.canada.ca/en/department-finance/news/2026/11/joint-outcomes-of-the-2nd-canada-china-economic-and-financial-strategic-dialogue.html",
+    "published_date": "2026-11-09",
+    "reviewed_source_sha256": "a9452ffb0c471c364585fb8644a35519a1f958e6bd7e47bed949d29cedd5cd40",
+    "source_text_sha256": "a9452ffb0c471c364585fb8644a35519a1f958e6bd7e47bed949d29cedd5cd40",
+    "source_evidence_fingerprint": "0ddcc5a147ad202a9b581f448c9d1625bd3cb050f4d76137e1284ea12086ea8c",
+    "source_text_chars": 7417,
+    "translated_text_chars": 7417,
+    "translation_complete": true,
+    "source_language": "en",
+    "confidence": 0.95,
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4",
+    "relevance": "related",
+    "topics": [
+      "economic_financial_security",
+      "diplomacy_alliances"
+    ],
+    "roles": [
+      {
+        "entity": "Bank of Canada",
+        "entity_code": "CAN",
+        "role": "readiness",
+        "evidence_quote": "Both sides welcome steps by the Bank of Canada and the People’s Bank of China to implement the bilateral local currency swap arrangement, including a planned tabletop exercise by the end of 2026, followed by a test drawing in 2027, to support operational readiness and global financial stability.",
+        "rationale": "The planned tabletop exercise and test drawing prepare the currency-swap arrangement for a stated collective financial-stability purpose."
+      },
+      {
+        "entity": "People’s Bank of China",
+        "entity_code": "CHN",
+        "role": "readiness",
+        "evidence_quote": "Both sides welcome steps by the Bank of Canada and the People’s Bank of China to implement the bilateral local currency swap arrangement, including a planned tabletop exercise by the end of 2026, followed by a test drawing in 2027, to support operational readiness and global financial stability.",
+        "rationale": "The planned tabletop exercise and test drawing prepare the currency-swap arrangement for a stated collective financial-stability purpose."
+      }
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "Both sides welcome steps by the Bank of Canada and the People’s Bank of China to implement the bilateral local currency swap arrangement, including a planned tabletop exercise by the end of 2026, followed by a test drawing in 2027, to support operational readiness and global financial stability.",
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Canada–China joint statement",
+        "summary": "Canada and China welcome planned central-bank swap tests to support operational readiness and global financial stability.",
+        "target": "Canada–China financial-stability cooperation",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "Both sides welcome steps by the Bank of Canada and the People’s Bank of China to implement the bilateral local currency swap arrangement, including a planned tabletop exercise by the end of 2026, followed by a test drawing in 2027, to support operational readiness and global financial stability."
+      }
+    ],
+    "english_summary": "Canada and China agreed financial-supervision cooperation and exchanges on banking and insurance risks. Their central banks plan a currency-swap tabletop exercise by the end of 2026 and a test drawing in 2027 to support operational readiness and global financial stability.",
+    "ticker_message": "Canada and China plan currency-swap exercises and financial-supervision cooperation to support financial stability.",
+    "short_rationale": "The joint dialogue establishes banking and insurance risk supervision and currency-swap testing explicitly supporting global financial stability. These concrete protective mechanisms support financial security and bilateral security cooperation; ordinary trade promotion alone would not qualify.",
+    "resolves_classification_error": "topic_review_invalid_rationale_or_ticker",
+    "review_note": "Complete official English body and archive identity reviewed; retained full English is byte-identical to the original. Invented ending notices exist only in old chunk summaries. Restore faithful concise copy and source-bound classification without provider replay. FinTech does not establish AI; generic energy transition and listed AML/CFT exchanges do not independently establish a detailed energy/climate or organised-crime protective measure. Central-bank preparedness is explicit, rather than inferred from ordinary financial support. Old rejected topic-review output is unavailable; its exact subcause is unknown. Agent source review, not signed human review.",
+    "translation_evidence": {
+      "source_text_sha256": "a9452ffb0c471c364585fb8644a35519a1f958e6bd7e47bed949d29cedd5cd40",
+      "english_translation": "Joint Outcomes of the 2 nd Canada-China Economic and Financial Strategic Dialogue From: Department of Finance Canada Backgrounder November 9, 2026 China’s Vice Premier He Lifeng and Canada’s Minister of Finance and National Revenue François-Philippe Champagne and Minister of International Trade Maninder Sidhu co-chaired the 2 nd Canada-China Economic and Financial Strategic Dialogue (EFSD) in Vancouver on November 9, 2026. Senior representatives from financial regulatory and monetary authorities, and high-level officials responsible for economic, investment and trade policy from both countries participated. Building on the commitments made by their Leaders in January 2026, both sides reaffirmed commitment to strengthening bilateral economic and financial relations and advancing the Canada-China new Strategic Partnership through practical cooperation in areas of mutual interest. The co-chairs agreed to the following outcomes: Both sides exchanged views on the global economic outlook and recognized that while the global economy has shown resilience, heightened uncertainty remains a downside risk to growth, trade and investment. They agreed to deepen engagement through bilateral and multilateral fora to support economic resilience and sustainable growth. They reaffirmed their support for multilateralism and a transparent and predictable environment for trade and investment. The two sides are committed to deepening cooperation in the economic and financial tracks of multilateral fora, including G20, APEC, etc., strengthening communication on macroeconomic policies, and enhancing cooperation in multilateral development banks (MDBs) and international financial institutions (IFIs), jointly promoting their sound and high-standard operation, so as to jointly improve the governance of international financial architecture. Both sides welcome the signing of the memorandum of understanding between Canada’s Department of Finance and China’s Ministry of Finance to support regular dialogue and cooperation on macroeconomic and fiscal policy issues. Both sides encourage representatives to provide updates on progress to their respective Ministers. Both sides welcome the adoption and signing of the Terms of Reference for the Canada-China Financial Working Group (FWG) and planning for its second meeting. Both sides agree that the FWG will advance practical bilateral financial cooperation and report progress to future EFSD meetings. Canada and China welcome agreement on a list of financial issues for FWG technical exchanges and cooperation, including: the testing and discussion of use cases for the recently renewed central bank bilateral currency swap agreement; exploring ways to expand the use of local currencies in bilateral trade and investment; encouraging two-way bilateral institutional investment, including via China’s QFI and QDII frameworks; and promoting discussion of green and sustainable finance at multilateral fora; among others. In line with this agreement, both sides take note of productive intersessional FWG technical exchanges to date on: the issuance of panda bonds; enhancing the efficiency of cross-border payments systems, and anti-money laundering and countering the financing of terrorism. Both sides welcome steps by the Bank of Canada and the People’s Bank of China to implement the bilateral local currency swap arrangement, including a planned tabletop exercise by the end of 2026, followed by a test drawing in 2027, to support operational readiness and global financial stability. On the margins of the EFSD, Canada and China welcome the discussion on financial sector cooperation and commercial opportunities in the Canada-China Financial Regulators Meeting, which took place in Vancouver on November 8, 2026, with both sides encouraging eligible financial institutions to invest and conduct business in each other’s markets. Both sides agree that financial regulators will advance practical bilateral financial cooperation and report progress to EFSD meetings. Both sides also see merit in enhancing communication and cooperation on issues such as financial stability and Fin-Tech, so as to jointly address the international economic and financial challenges, and fostering exchanges between their securities and futures regulatory authorities under multilateral frameworks such as the IOSCO. China welcomes long-term investors such as pension funds and other eligible institutional investors from Canada to invest in its capital market through channels such as the Qualified Foreign Investor (QFI) scheme, and to invest in the exchange bond market through direct access. China also welcomes investors from Canada to participate in the trading of internationally accessible futures contracts in China’s futures market, and both sides welcome eligible institutions from Canada to issue panda bonds in China’s exchange market. Canada also welcomed China’s interest in issuing RMB-denominated sovereign green bonds in the Canadian market and supports this initiative. Both sides welcome the signing of the cooperation agreement between Canada’s Office of the Superintendent of Financial Institutions and China’s National Financial Regulatory Administration to support enhanced cooperation on financial sector supervisory and regulatory issues. In this respect, both sides welcomed the launch and first meeting of the Canada-China Financial Regulatory and Supervisory Dialogue (FSRD) and committed to maintaining regular exchanges. The FSRD is primarily intended to support technical dialogue, deepen mutual understanding of each Authority’s regulatory and supervisory developments, consider risks in the banking and insurance sectors, discuss respective approaches and experiences, and facilitate ongoing engagement as topics of mutual interest evolve. Both sides concur to fully utilize cooperation mechanisms including the Canada-China Ministerial Dialogue on Energy to deepen exchanges on energy. Both sides commit to jointly advancing the global energy transition and contributing to the development of Canada-China economic and trade relations. Both sides recognize the importance of a transparent and predictable policy environment for trade and investment and have committed to work together to strengthen two-way trade and investment cooperation in areas of mutual interest. The two sides reaffirmed their commitment to multilateralism, safeguarding and improving the rulesbased multilateral trading system underpinned by the World Trade Organization (WTO). Both sides welcomed the positive progress made in the recent bilateral economic and trade consultations, including further extending the relevant arrangements between China and Canada. Both sides reaffirmed that economic and trade cooperation is an important component of China-Canada relations and expressed their commitment to implementing the important consensus reached by the Leaders of the two countries. In a spirit of mutual respect and cooperation, both sides are committed to continuing the economic and trade consultations with a view to delivering tangible, mutually beneficial outcomes before Leaders meet on the margins of 2026 APEC Economic Leaders’ Meeting. Search for related information by keyword: Economics and Industry | Department of Finance Canada | Canada | Money and finances | general public | backgrounders | Hon. François-Philippe Champagne | Hon. Maninder Sidhu",
+      "translation_sha256": "a9452ffb0c471c364585fb8644a35519a1f958e6bd7e47bed949d29cedd5cd40"
+    },
+    "source_evidence_fingerprint_after": "688d19d0d930a9c831d7f894a4357d296114c7f56d98c78f205f071424ee7f2a"
+  },
+  {
+    "id": "13095c5df8fdda6b4ecc",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T11:35:47.662563+00:00",
+    "source_url": "https://primeminister.kz/kz/news/olzhas-bektenov-memleket-basshysy-kreativti-industriyany-cifrlyk-ekonomikanyn-osuine-ykpal-etetin-aleuetti-sala-retinde-atap-korsetti-32180",
+    "published_date": "2026-12-01",
+    "reviewed_source_sha256": "2bac8d190f274cd88287d47492e1a65ce250ac5d16aa91d064f711167a06e46f",
+    "source_text_sha256": "2bac8d190f274cd88287d47492e1a65ce250ac5d16aa91d064f711167a06e46f",
+    "source_evidence_fingerprint": "f2cf11541b66d753064f4d230a9db06c8cfb43626a44a0bed2b763c8b786cbef",
+    "source_text_chars": 7741,
+    "translated_text_chars": 7674,
+    "translation_complete": true,
+    "source_language": "kk",
+    "confidence": 0.95,
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4",
+    "relevance": "not_related",
+    "topics": [],
+    "roles": [],
+    "evidence_status": "reported",
+    "evidence_quote": "The Prime Minister also stressed the need to develop Kazakh-language content and said artificial-intelligence technologies should serve to promote the Kazakh language and culture.",
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Kazakhstan government account",
+        "summary": "Bektenov called for AI technologies to promote Kazakh language and culture alongside creative-industry development.",
+        "target": "Creative-industry and cultural development",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "The Prime Minister also stressed the need to develop Kazakh-language content and said artificial-intelligence technologies should serve to promote the Kazakh language and culture."
+      }
+    ],
+    "english_summary": "Kazakhstan assigned measures for creative-industry finance, film rebates, training, exports, digital copyright protection and regional hubs. Bektenov also called for AI technologies to promote Kazakh language and culture.",
+    "ticker_message": "Kazakhstan sets creative-industry measures and calls for AI to promote Kazakh language and culture.",
+    "short_rationale": "The release concerns creative-industry growth and cultural promotion. AI use for content and culture is substantive but lacks a stated security risk, essential-system dependency or AI-specific safeguard. General copyright instructions do not establish an AI-security connection merely because the AI ministry is assigned.",
+    "resolves_classification_error": "invalid_focused_ai_evidence_or_copy",
+    "review_note": "Complete Kazakh original and retained English compared, including every measure/deadline. Repair one invented source-ending note and damaged join. No accepted AI security label: cultural promotion, general copyright review and the assigned ministry name do not meet the unchanged security threshold. No roles supported; ordinary funding, exports and hubs do not establish security topics. Retain publisher date and numerical facts. Old focused rejection subcause is unproved; no model replay or false human-review flag.",
+    "translation_repair": {
+      "source_text_sha256": "2bac8d190f274cd88287d47492e1a65ce250ac5d16aa91d064f711167a06e46f",
+      "input_sha256": "d47b328a035a3d1c42350269e289029f532f0903bdf8ad9d5bb64d7af57439fb",
+      "output_sha256": "d7f9708dd4aed3ed0b2125b99f87133d6121fbc95108b4da81b2a6c88c74f6d4",
+      "replacements": [
+        {
+          "before": "The Ministry of Culture was tasked with carrying out this work… [The source text ends mid-sentence.]\nRevitalization was assigned.",
+          "after": "The Ministry of Culture was tasked with stepping up this work."
+        }
+      ]
+    },
+    "source_evidence_fingerprint_after": "16ec6f33dea520b19e71ff66c8faccdc1455bf1766ae5fff8984c0bedd091c90"
+  },
+  {
+    "id": "cc8bbe15b0e6ddb5a202",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T11:35:47.662563+00:00",
+    "source_url": "https://media.gov.gr/simeia-synentefksis-tou-yfypourgou-para-to-prothypourgo-kai-kyvernitikou-ekprosopou-pavlou-marinaki-ston-tileoptiko-stathmo-trt-ston-dimosiografo-sotiri-polyzo/",
+    "published_date": "2026-12-02",
+    "reviewed_source_sha256": "9d578436aeb2a3778e7edb2a1064533b630f6596c386d26157358b7eb61ede9c",
+    "source_text_sha256": "9d578436aeb2a3778e7edb2a1064533b630f6596c386d26157358b7eb61ede9c",
+    "source_evidence_fingerprint": "6d363233f47abd36f8acac232466726fd902fbb83f2157a9fecb0074d832beca",
+    "source_text_chars": 14556,
+    "translated_text_chars": 13557,
+    "translation_complete": true,
+    "source_language": "el",
+    "confidence": 0.95,
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4",
+    "relevance": "related",
+    "topics": [
+      "terrorism_organised_crime",
+      "political_institutions",
+      "economic_financial_security",
+      "energy"
+    ],
+    "roles": [],
+    "evidence_status": "reported",
+    "evidence_quote": "The DAOE, the Organized Crime Prosecution and Response Directorate, alone has dismantled 300 criminal organizations in a little over two years, and thousands of people have been identified as perpetrators; many of them have been remanded in custody by the courts.",
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Government spokesperson Pavlos Marinakis",
+        "summary": "Marinakis credits DAOE with dismantling 300 criminal organizations in a little over two years.",
+        "target": "Greek subsidy oversight and law enforcement",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "The DAOE, the Organized Crime Prosecution and Response Directorate, alone has dismantled 300 criminal organizations in a little over two years, and thousands of people have been identified as perpetrators; many of them have been remanded in custody by the courts."
+      }
+    ],
+    "english_summary": "Marinakis said over €1.5 billion had already been paid to producers in 2026, with further payments planned for December. He defended subsidy oversight and energy-cost relief, and credited DAOE with dismantling 300 criminal organizations in just over two years.",
+    "ticker_message": "Marinakis cites paid farm support, tighter subsidy oversight and 300 criminal organizations dismantled.",
+    "short_rationale": "The interview describes organised-crime enforcement and an institutional reform against illegal subsidy payments, linking past fines to protecting taxpayers. It also describes cheaper agricultural electricity during the energy crisis. These explicit protective measures support the selected topics; farmer income alone does not establish food security.",
+    "resolves_classification_error": "topic_review_invalid_rationale_or_ticker",
+    "review_note": "Complete Greek original and retained English compared, with exact official archive identity. Correct live summary: over EUR1.5b was already paid in2026, not merely planned, and the300 entities were criminal organizations. Repair the invented ending/join and duplicated conditional; preserve corresponding VAT wording and normalize the mixed-script DAOE abbreviation. December payments remain planned. Do not equate unpaid applicants with fraudsters or ongoing EPPO investigations with convictions. Attribution retained; no AI, migration, health, cyber or food-security topic follows from incidental agencies, livestock or income. Raw rejected topic-review response is unavailable; no causal claim or model replay. Agent review only.",
+    "translation_repair": {
+      "source_text_sha256": "9d578436aeb2a3778e7edb2a1064533b630f6596c386d26157358b7eb61ede9c",
+      "input_sha256": "f8f60d21c28a8a277de375f0e447b5c7959a3007d89055efc8dfc7a4de078306",
+      "output_sha256": "f21b66d998a6804744c6512cd8693db8d124f6ecdae1cb6ea3331655a18c7351",
+      "replacements": [
+        {
+          "before": "genuine … [The source text ends mid-sentence.]\n…of farmers—the overwhelming majority of genuine farmers.",
+          "after": "genuine farmers—the overwhelming majority of genuine farmers."
+        },
+        {
+          "before": "If someone believes that…\nIf the political system suggests that a government can press a button and make crime disappear, then it is simply deceiving the public.",
+          "after": "If someone in the political system believes that a government can press a button and make crime disappear, then saying that to the public simply deceives them."
+        },
+        {
+          "before": "a new process has been operating that exempts agricultural diesel from the corresponding special consumption tax and VAT directly at the pump",
+          "after": "a new process has been operating for exemption from excise duty and its corresponding VAT on agricultural diesel directly at the pump"
+        },
+        {
+          "before": "DΑΟΕ, the Organized Crime Prosecution and Response Directorate",
+          "after": "DAOE, the Organized Crime Prosecution and Response Directorate"
+        },
+        {
+          "before": "the DΑΟΕ:",
+          "after": "the DAOE:"
+        }
+      ]
+    },
+    "source_evidence_fingerprint_after": "b5c757e9da124faa092807a4fcedca1246b904dcffdc7824d6817a23e432a778"
+  },
+  {
+    "id": "174464bb312521e4c770",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T11:35:47.662563+00:00",
+    "source_url": "https://primeminister.kz/kz/news/kazakstanda-ondiris-kolemi-10-ayda-93-ga-osti-onerkasip-zhane-kurylys-ministrligi-32126",
+    "published_date": "2026-11-17",
+    "reviewed_source_sha256": "c5939add15588dde7e1a3a91e6ed8cd7fad9a4ce542382f2c09aeb0eed6ccfb3",
+    "source_text_sha256": "c5939add15588dde7e1a3a91e6ed8cd7fad9a4ce542382f2c09aeb0eed6ccfb3",
+    "source_evidence_fingerprint": "5c05f29a1cdc21dbf9d2d278c03f0e1d87372b8fb1856e9c07e827f36bce7d84",
+    "source_text_chars": 8914,
+    "translated_text_chars": 9662,
+    "translation_complete": true,
+    "source_language": "kk",
+    "confidence": 0.95,
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4",
+    "relevance": "related",
+    "topics": [
+      "technology_supply_chains",
+      "artificial_intelligence"
+    ],
+    "roles": [],
+    "evidence_status": "reported",
+    "evidence_quote": "To this end, digital inspections of production will be introduced, and localization requirements will be strengthened. Artificial intelligence is also planned for analyzing enterprise operations, along with a digital dashboard to monitor production-capacity utilization.",
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Kazakhstan government account",
+        "summary": "The ministry plans AI enterprise analysis and digital inspections alongside stronger localization requirements.",
+        "target": "Domestic-production verification and supply-chain dependence",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "To this end, digital inspections of production will be introduced, and localization requirements will be strengthened. Artificial intelligence is also planned for analyzing enterprise operations, along with a digital dashboard to monitor production-capacity utilization."
+      }
+    ],
+    "english_summary": "Kazakhstan plans AI analysis of enterprise operations alongside digital inspections and stronger localization checks for domestic production. Its wider programme builds local supply chains and targets import-dependent construction materials, aiming to raise domestic-market share from 73% to 80% within three years.",
+    "ticker_message": "Kazakhstan plans AI enterprise analysis alongside domestic-production checks and measures to reduce construction-material import dependence.",
+    "short_rationale": "The programme strengthens actual domestic-production verification, local production chains and explicitly import-dependent construction materials. Planned AI analysis of enterprise operations is part of the production-verification and localization measures, making its role substantive within this dependency-reduction programme. Preserve its planned status and distinguish the separate capacity dashboard.",
+    "resolves_classification_error": "topic_review_invalid_rationale_or_ticker",
+    "ai_topic_evidence_quote": "Artificial intelligence is also planned for analyzing enterprise operations, along with a digital dashboard to monitor production-capacity utilization.",
+    "review_note": "Complete Kazakh original and retained English compared; exact official archive identity verified. Repair the Tax Code chunk join and resolve the held classification without replay. The full source explicitly identifies import-dependent materials, complete local chains and origin-verification measures. AI enterprise analysis is a specific planned action within those measures, not an AI-ministry mention; it therefore qualifies under the existing dependency/protective-action test. Do not claim that AI is already operating, detects fraud, autonomously verifies origin or monitors capacity: the latter is the separate dashboard. Preserve all dates, quantities and future targets. Routine output growth, listed metals, irrigation products and utility procurement alone do not add financial-security, critical-mineral, water or critical-infrastructure topics. No actor role follows from ordinary industrial policy. Agent source review only; rejected-provider subcause unavailable.",
+    "translation_repair": {
+      "source_text_sha256": "c5939add15588dde7e1a3a91e6ed8cd7fad9a4ce542382f2c09aeb0eed6ccfb3",
+      "input_sha256": "f421b7a62c4e78f9207bbc7b98c23e0bacce12b897c433b16abb723179e606f3",
+      "output_sha256": "95900b9f339bd7e25fb709c95976b857ee048ede33bda040a18666e1b97cf59a",
+      "replacements": [
+        {
+          "before": "Now, to fully implement the reform, the Tax…\nWork is under way to refine the Code and other regulatory legal acts.",
+          "after": "Now, to fully implement the reform, work is under way to refine the Tax Code and other regulatory legal acts."
+        }
+      ]
+    },
+    "source_evidence_fingerprint_after": "57f35dd86edb5f503fa1f4d667849d7c2868bf90a378917dfb846bbf628efbd7"
   }
 ]
