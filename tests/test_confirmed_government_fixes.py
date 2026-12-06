@@ -148,4 +148,115 @@ class ConfirmedGovernmentFixes(unittest.TestCase):
         self.assertNotIn('\n  verify-coverage:\n', collect)
 
 
+class SourceIntegrityAndFinalDecision(unittest.TestCase):
+    class Response:
+        def __init__(self, body=b'complete source', status=200, headers=None):
+            self.body, self.status, self.headers = body, status, headers or {}
+        def __enter__(self): return self
+        def __exit__(self, *args): return False
+        def geturl(self): return 'https://www.governo.it/official-source'
+        def read(self, limit): return self.body[:limit]
+
+    def test_partial_range_and_short_declared_response_are_discarded(self):
+        partials = [self.Response(b'prefix', 206, {'Content-Range':'bytes 0-5/100'}),
+                    self.Response(b'prefix', 200, {'Content-Length':'100'})]
+        for partial in partials:
+            with self.subTest(headers=partial.headers), \
+                    patch.object(collector.urllib.request, 'urlopen', side_effect=[partial, self.Response()]) as get, \
+                    patch.object(collector.time, 'sleep'):
+                self.assertEqual(collector.fetch('https://www.governo.it/official-source')[1], b'complete source')
+                self.assertEqual(get.call_count, 2)
+
+    def test_full_range_is_accepted_only_when_all_bytes_are_present(self):
+        response = self.Response(b'complete source', 206, {'Content-Range':'bytes 0-14/15'})
+        with patch.object(collector.urllib.request, 'urlopen', return_value=response):
+            self.assertEqual(collector._fetch_once('https://www.governo.it/official-source')[1], b'complete source')
+        response.body = b'prefix'
+        with patch.object(collector.urllib.request, 'urlopen', return_value=response):
+            with self.assertRaises(http.client.IncompleteRead):
+                collector._fetch_once('https://www.governo.it/official-source')
+
+    def test_reader_bound_withholds_instead_of_returning_a_plausible_prefix(self):
+        with patch.object(collector.urllib.request, 'urlopen', return_value=self.Response(b'a' * 101)):
+            with self.assertRaisesRegex(RuntimeError, 'bounded reader limit'):
+                collector._fetch_once('https://www.governo.it/official-source', limit=100)
+        with patch.object(collector.urllib.request, 'urlopen', return_value=self.Response(b'a' * 100)):
+            self.assertEqual(len(collector._fetch_once('https://www.governo.it/official-source', limit=100)[1]),100)
+
+    def test_open_italian_body_cannot_be_classified_as_complete(self):
+        markup = b'<div class="field-name-body"><p>' + b'A complete-looking prefix. ' * 8
+        with self.assertRaisesRegex(RuntimeError, 'body is incomplete'):
+            collector.italy_complete_article(markup, 'https://www.governo.it/it/articolo/example/1')
+        full = markup + b'</p></div>'
+        self.assertIn('complete-looking prefix', collector.italy_complete_article(full, 'https://www.governo.it/it/articolo/example/1')[0])
+
+    def test_actor_code_is_not_limited_to_collected_publishers_or_similar_names(self):
+        self.assertIn('IRN', collector.ROLE_ENTITY_CODES)
+        self.assertNotIn('IR', collector.COLLECTOR_READY_CODES)
+        for entity, correct in [('Iran','IRN'), ('Government of Iran','IRN'),
+                                ('Ireland','IRL'), ('Canada','CAN')]:
+            self.assertTrue(collector.role_country_codes_match({'roles':[{'entity':entity,'entity_code':correct}]}))
+            self.assertFalse(collector.role_country_codes_match({'roles':[{'entity':entity,'entity_code':'GBR'}]}))
+        self.assertFalse(collector.role_country_codes_match({'roles':[{'entity':'Iran','entity_code':'IRL'}]}))
+        self.assertTrue(collector.role_country_codes_match({'roles':[{'entity':'G7 leaders','entity_code':'OTHER'}]}))
+        self.assertIn('Iran is IRN',collector.topic_repair_feedback('role_country_code_mismatch'))
+
+    def test_rejected_topic_does_not_borrow_its_positive_review_rationale(self):
+        for topic in ['water', 'artificial_intelligence', 'maritime_security']:
+            source = 'The complete supplied source.'
+            original = dict(topics=[], relevance='not_related', roles=[],
+                            short_rationale='No qualifying proposition.', ticker_message='A government announcement.')
+            review = dict(topics=[topic], topic_checks={topic:source},
+                          short_rationale=f'{topic} qualifies.', evidence_status='reported')
+            final = dict(confirmed_topics=[], short_rationale='', ticker_message='')
+            with self.subTest(topic=topic), patch.object(collector, 'ask_openai', side_effect=[review, final]):
+                result = collector.review_topic_coverage(source, original)
+            self.assertEqual(result['topics'], [])
+            self.assertNotIn('qualifies', result['short_rationale'])
+            final['short_rationale'] = 'The source discusses routine cooperation without a qualifying protective measure.'
+            with patch.object(collector, 'ask_openai', side_effect=[review, final]):
+                result = collector.review_topic_coverage(source, original)
+            self.assertEqual(result['short_rationale'], final['short_rationale'])
+
+    def test_classifier_schema_and_validation_agree_on_Iran_identity(self):
+        from test_government_topic_contract import TopicContractTests
+        fixture = TopicContractTests()
+        answer = fixture.classification_answer()
+        answer['evidence_status'] = 'reported'
+        answer['roles'] = [dict(entity='Iran', entity_code='IRL', role='projecting_power',
+                               evidence_quote='p1', rationale='Attacks threaten essential supplies.')]
+        source = 'Iran’s attacks threaten water supply security, and policy addresses AI misuse.'
+        with patch.dict(collector.os.environ, OPENAI_API_KEY='test'), fixture.call_classifier(answer) as request:
+            with self.assertRaisesRegex(collector.TopicCoverageError, 'role_country_code_mismatch'):
+                collector.ask_openai(source)
+        self.assertEqual(request.call_count,1)
+        answer['roles'][0]['entity_code']='IRN'
+        with patch.dict(collector.os.environ, OPENAI_API_KEY='test'), fixture.call_classifier(answer) as request:
+            result = collector.ask_openai(source)
+        self.assertEqual(result['roles'][0]['entity_code'],'IRN')
+        payload=json.loads(request.call_args.args[0].data)
+        self.assertIn('IRN',payload['text']['format']['schema']['properties']['roles']['items']['properties']['entity_code']['enum'])
+        self.assertIn('Iran uses IRN',payload['input'][0]['content'])
+
+    def test_full_source_repair_is_idempotent_and_rejects_a_third_source(self):
+        corrections = json.loads((Path(__file__).resolve().parents[1] / 'data/government_corrections.json').read_text())
+        correction = next(c for c in corrections if c['id']=='2a5c14b42f7fad6500e6')
+        row = dict(id=correction['id'],url=correction['source_url'],
+                   title='G7 Leaders’ Statement on global energy security and market stability',
+                   published_at='2026-10-02T14:41:46+00:00',source_text_chars=2002,
+                   translated_text_chars=2002,source_text_sha256=correction['reviewed_source_sha256'],
+                   english_translation='old prefix')
+        self.assertEqual(apply_confirmed_corrections([row],[correction]),([row['id']],[]))
+        self.assertEqual(row['source_text_chars'],2760)
+        self.assertEqual(row['english_translation'],correction['translation_evidence']['english_translation'])
+        self.assertEqual(row['roles'][1]['entity_code'],'IRN')
+        self.assertIn('maritime_security',row['topics'])
+        again=copy.deepcopy(row)
+        self.assertEqual(apply_confirmed_corrections([row],[correction]),([row['id']],[]))
+        self.assertEqual(row,again)
+        row['source_text_sha256']='unreviewed third source'
+        self.assertEqual(apply_confirmed_corrections([row],[correction]),([],[row['id']]))
+        self.assertFalse(again['human_reviewed'])
+
+
 if __name__ == '__main__': unittest.main()

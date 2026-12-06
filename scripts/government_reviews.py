@@ -85,7 +85,8 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             continue
         reviewed_hash = correction.get("reviewed_source_sha256")
         if (reviewed_hash and item.get("source_text_sha256")
-                and reviewed_hash != item["source_text_sha256"]):
+                and item["source_text_sha256"] not in
+                    {reviewed_hash, correction.get("source_text_sha256")}):
             stale.append(item["id"])
             continue
         translation = correction.get("translation_evidence")

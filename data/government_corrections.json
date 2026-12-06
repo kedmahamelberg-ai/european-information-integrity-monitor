@@ -6835,5 +6835,99 @@
     "short_rationale": "The public-safety programme includes ongoing equipping of police with smart badges enabling AI use. AntiCallCentre specifically protects citizens from internet and cyber fraud. The wider programme coordinates crime prevention and measures addressing intoxication-related offences.",
     "evidence_quote": "Қоғамдық қауіпсіздік жүйесін цифрландыру шеңберінде полиция қызметкерлерін олардың іс-қимылдарын жедел үйлестіруге және ЖИ технологияларын қолдануға мүмкіндік беретін смарт-жетондармен жарақтандыру жалғасуда.",
     "ai_topic_evidence_quote": "Қоғамдық қауіпсіздік жүйесін цифрландыру шеңберінде полиция қызметкерлерін олардың іс-қимылдарын жедел үйлестіруге және ЖИ технологияларын қолдануға мүмкіндік беретін смарт-жетондармен жарақтандыру жалғасуда."
+  },
+  {
+    "id": "032bedea92a8ab1df807",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T02:18:48.578507+00:00",
+    "source_url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/12/build-canada-homes-supports-edmontons-largest-indigenous-led-affordable-housing-developments.html",
+    "source_evidence_fingerprint": "2208eed260c7f56f2f7310f4ff01e48638e11588c9a0fdc86b084d19b230a641",
+    "reviewed_source_sha256": "51de91d3b2911541018eb542724708dd1d15fb66c348caaf9a3767c812164955",
+    "source_text_sha256": "51de91d3b2911541018eb542724708dd1d15fb66c348caaf9a3767c812164955",
+    "english_summary": "Canada announced support for Edmonton’s Indigenous-led Mikisew Commons, a roughly $155-million project under construction with 438 affordable homes. Affordability is to last at least 40 years; completion is anticipated in summer 2029, subject to approvals and construction timelines."
+  },
+  {
+    "id": "136f6124fd2202da9109",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T02:18:48.578819+00:00",
+    "source_url": "https://nk.gov.az/az/xeberler/matbuat-xidmatinin-malumati/bas-nazir-eli-esedov-tehranda-iqtisadi-emekdasliq-3589",
+    "source_evidence_fingerprint": "47d07d09f2266830eb31c328c5d69c4ccf153322ace48ba9fded63e0fa89988f",
+    "reviewed_source_sha256": "24f9caf44476e7aae17e689c926127c99ee0ea8795772cb74249e1df47a6a3ee",
+    "source_text_sha256": "24f9caf44476e7aae17e689c926127c99ee0ea8795772cb74249e1df47a6a3ee",
+    "topics": [
+      "energy",
+      "diplomacy_alliances"
+    ],
+    "short_rationale": "The release describes energy-security cooperation through renewable projects and a proposed Caspian electricity cable. It also explicitly links reopening cargo transit to Armenia and beginning petroleum exports there to practical steps toward lasting bilateral peace.",
+    "ticker_message": "Azerbaijan highlights energy-security cooperation and practical peace steps with Armenia, including reopening cargo transit.",
+    "recovered_topic_evidence": {
+      "diplomacy_alliances": "Azərbaycanla Ermənistan arasında davamlı sülhün əldə edilməsi istiqamətində mühüm praktiki addımlar atılır. Azərbaycan Ermənistana yüklərin tranzitinə qoyulmuş məhdudiyyətləri aradan qaldırıb və bu ölkəyə neft məhsullarının ixracına başlayıb."
+    }
+  },
+  {
+    "id": "2bba805efff8201b89a7",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T02:18:48.578854+00:00",
+    "source_url": "https://primeminister.kz/kz/news/olzhas-bektenov-eyu-nyn-xviii-sammitinde-kazakstannyn-onirlik-yntymaktastykty-damytu-zhonindegi-bastamalaryn-usyndy-32190",
+    "source_evidence_fingerprint": "29b0352c54401f0fde98997475d21def2f59b9061901361fc6e921edc0d7d155",
+    "reviewed_source_sha256": "a45731b4713badf61b75cb54a1b4e7f8aab6ce5537fd69db825992a2e41d7b36",
+    "source_text_sha256": "a45731b4713badf61b75cb54a1b4e7f8aab6ce5537fd69db825992a2e41d7b36",
+    "topics": [
+      "water"
+    ],
+    "relevance": "related",
+    "english_summary": "Kazakhstan’s prime minister promoted regional cooperation at the Economic Cooperation Organization summit in Tehran. Talks included efficient water use, water-saving technologies and coordinated preservation of Caspian and Aral ecosystems. Partners also supported naming Aktau the organization’s tourism capital in 2030.",
+    "ticker_message": "Kazakhstan discusses water-saving technologies and regional efforts to preserve essential water resources and Caspian and Aral ecosystems.",
+    "short_rationale": "Regional cooperation on efficient water use and water-saving technologies explicitly protects essential water resources, including efforts to preserve Caspian and Aral ecosystems. The release describes discussions and proposals, not completed conservation measures.",
+    "evidence_quote": "Су ресурстарын тиімді пайдалану, Каспий мен Арал экожүйелерін сақтау бойынша өңір елдерінің күш-жігерін жұмылдыру, сондай-ақ су үнемдеу технологияларын кеңінен енгізу мәселелері қозғалды.",
+    "recovered_topic_evidence": {
+      "water": "Су ресурстарын тиімді пайдалану, Каспий мен Арал экожүйелерін сақтау бойынша өңір елдерінің күш-жігерін жұмылдыру, сондай-ақ су үнемдеу технологияларын кеңінен енгізу мәселелері қозғалды."
+    },
+    "review_note": "The published rationale affirms water while the final set is empty. The deterministic reconciliation path borrowed a positive review rationale after rejecting its topic; it now uses the final confirmation rationale. Old model topic decisions/seed remain unavailable, so no exact provider reasoning is claimed."
+  },
+  {
+    "id": "2a5c14b42f7fad6500e6",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T02:18:48.578885+00:00",
+    "source_url": "https://www.governo.it/it/articolo/g7-leaders-statement-global-energy-security-and-market-stability/32733",
+    "source_evidence_fingerprint": "47a20f7f889cb8a3de20ecdb4546c63f96e5820a98d04b3ccd98f2f9890478d0",
+    "reviewed_source_sha256": "8e475e8897044aee420fc72cec3c55e5f18adaab5565e733e30b18081d888f9d",
+    "source_text_sha256": "4f34325e77fd77ce86985a5b18704141c52fc6c0f328965e8d39c5ad91a98e09",
+    "topics": [
+      "energy",
+      "economic_financial_security",
+      "diplomacy_alliances",
+      "maritime_security"
+    ],
+    "english_summary": "G7 leaders agreed to coordinated energy-market measures, including a 100-million-barrel IEA release over four months. They condemned Iran’s attacks and disruption of trade, called for restored navigation through the Strait of Hormuz, and said sanctions against Russia would remain.",
+    "ticker_message": "G7 leaders coordinate energy releases and demand restored navigation through the Strait of Hormuz.",
+    "short_rationale": "Coordinated G7 energy releases and refinery measures address supply risks and price shocks threatening economic stability. The complete statement also calls for restoring navigational rights in the Strait of Hormuz, supporting maritime security alongside energy, economic security and security cooperation.",
+    "source_text_chars": 2760,
+    "translated_text_chars": 2760,
+    "translation_complete": true,
+    "source_language": "en",
+    "roles": [
+      {
+        "entity": "G7 leaders",
+        "entity_code": "OTHER",
+        "role": "readiness",
+        "evidence_quote": "Facing unprecedented volatility in oil markets - with surging prices threatening economic stability and the well-being of our citizens - we have agreed on decisive, coordinated measures to stabilize immediate energy supplies, shield households and businesses from price shocks, and strengthen the long-term resilience of global energy systems.",
+        "rationale": "They agree on coordinated measures to stabilize supplies and strengthen energy-system resilience."
+      },
+      {
+        "entity": "Iran",
+        "entity_code": "IRN",
+        "role": "projecting_power",
+        "evidence_quote": "We condemn Iran’s continued attacks against its regional neighbours and its disruption of international trade, energy security and the global economy.",
+        "rationale": "The statement condemns Iran’s attacks against regional neighbours."
+      }
+    ],
+    "source_evidence_fingerprint_after": "5d9b00c5945a2c13fb41f5311ed49793f5683b827b9e3746ab8f82f25ad0bb56",
+    "translation_evidence": {
+      "source_text_sha256": "4f34325e77fd77ce86985a5b18704141c52fc6c0f328965e8d39c5ad91a98e09",
+      "english_translation": "Today, we, the Leaders of the G7, convened a virtual meeting to address the deepening challenges to our energy security. Facing unprecedented volatility in oil markets - with surging prices threatening economic stability and the well-being of our citizens - we have agreed on decisive, coordinated measures to stabilize immediate energy supplies, shield households and businesses from price shocks, and strengthen the long-term resilience of global energy systems. We will coordinate maintenance schedules across G7 refineries to prevent simultaneous capacity shutdowns and temporarily increase utilization rates where feasible. We also encourage engagement with countries holding significant refining capacities to boost global production of refined products, particularly diesel, in light of ongoing market pressures in this segment. The G7 requests the IEA to monitor the immediate and full implementation of the March 2026 commitments. In this regard, taking into account commitments that have already been fulfilled, we will implement our commitments with a coordinated release through the IEA of 100 million barrels (MB) to begin immediately over 4 months, including a frontloaded substantial diesel release within the first 20 days by G7 members and partners. We will convene in the context of the IEA in the coming days to discuss the possibility of additional diesel releases as necessary. We reaffirm our commitment to refrain from export restrictions on energy and energy products between G7 countries and call on all producers to refrain from imposing bans that could exacerbate market tensions. We invite the IEA to monitor the impact of these measures on energy security and market stability and to monitor implementation of commitments. A follow-up report should be delivered before 20 days, include actionable recommendations to enhance future responses, including stocks replenishment. We condemn Iran’s continued attacks against its regional neighbours and its disruption of international trade, energy security and the global economy. We call for the immediate and full restoration of navigational rights and principles in the Strait of Hormuz and express our determination to redouble our collective efforts to that end. We commend the United States for its efforts to ensure the free flow of commerce through the strait of Hormuz. We will maintain sanctions against Russia while working with the IEA and global partners to prevent further spill overs into fuel, gas, and other commodity markets. Our citizens’ concerns about energy prices remain a top priority. We will monitor developments closely and stand ready to adjust measures as needed. Today’s agreements mark a step toward a more secure, transparent, and resilient energy future.",
+      "translation_sha256": "4f34325e77fd77ce86985a5b18704141c52fc6c0f328965e8d39c5ad91a98e09"
+    },
+    "review_note": "The saved source is exactly the first 2002 characters of the complete 2760-character English original. Raw old transport/input is unavailable; its historical cause is not certified. Reader framing/bounds and Italian body-closure checks now reject demonstrated partial-input failure modes; the actor enum and actor/code agreement guard now support Iran as IRN."
   }
 ]
