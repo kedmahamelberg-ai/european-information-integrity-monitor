@@ -65,7 +65,7 @@ _PEOPLE = re.compile(r'\b(?:appoints?|appointed|appointing)\s+('+_NUMBER+r')\s+(
 _TRUNCATION = re.compile(
     r'\[\s*(?:the\s+)?(?:(?:(?:supplied|provided)\s+)?source(?:\s+text)?\s+ends\s+here|translation\s+(?:is\s+)?truncated|'
     r'(?:remaining|rest\s+of\s+the)\s+text\s+omitted)\s*[.!]?\s*\]|'
-    r'\b(?:the\s+)?(?:(?:supplied|provided)\s+)?source(?:\s+text)?\s+ends\s+mid[- ]sentence'
+    r'\b(?:the\s+)?(?:(?:(?:supplied|provided)\s+)?source(?:\s+text)?|(?:supplied|provided)\s+text)\s+ends\s+mid[- ]sentence'
     r'(?:\s+after\s+[“"\'][^”"\'\n]*[”"\'])?\s*[.!]?',re.I)
 
 
