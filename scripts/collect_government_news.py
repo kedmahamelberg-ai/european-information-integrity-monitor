@@ -48,14 +48,23 @@ COUNTRY_ISO3 = {country["iso2"]: country["iso3"] for country in
                 json.loads((ROOT / "config/countries.json").read_text())["countries"]}
 COUNTRY_ISO3.update({"US": "USA", "CA": "CAN", "CN": "CHN"})
 # Actor identifiers are independent of which governments are collected.
-# Iran must not be forced into the similar-looking Ireland code or OTHER.
+# Use the independent UN country/area catalog, not the collection population.
+# Keep bare Congo ambiguous; its two states have distinct explicit aliases.
 ROLE_COUNTRY_NAMES = {name.casefold(): country['iso3'] for country in
     json.loads((ROOT / 'config/countries.json').read_text())['countries']
     for name in (country['country_name'], country['common_english_name'], *country.get('variants', []))}
-ROLE_COUNTRY_NAMES.update({'iran': 'IRN', 'iranian government': 'IRN',
+ROLE_COUNTRY_CATALOG = json.loads((ROOT / 'config/government_role_countries.json').read_text())
+ROLE_COUNTRY_NAMES.update({country['name'].casefold(): country['iso3']
+    for country in ROLE_COUNTRY_CATALOG['countries'] if country['name'] != 'Congo'})
+ROLE_COUNTRY_NAMES.update({'rwanda': 'RWA', 'republic of rwanda': 'RWA',
+    'democratic republic of the congo': 'COD', 'democratic republic of congo': 'COD',
+    'drc': 'COD', 'dr congo': 'COD', 'congo-kinshasa': 'COD',
+    'republic of the congo': 'COG', 'republic of congo': 'COG', 'congo-brazzaville': 'COG',
+    'south korea': 'KOR', 'north korea': 'PRK',
+    'iran': 'IRN', 'iranian government': 'IRN',
     'islamic republic of iran': 'IRN', 'united states': 'USA',
     'united states of america': 'USA', 'canada': 'CAN', 'china': 'CHN'})
-ROLE_ENTITY_CODES = set(COUNTRY_ISO3.values()) | set(ROLE_COUNTRY_NAMES.values()) | {"EU", "OTHER"}
+ROLE_ENTITY_CODES = set(COUNTRY_ISO3.values()) | set(ROLE_COUNTRY_NAMES.values()) | {x["iso3"] for x in ROLE_COUNTRY_CATALOG["countries"]} | {"EU", "OTHER"}
 STATE = ROOT / "data/government_state.json"
 PUBLIC = ROOT / "build/government-data.json"
 CORRECTIONS = ROOT / "data/government_corrections.json"
@@ -3477,7 +3486,8 @@ def verified_hornet_name(source, copy):
 def topic_repair_feedback(error):
     if str(error) == 'role_country_code_mismatch':
         return ('\nThe named role actor and its country code disagree. Use the named actor’s '
-                'own allowed ISO3 code: Iran is IRN and Ireland is IRL. Do not copy the '
+                'own allowed ISO3 code: Iran is IRN and Ireland is IRL; Rwanda is RWA, '
+                'Russia is RUS, and the Democratic Republic of the Congo is COD. Do not copy the '
                 'publisher’s code or choose a similar spelling. Recheck the source; '
                 'omit an unsupported role rather than changing the country.')
     return (
@@ -3534,7 +3544,15 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
         # retain every passage and are checked against the exact IDs locally.
         # Classification reuses this ID schema for topic, main, role and viewpoint
         # evidence. Bound the total enum size while keeping every source passage.
-        if len(passages) <= (200 if classification else 300):
+        # Country actors now have a global enum. Reserve its values and all
+        # other schema enums before repeating passage IDs in four evidence fields.
+        # Above this schema bound, exact IDs are still checked locally against
+        # EVERY supplied passage; the source itself is never shortened.
+        fixed_enums = (len(ROLE_ENTITY_CODES) + len(TOPICS) + len(HYBRID['roles'])
+                       + len(HYBRID['sentiment']) + len(HYBRID['viewpoint_structure'])
+                       + len(HYBRID['evidence_status']))
+        classification_limit = min(200, (1000 - fixed_enums) // 4 - 1)
+        if len(passages) <= (classification_limit if classification else 300):
             passage_id["enum"] = ["", *passages]
         topic_decisions = {
             "source_sufficient": {"type": "boolean"},
@@ -3645,7 +3663,8 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                  "policy position. Sentiment is the speaker's stance toward the named target: "
                  "approval of contraband-prevention measures is not approval of contraband. "
                  "Name the actual policy or threat as the target and keep its sentiment "
-                 "consistent. A request to negotiate alone does not portray its recipient "
+                 "consistent. A positive stance toward compliance with humanitarian law and civilian protection "
+                 "must target that compliance/protection, not non-compliance or harm to civilians. A request to negotiate alone does not portray its recipient "
                  "as attacked or threatened; do not assign a role its own rationale rejects.")
         task += (" Legal certainty in a cadastral boundary consultation and generic support "
                  "for forest management or risk prevention do not establish other_security "
@@ -3683,7 +3702,7 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                  "omit an unsupported role or viewpoint. The item evidence may be empty when no topic qualifies.")
         source_iso3=COUNTRY_ISO3.get(source_country_code, "")
         task += (" Role entity_code must be a valid ISO3 country code, EU for an EU-wide actor, or OTHER for a named actor outside the coded countries; never leave it empty."
-                 " Iran uses IRN; Ireland uses IRL. The code must match the named actor, not a similar spelling."
+                 " Iran uses IRN; Ireland uses IRL. Rwanda uses RWA, not Russia’s RUS; the Democratic Republic of the Congo uses COD. Countries outside the collected-source population still use their own allowed country code, not OTHER. OTHER is for non-country actors or genuinely uncoded entities. The code must match the named actor, not a similar spelling."
                  + (f" This official source is from {source_country_code} ({source_iso3}); use {source_iso3} for a clearly domestic public service, but do not assign its code to foreign actors."
                     if source_iso3 else ""))
     context=("\nTopic codes and meanings: "+json.dumps(HYBRID["topic_labels"],ensure_ascii=False)+validation_note) if checks_topics or topic_candidates else ""
