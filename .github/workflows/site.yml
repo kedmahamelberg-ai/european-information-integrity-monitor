@@ -19,13 +19,14 @@ permissions:
   actions: read
   pages: write
   id-token: write
-concurrency:
-  group: pages
-  cancel-in-progress: false
 jobs:
   publish:
     # A reviewed saved-artifact recovery owns publication for that commit.
     if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') && !(github.event_name == 'push' && contains(github.event.head_commit.message, '[saved-pages-recovery]'))
+    # Skip ineligible events before they can replace a pending Pages publisher.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     environment:
       name: github-pages
