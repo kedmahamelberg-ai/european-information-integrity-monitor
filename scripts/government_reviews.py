@@ -91,7 +91,7 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             continue
         resolved_revision = correction.get("resolves_source_revision_sha256")
         if resolved_revision and (
-                resolved_revision != reviewed_hash
+                not reviewed_hash
                 or resolved_revision != correction.get("source_text_sha256")
                 or item.get("source_revision_sha256") not in (None, resolved_revision)):
             # A completed review may clear only the exact pending source body.

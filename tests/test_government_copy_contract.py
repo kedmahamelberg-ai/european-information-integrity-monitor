@@ -73,6 +73,16 @@ class CopyContractTests(unittest.TestCase):
             self.assertEqual(changed,before)
         mismatch={**correction,'resolves_source_revision_sha256':'unreviewed-body'}
         self.assertEqual(apply_confirmed_corrections([copy.deepcopy(item)],[mismatch]),([],['held']))
+        # A reviewed update can replace the exact old accepted body with the
+        # pending new body; its old-hash guard and new revision hash are distinct.
+        transition={**correction,'source_text_sha256':'new-reviewed-body',
+                    'resolves_source_revision_sha256':'new-reviewed-body'}
+        prior={**item,'source_revision_sha256':'new-reviewed-body'}
+        self.assertEqual(apply_confirmed_corrections([prior],[transition]),(['held'],[]))
+        self.assertEqual(prior['source_text_sha256'],'new-reviewed-body')
+        self.assertNotIn('source_revision_pending',prior)
+        newer={**item,'source_revision_sha256':'newer-unreviewed-body'}
+        self.assertEqual(apply_confirmed_corrections([newer],[transition]),([],['held']))
 
     def test_fresh_translation_keeps_the_counted_noun_and_minister_title_in_one_chunk(self):
         prefix='Αρχή. '+('λέξη '*1174)+'Τέλος προηγούμενης πρότασης. '
