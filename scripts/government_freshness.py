@@ -74,7 +74,12 @@ def choose_public_government_snapshot(saved, published):
         def reviewed_count(snapshot):
             return sum((item.get("ai_announcement") or {}).get("status") in reviewed
                        for item in snapshot["items"])
-        if reviewed_count(saved) > reviewed_count(published):
+        def run_id(value):
+            return int(value) if str(value).isdigit() else 0
+        saved_run=run_id(saved.get("checkpoint_run_id"))
+        live_run=run_id((published.get("review") or {}).get("checkpoint_run_id"))
+        if (saved_run > live_run or
+                (saved_run == live_run and reviewed_count(saved) > reviewed_count(published))):
             # The collector checkpoint can be newer than the still-cached
             # Pages JSON. Preserve live source metadata and replace its
             # equal-identity records with the source-reviewed checkpoint.
@@ -93,6 +98,7 @@ def choose_public_government_snapshot(saved, published):
                 (item.get("ai_announcement") or {}).get("status") == "unverified"
                 for item in saved["items"])
             review["ai_announcement_reviewed_this_run"]=0
+            review["checkpoint_run_id"]=saved.get("checkpoint_run_id")
             chosen["review"]=review
             return chosen
     def cutoff(snapshot):
