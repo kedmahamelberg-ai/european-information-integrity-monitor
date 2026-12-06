@@ -4622,7 +4622,7 @@ def main():
     # saved decision is durable; failed source reads remain UNVERIFIED for retry.
     # This separate label cannot change the Monitor's security-topic analysis.
     ai_backlog=[item for item in existing.values()
-                if item.get("classification_status") in {"provisional", "human_reviewed"}
+                if item.get("classification_status") in {"provisional", "human_reviewed", "needs_review"}
                 and not item.get("source_revision_pending")
                 and (not selected_codes or item.get("country_code") in selected_codes)
                 and item.get("ai_announcement_review_version") != 1]
@@ -4655,14 +4655,14 @@ def main():
             save_government_checkpoint(state,existing.values(),source_cursors,calibration_complete)
         ai_reviewed_this_run+=1
     for item in existing.values():
-        if (item.get("ai_announcement_review_version") != 1
-                and item.get("classification_status") not in {"provisional", "human_reviewed"}):
+        if item.get("ai_announcement_review_version") != 1 and not item.get("ai_announcement"):
             item["ai_announcement"]={"status":"unverified",
-                                     "reason":"classification_incomplete"}
-    ai_remaining=sum(item.get("classification_status") in {"provisional", "human_reviewed"}
+                                     "reason":"source_revision_pending" if item.get("source_revision_pending")
+                                              else "classification_incomplete"}
+    ai_remaining=sum(item.get("classification_status") in {"provisional", "human_reviewed", "needs_review"}
                      and item.get("ai_announcement_review_version") != 1
                      for item in existing.values())
-    ai_unattempted=sum(item.get("classification_status") in {"provisional", "human_reviewed"}
+    ai_unattempted=sum(item.get("classification_status") in {"provisional", "human_reviewed", "needs_review"}
                        and not item.get("source_revision_pending")
                        and not item.get("ai_announcement")
                        for item in existing.values())

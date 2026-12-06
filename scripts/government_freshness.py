@@ -86,7 +86,7 @@ def choose_public_government_snapshot(saved, published):
             chosen={**published, "items":saved["items"]}
             review=dict(published.get("review") or {})
             review["ai_announcement_archive_remaining"]=sum(
-                item.get("classification_status") in {"provisional", "human_reviewed"}
+                item.get("classification_status") in {"provisional", "human_reviewed", "needs_review"}
                 and item.get("ai_announcement_review_version") != 1
                 for item in saved["items"])
             review["ai_announcement_archive_unattempted"]=sum(
