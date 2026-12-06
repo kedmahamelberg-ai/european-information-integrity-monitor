@@ -51,7 +51,19 @@ class AIAnnouncementTests(unittest.TestCase):
     def test_non_english_source_can_be_screened(self):
         self.assertTrue(collector.ai_reference('中国发布人工智能政策。'))
         self.assertTrue(collector.ai_reference('Il governo presenta una strategia di intelligenza artificiale.'))
+        for source in (
+            'Ríkisstjórnin fjallar um gervigreind í skólum.',
+            'Il-gvern iddiskuta l-intelliġenza artifiċjali fl-edukazzjoni.',
+            'Qeveria diskutoi inteligjencën artificiale në arsim.',
+            'Der Bund kündigt KI-Workshops an.',
+            'Үкімет ЖИ бойынша оқытуды талқылады.',
+            'Владата ја разгледа вештачката интелигенција.',
+            'El Govern impulsa la intel·ligència artificial.',
+        ):
+            with self.subTest(source=source):
+                self.assertTrue(collector.ai_reference(source))
         self.assertFalse(collector.ai_reference('The government opened a road.'))
+        self.assertFalse(collector.ai_reference('The team repaired a kit.'))
 
     def test_existing_monitor_records_avoid_a_second_full_crawl(self):
         plain = {'title': 'A road opens', 'english_summary': 'A road opened.',
