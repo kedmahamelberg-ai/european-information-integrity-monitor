@@ -3,7 +3,7 @@ from pathlib import Path
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from government_freshness import stamp_collection_cutoffs
+from government_freshness import stamp_collection_cutoffs, choose_public_government_snapshot
 
 
 class FreshnessTests(unittest.TestCase):
@@ -32,6 +32,16 @@ class FreshnessTests(unittest.TestCase):
         snapshot.update(window_end="2026-12-01T07:00:00Z", sources=[])
         stamp_collection_cutoffs(snapshot, {})
         self.assertEqual(snapshot["latest_source_collection_cutoff"], "2026-11-30T14:00:00Z")
+
+
+    def test_site_rebuild_keeps_newer_live_ai_labels_at_equal_record_count(self):
+        saved = {"as_of": "2026-12-06T14:00:00Z",
+                 "items": [{"id": "one", "ai_announcement": {"status": "excluded"}}]}
+        live = {"as_of": "2026-12-06T22:45:00Z",
+                "items": [{"id": "one", "ai_announcement": {"status": "included"}}]}
+        self.assertIs(choose_public_government_snapshot(saved, live), live)
+        self.assertIs(choose_public_government_snapshot(live, saved), live)
+        self.assertIs(choose_public_government_snapshot(saved, {**live, "items": []}), saved)
 
 
 if __name__ == "__main__":
