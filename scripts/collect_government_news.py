@@ -3731,7 +3731,8 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                 for key in ("short_english_summary", "ticker_message", "short_rationale"):
                     if isinstance(parsed.get(key), str):
                         parsed[key] = verified_hornet_name(text, parsed[key])
-                if invented_translation_notice(text, parsed.get("english_translation", "")):
+                if any(invented_translation_notice(text, parsed.get(field, ""))
+                       for field in ("english_translation", "short_english_summary")):
                     raise ModelOutputError("invented_translation_truncation_notice")
                 if unsupported_copy_artifacts(text, {key: parsed.get(key) for key in
                                                     ("short_english_summary", "ticker_message")}):
@@ -3939,7 +3940,8 @@ def translate_document(source_text, checkpoint=None, on_progress=None, *, source
         key=hashlib.sha256((os.getenv("GOVERNMENT_MODEL","gpt-6-luna")+"\ntranslation-v2\n"+chunk).encode()).hexdigest()
         if key in checkpoint:
             result=checkpoint[key]
-            if invented_translation_notice(chunk,result.get("english_translation", "")):
+            if any(invented_translation_notice(chunk,result.get(field, ""))
+                   for field in ("english_translation", "short_english_summary")):
                 raise ModelOutputError("cached_translation_contains_invented_truncation_notice")
             return result
         try:
@@ -3954,7 +3956,8 @@ def translate_document(source_text, checkpoint=None, on_progress=None, *, source
             right=translate_chunk(chunk[middle:],depth+1)
             result={"english_translation":left["english_translation"].strip()+"\n"+right["english_translation"].strip(),
                     "short_english_summary":left["short_english_summary"].strip()+"\n"+right["short_english_summary"].strip()}
-        if invented_translation_notice(chunk,result.get("english_translation", "")):
+        if any(invented_translation_notice(chunk,result.get(field, ""))
+               for field in ("english_translation", "short_english_summary")):
             raise ModelOutputError("invented_translation_truncation_notice")
         checkpoint[key]=result
         if on_progress: on_progress()
@@ -3995,6 +3998,8 @@ def translate_document(source_text, checkpoint=None, on_progress=None, *, source
             checkpoint[summary_key]=result
             if on_progress: on_progress()
         summary=checkpoint[summary_key]["short_english_summary"].strip()
+    if invented_translation_notice(source_text,summary):
+        raise ModelOutputError("invented_translation_summary_truncation_notice")
     return verified_hornet_name(source_text, "\n".join(translated)), verified_hornet_name(source_text, summary)
 
 

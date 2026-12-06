@@ -7463,5 +7463,268 @@
     "source_evidence_fingerprint": "953cb9f91152edefe7de1886ac2275cf16556471cc89f4d51fffb5c6ad3b86fa",
     "short_rationale": "The release explicitly links domestic semiconductor production to averting a national-security catastrophe, supporting technology_supply_chains. It expands Super Intelligence (SI), so the identity is clear, but names it only among chip-dependent products. That list supplies no substantive AI security policy, risk or protective action.",
     "review_note": "Complete current official English release read and compared with all saved fields. This repairs the inaccurate ambiguity explanation; the expanded superintelligence reference remains an incidental product list, so no artificial_intelligence label is added. No new event/date, model request, changed taxonomy or import is inferred."
+  },
+  {
+    "id": "0e84aab470feeb17de30",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T09:34:25.567356+00:00",
+    "source_url": "https://valitsus.ee/uudised/valitsuse-31226-istungi-kommenteeritud-paevakord",
+    "reviewed_source_sha256": "5edaa411cecf064bbc513d7f7bd084824d2b84b6ccd0e95855892467e1a0160a",
+    "source_text_sha256": "5edaa411cecf064bbc513d7f7bd084824d2b84b6ccd0e95855892467e1a0160a",
+    "source_evidence_fingerprint": "ad048b678d0f27937d8019e4e68c48e232e51c91f7fb8996db57aceabcb099b1",
+    "resolves_classification_error": "topic_review_invalid_rationale_or_ticker",
+    "source_text_chars": 21342,
+    "translated_text_chars": 23514,
+    "translation_complete": true,
+    "source_language": "et",
+    "confidence": 0.94,
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4",
+    "relevance": "related",
+    "topics": [
+      "civil_protection",
+      "cyber",
+      "migration_displacement",
+      "food_security",
+      "health_biosecurity",
+      "technology_supply_chains",
+      "military_defence",
+      "armed_conflict",
+      "diplomacy_alliances",
+      "climate_environment"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "The Act would be amended to establish a legal basis for creating a crisis reserve in the area of responsibility of the Ministry of the Interior. This would strengthen Estonia’s crisis preparedness and broaden opportunities to involve volunteers. The aim is to ensure that internal security and civil protection tasks can also be carried out during prolonged crises and wartime.",
+    "roles": [
+      {
+        "entity": "Estonia",
+        "entity_code": "EST",
+        "role": "readiness",
+        "evidence_quote": "The Act would be amended to establish a legal basis for creating a crisis reserve in the area of responsibility of the Ministry of the Interior. This would strengthen Estonia’s crisis preparedness and broaden opportunities to involve volunteers. The aim is to ensure that internal security and civil protection tasks can also be carried out during prolonged crises and wartime.",
+        "rationale": "The proposed reserve explicitly strengthens crisis preparedness and maintains civil protection during prolonged crises and wartime; it is a proposal, not an enacted reserve."
+      },
+      {
+        "entity": "Latvia",
+        "entity_code": "LVA",
+        "role": "readiness",
+        "evidence_quote": "The parties agreed to strengthen cooperation on rescue operations, civil protection and cross-border evacuations by improving information exchange and conducting joint exercises.",
+        "rationale": "The account of the Estonian–Latvian commission describes agreed cooperation, information exchange and joint exercises for rescue and evacuation preparedness."
+      },
+      {
+        "entity": "Ukraine",
+        "entity_code": "UKR",
+        "role": "under_pressure",
+        "evidence_quote": "The funds would cover costs of security tasks arising from increased migration pressure and Russia’s war of aggression against Ukraine.",
+        "rationale": "Ukraine is explicitly described as facing Russia’s war of aggression."
+      },
+      {
+        "entity": "Russia",
+        "entity_code": "RUS",
+        "role": "projecting_power",
+        "evidence_quote": "The funds would cover costs of security tasks arising from increased migration pressure and Russia’s war of aggression against Ukraine.",
+        "rationale": "The source explicitly attributes the war of aggression against Ukraine to Russia."
+      }
+    ],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Estonian government agenda, Interior Ministry proposal",
+        "summary": "The agenda proposes a crisis reserve to maintain internal security and civil protection in prolonged crises and wartime.",
+        "target": "Proposed crisis reserve",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "The Act would be amended to establish a legal basis for creating a crisis reserve in the area of responsibility of the Ministry of the Interior. This would strengthen Estonia’s crisis preparedness and broaden opportunities to involve volunteers. The aim is to ensure that internal security and civil protection tasks can also be carried out during prolonged crises and wartime."
+      },
+      {
+        "speaker": "Estonian government agenda, account of the Estonian–Latvian commission",
+        "summary": "The commission agreed to improve rescue, civil protection and evacuation cooperation through information exchange and joint exercises.",
+        "target": "Joint crisis preparedness and rescue cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "The parties agreed to strengthen cooperation on rescue operations, civil protection and cross-border evacuations by improving information exchange and conducting joint exercises."
+      },
+      {
+        "speaker": "Estonia, as stated in the government agenda",
+        "summary": "Estonia supports ambitious EPF financing for 2028–2034 and wants three quarters directed to Ukraine; these are negotiating positions.",
+        "target": "Future European Peace Facility military support",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Estonia supports ambitious funding for the European Peace Facility in the next seven-year period and wants three quarters of it to be directed to Ukraine."
+      },
+      {
+        "speaker": "Estonian government agenda, Justice and Digital Affairs Ministry proposal",
+        "summary": "The draft aligns cyber rules with directly applicable EU requirements to avoid overlapping obligations.",
+        "target": "Draft cybersecurity requirements amendment",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "The amendment prevents an obligation to comply simultaneously with overlapping cybersecurity requirements."
+      }
+    ],
+    "english_summary": "Estonia’s 3 December agenda proposes a crisis reserve, cyber rule changes and funding against migration pressure. It also covers Estonia–Latvia rescue and food supply cooperation, African swine fever surveillance, and Estonia’s position on future EU military support for Ukraine.",
+    "ticker_message": "Estonia’s agenda combines crisis preparedness, cyber rules, migration response, cross-border resilience and military support for Ukraine.",
+    "short_rationale": "The proposed crisis reserve and agreed evacuation exercises establish civil protection. Cyber requirements address network security; proposed funding counters irregular migration pressure and costs arising from Russia’s war against Ukraine. Estonia–Latvia cooperation protects food supply continuity and addresses African swine fever through surveillance and epidemiological information exchange. The EPF position concerns military support for Ukraine, while ETS changes explicitly target emissions reductions. These are concrete protective measures, military cooperation and environmental action.",
+    "translation_repair": {
+      "source_text_sha256": "5edaa411cecf064bbc513d7f7bd084824d2b84b6ccd0e95855892467e1a0160a",
+      "input_sha256": "3b1d5fa03222628f356d73c57d087a6b7430ef1014f23a6efedb9dcadb8a30db",
+      "output_sha256": "e7da0f8d153a6bd9482abfd264d52dd2561adc3fb4809710d8f6b8868f8eaf4c",
+      "replacements": [
+        {
+          "before": "volunteer marine rescuers, Rescue Board Emergency Response Centre volunteers,",
+          "after": "volunteer marine rescuers, Emergency Response Centre volunteers,"
+        },
+        {
+          "before": "The Ministry considers it justified that social infrastructure… [The source text ends here.]\nThe fee would become due only at a stage of development when its realization is sufficiently certain and the developer has an opportunity to generate cash flow from the development.",
+          "after": "The Ministry considers it justified that the social infrastructure fee would become due only at a stage of development when its realization is sufficiently certain and the developer has an opportunity to generate cash flow from the development."
+        },
+        {
+          "before": "The parties agreed to strengthen cooperation on rescue operations, civil protection and cross-border evacuations.\n…exchanging information and conducting joint exercises.",
+          "after": "The parties agreed to strengthen cooperation on rescue operations, civil protection and cross-border evacuations by improving information exchange and conducting joint exercises."
+        },
+        {
+          "before": "In future, recognition applications submitted through the EDRS would automatically…\nDigital qualification credentials stored in the European Digital Identity Wallet (EUDI Wallet) will eliminate the need to repeatedly submit documents and translations and to undergo additional verification of qualifications.",
+          "after": "In future, digital qualification credentials stored in the European Digital Identity Wallet (EUDI Wallet) would automatically be attached to recognition applications submitted through the EDRS, eliminating the need to repeatedly submit documents and translations and undergo additional verification of qualifications."
+        }
+      ]
+    },
+    "review_note": "Complete 21342-character Estonian original and all retained English read; exact current RSS identity and 2 December publication verified. The 3 December date is the planned agenda date, not publication. Four exact blocks repair the fabricated ending, two damaged joins and unsupported Emergency Response Centre parent-agency wording. Preserve drafts/proposals versus the previously agreed commission cooperation, the conditional citizenship proposal, EPF proposed ceiling versus annual contribution, and future meeting positions. Section 20 mentions AI only in a general productivity/economic-growth agenda: no specific AI risk, use or safeguard supports an AI topic. Routine pension/tax policy, appointments, healthcare access and sector mentions do not independently add topics. The old topic-review rationale/ticker rejection output is not retained; its exact subcause is not claimed. No provider retry; this is provisional agent review, not human sign-off.",
+    "source_evidence_fingerprint_after": "009a1f331a3932966eb83c4ec51fe5088356ba662e99251ebe5689909fc2b708"
+  },
+  {
+    "id": "e1d3dcd456a3786eb2c7",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T09:34:25.567356+00:00",
+    "source_url": "https://www.governo.it/it/articolo/consiglio-dei-ministri-n-196/33040",
+    "reviewed_source_sha256": "bc65a27284a113a17fad41bd15f07e6e639f388aa91fda4de51ea96470d304b7",
+    "source_text_sha256": "bc65a27284a113a17fad41bd15f07e6e639f388aa91fda4de51ea96470d304b7",
+    "source_evidence_fingerprint": "b0172540fb37944b9442927e7e25f1d8aa38f82b827607f2ca5cb875110e9d18",
+    "resolves_classification_error": "topic_review_invalid_rationale_or_ticker",
+    "source_text_chars": 12850,
+    "translated_text_chars": 11889,
+    "translation_complete": true,
+    "source_language": "it",
+    "confidence": 0.94,
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4",
+    "relevance": "related",
+    "topics": [
+      "military_defence",
+      "civil_protection",
+      "climate_environment",
+      "political_institutions"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "On a proposal by Minister for Civil Protection and Sea Policies Nello Musumeci, the Council of Ministers approved an additional allocation of €1,770,000 from the National Emergencies Fund to carry out measures relating to the state of emergency already declared following the exceptional weather events that, beginning on 28 March 2026, affected the regions of Abruzzo, Basilicata, Molise and Apulia.",
+    "roles": [
+      {
+        "entity": "Italy",
+        "entity_code": "ITA",
+        "role": "readiness",
+        "evidence_quote": "Agreements with the Ministry of Defence, through which the services are funded, will also govern the training of military rescuers.",
+        "rationale": "The preliminarily approved rules govern Armed Forces auxiliary services and training of military rescuers; final enactment is not asserted."
+      }
+    ],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Italian Council of Ministers",
+        "summary": "The cabinet gave preliminary approval to Red Cross military auxiliary corps rules, including training and defence supervision.",
+        "target": "Proposed Red Cross Armed Forces auxiliary reforms",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Agreements with the Ministry of Defence, through which the services are funded, will also govern the training of military rescuers."
+      },
+      {
+        "speaker": "Italian Council of Ministers",
+        "summary": "The cabinet approved another €1.77 million for response to the already declared weather emergency in four regions.",
+        "target": "Weather emergency response funding",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "On a proposal by Minister for Civil Protection and Sea Policies Nello Musumeci, the Council of Ministers approved an additional allocation of €1,770,000 from the National Emergencies Fund to carry out measures relating to the state of emergency already declared following the exceptional weather events that, beginning on 28 March 2026, affected the regions of Abruzzo, Basilicata, Molise and Apulia."
+      },
+      {
+        "speaker": "Italian Council of Ministers",
+        "summary": "The decree maintains ANAC’s limited ordinary and urgent functions until replacement appointments, for at most 45 days after entry into force.",
+        "target": "Continuity of anti-corruption oversight",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "The text provides that the President and members of ANAC, appointed by decrees of the President of the Republic dated 11 September 2020, will continue to exercise their functions, limited to acts of ordinary administration and those that cannot be deferred and are urgent, until the appointment of the Authority’s new president and members, and in any event for no more than 45 days from the date the decree-law enters into force."
+      }
+    ],
+    "english_summary": "Italy’s cabinet gave preliminary approval to Red Cross military corps reforms, approved anti-corruption continuity and clean air measures, and allocated another €1.77 million for weather emergency response in four regions. It deferred an energy cost bill.",
+    "ticker_message": "Italy’s cabinet advances Red Cross military reforms and clean air rules, adds funding for weather emergencies.",
+    "short_rationale": "The Red Cross reform concerns Armed Forces auxiliary services and military rescuer training. Additional funding responds to an already declared weather emergency. The final clean-air decree implements environmental protection, while the ANAC decree safeguards continuity of national anti-corruption oversight for a limited period. Routine nursing duties, assisted-suicide litigation and an ACN secondment do not establish separate health or cyber threats.",
+    "translation_repair": {
+      "source_text_sha256": "bc65a27284a113a17fad41bd15f07e6e639f388aa91fda4de51ea96470d304b7",
+      "input_sha256": "040739454346e514245f21b9b46532a3662e68281f5e213158193da05b4bcf32",
+      "output_sha256": "9537e2ada3a6844d7e73d01a58bb827b4f6589041f21b4147229da208b01887d",
+      "replacements": [
+        {
+          "before": "The Council of Ministers, on the proposal of President Giorgia Meloni, pursuant to Article 5(2)(c-bis) of the law [source text ends here].\nPursuant to Law No. 400 of 23 August 1988, the Council of Ministers examined four environmental impact assessment proceedings.",
+          "after": "The Council of Ministers, on the proposal of Prime Minister Giorgia Meloni, pursuant to Article 5(2)(c-bis) of Law No. 400 of 23 August 1988, examined four environmental impact assessment proceedings."
+        },
+        {
+          "before": "The source text ends mid-sentence after “the law of the …”.\n",
+          "after": ""
+        },
+        {
+          "before": "The Council of Ministers met on Thursday, 5 November 2026, at 5:14 p.m. at Palazzo Chigi, under the chairmanship of President Giorgia Meloni. The Secretary was the Undersecretary to the Presidency, Alfredo Mantovano.",
+          "after": "The Council of Ministers met on Thursday, 5 November 2026, at 5:14 p.m. at Palazzo Chigi, under the chairmanship of Prime Minister Giorgia Meloni. The Secretary was the Undersecretary to the Presidency, Alfredo Mantovano."
+        },
+        {
+          "before": "The Council of Ministers, on the proposal of President Giorgia Meloni, Minister of Defence Guido Crosetto and Minister of Health Orazio Schillaci, approved at preliminary examination a legislative decree which, implementing the delegation under Article 2 of Law No. 48 of 1 April 2026, revises the rules governing the Voluntary Military Corps and the Corps of Volunteer Nurses of the Italian Red Cross, auxiliaries to the Armed Forces, as set out in the Code of Military Order (Legislative Decree No. 66 of 15 March 2010).",
+          "after": "The Council of Ministers, on the proposal of Prime Minister Giorgia Meloni, Minister of Defence Guido Crosetto and Minister of Health Orazio Schillaci, approved at preliminary examination a legislative decree which, implementing the delegation under Article 2 of Law No. 48 of 1 April 2026, revises the rules governing the Voluntary Military Corps and the Corps of Volunteer Nurses of the Italian Red Cross, auxiliaries to the Armed Forces, as set out in the Code of Military Order (Legislative Decree No. 66 of 15 March 2010)."
+        },
+        {
+          "before": "The Council of Ministers, on the proposal of President Giorgia Meloni and Minister for Public Administration Paolo Zangrillo, approved a decree-law introducing urgent measures to ensure continuity of the functions of the National Anti-Corruption Authority (ANAC).",
+          "after": "The Council of Ministers, on the proposal of Prime Minister Giorgia Meloni and Minister for Public Administration Paolo Zangrillo, approved a decree-law introducing urgent measures to ensure continuity of the functions of the National Anti-Corruption Authority (ANAC)."
+        },
+        {
+          "before": "- On a proposal by President Giorgia Meloni, pursuant to Article 19, first paragraph, point 2, of Law No. 186 of 27 April 1982, and having received the favorable opinion of the Council of the Presidency of Administrative Justice, to appoint Professor and Lawyer Umberto Zingales, Lawyer Peppino Mariano, Prefect Claudio Palomba, and Supreme Court of Cassation Councillor Rosita D’Angiolella as Councillors of State.\n- On a proposal by President Giorgia Meloni, to initiate the procedure for appointing Dr Giulio Centemero as a member of the National Commission for Companies and the Stock Exchange (CONSOB).\n- On a proposal by President Giorgia Meloni, pursuant to Article 3(2) of Law No. 936 of 30 December 1986, and following the designation received from CONFEDIR, to appoint Dr Mario Sette as a member of the National Council for the Economy and Labour (CNEL), representing the category of “employees.”\n- On a proposal by President Giorgia Meloni, pursuant to Article 11 of Law No. 400 of 23 August 1988, to extend until 2 March 2029 Dr Giuseppe Francesco Maria Marinello’s appointment as Government Special Commissioner for restoration and enhancement works at the former Bourbon prison on the island of Santo Stefano-Ventotene.",
+          "after": "- On a proposal by Prime Minister Giorgia Meloni, pursuant to Article 19, first paragraph, point 2, of Law No. 186 of 27 April 1982, and having received the favorable opinion of the Council of the Presidency of Administrative Justice, to appoint Professor and Lawyer Umberto Zingales, Lawyer Peppino Mariano, Prefect Claudio Palomba, and Supreme Court of Cassation Councillor Rosita D’Angiolella as Councillors of State.\n- On a proposal by Prime Minister Giorgia Meloni, to initiate the procedure for appointing Dr Giulio Centemero as a member of the National Commission for Companies and the Stock Exchange (CONSOB).\n- On a proposal by Prime Minister Giorgia Meloni, pursuant to Article 3(2) of Law No. 936 of 30 December 1986, and following the designation received from CONFEDIR, to appoint Dr Mario Sette as a member of the National Council for the Economy and Labour (CNEL), representing the category of “employees.”\n- On a proposal by Prime Minister Giorgia Meloni, pursuant to Article 11 of Law No. 400 of 23 August 1988, to extend until 2 March 2029 Dr Giuseppe Francesco Maria Marinello’s appointment as Government Special Commissioner for restoration and enhancement works at the former Bourbon prison on the island of Santo Stefano-Ventotene."
+        }
+      ]
+    },
+    "review_note": "Complete current 12850-character Italian communiqué and all retained English read. Official archive identity is in the actual morning coverage artifact; the notice explicitly links to the full communiqué, whose publication time remains distinct from the original notice time. Corrected two invented source-ending/corrupt joins and the head-of-government title. All eight regional laws remain represented, including seven not challenged and one challenged; additional emergency funding is 1.77 million total across four regions. Preliminary, final, conditional environmental opinions, deferred measures and initiated appointments remain distinct. Energy/grid developments alone are not relabelled as strategic energy or infrastructure security. No AI role is reported. The retained topic-review rejection output is unavailable; its exact subcause is not claimed. No provider replay; provisional agent review, not human sign-off.",
+    "resolves_source_revision_sha256": "bc65a27284a113a17fad41bd15f07e6e639f388aa91fda4de51ea96470d304b7",
+    "source_extraction_version": "italy-full-communique-v3-complete-response",
+    "full_source_url": "https://www.governo.it/it/articolo/comunicato-stampa-del-consiglio-dei-ministri-n-196/33042",
+    "source_evidence_fingerprint_after": "ffb31c9536d4c43e738f07dde34d79dfac9b6185f00c170c017ab905ecbf9a99"
+  },
+  {
+    "id": "21da2bed650987ad80ea",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-06T09:43:59.209777+00:00",
+    "source_url": "https://mfa.gov.ge/news/765328-sagareo-saqmeta-ministris-moadgile-lasha-darsalia-saqartveloshi-tsiteli-jvris-saertashoriso-komiteti",
+    "reviewed_source_sha256": "15d123e96afb97acb25a97ee672fb8bf23dfd1e742e0c7e651f676b3938331d0",
+    "source_text_sha256": "15d123e96afb97acb25a97ee672fb8bf23dfd1e742e0c7e651f676b3938331d0",
+    "source_evidence_fingerprint": "b6ac109a9469c21a26c44e3fafeaab83419a22f6c4962ef6c33dbb93fcc409bf",
+    "source_text_chars": 742,
+    "translated_text_chars": 673,
+    "translation_complete": true,
+    "source_language": "ka",
+    "confidence": 0.95,
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4",
+    "relevance": "related",
+    "topics": [
+      "armed_conflict",
+      "diplomacy_alliances"
+    ],
+    "roles": [],
+    "evidence_status": "reported",
+    "evidence_quote": "The discussion also concerned the progress of efforts to find people missing as a result of the armed hostilities of the 1990s and the August 2008 Russia–Georgia war.",
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Georgian Foreign Ministry account of the Darsalia–Barton meeting",
+        "summary": "The parties discussed humanitarian support and tracing missing people, and confirmed their readiness for close cooperation.",
+        "target": "Georgia–ICRC cooperation on conflict-related humanitarian needs",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "At the end of the meeting, the parties confirmed their readiness for close cooperation."
+      }
+    ],
+    "english_summary": "Deputy Foreign Minister Lasha Darsalia and ICRC delegation head Joanna Barton discussed humanitarian support in occupied regions and for people affected by the Russia-Georgia war, efforts to trace those missing from the 1990s hostilities and August 2008 war, and reaffirmed readiness for close cooperation.",
+    "ticker_message": "Georgia and the ICRC discussed humanitarian support and tracing people missing from past wars.",
+    "short_rationale": "The report describes humanitarian assistance for people affected by the Russia–Georgia war and tracing people missing from past hostilities. Georgia–ICRC cooperation addresses these conflict-related humanitarian needs.",
+    "translation_evidence": {
+      "source_text_sha256": "15d123e96afb97acb25a97ee672fb8bf23dfd1e742e0c7e651f676b3938331d0",
+      "english_translation": "Deputy Foreign Minister Lasha Darsalia met Joanna Barton, head of the International Committee of the Red Cross (ICRC) delegation in Georgia. At the meeting, the parties discussed the existing cooperation between Georgia and the ICRC. The organisation’s humanitarian efforts in Georgia were highlighted, particularly support for people living in Georgia’s occupied regions and people affected by the Russia–Georgia war. The discussion also concerned the progress of efforts to find people missing as a result of the armed hostilities of the 1990s and the August 2008 Russia–Georgia war. At the end of the meeting, the parties confirmed their readiness for close cooperation.",
+      "translation_sha256": "1a1a981e1a9e1d1113a79bccd24a711788dcd8f3ca5000c7011a96231b8c0454"
+    },
+    "review_note": "The complete current 742-character Georgian original and every published field were compared, and the exact archive identity verified. The legacy ticker exceeds the existing 18-word contract at 19 words; replace it with a faithful 14-word line and remove irrelevant negative rationale boilerplate. The old full provider translation is not retained, so no claim is made about its wording or the origin of the old length violation. A complete faithful agent-reviewed English evidence text is now source-bound; existing armed-conflict/diplomacy labels are retained, without inferring migration from people affected by war, sovereignty from a location alone, or AI. Readiness for close cooperation alone does not establish an actor role. Not signed human review; no model replay.",
+    "source_evidence_fingerprint_after": "cba271f3cd9be614b81c22228f9ea4ef73e607d3dfae56481cc32fd4e4da4048"
   }
 ]

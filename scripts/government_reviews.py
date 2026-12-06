@@ -89,6 +89,16 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                     {reviewed_hash, correction.get("source_text_sha256")}):
             stale.append(item["id"])
             continue
+        resolved_revision = correction.get("resolves_source_revision_sha256")
+        if resolved_revision and (
+                not reviewed_hash
+                or resolved_revision != correction.get("source_text_sha256")
+                or item.get("source_revision_sha256") not in (None, resolved_revision)):
+            # A completed review may clear only the exact pending source body.
+            # Keep a later publisher revision held, even when its accepted
+            # record still carries the older source hash.
+            stale.append(item["id"])
+            continue
         translation = correction.get("translation_evidence")
         if translation:
             value = translation.get("english_translation", "")
@@ -192,6 +202,9 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             item.pop("classification_error", None)
             item.pop("classification_diagnostics", None)
             item.pop("translation_checkpoint", None)
+        if resolved_revision:
+            item.pop("source_revision_pending", None)
+            item.pop("source_revision_sha256", None)
         if repaired_translation is not None:
             item["english_translation"] = repaired_translation
         if translation and "english_translation" in item:
