@@ -209,7 +209,12 @@ jobs:
           sparse-checkout: editions
       - name: Build public dashboard
         if: inputs.discovery_only != true
-        run: python scripts/build_site.py --live
+        run: |
+          if [ "$CLASSIFY_ONLY" = "true" ]; then
+            python scripts/build_site.py --government-only
+          else
+            python scripts/build_site.py --live
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
