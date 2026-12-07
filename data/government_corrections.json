@@ -10287,5 +10287,124 @@
       "request_number": 2
     },
     "review_note": "The complete 2268-character Kazakh original and retained 2320-character English request seed were independently read and compared. The original explicitly states that a digital office in Kostanay uses artificial intelligence for government services and that eGov GPT helps from service selection through application results. This is a substantive operational civilian AI use, independent of the security-topic taxonomy. The exact returned bad model quote was not retained, so only its recorded validation failure is known. Replace that unverified AI verdict with this newly source-reviewed literal verdict; retain the recorded two-attempt failure and the private failed-input hold, do not call the model again, and do not certify or change other topics, roles, translation or editorial fields. No signed human review is added."
-  }
+  },
+{
+  "id": "33523e11f9723918c0c2",
+  "review_origin": "source_reviewed_agent",
+  "reviewed_at": "2026-12-07",
+  "source_url": "https://english.www.gov.cn/news/202611/21/content_WS6b00f602c6d00ca5f9a0e8d0.html",
+  "source_identity_fingerprint": "06584dad9d79d95e5ddbe746586f75fc8447e17156cc9388eaf6d4efbce6c4a2",
+  "source_evidence_fingerprint": "ced9d53f7046f47e8036deb636978e2f208450990498aa4ce11e7c3affabae75",
+  "reviewed_source_sha256": "47406de28903035a125eec35c2d26d69819464ea0d85f53e8d1a7140c5abab89",
+  "source_text_sha256": "47406de28903035a125eec35c2d26d69819464ea0d85f53e8d1a7140c5abab89",
+  "full_source_url": "https://english.www.gov.cn/atts/stream/files/6b00ee2cc6d0c788099001a9",
+  "source_text_chars": 7353,
+  "translated_text_chars": 7353,
+  "source_language": "en",
+  "source_extraction_version": "china-official-legacy-word-v1",
+  "translation_complete": true,
+  "translation_evidence": {
+    "source_text_sha256": "47406de28903035a125eec35c2d26d69819464ea0d85f53e8d1a7140c5abab89",
+    "translation_sha256": "47406de28903035a125eec35c2d26d69819464ea0d85f53e8d1a7140c5abab89",
+    "english_translation": "Statement on Joint Outcomes of the China-Australia Annual Leaders’ Meeting 20 November 2026 1. At the invitation of H.E. Xi Jinping, President of the People’s Republic of China, The Hon Anthony Albanese MP, Prime Minister of Australia, attended the 33rd APEC Economic Leaders’ Meeting held in Shenzhen, China. Prime Minister Albanese also visited Beijing. 2. President Xi Jinping met with Prime Minister Albanese in Shenzhen on 20 November. In Beijing, H.E. Li Qiang, Premier of the State Council of the People’s Republic of China, and Prime Minister Albanese jointly convened the Annual Leaders’ Meeting on 20 November. H.E. Zhao Leji, Chairman of the Standing Committee of the National People’s Congress, also met with Prime Minister Albanese in Beijing. The leaders exchanged views on China-Australia relations, as well as on key regional and international issues. 3. At the Annual Leaders’ Meeting, the leaders reaffirmed their support for the Comprehensive Strategic Partnership and reiterated the importance of a mature, stable, and constructive bilateral relationship. They agreed to continue to grow the bilateral relationship in 2027, the 55th anniversary of the establishment of diplomatic relations. Both sides agreed to uphold their respective national interests, and navigate their differences wisely. 4. Consistent with the Statement on Joint Outcomes issued in Beijing in July 2025, the two sides reiterated the importance of the 1972 Joint Communique on the Establishment of Diplomatic Relations between the People’s Republic of China and Australia and restated their commitment to their respective national policies and positions contained therein, including mutual respect, equality and mutual benefit, and Australia’s commitment to its one-China policy. 5. The leaders acknowledged the importance of regular engagement between leaders, ministers and officials on both sides, in support of the bilateral relationship. They welcomed the bilateral dialogues held since the last Annual Leaders’ Meeting in July 2025, including the Foreign and Strategic Dialogue in April 2026, the Joint Ministerial Economic Commission in May 2026, and the Strategic Economic Dialogue in December 2025 and again in November 2026. They looked forward to holding the next iteration of these dialogues in 2027. 6. The two sides reaffirmed the importance of the multilateral system and an international order underpinned by international law, including the purposes and principles of the UN Charter. They agreed to continue to work together in the UN, WTO, G20, APEC, East Asia Summit and other multilateral platforms. Australia congratulated China on its successful hosting of the 33rd APEC Economic Leaders’ Meeting in Shenzhen. Both sides welcomed the outcomes adopted during the APEC Economic Leaders’ Meeting, and supported the tangible deliverables in areas including advancing an Asia-Pacific community, trade digitalisation, connectivity, digital economy and artificial intelligence. The two sides attached importance to cooperation under the Regional Comprehensive Economic Partnership Agreement and other frameworks. 7. The two sides reaffirmed support for people-to-people exchanges and highlighted the important role these played in deepening the bilateral relationship. They welcomed the important role played by the China-Australia High Level Dialogue, with the next meeting to be held in December 2026 in Australia. 8. The two sides agreed on the establishment of an AI dialogue, to exchange respective views on AI safety, governance and application. 9. The two sides announced the China-Australia Joint Statement on Climate Change and the Clean Energy Transition. 10. The two sides agreed to continue or expand engagement in: • Political dialogue, including through continuing the Annual Leaders’ Meeting, the Foreign and Strategic Dialogue, the Strategic Economic Dialogue, the Joint Ministerial Economic Commission, as well as other government-to-government mechanisms. • Bilateral trade, including through the participation of both leaders in the China-Australia CEO Roundtable meeting on 20 November in Beijing. Both sides acknowledged the benefits the China-Australia Free Trade Agreement (ChAFTA) continues to deliver for the two-way trade and economic relationship and welcomed the continued progress on the General Review. China welcomed Australia’s participation as the Guest Country of Honour at this year’s China International Supply Chain Expo (CISCE) and Australia’s record commercial presence at the China International Import Expo (CIIE). • Climate change, energy and environment, including through the successful 10th China-Australia Ministerial Dialogue on Climate Change in Australia in August 2026, with the next meeting to be held in 2027 in China. Both sides agreed on the importance of continued market-based trade in energy and resources products between the two economies. They welcomed continuing exchanges between officials on climate change and the environment, including on climate governance-related issues, dryland farming, climate-smart agriculture and the green economy. • Steel decarbonisation; the leaders welcomed the inaugural China-Australia Policy Dialogue on Steel Decarbonisation, held in Canberra on 2 November, and agreed to continue advancing practical cooperation on lower-emissions iron and steel value chains, including technologies, fostering markets for lower-emissions iron and steel products, and credible standards and emissions-accounting approaches. • People-to-people links, and other exchanges in culture, sport, education, innovation, academia, aviation and tourism. Leaders announced an China-Australia Year of Tourism in 2027 and confirmed that the China-Australia Tourism Dialogue would be held in Australia in 2027. Australia continued to welcome Chinese students and to value their contribution to Australian society. Both sides welcomed Australian undergraduate students undertaking New Colombo Plan study and internships in China, including in areas supporting the clean energy transition. Leaders welcomed collaboration on the voluntary return of culturally significant objects between cultural institutions, and their museums’ ongoing exchanges of culturally significant exhibitions, including the holding of an exhibition featuring the Terracotta Warriors at the National Museum of Australia in Canberra in December 2026, and the National Museum of China’s holding of the Songlines exhibition in 2027. • Health; the leaders welcomed the conclusion of the Memorandum of Understanding on Health Cooperation between the National Health Commission of the People’s Republic of China and the Department of Health, Disability and Ageing of Australia and two-way activities on health collaboration, including exchanges in areas such as mental health and hearing health. • Border enforcement, building on existing bilateral law enforcement cooperation in their mutual interest against forms of crime, including to combat illicit tobacco-smuggling, associated transnational organised crime, cybercrime, telecom and online scams. 11. The leaders agreed to convene the next Annual Leaders’ Meeting in 2027. China welcomed the invitation of the Australian side for Chinese leaders to visit Australia at a mutually convenient time. ----------------------- OFFICIAL OFFICIAL OFFICIAL OFFICIAL"
+  },
+  "restores_full_source": true,
+  "review_preconditions": {
+    "classification_status": [
+      "provisional"
+    ],
+    "relevance": [
+      "not_related",
+      "related"
+    ],
+    "topics": [
+      [],
+      [
+        "diplomacy_alliances",
+        "artificial_intelligence",
+        "climate_environment",
+        "terrorism_organised_crime",
+        "cyber"
+      ]
+    ]
+  },
+  "review_note": "The saved record classified a204-character notice, not the complete official Word statement. Full English original independently read using textutil, LibreOffice and the distribution-patched antiword reader; all eleven substantive paragraphs agree, with antiword additionally retaining four OFFICIAL footer marks. Paragraph8 agrees an AI safety/governance dialogue, not merely an agenda mention. Source-layer unsupported legacy Word extraction is demonstrated; the precise historical classifier-input subcause is not retained. No model replay and no human sign-off. Publication is21November; the statement and meeting are20November.",
+  "original_notice_record": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/21/content_WS6b00f602c6d00ca5f9a0e8d0.html",
+    "title": "Full text: Statement on Joint Outcomes of the China-Australia Annual Leaders' Meeting",
+    "published_at": "2026-11-20T16:00:00+00:00",
+    "published_date": "2026-11-21",
+    "publication_precision": "day",
+    "id": "33523e11f9723918c0c2",
+    "classification_status": "provisional",
+    "english_summary": "China and Australia issued a statement on the joint outcomes of their annual leaders’ meeting.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "China and Australia on Friday issued a statement on the joint outcomes of the annual leaders’ meeting.",
+    "roles": [],
+    "viewpoint_structure": "unclear",
+    "viewpoints": [],
+    "confidence": 0.98,
+    "short_rationale": "The supplied text only announces a joint statement and gives its heading; it contains no substantive security proposition or outcome to classify.",
+    "ticker_message": "China and Australia issue a statement on their annual leaders’ meeting.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 204,
+    "translated_text_chars": 236,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "document_sha256": "96d9719cb34c089e68eef4fad463d1a13a1809ea2276af4e7962139f9b09fb73",
+  "independent_body_sha256": "bf4183e4d880dba0ed653db7c4779100ebe5aee1ef17171e8f6b66967cada7c8",
+  "relevance": "related",
+  "topics": [
+    "diplomacy_alliances",
+    "artificial_intelligence",
+    "climate_environment",
+    "terrorism_organised_crime",
+    "cyber"
+  ],
+  "evidence_status": "reported",
+  "evidence_quote": "The two sides agreed on the establishment of an AI dialogue, to exchange respective views on AI safety, governance and application.",
+  "topic_evidence": {
+    "diplomacy_alliances": "The two sides agreed on the establishment of an AI dialogue, to exchange respective views on AI safety, governance and application.",
+    "artificial_intelligence": "The two sides agreed on the establishment of an AI dialogue, to exchange respective views on AI safety, governance and application.",
+    "climate_environment": "The two sides announced the China-Australia Joint Statement on Climate Change and the Clean Energy Transition.",
+    "terrorism_organised_crime": "Border enforcement, building on existing bilateral law enforcement cooperation in their mutual interest against forms of crime, including to combat illicit tobacco-smuggling, associated transnational organised crime, cybercrime, telecom and online scams.",
+    "cyber": "Border enforcement, building on existing bilateral law enforcement cooperation in their mutual interest against forms of crime, including to combat illicit tobacco-smuggling, associated transnational organised crime, cybercrime, telecom and online scams."
+  },
+  "roles": [],
+  "viewpoint_structure": "single_viewpoint",
+  "viewpoints": [
+    {
+      "speaker": "The governments of China and Australia",
+      "summary": "They agreed to establish an AI dialogue on safety, governance and application.",
+      "target": "Bilateral artificial intelligence cooperation",
+      "speaker_sentiment": "positive",
+      "evidence_quote": "The two sides agreed on the establishment of an AI dialogue, to exchange respective views on AI safety, governance and application."
+    }
+  ],
+  "confidence": 0.96,
+  "english_summary": "China and Australia agreed to establish an artificial intelligence dialogue on safety, governance and application, continue climate and clean-energy cooperation, and strengthen cooperation against transnational organised crime, cybercrime and online scams.",
+  "ticker_message": "China and Australia agree on AI safety dialogue, climate cooperation and efforts against organised crime and cybercrime.",
+  "short_rationale": "Diplomacy and AI: the joint statement agrees a bilateral dialogue explicitly covering AI safety and governance. Climate: it announces a climate and clean-energy joint statement and practical steel-decarbonisation cooperation. Organised crime and cyber: it commits to continued border-enforcement cooperation against transnational organised crime, cybercrime and online scams. These are agreements for cooperation, not claims that the measures have already been implemented. Routine health exchanges, trade events and general respect for national positions do not support additional security topics.",
+  "reviewed_ai_announcement": {
+    "substantive": true,
+    "evidence_quote": "The two sides agreed on the establishment of an AI dialogue, to exchange respective views on AI safety, governance and application.",
+    "headline": "China and Australia agree to dialogue on AI safety and governance",
+    "summary": "China and Australia agreed to establish a dialogue on artificial intelligence safety, governance and application. The joint statement also sets out cooperation on climate and clean energy, steel decarbonisation and cross-border crime."
+  },
+  "source_evidence_fingerprint_after": "cf1968da27054c5423dc0f63a111c21baa8decd83d47f4f553bb1e630a4ea8c5"
+}
 ]
