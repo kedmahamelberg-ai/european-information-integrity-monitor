@@ -4,6 +4,7 @@ import copy
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import sys
 import unittest
@@ -14,6 +15,7 @@ import zlib
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import collect_government_news as collector
+import government_audit_backfill as backfill
 from government_reviews import apply_confirmed_corrections
 
 
@@ -60,7 +62,7 @@ class SavedNoticeRecoveryTests(unittest.TestCase):
             self.assertEqual(apply_confirmed_corrections([item], [fix]), ([item["id"]], []))
             self.assertEqual(before, item)
             self.assertNotIn("artificial_intelligence", item["topics"])
-        self.assertEqual(self.fixes["4d98ecc3ced3c78138d4"]["topics"], ["critical_infrastructure", "energy", "civil_protection"])
+        self.assertEqual(self.fixes["4d98ecc3ced3c78138d4"]["topics"], ["critical_infrastructure", "energy", "civil_protection", "technology_supply_chains"])
         self.assertEqual(self.fixes["f85440fc71bfc6fa9019"]["topics"], ["political_institutions"])
 
     def test_later_source_signed_reviews_and_unrelated_states_are_not_overwritten(self):
@@ -71,3 +73,19 @@ class SavedNoticeRecoveryTests(unittest.TestCase):
                 before = copy.deepcopy(item)
                 self.assertEqual(apply_confirmed_corrections([item], [fix]), ([], [item["id"]]))
                 self.assertEqual(item, before)
+
+    def test_supply_chain_protection_guidance_is_collector_only_and_audit_policy_stays_pinned(self):
+        source = 'Improve supply chain connectivity by addressing chokepoints, enhancing resilience and minimizing disruptions.'
+        for options in ({}, {'topic_review': True}):
+            with patch.dict(os.environ, OPENAI_API_KEY='test'), patch.object(collector.urllib.request, 'urlopen', side_effect=RuntimeError('capture')) as request:
+                with self.assertRaisesRegex(RuntimeError, 'capture'):
+                    collector.ask_openai(source, **options)
+            prompt = json.loads(request.call_args.args[0].data)['input'][0]['content']
+            self.assertIn('supply-chain resilience can independently support technology_supply_chains', prompt)
+            self.assertIn('Ordinary trade growth or a supply-chain mention alone is insufficient', prompt)
+        with patch.dict(os.environ, OPENAI_API_KEY='test'), patch.object(collector.urllib.request, 'urlopen', side_effect=RuntimeError('capture')) as request:
+            with self.assertRaisesRegex(RuntimeError, 'capture'):
+                collector.ask_openai(source, False, ai_review=True)
+        self.assertNotIn('Explicit action to protect supply chains', json.loads(request.call_args.args[0].data)['input'][0]['content'])
+        profile = json.loads((ROOT / 'config/government_source_audit_backfill.json').read_text())
+        self.assertEqual(backfill.policy_hash(), profile['policy_sha256'])

@@ -3939,7 +3939,12 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                  "civil_protection. Do not lose that protective action when an appointment, "
                  "energy or industrial-productivity story is dominant. Ordinary production, "
                  "a sector list or equipment capacity alone does not establish that topic; "
-                 "monitoring alone does not establish artificial intelligence.")
+                 "monitoring alone does not establish artificial intelligence. Explicit action "
+                 "to protect supply chains against chokepoints and disruptions or strengthen "
+                 "supply-chain resilience can independently support technology_supply_chains, "
+                 "including within an infrastructure or connectivity blueprint. Do not require "
+                 "an AI or technology keyword for a directly stated protective supply-chain "
+                 "action. Ordinary trade growth or a supply-chain mention alone is insufficient.")
     if classification or topic_review or topic_candidates or ai_review:
         task += (" Attribute a scheduling advisory to its issuing office, not to people "
                  "merely scheduled to speak; a future speaking slot does not supply their "
