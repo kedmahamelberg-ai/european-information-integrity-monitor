@@ -3905,6 +3905,11 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
              "Distinguish national allocations from regional eligibility and separate funds from their components. "
              "Preserve official initiative names and distinguish commitments to dialogue from commitments to action.")
     task += " " + AI_COPY_GUIDANCE + " " + COPY_FACT_GUIDANCE
+    # Collector presentation instructions are separate from the historical
+    # source auditor's pinned comparison policy and input fingerprints.
+    task += (" End a ticker with a complete sentence or phrase; do not drop an adjective's noun "
+             "to meet the word limit. Name a person only when the supplied source identifies "
+             "them; do not expand an unnamed president or minister from outside knowledge.")
     if stage == "translation":
         task += (" Preserve the counted noun and the attachment of each amount or qualifier: "
                  "criminal organizations dismantled are not cases, and a refinery contribution "
@@ -4268,6 +4273,18 @@ def summarize_publisher_english(source, checkpoint, on_progress=None, *, source_
     checkpoint[key]={"short_english_summary":summary}
     if on_progress: on_progress()
     return summary
+
+
+def finish_translation_checkpoint(item):
+    """Discard completed translation work, retaining reviewed failure history."""
+    checkpoint = item.get("translation_checkpoint") or {}
+    previous = checkpoint.get("source_bound_summary_previous") or {}
+    if previous:
+        item["translation_checkpoint"] = {
+            "source_bound_summary_previous": previous,
+            **{key: checkpoint[key] for key in previous if key in checkpoint}}
+    else:
+        item.pop("translation_checkpoint", None)
 
 
 def translation_chunks(source_text, *, sentence_boundaries=False):
@@ -4676,7 +4693,7 @@ def main():
                         raise RuntimeError("Three model requests rejected before any successful classification; check the model configuration") from None
                 if isinstance(error,ModelRateLimit): break
                 continue
-            item.pop("translation_checkpoint",None)
+            finish_translation_checkpoint(item)
             if not valid:
                 item.update(labels); item["classification_status"]="needs_review"; item["classification_error"]="inconsistent_relevance_topics_roles"; item.pop("text",None); item.pop("english_translation",None); existing[item["id"]]=item
                 print(f"Needs review: {item['country_code']} {item['id']} inconsistent relevance/topics/roles",flush=True)
