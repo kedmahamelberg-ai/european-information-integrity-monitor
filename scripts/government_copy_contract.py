@@ -1,6 +1,7 @@
 """Source-bound copy checks; words and numbers never assign topic labels."""
 import re
 import json
+import unicodedata
 from pathlib import Path
 
 # These are observed output-corruption shapes, not language or topic filters.
@@ -14,6 +15,7 @@ _COPY_CYRILLIC_TOKEN = re.compile(r'[\u0400-\u052f]{2,}')
 _COPY_WORD = re.compile(r"[A-Za-z0-9]+(?:[’'][A-Za-z0-9]+)*[’']?")
 _COPY_DANGLING_OBJECT = re.compile(
     r'\b(?:expanding|increasing|promoting)\s+(?:agricultural|municipal|national|Georgian)[.!?]?\s*$', re.I)
+_COPY_DANGLING_PREPOSITION = re.compile(r'\b(in|of|to|for|with|from|and|or)[;,.!?]\s*$', re.I)
 
 
 def collapsed_source_phrases(source, value):
@@ -59,6 +61,25 @@ def unsupported_copy_artifacts(source, fields):
             continue
         issues.extend({'field': field, 'artifact': word}
                       for word in collapsed_source_phrases(source, value))
+        # English copy can quote native names, but an unrelated isolated
+        # script fragment must not pass merely because punctuation separates
+        # it from the Latin text. Accented Latin letters remain ordinary text.
+        for token in re.finditer(r'[^\W\d_]+', value):
+            native_alias = (re.search(r'[A-Z][A-Za-z0-9-]*\s+\($', value[:token.start()])
+                            and value[token.end():].startswith(')'))
+            if (any(unicodedata.category(char).startswith('L')
+                    and 'LATIN' not in unicodedata.name(char, '')
+                    for char in token[0]) and not native_alias and not re.search(
+                        r'(?<!\w)' + re.escape(token[0].casefold()) + r'(?!\w)', original)):
+                issues.append({'field': field, 'artifact': token[0]})
+        ending = _COPY_DANGLING_PREPOSITION.search(value)
+        if ending and not re.search(r'(?<!\w)' + re.escape(ending[0].strip().casefold()), original):
+            previous = re.findall(r'[A-Za-z]+', value[:ending.start()].casefold())[-1:]
+            phrasal_in = {'opt', 'opts', 'opted', 'opting', 'log', 'logs', 'logged',
+                          'logging', 'sign', 'signs', 'signed', 'signing', 'check',
+                          'checks', 'checked', 'checking', 'join', 'joins', 'joined'}
+            if not (ending[1].casefold() == 'in' and previous and previous[0] in phrasal_in):
+                issues.append({'field': field, 'artifact': ending[0]})
         if (field in {'english_summary', 'short_english_summary'} and len(value.split()) >= 30
                 and not re.search(r'[.!?][\"”’\')\]]*\s*$', value)
                 and value.casefold() not in original):

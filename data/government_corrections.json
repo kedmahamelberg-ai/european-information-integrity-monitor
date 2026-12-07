@@ -10751,7 +10751,7 @@
   {
     "id": "aabe375fb7d7ee530f87",
     "review_origin": "source_reviewed_agent",
-    "reviewed_at": "2026-12-07T14:24:23.738224+00:00",
+    "reviewed_at": "2026-12-07T14:48:25.292767+00:00",
     "source_url": "https://www.gov.uk/government/news/uk-steps-up-support-for-ukraine-as-leaders-meet-inspiring-brits-benefitting-from-joint-partnership",
     "reviewed_source_sha256": "df887071c9a977ec34e0b9d4c5c608a8e707ed64c19e5b8c00994e884db8f032",
     "source_text_sha256": "df887071c9a977ec34e0b9d4c5c608a8e707ed64c19e5b8c00994e884db8f032",
@@ -10765,13 +10765,16 @@
     },
     "copy_only": true,
     "copy_before": {
-      "english_summary": "The Prime Minister announced a new package of Storm Shadow missiles for Ukraine, with delivery due to begin next month. During President Zelenskyy’s visit, leaders will discuss UK-supported prosthetics and military rehabilitation, including 6,500 Koalaa products issued to injured Ukrainian service members through NATO-funded ProjectRenovator."
+      "english_summary": "The UK announced a Storm Shadow missile package for Ukraine, with deliveries starting next month. During President Zelenskyy’s visit, leaders will discuss prosthetics and military rehabilitation, including 6,500 Koalaa products supplied to injured Ukrainian service members through NATO-funded Project Renovator.",
+      "ticker_message": "UK announces new Storm Shadow missiles for Ukraine, continuing military support against Russia’s invasion and in defence of;"
     },
-    "english_summary": "The UK announced a Storm Shadow missile package for Ukraine, with deliveries starting next month. During President Zelenskyy’s visit, leaders will discuss prosthetics and military rehabilitation, including 6,500 Koalaa products supplied to injured Ukrainian service members through NATO-funded Project Renovator.",
+    "english_summary": "The UK announced a Storm Shadow missile package for Ukraine, with deliveries starting next month. During President Zelenskyy’s visit, leaders will discuss prosthetics and military rehabilitation, including 6,500 Koalaa products supplied to injured service members in Ukraine through NATO-funded Project Renovator.",
     "review_scope": [
-      "english_summary"
+      "english_summary",
+      "ticker_message"
     ],
-    "review_note": "December 7 afternoon summary-integrity repair: Complete exact original and its scheduled official archive identity read. Correct word concatenation, malformed script/punctuation or an unfinished sentence with fewer complete propositions under 45 words. Do not recertify or change any other topic, role, AI decision, translation, signed history or private model hold. The discarded successful translation seed prevents proving which internal model stage introduced every defect; observed output and the insufficient final copy guard are proved. Existing publisher extraction is complete. No model replay or audit policy/cohort reset."
+    "review_note": "December 7 afternoon summary-integrity repair: Complete exact original and its scheduled official archive identity read. Correct word concatenation, malformed script/punctuation or an unfinished sentence with fewer complete propositions under 45 words. Do not recertify or change any other topic, role, AI decision, translation, signed history or private model hold. The discarded successful translation seed prevents proving which internal model stage introduced every defect; observed output and the insufficient final copy guard are proved. Existing publisher extraction is complete. No model replay or audit policy/cohort reset. Follow-up exact-source review also repairs the unfinished/foreign-script ticker. The UK source explicitly announces a new package while continuing earlier support; no false removal of new is made. Its location claim is kept as service members in Ukraine rather than an inferred nationality. The Croatian source provides an 8December effective date for seven-day prices, with unchanged diesel. Provisional copy-only scope; other topic/role/translation fields remain unapproved.",
+    "ticker_message": "The UK announced Storm Shadow missiles for Ukraine, with deliveries starting next month to support its defence."
   },
   {
     "id": "9a01334e8497185edbe6",
@@ -10851,7 +10854,7 @@
   {
     "id": "bfe7cf2bfd0c10f95ebd",
     "review_origin": "source_reviewed_agent",
-    "reviewed_at": "2026-12-07T14:24:23.738970+00:00",
+    "reviewed_at": "2026-12-07T14:48:25.294247+00:00",
     "source_url": "https://vlada.gov.hr/od-utorka-nove-cijene-goriva-47718/47718",
     "reviewed_source_sha256": "f35684ed74c526d5936b98f1a3dd8d75169856c2d9a733d6a625c40be1bdb726",
     "source_text_sha256": "f35684ed74c526d5936b98f1a3dd8d75169856c2d9a733d6a625c40be1bdb726",
@@ -10865,13 +10868,16 @@
     },
     "copy_only": true,
     "copy_before": {
-      "english_summary": "On 8 December 2026, Croatia’s Government maintained fuel premiums and excise duties and set regulated prices for seven days: petrol and LPG prices rise, while diesel prices remain unchanged. Separately, it sent Parliament a maternity and parental benefits bill amendment and proposed temporary company boardappointments."
+      "english_summary": "On 8 December 2026, Croatia’s Government maintained fuel premiums and excise duties and set regulated prices for seven days: petrol and LPG prices rise, while diesel prices remain unchanged. Separately, it sent Parliament a maternity and parental benefits bill amendment and proposed temporary company boardappointments.",
+      "ticker_message": "Croatia keeps fuel-price regulations in place for seven days, with new prices for petrol, diesel and LPG.ನ್ನಡ"
     },
     "english_summary": "Croatia maintained fuel premiums and excise duties and set regulated prices effective 8 December 2026 for seven days. Petrol and LPG prices rise; diesel prices stay unchanged. Separately, the government submitted a parental-benefits bill amendment and proposed temporary company board appointments.",
     "review_scope": [
-      "english_summary"
+      "english_summary",
+      "ticker_message"
     ],
-    "review_note": "December 7 afternoon summary-integrity repair: Complete exact original and its scheduled official archive identity read. Correct word concatenation, malformed script/punctuation or an unfinished sentence with fewer complete propositions under 45 words. Do not recertify or change any other topic, role, AI decision, translation, signed history or private model hold. The discarded successful translation seed prevents proving which internal model stage introduced every defect; observed output and the insufficient final copy guard are proved. Existing publisher extraction is complete. No model replay or audit policy/cohort reset."
+    "review_note": "December 7 afternoon summary-integrity repair: Complete exact original and its scheduled official archive identity read. Correct word concatenation, malformed script/punctuation or an unfinished sentence with fewer complete propositions under 45 words. Do not recertify or change any other topic, role, AI decision, translation, signed history or private model hold. The discarded successful translation seed prevents proving which internal model stage introduced every defect; observed output and the insufficient final copy guard are proved. Existing publisher extraction is complete. No model replay or audit policy/cohort reset. Follow-up exact-source review also repairs the unfinished/foreign-script ticker. The UK source explicitly announces a new package while continuing earlier support; no false removal of new is made. Its location claim is kept as service members in Ukraine rather than an inferred nationality. The Croatian source provides an 8December effective date for seven-day prices, with unchanged diesel. Provisional copy-only scope; other topic/role/translation fields remain unapproved.",
+    "ticker_message": "Croatia retains seven-day fuel-price regulations from 8 December: petrol and LPG prices rise; diesel stays unchanged."
   },
   {
     "id": "d4993def323171315f59",
@@ -10972,5 +10978,30 @@
       "english_summary"
     ],
     "review_note": "December 7 afternoon summary-integrity repair: Complete exact Dutch original and official scheduled archive identity verified. The published ending and,,нее. omits the third EUR3million contribution, which the source assigns to an EU aid-worker protection initiative. Replace the summary only, retaining the announced/forthcoming conference status and all three separate contributions. Existing diplomacy_alliances is already selected, contrary to the model candidate; do not add or change a topic. Preserve roles, AI decision, signed history and private holds. The final source-aware guard now holds even a separated Cyrillic fragment absent from its exact input, while permitting source-literal multilingual names. No provider replay."
+  },
+  {
+    "id": "93c661f74e7829b1ecdb",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-07T14:48:25.295321+00:00",
+    "source_url": "https://www.regeringen.se/pressmeddelanden/2026/12/utrikesminister-ebba-busch-besoker-helsingfors/",
+    "reviewed_source_sha256": "5edc6addbcee8223b8d04dff777eba614ef1b8608a515ea31c6a0d28dd028ccb",
+    "source_text_sha256": "5edc6addbcee8223b8d04dff777eba614ef1b8608a515ea31c6a0d28dd028ccb",
+    "source_evidence_fingerprint": "e34014906f6a8c8343e4ceeb24a61add99181ed795adf04d4d61e1febbc57499",
+    "reviewed_identity": {
+      "url": "https://www.regeringen.se/pressmeddelanden/2026/12/utrikesminister-ebba-busch-besoker-helsingfors/",
+      "title": "Utrikesminister Ebba Busch besöker Helsingfors",
+      "published_at": "2026-12-06T23:00:00+00:00",
+      "source_text_chars": 1064,
+      "translated_text_chars": 1066
+    },
+    "copy_only": true,
+    "copy_before": {
+      "ticker_message": "Sweden and Finland plan talks on regional security and Ukraine support; Sweden serves as NATO framework nation in."
+    },
+    "ticker_message": "Sweden plans security and Ukraine talks with Finland, where it serves as NATO’s framework nation.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "review_note": "December 7 afternoon summary-integrity repair: Complete exact Swedish original and scheduled archive identity verified. The ticker ended with framework nation in. The source identifies Sweden as NATO framework nation for forward presence in Finland and the visit/talks as scheduled for7December. Restore the missing object without claiming the visit already occurred. Preserve all topics, roles, AI decisions, summary, signed history and private holds. No model retry or policy/cohort reset."
   }
 ]
