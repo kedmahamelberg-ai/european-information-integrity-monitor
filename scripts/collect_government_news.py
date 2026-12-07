@@ -3929,6 +3929,14 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
              "about criminal noncitizens unlawfully in a country who harm people into "
              "deportation of criminal offenders generally. Keep detention and deportation "
              "propositions separate, and retain attribution and proposed versus enacted status.")
+    if classification or topic_review or topic_candidates:
+        task += (" Review protective actions independently of the headline and other topics. "
+                 "An explicit instruction to modernize mine or large-plant equipment, introduce "
+                 "monitoring and prevent industrial accidents can independently support "
+                 "civil_protection. Do not lose that protective action when an appointment, "
+                 "energy or industrial-productivity story is dominant. Ordinary production, "
+                 "a sector list or equipment capacity alone does not establish that topic; "
+                 "monitoring alone does not establish artificial intelligence.")
     if classification or topic_review or topic_candidates or ai_review:
         task += (" Attribute a scheduling advisory to its issuing office, not to people "
                  "merely scheduled to speak; a future speaking slot does not supply their "

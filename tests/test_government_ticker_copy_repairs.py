@@ -15,7 +15,11 @@ class GovernmentTickerCopyRepairs(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         wanted = {'3bb0b529c177ee709677', 'ea5fdead96fcb4967c72'}
-        cls.repairs = [r for r in json.loads((ROOT / 'data/government_corrections.json').read_text()) if r['id'] in wanted]
+        # Exercise the original copy-only contract independently of a later,
+        # separately tested source-backed topic correction on the same record.
+        cls.repairs = [r.get('prior_copy_review', r)
+                       for r in json.loads((ROOT / 'data/government_corrections.json').read_text())
+                       if r['id'] in wanted]
 
     def item(self, review):
         return {**review['reviewed_identity'], **review['copy_before'], 'id': review['id'],
