@@ -4,11 +4,25 @@ from pathlib import Path
 import re
 import tempfile
 import textwrap
+import subprocess
 import unittest
 from unittest.mock import patch
 
 
 class GovernmentPublicationSourceTests(unittest.TestCase):
+    def test_classification_only_checkpoint_uses_saved_export_and_regular_collection_still_uses_live(self):
+        workflow=(Path(__file__).resolve().parents[1]/'.github/workflows/government-news.yml').read_text()
+        block=workflow.split('      - name: Build public dashboard\n')[1].split('      - uses:')[0]
+        script=textwrap.dedent(block.split('        run: |\n')[1])
+        self.assertIn("CLASSIFY_ONLY: ${{ inputs.classify_only || github.event_name == 'push' }}",workflow)
+        for value,expected in [('true','--government-only'),('false','--live'),('','--live')]:
+            with self.subTest(classify_only=value),tempfile.TemporaryDirectory() as tmp:
+                stub=Path(tmp)/'python';out=Path(tmp)/'arguments'
+                stub.write_text('#!/bin/sh\nprintf "%s\\n" "$@" > "$GOV_BUILD_ARGUMENTS"\n');stub.chmod(0o700)
+                env={**os.environ,'PATH':tmp,'CLASSIFY_ONLY':value,'GOV_BUILD_ARGUMENTS':str(out)}
+                subprocess.run(['/bin/sh','-eu','-c',script],env=env,check=True)
+                self.assertEqual(out.read_text(),f'scripts/build_site.py\n{expected}\n')
+
     def test_source_repairs_with_new_tests_keep_the_saved_government_publication_route(self):
         workflow=(Path(__file__).resolve().parents[1]/'.github/workflows/site.yml').read_text()
         script=textwrap.dedent(re.search(r"python - <<'PY'\n(.*?)\n\s+PY\n",workflow,re.S)[1])
