@@ -10,6 +10,7 @@ _COPY_ENDING = re.compile(r'\b(?:a|an)\s+(?:capable|effective|reliable|powerful|
 _COPY_JOINED_VERB = re.compile(r'\b(?:improve|increase|reduce|ensure|strengthen|moderni[sz]e)(?:-[A-Za-z]+){3,}\b', re.I)
 _COPY_MIXED_SCRIPT = re.compile(r'(?:[A-Za-z][\u0370-\u03ff\u0400-\u052f\u3040-\u30ff\u3400-\u9fff]|[\u0370-\u03ff\u0400-\u052f\u3040-\u30ff\u3400-\u9fff][A-Za-z])\S*')
 _COPY_SEPARATORS = re.compile(r'\|{2,}|[A-Za-z][’\']?[A-Za-z]*_[A-Za-z]+')
+_COPY_CYRILLIC_TOKEN = re.compile(r'[\u0400-\u052f]{2,}')
 _COPY_WORD = re.compile(r"[A-Za-z0-9]+(?:[’'][A-Za-z0-9]+)*[’']?")
 _COPY_DANGLING_OBJECT = re.compile(
     r'\b(?:expanding|increasing|promoting)\s+(?:agricultural|municipal|national|Georgian)[.!?]?\s*$', re.I)
@@ -49,7 +50,8 @@ def unsupported_copy_artifacts(source, fields):
     issues = [{'field': field, 'artifact': match[0]}
             for field, value in fields.items() if isinstance(value, str)
             for pattern in (_COPY_ARTIFACT, _COPY_ENDING, _COPY_JOINED_VERB,
-                            _COPY_MIXED_SCRIPT, _COPY_SEPARATORS, _COPY_DANGLING_OBJECT)
+                            _COPY_MIXED_SCRIPT, _COPY_SEPARATORS, _COPY_DANGLING_OBJECT,
+                            _COPY_CYRILLIC_TOKEN)
             for match in pattern.finditer(value)
             if match[0].casefold() not in original]
     for field, value in fields.items():

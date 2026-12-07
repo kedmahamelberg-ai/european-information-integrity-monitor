@@ -37,11 +37,14 @@ class GovernmentSummaryIntegrityTests(unittest.TestCase):
 
     def test_pipe_underscore_and_cyrillic_corruption_respect_literal_sources(self):
         for broken in ['Peace on Ukraine’s_terms.', 'A second,-federal-law-based,||||',
-                       'Entryintoфорceawaitsdomesticapprovals.']:
+                       'Entryintoфорceawaitsdomesticapprovals.',
+                       'The contributions go to two offices and,,нее.']:
             self.assertTrue(unsupported_copy_artifacts('The complete official source.',
                                                        {'short_english_summary': broken}))
             self.assertFalse(unsupported_copy_artifacts(broken,
                                                         {'short_english_summary': broken}))
+        self.assertFalse(unsupported_copy_artifacts('The source quotes Київ by its native name.',
+                                                   {'english_summary':'The original name is Київ.'}))
 
     def test_unfinished_long_summary_is_not_a_published_success(self):
         self.assertTrue(unsupported_copy_artifacts(
@@ -73,7 +76,7 @@ class GovernmentSummaryIntegrityTests(unittest.TestCase):
     def test_reviewed_repairs_change_only_bound_copy_and_keep_private_holds(self):
         corrections=[x for x in json.loads((ROOT/'data/government_corrections.json').read_text())
                      if x.get('review_note','').startswith('December 7 afternoon summary-integrity repair:')]
-        self.assertEqual(len(corrections), 10)
+        self.assertEqual(len(corrections), 11)
         fixtures=json.loads((ROOT/'tests/fixtures/dec7_afternoon_summary_sources.json').read_text())
         self.assertEqual(set(fixtures), {x['id'] for x in corrections})
         for correction in corrections:
