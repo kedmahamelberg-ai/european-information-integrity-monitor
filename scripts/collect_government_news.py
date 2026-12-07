@@ -57,6 +57,8 @@ ROLE_COUNTRY_CATALOG = json.loads((ROOT / 'config/government_role_countries.json
 ROLE_COUNTRY_NAMES.update({country['name'].casefold(): country['iso3']
     for country in ROLE_COUNTRY_CATALOG['countries'] if country['name'] != 'Congo'})
 ROLE_COUNTRY_NAMES.update({'rwanda': 'RWA', 'republic of rwanda': 'RWA',
+    'rwanda defence forces': 'RWA', 'rwanda defense forces': 'RWA',
+    'rwandan defence forces': 'RWA', 'rwandan defense forces': 'RWA',
     'democratic republic of the congo': 'COD', 'democratic republic of congo': 'COD',
     'drc': 'COD', 'dr congo': 'COD', 'congo-kinshasa': 'COD',
     'republic of the congo': 'COG', 'republic of congo': 'COG', 'congo-brazzaville': 'COG',

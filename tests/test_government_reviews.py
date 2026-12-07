@@ -35,6 +35,25 @@ class GovernmentReviewTests(unittest.TestCase):
         self.assertFalse(role_country_codes_match({'roles': [dict(entity='Iran', entity_code='OTHER')]}))
         self.assertTrue(role_country_codes_match({'roles': [dict(entity='Iran', entity_code='IRN')]}))
 
+    def test_joint_statement_repairs_preserve_literal_evidence_and_signed_decisions(self):
+        corrections = json.loads((ROOT / 'data/government_corrections.json').read_text())
+        from collect_government_news import role_country_codes_match
+        for ident, codes in [('730f862044ad9cc0f379', ['AUS', 'GBR']),
+                             ('a5e69810d79fac93f6a3', ['RWA', 'COD']),
+                             ('6345a2b613c11c747939', ['SDN'])]:
+            c = next(row for row in corrections if row['id'] == ident)
+            with self.subTest(id=ident):
+                self.assertEqual([r['entity_code'] for r in c['roles']], codes)
+                self.assertTrue(role_country_codes_match(c))
+                self.assertTrue(source_contains_quotes(c['translation_evidence']['english_translation'], c))
+                self.assertEqual(c['source_language'], 'en')
+                self.assertEqual(c['viewpoints'][0]['speaker_sentiment'], 'negative')
+                self.assertNotIn(c['viewpoints'][0]['target'], ['Preventing famine and enabling humanitarian assistance in Sudan'])
+                signed = dict(id=ident, human_reviewed=True, roles=[{'entity':'Protected owner decision'}])
+                before = json.loads(json.dumps(signed))
+                self.assertEqual(apply_confirmed_corrections([signed], [c]), ([], [ident]))
+                self.assertEqual(signed, before)
+
     def test_translation_alias_cannot_overwrite_publication_date(self):
         english = dict(url="https://www.canada.ca/en/example", country_code="CA",
                        published_at="2026-11-09T05:00:00Z", published_date="2026-11-09")
