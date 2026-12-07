@@ -10125,7 +10125,18 @@
     "source_repair_only": true,
     "resolves_classification_error": "publisher_english_summary_invalid_length",
     "review_note": "The complete exact English original and retained pending summary seed were inspected. The first summary exceeded 45 words before any classifier call; its overlong returned text was not retained. Use the exact-source-hash-bound reviewed summary without another summary model call, preserve the original pending checkpoint, and allow the ordinary first classification. This is not a classification approval or a human review. No AI claim is present; Nvidia/chip names alone do not establish AI.",
-    "source_evidence_fingerprint_after": "880ad119a781bbc4fe01841311368d0a6455ad7631ad077383ebc2d06d482843"
+    "source_evidence_fingerprint_after": "880ad119a781bbc4fe01841311368d0a6455ad7631ad077383ebc2d06d482843",
+    "summary_failure_provenance": {
+      "source_sha256": "915d7b4090e89f01c84a94995c3b6fe2c93be41d023388ddd153bb66bdeb0c7c",
+      "checkpoint_key": "42c07d7392d6c0d22a63024fc24e2d87888f023871502af8ab42679d78d94093",
+      "error": "publisher_english_summary_invalid_length",
+      "previous_checkpoint": {
+        "pending": true
+      },
+      "reviewed_summary": "The White House highlights Mike Waltz’s and Todd Blanche’s television remarks on chip supply chains and export enforcement, Russia sanctions and Ukraine weapons sales. It also reports Blanche’s comments on justice for Fort Hood victims.",
+      "pre_repair_checkpoint_artifact_id": 16041755725,
+      "pre_repair_checkpoint_artifact_digest": "9802e8f4694466e45c7f3ec0e9a57a4ca540d16628a1805f4fe04fd872acfebe"
+    }
   },
   {
     "id": "c888a90516a5710be7b0",
@@ -10140,7 +10151,18 @@
     "source_repair_only": true,
     "resolves_classification_error": "publisher_english_summary_invalid_length",
     "review_note": "The complete exact English original and retained pending summary seed were inspected. The first summary exceeded 45 words before any classifier call; its overlong returned text was not retained. Use the exact-source-hash-bound reviewed summary without another summary model call, preserve the original pending checkpoint, and allow the ordinary first classification. This is not a classification approval or a human review. No AI claim is present; Nvidia/chip names alone do not establish AI.",
-    "source_evidence_fingerprint_after": "d2db457c208c3ad61e7340fb2c146b4ced772e818075bafe38f8fa63b98cd68c"
+    "source_evidence_fingerprint_after": "d2db457c208c3ad61e7340fb2c146b4ced772e818075bafe38f8fa63b98cd68c",
+    "summary_failure_provenance": {
+      "source_sha256": "f5b0ef24fe3bcecc5ec71219e7e1f1f80bb831ba8b6b19a363f74c57edd4d96b",
+      "checkpoint_key": "e76339ade32f0cd5f380cffe5c7aa35d03dcf6b147faeb8cf4132b71af033694",
+      "error": "publisher_english_summary_invalid_length",
+      "previous_checkpoint": {
+        "pending": true
+      },
+      "reviewed_summary": "Xi Jinping chaired a Communist Party leadership meeting on 2027 economic work and anti-corruption efforts. The meeting called for prioritising domestic demand and employment, more proactive fiscal policy and appropriately accommodative monetary policy.",
+      "pre_repair_checkpoint_artifact_id": 16041755725,
+      "pre_repair_checkpoint_artifact_digest": "9802e8f4694466e45c7f3ec0e9a57a4ca540d16628a1805f4fe04fd872acfebe"
+    }
   },
   {
     "id": "77c4d4e3922a374fa23a",
@@ -10155,6 +10177,49 @@
     "source_repair_only": true,
     "resolves_classification_error": "publisher_english_summary_invalid_length",
     "review_note": "The complete exact English original and retained pending summary seed were inspected. The first summary exceeded 45 words before any classifier call; its overlong returned text was not retained. Use the exact-source-hash-bound reviewed summary without another summary model call, preserve the original pending checkpoint, and allow the ordinary first classification. This is not a classification approval or a human review. No AI claim is present; Nvidia/chip names alone do not establish AI.",
-    "source_evidence_fingerprint_after": "fd1b40cd49bdf3ee8516b55624904fd1931607065d5ffb614fc6eb42175fdb62"
+    "source_evidence_fingerprint_after": "fd1b40cd49bdf3ee8516b55624904fd1931607065d5ffb614fc6eb42175fdb62",
+    "summary_failure_provenance": {
+      "source_sha256": "f007657cb74c2865dca8e971fb2b2d70eaf80e63f08ec82b77645b1d0f70403d",
+      "checkpoint_key": "e8809494423444de68ab4f2f12fd4cbee64c2ed7e41de3bdb95dd8101c6d8658",
+      "error": "publisher_english_summary_invalid_length",
+      "previous_checkpoint": {
+        "pending": true
+      },
+      "reviewed_summary": "Minister Rechie Valdez commemorated the 14 women killed at Polytechnique Montréal and described federal measures against gender-based violence. She outlined planned renewed funding for the national action plan and crisis hotlines, alongside support for victims and survivors.",
+      "pre_repair_checkpoint_artifact_id": 16041755725,
+      "pre_repair_checkpoint_artifact_digest": "9802e8f4694466e45c7f3ec0e9a57a4ca540d16628a1805f4fe04fd872acfebe"
+    }
+  },
+  {
+    "id": "bcc90ac529236339ad7e",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-07T09:14:27.783921+00:00",
+    "source_url": "https://primeminister.kz/kz/news/zhana-ondiris-kun-elektr-stansasy-zhane-sport-keshenderi-kazakstan-onirlerinde-kanday-nysandar-iske-kosyldy-32193",
+    "reviewed_source_sha256": "24f6885de6e48e6de4e364bab0f3eff9c695b09de72b6f55bcca512d64abfd25",
+    "source_text_sha256": "24f6885de6e48e6de4e364bab0f3eff9c695b09de72b6f55bcca512d64abfd25",
+    "source_evidence_fingerprint": "5813c81e0ba290b2bc47f7cd3071323af4e0681bc7a53dea317e884fc4463a73",
+    "translated_text_chars": 2320,
+    "translation_evidence": {
+      "source_text_sha256": "24f6885de6e48e6de4e364bab0f3eff9c695b09de72b6f55bcca512d64abfd25",
+      "translation_sha256": "8ea171940d7cae06ff05d76043ecfb29490ef9eeb94259868661dd7c2ce89a69",
+      "english_translation": "December 7, 2026, 08:00. As part of efforts to carry out President Kassym-Jomart Tokayev’s instructions, systematic work is underway in Kazakhstan’s regions to develop industry, energy, digitalization, social infrastructure and emergency response services. A plant producing Type IV composite gas cylinders has opened in Atyrau. Initially, it is expected to have an annual capacity of around 25,000–30,000 units, with plans to increase this to 100,000 later. Its products are intended for the domestic market. A 30 MW solar power plant has been commissioned in Kyzylorda Region. The investment amounted to 8.2 billion tenge, and the electricity generated will be supplied to the domestic market. In Kostanay, a digital office has opened at a multifunctional Public Service Center, where artificial intelligence is used to provide government services. Visitors can use self-service terminals or specially equipped electronic services. When choosing a service, the eGov GPT intelligent assistant engages in dialogue with the user and helps from submitting an application through to receiving the result. A new “Rural Rescuers” fire station has opened in Bershughyr village, Aktobe Region. It will provide fire safety for the village’s 1,529 residents. The single-storey building is equipped with the facilities needed for service. The Ministry of Emergency Situations assigned a fire engine to the new station. The unit was also supplied with firefighting clothing and communications equipment. A sports and wellness complex has opened in Zhanaozen, Mangystau Region. It has a 12-bed dormitory, can accommodate 500 people at a time and covers a total area of 3,000 square metres. The complex offers training in boxing, wrestling, judo, karate-do, freestyle and Greco-Roman wrestling, kickboxing, Muay Thai, football, volleyball, basketball, rhythmic gymnastics and fitness. A new sports complex has been put into operation in Saryterek village, Aktogay District, Karaganda Region. The building has a gym, a table tennis hall and areas for asyk atu; it also has a wrestling section for teenagers, changing rooms and showers. #Artificial intelligence #President’s instructions #Sport #Energy. Keep up with news from the Prime Minister of Kazakhstan and the Government — subscribe to the official Telegram channel. Subscribe."
+    },
+    "ai_announcement_only": true,
+    "ai_announcement_before": {
+      "status": "unverified",
+      "reason": "ModelOutputError:ai_announcement_quote_lacks_ai"
+    },
+    "reviewed_ai_announcement": {
+      "substantive": true,
+      "evidence_quote": "In Kostanay, a digital office has opened at a multifunctional Public Service Center, where artificial intelligence is used to provide government services.",
+      "headline": "AI-assisted public-service office opens in Kostanay",
+      "summary": "An official regional-project update says a digital office in Kostanay uses artificial intelligence for public services. Its eGov GPT assistant helps users choose a service and complete applications through to receiving results."
+    },
+    "resolves_ai_quote_failure": {
+      "source_sha256": "8ea171940d7cae06ff05d76043ecfb29490ef9eeb94259868661dd7c2ce89a69",
+      "error": "ai_announcement_quote_lacks_ai",
+      "request_number": 2
+    },
+    "review_note": "The complete 2268-character Kazakh original and retained 2320-character English request seed were independently read and compared. The original explicitly states that a digital office in Kostanay uses artificial intelligence for government services and that eGov GPT helps from service selection through application results. This is a substantive operational civilian AI use, independent of the security-topic taxonomy. The exact returned bad model quote was not retained, so only its recorded validation failure is known. Replace that unverified AI verdict with this newly source-reviewed literal verdict; retain the recorded two-attempt failure and the private failed-input hold, do not call the model again, and do not certify or change other topics, roles, translation or editorial fields. No signed human review is added."
   }
 ]

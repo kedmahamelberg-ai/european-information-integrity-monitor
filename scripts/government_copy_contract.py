@@ -33,9 +33,6 @@ SOURCE_EVIDENCE_GUIDANCE = (
     "semantic match as a mismatch. To meet copy limits, omit secondary detail instead of "
     "joining an ordinary phrase with invented hyphens or changing its spaces. Retain "
     "natural established compounds and the source's actual proposal/approval status."
-    " End a ticker with a complete sentence or phrase; do not drop an adjective's noun "
-    "to meet the word limit. Name a person only when the supplied source identifies "
-    "them; do not expand an unnamed president or minister from outside knowledge."
 )
 
 COPY_FACT_GUIDANCE = (

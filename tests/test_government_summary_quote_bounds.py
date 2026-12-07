@@ -35,6 +35,15 @@ class GovernmentSummaryQuoteBounds(unittest.TestCase):
             # summary and translation validators still reject an empty result.
             self.assertIsNotNone(re.fullmatch(pattern, ''))
 
+    def test_collector_copy_instructions_preserve_the_historical_audit_policy(self):
+        import government_audit_backfill as backfill
+        profile = json.loads((ROOT / 'config/government_source_audit_backfill.json').read_text())
+        self.assertEqual(backfill.policy_hash(), profile['policy_sha256'])
+        payload = self.request_schema('The government announced a project.', summary_only=True)
+        prompt = payload['input'][0]['content']
+        self.assertIn("do not drop an adjective's noun", prompt)
+        self.assertIn('do not expand an unnamed president', prompt)
+
     def test_ai_quote_options_exclude_unrelated_paragraph_without_cutting_source(self):
         source = ('A solar plant has opened in the region. '
                   'A digital office uses artificial intelligence to provide government services. '
@@ -68,6 +77,34 @@ class GovernmentSummaryQuoteBounds(unittest.TestCase):
         self.assertEqual(checkpoint['source_bound_summary_previous'][key], {'pending': True})
         self.assertEqual(checkpoint['other-pin'], {'pending': True})
         self.assertEqual(checkpoint[key], {'short_english_summary': summary})
+        item = {'translation_checkpoint': checkpoint}
+        c.finish_translation_checkpoint(item)
+        self.assertEqual(item['translation_checkpoint'], {
+            key: {'short_english_summary': summary},
+            'source_bound_summary_previous': {key: {'pending': True}}})
+        ordinary = {'translation_checkpoint': {'completed': {'english_translation': source}}}
+        c.finish_translation_checkpoint(ordinary)
+        self.assertNotIn('translation_checkpoint', ordinary)
+
+    def test_completed_summary_history_restores_privately_without_reclassifying(self):
+        from government_reviews import source_evidence_fingerprint
+        review = {'id': 'test', 'review_origin': 'source_reviewed_agent',
+                  'reviewed_source_sha256': 'a' * 64, 'source_text_sha256': 'a' * 64,
+                  'source_repair_only': True,
+                  'summary_failure_provenance': {'source_sha256': 'a' * 64,
+                      'checkpoint_key': 'b' * 64, 'error': 'publisher_english_summary_invalid_length',
+                      'previous_checkpoint': {'pending': True}, 'reviewed_summary': 'Reviewed summary.'}}
+        item = {'id': 'test', 'url': 'https://example.com', 'classification_status': 'provisional',
+                'english_summary': 'Reviewed summary.', 'topics': ['unchanged'], 'human_reviewed': False}
+        review['source_evidence_fingerprint'] = source_evidence_fingerprint(item)
+        before = copy.deepcopy(item)
+        apply_confirmed_corrections([item], [review])
+        history = item.pop('translation_checkpoint')
+        self.assertEqual(item, {**before, 'source_text_sha256': 'a' * 64})
+        self.assertEqual(history['source_bound_summary_previous']['b' * 64], {'pending': True})
+        public = copy.deepcopy(before)
+        apply_confirmed_corrections([public], [review], public=True)
+        self.assertNotIn('translation_checkpoint', public)
 
     def test_actual_summary_repairs_are_bound_to_source_and_not_classification_approvals(self):
         wanted = {'78a43947ff5a4560e2d7', 'c888a90516a5710be7b0', '77c4d4e3922a374fa23a'}

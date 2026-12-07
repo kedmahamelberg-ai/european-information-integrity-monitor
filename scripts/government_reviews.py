@@ -73,6 +73,7 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
              if correction.get("id")}
     applied, stale = [], []
     for item in items:
+        retained_ai_attempt = item.get("ai_announcement_attempt") or {}
         if public:
             for field in PRIVATE_CHECKPOINT_FIELDS:
                 item.pop(field, None)
@@ -177,6 +178,68 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             item["source_text_sha256"] = correction["source_text_sha256"]
             applied.append(item["id"])
             continue
+        if "ai_announcement_only" in correction:
+            # An independently reviewed source verdict is not a replay of the
+            # failed model request. Preserve its private seed and hold unchanged,
+            # and do not certify unrelated topics, roles, translation or copy.
+            allowed = {"id", "review_origin", "reviewed_at", "source_url",
+                       "reviewed_source_sha256", "source_text_sha256",
+                       "source_evidence_fingerprint", "review_note",
+                       "ai_announcement_only", "ai_announcement_before",
+                       "reviewed_ai_announcement", "translation_evidence",
+                       "translated_text_chars", "resolves_ai_quote_failure"}
+            resolution = correction.get("resolves_ai_quote_failure") or {}
+            failed_verdict = {"status": "unverified", "reason":
+                              "ModelOutputError:ai_announcement_quote_lacks_ai"}
+            seed_sha = (translation or {}).get("translation_sha256")
+            pin_matches = (
+                retained_ai_attempt.get("status") == "failed"
+                and retained_ai_attempt.get("error_type") == "ModelOutputError"
+                and retained_ai_attempt.get("error") == "ai_announcement_quote_lacks_ai"
+                and retained_ai_attempt.get("validation_note") == "ai_announcement_quote_lacks_ai"
+                and retained_ai_attempt.get("request_number") == 2
+                and retained_ai_attempt.get("source_sha256") == seed_sha
+                and hashlib.sha256(retained_ai_attempt.get("source", "").encode()).hexdigest() == seed_sha)
+            reviewed_ai = correction.get("reviewed_ai_announcement")
+            if (not isinstance(reviewed_ai, dict)
+                    or set(reviewed_ai) != {"substantive", "evidence_quote", "headline", "summary"}
+                    or type(reviewed_ai.get("substantive")) is not bool
+                    or any(not isinstance(reviewed_ai.get(key), str)
+                           for key in ("evidence_quote", "headline", "summary"))):
+                stale.append(item["id"])
+                continue
+            try:
+                from collect_government_news import validate_ai_announcement_output
+                decision = validate_ai_announcement_output(
+                    translation["english_translation"], correction["reviewed_ai_announcement"])
+            except (KeyError, TypeError, ValueError, RuntimeError):
+                stale.append(item["id"])
+                continue
+            already_applied = (
+                item.get("ai_announcement") == decision
+                and item.get("ai_announcement_source_reviewed_sha256") == seed_sha
+                and item.get("source_text_sha256") == reviewed_hash)
+            if (correction["ai_announcement_only"] is not True
+                    or set(correction) - allowed
+                    or correction.get("review_origin") != "source_reviewed_agent"
+                    or item.get("classification_status") != "provisional"
+                    or not reviewed_hash or len(reviewed_hash) != 64
+                    or any(char not in "0123456789abcdef" for char in reviewed_hash)
+                    or reviewed_hash != correction.get("source_text_sha256")
+                    or not evidence_fingerprint or not translation
+                    or resolution != {"source_sha256": seed_sha,
+                                      "error": "ai_announcement_quote_lacks_ai", "request_number": 2}
+                    or correction.get("ai_announcement_before") != failed_verdict
+                    or not ((item.get("ai_announcement") == failed_verdict and pin_matches)
+                            or (already_applied and (not retained_ai_attempt or pin_matches)))):
+                stale.append(item["id"])
+                continue
+            item["ai_announcement"] = decision
+            item["ai_announcement_review_version"] = 1
+            item["ai_announcement_source_reviewed_sha256"] = seed_sha
+            item["source_text_sha256"] = reviewed_hash
+            applied.append(item["id"])
+            continue
         reviewed_ai = correction.get("reviewed_ai_announcement")
         ai_decision = None
         if reviewed_ai is not None:
@@ -242,6 +305,21 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             if item.get("classification_status") == "needs_review" and not item.get("relevance"):
                 item["classification_status"] = "pending_classification"
                 item.pop("classification_error", None)
+            history = correction.get("summary_failure_provenance") or {}
+            key = history.get("checkpoint_key", "")
+            if (not public and reviewed_hash
+                    and history.get("source_sha256") == reviewed_hash
+                    and history.get("error") == "publisher_english_summary_invalid_length"
+                    and history.get("previous_checkpoint") == {"pending": True}
+                    and len(key) == 64 and all(char in "0123456789abcdef" for char in key)
+                    and item.get("english_summary") == history.get("reviewed_summary")):
+                # Restore the inspected pre-repair artifact's provenance after
+                # an older collector discarded its completed translation cache.
+                # This is private history, not a model retry or label override.
+                checkpoint = item.setdefault("translation_checkpoint", {})
+                checkpoint.setdefault("source_bound_summary_previous", {}).setdefault(
+                    key, history["previous_checkpoint"].copy())
+                checkpoint.setdefault(key, {"short_english_summary": history["reviewed_summary"]})
             applied.append(item["id"])
             continue
         topics = item.get("topics") or []
