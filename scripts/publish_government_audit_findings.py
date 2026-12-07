@@ -84,7 +84,8 @@ def main():
                {"state": "closed", "state_reason": "completed"})
 
     new_ids = (set(report["newly_attempted_ids"]) |
-               set(report.get("newly_ai_copy_flagged_ids", []))) & set(findings)
+               set(report.get("newly_ai_copy_flagged_ids", [])) |
+               set(report.get("newly_viewpoint_flagged_ids", []))) & set(findings)
     for ident in sorted(new_ids):
         print(f"::warning::Government source-audit candidate {ident}; "
               f"see {issue_url or 'run artifact'}")
@@ -103,6 +104,11 @@ def main():
                     f"{integrity['checked_announcements']} included announcements checked; "
                     f"{len(integrity['findings'])} candidates; no model requests. "
                     "This is not original-source or qualification approval.\n")
+            viewpoints = report.get('viewpoint_integrity')
+            if viewpoints:
+                output.write(f"\nViewpoint structure consistency: {viewpoints['checked_records']} records checked; "
+                    f"{len(viewpoints['findings'])} source-review candidates; no model requests. "
+                    "No position was invented, record edited or signed decision overridden.\n")
 
 
 if __name__ == "__main__":
