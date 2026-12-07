@@ -76,6 +76,8 @@ jobs:
               '.github/workflows/workflow-validation.yml',
               'scripts/government_word_sources.py',
               'tests/test_government_word_sources.py',
+              'tests/test_china_saved_notice_recovery.py',
+              'tests/fixtures/china-reviewed-docx-members.json',
               'tests/fixtures/china-australia-2026-11-20.doc.zlib.base64',
               'tests/fixtures/china-australia-2026-11-20.txt',
               'data/government_corrections.json',
