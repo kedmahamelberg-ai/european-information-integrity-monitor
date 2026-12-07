@@ -706,13 +706,14 @@ class SourceIntegrityAndFinalDecision(unittest.TestCase):
                           short_rationale=f'{topic} qualifies.', evidence_status='reported')
             final = dict(confirmed_topics=[], short_rationale='', ticker_message='')
             with self.subTest(topic=topic), patch.object(collector, 'ask_openai', side_effect=[review, final]):
-                result = collector.review_topic_coverage(source, original)
-            self.assertEqual(result['topics'], [])
-            self.assertNotIn('qualifies', result['short_rationale'])
+                with self.assertRaisesRegex(collector.TopicCoverageError,'topic_rejection_invalid_rationale'):
+                    collector.review_topic_coverage(source, original)
             final['short_rationale'] = 'The source discusses routine cooperation without a qualifying protective measure.'
             with patch.object(collector, 'ask_openai', side_effect=[review, final]):
                 result = collector.review_topic_coverage(source, original)
             self.assertEqual(result['short_rationale'], final['short_rationale'])
+            self.assertEqual(result['topics'], [])
+            self.assertNotIn('qualifies',result['short_rationale'])
 
     def test_classifier_schema_and_validation_agree_on_Iran_identity(self):
         from test_government_topic_contract import TopicContractTests

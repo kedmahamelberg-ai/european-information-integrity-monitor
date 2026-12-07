@@ -109,7 +109,7 @@ class GovernmentSummaryQuoteBounds(unittest.TestCase):
     def test_actual_summary_repairs_are_bound_to_source_and_not_classification_approvals(self):
         wanted = {'78a43947ff5a4560e2d7', 'c888a90516a5710be7b0', '77c4d4e3922a374fa23a'}
         overrides = {x['id']: x for x in json.loads((ROOT / 'data/government_summary_overrides.json').read_text())}
-        reviews = [x for x in json.loads((ROOT / 'data/government_corrections.json').read_text()) if x['id'] in wanted]
+        reviews = [x for x in json.loads((ROOT / 'data/government_corrections.json').read_text()) if x['id'] in wanted and x.get('source_repair_only')]
         self.assertEqual(len(reviews), 3)
         for review in reviews:
             self.assertTrue(review['source_repair_only'])

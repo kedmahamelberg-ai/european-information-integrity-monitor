@@ -401,6 +401,22 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
         for key in REVIEW_FIELDS:
             if key in correction and not (public and key in PRIVATE_CHECKPOINT_FIELDS):
                 item[key] = correction[key]
+        history = correction.get("summary_failure_provenance") or {}
+        key = history.get("checkpoint_key", "")
+        if (not public and reviewed_hash
+                and correction.get("review_origin") == "source_reviewed_agent"
+                and history.get("source_sha256") == reviewed_hash
+                and history.get("error") == "publisher_english_summary_invalid_length"
+                and history.get("previous_checkpoint") == {"pending": True}
+                and len(key) == 64 and all(char in "0123456789abcdef" for char in key)
+                and item.get("english_summary") == history.get("reviewed_summary")):
+            # Restore the inspected pre-repair artifact's provenance after
+            # an older collector discarded its completed translation cache.
+            # This is private history, not a model retry or label override.
+            checkpoint = item.setdefault("translation_checkpoint", {})
+            checkpoint.setdefault("source_bound_summary_previous", {}).setdefault(
+                key, history["previous_checkpoint"].copy())
+            checkpoint.setdefault(key, {"short_english_summary": history["reviewed_summary"]})
         if correction.get("source_repair_only"):
             # Repair access without claiming that the article's classification
             # or editorial copy passed review. A new complete source can enter
@@ -408,21 +424,6 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             if item.get("classification_status") == "needs_review" and not item.get("relevance"):
                 item["classification_status"] = "pending_classification"
                 item.pop("classification_error", None)
-            history = correction.get("summary_failure_provenance") or {}
-            key = history.get("checkpoint_key", "")
-            if (not public and reviewed_hash
-                    and history.get("source_sha256") == reviewed_hash
-                    and history.get("error") == "publisher_english_summary_invalid_length"
-                    and history.get("previous_checkpoint") == {"pending": True}
-                    and len(key) == 64 and all(char in "0123456789abcdef" for char in key)
-                    and item.get("english_summary") == history.get("reviewed_summary")):
-                # Restore the inspected pre-repair artifact's provenance after
-                # an older collector discarded its completed translation cache.
-                # This is private history, not a model retry or label override.
-                checkpoint = item.setdefault("translation_checkpoint", {})
-                checkpoint.setdefault("source_bound_summary_previous", {}).setdefault(
-                    key, history["previous_checkpoint"].copy())
-                checkpoint.setdefault(key, {"short_english_summary": history["reviewed_summary"]})
             applied.append(item["id"])
             continue
         topics = item.get("topics") or []

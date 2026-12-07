@@ -11151,5 +11151,106 @@
   ],
   "review_note": "Complete exact pr261707 source read: Libja and Libjan identify the Libyan state/interior authorities, with planned law-enforcement, small-boat, maritime and sea-rescue training and an indicative EUR500000 budget. These concrete planned preparations support the existing readiness portrayal under the creator-role criterion; willingness alone is not used. Change only Libya’s legacy OTHER identity code to catalog LBY. Preserve Malta’s role, both existing role meanings/quotes/rationales, all topics/viewpoints/copy/AI and private holds. The existing named-country code guard already rejects Libya/OTHER in future output; no bulk remap, signed override or provider replay.",
   "native_actor_name": "Libja"
-}
+},
+  {
+    "id": "61a90967f4fb66c2ee8b",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-07T17:46:46.123317+00:00",
+    "source_url": "https://primeminister.kz/kz/news/taza-kazakstan-olzhas-bektenov-kaldyktardy-energetikalyk-kadege-zharatu-zauyttaryn-salu-boyynsha-kenes-otkizdi-32196",
+    "reviewed_source_sha256": "46e6a4ae00890d86f119fc6884038d76510d31ac929026ccc09f4d0fb8de11a5",
+    "source_text_sha256": "46e6a4ae00890d86f119fc6884038d76510d31ac929026ccc09f4d0fb8de11a5",
+    "source_evidence_fingerprint": "4695ef1e733d42e13dc20e9553bb3cd2b20726961fc95d780c10535060439545",
+    "reviewed_identity": {
+      "url": "https://primeminister.kz/kz/news/taza-kazakstan-olzhas-bektenov-kaldyktardy-energetikalyk-kadege-zharatu-zauyttaryn-salu-boyynsha-kenes-otkizdi-32196",
+      "title": "Таза Қазақстан: Олжас Бектенов қалдықтарды энергетикалық кәдеге жарату зауыттарын салу бойынша кеңес өткізді",
+      "published_at": "2026-12-07T12:01:00+00:00",
+      "source_text_chars": 2970,
+      "translated_text_chars": 2997
+    },
+    "review_preconditions": {
+      "classification_status": [
+        "provisional"
+      ],
+      "topics": [
+        [
+          "energy"
+        ],
+        []
+      ],
+      "relevance": [
+        "related",
+        "not_related"
+      ]
+    },
+    "topics": [],
+    "relevance": "not_related",
+    "evidence_quote": "",
+    "short_rationale": "This is a routine waste-management and electricity-generation investment report. Output capacity and expected jobs alone do not establish the security, essential-dependency or protective-action connection required for a security narrative.",
+    "english_summary": "Prime Minister Olzhas Bektenov reviewed three waste-to-energy plants planned for Astana, Almaty and Shymkent, with around 300 billion tenge in foreign investment. The government pledged assistance and issued instructions to accelerate construction. Kazakhstan aims to recycle 40% of municipal waste by 2030.",
+    "review_scope": [
+      "topics",
+      "relevance",
+      "evidence_quote",
+      "short_rationale",
+      "english_summary"
+    ],
+    "review_note": "The complete exact2970-character Kazakh original was independently read; its hash matches the accepted source. It describes three plants, output equivalent to city demand, construction jobs, investment, ecological culture and a recycling target. It states no energy-supply vulnerability, shortage, essential-system dependency or protective/resilience response; generation capacity alone is not the agreed security proposition. Remove only the unsupported energy/security decision and align its rationale/main evidence. Preserve the previously corrected complete English summary, ticker, all viewpoints/roles/AI decisions, dates and private holds. The Prime Minister/government attribution remains a separate partial field, not recertified. The source contains no substantive AI announcement. This applies the existing proposition-first threshold and does not change topic definitions or the pinned audit cohort."
+  },
+  {
+    "id": "77c4d4e3922a374fa23a",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-07T17:46:46.123860+00:00",
+    "source_url": "https://www.canada.ca/en/women-gender-equality/news/2026/12/statement-by-minister-rechie-valdez-on-the-national-day-of-remembrance-and-action-on-violence-against-women.html",
+    "reviewed_source_sha256": "f007657cb74c2865dca8e971fb2b2d70eaf80e63f08ec82b77645b1d0f70403d",
+    "source_text_sha256": "f007657cb74c2865dca8e971fb2b2d70eaf80e63f08ec82b77645b1d0f70403d",
+    "source_evidence_fingerprint": "fd1b40cd49bdf3ee8516b55624904fd1931607065d5ffb614fc6eb42175fdb62",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/women-gender-equality/news/2026/12/statement-by-minister-rechie-valdez-on-the-national-day-of-remembrance-and-action-on-violence-against-women.html",
+      "title": "Statement by Minister Rechie Valdez on the National Day of Remembrance and Action on Violence Against Women",
+      "published_at": "2026-12-06T05:00:00+00:00",
+      "source_text_chars": 3605,
+      "translated_text_chars": 3605
+    },
+    "review_preconditions": {
+      "classification_status": [
+        "provisional"
+      ],
+      "topics": [
+        [],
+        [
+          "civil_protection"
+        ]
+      ],
+      "relevance": [
+        "not_related",
+        "related"
+      ]
+    },
+    "topics": [
+      "civil_protection"
+    ],
+    "relevance": "related",
+    "evidence_quote": "Since 2017, the federal government has committed nearly $2 billion across government to prevent and end gender-based violence, strengthen protections, and support victims, survivors and their families.",
+    "short_rationale": "The statement identifies gender-based violence as a nationwide physical threat and describes concrete federal prevention, protection and crisis-response measures. National action-plan and hotline funding respond to that collective harm, supporting civil protection; the remembrance ceremony and funding amounts alone would not qualify.",
+    "english_summary": "Minister Rechie Valdez commemorated the 14 women killed at Polytechnique Montréal and described federal measures against gender-based violence. She outlined planned renewed funding for the national action plan and crisis hotlines, alongside support for victims and survivors.",
+    "review_scope": [
+      "topics",
+      "relevance",
+      "evidence_quote",
+      "short_rationale",
+      "english_summary"
+    ],
+    "review_note": "The complete exact3605-character official English statement was independently read and matches the accepted native/English source hash. It describes nationwide gender-based violence,148women/girls killed violently in2025, prevention/protection commitments, renewal of the National Action Plan and crisis hotlines. These are concrete collective physical-protection measures, not merely a remembrance ceremony or routine welfare payments. Add only civil_protection under the existing protection/resilience threshold; do not infer biosecurity, organised-crime actors, AI or a military role. The planned2027–2028start of the renewed action-plan funding is not claimed already disbursed. Preserve the source-bound first-summary repair, its private failed/pending provenance, all copy/viewpoints/roles/dates and no-AI decision. This is a provisional topic-source review, not signed human approval or a whole historical audit pass.",
+    "summary_failure_provenance": {
+      "source_sha256": "f007657cb74c2865dca8e971fb2b2d70eaf80e63f08ec82b77645b1d0f70403d",
+      "checkpoint_key": "e8809494423444de68ab4f2f12fd4cbee64c2ed7e41de3bdb95dd8101c6d8658",
+      "error": "publisher_english_summary_invalid_length",
+      "previous_checkpoint": {
+        "pending": true
+      },
+      "reviewed_summary": "Minister Rechie Valdez commemorated the 14 women killed at Polytechnique Montréal and described federal measures against gender-based violence. She outlined planned renewed funding for the national action plan and crisis hotlines, alongside support for victims and survivors.",
+      "pre_repair_checkpoint_artifact_id": 16041755725,
+      "pre_repair_checkpoint_artifact_digest": "9802e8f4694466e45c7f3ec0e9a57a4ca540d16628a1805f4fe04fd872acfebe"
+    }
+  }
 ]

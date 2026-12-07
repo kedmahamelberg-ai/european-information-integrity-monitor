@@ -1,0 +1,311 @@
+{
+  "repairs": [
+    {
+      "id": "61a90967f4fb66c2ee8b",
+      "review_origin": "source_reviewed_agent",
+      "reviewed_at": "2026-12-07T17:46:46.123317+00:00",
+      "source_url": "https://primeminister.kz/kz/news/taza-kazakstan-olzhas-bektenov-kaldyktardy-energetikalyk-kadege-zharatu-zauyttaryn-salu-boyynsha-kenes-otkizdi-32196",
+      "reviewed_source_sha256": "46e6a4ae00890d86f119fc6884038d76510d31ac929026ccc09f4d0fb8de11a5",
+      "source_text_sha256": "46e6a4ae00890d86f119fc6884038d76510d31ac929026ccc09f4d0fb8de11a5",
+      "source_evidence_fingerprint": "4695ef1e733d42e13dc20e9553bb3cd2b20726961fc95d780c10535060439545",
+      "reviewed_identity": {
+        "url": "https://primeminister.kz/kz/news/taza-kazakstan-olzhas-bektenov-kaldyktardy-energetikalyk-kadege-zharatu-zauyttaryn-salu-boyynsha-kenes-otkizdi-32196",
+        "title": "Таза Қазақстан: Олжас Бектенов қалдықтарды энергетикалық кәдеге жарату зауыттарын салу бойынша кеңес өткізді",
+        "published_at": "2026-12-07T12:01:00+00:00",
+        "source_text_chars": 2970,
+        "translated_text_chars": 2997
+      },
+      "review_preconditions": {
+        "classification_status": [
+          "provisional"
+        ],
+        "topics": [
+          [
+            "energy"
+          ],
+          []
+        ],
+        "relevance": [
+          "related",
+          "not_related"
+        ]
+      },
+      "topics": [],
+      "relevance": "not_related",
+      "evidence_quote": "",
+      "short_rationale": "This is a routine waste-management and electricity-generation investment report. Output capacity and expected jobs alone do not establish the security, essential-dependency or protective-action connection required for a security narrative.",
+      "english_summary": "Prime Minister Olzhas Bektenov reviewed three waste-to-energy plants planned for Astana, Almaty and Shymkent, with around 300 billion tenge in foreign investment. The government pledged assistance and issued instructions to accelerate construction. Kazakhstan aims to recycle 40% of municipal waste by 2030.",
+      "review_scope": [
+        "topics",
+        "relevance",
+        "evidence_quote",
+        "short_rationale",
+        "english_summary"
+      ],
+      "review_note": "The complete exact2970-character Kazakh original was independently read; its hash matches the accepted source. It describes three plants, output equivalent to city demand, construction jobs, investment, ecological culture and a recycling target. It states no energy-supply vulnerability, shortage, essential-system dependency or protective/resilience response; generation capacity alone is not the agreed security proposition. Remove only the unsupported energy/security decision and align its rationale/main evidence. Preserve the previously corrected complete English summary, ticker, all viewpoints/roles/AI decisions, dates and private holds. The Prime Minister/government attribution remains a separate partial field, not recertified. The source contains no substantive AI announcement. This applies the existing proposition-first threshold and does not change topic definitions or the pinned audit cohort."
+    },
+    {
+      "id": "77c4d4e3922a374fa23a",
+      "review_origin": "source_reviewed_agent",
+      "reviewed_at": "2026-12-07T17:46:46.123860+00:00",
+      "source_url": "https://www.canada.ca/en/women-gender-equality/news/2026/12/statement-by-minister-rechie-valdez-on-the-national-day-of-remembrance-and-action-on-violence-against-women.html",
+      "reviewed_source_sha256": "f007657cb74c2865dca8e971fb2b2d70eaf80e63f08ec82b77645b1d0f70403d",
+      "source_text_sha256": "f007657cb74c2865dca8e971fb2b2d70eaf80e63f08ec82b77645b1d0f70403d",
+      "source_evidence_fingerprint": "fd1b40cd49bdf3ee8516b55624904fd1931607065d5ffb614fc6eb42175fdb62",
+      "reviewed_identity": {
+        "url": "https://www.canada.ca/en/women-gender-equality/news/2026/12/statement-by-minister-rechie-valdez-on-the-national-day-of-remembrance-and-action-on-violence-against-women.html",
+        "title": "Statement by Minister Rechie Valdez on the National Day of Remembrance and Action on Violence Against Women",
+        "published_at": "2026-12-06T05:00:00+00:00",
+        "source_text_chars": 3605,
+        "translated_text_chars": 3605
+      },
+      "review_preconditions": {
+        "classification_status": [
+          "provisional"
+        ],
+        "topics": [
+          [],
+          [
+            "civil_protection"
+          ]
+        ],
+        "relevance": [
+          "not_related",
+          "related"
+        ]
+      },
+      "topics": [
+        "civil_protection"
+      ],
+      "relevance": "related",
+      "evidence_quote": "Since 2017, the federal government has committed nearly $2 billion across government to prevent and end gender-based violence, strengthen protections, and support victims, survivors and their families.",
+      "short_rationale": "The statement identifies gender-based violence as a nationwide physical threat and describes concrete federal prevention, protection and crisis-response measures. National action-plan and hotline funding respond to that collective harm, supporting civil protection; the remembrance ceremony and funding amounts alone would not qualify.",
+      "english_summary": "Minister Rechie Valdez commemorated the 14 women killed at Polytechnique Montréal and described federal measures against gender-based violence. She outlined planned renewed funding for the national action plan and crisis hotlines, alongside support for victims and survivors.",
+      "review_scope": [
+        "topics",
+        "relevance",
+        "evidence_quote",
+        "short_rationale",
+        "english_summary"
+      ],
+      "review_note": "The complete exact3605-character official English statement was independently read and matches the accepted native/English source hash. It describes nationwide gender-based violence,148women/girls killed violently in2025, prevention/protection commitments, renewal of the National Action Plan and crisis hotlines. These are concrete collective physical-protection measures, not merely a remembrance ceremony or routine welfare payments. Add only civil_protection under the existing protection/resilience threshold; do not infer biosecurity, organised-crime actors, AI or a military role. The planned2027–2028start of the renewed action-plan funding is not claimed already disbursed. Preserve the source-bound first-summary repair, its private failed/pending provenance, all copy/viewpoints/roles/dates and no-AI decision. This is a provisional topic-source review, not signed human approval or a whole historical audit pass.",
+      "summary_failure_provenance": {
+        "source_sha256": "f007657cb74c2865dca8e971fb2b2d70eaf80e63f08ec82b77645b1d0f70403d",
+        "checkpoint_key": "e8809494423444de68ab4f2f12fd4cbee64c2ed7e41de3bdb95dd8101c6d8658",
+        "error": "publisher_english_summary_invalid_length",
+        "previous_checkpoint": {
+          "pending": true
+        },
+        "reviewed_summary": "Minister Rechie Valdez commemorated the 14 women killed at Polytechnique Montréal and described federal measures against gender-based violence. She outlined planned renewed funding for the national action plan and crisis hotlines, alongside support for victims and survivors.",
+        "pre_repair_checkpoint_artifact_id": 16041755725,
+        "pre_repair_checkpoint_artifact_digest": "9802e8f4694466e45c7f3ec0e9a57a4ca540d16628a1805f4fe04fd872acfebe"
+      }
+    }
+  ],
+  "sources": {
+    "61a90967f4fb66c2ee8b": {
+      "id": "61a90967f4fb66c2ee8b",
+      "url": "https://primeminister.kz/kz/news/taza-kazakstan-olzhas-bektenov-kaldyktardy-energetikalyk-kadege-zharatu-zauyttaryn-salu-boyynsha-kenes-otkizdi-32196",
+      "saved_record": {
+        "country": "Kazakhstan",
+        "country_code": "KZ",
+        "url": "https://primeminister.kz/kz/news/taza-kazakstan-olzhas-bektenov-kaldyktardy-energetikalyk-kadege-zharatu-zauyttaryn-salu-boyynsha-kenes-otkizdi-32196",
+        "title": "Таза Қазақстан: Олжас Бектенов қалдықтарды энергетикалық кәдеге жарату зауыттарын салу бойынша кеңес өткізді",
+        "published_at": "2026-12-07T12:01:00+00:00",
+        "publication_precision": "instant",
+        "id": "61a90967f4fb66c2ee8b",
+        "english_summary": "Prime Minister Olzhas Bektenov reviewed three waste-to-energy plants planned for Astana, Almaty and Shymkent, with around 300 billion tenge in foreign investment. The government pledged assistance and issued instructions to accelerate construction. Kazakhstan aims to recycle 40% of municipal waste by 2030.",
+        "evidence_status": "reported",
+        "evidence_quote": "The plants’ combined capacity will allow them to process up to 4,500 tonnes of municipal waste per day (equivalent to 75 railway cars) and generate up to 134 MW of electricity.",
+        "roles": [],
+        "viewpoint_structure": "single_viewpoint",
+        "viewpoints": [
+          {
+            "speaker": "Kazakhstan’s Prime Minister Olzhas Bektenov",
+            "summary": "Highlighted the importance of the waste-to-energy projects and said the Government would assist in expediting their construction.",
+            "target": "Waste-to-energy projects",
+            "speaker_sentiment": "positive",
+            "evidence_quote": "Following the meeting, the Prime Minister highlighted the particular importance of the initiatives underway."
+          }
+        ],
+        "confidence": 0.95,
+        "short_rationale": "The three planned waste-to-energy plants are expected to generate up to 134 MW of electricity, directly supporting energy production. The source describes environmentally sound waste utilization but does not identify a concrete environmental hazard, adaptation measure, or risk-protection action.",
+        "ticker_message": "Kazakhstan plans three waste-to-energy plants with combined capacity to generate up to 134 MW of electricity.",
+        "topics": [
+          "energy"
+        ],
+        "relevance": "related",
+        "topic_contract_version": "government-topics-2",
+        "topic_review_version": "government-topic-review-4",
+        "related": true,
+        "primary_narrative": "energy",
+        "secondary_narratives": [],
+        "classification_status": "provisional",
+        "classifier_prompt_version": "government-hybrid-7",
+        "review_sample": false,
+        "calibration_item": false,
+        "source_text_chars": 2970,
+        "translated_text_chars": 2997,
+        "translation_complete": true,
+        "ai_announcement": {
+          "status": "excluded",
+          "reason": "no_explicit_ai_reference"
+        },
+        "ai_announcement_review_version": 1,
+        "published_date": "2026-12-07",
+        "source_text_sha256": "46e6a4ae00890d86f119fc6884038d76510d31ac929026ccc09f4d0fb8de11a5"
+      },
+      "retrieved_identity": {
+        "title": "Таза Қазақстан: Олжас Бектенов қалдықтарды энергетикалық кәдеге жарату зауыттарын салу бойынша кеңес өткізді",
+        "published_date": "2026-12-07",
+        "published_at": "2026-12-07T12:01:00+00:00"
+      },
+      "text": "07 Желтоқсан 2026, 17:01 Қазақстан Республикасының Премьер-министрі Олжас Бектенов «Таза Қазақстан» жалпыұлттық бастамасының конституциялық қағидаты мен басымдықтарына сәйкес экологиялық инфрақұрылымды дамыту туралы кеңес өткізді. Онда Астана, Алматы, Шымкент қалаларында қалдықтарды энергетикалық кәдеге жарату (Waste-to-Energy) зауыттарының құрылыс барысы қаралды. Үш жоба бойынша жоспарланып отырған шетелдік инвестициялардың сомасы шамамен 300 млрд теңгені құрайды. Зауыттардың жиынтық қуаты тәулігіне 4,5 мың тоннаға дейін коммуналдық қалдықтарды (75 теміржол вагонына тең) қайта өңдеп, 134 МВт-қа дейін электр энергиясын өндіруге мүмкіндік береді. Өндірілетін электр энергиясының көлемі орта есеппен Павлодар, Өскемен немесе Қостанай сияқты қалалардың қажеттіліктерімен бірдей болмақ. Құрылыс кезеңінде шамамен 1,2 мың жұмыс орнын ашу қарастырылған, нысандар пайдалануға бергеннен кейін 320-дан астам тұрақты жұмыс орнын қамтамасыз ету көзделіп отыр. Hunan Junxin Environmental Protection компаниясының бас директоры Гуанг Ян Алматыдағы нысанда 2026 жылдың маусымынан бері құрылыс-монтаж жұмыстары жүргізіліп жатқанын, бүгінде негізгі ғимараттың іргетасы қаланғанын хабарлады. Қоғамдық тыңдаулар өткізіліп, негізгі жабдықтар сатып алынған. Электр энергиясын желіге беруді бастау 2027 жылғы желтоқсанға жоспарланған. Нәтижесінде зауыт тәулік сайын 2 мың тоннаға дейін қалдықтарды өңдеп, 60 МВт электр энергиясын өндіретін болады. Shenzhen Energy Environmental директорлар кеңесінің төрағасы Ган Ван бүгінгі таңда Астанада зауыт құрылысы жобасы бойынша инженерлік зерттеулер аяқталғанын, 50-ден астам құрылыс техникасы жұмылдырылғанын мәлімдеді. Нысанды пайдалануға беру 2029 жылдың маусым айына жоспарланып отыр. Кәсіпорын тәулігіне 1,5 мың тонна қалдық өңдеп, 50 МВт электр энергиясын өндіреді. Shaanxi Construction Engineering Kazakhstan бас директорының орынбасары Чуань Ши Шымкенттегі құрылыс алаңда инженерлік және геологиялық зерттеулер жүргізілгенін атап өтті. Жобалау-сметалық құжаттама әзірленуде. Зауыт тәулігіне 1 мың тонна қалдық өңдеп, 24 МВт электр энергиясын өндіреді. Құрылыстың аяқталуы 2028 жылға жоспарланған. Кеңес қорытындысы бойынша Премьер-министр жүзеге асырылып жатқан бастамалардың ерекше маңыздылығын атап өтті. Үкімет зауыттарды жедел салуға мүдделі және қажетті көмек көрсетеді. Жауапты мемлекеттік органдарға тиісті тапсырмалар берілді. Қалдықтарды экологиялық кәдеге жарату кәсіпорындарын пайдалануға беру инфрақұрылымды кешенді жаңғырту қадамдарының бірі болып саналады, сонымен қатар бұл экологиялық мәдениетті дамытуға тың серпін береді. Анықтама: Қазақстан Республикасында қалдықтардың барлық түрлерін басқару тұжырымдамасына сәйкес 2030 жылға қарай коммуналдық қалдықтарды қайта өңдеу үлесін 40%-ға дейін жеткізу жоспарлануда. #Олжас Бектенов #ҚР Премьер-министрі #Инвестициялар #Президенттің тапсырмасы #Экология Қазақстанның Премьер-министрі мен Үкіметі жаңалықтарынан хабардар болыңыз — ресми Telegram-каналға жазылыңыз Жазылу",
+      "source_text_sha256": "46e6a4ae00890d86f119fc6884038d76510d31ac929026ccc09f4d0fb8de11a5",
+      "chars": 2970,
+      "source_audit_pass_claimed": false
+    },
+    "655e6df94062450118a7": {
+      "id": "655e6df94062450118a7",
+      "url": "https://www.admin.ch/de/newnsb/j9Jt-tjnYb0T",
+      "saved_record": {
+        "country": "Switzerland",
+        "country_code": "CH",
+        "url": "https://www.admin.ch/de/newnsb/j9Jt-tjnYb0T",
+        "title": "Bund und Kantone lancieren den Nationalen Aktionsplan zur Bekämpfung der Organisierten Kriminalität",
+        "published_at": "2026-12-07T09:03:26.218000+00:00",
+        "source_extraction_version": "swiss-official-api-v2",
+        "source_text_sha256": "64ab4646e73b87161e8aafba8d3802997a2ac6e99d23a7c59994f4a4696229a1",
+        "id": "655e6df94062450118a7",
+        "english_summary": "Switzerland’s Federal Council approved a national action plan against organised crime on 4 December 2026. Its 29 measures assign responsibilities and deadlines for 2027–2031. Implementation starts in 2027, with annual monitoring and a comprehensive evaluation in 2030.",
+        "evidence_status": "reported",
+        "evidence_quote": "The NAP against OC puts Switzerland’s Strategy to Combat Organised Crime (OC) into operational effect—with 29 concrete measures, binding responsibilities and deadlines for the years 2027 to 2031.",
+        "roles": [
+          {
+            "entity": "Switzerland",
+            "entity_code": "CHE",
+            "role": "readiness",
+            "evidence_quote": "The NAP against OC puts Switzerland’s Strategy to Combat Organised Crime (OC) into operational effect—with 29 concrete measures, binding responsibilities and deadlines for the years 2027 to 2031.",
+            "rationale": "The Federal Council approved an operational action plan with concrete measures, responsibilities, and deadlines to combat organised crime."
+          }
+        ],
+        "viewpoint_structure": "single_viewpoint",
+        "viewpoints": [
+          {
+            "speaker": "Swiss Federal Council",
+            "summary": "Approved a national action plan with concrete measures to combat organised crime and address its documented risks.",
+            "target": "Organised crime in Switzerland",
+            "speaker_sentiment": "negative",
+            "evidence_quote": "The NAP against OC puts Switzerland’s Strategy to Combat Organised Crime (OC) into operational effect—with 29 concrete measures, binding responsibilities and deadlines for the years 2027 to 2031."
+          }
+        ],
+        "confidence": 0.95,
+        "short_rationale": "Switzerland approved an action plan with concrete measures to combat organised crime. The source identifies its social and economic harms, including distorted competition; attempts to infiltrate institutions; and rising violence, including explosive attacks and gunfire that put uninvolved people at risk. The cloud-storage passage describes criminals destroying digital evidence during legal proceedings, but does not establish a cyber threat or protection measure.",
+        "ticker_message": "Switzerland approved an action plan to combat organised crime, citing economic harm, attempted institutional infiltration and rising violence.",
+        "topics": [
+          "terrorism_organised_crime",
+          "economic_financial_security",
+          "political_institutions",
+          "civil_protection"
+        ],
+        "relevance": "related",
+        "topic_contract_version": "government-topics-2",
+        "topic_review_version": "government-topic-review-4",
+        "related": true,
+        "primary_narrative": "terrorism_organised_crime",
+        "secondary_narratives": [
+          "economic_financial_security",
+          "political_institutions",
+          "civil_protection"
+        ],
+        "classification_status": "provisional",
+        "classifier_prompt_version": "government-hybrid-7",
+        "review_sample": false,
+        "calibration_item": false,
+        "source_text_chars": 4504,
+        "translated_text_chars": 4104,
+        "translation_complete": true,
+        "ai_announcement": {
+          "status": "excluded",
+          "reason": "no_explicit_ai_reference"
+        },
+        "ai_announcement_review_version": 1,
+        "published_date": "2026-12-07"
+      },
+      "retrieved_identity": {
+        "title": "Bund und Kantone lancieren den Nationalen Aktionsplan zur Bekämpfung der Organisierten Kriminalität",
+        "published_date": "2026-12-07",
+        "published_at": "2026-12-07T09:03:26.218000+00:00"
+      },
+      "text": "Der Bundesrat hat in seiner Sitzung vom 4. Dezember 2026 den Nationalen Aktionsplan zur Bekämpfung der Organisierten Kriminalität (NAP gegen die OK) gutgeheissen. Zuvor hat ihn die Konferenz der Kantonalen Justiz- und Polizeidirektorinnen und -direktoren (KKJPD) verabschiedet. Der NAP gegen die OK setzt die Strategie der Schweiz zur Bekämpfung der Organisierten Kriminalität (OK) operativ um – mit 29 konkreten Massnahmen, verbindlichen Zuständigkeiten und Fristen für die Jahre 2027 bis 2031. Mit dem NAP gegen die OK sagt die Schweiz der Organisierten Kriminalität entschlossen den Kampf an. Expertinnen und Experten von Bund, Kantonen und Gemeinden haben den NAP gegen die OK unter der Leitung des Bundesamts für Polizei (fedpol) gemeinsam erarbeitet. Der Aktionsplan schafft eine gemeinsame Grundlage für die Bekämpfung und das Verhindern von OK und orientiert sich an den in der Strategie der Schweiz zur Bekämpfung der OK definierten Aktionsfeldern. Er enthält rasch umsetzbare Massnahmen, für die keine Anpassungen von Bundesrecht nötig sind. Der NAP gegen die OK ist der erste Teil zur Umsetzung der Strategie der Schweiz zur Bekämpfung der Organisierten Kriminalität, die der Bundesrat im Dezember 2025 gutgeheissen hat. Der zweite Teil erfolgt in Form von Massnahmen auf Stufe Bundesrecht und ist für Ende 2027 geplant. Die jüngste Vergangenheit zeigt, dass dies notwendig ist: Die Organisierte Kriminalität in der Schweiz In der Schweiz sind zahlreiche kriminelle Gruppierungen aktiv. Die Organisierte Kriminalität birgt erhebliche gesellschaftliche und volkswirtschaftliche Gefahren. Ihre kriminellen Aktivitäten verursachen Wettbewerbsverzerrungen beispielsweise im Immobilienbereich und anderen Wirtschaftssektoren. Gleichzeitig gibt es auch Versuche, die Institutionen zu unterwandern. Insgesamt entstehen dadurch bedeutende Schäden für Private, Unternehmen und den Staat. Beispiele aus dem Ausland zeigen, dass eine erstarkte Organisierte Kriminalität den Rechtsstaat untergräbt und gefährdet. Ein gewichtiges Tätigkeitsgebiet der OK ist der Drogenhandel im grossen Stil. In der Schweiz nimmt zudem die Gewalt mit Bezug zur OK zu: halsbrecherische Fluchtfahrten nach Autodiebstählen, Angriffe auf Geldautomaten mit Sprengstoff und Schusswaffengewalt zwischen rivalisierenden Gruppierungen sind Beispiele davon. Das gefährdet auch unbeteiligte Dritte. Kernmassnahmen des NAP im Überblick Lagebild: Fedpol erstellt ein konsolidiertes Lagebild zur OK. Damit verbessert sich das Wissen über Gruppierungen und Exponenten der OK in der ganzen Schweiz. Sensibilisierung und Schulung: Spezialistinnen und Spezialisten von fedpol und kantonalen Polizeikorps schulen Behörden und private Unternehmen. Das fördert das Erkennen und das Verstehen der OK in der Gesellschaft. Meldepflicht: Die Kantone führen eine gesetzliche Meldepflicht für Verwaltungsbehörden bei Hinweisen auf Straftaten ein. Verwaltungsangestellte können künftig Meldungen an die Strafverfolgungsbehörden machen, ohne Gefahr zu laufen, das Amtsgeheimnis zu verletzen. Zutrittsbefugnisse zu Lokalen für präventive Polizeikontrollen: Die Kantone schaffen, wo noch nicht vorhanden, Rechtsgrundlagen für präventive Kontrollen der Polizei im Verbund mit anderen Behörden. Heute darf etwa ein Lebensmittelinspektorat unangemeldet das Lager eines Restaurants für eine Inspektion betreten. Die Polizei benötigt zur Überprüfung eines Verdachts aber einen Durchsuchungsbeschluss. Das soll sich ändern. Anpassungen im Bundesrecht Parallel zum NAP gegen die OK laufen Arbeiten für Anpassungen im Bundesrecht. Eine Vernehmlassungsvorlage wird voraussichtlich im dritten Quartal 2027 dem Bundesrat vorgelegt. Sie sieht unter anderem Anpassungen in folgenden Bereichen vor: Vereinfachungen für den Nachweis der Geldwäscherei und bei der vorsorglichen Sperrung von verdächtigen Vermögenswerten. Anpassung des Siegelungsverfahrens, um dessen Ausnutzung durch die OK zu verhindern. Aktuell nutzen Kriminelle das Siegelungsverfahren, um zum Beispiel digitale Beweismittel in Cloud-Speichern per Fernzugriff zu vernichten, während juristisch über den Zugriff auf ein Mobiltelefon verhandelt wird. Nächste Schritte Mit der Verabschiedung durch die KKJPD und die Gutheissung durch den Bundesrat tritt der NAP in Kraft. Ab 2027 setzen alle Beteiligten die Massnahmen in ihrem Zuständigkeitsbereich um. Fedpol führt ein jährliches Monitoring zum Fortschritt der Erfüllung der einzelnen Massnahmen durch. 2030 wird der NAP umfassend evaluiert. Dokumente",
+      "source_text_sha256": "64ab4646e73b87161e8aafba8d3802997a2ac6e99d23a7c59994f4a4696229a1",
+      "chars": 4504,
+      "source_audit_pass_claimed": false
+    },
+    "77c4d4e3922a374fa23a": {
+      "id": "77c4d4e3922a374fa23a",
+      "url": "https://www.canada.ca/en/women-gender-equality/news/2026/12/statement-by-minister-rechie-valdez-on-the-national-day-of-remembrance-and-action-on-violence-against-women.html",
+      "saved_record": {
+        "country": "Canada",
+        "country_code": "CA",
+        "url": "https://www.canada.ca/en/women-gender-equality/news/2026/12/statement-by-minister-rechie-valdez-on-the-national-day-of-remembrance-and-action-on-violence-against-women.html",
+        "title": "Statement by Minister Rechie Valdez on the National Day of Remembrance and Action on Violence Against Women",
+        "published_at": "2026-12-06T05:00:00+00:00",
+        "source_language": "en",
+        "published_date": "2026-12-06",
+        "publication_precision": "day",
+        "source_aliases": [
+          "https://www.canada.ca/fr/femmes-egalite-genres/nouvelles/2026/12/declaration-de-la-ministre-rechie-valdez-a-loccasion-de-la-journee-nationale-de-commemoration-et-daction-contre-la-violence-faite-aux-femmes.html"
+        ],
+        "source_extraction_version": "canada-official-news-body-v2",
+        "source_text_sha256": "f007657cb74c2865dca8e971fb2b2d70eaf80e63f08ec82b77645b1d0f70403d",
+        "id": "77c4d4e3922a374fa23a",
+        "classification_status": "provisional",
+        "source_text_chars": 3605,
+        "translated_text_chars": 3605,
+        "english_summary": "Minister Rechie Valdez commemorated the 14 women killed at Polytechnique Montréal and described federal measures against gender-based violence. She outlined planned renewed funding for the national action plan and crisis hotlines, alongside support for victims and survivors.",
+        "evidence_status": "reported",
+        "evidence_quote": "Yet gender-based violence continues to have devastating impacts on individuals, families and communities across Canada.",
+        "roles": [],
+        "viewpoint_structure": "single_viewpoint",
+        "viewpoints": [
+          {
+            "speaker": "Rechie Valdez, Minister of Women and Gender Equality",
+            "summary": "Gender-based violence continues to cause devastating harm in Canada; government action and investments support prevention and survivors.",
+            "target": "Gender-based violence and its effects on women and girls in Canada",
+            "speaker_sentiment": "negative",
+            "evidence_quote": "Yet gender-based violence continues to have devastating impacts on individuals, families and communities across Canada."
+          }
+        ],
+        "confidence": 0.97,
+        "short_rationale": "The complete source does not establish a qualifying security proposition.",
+        "ticker_message": "Canada’s gender-based violence plan receives renewed funding to support prevention, crisis hotlines and survivors.",
+        "topics": [],
+        "relevance": "not_related",
+        "topic_contract_version": "government-topics-2",
+        "topic_review_version": "government-topic-review-4",
+        "related": false,
+        "primary_narrative": "none_unclear",
+        "secondary_narratives": [],
+        "classifier_prompt_version": "government-hybrid-7",
+        "review_sample": false,
+        "calibration_item": false,
+        "translation_complete": true,
+        "ai_announcement": {
+          "status": "excluded",
+          "reason": "no_explicit_ai_reference"
+        },
+        "ai_announcement_review_version": 1
+      },
+      "retrieved_identity": {
+        "title": "Statement by Minister Rechie Valdez on the National Day of Remembrance and Action on Violence Against Women",
+        "published_date": "2026-12-06",
+        "published_at": "2026-12-06T05:00:00+00:00"
+      },
+      "text": "Statement by Minister Rechie Valdez on the National Day of Remembrance and Action on Violence Against Women From: Women and Gender Equality Canada Statement December 6, 2026 – Ottawa, Ontario — Women and Gender Equality Canada The Honourable Rechie Valdez, Minister of Women and Gender Equality and Secretary of State (Small Business and Tourism), issued the following statement today on the National Day of Remembrance and Action on Violence Against Women : “Today, on the National Day of Remembrance and Action on Violence Against Women, we remember the 14 young women whose lives were taken at Polytechnique Montréal simply because they were women.” Their names are Geneviève Bergeron, Hélène Colgan, Nathalie Croteau, Barbara Daigneault, Anne-Marie Edward, Maud Haviernick, Barbara Klucznik-Widajewicz, Maryse Laganière, Maryse Leclair, Anne-Marie Lemay, Sonia Pelletier, Michèle Richard, Annie St-Arneault and Annie Turcotte. They were students, daughters, sisters, friends and colleagues. Each had dreams, talents and a future ahead of them. We remember not only how they lost their lives, but also the lives they lived and the people who continue to miss them. Thirty-seven years later, we honour their memory by reaffirming a simple but fundamental belief: every woman and girl deserves to live, learn, work and pursue her dreams free from violence, fear and discrimination. Yet gender-based violence continues to have devastating impacts on individuals, families and communities across Canada. Women and girls continue to be disproportionately affected by the most severe forms of this violence. In 2025, 148 women and girls were killed violently in Canada, and in cases where an accused was identified, 90% of the accused perpetrators were men. Behind every one of these numbers is a life, a family and a community forever changed. Remembrance must be accompanied by action. Since 2017, the federal government has committed nearly $2 billion across government to prevent and end gender-based violence, strengthen protections, and support victims, survivors and their families. Working alongside provinces and territories, Indigenous partners, and frontline organizations, we are building on these investments with $607.4 million over four years to renew the National Action Plan to End Gender-Based Violence, starting in 2027-2028, so that victims and survivors can continue to access the services and supports they need, regardless of where they live. We are also investing $31 million over five years to renew funding for provincial and territorial crisis hotlines, which are often the first point of contact for people seeking help. Between 2022 and 2025, crisis hotlines across Canada received an average of more than 600 calls every day, underscoring the importance of ensuring that help is available when people need it most. This funding is part of the $223.4 million over five years, starting in 2026-2027, with $44.7 million ongoing, to strengthen federal action to prevent and address gender-based violence. Ending gender-based violence is a shared responsibility. We can make a difference by listening with compassion to victims and survivors, learning to recognize the signs of gender-based violence, and taking action to prevent it before it occurs. We can also look out for one another in our homes, schools, workplaces, and communities, and speak up when we see harm. Today, we remember these 14 young women. We honour their memory by working every day towards the future they were denied: a Canada where every woman and girl can pursue her dreams, live freely and without fear.'’",
+      "source_text_sha256": "f007657cb74c2865dca8e971fb2b2d70eaf80e63f08ec82b77645b1d0f70403d",
+      "chars": 3605,
+      "source_audit_pass_claimed": false
+    }
+  }
+}
