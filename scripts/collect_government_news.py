@@ -169,7 +169,7 @@ def summary_reports_source_access(summary):
     return bool(re.search(
         r"\b(?:the\s+)?source['’]s\s+(?:final|last)\s+(?:project\s+)?entry\s+is\s+(?:incomplete|truncated)\b"
         r"|\b(?:provided|supplied)\s+(?:source\s+)?(?:text|document|article)\s+(?:is|was|appears)\s+(?:incomplete|truncated|missing)\b"
-        r"|\bno\s+(?:press release|source text|article text)\s+(?:was|is)\s+provided\b",
+        r"|\bno\s+(?:press release(?: text)?|source text|article text)\s+(?:was|is)\s+provided\b",
         summary or '',re.I))
 
 
@@ -3877,7 +3877,10 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
             "Evaluate every proposed topic independently, including labels that an earlier pass rejected. "
             "Remove unsupported earlier labels as well as recover supported omissions. "
             "If any are accepted, provide a short rationale for ALL accepted topics and a neutral "
-            "ticker of at most 18 words grounded in those findings. If none are accepted leave both empty."
+            "ticker of at most 18 words grounded in those findings. If none are accepted, give a "
+            "brief source-specific rationale explaining why the proposed passages do not meet "
+            "the security threshold, and leave only the ticker empty. Do not replace the "
+            "reason with an unexplained generic exclusion."
         )
     if ai_review:
         task = (
@@ -3965,6 +3968,15 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                  "including within an infrastructure or connectivity blueprint. Do not require "
                  "an AI or technology keyword for a directly stated protective supply-chain "
                  "action. Ordinary trade growth or a supply-chain mention alone is insufficient.")
+        task += (" Apply the same proposition-first boundary to energy and civilian protection. "
+                 "Routine electricity-generation capacity, expected jobs or plant investment "
+                 "alone do not establish energy security: identify an explicit essential-supply "
+                 "dependency, security risk or protective/resilience action. Conversely, do not "
+                 "dismiss a national violence-prevention programme as routine welfare when the "
+                 "source states a collective physical threat and concrete prevention, protection "
+                 "or crisis-response measures. Assess civil_protection on that connection. "
+                 "A remembrance ceremony or a funding amount alone is insufficient, and "
+                 "gender-based violence does not by itself establish biosecurity or organised crime.")
     if classification or topic_review or topic_candidates or ai_review:
         task += (" Attribute a scheduling advisory to its issuing office, not to people "
                  "merely scheduled to speak; a future speaking slot does not supply their "
@@ -4201,9 +4213,13 @@ def review_topic_coverage(source, labels):
         # The final confirmation owns the final rationale. Borrowing the
         # independent review's positive rationale can publish 'water qualifies'
         # beside an empty topic set after that topic was rejected.
-        updated.update(relevance="not_related", topics=[], roles=[],
-                       short_rationale=confirmation.get("short_rationale") or
-                       "The complete source does not establish a qualifying security proposition.")
+        reason = confirmation.get("short_rationale")
+        if not isinstance(reason, str) or not reason.strip() or summary_reports_source_access(reason):
+            raise TopicCoverageError("topic_rejection_invalid_rationale", diagnostics={
+                "stage":"topic_confirmation", "confirmed_topics":[],
+                "rationale":reason if isinstance(reason, str) else None,
+                "source_sha256":hashlib.sha256(source.encode()).hexdigest()})
+        updated.update(relevance="not_related", topics=[], roles=[], short_rationale=reason.strip())
         return updated
 
     ai_quote = evidence.get("artificial_intelligence")
@@ -4886,6 +4902,3 @@ def main():
         raise SystemExit("Every ready official news section failed; no source cursor advanced.")
 
 if __name__ == "__main__": main()
-
-
-
