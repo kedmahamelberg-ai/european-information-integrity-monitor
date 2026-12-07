@@ -3435,6 +3435,16 @@ def role_rationale_conflicts(labels):
                 r'\s+and\s+(?:called\s+on\s+to\s+comply|calls\s+to\s+comply)[.!]?',
                 rationale, re.I)):
             return True
+        # A transfer of security responsibility is not itself hostile action.
+        # Keep distinct source-evidenced threats/coercion eligible for review.
+        if (name == 'under_pressure' and entity and re.fullmatch(
+                re.escape(entity) + r'\s+is\s+portrayed\s+as\s+subject\s+to\s+'
+                r'(?:a\s+)?transfer\s+of\s+(?:permanent\s+)?security\s+control\s+to\s+'
+                r'[^.;\n]+[.!]?', rationale, re.I)
+                and not re.search(r'\b(?:while|but|although|despite|however|attacks?|attacked|'
+                                  r'threat\w*|coerci\w*|sanctions?|seizure|invasion|force|'
+                                  r'occupied|occupation)\b', rationale, re.I)):
+            return True
         # Hold a single active-threat proposition mislabeled as its victim.
         # Do not infer a new role or reject nuanced explanations of dual roles.
         if (name == 'under_pressure' and entity
@@ -3956,7 +3966,11 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                  "as attacked or threatened; do not assign a role its own rationale rejects. "
                  "A role's evidence must describe that named actor, not a different affected population. "
                  "For example, suffering of people in Gaza does not place the statement's signatory "
-                 "countries under pressure. Willingness or readiness to cooperate is not preparedness "
+                 "countries under pressure. A claimed agreement on security control or delegated "
+                 "defence responsibilities does not by itself portray its territory or partner "
+                 "as attacked, threatened or coerced. Cite an actual hostile act against that "
+                 "named actor for under_pressure; assess any separate source-evidenced hostility "
+                 "independently. Willingness or readiness to cooperate is not preparedness "
                  "without an actual preparation, protection-capacity or resilience action. "
                  "A hostile characterization by one speaker is not evidence spoken by the criticized "
                  "person. Keep reported allegations attributed to the actual reporting speaker. "
