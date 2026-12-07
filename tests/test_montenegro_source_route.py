@@ -60,7 +60,9 @@ class MontenegroSourceRouteTests(unittest.TestCase):
                          SimpleNamespace(returncode=0, stdout=b'not HTML\n200', stderr=b''),
                          SimpleNamespace(returncode=0, stdout=b'<html>' + b'x' * 2_000_000 + b'\n200', stderr=b'')]:
             with patch.dict(os.environ, MALTA_WARP_PROXY=PROXY), patch.object(c.subprocess, 'run', return_value=response) as run:
-                with self.assertRaises(RuntimeError): c.fetch_montenegro_html(ARTICLE)
+                with self.assertRaises(RuntimeError) as error: c.fetch_montenegro_html(ARTICLE)
+                if response.stdout.endswith(b'302'):
+                    self.assertIn('HTTP 302, curl 0', str(error.exception))
                 self.assertEqual(run.call_count, 1)
 
     def test_both_discovery_and_complete_article_use_the_same_source_route(self):

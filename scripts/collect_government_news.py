@@ -2044,7 +2044,8 @@ def fetch_montenegro_html(url, *, archive=False):
         raise TimeoutError('Montenegro source proxy timed out') from error
     body, separator, status = response.stdout.rpartition(b'\n')
     if response.returncode or not separator or status != b'200':
-        raise RuntimeError('Montenegro source proxy failed: '
+        http_status = status.decode('ascii') if re.fullmatch(rb'[1-5]\d\d', status) else 'unknown'
+        raise RuntimeError(f'Montenegro source proxy failed (HTTP {http_status}, curl {response.returncode}): '
                            + response.stderr.decode('utf-8', 'replace')[:180])
     if len(body) > 2_000_000 or b'<html' not in body.lower():
         raise RuntimeError('Montenegro source proxy returned an invalid or oversized HTML body')
