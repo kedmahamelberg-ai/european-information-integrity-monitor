@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Only the Malta archive fetch uses this local proxy. Other sources and the
-# classifier keep the runner's normal network route.
+# Only the allowlisted Malta and Montenegro source readers use this local
+# proxy. All other sources and model requests keep the normal network route.
 if [[ "${MALTA_WARP_TERMS_APPROVED:-}" != "true" ]]; then
   echo '::error::Cloudflare WARP terms have not been approved for automated runners.'
   exit 1
