@@ -1,0 +1,183 @@
+{
+  "source": {
+    "id": "7f935463e5ac2278620e",
+    "url": "https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-04-haustuthlutun-taeknithrounarsjods-2026",
+    "country_code": "IS",
+    "saved_record": {
+      "country": "Iceland",
+      "country_code": "IS",
+      "url": "https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-04-haustuthlutun-taeknithrounarsjods-2026",
+      "title": "Haustúthlutun Tækniþróunarsjóðs 2026",
+      "published_at": "2026-12-07T00:00:00+00:00",
+      "published_date": "2026-12-07",
+      "publication_precision": "day",
+      "id": "7f935463e5ac2278620e",
+      "english_summary": "On 7 December 2026, the Technology Development Fund board approved inviting 45 projects to negotiate grant agreements totaling ISK 1,361 million, including ISK 756 million for their first year. Separately, 226 Fræ/Þróunarfræ applications were received in the second half of 2026.",
+      "evidence_status": "reported",
+      "evidence_quote": "",
+      "roles": [],
+      "viewpoint_structure": "single_viewpoint",
+      "viewpoints": [
+        {
+          "speaker": "The Ministry of Culture, Innovation and Higher Education / Technology Development Fund",
+          "summary": "The fund approved inviting representatives of 45 projects to enter grant agreements; the release describes its innovation-supporting role and the allocation.",
+          "target": "Autumn 2026 Technology Development Fund allocation",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "The board of the Technology Development Fund has approved inviting representatives of 45 projects that applied to the fund during the autumn application round to enter into agreements for new grants."
+        }
+      ],
+      "confidence": 0.98,
+      "short_rationale": "The complete source does not establish a qualifying security proposition.",
+      "ticker_message": "Iceland’s Technology Development Fund approved invitations to 45 projects for new grant agreements.",
+      "topics": [],
+      "relevance": "not_related",
+      "topic_contract_version": "government-topics-2",
+      "topic_review_version": "government-topic-review-4",
+      "related": false,
+      "primary_narrative": "none_unclear",
+      "secondary_narratives": [],
+      "classification_status": "provisional",
+      "classifier_prompt_version": "government-hybrid-7",
+      "review_sample": false,
+      "calibration_item": false,
+      "source_text_chars": 6272,
+      "translated_text_chars": 7211,
+      "translation_complete": true,
+      "ai_announcement": {
+        "status": "included",
+        "evidence_quote": "| Vegvísa 2.0 – A traceable artificial intelligence layer for quality work in schools | Kristrún Lind Birgisdóttir",
+        "headline": "Iceland’s Technology Development Fund Approves Grants for AI-Related Projects",
+        "summary": "Iceland’s Technology Development Fund board approved inviting representatives of 45 projects to enter grant agreements in its autumn 2026 allocation. The listed projects include Vegvísa 2.0, which proposes an artificial intelligence layer for quality work in schools, and an AI-controlled waterjet robot for fish processing."
+      },
+      "ai_announcement_review_version": 1
+    },
+    "read_at": "2026-12-07T18:22:47.168879+00:00",
+    "all_field_review_complete": false,
+    "text": "7. desember 2026 / Menningar-٫ nýsköpunar- og háskólaráðuneytið Haustúthlutun Tækniþróunarsjóðs 2026 Stjórn Tækniþróunarsjóðs hefur samþykkt að bjóða fulltrúum 45 verkefna sem sóttu um í sjóðinn á haustmisseri að ganga til samninga um nýja styrki. Í boði voru styrktarflokkarnir Sproti, Vöxtur og Markaður. Alls bárust 442 umsóknir í þessa þrjá styrktarflokka og er árangurshlutfall umsókna 10%. Heildarstyrkveiting til nýrra verkefna í þessari úthlutun nemur 1.361 milljón króna, þar af 756 milljónum króna á fyrra ári verkefna. Á seinni árshelmingi 2026 hafa borist 226 umsóknir í styrktarflokkinn Fræ/Þróunarfræ. Árangurshlutfall umsókna í þeim tveimur matslotum sem lokið er á tímabilinu var 27%. Mat umsókna í síðustu matslotu ársins stendur enn yfir og verða niðurstöður hennar tilkynntar um miðjan desember.Um áramót tekur Nýsköpunarsjóður við af Tækniþróunarsjóði. Af þeim sökum hefur verið lokað fyrir umsóknir í Fræ/Þróunarfræ, en áfram verður boðið upp á sambærilegan stuðning á vegum Nýsköpunarsjóðs. Nánari upplýsingar um styrktarframboð og umsóknarfresti nýs sjóðs verða birtar eftir áramót. Samantektarskýrsla Tækniþróunarsjóðs yfir haustúthlutun ársins 2026 verður aðgengileg undir útgáfa og kynning á vef Rannís eftir að niðurstöður síðustu matslotu Fræ/Þróunarfræ liggja fyrir um miðjan desember. Hlutverk Tækniþróunarsjóðs er að styðja við rannsóknir og þróunarstarf sem miða að nýsköpun í íslensku atvinnulífi. Sjóðurinn er opinn fyrir nýsköpunarverkefnum úr öllum atvinnugreinum og er samkeppnissjóður sem býður upp á fjölmarga styrktarflokka fyrir verkefni á mismunandi stigum þróunar. Sjóðurinn heyrir undir menningar-, nýsköpunar- og háskólaráðherra. Eftirfarandi verkefnum er boðið til samninga við sjóðinn að þessu sinni*: Flokkur Umsækjandi Titill Verkefnisstjóri Sproti [Óstofnað félag] Sjóða Guðrún Ansnes Þorvaldsdóttir Sproti [Óstofnað félag] Talgreining í lestri: skimun fyrir lesblindu úr upplestri barna Gunnar Björn Gunnarsson Sproti Affineva ehf. Sértæk EV-einangrun fyrir þróun næstu kynslóðar liquid biopsy-prófa Berglind Eva Benediktsdóttir Sproti Deadgroove Games ehf. Replay! The Musical Viktor Ingi Guðmundsson Sproti E-Lísa E-Lísa Guðjón Helgi Eggertsson Sproti Fjárgreind ehf. Fjárgreind — Íslenskt efnahagslíf og fjármálamarkaður á einum stað Erlendur Davíðsson Sproti Hrím Bioworks Kuldavirk ensím gegn lífhimnu í matvælavinnslu Arnar Sigurðsson Sproti MariMedx ehf. Íslenskur Þari til lækninga – Stýrð ræktun fyrir stór sáraefni Svava Kristinsdóttir Sproti MarWin ehf. MarWin. Ákvörðunarstuðningur fyrir kaupendur á rafrænum fiskuppboðum. María Björg Ágústsdóttir Sproti Medalia ehf. Medalia Prioritas - sjálfsafgreidd bráðaflokkun með klínískri staðfestingu Ólafur Gauti Guðmundsson Sproti Negotar ehf. SKARP, rafrænn æfingavettvangur fyrir ákvarðanatöku og viðbrögð lögreglu við óvissu og álag Aldís Guðný Sigurðardóttir Sproti Next Level Math Næsta stig: sjálfvirkt mat á handskrifuðum stærðfræðiúrlausnum barna á íslensku Björn Orri Guðmundsson Sproti Norren Ratatoskur: Leiðsögn við handskrifaða stærðfræði og yfirsýn kennara Jóhannes Reykdal Einarsson Sproti OralMed ehf. Samþætting AKT-011 í HAp+ lyfjaferju Þorbjörg Jensdóttir Sproti SNAM SNAM Sigurður Teitur Tannason Sproti Strux ehf. STRUX Hannes Helgi J. Sigurdsson Sproti STSD – bráðabirgðaheiti Endurhæfingartæki fyrir hruma og veikburða einstaklinga Arnar Hafsteinsson Sproti Syllavo ehf Syllavo, persónulegt lærdóms stýrikerfi og mat á þekkingarstöðu úr námsumsjónarkerfum Nökkvi Viðar Viðarsson Sproti Treasure Goblin Games Trouble Brewing Bjartur Hafþórsson Sproti uiData ehf. DataCentral: Frá gagnamódelum til viðskiptalausna Bjarki Elías Bjarkar Kristjánsson Sproti Vísveg ehf. Vegvísa 2.0 – Rekjanlegt gervigreindarlag fyrir gæðastarf skóla Kristrún Lind Birgisdóttir Sproti Xremote ehf. xRemote: fjaraðstoð við sjónvarpið Ísak Winther Sproti Zymeris ehf. Framleiðslutækni fyrir verðmæt sjávarensím. Ágústa Guðmundsdóttir Vöxtur Atmonia ehf. UPPSKölun nitur-rafgrEIningar frá RannsóknArstofu í frumgerð Anna-Karin Eriksson Vöxtur FreshPak ehf. FreshPak/FoldPak Birgir Fannar Birgisson Vöxtur Gefn ehf. UPSCALE – uppskölun á framleiðslu á grænu glýserólkarbónati Ragnar Heiðar Guðjónsson Vöxtur Hringvarmi ehf. Hringvarmi: Frá gögnum til matar – frá MVP til markaðsskala Alexandra Eve Joyce Leeper Vöxtur HYDRAM rannsóknir ehf. Iðnaðargufa úr Glatvarma Lýður Þór Þorgeirsson Vöxtur Kælitækni ehf. NordiChill CO₂ – Forspárstýrð kælikerfi fyrir norðurslóðir. Elís Hlífar Sigurjónsson Vöxtur Mirno ehf. Myndun klínískrar svörunar fyrir sýndarsjúklinga David Paul Gundry Vöxtur PLAIO ehf. PLAIO Foresight Engine Kjartan Guðmundsson Vöxtur Ternaria Biosciences ehf. Aðferðir til að auka framleiðslu og varðveita stöðugleika mRNA við stofuhita. Steingrímur P Stefánsson Vöxtur TimeExperience ehf. Frá biðtíma til upplifunar: TX-beinir fyrir snjalla forgangsstýringu þjónustu Ágúst Þorbjörn Þorbjörnsson Vöxtur Varmatækni ehf E-BaFi- Íslenskar basalttrefjar bræddar með rafmagni Eyþór Rafn Þórhallsson Vöxtur Vibe music ehf. Overtune Sigurður Ásgeir Árnason Markaðsþróun ArcanaBio ehf. Health Harmonics markaðsinnviðir fyrir vöktun lífmerkja í munnvatni Kristján Már Gunnarsson Markaðsþróun PLAIO ehf. PLAIO Mið-Austurlönd - uppbygging markaðsinnviða Richard James Gargan Markaðsþróun Proceon ehf. PROJET: Markaðsþróun gervigreindarstýrðs vatnsskurðarþjarks fyrir fiskvinnslu Ragnar Arnbjörn Guðmundsson Markaðsþróun Rekovy ehf. Uppbygging markaðsinnviða og undirbúningur fyrir markaðssetningu smáforritsins Bata á dönskum markaði Þórdís Rögn Jónsdóttir Markaðsþróun Ternaria Biosciences ehf. Markaðsþróun á ArtZymeAI™ nýjum RNA Pólýmerösum Klara Sveinsdóttir Markaðssókn Aska Studios ehf. Markaðssetning og útgáfa Gang Of Frogs á PC og leikjatölvur Ólafur Hrafn Steinarsson Markaðssókn Euneo Health ehf. Euneo: markaðssókn stafrænnar sjúkraþjálfunar á Íslandi Daníel Már Friðriksson Markaðssókn HEIMA Software ehf. Markaðssókn Heima í Svíþjóð Alma Dóra Ríkarðsdóttir Markaðssókn Kara connect ehf. Brúin - markaðssókn á Írlandi Dagný Berglind Gísladóttir Markaðssókn Spesía Invest ehf. Spesía - Markaðssókn Bergur Ebbi Benediktsson *Listinn er birtur með fyrirvara um villur Vísindi nýsköpun og rannsóknir Til baka Var efnið hjálplegt? Nei Já",
+    "chars": 6252,
+    "source_sha256": "676013dcb554e744094f06b4f73f7ffc672805edda8b8e4e6ebbf4e9abdf40f2",
+    "retrieved_identity": {
+      "title": "Haustúthlutun Tækniþróunarsjóðs 2026",
+      "published_date": "2026-12-07",
+      "published_at": "2026-12-07T00:00:00+00:00"
+    },
+    "status": "native_original_read"
+  },
+  "private_record": {
+    "country": "Iceland",
+    "country_code": "IS",
+    "url": "https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-04-haustuthlutun-taeknithrounarsjods-2026",
+    "title": "Haustúthlutun Tækniþróunarsjóðs 2026",
+    "published_at": "2026-12-07T00:00:00+00:00",
+    "published_date": "2026-12-07",
+    "publication_precision": "day",
+    "id": "7f935463e5ac2278620e",
+    "english_summary": "On 7 December 2026, the Technology Development Fund board approved inviting 45 projects to negotiate grant agreements totaling ISK 1,361 million, including ISK 756 million for their first year. Separately, 226 Fræ/Þróunarfræ applications were received in the second half of 2026.",
+    "evidence_status": "reported",
+    "evidence_quote": "",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "The Ministry of Culture, Innovation and Higher Education / Technology Development Fund",
+        "summary": "The fund approved inviting representatives of 45 projects to enter grant agreements; the release describes its innovation-supporting role and the allocation.",
+        "target": "Autumn 2026 Technology Development Fund allocation",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "The board of the Technology Development Fund has approved inviting representatives of 45 projects that applied to the fund during the autumn application round to enter into agreements for new grants."
+      }
+    ],
+    "confidence": 0.98,
+    "short_rationale": "The complete source does not establish a qualifying security proposition.",
+    "ticker_message": "Iceland’s Technology Development Fund approved invitations to 45 projects for new grant agreements.",
+    "topics": [],
+    "relevance": "not_related",
+    "topic_evidence": {
+      "water": "",
+      "energy": "",
+      "food_security": "",
+      "critical_minerals_resources": "",
+      "climate_environment": "",
+      "critical_infrastructure": "",
+      "health_biosecurity": "",
+      "economic_financial_security": "",
+      "technology_supply_chains": "",
+      "cyber": "",
+      "information_influence": "",
+      "political_institutions": "",
+      "sovereignty_borders": "",
+      "military_defence": "",
+      "armed_conflict": "",
+      "nuclear_cbrn": "",
+      "terrorism_organised_crime": "",
+      "migration_displacement": "",
+      "diplomacy_alliances": "",
+      "maritime_security": "",
+      "space_security": "",
+      "civil_protection": "",
+      "other_security": "",
+      "artificial_intelligence": "",
+      "bioweapons": ""
+    },
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classification_status": "provisional",
+    "classifier_prompt_version": "government-hybrid-7",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 6272,
+    "translated_text_chars": 7211,
+    "translation_complete": true,
+    "ai_announcement_attempt": {
+      "status": "completed",
+      "source_sha256": "65e4a54970c793b40aaff7d06944e968362e91a795fb4311b467afd670c50650",
+      "model": "gpt-6-luna",
+      "code_ref": "1ba85c6f411bf6c921f460666918ca32ae81743e",
+      "validation_note": "",
+      "request_number": 1,
+      "at": "2026-12-07T14:12:23.114348+00:00"
+    },
+    "ai_announcement": {
+      "status": "included",
+      "evidence_quote": "| Vegvísa 2.0 – A traceable artificial intelligence layer for quality work in schools | Kristrún Lind Birgisdóttir",
+      "headline": "Iceland’s Technology Development Fund Approves Grants for AI-Related Projects",
+      "summary": "Iceland’s Technology Development Fund board approved inviting representatives of 45 projects to enter grant agreements in its autumn 2026 allocation. The listed projects include Vegvísa 2.0, which proposes an artificial intelligence layer for quality work in schools, and an AI-controlled waterjet robot for fish processing."
+    },
+    "ai_announcement_review_version": 1
+  },
+  "correction": {
+    "id": "7f935463e5ac2278620e",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-07T18:29:02.288568+00:00",
+    "source_url": "https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-04-haustuthlutun-taeknithrounarsjods-2026",
+    "reviewed_source_sha256": "676013dcb554e744094f06b4f73f7ffc672805edda8b8e4e6ebbf4e9abdf40f2",
+    "reviewed_source_text": "7. desember 2026 / Menningar-٫ nýsköpunar- og háskólaráðuneytið Haustúthlutun Tækniþróunarsjóðs 2026 Stjórn Tækniþróunarsjóðs hefur samþykkt að bjóða fulltrúum 45 verkefna sem sóttu um í sjóðinn á haustmisseri að ganga til samninga um nýja styrki. Í boði voru styrktarflokkarnir Sproti, Vöxtur og Markaður. Alls bárust 442 umsóknir í þessa þrjá styrktarflokka og er árangurshlutfall umsókna 10%. Heildarstyrkveiting til nýrra verkefna í þessari úthlutun nemur 1.361 milljón króna, þar af 756 milljónum króna á fyrra ári verkefna. Á seinni árshelmingi 2026 hafa borist 226 umsóknir í styrktarflokkinn Fræ/Þróunarfræ. Árangurshlutfall umsókna í þeim tveimur matslotum sem lokið er á tímabilinu var 27%. Mat umsókna í síðustu matslotu ársins stendur enn yfir og verða niðurstöður hennar tilkynntar um miðjan desember.Um áramót tekur Nýsköpunarsjóður við af Tækniþróunarsjóði. Af þeim sökum hefur verið lokað fyrir umsóknir í Fræ/Þróunarfræ, en áfram verður boðið upp á sambærilegan stuðning á vegum Nýsköpunarsjóðs. Nánari upplýsingar um styrktarframboð og umsóknarfresti nýs sjóðs verða birtar eftir áramót. Samantektarskýrsla Tækniþróunarsjóðs yfir haustúthlutun ársins 2026 verður aðgengileg undir útgáfa og kynning á vef Rannís eftir að niðurstöður síðustu matslotu Fræ/Þróunarfræ liggja fyrir um miðjan desember. Hlutverk Tækniþróunarsjóðs er að styðja við rannsóknir og þróunarstarf sem miða að nýsköpun í íslensku atvinnulífi. Sjóðurinn er opinn fyrir nýsköpunarverkefnum úr öllum atvinnugreinum og er samkeppnissjóður sem býður upp á fjölmarga styrktarflokka fyrir verkefni á mismunandi stigum þróunar. Sjóðurinn heyrir undir menningar-, nýsköpunar- og háskólaráðherra. Eftirfarandi verkefnum er boðið til samninga við sjóðinn að þessu sinni*: Flokkur Umsækjandi Titill Verkefnisstjóri Sproti [Óstofnað félag] Sjóða Guðrún Ansnes Þorvaldsdóttir Sproti [Óstofnað félag] Talgreining í lestri: skimun fyrir lesblindu úr upplestri barna Gunnar Björn Gunnarsson Sproti Affineva ehf. Sértæk EV-einangrun fyrir þróun næstu kynslóðar liquid biopsy-prófa Berglind Eva Benediktsdóttir Sproti Deadgroove Games ehf. Replay! The Musical Viktor Ingi Guðmundsson Sproti E-Lísa E-Lísa Guðjón Helgi Eggertsson Sproti Fjárgreind ehf. Fjárgreind — Íslenskt efnahagslíf og fjármálamarkaður á einum stað Erlendur Davíðsson Sproti Hrím Bioworks Kuldavirk ensím gegn lífhimnu í matvælavinnslu Arnar Sigurðsson Sproti MariMedx ehf. Íslenskur Þari til lækninga – Stýrð ræktun fyrir stór sáraefni Svava Kristinsdóttir Sproti MarWin ehf. MarWin. Ákvörðunarstuðningur fyrir kaupendur á rafrænum fiskuppboðum. María Björg Ágústsdóttir Sproti Medalia ehf. Medalia Prioritas - sjálfsafgreidd bráðaflokkun með klínískri staðfestingu Ólafur Gauti Guðmundsson Sproti Negotar ehf. SKARP, rafrænn æfingavettvangur fyrir ákvarðanatöku og viðbrögð lögreglu við óvissu og álag Aldís Guðný Sigurðardóttir Sproti Next Level Math Næsta stig: sjálfvirkt mat á handskrifuðum stærðfræðiúrlausnum barna á íslensku Björn Orri Guðmundsson Sproti Norren Ratatoskur: Leiðsögn við handskrifaða stærðfræði og yfirsýn kennara Jóhannes Reykdal Einarsson Sproti OralMed ehf. Samþætting AKT-011 í HAp+ lyfjaferju Þorbjörg Jensdóttir Sproti SNAM SNAM Sigurður Teitur Tannason Sproti Strux ehf. STRUX Hannes Helgi J. Sigurdsson Sproti STSD – bráðabirgðaheiti Endurhæfingartæki fyrir hruma og veikburða einstaklinga Arnar Hafsteinsson Sproti Syllavo ehf Syllavo, persónulegt lærdóms stýrikerfi og mat á þekkingarstöðu úr námsumsjónarkerfum Nökkvi Viðar Viðarsson Sproti Treasure Goblin Games Trouble Brewing Bjartur Hafþórsson Sproti uiData ehf. DataCentral: Frá gagnamódelum til viðskiptalausna Bjarki Elías Bjarkar Kristjánsson Sproti Vísveg ehf. Vegvísa 2.0 – Rekjanlegt gervigreindarlag fyrir gæðastarf skóla Kristrún Lind Birgisdóttir Sproti Xremote ehf. xRemote: fjaraðstoð við sjónvarpið Ísak Winther Sproti Zymeris ehf. Framleiðslutækni fyrir verðmæt sjávarensím. Ágústa Guðmundsdóttir Vöxtur Atmonia ehf. UPPSKölun nitur-rafgrEIningar frá RannsóknArstofu í frumgerð Anna-Karin Eriksson Vöxtur FreshPak ehf. FreshPak/FoldPak Birgir Fannar Birgisson Vöxtur Gefn ehf. UPSCALE – uppskölun á framleiðslu á grænu glýserólkarbónati Ragnar Heiðar Guðjónsson Vöxtur Hringvarmi ehf. Hringvarmi: Frá gögnum til matar – frá MVP til markaðsskala Alexandra Eve Joyce Leeper Vöxtur HYDRAM rannsóknir ehf. Iðnaðargufa úr Glatvarma Lýður Þór Þorgeirsson Vöxtur Kælitækni ehf. NordiChill CO₂ – Forspárstýrð kælikerfi fyrir norðurslóðir. Elís Hlífar Sigurjónsson Vöxtur Mirno ehf. Myndun klínískrar svörunar fyrir sýndarsjúklinga David Paul Gundry Vöxtur PLAIO ehf. PLAIO Foresight Engine Kjartan Guðmundsson Vöxtur Ternaria Biosciences ehf. Aðferðir til að auka framleiðslu og varðveita stöðugleika mRNA við stofuhita. Steingrímur P Stefánsson Vöxtur TimeExperience ehf. Frá biðtíma til upplifunar: TX-beinir fyrir snjalla forgangsstýringu þjónustu Ágúst Þorbjörn Þorbjörnsson Vöxtur Varmatækni ehf E-BaFi- Íslenskar basalttrefjar bræddar með rafmagni Eyþór Rafn Þórhallsson Vöxtur Vibe music ehf. Overtune Sigurður Ásgeir Árnason Markaðsþróun ArcanaBio ehf. Health Harmonics markaðsinnviðir fyrir vöktun lífmerkja í munnvatni Kristján Már Gunnarsson Markaðsþróun PLAIO ehf. PLAIO Mið-Austurlönd - uppbygging markaðsinnviða Richard James Gargan Markaðsþróun Proceon ehf. PROJET: Markaðsþróun gervigreindarstýrðs vatnsskurðarþjarks fyrir fiskvinnslu Ragnar Arnbjörn Guðmundsson Markaðsþróun Rekovy ehf. Uppbygging markaðsinnviða og undirbúningur fyrir markaðssetningu smáforritsins Bata á dönskum markaði Þórdís Rögn Jónsdóttir Markaðsþróun Ternaria Biosciences ehf. Markaðsþróun á ArtZymeAI™ nýjum RNA Pólýmerösum Klara Sveinsdóttir Markaðssókn Aska Studios ehf. Markaðssetning og útgáfa Gang Of Frogs á PC og leikjatölvur Ólafur Hrafn Steinarsson Markaðssókn Euneo Health ehf. Euneo: markaðssókn stafrænnar sjúkraþjálfunar á Íslandi Daníel Már Friðriksson Markaðssókn HEIMA Software ehf. Markaðssókn Heima í Svíþjóð Alma Dóra Ríkarðsdóttir Markaðssókn Kara connect ehf. Brúin - markaðssókn á Írlandi Dagný Berglind Gísladóttir Markaðssókn Spesía Invest ehf. Spesía - Markaðssókn Bergur Ebbi Benediktsson *Listinn er birtur með fyrirvara um villur Vísindi nýsköpun og rannsóknir Til baka Var efnið hjálplegt? Nei Já",
+    "source_evidence_fingerprint": "ea481a351f0d027836a4ac921390492359312876bef791ac8ce3531f4a80a0f5",
+    "reviewed_identity": {
+      "url": "https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-04-haustuthlutun-taeknithrounarsjods-2026",
+      "title": "Haustúthlutun Tækniþróunarsjóðs 2026",
+      "published_at": "2026-12-07T00:00:00+00:00"
+    },
+    "review_scope": [
+      "ai_announcement.headline"
+    ],
+    "ai_copy_only": true,
+    "ai_announcement_before": {
+      "status": "included",
+      "evidence_quote": "| Vegvísa 2.0 – A traceable artificial intelligence layer for quality work in schools | Kristrún Lind Birgisdóttir",
+      "headline": "Iceland’s Technology Development Fund Approves Grants for AI-Related Projects",
+      "summary": "Iceland’s Technology Development Fund board approved inviting representatives of 45 projects to enter grant agreements in its autumn 2026 allocation. The listed projects include Vegvísa 2.0, which proposes an artificial intelligence layer for quality work in schools, and an AI-controlled waterjet robot for fish processing."
+    },
+    "ai_announcement": {
+      "status": "included",
+      "evidence_quote": "| Vegvísa 2.0 – A traceable artificial intelligence layer for quality work in schools | Kristrún Lind Birgisdóttir",
+      "headline": "Iceland’s Technology Development Fund Invites AI Projects to Negotiate Grants",
+      "summary": "Iceland’s Technology Development Fund board approved inviting representatives of 45 projects to enter grant agreements in its autumn 2026 allocation. The listed projects include Vegvísa 2.0, which proposes an artificial intelligence layer for quality work in schools, and an AI-controlled waterjet robot for fish processing."
+    },
+    "native_decision_quote": "Stjórn Tækniþróunarsjóðs hefur samþykkt að bjóða fulltrúum 45 verkefna sem sóttu um í sjóðinn á haustmisseri að ganga til samninga um nýja styrki.",
+    "native_ai_quote": "Vegvísa 2.0 – Rekjanlegt gervigreindarlag fyrir gæðastarf skóla",
+    "review_note": "The current complete6252-character official Icelandic source says the board approved inviting45projectrepresentatives to enter grant agreements. Preserve that invitation/negotiation stage in the AI headline. Named school-quality AI and AI-controlled fish-processing projects support the existing AI inclusion. The currentAI summary already states the invitation accurately, so preserve status, evidence, summary, all security topics, every other field and the completed private seed. Native date7December matches the source; the URL slug4December is not its publication date. Fresh source length differs20characters from saved metadata; do not claim a recovered exact historical translation, alter source/translation hashes or certify whole-item review."
+  }
+}
