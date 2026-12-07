@@ -83,7 +83,8 @@ def main():
         github("PATCH", f"/repos/{repo}/issues/{existing['number']}",
                {"state": "closed", "state_reason": "completed"})
 
-    new_ids = set(report["newly_attempted_ids"]) & set(findings)
+    new_ids = (set(report["newly_attempted_ids"]) |
+               set(report.get("newly_ai_copy_flagged_ids", []))) & set(findings)
     for ident in sorted(new_ids):
         print(f"::warning::Government source-audit candidate {ident}; "
               f"see {issue_url or 'run artifact'}")
@@ -96,6 +97,12 @@ def main():
                 f"source-access findings: {len(findings)}.\n\n"
                 f"[Run artifact]({run})"
                 + (f" · [Open findings]({issue_url})" if issue_url else "") + "\n")
+            integrity = report.get("ai_copy_integrity")
+            if integrity:
+                output.write(f"\nAI grant-stage copy consistency: "
+                    f"{integrity['checked_announcements']} included announcements checked; "
+                    f"{len(integrity['findings'])} candidates; no model requests. "
+                    "This is not original-source or qualification approval.\n")
 
 
 if __name__ == "__main__":
