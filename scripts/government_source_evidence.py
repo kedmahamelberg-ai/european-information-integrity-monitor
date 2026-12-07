@@ -1,4 +1,4 @@
-"""Bounded private originals for Malta's runner-only approved reader route.
+"""Bounded exact originals for independent review of official reader routes.
 
 Source capture never calls a model, rewrites a record, or resets an audit pin.
 It also retains the already-fetched originals during ordinary scheduled audits.
@@ -19,13 +19,17 @@ MAX_SOURCE_CHARS = 120_000
 MAX_FILE_BYTES = 2_000_000
 IDENT = re.compile(r'[a-f0-9]{20}')
 MALTA_PATH = re.compile(r'/press-release/\d{4}/pr\d{6}(?:en)?(?:-\d+)?/?')
+MOLDOVA_PATH = re.compile(r'/(?:index\.php/)?ro/comunicate-de-presa/[a-z0-9-]+')
 
 
 def allowed_item(item):
     url = urlsplit(str(item.get('url', '')))
-    return (item.get('country_code') == 'MT' and IDENT.fullmatch(str(item.get('id', '')))
-            and url.scheme == 'https' and url.netloc == 'departmentofinformation.gov.mt'
-            and not url.query and not url.fragment and MALTA_PATH.fullmatch(url.path))
+    official = ((item.get('country_code') == 'MT'
+                 and url.netloc == 'departmentofinformation.gov.mt' and MALTA_PATH.fullmatch(url.path))
+                or (item.get('country_code') == 'MD'
+                    and url.netloc == 'gov.md' and MOLDOVA_PATH.fullmatch(url.path)))
+    return (official and IDENT.fullmatch(str(item.get('id', '')))
+            and url.scheme == 'https' and not url.query and not url.fragment)
 
 
 def build_plan(snapshot, ids):
@@ -39,7 +43,7 @@ def build_plan(snapshot, ids):
     for ident in values:
         matches = [item for item in items if item.get('id') == ident]
         if len(matches) != 1 or not allowed_item(matches[0]):
-            raise ValueError('Capture ID is not a unique official Malta DOI record: ' + ident)
+            raise ValueError('Capture ID is not a unique supported official source record: ' + ident)
         selected.append(copy.deepcopy(matches[0]))
     return {'version': 1, 'source_only': True, 'model_calls': 0,
             'snapshot_as_of': snapshot.get('as_of'), 'items': selected}
@@ -102,7 +106,8 @@ def main(argv=None, *, snapshot_loader=None, reader=None):
         args.plan_file.write_text(json.dumps(plan, ensure_ascii=False, indent=2) + '\n')
         if os.environ.get('GITHUB_OUTPUT'):
             with open(os.environ['GITHUB_OUTPUT'], 'a') as stream:
-                stream.write('needs_malta=true\n')
+                stream.write('needs_malta=' + str(any(item['country_code'] == 'MT'
+                    for item in plan['items'])).lower() + '\n')
         print(json.dumps({'planned_ids': [item['id'] for item in plan['items']], 'model_calls': 0}))
         return 0
     plan = json.loads(args.plan_file.read_text())
