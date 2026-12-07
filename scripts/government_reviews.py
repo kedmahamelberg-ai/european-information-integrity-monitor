@@ -84,6 +84,16 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
         if correction.get("review_origin") == "source_reviewed_agent" and item.get("human_reviewed"):
             stale.append(item["id"])
             continue
+        if "review_preconditions" in correction:
+            required = correction["review_preconditions"]
+            if (not isinstance(required, dict) or not required
+                    or set(required) - {"classification_status", "relevance", "topics"}
+                    or any(not isinstance(choices, list) or not choices
+                           or item.get(field) not in choices for field, choices in required.items())):
+                # A partial source review cannot promote a failed/unclassified
+                # record or overwrite a different subsequent classification.
+                stale.append(item["id"])
+                continue
         reviewed_hash = correction.get("reviewed_source_sha256")
         if (reviewed_hash and item.get("source_text_sha256")
                 and item["source_text_sha256"] not in

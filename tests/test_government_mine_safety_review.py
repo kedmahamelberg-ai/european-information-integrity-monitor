@@ -53,7 +53,9 @@ class GovernmentMineSafetyReview(unittest.TestCase):
 
     def test_signed_or_changed_source_records_are_held(self):
         for field, value in [('human_reviewed', True), ('source_text_sha256', '0' * 64),
-                             ('published_at', '2026-12-08T05:23:00+00:00')]:
+                             ('published_at', '2026-12-08T05:23:00+00:00'),
+                             ('classification_status', 'needs_review'),
+                             ('relevance', 'not_related'), ('topics', ['a later different decision'])]:
             i = self.item(); i[field] = value; before = copy.deepcopy(i)
             self.assertEqual(apply_confirmed_corrections([i], [self.review]), ([], [i['id']]))
             self.assertEqual(i, before)

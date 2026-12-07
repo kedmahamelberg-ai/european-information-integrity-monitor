@@ -10118,6 +10118,27 @@
       "supported_addition": "civil_protection",
       "unchanged_precedent_id": "a92f8231ce4f0e2cb583",
       "faithful_English_meaning": "The instructions call for industrial safety in coal mines and large enterprises through equipment modernization, modern monitoring systems, accident prevention and greater accountability of enterprise managers."
+    },
+    "review_preconditions": {
+      "classification_status": [
+        "provisional"
+      ],
+      "relevance": [
+        "related"
+      ],
+      "topics": [
+        [
+          "critical_infrastructure",
+          "energy",
+          "water"
+        ],
+        [
+          "critical_infrastructure",
+          "energy",
+          "water",
+          "civil_protection"
+        ]
+      ]
     }
   },
   {
