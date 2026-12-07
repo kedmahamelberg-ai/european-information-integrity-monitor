@@ -1,0 +1,162 @@
+{
+  "source": {
+    "id": "cfe74e3c6e823594f7ae",
+    "url": "https://www.gov.me/clanak/saopstenje-o-odlukama-vlade-crne-gore-donijetim-na-telefonskoj-sjednici-odrzanoj-2-decembra-2026-godine",
+    "country_code": "ME",
+    "saved_record": {
+      "country": "Montenegro",
+      "country_code": "ME",
+      "url": "https://www.gov.me/clanak/saopstenje-o-odlukama-vlade-crne-gore-donijetim-na-telefonskoj-sjednici-odrzanoj-2-decembra-2026-godine",
+      "title": "Saopštenje o odlukama Vlade Crne Gore donijetim na telefonskoj sjednici održanoj 2. decembra 2026. godine",
+      "published_at": "2026-12-02T23:00:00+00:00",
+      "published_date": "2026-12-03",
+      "publication_precision": "day",
+      "id": "cfe74e3c6e823594f7ae",
+      "classification_status": "provisional",
+      "english_summary": "On 2 December 2026, the Government decided without a session, with majority consent, on 15 listed matters, including draft laws, decisions, reports, rulebooks, travel platforms and personnel proposals; individual personnel outcomes were unspecified.",
+      "evidence_status": "reported",
+      "evidence_quote": "",
+      "roles": [],
+      "viewpoint_structure": "single_viewpoint",
+      "viewpoints": [
+        {
+          "speaker": "Government of Montenegro",
+          "summary": "The Government reports decisions on draft laws, international-agreement matters, conference participation platforms, and personnel matters.",
+          "target": "Items listed in the Government decision notice",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "On 2 December 2026, in accordance with Article 10 of the Government Regulation and without holding a session, on the basis of the consent obtained from a majority of Government members, the Government decided on: 1."
+        }
+      ],
+      "confidence": 0.98,
+      "short_rationale": "The complete source does not establish a qualifying security proposition.",
+      "ticker_message": "Montenegro’s Government lists draft measures, conference participation platforms and personnel decisions.",
+      "topics": [],
+      "relevance": "not_related",
+      "topic_contract_version": "government-topics-2",
+      "topic_review_version": "government-topic-review-4",
+      "related": false,
+      "primary_narrative": "none_unclear",
+      "secondary_narratives": [],
+      "classifier_prompt_version": "government-hybrid-7",
+      "review_sample": false,
+      "calibration_item": false,
+      "source_text_chars": 4399,
+      "translated_text_chars": 4846,
+      "translation_complete": true,
+      "ai_announcement": {
+        "status": "excluded",
+        "reason": "no_ai_in_saved_monitor_record"
+      },
+      "ai_announcement_review_version": 1
+    },
+    "read_at": "2026-12-07T18:22:47.170701+00:00",
+    "all_field_review_complete": false,
+    "text": "Vlada je 2. decembra 2026. godine, u skladu sa članom 10 Uredbe o Vladi, bez održavanja sjednice, na osnovu pribavljene saglasnosti većine članova Vlade, odlučila o: 1. Predlogu zakona o dopunama Zakona o zaštiti potrošača , 2. Predlogu zakona o potvrđivanju Sporazuma na osnovu Konvencije Ujedinjenih nacija o pravu mora o očuvanju i održivom korišćenju morske biološke raznovrsnosti u područjima izvan nacionalne jurisdikcije , 3. Predlogu odluke o izmjeni Odluke o obrazovanju Savjeta za praćenje sprovođenja Strategije za izvršenje krivičnih sankcija 2023-2026 i pratećih akcionih planova , 4. Informaciji o potrebi zaključenja Sporazuma između Vlade Crne Gore i Kabineta ministara Ukrajine o naučnoj i tehnološkoj saradnji sa Predlogom sporazuma , 5. Informaciji o participaciji troškova smještaja i ishrane studenata Medicinskog fakulteta - Studijski program za primijenjenu fizioterapiju u Igalu , 6. Predlogu pravilnika o izmjenama i dopunama Pravilnika o unutrašnjoj organizaciji i sistematizaciji Ministarstva pravde , 7. Predlogu pravilnika o izmjenama i dopuni Pravilnika o unutrašnjoj organizaciji i sistematizaciji Uprave za izvršenje krivičnih sankcija , 8. Predlogu platforme za učešće predsjednika Vlade Crne Gore mr Milojka Spajića na Konferenciji Ujedinjenih nacija o vodama 2026, Abu Dabi, UAE, 8-10. decembra 2026. godine , 9. Predlogu platforme za učešće potpredsjednika Vlade za politički sistem, pravosuđe i antikorupciju, mr Moma Koprivice, na plenarnom sastanku Radne grupe OECD -a za borbu protiv podmićivanja u međunarodnim poslovnim transakcijama ( WGB ), uključujući Globalni dijalog 2026, koji će se održati u Parizu, Republika Francuska, od 8. do 11. decembra 2026. godine , 10. Predlogu platforme za učešće potpredsjednika Vlade za međunarodne odnose i ministra vanjskih poslova mr Ervina Ibrahimovića na 11. Regionalnom forumu Unije za Mediteran (UzM), Barselona, Kraljevina Španija, 25. novembar 2026. godine , 11. Predlogu platforme za učešće potpredsjednika Vlade i ministra vanjskih poslova Crne Gore Ervina Ibrahimovića na Ministarskoj konferenciji posvećenoj borbi protiv ruske flote u sjenci, Pariz, Republika Francuska, 4. decembar 2026. godine , 12. Predlogu platforme za učešće crnogorske delegacije koju predvodi ministar socijalnog staranja, brige o porodici i demografije Damir Gutić na Konferenciji o rodnozasnovanom nasilju i femicidu u Strazburu, 7. decembra 2026. godine , 13. Kadrovskim pitanjima 13.1. Predlogu za prestanak mandata generalnog direktora Direktorata za penzijsko i invalidsko osiguranje i boračku i invalidsku zaštitu u ranijem Ministarstvu rada i socijalnog staranja , 13.2. Predlogu za razrješenje članova Upravnog odbora Društva sa ograničenom odgovornošću „Agencija za planiranje prostora Crne Gore“ , 13.3. Predlogu za imenovanje članova Skupštine Društva sa ograničenom odgovornošću „Agencija za planiranje prostora Crne Gore“ , 13.4. Predlogu za razrješenje člana i imenovanje članice Koordinacionog tijela za usklađivanje i praćenje inspekcijskih nadzora , 13.5. Predlogu za prestanak vršenja dužnosti v. d. generalne direktorice Direktorata za normativne poslove i praćenje primjene propisa iz oblasti zdravstvene zaštite u Ministarstvu zdravlja , 13.6. Predlogu za određivanje vršiteljke dužnosti generalne direktorice Direktorata za normativne poslove i praćenje primjene propisa iz oblasti zdravstvene zaštite u Ministarstvu zdravlja , 13.7. Predlogu za prestanak vršenja dužnosti v. d. generalne direktorice Direktorata za medije u Ministarstvu kulture i medija , 13.8. Predlogu za prestanak vršenja dužnosti v. d. generalnog direktora Direktorata za međunarodnu saradnju i IPA projekte u Ministarstvu dijaspore , 13.9. Predlogu za postavljenje generalnog direktora Direktorata za međunarodnu saradnju i IPA projekte u Ministarstvu dijaspore , 13.10. Predlog za imenovanje predsjednika i članova Savjeta Agencije za digitalno zdravlje , 13.11. Predlog za određivanje vršioca dužnosti direktora Agencije za digitalno zdravlje , 13.12. Predlogu za prestanak vršenja dužnosti v. d. članice Državne komisije za žalbe , 13.13. Predlogu za određivanje vršiteljke dužnosti članice Državne komisije za žalbe , 13.14. Predlogu za prestanak mandata direktora Javne ustanove Centar za profesionalnu rehabilitaciju i 13.15. Predlogu za određivanje vršioca dužnosti direktora Javne ustanove Centar za profesionalnu rehabilitaciju .",
+    "chars": 4399,
+    "source_sha256": "3e56376e708559bbeb713b099803633637aa3b44c1492753589466ba747146f6",
+    "retrieved_identity": {
+      "title": "Saopštenje o odlukama Vlade Crne Gore donijetim na telefonskoj sjednici održanoj 2. decembra 2026. godine",
+      "published_date": "2026-12-03",
+      "published_at": "2026-12-02T23:00:00+00:00"
+    },
+    "status": "native_original_read"
+  },
+  "private_record": {
+    "country": "Montenegro",
+    "country_code": "ME",
+    "url": "https://www.gov.me/clanak/saopstenje-o-odlukama-vlade-crne-gore-donijetim-na-telefonskoj-sjednici-odrzanoj-2-decembra-2026-godine",
+    "title": "Saopštenje o odlukama Vlade Crne Gore donijetim na telefonskoj sjednici održanoj 2. decembra 2026. godine",
+    "published_at": "2026-12-02T23:00:00+00:00",
+    "published_date": "2026-12-03",
+    "publication_precision": "day",
+    "id": "cfe74e3c6e823594f7ae",
+    "classification_status": "provisional",
+    "english_summary": "On 2 December 2026, the Government decided without a session, with majority consent, on 15 listed matters, including draft laws, decisions, reports, rulebooks, travel platforms and personnel proposals; individual personnel outcomes were unspecified.",
+    "evidence_status": "reported",
+    "evidence_quote": "",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Government of Montenegro",
+        "summary": "The Government reports decisions on draft laws, international-agreement matters, conference participation platforms, and personnel matters.",
+        "target": "Items listed in the Government decision notice",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "On 2 December 2026, in accordance with Article 10 of the Government Regulation and without holding a session, on the basis of the consent obtained from a majority of Government members, the Government decided on: 1."
+      }
+    ],
+    "confidence": 0.98,
+    "short_rationale": "The complete source does not establish a qualifying security proposition.",
+    "ticker_message": "Montenegro’s Government lists draft measures, conference participation platforms and personnel decisions.",
+    "topics": [],
+    "relevance": "not_related",
+    "topic_evidence": {
+      "water": "",
+      "energy": "",
+      "food_security": "",
+      "critical_minerals_resources": "",
+      "climate_environment": "",
+      "critical_infrastructure": "",
+      "health_biosecurity": "",
+      "economic_financial_security": "",
+      "technology_supply_chains": "",
+      "cyber": "",
+      "information_influence": "",
+      "political_institutions": "",
+      "sovereignty_borders": "",
+      "military_defence": "",
+      "armed_conflict": "",
+      "nuclear_cbrn": "",
+      "terrorism_organised_crime": "",
+      "migration_displacement": "",
+      "diplomacy_alliances": "",
+      "maritime_security": "",
+      "space_security": "",
+      "civil_protection": "",
+      "other_security": "",
+      "artificial_intelligence": "",
+      "bioweapons": ""
+    },
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-7",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 4399,
+    "translated_text_chars": 4846,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "correction": {
+    "id": "cfe74e3c6e823594f7ae",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-07T19:39:22.986213+00:00",
+    "source_url": "https://www.gov.me/clanak/saopstenje-o-odlukama-vlade-crne-gore-donijetim-na-telefonskoj-sjednici-odrzanoj-2-decembra-2026-godine",
+    "reviewed_source_sha256": "3e56376e708559bbeb713b099803633637aa3b44c1492753589466ba747146f6",
+    "source_text_sha256": "3e56376e708559bbeb713b099803633637aa3b44c1492753589466ba747146f6",
+    "source_evidence_fingerprint": "7a55f8f549fc637c9756c3f49a251a5de54beecaa78e608c371da920005b4d93",
+    "reviewed_identity": {
+      "url": "https://www.gov.me/clanak/saopstenje-o-odlukama-vlade-crne-gore-donijetim-na-telefonskoj-sjednici-odrzanoj-2-decembra-2026-godine",
+      "title": "Saopštenje o odlukama Vlade Crne Gore donijetim na telefonskoj sjednici održanoj 2. decembra 2026. godine",
+      "published_at": "2026-12-02T23:00:00+00:00",
+      "source_text_chars": 4399,
+      "translated_text_chars": 4846
+    },
+    "copy_only": true,
+    "copy_before": {
+      "english_summary": "On 2 December 2026, the Government decided without a session, with majority consent, on 15 listed matters, including draft laws, decisions, reports, rulebooks, travel platforms and personnel proposals; individual personnel outcomes were unspecified."
+    },
+    "english_summary": "Montenegro’s government used majority consent to decide on draft laws, administrative changes and proposed conference plans without meeting on 2 December 2026. Its published list also covers proposals for ending mandates, dismissals, appointments and acting appointments.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "review_note": "The independently refetched complete4399-character official press-release body exactly matches the retained native source. It has13main numbered headings and15personnel sub-items under heading13(27leaf entries), not15matters overall. Remove the unsupported global count, describe the actual categories and proposal status in natural English, and retain majority-consent/no-session process and2Decemberevent date. Publication date3December is unchanged. The associated27session materials are separate linked documents and were not silently merged into this press-release corpus; no whole-annex or translation/source-date/topic/role/AI approval is claimed. Preserve ticker, source URL/IDs, all labels/status/AIdecisions/private seeds and signed history. Accept the independently confirmed count part of the old model allegation; omitting one secondary conference from an18-wordticker is not a substantive source error."
+  }
+}

@@ -3957,6 +3957,10 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
              "mix scripts within an English word, or cut off the object of a sentence. "
              "End a summary with normal sentence punctuation; omit secondary detail instead "
              "of packing more words into a token or leaving a final clause unfinished.")
+    task += (" Preserve a numbered agenda's hierarchy: fifteen personnel sub-items under "
+             "one heading are not fifteen main agenda matters. Do not flatten a final "
+             "sub-item number into a total for the whole release. When the source does not "
+             "state an unambiguous total, omit the total and summarize the actual categories.")
     if stage == "translation":
         task += (" Preserve the counted noun and the attachment of each amount or qualifier: "
                  "criminal organizations dismantled are not cases, and a refinery contribution "
