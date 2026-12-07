@@ -200,6 +200,14 @@ def has_explicit_ai_copy(text, source=""):
         if re.search(expansion + r"\s*\(" + acronym + r"\)|\b" + acronym +
                      r"\s*\(" + expansion + r"\)", str(source or ""), re.I):
             return True
+        # A source may bind a named programme to its expanded technology without
+        # parentheses. Keep this explicit link; unrelated nearby AI words cannot
+        # establish an ambiguous acronym, and public copy still needs its name.
+        if acronym == "SI" and re.search(
+                r"\bsuper[ -]?intelligence\s+technology\s+through\s+(?:the\s+)?"
+                r"(?:United\s+States(?:['’]s?)?\s+)?SI\s+Exports\s+Program\b",
+                str(source or ""), re.I):
+            return True
     return False
 
 

@@ -66,6 +66,44 @@ class TopicContractTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "incomplete"):
             validate_topic_checks(labels, collector.TOPICS, self.source)
 
+    def test_explicit_si_programme_link_is_not_an_unrelated_ai_mention(self):
+        source = ("Trusted U.S. Super Intelligence technology through the United States’ SI Exports Program. "
+                  "The contract delivers SI-enabled mission support.")
+        self.assertTrue(has_explicit_ai_copy('SI-enabled mission support', source))
+        self.assertFalse(has_explicit_ai_copy('SI-enabled mission support'))
+        for unrelated in (
+                'Super Intelligence was discussed. The SI Exports Program was also listed.',
+                'The Supreme Audit Institution (SI) audits exports. Super Intelligence technology was discussed.',
+                'Artificial intelligence helps audit the Supreme Audit Institution (SAI).'):
+            with self.subTest(source=unrelated):
+                self.assertFalse(has_explicit_ai_copy('SI-enabled mission support', unrelated))
+        self.assertFalse(has_explicit_ai_copy('SAI', source))
+        self.assertFalse(has_explicit_ai_copy('ASI', source))
+
+    def test_secondary_si_defence_evidence_survives_complete_source_confirmation(self):
+        expansion = ('The United States and the Philippines agreed to partner on supply the Philippines’ '
+                     'sovereign cloud infrastructure with trusted U.S. Super Intelligence technology '
+                     'through the United States’ SI Exports Program.')
+        late = ('The contract delivers SI-enabled mission support, expands U.S.-Philippine defense '
+                'cooperation, and improves interoperability.')
+        source = expansion + ' ' + 'The release also lists ordinary commercial deals. ' * 150 + late
+        passages = collector.topic_source_passages(source)
+        anchor = next(key for key, text in passages.items() if text == late)
+        review = self.topic_review_answer({'military_defence': anchor, 'artificial_intelligence': anchor})
+        review.update(short_rationale='The contract uses Super Intelligence for defence mission support.',
+                      ticker_message='Philippine defence contract uses Super Intelligence for mission support.')
+        confirmation = self.topic_confirmation(review, ['military_defence', 'artificial_intelligence'])
+        labels = self.labels()
+        labels.update(topics=['military_defence'], short_rationale='A defence cooperation contract.',
+                      ticker_message='Philippines expands defence cooperation.')
+        with patch.dict(os.environ, OPENAI_API_KEY='test'), self.call_classifier(review, confirmation) as request:
+            result = collector.review_topic_coverage(source, labels)
+        self.assertEqual(result['topics'], ['military_defence', 'artificial_intelligence'])
+        self.assertEqual(result['ai_topic_evidence_quote'], late)
+        self.assertEqual(request.call_count, 2)
+        submitted = json.loads(request.call_args_list[-1].args[0].data)
+        self.assertEqual(json.loads(submitted['input'][1]['content'])['full_official_source'], source)
+
     def test_source_evidence_must_be_literal_and_relevance_consistent(self):
         labels = self.labels(); labels["topic_checks"]["water"] = "invented water plan"
         with self.assertRaisesRegex(ValueError, "not_in_source"):
