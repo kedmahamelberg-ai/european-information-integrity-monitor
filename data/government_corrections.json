@@ -10947,5 +10947,30 @@
       "english_summary"
     ],
     "review_note": "December 7 afternoon summary-integrity repair: Complete exact original and its scheduled official archive identity read. Correct word concatenation, malformed script/punctuation or an unfinished sentence with fewer complete propositions under 45 words. Do not recertify or change any other topic, role, AI decision, translation, signed history or private model hold. The discarded successful translation seed prevents proving which internal model stage introduced every defect; observed output and the insufficient final copy guard are proved. Existing publisher extraction is complete. No model replay or audit policy/cohort reset."
+  },
+  {
+    "id": "79894606678489dd8417",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-07T14:34:45.823776+00:00",
+    "source_url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/12/07/sjoerdsma-meer-steun-om-hulpverleners-in-oorlog-te-beschermen",
+    "reviewed_source_sha256": "218bc9819e1c919e0669b0297b723799cfb446aaa3475e250961cd99e2b845e0",
+    "source_text_sha256": "218bc9819e1c919e0669b0297b723799cfb446aaa3475e250961cd99e2b845e0",
+    "source_evidence_fingerprint": "25b2c1ecc8b6445bdc5dfd0fa48174d8e43b248bb1bda7de571703739ab340ef",
+    "reviewed_identity": {
+      "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/12/07/sjoerdsma-meer-steun-om-hulpverleners-in-oorlog-te-beschermen",
+      "title": "Sjoerdsma: meer steun om hulpverleners in oorlog te beschermen",
+      "published_at": "2026-12-07T08:40:00+00:00",
+      "source_text_chars": 2419,
+      "translated_text_chars": 2307
+    },
+    "copy_only": true,
+    "copy_before": {
+      "english_summary": "On 7 December 2026, Minister Sjoerdsma said at a Jordan conference that civilians and aid workers must not be targeted and called for investigations into possible violations. The Netherlands announced three separate €3 million contributions: to a UN human rights office, UN personnel-safety office and,,нее."
+    },
+    "english_summary": "Ahead of a conference in Jordan, Minister Sjoerdsma called for protecting civilians and investigating wartime violations. The Netherlands announced three €3 million contributions: to the UN human rights office, the UN personnel-safety office and an EU initiative protecting aid workers.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "review_note": "December 7 afternoon summary-integrity repair: Complete exact Dutch original and official scheduled archive identity verified. The published ending and,,нее. omits the third EUR3million contribution, which the source assigns to an EU aid-worker protection initiative. Replace the summary only, retaining the announced/forthcoming conference status and all three separate contributions. Existing diplomacy_alliances is already selected, contrary to the model candidate; do not add or change a topic. Preserve roles, AI decision, signed history and private holds. The final source-aware guard now holds even a separated Cyrillic fragment absent from its exact input, while permitting source-literal multilingual names. No provider replay."
   }
 ]
