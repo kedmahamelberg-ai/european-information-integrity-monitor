@@ -8,6 +8,7 @@ from pathlib import Path
 _COPY_ARTIFACT = re.compile(r"(?<=[A-Za-z])\|(?=[A-Za-z])|[,;]\s*\.json\b|[\ufffd\U00010102]|[A-Za-z][’']\d{2,}(?:[.,]\d+)+\b|\b(?:and|or|but)[’'][A-Za-z]{2,}\b", re.I)
 _COPY_ENDING = re.compile(r'\b(?:a|an)\s+(?:capable|effective|reliable|powerful|strong)[.!?]?\s*$', re.I)
 _COPY_JOINED_VERB = re.compile(r'\b(?:improve|increase|reduce|ensure|strengthen|moderni[sz]e)(?:-[A-Za-z]+){3,}\b', re.I)
+_COPY_MIXED_SCRIPT = re.compile(r'(?:[A-Za-z][\u3040-\u30ff\u3400-\u9fff]|[\u3040-\u30ff\u3400-\u9fff][A-Za-z])\S*')
 
 
 def unsupported_copy_artifacts(source, fields):
@@ -15,7 +16,7 @@ def unsupported_copy_artifacts(source, fields):
     original = (source or '').casefold()
     return [{'field': field, 'artifact': match[0]}
             for field, value in fields.items() if isinstance(value, str)
-            for pattern in (_COPY_ARTIFACT, _COPY_ENDING, _COPY_JOINED_VERB)
+            for pattern in (_COPY_ARTIFACT, _COPY_ENDING, _COPY_JOINED_VERB, _COPY_MIXED_SCRIPT)
             for match in pattern.finditer(value)
             if match[0].casefold() not in original]
 

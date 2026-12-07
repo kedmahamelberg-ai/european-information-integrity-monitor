@@ -10124,7 +10124,7 @@
     "translated_text_chars": 3353,
     "source_repair_only": true,
     "resolves_classification_error": "publisher_english_summary_invalid_length",
-    "review_note": "The complete exact English original and retained pending summary seed were inspected. The first summary exceeded 45 words before any classifier call; its overlong returned text was not retained. Use the exact-source-hash-bound reviewed summary without another summary model call, preserve the original pending checkpoint, and allow the ordinary first classification. This is not a classification approval or a human review. No AI claim is present; Nvidia/chip names alone do not establish AI.",
+    "review_note": "The complete exact English original and retained pending summary seed were inspected. The first summary exceeded 45 words before any classifier call; its overlong returned text was not retained. Use the exact-source-hash-bound reviewed summary without another summary model call, preserve the original pending checkpoint, and allow the ordinary first classification. This is not a classification approval or a human review. No AI claim is present; Nvidia/chip names alone do not establish AI. Automatic source audit47791597024found the subsequently classified ticker corrupted by mixed Latin/CJK/Japanese fragments. Complete exact official English source3353characters was read and its hash915d7b4090e89f01c84a94995c3b6fe2c93be41d023388ddd153bb66bdeb0c7c verified. Replace only the ticker with source-supported chip enforcement, sanctions and European purchases of US weapons; retain the three reviewed summary and private failure-history fields, all topics/roles/AI decisions and the remaining semantic audit uncertainty. Do not retry the classifier.",
     "source_evidence_fingerprint_after": "880ad119a781bbc4fe01841311368d0a6455ad7631ad077383ebc2d06d482843",
     "summary_failure_provenance": {
       "source_sha256": "915d7b4090e89f01c84a94995c3b6fe2c93be41d023388ddd153bb66bdeb0c7c",
@@ -10136,6 +10136,17 @@
       "reviewed_summary": "The White House highlights Mike Waltz’s and Todd Blanche’s television remarks on chip supply chains and export enforcement, Russia sanctions and Ukraine weapons sales. It also reports Blanche’s comments on justice for Fort Hood victims.",
       "pre_repair_checkpoint_artifact_id": 16041755725,
       "pre_repair_checkpoint_artifact_digest": "9802e8f4694466e45c7f3ec0e9a57a4ca540d16628a1805f4fe04fd872acfebe"
+    },
+    "ticker_message": "White House officials discuss chip export enforcement, Russia sanctions and European purchases of U.S. weapons for Ukraine.",
+    "ticker_repair_evidence": {
+      "detected_run": 47791597024,
+      "field": "ticker_message",
+      "before": "Officials cite domestic chip supply chains and export enforcement, Ukraine weapons, efforts to end the European war, Iran’s核program,-borderを.",
+      "source_sha256": "915d7b4090e89f01c84a94995c3b6fe2c93be41d023388ddd153bb66bdeb0c7c",
+      "source_quote": "Now, the Europeans are buying them from us rather than us shoveling billions out the door",
+      "reviewed_at": "2026-12-07T09:42:25.898086+00:00",
+      "fault_type": "generated_copy_artifact",
+      "root_guard": "Reject Latin/CJK/Japanese fragments joined inside a generated word unless literally present in the supplied source. Do not alter the historical auditor prompt policy."
     }
   },
   {
