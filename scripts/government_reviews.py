@@ -27,7 +27,7 @@ REVIEW_FIELDS = (
 
 
 PRIVATE_CHECKPOINT_FIELDS = frozenset({
-    "text", "english_translation", "translation_checkpoint", "model_recovery_version",
+    "text", "english_translation", "translation_checkpoint", "model_recovery_version", "ai_announcement_attempt",
     "topic_evidence", "recovered_topic_evidence", "classification_diagnostics",
 })
 
