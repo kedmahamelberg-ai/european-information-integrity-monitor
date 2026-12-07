@@ -1626,7 +1626,7 @@ def discover_poland(country,start,end):
             entries.append({"country":country["name"],"country_code":"PL","url":article_url,"title":title,
                 "published_at":published.isoformat(),"published_date":day.isoformat(),
                 "publication_precision":"day","text":""})
-        if older or not re.search(r'\?page='+str(page_number+1)+r'&amp;size=10',page): break
+        if older or not re.search(r'\?page='+str(page_number+1)+r'&size=10',html.unescape(page)): break
     else: raise RuntimeError("Polish cabinet communication archive exceeded 100 pages")
     return entries,country["url"]
 
@@ -3464,7 +3464,8 @@ AI_ANNOUNCEMENT_TERMS = re.compile(
     r"\b(?:inteligencia artificial|inteligência artificial|intelligenza artificiale|"
     r"künstliche intelligenz|kunstmatige intelligentie|intelligence artificielle|"
     r"kunstig intelligens|artificiell intelligens|tekoäly|tehisintellekt|"
-    r"mākslīgais intelekts|dirbtinis intelektas|sztuczna inteligencja|"
+    r"mākslīgais intelekts|dirbtinis intelektas|"
+    r"sztuczn(?:a|ej|ą|e|ych|ego|emu|ym|ymi) inteligencj(?:a|i|ę|ą|e|om|ami|ach)|"
     r"umělá inteligence|umelá inteligencia|umjetna inteligencija|"
     r"umetna inteligenca|veštačka inteligencija|"
     r"mesterséges intelligencia|inteligența artificială|yapay zek[aâ]|"

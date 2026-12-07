@@ -147,6 +147,32 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
         if evidence_fingerprint and not citation_fingerprints(item,source_evidence_fingerprint)&allowed_evidence and not repaired_full_source:
             stale.append(item["id"])
             continue
+        reviewed_ai = correction.get("reviewed_ai_announcement")
+        ai_decision = None
+        if reviewed_ai is not None:
+            # This path repairs only legacy copy-only screens after complete
+            # source review. It cannot release model failures or overwrite a
+            # completed source decision. Signed decisions were protected above.
+            if (not isinstance(reviewed_ai, dict)
+                    or set(reviewed_ai) != {"substantive", "evidence_quote", "headline", "summary"}
+                    or type(reviewed_ai.get("substantive")) is not bool
+                    or any(not isinstance(reviewed_ai.get(key), str) for key in ("evidence_quote", "headline", "summary"))
+                    or not translation or not reviewed_hash or not evidence_fingerprint
+                    or correction.get("review_origin") != "source_reviewed_agent"
+                    or (item.get("ai_announcement_attempt") or {}).get("status") in {"started", "failed"}):
+                stale.append(item["id"])
+                continue
+            try:
+                from collect_government_news import validate_ai_announcement_output
+                ai_decision = validate_ai_announcement_output(
+                    translation["english_translation"], reviewed_ai)
+            except (KeyError, TypeError, ValueError, RuntimeError):
+                stale.append(item["id"])
+                continue
+            previous = item.get("ai_announcement") or {}
+            if previous not in ({"status": "excluded", "reason": "no_ai_in_saved_monitor_record"}, ai_decision):
+                stale.append(item["id"])
+                continue
         if correction.get("publication_date_only"):
             # A source-date repair must also work on unclassified and held records.
             item["published_date"] = correction["published_date"]
@@ -205,6 +231,9 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
         if resolved_revision:
             item.pop("source_revision_pending", None)
             item.pop("source_revision_sha256", None)
+        if ai_decision is not None:
+            item["ai_announcement"] = ai_decision
+            item["ai_announcement_review_version"] = 1
         if repaired_translation is not None:
             item["english_translation"] = repaired_translation
         if translation and "english_translation" in item:
