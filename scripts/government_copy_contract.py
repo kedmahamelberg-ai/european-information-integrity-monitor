@@ -16,6 +16,12 @@ _COPY_WORD = re.compile(r"[A-Za-z0-9]+(?:[’'][A-Za-z0-9]+)*[’']?")
 _COPY_DANGLING_OBJECT = re.compile(
     r'\b(?:expanding|increasing|promoting)\s+(?:agricultural|municipal|national|Georgian)[.!?]?\s*$', re.I)
 _COPY_DANGLING_PREPOSITION = re.compile(r'\b(in|of|to|for|with|from|and|or)[;,.!?]\s*$', re.I)
+_COPY_JOINED_NEGATION = re.compile(
+    r'\b(?:does|do|did)\s+not[A-Z][A-Za-z]+\b')
+_COPY_INCOMPLETE_REPORT = re.compile(
+    r'\b(?:the\s+)?(?:source|article|release|statement|text)\s+'
+    r'(?:does|did)\s+not\s*(?:report|state|specify|describe|confirm|explain|provide)'
+    r'\s*[;,.!?]?\s*$', re.I)
 
 
 def collapsed_source_phrases(source, value):
@@ -53,7 +59,8 @@ def unsupported_copy_artifacts(source, fields):
             for field, value in fields.items() if isinstance(value, str)
             for pattern in (_COPY_ARTIFACT, _COPY_ENDING, _COPY_JOINED_VERB,
                             _COPY_MIXED_SCRIPT, _COPY_SEPARATORS, _COPY_DANGLING_OBJECT,
-                            _COPY_CYRILLIC_TOKEN)
+                            _COPY_CYRILLIC_TOKEN, _COPY_JOINED_NEGATION,
+                            _COPY_INCOMPLETE_REPORT)
             for match in pattern.finditer(value)
             if match[0].casefold() not in original]
     for field, value in fields.items():

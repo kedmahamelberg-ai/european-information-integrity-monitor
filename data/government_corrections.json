@@ -11481,5 +11481,30 @@
     ],
     "reviewed_quote_sha256": "0575a80406411849512b11d66651b8e55df3715e25eab0ee706ee3907b69cf99",
     "review_note": "The complete native original and exact 7 December archive entry were read. Restore one explicitly reported institutional or named-speaker proposition with a short continuous literal native-source excerpt. The foreign-language excerpt is retained as source evidence; the viewpoint summary is in English. Preserve all topics, roles, AI exclusion, summary/ticker, dates, source identity, translation status, private failed/completed seeds and signed history. This source-reviewed agent repair is not human approval or a complete translation/attachment/all-field audit. Complete originals remain in the private source-review receipt rather than the public correction."
+  },
+  {
+    "id": "f9078494862292672909",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-07T23:36:15.246940+00:00",
+    "source_url": "https://www.gov.me/clanak/saopstenje-o-odlukama-vlade-crne-gore-donijetim-na-telefonskoj-sjednici-odrzanoj-4-decembra-2026-godine",
+    "reviewed_source_sha256": "bd0dc6f91a5a9d794d07d36b39b3f72de8378fc84bc2de80a4d0099aec1dfba9",
+    "source_text_sha256": "bd0dc6f91a5a9d794d07d36b39b3f72de8378fc84bc2de80a4d0099aec1dfba9",
+    "source_evidence_fingerprint": "b2d162eae789ae2b9f9f200b596d257a0025d1b828fd79e04449c3a297c093fc",
+    "reviewed_identity": {
+      "url": "https://www.gov.me/clanak/saopstenje-o-odlukama-vlade-crne-gore-donijetim-na-telefonskoj-sjednici-odrzanoj-4-decembra-2026-godine",
+      "title": "Saopštenje o odlukama Vlade Crne Gore donijetim na telefonskoj sjednici održanoj 4. decembra 2026. godine",
+      "published_at": "2026-12-06T23:00:00+00:00",
+      "source_text_chars": 3091,
+      "translated_text_chars": 3412
+    },
+    "copy_only": true,
+    "copy_before": {
+      "english_summary": "On 4 December 2026, without holding a session, the Government decided on a list of draft measures, reports, visit and event platforms, and funding proposals. These included negotiating an IBRD loan of up to €20 million for the SMART Tax project; the source does notReport?"
+    },
+    "english_summary": "On 4 December 2026, Montenegro’s government made decisions on draft measures, reports and administrative proposals, including a negotiating framework for an IBRD loan of up to €20 million for the SMART Tax project.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "review_note": "The exact complete native original and dated official archive were read before collection and checked against the new saved release. Replace the malformed trailing diagnostic source-does-notReport fragment with a complete source-supported summary under45 words. The IBRD amount is an upper bound for a loan being negotiated, not secured or disbursed funding. Preserve source publication7December/event4December, all topics/roles/viewpoints, no_explicit_ai_reference exclusion, ticker, translation status, signed history and private failed/completed inputs. The successful raw translation/model seed was not retained, so the precise internal stage introducing this fragment is unproved; the saved corruption and missing final guard are proved. This is scoped agent copy review, not human or full translation/annex certification."
   }
 ]

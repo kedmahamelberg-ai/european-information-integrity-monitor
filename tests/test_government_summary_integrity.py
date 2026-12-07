@@ -74,12 +74,42 @@ class GovernmentSummaryIntegrityTests(unittest.TestCase):
         from test_government_topic_contract import TopicContractTests
         fixture=TopicContractTests()
         for source, broken in [('A complete source.', 'A second,-federal-law-based,||||'),
-                               ('The source names Project Renovator.', 'ProjectRenovator will continue.')]:
+                               ('The source names Project Renovator.', 'ProjectRenovator will continue.'),
+                               ('The complete source describes tax-loan negotiations.',
+                                'The government considered a loan; the source does notReport?')]:
             with patch.dict(os.environ, OPENAI_API_KEY='test'), fixture.call_classifier(
                     {'short_english_summary': broken}) as request:
                 with self.assertRaisesRegex(c.ModelOutputError, 'unsupported_generated_copy_artifact'):
                     c.ask_openai(source, False, summary_only=True)
             self.assertEqual(request.call_count, 1)
+
+    def test_incomplete_reporting_fragments_do_not_ban_complete_uncertainty_or_literal_names(self):
+        for value in ['The source does notReport?', 'The article does not state.',
+                      'The statement did notSpecify?', 'The text does not provide;']:
+            self.assertTrue(unsupported_copy_artifacts('A complete original.', {'english_summary':value}))
+            self.assertFalse(unsupported_copy_artifacts(value, {'english_summary':value}))
+        for value in ['The source does not confirm that the agreement was signed.',
+                      'DoNotPay and PowerPoint are named products.']:
+            self.assertFalse(unsupported_copy_artifacts('A complete original.', {'english_summary':value}))
+
+    def test_recovered_ME_copy_repair_preserves_classification_source_identity_and_private_holds(self):
+        case=json.loads((ROOT/'tests/fixtures/me-recovered-summary-fragment.json').read_text())
+        review=next(x for x in json.loads((ROOT/'data/government_corrections.json').read_text())
+                    if x['id']==case['private_record']['id'])
+        item=copy.deepcopy(case['private_record'])
+        item['ai_announcement_attempt']={'status':'failed','fingerprint':'preserve-exact-input'}
+        before=copy.deepcopy(item)
+        self.assertEqual(apply_confirmed_corrections([item],[review]),([item['id']],[]))
+        changed={k for k in set(item)|set(before) if item.get(k)!=before.get(k)}
+        self.assertEqual(changed,{'english_summary','source_text_sha256'})
+        self.assertEqual(item['source_text_sha256'],case['source_sha256'])
+        self.assertEqual(item['ai_announcement_attempt'],before['ai_announcement_attempt'])
+        self.assertLessEqual(len(item['english_summary'].split()),45)
+        self.assertFalse(unsupported_copy_artifacts('',{'english_summary':item['english_summary']}))
+        repaired=copy.deepcopy(item);apply_confirmed_corrections([item],[review]);self.assertEqual(item,repaired)
+        signed={**before,'human_reviewed':True};expected=copy.deepcopy(signed)
+        self.assertEqual(apply_confirmed_corrections([signed],[review]),([], [item['id']]))
+        self.assertEqual(signed,expected)
 
     def test_reviewed_repairs_change_only_bound_copy_and_keep_private_holds(self):
         corrections=[x for x in json.loads((ROOT/'data/government_corrections.json').read_text())
