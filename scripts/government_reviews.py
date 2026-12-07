@@ -158,6 +158,44 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
         if evidence_fingerprint and not citation_fingerprints(item,source_evidence_fingerprint)&allowed_evidence and not repaired_full_source:
             stale.append(item["id"])
             continue
+        if "roles_only" in correction:
+            # A source-proven role removal cannot certify or rewrite the rest
+            # of the classification, copy, AI verdict or retained model input.
+            allowed = {"id", "review_origin", "reviewed_at", "source_url",
+                       "reviewed_source_sha256", "source_text_sha256",
+                       "source_evidence_fingerprint", "review_note", "review_scope",
+                       "reviewed_identity", "reviewed_source_text", "roles_only",
+                       "roles_before", "remove_role_indexes", "roles"}
+            before = correction.get("roles_before")
+            after = correction.get("roles")
+            indexes = correction.get("remove_role_indexes")
+            source = correction.get("reviewed_source_text")
+            valid = (correction["roles_only"] is True
+                     and correction.get("review_origin") == "source_reviewed_agent"
+                     and item.get("classification_status") == "provisional"
+                     and not set(correction) - allowed
+                     and correction.get("review_scope") == ["roles"]
+                     and isinstance(before, list) and bool(before)
+                     and isinstance(after, list) and isinstance(indexes, list) and bool(indexes)
+                     and all(type(index) is int and 0 <= index < len(before) for index in indexes)
+                     and len(indexes) == len(set(indexes))
+                     and after == [role for index, role in enumerate(before) if index not in indexes]
+                     and item.get("roles") in (before, after)
+                     and reviewed_hash == correction.get("source_text_sha256")
+                     and bool(evidence_fingerprint)
+                     and isinstance(source, str) and 300 <= len(source) <= 75_000
+                     and hashlib.sha256(source.encode()).hexdigest() == reviewed_hash)
+            if valid:
+                from collect_government_news import source_contains_quotes
+                valid = source_contains_quotes(source, {"roles": after})
+            if not valid:
+                stale.append(item["id"])
+                continue
+            item["roles"] = after
+            item["source_text_sha256"] = reviewed_hash
+            item["roles_source_reviewed_sha256"] = reviewed_hash
+            applied.append(item["id"])
+            continue
         if "copy_only" in correction:
             # A bounded wording repair must not certify or change the remaining
             # classification, AI decision, signed history or private request pins.

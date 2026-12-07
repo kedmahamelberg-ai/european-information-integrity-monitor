@@ -10647,5 +10647,55 @@
   "ticker_message": "Xi’s explanation links Communist Party self-governance to long-term rule, stronger oversight and anti-corruption measures.",
   "short_rationale": "Political institutions: Xi describes internal weaknesses as threats to the Party’s integrity and long-term governing position, and outlines oversight, discipline, anti-corruption measures and checks on the exercise of power. These are attributed governance claims and proposals in his explanation. The references to the Party’s health and viruses are metaphors, not biosecurity evidence; general military cohesion and technological change do not establish defence readiness or artificial intelligence.",
   "source_evidence_fingerprint_after": "b57c8be43a6b8bc024884abb8e7bfcd400876360d174c583ad5c5993f1113e48"
+},
+{
+  "id": "eda904ede86346a05783",
+  "review_origin": "source_reviewed_agent",
+  "reviewed_at": "2026-12-07",
+  "source_url": "https://www.whitehouse.gov/briefings-statements/2026/10/presidential-message-on-leif-erikson-day/",
+  "reviewed_source_sha256": "a1356406902268a10582cf70399c64583cba3798b42117a0f574507b3a92c1a2",
+  "source_text_sha256": "a1356406902268a10582cf70399c64583cba3798b42117a0f574507b3a92c1a2",
+  "source_evidence_fingerprint": "1e96c0a97b20cd9212831169eccdc33a1010259a264cd9b8b52e5e1bb651791c",
+  "reviewed_identity": {
+    "url": "https://www.whitehouse.gov/briefings-statements/2026/10/presidential-message-on-leif-erikson-day/",
+    "title": "Presidential Message on Leif Erikson Day",
+    "published_at": "2026-10-09T23:48:59+00:00",
+    "source_text_chars": 2629,
+    "translated_text_chars": 2634
+  },
+  "reviewed_source_text": "Briefings & Statements Presidential Message on Leif Erikson Day The White House October 9, 2026 Half a millennium before legendary American hero Christopher Columbus set foot in the New World, Norse explorer Leif Erikson made history as the first European to arrive on the North American continent. This Leif Erikson Day, we celebrate his exceptional legacy of bravery, daring, and exploration as we build upon our extraordinary relationships with our Nordic partners and open a glorious new chapter in America’s Arctic story. Born in 970, Leif Erikson developed a love for exploration and adventure that he would carry through his entire life, a calling that would change the world for centuries to come. His steadfast Christian faith gave him the conviction to sail into the unknown, voyaging over 1,800 miles across the Atlantic with a small crew of 35 men and overcoming raging winds, crashing waves, and crippling storms to reach the shores of L’Anse aux Meadows in northern Newfoundland, Canada—the land he named “ Vinland .” In doing so, he opened the door between two worlds and proved that no ocean could hold back the course of discovery—the same daring spirit that would one day build the greatest Nation on Earth. A millennium later, that resolve lives on in America’s outstanding relationships with Denmark, Finland, Iceland, Norway, and Sweden—nations bound to us by adventure, fortitude, and faith in Almighty God. Nowhere is that bond stronger today than in Greenland, where Lief Erikson once led a settlement of his own and where my Administration has now secured Greenland’s future as a bastion for U.S. security and transatlantic defense. Last month, I entered into a historic agreement with Denmark and Greenland that gives the United States permanent control over security in Greenland, guaranteeing our ability to safeguard America and our allies for all time. In concluding this agreement, I did what no President in the last 100 years was willing to do—I permanently recognized Greenland as an essential national security partner and made the Arctic a pillar of American strength once again. For centuries to come, Americans will be safer, our Arctic frontier will be stronger, and our bond with the Nordic peoples will be closer than ever before. As we reflect on the enduring legacy of Leif Erikson, we recognize his rightful place in our glorious American story, we honor the millions of Nordic Americans whose contributions have shaped the life of our Nation, and we commit to carrying the spirit of his marvelous discovery boldly into America’s next chapter of exploration, friendship, and greatness.",
+  "roles_only": true,
+  "review_scope": [
+    "roles"
+  ],
+  "roles_before": [
+    {
+      "entity": "United States",
+      "entity_code": "USA",
+      "role": "projecting_power",
+      "evidence_quote": "I entered into a historic agreement with Denmark and Greenland that gives the United States permanent control over security in Greenland",
+      "rationale": "The message describes the United States securing permanent control over security in Greenland, asserting and exercising power over a strategic territory."
+    },
+    {
+      "entity": "Greenland",
+      "entity_code": "OTHER",
+      "role": "under_pressure",
+      "evidence_quote": "gives the United States permanent control over security in Greenland",
+      "rationale": "Greenland is portrayed as subject to a transfer of permanent security control to the United States."
+    }
+  ],
+  "remove_role_indexes": [
+    1
+  ],
+  "roles": [
+    {
+      "entity": "United States",
+      "entity_code": "USA",
+      "role": "projecting_power",
+      "evidence_quote": "I entered into a historic agreement with Denmark and Greenland that gives the United States permanent control over security in Greenland",
+      "rationale": "The message describes the United States securing permanent control over security in Greenland, asserting and exercising power over a strategic territory."
+    }
+  ],
+  "review_note": "The complete White House message portrays a claimed agreement with Denmark and Greenland as a security partnership. It does not portray Greenland as attacked,threatened,coerced or targeted by hostile action. A transfer of security responsibility alone does not meet the creator under_pressure definition. Remove only that unsupported target role instead of recoding OTHER to GRL. The separate US projecting_power role is preserved for further semantic review; no other topic/copy/viewpoint/AI decision or human sign-off is changed. Archive title/date and complete native-English original verified; historical classification seed is absent,so its precise past subcause is unproved."
 }
 ]
