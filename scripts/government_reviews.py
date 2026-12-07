@@ -281,6 +281,49 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             item["source_text_sha256"] = correction["source_text_sha256"]
             applied.append(item["id"])
             continue
+        if "ai_copy_only" in correction:
+            # Edit one included announcement headline after native-source review;
+            # never requalify it, certify other fields, or replace its model seed.
+            allowed = {"id", "review_origin", "reviewed_at", "source_url",
+                       "reviewed_source_sha256", "reviewed_source_text",
+                       "source_evidence_fingerprint", "reviewed_identity",
+                       "review_note", "review_scope", "ai_copy_only",
+                       "ai_announcement_before", "ai_announcement",
+                       "native_decision_quote", "native_ai_quote"}
+            before, after = correction.get("ai_announcement_before"), correction.get("ai_announcement")
+            source = correction.get("reviewed_source_text")
+            valid = (correction["ai_copy_only"] is True
+                     and correction.get("review_origin") == "source_reviewed_agent"
+                     and item.get("classification_status") == "provisional"
+                     and not item.get("source_revision_pending")
+                     and retained_ai_attempt.get("status") not in {"started", "failed"}
+                     and not set(correction) - allowed
+                     and correction.get("review_scope") == ["ai_announcement.headline"]
+                     and bool(evidence_fingerprint) and bool(reviewed_hash)
+                     and len(reviewed_hash) == 64
+                     and isinstance(source, str) and 300 <= len(source) <= 75_000
+                     and hashlib.sha256(source.encode()).hexdigest() == reviewed_hash
+                     and isinstance(before, dict) and isinstance(after, dict)
+                     and set(before) == set(after) == {"status", "evidence_quote", "headline", "summary"}
+                     and all(isinstance(value, str) for value in [*before.values(), *after.values()])
+                     and before.get("status") == after.get("status") == "included"
+                     and before.get("headline") != after.get("headline")
+                     and all(before[key] == after[key] for key in before if key != "headline")
+                     and item.get("ai_announcement") in (before, after))
+            if valid:
+                from collect_government_news import ai_reference, has_explicit_ai_copy
+                quotes = [correction.get("native_decision_quote"), correction.get("native_ai_quote")]
+                valid = (all(isinstance(quote, str) and 20 <= len(quote) <= 800
+                             and quote in source for quote in quotes)
+                         and ai_reference(quotes[1])
+                         and 1 <= len(after["headline"].split()) <= 18
+                         and has_explicit_ai_copy(after["headline"]))
+            if not valid:
+                stale.append(item["id"])
+                continue
+            item["ai_announcement"] = dict(after)
+            applied.append(item["id"])
+            continue
         if "ai_announcement_only" in correction:
             # An independently reviewed source verdict is not a replay of the
             # failed model request. Preserve its private seed and hold unchanged,

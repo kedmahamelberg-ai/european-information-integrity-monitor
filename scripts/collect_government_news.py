@@ -3520,6 +3520,21 @@ def review_ai_announcement(source, summary_hint="", *, on_model_request=None):
     raise ModelOutputError("ai_announcement_retry_exhausted")
 
 
+def grant_invitation_overstatement(source, headline):
+    """Keep an approved invitation distinct from an awarded grant."""
+    conditional = re.search(
+        r"\bapprov\w*\s+(?:(?:the\s+)?invitations?\b|inviting\b)"
+        r"[^.!?]{0,250}\bgrant\s+(?:agreements?|contracts?)\b", source, re.I)
+    award_claim = r"\b(?:approv\w*|award\w*)\b[^.!?]{0,100}\b(?:grants?|funding)\b"
+    awarded = re.search(award_claim, headline, re.I)
+    qualified = re.search(r"\binvit\w*|\bnegotiat\w*|\bconditional\b", headline, re.I)
+    # A release may separately announce real awards and a negotiation round.
+    # Without a clear programme match, leave that mixed case to source review.
+    other_source = source[:conditional.start()] + source[conditional.end():] if conditional else source
+    separate_award = re.search(award_claim, other_source, re.I)
+    return bool(conditional and awarded and not qualified and not separate_award)
+
+
 def validate_ai_announcement_output(source, result):
     """Hold unsupported AI copy until a source-bound answer passes every check."""
     if not result["substantive"]:
@@ -3544,6 +3559,8 @@ def validate_ai_announcement_output(source, result):
         raise ModelOutputError("ai_announcement_summary_lacks_ai")
     if summary_reports_source_access(summary):
         raise ModelOutputError("ai_announcement_source_access_copy")
+    if grant_invitation_overstatement(source, headline):
+        raise ModelOutputError("ai_announcement_grant_invitation_overstated")
     copy = {"ticker_message": headline, "short_english_summary": summary}
     if unsupported_copy_artifacts(source, copy):
         raise ModelOutputError("ai_announcement_unsupported_copy")
@@ -3915,6 +3932,10 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                  "the complete article establishes a substantive AI action or position. The "
                  "options are evidence choices, not positive labels. A ministry name or "
                  "incidental mention still requires false and empty copy. Read the full source.")
+        task += (" An approved invitation to negotiate or enter grant agreements is not "
+                 "an awarded grant. Keep that invitation/negotiation stage explicit in the "
+                 "headline and summary; do not turn approval of the invitation into approval "
+                 "or award of the grants themselves.")
     if ai_announcement and validation_note:
         task += (" A previous AI-review answer failed source-bound validation: " + validation_note +
                  ". Correct it using one exact continuous quote from the supplied source that explicitly names AI; "
