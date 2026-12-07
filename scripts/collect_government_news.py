@@ -3922,7 +3922,12 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
     # source auditor's pinned comparison policy and input fingerprints.
     task += (" End a ticker with a complete sentence or phrase; do not drop an adjective's noun "
              "to meet the word limit. Name a person only when the supplied source identifies "
-             "them; do not expand an unnamed president or minister from outside knowledge.")
+             "them; do not expand an unnamed president or minister from outside knowledge. "
+             "For summaries, use fewer complete propositions to fit 45 words. Do not remove "
+             "spaces from names, dates or ordinary phrases, insert underscores or pipe marks, "
+             "mix scripts within an English word, or cut off the object of a sentence. "
+             "End a summary with normal sentence punctuation; omit secondary detail instead "
+             "of packing more words into a token or leaving a final clause unfinished.")
     if stage == "translation":
         task += (" Preserve the counted noun and the attachment of each amount or qualifier: "
                  "criminal organizations dismantled are not cases, and a refinery contribution "
