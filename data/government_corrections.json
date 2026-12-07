@@ -9875,5 +9875,131 @@
     "review_note": "Read complete4092-character English and matched19Oct native official bilingual news archive plus publisher-proven French counterpart. Source hash exactly matches saved. Restore full literal English; correct Dominican Republic OTHER to DOM, preserve the proposed aviation-security instrument as a concrete protective commitment without claiming signature, and target positive sentiment at cooperation rather than crime. Remove sovereignty_borders: support for Haitian-led security/governance solutions is not a territorial or border claim. Confirm the AI reference is only a priority-sector list, so replace the unreviewed copy-only exclusion with a source-reviewed incidental exclusion, never an AI label. Preserve both genuinely attributed minister quotes/names, date and stable ID.",
     "topic_contract_version": "government-topics-2",
     "source_evidence_fingerprint_after": "7ea9821086da8a16836b85aa39b3c55e6c9e978dd9ac9d9bfbde38cffb2f1017"
+  },
+  {
+    "id": "1987e6a5464a14872e7d",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-07T06:18:37.823907+00:00",
+    "source_url": "https://english.www.gov.cn/news/202610/17/content_WS6ad2e76bc6d00ca5f9a0dbe0.html",
+    "reviewed_source_sha256": "15069e150c79169e27b2eca83c3936d0524bbf7aade559704e12071f8a8fa0a1",
+    "source_text_sha256": "15069e150c79169e27b2eca83c3936d0524bbf7aade559704e12071f8a8fa0a1",
+    "source_evidence_fingerprint": "b558f8b12c345f5ccdee20df3b29b7fc93e6cdff7b9793aefe915047e042b392",
+    "source_text_chars": 5030,
+    "translated_text_chars": 5030,
+    "translation_complete": true,
+    "source_language": "en",
+    "translation_evidence": {
+      "source_text_sha256": "15069e150c79169e27b2eca83c3936d0524bbf7aade559704e12071f8a8fa0a1",
+      "english_translation": "Chinese Foreign Minister Wang Yi, also a member of the Political Bureau of the Communist Party of China Central Committee, meets with Israeli President Isaac Herzog on the sidelines of the Seventh Summit of the Conference on Interaction and Confidence Building Measures in Asia (CICA) in Baku, Azerbaijan, Oct. 15, 2026. [Photo/Xinhua] BAKU, Oct. 16 -- Chinese Foreign Minister Wang Yi met with Israeli President Isaac Herzog at the latter's request on the sidelines of the Seventh Summit of the Conference on Interaction and Confidence Building Measures in Asia here on Thursday. Herzog said the Jewish and Chinese peoples have a long history of exchanges. The two peoples helped each other during the World Anti-Fascist War, forging a friendship that has become a memorable chapter in history. Israel firmly adheres to the one-China policy and is committed to advancing friendly relations with China, he said. Israel is willing to take the 35th anniversary of the establishment of diplomatic relations between the two countries next year as an opportunity to expand exchanges and cooperation in areas such as science and technology, investment and people-to-people exchanges. Herzog briefed Wang on Israel's views and position on the situation in the Middle East, saying that Israel seeks peace, not war, but faces threats and challenges to its national security that require a strong response. China has always been an important constructive force in promoting peace in the world and the region, Herzog said. Israel attaches importance to the relevant initiatives and proposals put forward by China, appreciates China's efforts to promote regional peace and stability, and stands ready to maintain communication with China, he added. Wang, also a member of the Political Bureau of the Communist Party of China Central Committee, said that during World War II, both the Chinese and Israeli peoples suffered greatly from the ravages of war and extended a helping hand to each other in times of hardship, giving rise to many moving stories. Since the establishment of diplomatic relations more than 30 years ago, bilateral relations have developed steadily and practical cooperation has yielded positive results, Wang said, adding that the key lies in upholding mutual respect, treating each other as equals and pursuing mutually beneficial cooperation. Next year will mark the 35th anniversary of the establishment of diplomatic relations between China and Israel and the 10th anniversary of the establishment of their innovative comprehensive partnership. China stands ready to work with Israel to take the anniversaries as an opportunity to review experience, advance cooperation and consolidate the foundation of public support for bilateral relations, Wang said. Wang said promoting peace and reconciliation in the region is the cornerstone of China's Middle East policy. China has consistently maintained that the Palestinian question is the greatest historical injustice of this century and that the two-state solution is the right way to resolve the question. The situation in the region remains tense, while peace and tranquility are still on a long way to go, Wang said, the current top priority is to open full access to the Gaza Strip. The 2 million civilians there must not be left struggling on the brink of survival, nor should the humanitarian catastrophe be allowed to continue spreading; Israel should halt and reverse the forced establishment of settlements in the West Bank, he added. Wang stressed that since the beginning of this year, President Xi Jinping has put forward a series of initiatives and proposals to promote peace and security in the Middle East, which are public goods that China has provided to the Middle East and the world. China stands ready to work with the international community to uphold and practice the vision of common, comprehensive, cooperative and sustainable security, encourage all parties to return to the track of dialogue and consultation as soon as possible, and seek political solutions to conflicts, Wang said. Wang said Herzog's father, former Israeli President Chaim Herzog, promoted the establishment of diplomatic ties between China and Israel during his presidency and was the first Israeli president to visit China. The elder Herzog wrote in his memoir that compromises and negotiations do not always result in losing something, but often bring about important gains and long-term trust. These words remain relevant and instructive under the current circumstances, Wang said. The Palestinian question is the root cause of the Middle East issue, Wang noted, adding that both the Jewish and Palestinian peoples have the right to live in peace and establish independent states. China believes that as long as all parties remain committed to and maintain their resolve to pursue peace, seek a path to peace by moving toward each other, and stay on the right course of the two-state solution, the peace that people have long yearned for will eventually come, Wang said.",
+      "translation_sha256": "15069e150c79169e27b2eca83c3936d0524bbf7aade559704e12071f8a8fa0a1"
+    },
+    "evidence_status": "reported",
+    "roles": [
+      {
+        "entity": "Israel",
+        "entity_code": "ISR",
+        "role": "under_pressure",
+        "evidence_quote": "faces threats and challenges to its national security that require a strong response",
+        "rationale": "Herzog portrays Israel as facing national-security threats. This records his attributed claim, not an independent judgment about the conflict."
+      },
+      {
+        "entity": "Civilians in Gaza",
+        "entity_code": "OTHER",
+        "role": "under_pressure",
+        "evidence_quote": "The 2 million civilians there must not be left struggling on the brink of survival",
+        "rationale": "Wang says two million civilians in Gaza must not be left on the brink of survival. The source supports pressure on these civilians, not an inferred migration or displacement claim."
+      }
+    ],
+    "viewpoints": [
+      {
+        "speaker": "Isaac Herzog",
+        "summary": "Israel seeks peace but faces national-security threats requiring a strong response, and wants to deepen cooperation with China.",
+        "target": "Israel’s security situation and China-Israel relations",
+        "speaker_sentiment": "mixed",
+        "evidence_quote": "Israel seeks peace, not war, but faces threats and challenges to its national security that require a strong response."
+      },
+      {
+        "speaker": "Wang Yi",
+        "summary": "Wang calls for access to Gaza, halting and reversing West Bank settlements, dialogue and a two-state solution.",
+        "target": "The humanitarian crisis in Gaza and Israeli settlements in the West Bank",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "Israel should halt and reverse the forced establishment of settlements in the West Bank"
+      }
+    ],
+    "viewpoint_structure": "multiple_viewpoints",
+    "topics": [
+      "armed_conflict",
+      "sovereignty_borders",
+      "diplomacy_alliances"
+    ],
+    "evidence_quote": "The 2 million civilians there must not be left struggling on the brink of survival, nor should the humanitarian catastrophe be allowed to continue spreading; Israel should halt and reverse the forced establishment of settlements in the West Bank, he added.",
+    "english_summary": "Meeting in Baku, Wang Yi called for access to Gaza and reversal of West Bank settlements. Isaac Herzog said Israel faces security threats and affirmed its one-China policy. Both discussed cooperation; Wang backed dialogue and a two-state solution.",
+    "ticker_message": "Wang Yi urges Gaza access and reversal of West Bank settlements after meeting Israel’s president.",
+    "short_rationale": "The source reports security threats, humanitarian peril, disputed West Bank settlements and two-state diplomacy. It does not report movement or displacement, so the migration topic is unsupported. Attribute the security claims to Herzog and the humanitarian and settlement positions to Wang.",
+    "review_note": "Read all5030characters of original publisher English and matched the exact17October2026official News archive entry. The source reports a15OctoberBaku meeting in its caption and an16Octdateline; preserve native17Octweb publication. Restore full literal English instead of the unavailable4949-character historical provider version. Correct IsraelOTHERtoISR without changing the source-attributed under_pressure role; retain Gaza civilians asOTHERrather than infer a state code. Remove unsupported migration_displacement: a humanitarian crisis and Gaza location alone do not assert movement/displacement. Negative sentiment targets the crisis and settlements, not the endorsed regional peace goal. No substantiveAI/GenAI/AGI/ASIreference appears in the complete source. Current literal-source-ID and exact-country guards already reject these legacyhybrid4 failures; no prompt/policy reset or model replay.",
+    "reviewed_ai_announcement": {
+      "substantive": false,
+      "evidence_quote": "",
+      "headline": "",
+      "summary": ""
+    },
+    "topic_contract_version": "government-topics-2",
+    "source_evidence_fingerprint_after": "25cfff341578a48857cec924cde6ea2360b7cb205e369f0f7836d72cc426b06d"
+  },
+  {
+    "id": "3a09d781fdd176eb0da9",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-07T06:18:37.825011+00:00",
+    "source_url": "https://kryeministri.rks-gov.net/news/kryeministri-kurti-mori-pjese-ne-mbledhjen-e-pare-te-bordit-te-korporates-se-ruajtjes-se-energjise/",
+    "reviewed_source_sha256": "3b40c0ff332201a38d84f48b0705c77b817bc5678982810d5b83c634f50c3668",
+    "source_text_sha256": "3b40c0ff332201a38d84f48b0705c77b817bc5678982810d5b83c634f50c3668",
+    "source_evidence_fingerprint": "55b2617ccb83f9f761d0085026806053457c31545bd8f951d2e52c1c64c86b3b",
+    "source_text_chars": 4438,
+    "translated_text_chars": 4551,
+    "translation_complete": true,
+    "source_language": "sq",
+    "translation_evidence": {
+      "source_text_sha256": "3b40c0ff332201a38d84f48b0705c77b817bc5678982810d5b83c634f50c3668",
+      "english_translation": "Prishtina, 14 October 2026 The Prime Minister of the Republic of Kosovo, Albin Kurti, attended the first meeting of the Board of the Energy Storage Corporation (ESC). In his remarks to those present, the Prime Minister said that, alongside KEK and Ibër-Lepenc, which generate electricity, and KOSTT, which transmits it, Kosovo now also has the Energy Storage Corporation (ESC), which will store energy for the hours when it is needed most. Noting that ESC is wholly owned by the Republic of Kosovo, the Prime Minister emphasised that it is a shared asset belonging to all our citizens, which must be protected through sound management. “The Compact Program has a total value of $236.7 million, of which $202 million is a grant from the United States of America through the Millennium Challenge Corporation, while $34.7 million is a contribution from the Government of the Republic. It is a joint investment in energy security and Kosovo’s long-term development,” Prime Minister Kurti said. At the end of his remarks, the Prime Minister thanked Minister Rizvanolli and the team at the Ministry of Economy, as well as the MCC and MCA-Kosovo, for their joint efforts. “We express our gratitude to the Government and people of the United States for their continued support for the development of the Republic of Kosovo,” Prime Minister Kurti said. Full speech by Prime Minister Kurti: Honourable Minister of Economy, Ms Artane Rizvanolli, Honourable MCC Country Director in Kosovo, Mr Rinor Gjonbalaj, Honourable Chair, Mr Bujar Haxha, Distinguished members of the Board, Honourable MCA-Kosovo CEO, Ms Florina Duli-Sefaj, Distinguished representatives of the MCC, Distinguished guests, Ladies and gentlemen, We have KEK and Ibër-Lepenc, which generate electricity. We have KOSTT, which transmits it. Now we also have the Energy Storage Corporation, ESC, which will store energy for the hours when it is needed most. With this new publicly owned enterprise, we are adding a capability that our energy system has lacked. From the very beginning, when developing the Compact Program with our American partners, we worked to ensure that the investment in batteries would be accompanied by the establishment of an enterprise to own and manage them. Following the signing of the agreement with the Millennium Challenge Corporation (MCC), we also established ESC. Today, with the first meeting of the Board, we are continuing our work to prepare the enterprise for operation. ESC is wholly owned by the Republic of Kosovo. It is therefore a shared asset belonging to all our citizens. We protect public assets by managing them well and increasing their value. Our public enterprises must succeed, create economic value and put that value at the service of citizens’ well-being. This is the approach we are taking with ESC as well. The Compact Program has a total value of $236.7 million, of which $202 million is a grant from the United States of America through the Millennium Challenge Corporation, while $34.7 million is a contribution from the Government of the Republic. It is a joint investment in energy security and Kosovo’s long-term development. ESC will own and operate the batteries in Istog, with a power capacity of 125 megawatts and an energy storage capacity of 250 megawatt-hours. Together with KOSTT’s 90-megawatt-hour system in Ferizaj, our country will have an additional 340 megawatt-hours of publicly owned energy storage capacity. In practice, this means storing energy when we have a surplus and feeding it back into the grid when demand increases. In this way, we reduce the need for imports during peak hours and help balance the system. Distinguished members of the Board, Your experience in the energy sector, finance, law and administration, both at home and abroad, is invaluable. We expect you to build this enterprise on merit-based recruitment, professional decision-making and institutional accountability. New technology must be matched by good governance. We owe the citizens, to whom this enterprise belongs, accountability for every decision. I thank Minister Rizvanolli and the team at the Ministry of Economy, as well as the MCC and MCA-Kosovo, for our joint efforts. We express our gratitude to the Government and people of the United States for their continued support for the development of the Republic of Kosovo. I wish you every success in your work and hope that the enterprise will provide the highest-quality service to all citizens of Kosovo, without distinction. Thank you for the invitation and your attention!",
+      "translation_sha256": "32ee4189ff1699aa9c21b25324f7ab0135b4da68fe24f83b9a9f679771529626",
+      "publisher_translation_url": "https://kryeministri.rks-gov.net/en/news/kryeministri-kurti-mori-pjese-ne-mbledhjen-e-pare-te-bordit-te-korporates-se-ruajtjes-se-energjise/"
+    },
+    "evidence_status": "reported",
+    "roles": [
+      {
+        "entity": "Kosovo",
+        "entity_code": "XKX",
+        "role": "readiness",
+        "evidence_quote": "Today, with the first meeting of the Board, we are continuing our work to prepare the enterprise for operation.",
+        "rationale": "The first board meeting and established public enterprise are concrete preparations for an energy-storage capability; the batteries are not presented as already operating."
+      }
+    ],
+    "viewpoints": [
+      {
+        "speaker": "Prime Minister Albin Kurti",
+        "summary": "Kurti supports public ownership, professional governance and planned batteries to store surplus electricity, reduce peak-hour imports and balance the grid.",
+        "target": "Preparation and governance of Kosovo’s publicly owned energy-storage system",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "In practice, this means storing energy when we have a surplus and feeding it back into the grid when demand increases. In this way, we reduce the need for imports during peak hours and help balance the system."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "topics": [
+      "energy",
+      "critical_infrastructure"
+    ],
+    "evidence_quote": "ESC will own and operate the batteries in Istog, with a power capacity of 125 megawatts and an energy storage capacity of 250 megawatt-hours.",
+    "english_summary": "Kosovo’s Energy Storage Corporation held its first board meeting as preparations for battery operations continue. The publicly owned company is part of the $236.7 million Compact programme and is to run 125 MW/250 MWh of batteries to reduce peak-hour electricity imports.",
+    "ticker_message": "Kosovo’s energy-storage corporation begins board work ahead of planned battery operations.",
+    "short_rationale": "The source describes planned storage for electricity availability, peak demand and grid balancing. This supports energy and critical infrastructure. A funding amount and ordinary long-term development do not establish a separate financial-system or macroeconomic vulnerability. The first board meeting is preparation for operation, not completed battery deployment.",
+    "review_note": "Read complete4438-character Albanian source and exact14October2026official dated news archive entry, then every paragraph of its linked4551-character publisher English version, with en-USlanguage and matching canonical/title/date. Retain source/date/issuer identity and actual125MW/250MWhESCplus90MWhKOSTTplans; do not assign all236.7millionCompact funding exclusively to ESCor claim batteries operational. Replace ellipses and nonliteral historical KRE/English quotations with the publisher’s continuousESCwording. Correct rolecodeXKto actor-catalogXKX, while preserving collection-countryXK. Remove economic_financial_security inferred merely from funding; the explicit security dependence is electricity availability and imports. Full historical4211-character provider English is unavailable, so no old-provider root cause or complete historical translation identity is claimed. NoAIannouncement; existing exact-country/literal-source guards and topic guidance remain unchanged.",
+    "reviewed_ai_announcement": {
+      "substantive": false,
+      "evidence_quote": "",
+      "headline": "",
+      "summary": ""
+    },
+    "topic_contract_version": "government-topics-2",
+    "source_evidence_fingerprint_after": "3feb121ed359f6b5170959b035b5556fd3d12dba30c8b56af992d3821af66a91"
   }
 ]
