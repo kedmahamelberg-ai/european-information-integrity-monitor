@@ -3541,6 +3541,21 @@ def ai_announcement_unattempted(item):
              and decision.get("reason")=="classification_incomplete")))
 
 
+def reopen_unscreened_ai_evidence(item):
+    """Migrate the old field-only screen once; retain completed source decisions."""
+    decision=item.get("ai_announcement") or {}
+    if (item.get("ai_announcement_review_version")==1
+            and decision.get("status")=="excluded"
+            and decision.get("reason")=="no_ai_in_saved_monitor_record"
+            and ai_reference(item.get("evidence_quote"))
+            and not ai_reference(" ".join(str(item.get(key) or "") for key in
+                ("title", "english_summary", "ticker_message", "short_rationale")))):
+        item.pop("ai_announcement",None)
+        item.pop("ai_announcement_review_version",None)
+        return True
+    return False
+
+
 def ai_model_review_held(item):
     """Keep failed/interrupted requests held; a new clock is not new evidence."""
     attempt=item.get("ai_announcement_attempt") or {}
@@ -4694,13 +4709,7 @@ def main():
     # old exclusions whose quote contains an AI signal absent from the fields
     # that were screened, then verify the exact official source.
     for item in existing.values():
-        if (item.get("ai_announcement_review_version") == 1
-                and (item.get("ai_announcement") or {}).get("status") == "excluded"
-                and ai_reference(item.get("evidence_quote"))
-                and not ai_reference(" ".join(str(item.get(key) or "") for key in
-                    ("title", "english_summary", "ticker_message", "short_rationale")))):
-            item.pop("ai_announcement",None)
-            item.pop("ai_announcement_review_version",None)
+        reopen_unscreened_ai_evidence(item)
     # Review the entire retained archive, beginning with recent releases. Each
     # saved decision is durable; failed source reads remain UNVERIFIED for retry.
     # This separate label cannot change the Monitor's security-topic analysis.
