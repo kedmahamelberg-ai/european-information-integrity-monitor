@@ -3,6 +3,7 @@ import ast
 from pathlib import Path
 import ssl
 import subprocess
+import sys
 import unittest
 from unittest.mock import patch
 import urllib.error
@@ -11,10 +12,13 @@ import urllib.request
 
 
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'scripts'))
+from government_tls import official_tls_context
 tree=ast.parse((ROOT/"scripts/collect_government_news.py").read_text())
 names={"transport_url","_fetch_once","fetch_ipv4","fetch_archive_with_route_fallback"}
 nodes=[node for node in tree.body if isinstance(node,ast.FunctionDef) and node.name in names]
-scope={"urllib":urllib,"ssl":ssl,"subprocess":subprocess,"UA":"test-agent"}
+scope={"urllib":urllib,"ssl":ssl,"subprocess":subprocess,"UA":"test-agent",
+       "official_tls_context":official_tls_context}
 exec(compile(ast.Module(body=nodes,type_ignores=[]),"<government-transport>","exec"),scope)
 
 

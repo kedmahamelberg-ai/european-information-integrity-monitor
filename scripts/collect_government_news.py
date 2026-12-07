@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT / "src"))
 from eiim.storage import Store
 from government_reviews import apply_confirmed_corrections
+from government_tls import official_tls_context
 from government_copy_contract import (COPY_FACT_GUIDANCE, copy_fact_issues,
                                       invented_translation_notice, unsupported_copy_artifacts)
 from government_freshness import (stamp_collection_cutoffs, fresh_pending, preserve_model_holds,
@@ -490,8 +491,10 @@ def fetch_archive_with_route_fallback(url, *, timeout=20, limit=2_000_000):
 def _fetch_once(url, limit=2_000_000, timeout=8, user_agent=UA):
     request_url=transport_url(url)
     req=urllib.request.Request(request_url, headers={"User-Agent":user_agent,"Accept":"text/html,application/rss+xml,application/atom+xml,application/xml,*/*"})
+    context = official_tls_context(request_url)
+    connection = {"context": context} if context is not None else {}
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
+        with urllib.request.urlopen(req, timeout=timeout, **connection) as r:
             if r.status >= 400: raise RuntimeError(f"HTTP {r.status}")
             headers = getattr(r, 'headers', {})
             content_range = headers.get('Content-Range', '')
