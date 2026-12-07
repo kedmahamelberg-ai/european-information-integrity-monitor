@@ -91,3 +91,17 @@ class GovernmentScheduleTests(unittest.TestCase):
         self.assertIn("CA", codes)
         self.assertIn("CN", codes)
         self.assertFalse(codes & {"AL","CY","FI","FR","IE","LV","LT","NO","RO","RU","UA"})
+
+    def test_source_correction_push_saves_a_classify_only_checkpoint_without_archive_collection(self):
+        root = Path(__file__).resolve().parents[1]
+        workflow = (root / '.github/workflows/government-news.yml').read_text()
+        push = workflow.split('  push:\n', 1)[1].split('  workflow_dispatch:', 1)[0]
+        self.assertIn("- 'data/government_corrections.json'", push)
+        self.assertIn('branches: [main]', push)
+        self.assertIn("CLASSIFY_ONLY: ${{ inputs.classify_only || github.event_name == 'push' }}", workflow)
+        self.assertIn('if [ "$CLASSIFY_ONLY" = "true" ]; then args+=(--classify-only); fi', workflow)
+        self.assertIn('name: Save collection checkpoint', workflow)
+        self.assertIn('group: government-collection-and-deployment', workflow)
+        self.assertIn('cancel-in-progress: false', workflow)
+        plan = schedule.schedule_plan(dt.datetime.fromisoformat('2026-12-07T06:35:00+00:00'), 'push')
+        self.assertEqual(plan, {'enabled': 'true', 'until': '', 'wait_seconds': 0})
