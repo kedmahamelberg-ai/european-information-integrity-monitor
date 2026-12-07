@@ -3,11 +3,6 @@ on:
   push:
     branches: [main]
     paths: ["config/government_source_evidence_request.json"]
-  pull_request:
-    paths:
-      - scripts/government_tls.py
-      - config/certificates/certum-dv-tls-g2-r39.pem
-      - config/government_source_evidence_request.json
   # The private Supabase clock performs an hourly GitHub preflight and dispatch.
   # See ops/government-source-audit-clock.md; completion triggers remain a backup.
   workflow_run:
@@ -22,7 +17,7 @@ on:
         default: "15"
         type: string
       source_ids:
-        description: Optional 1-3 supported saved official IDs for source-only evidence capture, with zero model calls
+        description: Optional 1-3 saved Malta DOI IDs for source-only evidence capture, with zero model calls
         required: false
         default: ""
         type: string
@@ -103,7 +98,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
   source_capture:
-    if: github.event_name == 'pull_request' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.source_ids != '')
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.source_ids != '')
     concurrency:
       group: pages
       cancel-in-progress: false
@@ -119,11 +114,10 @@ jobs:
         with:
           python-version: "3.12"
       - name: Plan exact source-only reads
-        id: source_plan
         run: python scripts/government_source_evidence.py --ids "$SOURCE_CAPTURE_IDS" --request-file config/government_source_evidence_request.json --plan
       - name: Connect the already approved Malta archive route
         id: malta_warp
-        if: steps.source_plan.outputs.needs_malta == 'true' && vars.MALTA_WARP_TERMS_APPROVED == 'true'
+        if: vars.MALTA_WARP_TERMS_APPROVED == 'true'
         continue-on-error: true
         env:
           MALTA_WARP_TERMS_APPROVED: ${{ vars.MALTA_WARP_TERMS_APPROVED }}

@@ -23,10 +23,15 @@ intermediate is necessary, the completed chain validates, a wrong hostname
 and expired leaf fail, and the intermediate alone is insufficient as a root.
 The fixture time does not change production expiry validation.
 
-Local verified HTTP access then returned403. This proves the TLS-chain stage
-can be repaired, not that the source is globally available or collection is
-current. The bounded source-only job reads three exact saved originals on
-the existing GitHub runner before any alias, data or catch-up decision.
-It has no model key/calls, writes no saved records, and requests no WARP route
-for Moldova. Review the retained complete bodies and runtime result; do not
-call a failed source probe a recovery or merge merely to retry a model job.
+Local verified HTTP access then returned403. A read-only probe on the existing
+GitHub runner independently returned403 for three exact saved official URLs,
+with zero model calls. This proves the TLS stage is repaired, not that the
+source is accessible or collection is current. The native bodies and possible
+index.php alias remain unverified; no record, alias or collection cutoff is
+changed. The experimental probe does not become a recurring workflow.
+
+HTTP403 remains a genuine source-access failure, with independent verification
+required. The regression explicitly checks that it is not retried through an
+insecure path or treated as a successful read. Keep collection held until an
+approved official route returns the complete original. Do not equate TLS
+validation with source availability or retry a model from a certificate-only result.

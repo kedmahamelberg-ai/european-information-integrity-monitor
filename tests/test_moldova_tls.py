@@ -1,8 +1,6 @@
 """Verify the omitted intermediate, full chain and exact official-host scope."""
 import datetime as dt
 import hashlib
-import json
-import os
 from pathlib import Path
 import shutil
 import ssl
@@ -10,13 +8,13 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import urllib.error
 from unittest.mock import MagicMock, patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import government_tls as tls
 import collect_government_news as collector
-import government_source_evidence as evidence
 
 
 def verification_tool():
@@ -90,21 +88,13 @@ class MoldovaTLSTests(unittest.TestCase):
         # Loading an intermediate alone is not permission to stop the chain there.
         self.assertNotEqual(verify(ca=tls.INTERMEDIATE).returncode,0)
 
-    def test_moldova_source_only_request_stays_bounded_and_never_uses_malta_route(self):
-        item={'id':'10173249fd379c405ff4','country_code':'MD',
-              'url':'https://gov.md/ro/comunicate-de-presa/exact-release','title':'Exact official title'}
-        self.assertEqual(evidence.build_plan({'items':[item]},item['id'])['items'],[item])
-        for url in ['https://gov.md.example.test/ro/comunicate-de-presa/exact-release',
-                    'https://gov.md/ro/comunicate-de-presa/exact-release?redirect=private']:
-            with self.assertRaises(ValueError):evidence.build_plan({'items':[{**item,'url':url}]},item['id'])
-        workflow=(ROOT/'.github/workflows/government-source-audit.yml').read_text()
-        capture=workflow.split('  source_capture:\n')[1]
-        self.assertIn("steps.source_plan.outputs.needs_malta == 'true'",capture)
-        self.assertNotIn('OPENAI_API_KEY',capture)
-        self.assertIn('group: pages',capture)
-        with tempfile.TemporaryDirectory() as tmp:
-            output=Path(tmp)/'output'
-            with patch.dict(os.environ,GITHUB_OUTPUT=str(output)):
-                self.assertEqual(evidence.main(['--ids',item['id'],'--plan',
-                    '--plan-file',str(Path(tmp)/'plan.json')],snapshot_loader=lambda:{'items':[item]}),0)
-            self.assertEqual(output.read_text(),'needs_malta=false\n')
+    def test_http_access_block_remains_a_failure_after_verified_tls(self):
+        url='https://gov.md/ro/categorii-noutati/comunicate-de-presa'
+        error=urllib.error.HTTPError(url,403,'Forbidden',{},None)
+        with patch.object(collector.urllib.request,'urlopen',side_effect=error),patch.object(collector.subprocess,'run') as curl:
+            with self.assertRaises(urllib.error.HTTPError) as caught:collector._fetch_once(url)
+        diagnostic=collector.source_failure_diagnostic(caught.exception)
+        self.assertEqual(diagnostic['error_category'],'possible_access_restriction')
+        self.assertEqual(diagnostic['http_status'],403)
+        self.assertTrue(diagnostic['needs_independent_check'])
+        curl.assert_not_called()
