@@ -136,6 +136,7 @@ jobs:
               'tests/test_austria_collector.py',
               'tests/test_government_reviews.py',
               'scripts/audit_government_sources.py',
+              'scripts/publish_government_audit_findings.py',
               'scripts/government_source_evidence.py',
               'scripts/government_tls.py',
               'config/certificates/certum-dv-tls-g2-r39.pem',

@@ -14,7 +14,7 @@ import urllib.error
 from collect_government_news import (ClassText, HYBRID, article_text, ask_openai,
                                      canada_release_date, fetch, literal_publisher_english,
                                      role_rationale_conflicts, source_contains_quotes, ai_reference,
-                                     AI_ANNOUNCEMENT_TERMS)
+                                     AI_ANNOUNCEMENT_TERMS, grant_invitation_overstatement)
 from government_reviews import source_evidence_fingerprint
 from government_source_evidence import retain_source_evidence
 from government_copy_contract import COPY_FACT_GUIDANCE, copy_fact_issues
@@ -430,7 +430,7 @@ def audit_one(item):
 
 
 def audit_fingerprint(item):
-    """Recheck a record when its source or any published field changes."""
+    """Fingerprint the pinned model-field contract; AI copy checks are separate."""
     evidence = {"source": source_evidence_fingerprint(item),
                 "audit_ruleset_version": AUDIT_RULESET_VERSION,
                 "topic_policy": {"contract": TOPIC_CONTRACT_VERSION, "review": TOPIC_REVIEW_VERSION,
@@ -537,6 +537,46 @@ def audit_progress(items, checked, findings, attempted=None):
             "held_model_evaluations": len(held), "held_model_ids": sorted(held)}
 
 
+def ai_copy_integrity(items):
+    """Check every included AI headline independently of model-audit selection."""
+    checked, findings = 0, {}
+    for item in items:
+        decision = item.get("ai_announcement")
+        if not isinstance(decision, dict) or decision.get("status") != "included":
+            continue
+        headline, summary = decision.get("headline"), decision.get("summary")
+        if not isinstance(headline, str) or not isinstance(summary, str):
+            continue
+        checked += 1
+        if grant_invitation_overstatement(summary, headline):
+            fingerprint = hashlib.sha256(json.dumps(
+                {"url": item.get("url"), "ai_announcement": decision},
+                ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+            findings[item["id"]] = {
+                "country_code": item.get("country_code"), "source_url": item.get("url"),
+                "status": "candidate_requires_source_review", "input_fingerprint": fingerprint,
+                "issues": [{"field": "ai_announcement.headline", "kind": "editorial",
+                    "evidence": summary,
+                    "explanation": "The published AI summary describes an approved invitation to "
+                    "enter grant agreements, while the headline states grant approval or award. "
+                    "This deterministic cross-field candidate needs complete original-source "
+                    "review; it is not a new AI qualification or a full-source audit pass."}]}
+    return {"scope": "AI grant-stage headline/summary consistency; no source or qualification approval",
+            "checked_announcements": checked, "findings": findings,
+            "source_review_complete": False, "model_requests": 0}
+
+
+def combine_audit_findings(source_findings, copy_findings):
+    """Report copy candidates without changing provider/source failure holds."""
+    combined = copy.deepcopy(source_findings)
+    for ident, finding in copy_findings.items():
+        if ident in combined:
+            combined[ident]["issues"].extend(copy.deepcopy(finding["issues"]))
+        else:
+            combined[ident] = copy.deepcopy(finding)
+    return combined
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=15)
@@ -571,6 +611,11 @@ def main():
         print(json.dumps({"planned_ids": [item["id"] for item in batch],
                           "needs_malta": needs_malta}))
         return
+    previous_copy_findings = (state.get("ai_copy_integrity") or {}).get("findings", {})
+    integrity = ai_copy_integrity(snapshot["items"])
+    new_copy_ids = sorted(ident for ident, finding in integrity["findings"].items()
+        if previous_copy_findings.get(ident, {}).get("input_fingerprint") != finding["input_fingerprint"])
+    state["ai_copy_integrity"] = integrity
     seen_ids.update(item["id"] for item in snapshot["items"])
     def save_progress():
         state["checked"], state["findings"], state["attempted"] = checked, findings, attempted
@@ -639,9 +684,13 @@ def main():
         "snapshot_as_of": snapshot.get("as_of"), "checked_total": len(checked),
         **audit_progress(snapshot["items"], checked, findings, attempted),
         "newly_attempted_ids": processed,
-        "open_candidate_findings": findings}, ensure_ascii=False, indent=2) + "\n")
+        "ai_copy_integrity": integrity, "newly_ai_copy_flagged_ids": new_copy_ids,
+        "open_candidate_findings": combine_audit_findings(findings, integrity["findings"])},
+        ensure_ascii=False, indent=2) + "\n")
     print(json.dumps({"attempted": len(processed), "checked_total": len(checked),
-                      "open_candidates": len(findings)}))
+                      "open_candidates": len(findings),
+                      "ai_copy_announcements_checked": integrity["checked_announcements"],
+                      "ai_copy_candidates": len(integrity["findings"])}))
 
 
 if __name__ == "__main__":

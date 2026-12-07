@@ -30,6 +30,7 @@ class GovernmentPublicationSourceTests(unittest.TestCase):
             (['data/government_corrections.json','tests/new-source-fixture.json','tests/test_new.py'],True),
             (['scripts/government_reviews.py','scripts/collect_government_news.py','tests/test_new.py'],True),
             (['scripts/government_source_evidence.py','config/government_source_evidence_request.json','tests/test_new.py'],True),
+            (['scripts/audit_government_sources.py','scripts/publish_government_audit_findings.py','tests/test_new.py'],True),
             (['tests/test_new.py'],True),
             (['apps/dashboard/new-production.js','tests/test_new.py'],False),
             (['data/government_corrections.json','scripts/unknown-production.py'],False),
