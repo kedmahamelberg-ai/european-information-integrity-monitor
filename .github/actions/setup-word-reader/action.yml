@@ -1,0 +1,13 @@
+name: Install free official Word reader
+description: Supply the bounded legacy Word reader used by government collection and source audits
+runs:
+  using: composite
+  steps:
+    - name: Install distribution Word reader
+      shell: bash
+      run: |
+        if ! command -v antiword >/dev/null 2>&1; then
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends antiword
+        fi
+        antiword -h >/dev/null 2>&1 || test "$?" -eq 1

@@ -45,6 +45,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: ./.github/actions/setup-word-reader
       - name: Install edition graphics dependency
         run: python -m pip install '.[publish]'
       - name: Restore permanent Field Wire editions
@@ -71,6 +72,12 @@ jobs:
           import os, subprocess
           allowed = {
               '.github/workflows/site.yml',
+              '.github/actions/setup-word-reader/action.yml',
+              '.github/workflows/workflow-validation.yml',
+              'scripts/government_word_sources.py',
+              'tests/test_government_word_sources.py',
+              'tests/fixtures/china-australia-2026-11-20.doc.zlib.base64',
+              'tests/fixtures/china-australia-2026-11-20.txt',
               'data/government_corrections.json',
               'data/government-prompt-source-repairs-2026-12-05.json',
               'data/government-funding-period-review-2026-12-05.json',

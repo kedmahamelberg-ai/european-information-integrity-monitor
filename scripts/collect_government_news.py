@@ -2983,6 +2983,9 @@ def china_attachment_text(document, title):
         start = decoded.index("Keynote Speech by H.E. Li Qiang")
         end = decoded.index("Thank you.", start) + len("Thank you.")
         return " ".join(decoded[start:end].split())
+    if document.startswith(bytes.fromhex("d0cf11e0a1b11ae1")):
+        from government_word_sources import extract_legacy_word
+        return extract_legacy_word(document, title)
     try:
         return extract_china_docx_attachment(document, title)
     except (zipfile.BadZipFile, KeyError, ET.ParseError) as error:

@@ -7,6 +7,8 @@ on:
     paths:
       - '.github/workflows/government-news.yml'
       - 'scripts/collect_government_news.py'
+      - 'scripts/government_word_sources.py'
+      - '.github/actions/setup-word-reader/action.yml'
       - 'data/government_corrections.json'
       - 'data/government_summary_overrides.json'
       - 'scripts/government_topic_contract.py'
@@ -107,6 +109,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: ./.github/actions/setup-word-reader
       - name: Validate classifier and Supabase configuration
         if: inputs.discovery_only != true
         run: |
