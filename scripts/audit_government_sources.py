@@ -13,7 +13,7 @@ import urllib.error
 
 from collect_government_news import (ClassText, HYBRID, article_text, ask_openai,
                                      canada_release_date, fetch, literal_publisher_english,
-                                     role_rationale_conflicts, source_contains_quotes)
+                                     role_rationale_conflicts, source_contains_quotes, ai_reference)
 from government_reviews import source_evidence_fingerprint
 from government_copy_contract import COPY_FACT_GUIDANCE, copy_fact_issues
 from government_topic_contract import (TOPIC_GUIDANCE, TOPIC_CONTRACT_VERSION,
@@ -31,7 +31,7 @@ MODEL_FIELDS = ("title", "published_at", "published_date", "publication_precisio
                 "viewpoints", "viewpoint_structure", "short_rationale", "evidence_quote")
 BENCHMARKS = {"CA", "CN", "US"}
 AUDIT_RULESET_VERSION = 4
-PUBLISHED_FIELDS = {"title", "published_at", "published_date", "country",
+PUBLISHED_FIELDS = {"ai_announcement", "title", "published_at", "published_date", "country",
                     "english_summary", "ticker_message", "relevance", "topics", "roles",
                     "source_text_chars", "viewpoints", "viewpoint_structure",
                     "short_rationale", "evidence_quote"}
@@ -317,6 +317,15 @@ def audit_one(item):
             issues.append({"field": "published_at", "kind": "date",
                 "evidence": "Official Canada.ca article date: " + article_day,
                 "explanation": "Saved date is " + saved_day})
+    # A legacy copy-only exclusion is not a full-source AI review. This is a
+    # candidate for source review, never a keyword-driven inclusion or a change
+    # to the separate security taxonomy. Reuse this already fetched source.
+    if ((item.get("ai_announcement") or {}) ==
+            {"status": "excluded", "reason": "no_ai_in_saved_monitor_record"}
+            and ai_reference(source)):
+        issues.append({"field": "ai_announcement", "kind": "source_screen_coverage",
+            "evidence": "Complete official source contains an AI reference omitted by the legacy saved-copy screen.",
+            "explanation": "Verify whether AI is substantive or incidental against the complete original. A copy-only exclusion cannot establish that the full source lacks an eligible AI announcement; do not infer an AI security topic or include it from keywords alone."})
     saved_chars = item.get("source_text_chars")
     if isinstance(saved_chars, int) and saved_chars > 0 and (
             len(source) < saved_chars * .55 or len(source) > saved_chars * 3):
