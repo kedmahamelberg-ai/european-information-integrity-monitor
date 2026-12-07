@@ -16,6 +16,7 @@ from collect_government_news import (ClassText, HYBRID, article_text, ask_openai
                                      role_rationale_conflicts, source_contains_quotes, ai_reference,
                                      AI_ANNOUNCEMENT_TERMS)
 from government_reviews import source_evidence_fingerprint
+from government_source_evidence import retain_source_evidence
 from government_copy_contract import COPY_FACT_GUIDANCE, copy_fact_issues
 from government_topic_contract import (TOPIC_GUIDANCE, TOPIC_CONTRACT_VERSION,
                                        TOPIC_REVIEW_VERSION, AI_COPY_GUIDANCE, AI_TERMS)
@@ -302,6 +303,9 @@ def audit_one(item):
     # The verified full English CPC resolution is 97,802 characters. Send it whole.
     if len(source) > 120_000:
         raise RuntimeError("Full official article exceeds audit model limit")
+    # Reuse the exact already-fetched original, independently of model outcome.
+    # The approved Malta runner route may be inaccessible from a review client.
+    retain_source_evidence(item, source, source_item)
     official_title = official_date = source_metadata = None
     if item.get("country_code") == "IT":
         official_date = source_item.get("published_date")
