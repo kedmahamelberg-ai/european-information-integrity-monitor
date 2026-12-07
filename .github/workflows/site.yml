@@ -136,6 +136,8 @@ jobs:
               'tests/test_austria_collector.py',
               'tests/test_government_reviews.py',
               'scripts/audit_government_sources.py',
+              'scripts/government_source_evidence.py',
+              'config/government_source_evidence_request.json',
               'config/government_audit_input_repairs.json',
               'tests/test_government_source_audit.py',
               'scripts/government_audit_backfill.py',
@@ -163,8 +165,11 @@ jobs:
               ).splitlines())
           except subprocess.CalledProcessError:
               changed = set()
+          # Regression fixtures and tests do not require a live video/DB export.
+          # Keep unknown production paths on the full publication route.
+          production = {path for path in changed if not path.startswith('tests/')}
           with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
-              output.write(f"government_only={'true' if changed and changed <= allowed else 'false'}\n")
+              output.write(f"government_only={'true' if changed and production <= allowed else 'false'}\n")
           PY
       - name: Build public export
         env:
