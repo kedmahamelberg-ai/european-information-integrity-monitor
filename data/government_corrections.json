@@ -10697,5 +10697,255 @@
     }
   ],
   "review_note": "The complete White House message portrays a claimed agreement with Denmark and Greenland as a security partnership. It does not portray Greenland as attacked,threatened,coerced or targeted by hostile action. A transfer of security responsibility alone does not meet the creator under_pressure definition. Remove only that unsupported target role instead of recoding OTHER to GRL. The separate US projecting_power role is preserved for further semantic review; no other topic/copy/viewpoint/AI decision or human sign-off is changed. Archive title/date and complete native-English original verified; historical classification seed is absent,so its precise past subcause is unproved."
-}
+},
+  {
+    "id": "0d2eca20819b27b582f8",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-07T14:24:23.737621+00:00",
+    "source_url": "https://www.gov.uk/government/news/pm-meeting-with-president-parmelin-of-the-swiss-confederation-7-december-2026",
+    "reviewed_source_sha256": "5aadba7501c47bac1a02509e73baac7811e04741089ebe49a2deed5a985645dd",
+    "source_text_sha256": "5aadba7501c47bac1a02509e73baac7811e04741089ebe49a2deed5a985645dd",
+    "source_evidence_fingerprint": "88332d893244c8bb8bd539e6b41fbba235f5fb2c7fb3f9878c0bf40c824d3922",
+    "reviewed_identity": {
+      "url": "https://www.gov.uk/government/news/pm-meeting-with-president-parmelin-of-the-swiss-confederation-7-december-2026",
+      "title": "PM meeting with President Parmelin of the Swiss Confederation: 7 December 2026",
+      "published_at": "2026-12-07T12:35:39+00:00",
+      "source_text_chars": 1078,
+      "translated_text_chars": 1078
+    },
+    "copy_only": true,
+    "copy_before": {
+      "english_summary": "The Prime Minister met Swiss President Guy Parmelin in Downing Street, welcoming strong ties and the historic UK-Switzerland trade deal due to be signed that day. They agreed to focus on implementing it and discussed support for Ukraine and a just, lasting peace on Ukraine’s_terms."
+    },
+    "english_summary": "The UK Prime Minister met Swiss President Guy Parmelin in Downing Street before a free trade agreement signing. They agreed to focus on implementation and discussed continued support for Ukraine and securing a just and lasting peace on Ukraine’s terms.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "review_note": "December 7 afternoon summary-integrity repair: Complete exact original and its scheduled official archive identity read. Correct word concatenation, malformed script/punctuation or an unfinished sentence with fewer complete propositions under 45 words. Do not recertify or change any other topic, role, AI decision, translation, signed history or private model hold. The discarded successful translation seed prevents proving which internal model stage introduced every defect; observed output and the insufficient final copy guard are proved. Existing publisher extraction is complete. No model replay or audit policy/cohort reset."
+  },
+  {
+    "id": "61a90967f4fb66c2ee8b",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-07T14:24:23.737979+00:00",
+    "source_url": "https://primeminister.kz/kz/news/taza-kazakstan-olzhas-bektenov-kaldyktardy-energetikalyk-kadege-zharatu-zauyttaryn-salu-boyynsha-kenes-otkizdi-32196",
+    "reviewed_source_sha256": "46e6a4ae00890d86f119fc6884038d76510d31ac929026ccc09f4d0fb8de11a5",
+    "source_text_sha256": "46e6a4ae00890d86f119fc6884038d76510d31ac929026ccc09f4d0fb8de11a5",
+    "source_evidence_fingerprint": "4695ef1e733d42e13dc20e9553bb3cd2b20726961fc95d780c10535060439545",
+    "reviewed_identity": {
+      "url": "https://primeminister.kz/kz/news/taza-kazakstan-olzhas-bektenov-kaldyktardy-energetikalyk-kadege-zharatu-zauyttaryn-salu-boyynsha-kenes-otkizdi-32196",
+      "title": "Таза Қазақстан: Олжас Бектенов қалдықтарды энергетикалық кәдеге жарату зауыттарын салу бойынша кеңес өткізді",
+      "published_at": "2026-12-07T12:01:00+00:00",
+      "source_text_chars": 2970,
+      "translated_text_chars": 2997
+    },
+    "copy_only": true,
+    "copy_before": {
+      "english_summary": "On December 7, 2026, Prime Minister Olzhas Bektenov reviewed three planned waste-to-energy plants in Astana, Almaty and Shymkent, with about 300 billion tenge in planned foreign investment. The projects are at different stages; the Government pledged assistance and issued instructions. Kazakhstan targets 40% municipal-waste recyclingby2030."
+    },
+    "english_summary": "Prime Minister Olzhas Bektenov reviewed three waste-to-energy plants planned for Astana, Almaty and Shymkent, with around 300 billion tenge in foreign investment. The government pledged assistance and issued instructions to accelerate construction. Kazakhstan aims to recycle 40% of municipal waste by 2030.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "review_note": "December 7 afternoon summary-integrity repair: Complete exact original and its scheduled official archive identity read. Correct word concatenation, malformed script/punctuation or an unfinished sentence with fewer complete propositions under 45 words. Do not recertify or change any other topic, role, AI decision, translation, signed history or private model hold. The discarded successful translation seed prevents proving which internal model stage introduced every defect; observed output and the insufficient final copy guard are proved. Existing publisher extraction is complete. No model replay or audit policy/cohort reset."
+  },
+  {
+    "id": "aabe375fb7d7ee530f87",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-07T14:24:23.738224+00:00",
+    "source_url": "https://www.gov.uk/government/news/uk-steps-up-support-for-ukraine-as-leaders-meet-inspiring-brits-benefitting-from-joint-partnership",
+    "reviewed_source_sha256": "df887071c9a977ec34e0b9d4c5c608a8e707ed64c19e5b8c00994e884db8f032",
+    "source_text_sha256": "df887071c9a977ec34e0b9d4c5c608a8e707ed64c19e5b8c00994e884db8f032",
+    "source_evidence_fingerprint": "9a13ab130ece00734abb5624a74f6397f4a1f5273186469be449508388eb4799",
+    "reviewed_identity": {
+      "url": "https://www.gov.uk/government/news/uk-steps-up-support-for-ukraine-as-leaders-meet-inspiring-brits-benefitting-from-joint-partnership",
+      "title": "UK steps up support for Ukraine as leaders meet inspiring Brits benefitting from joint partnership",
+      "published_at": "2026-12-07T12:00:00+00:00",
+      "source_text_chars": 5184,
+      "translated_text_chars": 5184
+    },
+    "copy_only": true,
+    "copy_before": {
+      "english_summary": "The Prime Minister announced a new package of Storm Shadow missiles for Ukraine, with delivery due to begin next month. During President Zelenskyy’s visit, leaders will discuss UK-supported prosthetics and military rehabilitation, including 6,500 Koalaa products issued to injured Ukrainian service members through NATO-funded ProjectRenovator."
+    },
+    "english_summary": "The UK announced a Storm Shadow missile package for Ukraine, with deliveries starting next month. During President Zelenskyy’s visit, leaders will discuss prosthetics and military rehabilitation, including 6,500 Koalaa products supplied to injured Ukrainian service members through NATO-funded Project Renovator.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "review_note": "December 7 afternoon summary-integrity repair: Complete exact original and its scheduled official archive identity read. Correct word concatenation, malformed script/punctuation or an unfinished sentence with fewer complete propositions under 45 words. Do not recertify or change any other topic, role, AI decision, translation, signed history or private model hold. The discarded successful translation seed prevents proving which internal model stage introduced every defect; observed output and the insufficient final copy guard are proved. Existing publisher extraction is complete. No model replay or audit policy/cohort reset."
+  },
+  {
+    "id": "9a01334e8497185edbe6",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-07T14:24:23.738405+00:00",
+    "source_url": "https://www.admin.ch/de/newnsb/f0Q2nPqUTCfN",
+    "reviewed_source_sha256": "f1fee6981669274112d9cacc65e21fb50ed2fb34bd9ead5c8e7169bfe6da0fb5",
+    "source_text_sha256": "f1fee6981669274112d9cacc65e21fb50ed2fb34bd9ead5c8e7169bfe6da0fb5",
+    "source_evidence_fingerprint": "00d8a03de8d3f83659b162eaef29442f62440e0a35446a86a758c00712202fb6",
+    "reviewed_identity": {
+      "url": "https://www.admin.ch/de/newnsb/f0Q2nPqUTCfN",
+      "title": "Bundespräsident Guy Parmelin unterzeichnet modernisiertes Freihandelsabkommen mit dem Vereinigten Königreich",
+      "published_at": "2026-12-07T11:00:00+00:00",
+      "source_text_chars": 3325,
+      "translated_text_chars": 2946
+    },
+    "copy_only": true,
+    "copy_before": {
+      "english_summary": "Federal President Guy Parmelin and British Prime Minister Andy Burnham signed a modernized Switzerland–UK free trade agreement in London on 7 December 2026. It expands rules and market access for services, investment, mobility and digital trade. Switzerland’s Federal Council will submit it to Parliament forapproval;entryintoфорceawaitsdomesticapprovals."
+    },
+    "english_summary": "Switzerland and the UK signed a modernized free trade agreement in London on 7 December 2026, expanding provisions for services, investment, mobility and digital trade. Switzerland’s Federal Council will seek parliamentary approval; entry into force requires both countries’ domestic approvals.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "review_note": "December 7 afternoon summary-integrity repair: Complete exact original and its scheduled official archive identity read. Correct word concatenation, malformed script/punctuation or an unfinished sentence with fewer complete propositions under 45 words. Do not recertify or change any other topic, role, AI decision, translation, signed history or private model hold. The discarded successful translation seed prevents proving which internal model stage introduced every defect; observed output and the insufficient final copy guard are proved. Existing publisher extraction is complete. No model replay or audit policy/cohort reset."
+  },
+  {
+    "id": "ea472f7ca78c35ffbf82",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-07T14:24:23.738588+00:00",
+    "source_url": "https://portugal.gov.pt/pt/gc25/comunicacao/comunicados/jose-miguel-sardica-e-o-novo-diretor-geral-da-biblioteca-nacional-de-portugal",
+    "reviewed_source_sha256": "cf533a636de2b2a3a25dffdd789e895d4cc1c1bad86748e0a429458f20c21c86",
+    "source_text_sha256": "cf533a636de2b2a3a25dffdd789e895d4cc1c1bad86748e0a429458f20c21c86",
+    "source_evidence_fingerprint": "27a159cb11181bc2246665194084249063d3041621d1c6a65808aef4b08992b6",
+    "reviewed_identity": {
+      "url": "https://portugal.gov.pt/pt/gc25/comunicacao/comunicados/jose-miguel-sardica-e-o-novo-diretor-geral-da-biblioteca-nacional-de-portugal",
+      "title": "José Miguel Sardica é o novo diretor-geral da Biblioteca Nacional de Portugal",
+      "published_at": "2026-12-07T10:42:00+00:00",
+      "source_text_chars": 1807,
+      "translated_text_chars": 1900
+    },
+    "copy_only": true,
+    "copy_before": {
+      "english_summary": "Portugal’s Minister of Culture, Youth and Sport appointed historian José Miguel Sardica Director-General of the National Library, effective 1 February 2027. The interim appointment precedes a competition for the post and ends the substitute tenure of Paula Lambin, which followed Diogo Ramada Curto’s death on11April2026."
+    },
+    "english_summary": "Portugal appointed historian José Miguel Sardica Director-General of the National Library from 1 February 2027, in an interim role pending a competition. He succeeds acting director Paula Lambin, who took over after Diogo Ramada Curto’s death on 11 April 2026.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "review_note": "December 7 afternoon summary-integrity repair: Complete exact original and its scheduled official archive identity read. Correct word concatenation, malformed script/punctuation or an unfinished sentence with fewer complete propositions under 45 words. Do not recertify or change any other topic, role, AI decision, translation, signed history or private model hold. The discarded successful translation seed prevents proving which internal model stage introduced every defect; observed output and the insufficient final copy guard are proved. Existing publisher extraction is complete. No model replay or audit policy/cohort reset."
+  },
+  {
+    "id": "655e6df94062450118a7",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-07T14:24:23.738793+00:00",
+    "source_url": "https://www.admin.ch/de/newnsb/j9Jt-tjnYb0T",
+    "reviewed_source_sha256": "64ab4646e73b87161e8aafba8d3802997a2ac6e99d23a7c59994f4a4696229a1",
+    "source_text_sha256": "64ab4646e73b87161e8aafba8d3802997a2ac6e99d23a7c59994f4a4696229a1",
+    "source_evidence_fingerprint": "e04db438374b53f375d389223e14f55ecc796389d986f47db7dd9892b66c2afc",
+    "reviewed_identity": {
+      "url": "https://www.admin.ch/de/newnsb/j9Jt-tjnYb0T",
+      "title": "Bund und Kantone lancieren den Nationalen Aktionsplan zur Bekämpfung der Organisierten Kriminalität",
+      "published_at": "2026-12-07T09:03:26.218000+00:00",
+      "source_text_chars": 4504,
+      "translated_text_chars": 4104
+    },
+    "copy_only": true,
+    "copy_before": {
+      "english_summary": "On 4 December 2026, the Federal Council approved the NAP against organised crime, previously adopted by the KKJPD. Developed under fedpol’s leadership, it sets 29 measures with responsibilities and deadlines for 2027–2031. Implementation begins in 2027; a comprehensive evaluation is planned for 2030. A second,-federal-law-based,||||"
+    },
+    "english_summary": "Switzerland’s Federal Council approved a national action plan against organised crime on 4 December 2026. Its 29 measures assign responsibilities and deadlines for 2027–2031. Implementation starts in 2027, with annual monitoring and a comprehensive evaluation in 2030.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "review_note": "December 7 afternoon summary-integrity repair: Complete exact original and its scheduled official archive identity read. Correct word concatenation, malformed script/punctuation or an unfinished sentence with fewer complete propositions under 45 words. Do not recertify or change any other topic, role, AI decision, translation, signed history or private model hold. The discarded successful translation seed prevents proving which internal model stage introduced every defect; observed output and the insufficient final copy guard are proved. Existing publisher extraction is complete. No model replay or audit policy/cohort reset."
+  },
+  {
+    "id": "bfe7cf2bfd0c10f95ebd",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-07T14:24:23.738970+00:00",
+    "source_url": "https://vlada.gov.hr/od-utorka-nove-cijene-goriva-47718/47718",
+    "reviewed_source_sha256": "f35684ed74c526d5936b98f1a3dd8d75169856c2d9a733d6a625c40be1bdb726",
+    "source_text_sha256": "f35684ed74c526d5936b98f1a3dd8d75169856c2d9a733d6a625c40be1bdb726",
+    "source_evidence_fingerprint": "4610b95bcad8c0b225481a97e30f64dda6e924baa299f58c4de0a6e8be6a3d9f",
+    "reviewed_identity": {
+      "url": "https://vlada.gov.hr/od-utorka-nove-cijene-goriva-47718/47718",
+      "title": "Od utorka nove cijene goriva",
+      "published_at": "2026-12-06T23:00:00+00:00",
+      "source_text_chars": 2420,
+      "translated_text_chars": 2711
+    },
+    "copy_only": true,
+    "copy_before": {
+      "english_summary": "On 8 December 2026, Croatia’s Government maintained fuel premiums and excise duties and set regulated prices for seven days: petrol and LPG prices rise, while diesel prices remain unchanged. Separately, it sent Parliament a maternity and parental benefits bill amendment and proposed temporary company boardappointments."
+    },
+    "english_summary": "Croatia maintained fuel premiums and excise duties and set regulated prices effective 8 December 2026 for seven days. Petrol and LPG prices rise; diesel prices stay unchanged. Separately, the government submitted a parental-benefits bill amendment and proposed temporary company board appointments.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "review_note": "December 7 afternoon summary-integrity repair: Complete exact original and its scheduled official archive identity read. Correct word concatenation, malformed script/punctuation or an unfinished sentence with fewer complete propositions under 45 words. Do not recertify or change any other topic, role, AI decision, translation, signed history or private model hold. The discarded successful translation seed prevents proving which internal model stage introduced every defect; observed output and the insufficient final copy guard are proved. Existing publisher extraction is complete. No model replay or audit policy/cohort reset."
+  },
+  {
+    "id": "d4993def323171315f59",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-07T14:24:23.739140+00:00",
+    "source_url": "https://vlada.gov.hr/vlada-pozdravlja-najavu-apostolskog-pohoda-pape-lava-xiv-hrvatskoj/47715",
+    "reviewed_source_sha256": "f904e4b011ac7a66c71fa42d88275fb006b39d5b7507f302031d8bc051d7bbeb",
+    "source_text_sha256": "f904e4b011ac7a66c71fa42d88275fb006b39d5b7507f302031d8bc051d7bbeb",
+    "source_evidence_fingerprint": "840e341e0dd4bfcbb5fd709d43b1f7a4b367bf805cf42472ea5e8e3376fe84de",
+    "reviewed_identity": {
+      "url": "https://vlada.gov.hr/vlada-pozdravlja-najavu-apostolskog-pohoda-pape-lava-xiv-hrvatskoj/47715",
+      "title": "Vlada pozdravlja najavu apostolskog pohoda pape Lava XIV. Hrvatskoj",
+      "published_at": "2026-12-06T23:00:00+00:00",
+      "source_text_chars": 989,
+      "translated_text_chars": 1160
+    },
+    "copy_only": true,
+    "copy_before": {
+      "english_summary": "Croatia’s government welcomed the Holy See’s announcement that Pope Leo XIV will visit Croatia on 15–16 May 2027. Prime Minister Andrej Plenković had renewed his invitation in December 2025. The government will help prepare and organize the visit with the presidential office and Croatian Bishops’Conference."
+    },
+    "english_summary": "Croatia welcomed the Holy See’s announcement that Pope Leo XIV will visit on 15–16 May 2027. Prime Minister Andrej Plenković renewed his invitation in December 2025. The government will prepare the visit with the presidential office and Croatian Bishops’ Conference.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "review_note": "December 7 afternoon summary-integrity repair: Complete exact original and its scheduled official archive identity read. Correct word concatenation, malformed script/punctuation or an unfinished sentence with fewer complete propositions under 45 words. Do not recertify or change any other topic, role, AI decision, translation, signed history or private model hold. The discarded successful translation seed prevents proving which internal model stage introduced every defect; observed output and the insufficient final copy guard are proved. Existing publisher extraction is complete. No model replay or audit policy/cohort reset."
+  },
+  {
+    "id": "d61f644a6bbe14250fe8",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-07T14:24:23.739360+00:00",
+    "source_url": "https://mfa.gov.ge/news/677934-aleqsandre-khvtisiashvilma-shekhvedra-gamarta-koreis-respublikis-vatchrobis-mretsvelobisa-da-resurse",
+    "reviewed_source_sha256": "5b244bbd7db5d1f9eb6201512b89b613a05c44ece1bb6f2dee0637245d47bcf8",
+    "source_text_sha256": "5b244bbd7db5d1f9eb6201512b89b613a05c44ece1bb6f2dee0637245d47bcf8",
+    "source_evidence_fingerprint": "c3082f07a4ae571a392c343f64220fc4b7cf672feae5864b90a837c3d1c6e95f",
+    "reviewed_identity": {
+      "url": "https://mfa.gov.ge/news/677934-aleqsandre-khvtisiashvilma-shekhvedra-gamarta-koreis-respublikis-vatchrobis-mretsvelobisa-da-resurse",
+      "title": "ალექსანდრე ხვთისიაშვილმა შეხვედრა გამართა კორეის რესპუბლიკის ვაჭრობის, მრეწველობისა და რესურსების მინისტრის მოადგილესთან, ჰე-ჯინ კვონთან",
+      "published_at": "2026-12-04T06:21:05+00:00",
+      "source_text_chars": 1508,
+      "translated_text_chars": 1439
+    },
+    "copy_only": true,
+    "copy_before": {
+      "english_summary": "During a working visit to the Republic of Korea, Georgia’s Deputy Foreign Minister Aleksandre Khvtisiashvili discussed trade, investment and economic cooperation with Korean officials, business federations and Hyundai Motor Group. Discussions covered steps toward signing a CEPA, ongoing BIT negotiations, cooperation prospects and expanding Georgian."
+    },
+    "english_summary": "Georgia’s Deputy Foreign Minister Aleksandre Khvtisiashvili met Korean officials, business federations and Hyundai Motor Group during a working visit. Discussions covered steps toward signing an economic partnership agreement, investment-protection negotiations, cooperation opportunities and expanding Georgian agricultural exports to Korea.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "review_note": "December 7 afternoon summary-integrity repair: Complete exact original and its scheduled official archive identity read. Correct word concatenation, malformed script/punctuation or an unfinished sentence with fewer complete propositions under 45 words. Do not recertify or change any other topic, role, AI decision, translation, signed history or private model hold. The discarded successful translation seed prevents proving which internal model stage introduced every defect; observed output and the insufficient final copy guard are proved. Existing publisher extraction is complete. No model replay or audit policy/cohort reset."
+  },
+  {
+    "id": "fc867c09a25d44fe26f1",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-07T14:24:23.739552+00:00",
+    "source_url": "https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-07-fastafulltrui-islands-kjorinn-varaforseti-mannrettindarads-sameinudu-thjodanna",
+    "reviewed_source_sha256": "50d9bab67e8dcaf668c55d0b0578786b9fcb5e92898f9781d32a0db5bebb7930",
+    "source_text_sha256": "50d9bab67e8dcaf668c55d0b0578786b9fcb5e92898f9781d32a0db5bebb7930",
+    "source_evidence_fingerprint": "0c2deac9d76d15ad742175970a77934e458bbd214724e8745d7806343cc293f8",
+    "reviewed_identity": {
+      "url": "https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-07-fastafulltrui-islands-kjorinn-varaforseti-mannrettindarads-sameinudu-thjodanna",
+      "title": "Fastafulltrúi Íslands kjörinn varaforseti mannréttindaráðs Sameinuðu þjóðanna",
+      "published_at": "2026-12-07T00:00:00+00:00",
+      "source_text_chars": 3084,
+      "translated_text_chars": 3558
+    },
+    "copy_only": true,
+    "copy_before": {
+      "english_summary": "On 7 December 2026, the UN Human Rights Council unanimously approved Einar Gunnarsson, nominated by WEOG, as a Vice-President for 2027. He takes office at the start of 2027. Iceland’s Council priorities for 2025–2027 include women’s and girls’ rights, children’s rights, LGBTQ+ rights, and linksages"
+    },
+    "english_summary": "The UN Human Rights Council unanimously elected Iceland’s Einar Gunnarsson a vice-president for 2027 on 7 December 2026, following his nomination by the Western European and Others Group. He joins the bureau at the start of 2027 to help oversee the council’s work.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "review_note": "December 7 afternoon summary-integrity repair: Complete exact original and its scheduled official archive identity read. Correct word concatenation, malformed script/punctuation or an unfinished sentence with fewer complete propositions under 45 words. Do not recertify or change any other topic, role, AI decision, translation, signed history or private model hold. The discarded successful translation seed prevents proving which internal model stage introduced every defect; observed output and the insufficient final copy guard are proved. Existing publisher extraction is complete. No model replay or audit policy/cohort reset."
+  }
 ]

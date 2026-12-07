@@ -8,17 +8,60 @@ from pathlib import Path
 _COPY_ARTIFACT = re.compile(r"(?<=[A-Za-z])\|(?=[A-Za-z])|[,;]\s*\.json\b|[\ufffd\U00010102]|[A-Za-z][’']\d{2,}(?:[.,]\d+)+\b|\b(?:and|or|but)[’'][A-Za-z]{2,}\b", re.I)
 _COPY_ENDING = re.compile(r'\b(?:a|an)\s+(?:capable|effective|reliable|powerful|strong)[.!?]?\s*$', re.I)
 _COPY_JOINED_VERB = re.compile(r'\b(?:improve|increase|reduce|ensure|strengthen|moderni[sz]e)(?:-[A-Za-z]+){3,}\b', re.I)
-_COPY_MIXED_SCRIPT = re.compile(r'(?:[A-Za-z][\u3040-\u30ff\u3400-\u9fff]|[\u3040-\u30ff\u3400-\u9fff][A-Za-z])\S*')
+_COPY_MIXED_SCRIPT = re.compile(r'(?:[A-Za-z][\u0370-\u03ff\u0400-\u052f\u3040-\u30ff\u3400-\u9fff]|[\u0370-\u03ff\u0400-\u052f\u3040-\u30ff\u3400-\u9fff][A-Za-z])\S*')
+_COPY_SEPARATORS = re.compile(r'\|{2,}|[A-Za-z][’\']?[A-Za-z]*_[A-Za-z]+')
+_COPY_WORD = re.compile(r"[A-Za-z0-9]+(?:[’'][A-Za-z0-9]+)*[’']?")
+_COPY_DANGLING_OBJECT = re.compile(
+    r'\b(?:expanding|increasing|promoting)\s+(?:agricultural|municipal|national|Georgian)[.!?]?\s*$', re.I)
+
+
+def collapsed_source_phrases(source, value):
+    """Find generated tokens that erase spaces in an actual source phrase.
+
+    This does not split unfamiliar words or infer facts from a dictionary.
+    Preserve literal source tokens and hyphenated compounds. Only compare
+    whitespace-separated spans in this exact input, including a retained
+    English translation at the final publication boundary.
+    """
+    normalize = lambda s: s.casefold().replace('’', "'")
+    original = normalize(source or '')
+    tokens = list(_COPY_WORD.finditer(original))
+    candidates = {normalize(m[0]) for m in _COPY_WORD.finditer(value)
+                  if len(m[0]) >= 12 and normalize(m[0]) not in original}
+    if not candidates:
+        return []
+    matches = set()
+    for pos, token in enumerate(tokens):
+        joined, end = token[0], token.end()
+        for nxt in tokens[pos + 1:pos + 6]:
+            if not original[end:nxt.start()].isspace():
+                break
+            joined += nxt[0]
+            end = nxt.end()
+            if joined in candidates:
+                matches.add(joined)
+    return sorted(matches)
 
 
 def unsupported_copy_artifacts(source, fields):
     """Hold garbled generated prose without rewriting or retrying it."""
     original = (source or '').casefold()
-    return [{'field': field, 'artifact': match[0]}
+    issues = [{'field': field, 'artifact': match[0]}
             for field, value in fields.items() if isinstance(value, str)
-            for pattern in (_COPY_ARTIFACT, _COPY_ENDING, _COPY_JOINED_VERB, _COPY_MIXED_SCRIPT)
+            for pattern in (_COPY_ARTIFACT, _COPY_ENDING, _COPY_JOINED_VERB,
+                            _COPY_MIXED_SCRIPT, _COPY_SEPARATORS, _COPY_DANGLING_OBJECT)
             for match in pattern.finditer(value)
             if match[0].casefold() not in original]
+    for field, value in fields.items():
+        if not isinstance(value, str):
+            continue
+        issues.extend({'field': field, 'artifact': word}
+                      for word in collapsed_source_phrases(source, value))
+        if (field in {'english_summary', 'short_english_summary'} and len(value.split()) >= 30
+                and not re.search(r'[.!?][\"”’\')\]]*\s*$', value)
+                and value.casefold() not in original):
+            issues.append({'field': field, 'artifact': 'unfinished_summary_sentence'})
+    return issues
 
 SOURCE_EVIDENCE_GUIDANCE = (
     "An evidence_quote is a continuous literal passage, not a paraphrase or reconstructed "
