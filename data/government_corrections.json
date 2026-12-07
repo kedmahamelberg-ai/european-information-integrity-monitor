@@ -11003,5 +11003,30 @@
       "ticker_message"
     ],
     "review_note": "December 7 afternoon summary-integrity repair: Complete exact Swedish original and scheduled archive identity verified. The ticker ended with framework nation in. The source identifies Sweden as NATO framework nation for forward presence in Finland and the visit/talks as scheduled for7December. Restore the missing object without claiming the visit already occurred. Preserve all topics, roles, AI decisions, summary, signed history and private holds. No model retry or policy/cohort reset."
-  }
+  },
+{
+  "id": "c5200532b09487d7f36b",
+  "review_origin": "source_reviewed_agent",
+  "reviewed_at": "2026-12-07T16:22:03.628852+00:00",
+  "source_url": "https://departmentofinformation.gov.mt/press-release/2026/pr262114",
+  "reviewed_source_sha256": "80443bd3b7a93a4cefd2f88132a31288a5905d861d08afb7f2930b2ce51e33a2",
+  "source_text_sha256": "80443bd3b7a93a4cefd2f88132a31288a5905d861d08afb7f2930b2ce51e33a2",
+  "source_evidence_fingerprint": "668af2c0ec1e960e1de0db3e29a93e5d87057f4cb6561eba790afeaee9cd2939",
+  "reviewed_identity": {
+    "url": "https://departmentofinformation.gov.mt/press-release/2026/pr262114",
+    "title": "STQARRIJA MILL-MINISTERU GĦALL-EDUKAZZJONI U L-ISPORT U MILL-MINISTERU GĦALL-ENERĠIJA, L-AMBJENT U R-RIĠENERAZZJONI TAL-PORT IL-KBIR L-Iskola Helen Keller twassal messaġġ ta’ inklużjoni u għaqda permezz taċ-ċelebrazzjoni tal-Milied",
+    "published_at": "2026-12-06T23:00:00+00:00",
+    "source_text_chars": 3468,
+    "translated_text_chars": 3312
+  },
+  "copy_only": true,
+  "copy_before": {
+    "english_summary": "Helen Keller School’s Christmas performance celebrated inclusion and students’ abilities. Ministers Byron Camilleri and Miriam Dalli attended; Dalli described a Project Green initiative at the school to improve learning, recreation and development opportunities. The school introduced music therapy this year with support from The MaltaTrustFoundation."
+  },
+  "english_summary": "Helen Keller School celebrated inclusion through a Christmas performance. Ministers Byron Camilleri and Miriam Dalli attended; Dalli highlighted Project Green’s ongoing work at the school. Music therapy was introduced this year with support from The Malta Trust Foundation.",
+  "review_scope": [
+    "english_summary"
+  ],
+  "review_note": "The complete exact Maltese original was read from the digest-verified approved-runner artifact16078819162, source-only run47865063628, with zero model calls. It explicitly names The Malta Trust Foundation and ongoing Project Green work. Correct the collapsed organization name with complete propositions under45words; no provider replay. The existing source-aware word-boundary guard detects this exact corruption. Private full-source retention now permits independent review of originals inaccessible to local clients. Native source length differs from the older saved count; no original extraction/translation cause is inferred without that older body. This provisional summary-only correction does not certify or change other topics, roles, viewpoints, AI decisions, publication dates, signed history or private holds."
+}
 ]
