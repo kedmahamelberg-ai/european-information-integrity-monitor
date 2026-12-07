@@ -158,6 +158,61 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
         if evidence_fingerprint and not citation_fingerprints(item,source_evidence_fingerprint)&allowed_evidence and not repaired_full_source:
             stale.append(item["id"])
             continue
+        if "source_fields_only" in correction:
+            # Exact-source identity/evidence repair; never recertify the rest
+            # of the classification or replace private failed model inputs.
+            allowed = {"id", "review_origin", "reviewed_at", "source_url",
+                       "reviewed_source_sha256", "source_text_sha256",
+                       "source_evidence_fingerprint", "review_note", "review_scope",
+                       "reviewed_identity", "reviewed_source_text", "source_fields_only",
+                       "roles_before", "roles", "viewpoints_before", "viewpoints",
+                       "native_actor_name"}
+            scope = correction.get("review_scope")
+            source = correction.get("reviewed_source_text")
+            valid = (correction["source_fields_only"] is True
+                     and correction.get("review_origin") == "source_reviewed_agent"
+                     and item.get("classification_status") == "provisional"
+                     and not set(correction) - allowed
+                     and scope in (["roles"], ["viewpoints"])
+                     and bool(evidence_fingerprint) and bool(reviewed_hash)
+                     and reviewed_hash == correction.get("source_text_sha256")
+                     and isinstance(source, str) and 300 <= len(source) <= 75_000
+                     and hashlib.sha256(source.encode()).hexdigest() == reviewed_hash)
+            if valid:
+                field = scope[0]
+                before, after = correction.get(field + "_before"), correction.get(field)
+                valid = (isinstance(before, list) and bool(before) and isinstance(after, list)
+                         and len(before) == len(after) and item.get(field) in (before, after)
+                         and all(isinstance(row, dict) for row in before + after))
+                other = {"viewpoints", "viewpoints_before"} if field == "roles" else {
+                    "roles", "roles_before", "native_actor_name"}
+                valid = valid and not bool(other & set(correction))
+            if valid:
+                changed = [(old, new) for old, new in zip(before, after) if old != new]
+                valid = len(changed) == 1
+            if valid:
+                old, new = changed[0]
+                key = "entity_code" if field == "roles" else "evidence_quote"
+                valid = (set(old) == set(new) and key in old
+                         and all(old[name] == new[name] for name in old if name != key))
+                if valid and field == "roles":
+                    from collect_government_news import ROLE_COUNTRY_NAMES
+                    entity = " ".join(str(old.get("entity") or "").casefold().split())
+                    native = correction.get("native_actor_name")
+                    valid = (bool(ROLE_COUNTRY_NAMES.get(entity))
+                             and new[key] == ROLE_COUNTRY_NAMES[entity]
+                             and isinstance(native, str) and len(native) >= 3
+                             and native in source)
+                elif valid:
+                    quote = new[key]
+                    valid = isinstance(quote, str) and 20 <= len(quote) <= 2000 and quote in source
+            if not valid:
+                stale.append(item["id"])
+                continue
+            item[field] = after
+            item["source_text_sha256"] = reviewed_hash
+            applied.append(item["id"])
+            continue
         if "roles_only" in correction:
             # A source-proven role removal cannot certify or rewrite the rest
             # of the classification, copy, AI verdict or retained model input.

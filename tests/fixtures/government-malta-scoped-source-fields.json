@@ -1,0 +1,256 @@
+{
+  "repairs": [
+    {
+      "id": "090df5055c237c681a4b",
+      "review_origin": "source_reviewed_agent",
+      "reviewed_at": "2026-12-07T16:26:07.829832+00:00",
+      "source_url": "https://departmentofinformation.gov.mt/press-release/2026/pr262112",
+      "reviewed_source_sha256": "18bbc697542dcf22405b2d8ffb21ec9fca197be15719201de06b2cd63544cea0",
+      "source_text_sha256": "18bbc697542dcf22405b2d8ffb21ec9fca197be15719201de06b2cd63544cea0",
+      "source_evidence_fingerprint": "c2bc592cc98936631aeb5f06ee9fc42d2dc80c4b1e2ff6ff8e74d8ffbf1b4755",
+      "reviewed_identity": {
+        "url": "https://departmentofinformation.gov.mt/press-release/2026/pr262112",
+        "title": "STQARRIJA MILL-MINISTERU GĦALL-ARTI, IL-KULTURA U L-WIRT NAZZJONALI Imniedi l-ktieb ‘Mad-Daqqa tal-Pinzell’ li jagħti ġieħ lill-wirt artistiku ta’ Mario Baldacchino",
+        "published_at": "2026-12-05T23:00:00+00:00",
+        "source_text_chars": 2522,
+        "translated_text_chars": 2451
+      },
+      "reviewed_source_text": "Il-Ministru għall-Arti, il-Kultura u l-Wirt Nazzjonali Malcolm Paul Agius Galea nieda l-ktieb Mad-Daqqa tal-Pinzell, miktub minn Mario Coleiro, li jitfa’ dawl fuq il-ħajja, ix-xogħol u l-kontribut artistiku ta’ Mario Baldacchino. Din il-pubblikazzjoni hija frott il-kollaborazzjoni bejn il-Ministeru għall-Arti, il-Kultura u l-Wirt Nazzjonali permezz tal-Malta Libraries u l-Kumitat Festi Esterni San Ġorġ Martri ta’ Ħal Qormi. Waqt it-tnedija, il-Ministru Malcolm Paul Agius Galea saħaq fuq l-importanza ta’ inizjattivi bħal dawn, li permezz tagħhom mhux biss jingħata rikonoxximent lill-artisti Maltin, iżda jiġi wkoll dokumentat u ppreservat il-kontribut tagħhom lejn il-wirt artistiku u kulturali ta’ pajjiżna. Il-ministru enfasizza li daqskemm huwa importanti li nħarsu dak li ħallewlna dawk ta’ qabilna, huwa daqstant ieħor importanti li noħolqu l-opportunitajiet meħtieġa sabiex l-artisti tal-lum ikunu jistgħu jiżviluppaw it-talenti tagħhom u jkomplu jikkontribwixxu għall-wirt kulturali li se ngħaddu lill-ġenerazzjonijiet futuri. Huwa tenna l-impenn tal-Gvern li jkompli jinvesti fis-settur artistiku u kulturali, filwaqt li jappoġġa inizjattivi li jagħtu viżibbiltà lill-artisti Maltin u Għawdxin u jressqu l-arti u l-kultura eqreb lejn il-komunitajiet tagħna. Min-naħa tiegħu, l-awtur Mario Coleiro stqarr li, “Permezz ta’ din il-pubblikazzjoni ridt mhux biss nagħti ġieħ lill-ħajja u lill-ħidma artistika ta’ Mario Baldacchino, iżda wkoll niddokumenta l-kontribut tiegħu lejn il-wirt artistiku Malti. Nittama li dan il-ktieb iservi sabiex il-ġenerazzjonijiet preżenti u futuri jkomplu jiskopru u japprezzaw ix-xogħol tiegħu u l-valur li dan għandu fil-patrimonju kulturali ta’ pajjiżna.” Matthew Azzopardi, l-Uffiċjal għar-Relazzjonijiet Pubbliċi tal-Kumitat Festi Esterni San Ġorġ Martri, li kien responsabbli mid-disinn tal-ktieb, qal li, “L-għan tiegħi kien li permezz tad-disinn nagħti lil din il-pubblikazzjoni identità viżiva li tirrifletti l-ġmiel u l-valur tal-wirt artistiku ta’ Mario Baldacchino.” Il-ministru rringrazzja lill-awtur, lil Malta Libraries u lill-Kumitat Festi Esterni San Ġorġ Martri, kif ukoll lil dawk kollha li taw il-kontribut tagħhom sabiex dan il-proġett seta’ jitwettaq u l-legat artistiku ta’ Mario Baldacchino jibqa’ ħaj għall-ġenerazzjonijiet futuri. Wara t-tnedija tal-ktieb, ġiet inawgurata wkoll wirja tal-Bambini, organizzata mill-Kumitat Festi Esterni San Ġorġ Martri ta’ Ħal Qormi, li tkompli tippromwovi t-tradizzjonijiet Maltin marbuta maż-żmien tal-Milied.",
+      "source_fields_only": true,
+      "review_scope": [
+        "viewpoints"
+      ],
+      "viewpoints_before": [
+        {
+          "speaker": "Minister Malcolm Paul Agius Galea",
+          "summary": "The government should safeguard cultural heritage, support artists, and invest in arts and culture.",
+          "target": "Cultural heritage and arts support",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "The minister emphasised that, just as it is important to safeguard what those who came before us left behind, it is equally important to create the necessary opportunities for today’s artists to develop their talents and continue contributing to the cultural heritage we will pass on to future generations."
+        },
+        {
+          "speaker": "Mario Coleiro",
+          "summary": "He intended the publication as a tribute and record of Mario Baldacchino’s artistic contribution.",
+          "target": "The book and Maltese artistic heritage",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "For his part, author Mario Coleiro said, “Through this publication I wanted not only to pay tribute to the life and artistic work of Mario Baldacchino, but also to document his contribution to Maltese artistic heritage."
+        },
+        {
+          "speaker": "Matthew Azzopardi",
+          "summary": "He aimed to give the publication a visual identity reflecting the value of Baldacchino’s artistic heritage.",
+          "target": "The publication’s design",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "I hope this book will help present and future generations continue to discover and appreciate his work and the value it holds in our country’s cultural heritage.” Matthew Azzopardi, Public Relations Officer of the External Festivities Committee of Saint George Martyr, who was responsible for the book’s design, said, “My aim was, through the design, to give this publication a visual identity that"
+        }
+      ],
+      "viewpoints": [
+        {
+          "speaker": "Minister Malcolm Paul Agius Galea",
+          "summary": "The government should safeguard cultural heritage, support artists, and invest in arts and culture.",
+          "target": "Cultural heritage and arts support",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "The minister emphasised that, just as it is important to safeguard what those who came before us left behind, it is equally important to create the necessary opportunities for today’s artists to develop their talents and continue contributing to the cultural heritage we will pass on to future generations."
+        },
+        {
+          "speaker": "Mario Coleiro",
+          "summary": "He intended the publication as a tribute and record of Mario Baldacchino’s artistic contribution.",
+          "target": "The book and Maltese artistic heritage",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "For his part, author Mario Coleiro said, “Through this publication I wanted not only to pay tribute to the life and artistic work of Mario Baldacchino, but also to document his contribution to Maltese artistic heritage."
+        },
+        {
+          "speaker": "Matthew Azzopardi",
+          "summary": "He aimed to give the publication a visual identity reflecting the value of Baldacchino’s artistic heritage.",
+          "target": "The publication’s design",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "L-għan tiegħi kien li permezz tad-disinn nagħti lil din il-pubblikazzjoni identità viżiva li tirrifletti l-ġmiel u l-valur tal-wirt artistiku ta’ Mario Baldacchino."
+        }
+      ],
+      "review_note": "The complete exact Maltese original separates author Mario Coleiro’s hope for present/future readers from designer Matthew Azzopardi’s own visual-identity statement. The old Matthew evidence spans the prior author’s words, crosses Matthew’s attribution, and stops before his actual proposition. Replace only this quote with Matthew’s continuous complete literal native statement. His existing English summary and all other viewpoints, topics, roles, AI decisions and private holds remain unchanged. Literal native evidence is deliberate; no invented English quotation or regenerated translation. The collector now explicitly anchors each viewpoint passage to its own speaker; passage-ID materialization already prevents generated quotations. Historical successful translation/request provenance is unavailable, so its original causal stage remains unproved."
+    },
+    {
+      "id": "dae4a78608ba699667fb",
+      "review_origin": "source_reviewed_agent",
+      "reviewed_at": "2026-12-07T16:26:07.830145+00:00",
+      "source_url": "https://departmentofinformation.gov.mt/press-release/2026/pr261707",
+      "reviewed_source_sha256": "c4f7a0253fd58b7fc536d020b83ea0c0fdeb1be1c287bcf79450adbcc1e68db9",
+      "source_text_sha256": "c4f7a0253fd58b7fc536d020b83ea0c0fdeb1be1c287bcf79450adbcc1e68db9",
+      "source_evidence_fingerprint": "b1bf14938aa43cea8c7f318226546bd04337a869ca2f2e60d48f4647f45f3e38",
+      "reviewed_identity": {
+        "url": "https://departmentofinformation.gov.mt/press-release/2026/pr261707",
+        "title": "STQARRIJA MILL-MINISTERU GĦALL-INTERN U S-SIGURTÀ Il-Ministru Glenn Bedingfield jiltaqa’ mal-Ministru Libjan għall-Intern biex isaħħaħ il-koperazzjoni bejn iż-żewġ pajjiżi",
+        "published_at": "2026-10-13T22:00:00+00:00",
+        "source_text_chars": 2121,
+        "translated_text_chars": 2007
+      },
+      "reviewed_source_text": "Fl-ewwel ġurnata taż-żjara tiegħu fil-Libja, il-Ministru għall-Intern u s-Sigurtà Glenn Bedingfield kellu laqgħa mal-Ministru Libjan għall-Intern, Emad Al-Trabelsi, li matulha ġew diskussi diversi temi ta' interess komuni, b'enfasi partikolari fuq l-immigrazzjoni irregolari u s-sigurtà. Il-Ministru Bedingfield qal li l-Libja għandha rwol strateġiku importanti għal Malta u għall-Ewropa kollha, billi hija pajjiż ewlieni fir-rotta tal-immigrazzjoni irregolari fil-Mediterran. Għalhekk, il-koperazzjoni bejn iż-żewġ pajjiżi hija essenzjali biex jiġu indirizzati l-isfidi marbuta mal-immigrazzjoni irregolari u jissaħħu l-isforzi kontra n-networks tat-traffikar tal-bnedmin. Il-Ministru Bedingfield irringrazzja lill-Ministru Al-Trabelsi għall-koperazzjoni li qed tingħata lil Malta, filwaqt li enfasizza l-importanza li din il-kollaborazzjoni tkompli tissaħħaħ permezz ta' djalogu kontinwu u ħidma konkreta bejn iż-żewġ pajjiżi. F'dan il-kuntest, il-koperazzjoni bejn Malta u l-Libja tinkludi wkoll oqsma oħra ta' sigurtà u taħriġ. Iż-żewġ pajjiżi għandhom interess komuni li jsaħħu l-kapaċitajiet tal-awtoritajiet kompetenti, fosthom fil-qasam tal-infurzar tal-liġi, is-sorveljanza marittima u l-operazzjonijiet ta' salvataġġ fuq il-baħar. Matul iż-żjara, il-Ministru Bedingfield se jkollu wkoll laqgħa mal-Prim Ministru Libjan, bil-għan li jkomplu jissaħħu r-relazzjonijiet bilaterali u l-koperazzjoni bejn iż-żewġ pajjiżi, b'mod partikolari fil-qasam tas-sigurtà u tal-immigrazzjoni irregolari. Bħala parti mill-ħidma maħsuba biex tkompli tissaħħaħ din il-kollaborazzjoni, qed jiġu ppjanati korsijiet ta' taħriġ għall-awtoritajiet Libjani f'oqsma bħall-infurzar tal-liġi, l-immaniġġjar ta' dgħajjes żgħar, il-manutenzjoni tad-dgħajjes u tal-magni, l-operazzjonijiet marittimi u l-koordinazzjoni tas-salvataġġ fuq il-baħar. Il-programm propost għandu baġit indikattiv ta' €500,000. Il-Ministeru għall-Intern u s-Sigurtà se jkompli jaħdem biex isaħħaħ ir-relazzjonijiet ma' pajjiżi oħra u jippromwovi koperazzjoni li twassal għal riżultati konkreti fil-qasam tas-sigurtà u fil-ġlieda kontra l-immigrazzjoni irregolari.",
+      "source_fields_only": true,
+      "review_scope": [
+        "roles"
+      ],
+      "roles_before": [
+        {
+          "entity": "Malta",
+          "entity_code": "MLT",
+          "role": "readiness",
+          "evidence_quote": "cooperation between the two countries is essential... training courses are being planned for Libyan authorities... The Ministry for Home Affairs and Security will continue to work to strengthen relations with other countries and promote cooperation that leads to concrete results.",
+          "rationale": "Malta is preparing and strengthening capabilities to address irregular immigration and maritime security through training and operational cooperation with Libya."
+        },
+        {
+          "entity": "Libya",
+          "entity_code": "OTHER",
+          "role": "readiness",
+          "evidence_quote": "training courses are being planned for Libyan authorities in areas such as law enforcement, small boat management, boat and engine maintenance, maritime operations, and coordination of sea rescue.",
+          "rationale": "Libya is collaborating with Malta to enhance its law enforcement, maritime surveillance, and sea rescue capabilities to confront irregular immigration challenges."
+        }
+      ],
+      "roles": [
+        {
+          "entity": "Malta",
+          "entity_code": "MLT",
+          "role": "readiness",
+          "evidence_quote": "cooperation between the two countries is essential... training courses are being planned for Libyan authorities... The Ministry for Home Affairs and Security will continue to work to strengthen relations with other countries and promote cooperation that leads to concrete results.",
+          "rationale": "Malta is preparing and strengthening capabilities to address irregular immigration and maritime security through training and operational cooperation with Libya."
+        },
+        {
+          "entity": "Libya",
+          "entity_code": "LBY",
+          "role": "readiness",
+          "evidence_quote": "training courses are being planned for Libyan authorities in areas such as law enforcement, small boat management, boat and engine maintenance, maritime operations, and coordination of sea rescue.",
+          "rationale": "Libya is collaborating with Malta to enhance its law enforcement, maritime surveillance, and sea rescue capabilities to confront irregular immigration challenges."
+        }
+      ],
+      "review_note": "Complete exact pr261707 source read: Libja and Libjan identify the Libyan state/interior authorities, with planned law-enforcement, small-boat, maritime and sea-rescue training and an indicative EUR500000 budget. These concrete planned preparations support the existing readiness portrayal under the creator-role criterion; willingness alone is not used. Change only Libya’s legacy OTHER identity code to catalog LBY. Preserve Malta’s role, both existing role meanings/quotes/rationales, all topics/viewpoints/copy/AI and private holds. The existing named-country code guard already rejects Libya/OTHER in future output; no bulk remap, signed override or provider replay.",
+      "native_actor_name": "Libja"
+    }
+  ],
+  "saved_records": {
+    "090df5055c237c681a4b": {
+      "country": "Malta",
+      "country_code": "MT",
+      "url": "https://departmentofinformation.gov.mt/press-release/2026/pr262112",
+      "title": "STQARRIJA MILL-MINISTERU GĦALL-ARTI, IL-KULTURA U L-WIRT NAZZJONALI Imniedi l-ktieb ‘Mad-Daqqa tal-Pinzell’ li jagħti ġieħ lill-wirt artistiku ta’ Mario Baldacchino",
+      "published_at": "2026-12-05T23:00:00+00:00",
+      "published_date": "2026-12-06",
+      "publication_precision": "day",
+      "id": "090df5055c237c681a4b",
+      "english_summary": "Arts Minister Malcolm Paul Agius Galea launched Mario Coleiro’s book about artist Mario Baldacchino, produced with Malta Libraries and Qormi’s Saint George Martyr External Festivities Committee. The committee also opened a Bambini exhibition promoting Maltese Christmas traditions.",
+      "evidence_status": "reported",
+      "evidence_quote": "",
+      "roles": [],
+      "viewpoint_structure": "multiple_viewpoints",
+      "viewpoints": [
+        {
+          "speaker": "Minister Malcolm Paul Agius Galea",
+          "summary": "The government should safeguard cultural heritage, support artists, and invest in arts and culture.",
+          "target": "Cultural heritage and arts support",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "The minister emphasised that, just as it is important to safeguard what those who came before us left behind, it is equally important to create the necessary opportunities for today’s artists to develop their talents and continue contributing to the cultural heritage we will pass on to future generations."
+        },
+        {
+          "speaker": "Mario Coleiro",
+          "summary": "He intended the publication as a tribute and record of Mario Baldacchino’s artistic contribution.",
+          "target": "The book and Maltese artistic heritage",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "For his part, author Mario Coleiro said, “Through this publication I wanted not only to pay tribute to the life and artistic work of Mario Baldacchino, but also to document his contribution to Maltese artistic heritage."
+        },
+        {
+          "speaker": "Matthew Azzopardi",
+          "summary": "He aimed to give the publication a visual identity reflecting the value of Baldacchino’s artistic heritage.",
+          "target": "The publication’s design",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "I hope this book will help present and future generations continue to discover and appreciate his work and the value it holds in our country’s cultural heritage.” Matthew Azzopardi, Public Relations Officer of the External Festivities Committee of Saint George Martyr, who was responsible for the book’s design, said, “My aim was, through the design, to give this publication a visual identity that"
+        }
+      ],
+      "confidence": 0.97,
+      "short_rationale": "The release reports a book launch, cultural-heritage preservation and an exhibition promoting Christmas traditions. These are arts and cultural activities, not a concrete national or collective security risk, protection measure, essential-system dependency, territorial claim, or resilience action. No security topic or actor role is supported. The minister, author and designer express distinct views about cultural preservation and the publication.",
+      "ticker_message": "Malta launches a book documenting artist Mario Baldacchino’s contribution to Maltese cultural heritage.",
+      "topics": [],
+      "relevance": "not_related",
+      "topic_contract_version": "government-topics-2",
+      "topic_review_version": "government-topic-review-4",
+      "related": false,
+      "primary_narrative": "none_unclear",
+      "secondary_narratives": [],
+      "classification_status": "provisional",
+      "classifier_prompt_version": "government-hybrid-7",
+      "review_sample": false,
+      "calibration_item": false,
+      "source_text_chars": 2522,
+      "translated_text_chars": 2451,
+      "translation_complete": true,
+      "ai_announcement": {
+        "status": "excluded",
+        "reason": "no_explicit_ai_reference"
+      },
+      "ai_announcement_review_version": 1
+    },
+    "dae4a78608ba699667fb": {
+      "country": "Malta",
+      "country_code": "MT",
+      "url": "https://departmentofinformation.gov.mt/press-release/2026/pr261707",
+      "title": "STQARRIJA MILL-MINISTERU GĦALL-INTERN U S-SIGURTÀ Il-Ministru Glenn Bedingfield jiltaqa’ mal-Ministru Libjan għall-Intern biex isaħħaħ il-koperazzjoni bejn iż-żewġ pajjiżi",
+      "published_at": "2026-10-13T22:00:00+00:00",
+      "published_date": "2026-10-14",
+      "publication_precision": "day",
+      "id": "dae4a78608ba699667fb",
+      "classification_status": "provisional",
+      "english_summary": "Malta's Minister for Home Affairs, Glenn Bedingfield, met his Libyan counterpart to discuss cooperation on irregular migration, security, and training. The collaboration includes law enforcement and maritime operations, with a proposed €500,000 training program to strengthen joint efforts against human trafficking and improve sea rescue capabilities.",
+      "relevance": "related",
+      "topics": [
+        "migration_displacement",
+        "civil_protection"
+      ],
+      "evidence_status": "reported",
+      "evidence_quote": "Minister for Home Affairs and Security, Glenn Bedingfield, held a meeting with the Libyan Minister for Home Affairs... with particular emphasis on irregular immigration and security... cooperation between Malta and Libya also includes other security areas and training... training courses are being planned for Libyan authorities in areas such as law enforcement, small boat management, boat and engine maintenance, maritime operations, and coordination of sea rescue.",
+      "roles": [
+        {
+          "entity": "Malta",
+          "entity_code": "MLT",
+          "role": "readiness",
+          "evidence_quote": "cooperation between the two countries is essential... training courses are being planned for Libyan authorities... The Ministry for Home Affairs and Security will continue to work to strengthen relations with other countries and promote cooperation that leads to concrete results.",
+          "rationale": "Malta is preparing and strengthening capabilities to address irregular immigration and maritime security through training and operational cooperation with Libya."
+        },
+        {
+          "entity": "Libya",
+          "entity_code": "OTHER",
+          "role": "readiness",
+          "evidence_quote": "training courses are being planned for Libyan authorities in areas such as law enforcement, small boat management, boat and engine maintenance, maritime operations, and coordination of sea rescue.",
+          "rationale": "Libya is collaborating with Malta to enhance its law enforcement, maritime surveillance, and sea rescue capabilities to confront irregular immigration challenges."
+        }
+      ],
+      "viewpoint_structure": "single_viewpoint",
+      "viewpoints": [
+        {
+          "speaker": "Minister for Home Affairs and Security Glenn Bedingfield",
+          "summary": "Libya plays a strategic role in irregular migration routes, making cooperation essential to tackle challenges such as human trafficking and to enhance maritime security capabilities through joint training programs.",
+          "target": "Bilateral cooperation between Malta and Libya on irregular immigration and security",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Libya holds an important strategic role for Malta and Europe... cooperation between Malta and Libya is essential to address irregular immigration challenges and strengthen efforts against human trafficking networks."
+        }
+      ],
+      "confidence": 0.95,
+      "short_rationale": "The communication describes Malta-Libya cooperation on irregular migration, human trafficking, and maritime security training, a direct national security and civil protection issue.",
+      "ticker_message": "Malta and Libya strengthen cooperation on irregular migration and maritime security with planned joint training programs.",
+      "related": true,
+      "primary_narrative": "migration_displacement",
+      "secondary_narratives": [
+        "civil_protection"
+      ],
+      "classifier_prompt_version": "government-hybrid-4",
+      "review_sample": false,
+      "calibration_item": false,
+      "source_text_chars": 2121,
+      "translated_text_chars": 2007,
+      "translation_complete": true,
+      "source_aliases": [
+        "https://www.gov.mt/en/Government/DOI/Press%20Releases/Pages/2026/10/14/PR261707.aspx"
+      ],
+      "ai_announcement": {
+        "status": "excluded",
+        "reason": "no_ai_in_saved_monitor_record"
+      },
+      "ai_announcement_review_version": 1
+    }
+  }
+}

@@ -3983,6 +3983,12 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                  "a role for their home government. A report that foreign nationals targeted U.S. "
                  "agencies portrays those agencies as targets; it does not portray the accused "
                  "persons' home countries as the victims.")
+        task += (" For each attributed viewpoint, choose a source passage containing that "
+                 "speaker's own proposition. Do not attach the previous speaker's closing "
+                 "remarks to the next named speaker or select a fragment that merely "
+                 "introduces the next quotation. A publication designer's visual-identity "
+                 "statement is distinct from an author's hope that readers value the work. "
+                 "Keep the exact supplied passage ID; never generate or shorten its quotation.")
         task += (" A binding court judgment or a call to comply alone is not an attack, "
                  "threat or coercive act against the respondent state. Atrocities against "
                  "a population in that state do not make the state their victim. "
