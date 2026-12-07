@@ -2,6 +2,7 @@
 
 import sys
 import io
+import json
 import zipfile
 import unittest
 from pathlib import Path
@@ -18,6 +19,22 @@ from repair_government_full_speech import full_speech_text
 
 
 class GovernmentReviewTests(unittest.TestCase):
+    def test_banquet_speech_rejects_rewritten_source_quotations(self):
+        corrections = json.loads((ROOT / 'data/government_corrections.json').read_text())
+        correction = next(c for c in corrections if c['id'] == '3d5b00da6913e879ed97')
+        source = correction['translation_evidence']['english_translation']
+        self.assertTrue(source_contains_quotes(source, correction))
+        for invented in (
+                'We will continue to support Ukraine. We will increase our defence spending, strengthen NATO and European security',
+                'Nor will we allow it to sponsor attacks on journalists, our Jewish communities here in Britain, and airbases without a response.'):
+            with self.subTest(quote=invented):
+                self.assertFalse(source_contains_quotes(source, {'roles': [dict(evidence_quote=invented)]}))
+
+    def test_banquet_speech_iran_keeps_its_country_identity(self):
+        from collect_government_news import role_country_codes_match
+        self.assertFalse(role_country_codes_match({'roles': [dict(entity='Iran', entity_code='OTHER')]}))
+        self.assertTrue(role_country_codes_match({'roles': [dict(entity='Iran', entity_code='IRN')]}))
+
     def test_translation_alias_cannot_overwrite_publication_date(self):
         english = dict(url="https://www.canada.ca/en/example", country_code="CA",
                        published_at="2026-11-09T05:00:00Z", published_date="2026-11-09")
