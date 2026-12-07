@@ -10442,10 +10442,16 @@
         "critical_infrastructure",
         "energy",
         "civil_protection"
+      ],
+      [
+        "critical_infrastructure",
+        "energy",
+        "civil_protection",
+        "technology_supply_chains"
       ]
     ]
   },
-  "review_note": "The saved record used only the publication notice. Exact archive/native date and complete official attached DOCX were verified; current source parser reads the full attachment. Historical classifier seed is absent, so the precise past omission cause is unproved. Existing full-source extraction guard is covered by the exact original XML fixture and notice-to-attachment regression. This is provisional agent review, not human sign-off or completion of the wider historical audit. All topics were considered; only clear source-backed protective propositions are added. No explicit artificial intelligence reference occurs in the complete source; the existing excluded AI decision and private attempts are unchanged.",
+  "review_note": "The saved record used only the publication notice. Exact archive/native date and complete official attached DOCX were verified; current source parser reads the full attachment. Historical classifier seed is absent, so the precise past omission cause is unproved. Existing full-source extraction guard is covered by the exact original XML fixture and notice-to-attachment regression. This is provisional agent review, not human sign-off or completion of the wider historical audit. All topics were considered; only clear source-backed protective propositions are added. No explicit artificial intelligence reference occurs in the complete source; the existing excluded AI decision and private attempts are unchanged. Follow-up source review of the automatic audit confirmed an additional technology_supply_chains omission: the institutional pillar explicitly calls for supply-chain resilience and reducing disruptions. This is a protective supply-chain action under the existing topic, not a requirement for an AI or technology keyword. The summary now states that concrete recommendation.",
   "original_notice_record": {
     "country": "China",
     "country_code": "CN",
@@ -10495,14 +10501,16 @@
   "topics": [
     "critical_infrastructure",
     "energy",
-    "civil_protection"
+    "civil_protection",
+    "technology_supply_chains"
   ],
   "evidence_status": "reported",
   "evidence_quote": "Support energy infrastructure interconnectivity where feasible and beneficial, facilitate energy transmission and trade, enhance the reliability, security and resilience of critical energy infrastructure and supply chains, to promote energy security and universal access to high-quality energy, while enabling technological innovation.",
   "topic_evidence": {
     "critical_infrastructure": "Support energy infrastructure interconnectivity where feasible and beneficial, facilitate energy transmission and trade, enhance the reliability, security and resilience of critical energy infrastructure and supply chains, to promote energy security and universal access to high-quality energy, while enabling technological innovation.",
     "energy": "Support energy infrastructure interconnectivity where feasible and beneficial, facilitate energy transmission and trade, enhance the reliability, security and resilience of critical energy infrastructure and supply chains, to promote energy security and universal access to high-quality energy, while enabling technological innovation.",
-    "civil_protection": "Enhance planning and implementing infrastructure projects, incorporating resilience measures, ex-ante investment in disaster risk reduction, and lifecycle cost considerations."
+    "civil_protection": "Enhance planning and implementing infrastructure projects, incorporating resilience measures, ex-ante investment in disaster risk reduction, and lifecycle cost considerations.",
+    "technology_supply_chains": "Improve supply chain connectivity by addressing chokepoints, enhancing resilience, boosting operational efficiency, minimizing disruptions, and strengthening value chains, including through leveraging relevant APEC works, such as the APEC Supply Chain Connectivity Framework Action Plan (SCFAP)."
   },
   "roles": [],
   "viewpoint_structure": "single_viewpoint",
@@ -10516,10 +10524,21 @@
     }
   ],
   "confidence": 0.94,
-  "english_summary": "APEC’s Connectivity Blueprint calls for resilient energy and communications infrastructure, disaster-risk reduction in infrastructure planning, and action on trade bottlenecks. Senior officials will review implementation annually from 2027 to 2030.",
-  "ticker_message": "APEC blueprint calls for resilient energy and communications infrastructure and disaster-risk reduction.",
-  "short_rationale": "Critical infrastructure and energy: the blueprint explicitly seeks reliability, security and resilience of critical energy infrastructure and trusted, secure and resilient communications networks. Civil protection: infrastructure planning must incorporate resilience measures and advance investment in disaster-risk reduction. These are policy recommendations, not completed projects. Autonomous transport and digitalisation do not establish artificial intelligence. A passing migration objective and ordinary sector or tourism initiatives do not establish additional security topics.",
-  "source_evidence_fingerprint_after": "c2757748113552dc0db41645cfbe9163a075336f5b2b6e5449bac4af6ba5a57d"
+  "english_summary": "APEC’s Connectivity Blueprint calls for resilient energy and communications infrastructure, stronger supply chains through action on chokepoints and disruptions, and disaster-risk reduction in infrastructure planning. Senior officials will review implementation annually from 2027 to 2030.",
+  "ticker_message": "APEC blueprint calls for resilient infrastructure and supply chains, action on chokepoints and disaster-risk reduction.",
+  "short_rationale": "Critical infrastructure and energy: the blueprint explicitly seeks reliability, security and resilience of critical energy infrastructure and trusted, secure and resilient communications networks. Civil protection: infrastructure planning must incorporate resilience measures and advance investment in disaster-risk reduction. Technology and supply chains: it explicitly seeks supply-chain resilience by addressing chokepoints, minimizing disruptions and strengthening value chains. These are policy recommendations, not completed projects. Autonomous transport and digitalisation do not establish artificial intelligence. A passing migration objective and ordinary sector or tourism initiatives do not establish additional security topics.",
+  "source_evidence_fingerprint_after": "c2757748113552dc0db41645cfbe9163a075336f5b2b6e5449bac4af6ba5a57d",
+  "prior_source_topic_review": {
+    "pr": 317,
+    "topics": [
+      "critical_infrastructure",
+      "energy",
+      "civil_protection"
+    ],
+    "english_summary": "APEC’s Connectivity Blueprint calls for resilient energy and communications infrastructure, disaster-risk reduction in infrastructure planning, and action on trade bottlenecks. Senior officials will review implementation annually from 2027 to 2030.",
+    "ticker_message": "APEC blueprint calls for resilient energy and communications infrastructure and disaster-risk reduction.",
+    "short_rationale": "Critical infrastructure and energy: the blueprint explicitly seeks reliability, security and resilience of critical energy infrastructure and trusted, secure and resilient communications networks. Civil protection: infrastructure planning must incorporate resilience measures and advance investment in disaster-risk reduction. These are policy recommendations, not completed projects. Autonomous transport and digitalisation do not establish artificial intelligence. A passing migration objective and ordinary sector or tourism initiatives do not establish additional security topics."
+  }
 },
 {
   "id": "f85440fc71bfc6fa9019",
