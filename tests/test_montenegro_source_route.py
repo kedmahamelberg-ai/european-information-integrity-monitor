@@ -20,6 +20,38 @@ PROXY = 'socks5h://127.0.0.1:40000'
 
 
 class MontenegroSourceRouteTests(unittest.TestCase):
+    def setUp(self):
+        for name in ['fetch', 'fetch_archive_with_route_fallback']:
+            reader = patch.object(c, name, side_effect=TimeoutError('original runner route failed'))
+            self.addCleanup(reader.stop)
+            reader.start()
+
+    def test_a_working_original_route_remains_first_even_with_the_proxy_configured(self):
+        with patch.dict(os.environ, MALTA_WARP_PROXY=PROXY), patch.object(c, 'fetch', return_value=(ARTICLE, b'original source')) as direct, patch.object(c.subprocess, 'run') as proxy:
+            self.assertEqual(c.fetch_montenegro_html(ARTICLE), (ARTICLE, b'original source'))
+            direct.assert_called_once_with(ARTICLE, timeout=20)
+            proxy.assert_not_called()
+
+    def test_destination_handshake_failure_has_one_local_ipv4_dns_attempt(self):
+        failed = SimpleNamespace(returncode=97, stdout=b'\n000', stderr=b'cannot complete SOCKS5 connection (4)')
+        valid = SimpleNamespace(returncode=0, stdout=b'<html>official source</html>\n200', stderr=b'')
+        with patch.dict(os.environ, MALTA_WARP_PROXY=PROXY), patch.object(c.subprocess, 'run', side_effect=[failed, valid]) as run:
+            self.assertEqual(c.fetch_montenegro_html(ARTICLE), (ARTICLE, b'<html>official source</html>'))
+            self.assertEqual(run.call_count, 2)
+            second = run.call_args.args[0]
+            self.assertIn('-4', second)
+            self.assertEqual(second[second.index('--proxy') + 1], 'socks5://127.0.0.1:40000')
+            self.assertEqual(second[-1], ARTICLE)
+            self.assertNotIn('-k', second)
+
+    def test_http_denials_and_other_direct_failures_are_not_routed_around(self):
+        import urllib.error
+        for error in [urllib.error.HTTPError(ARTICLE, 403, 'Forbidden', {}, None),
+                      RuntimeError('source identity changed')]:
+            with patch.dict(os.environ, MALTA_WARP_PROXY=PROXY), patch.object(c, 'fetch', side_effect=error), patch.object(c.subprocess, 'run') as proxy:
+                with self.assertRaises(type(error)): c.fetch_montenegro_html(ARTICLE)
+                proxy.assert_not_called()
+
     def test_exact_official_requests_use_only_the_local_verified_source_proxy(self):
         response = SimpleNamespace(returncode=0, stdout=b'<html>official source</html>\n200', stderr=b'')
         with patch.dict(os.environ, MALTA_WARP_PROXY=PROXY), patch.object(c.subprocess, 'run', return_value=response) as run:
