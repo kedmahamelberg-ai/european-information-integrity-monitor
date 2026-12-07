@@ -14,7 +14,8 @@ import urllib.error
 from collect_government_news import (ClassText, HYBRID, article_text, ask_openai,
                                      canada_release_date, fetch, literal_publisher_english,
                                      role_rationale_conflicts, source_contains_quotes, ai_reference,
-                                     AI_ANNOUNCEMENT_TERMS, grant_invitation_overstatement)
+                                     AI_ANNOUNCEMENT_TERMS, grant_invitation_overstatement,
+                                     viewpoint_structure_issues)
 from government_reviews import source_evidence_fingerprint
 from government_source_evidence import retain_source_evidence
 from government_copy_contract import COPY_FACT_GUIDANCE, copy_fact_issues
@@ -375,7 +376,8 @@ def audit_one(item):
             # must not turn an accessible source into an unverified record.
             pass
     hold = classification_hold(item)
-    issues = ([hold] if hold else []) + copy_fact_issues(source, {key:item.get(key) for key in ("english_summary", "ticker_message")})
+    issues = (([hold] if hold else []) + viewpoint_structure_issues(item)
+              + copy_fact_issues(source, {key:item.get(key) for key in ("english_summary", "ticker_message")}))
     if item.get("country_code") == "CA":
         article_day = canada_release_date(item["url"]).isoformat()
         official_date = article_day
@@ -566,12 +568,33 @@ def ai_copy_integrity(items):
             "source_review_complete": False, "model_requests": 0}
 
 
+def viewpoint_integrity(items):
+    """Check every cached record without inventing positions or retrying models."""
+    findings = {}
+    for item in items:
+        issues = viewpoint_structure_issues(item)
+        if not issues:
+            continue
+        fingerprint = hashlib.sha256(json.dumps({key:item.get(key) for key in
+            ('url', 'viewpoint_structure', 'viewpoints', 'human_reviewed')},
+            ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+        findings[item['id']] = {'country_code':item.get('country_code'),
+            'source_url':item.get('url'), 'status':'candidate_requires_source_review',
+            'input_fingerprint':fingerprint, 'human_reviewed':bool(item.get('human_reviewed')),
+            'issues':issues}
+    return {'scope':'Declared viewpoint structure/count consistency; no source or position approval',
+            'checked_records':len(items), 'findings':findings,
+            'source_review_complete':False, 'model_requests':0}
+
+
 def combine_audit_findings(source_findings, copy_findings):
     """Report copy candidates without changing provider/source failure holds."""
     combined = copy.deepcopy(source_findings)
     for ident, finding in copy_findings.items():
         if ident in combined:
-            combined[ident]["issues"].extend(copy.deepcopy(finding["issues"]))
+            for issue in finding['issues']:
+                if issue not in combined[ident]['issues']:
+                    combined[ident]['issues'].append(copy.deepcopy(issue))
         else:
             combined[ident] = copy.deepcopy(finding)
     return combined
@@ -616,6 +639,11 @@ def main():
     new_copy_ids = sorted(ident for ident, finding in integrity["findings"].items()
         if previous_copy_findings.get(ident, {}).get("input_fingerprint") != finding["input_fingerprint"])
     state["ai_copy_integrity"] = integrity
+    previous_viewpoint_findings = (state.get('viewpoint_integrity') or {}).get('findings', {})
+    viewpoint_check = viewpoint_integrity(snapshot['items'])
+    new_viewpoint_ids = sorted(ident for ident, finding in viewpoint_check['findings'].items()
+        if previous_viewpoint_findings.get(ident, {}).get('input_fingerprint') != finding['input_fingerprint'])
+    state['viewpoint_integrity'] = viewpoint_check
     seen_ids.update(item["id"] for item in snapshot["items"])
     def save_progress():
         state["checked"], state["findings"], state["attempted"] = checked, findings, attempted
@@ -685,12 +713,16 @@ def main():
         **audit_progress(snapshot["items"], checked, findings, attempted),
         "newly_attempted_ids": processed,
         "ai_copy_integrity": integrity, "newly_ai_copy_flagged_ids": new_copy_ids,
-        "open_candidate_findings": combine_audit_findings(findings, integrity["findings"])},
+        "viewpoint_integrity": viewpoint_check, "newly_viewpoint_flagged_ids": new_viewpoint_ids,
+        "open_candidate_findings": combine_audit_findings(
+            combine_audit_findings(findings, integrity["findings"]), viewpoint_check['findings'])},
         ensure_ascii=False, indent=2) + "\n")
     print(json.dumps({"attempted": len(processed), "checked_total": len(checked),
                       "open_candidates": len(findings),
                       "ai_copy_announcements_checked": integrity["checked_announcements"],
-                      "ai_copy_candidates": len(integrity["findings"])}))
+                      "ai_copy_candidates": len(integrity["findings"]),
+                      "viewpoint_records_checked": viewpoint_check['checked_records'],
+                      "viewpoint_candidates": len(viewpoint_check['findings'])}))
 
 
 if __name__ == "__main__":

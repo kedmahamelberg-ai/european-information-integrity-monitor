@@ -3467,6 +3467,24 @@ def literal_publisher_english(item, source):
     return source if is_english_government_source(item) else None
 
 
+def viewpoint_structure_issues(labels):
+    """Known viewpoint structure requires retained attributed propositions.
+
+    This checks internal consistency only, not whether a stance or security
+    topic is supported. Several aligned speakers need not be competing views.
+    """
+    structure = labels.get('viewpoint_structure')
+    minimum = {'single_viewpoint': 1, 'multiple_viewpoints': 2}.get(structure) if isinstance(structure, str) else None
+    records = labels.get('viewpoints')
+    if minimum and (not isinstance(records, list) or len(records) < minimum):
+        return [{'field': 'viewpoints', 'kind': 'label',
+                 'evidence': f"viewpoint_structure={labels.get('viewpoint_structure')}; "
+                             f"retained viewpoints={len(records) if isinstance(records, list) else 'invalid'}",
+                 'explanation': 'The declared structure has no sufficient retained attributed propositions; '
+                                'review the complete source before restoring speaker, target, sentiment and exact evidence.'}]
+    return []
+
+
 def role_rationale_conflicts(labels):
     """Reject an explicit denial of its own assigned role, not nuanced prose."""
     for role in labels.get('roles', []):
@@ -3797,6 +3815,13 @@ def verified_hornet_name(source, copy):
 
 
 def topic_repair_feedback(error):
+    if str(error) == 'viewpoint_structure_without_attributed_propositions':
+        return ('\nThe declared viewpoint structure has no matching attributed propositions. '
+                'Re-read the complete source and retain its supported speakers, positions and '
+                'literal evidence: at least one for single_viewpoint and two for '
+                'multiple_viewpoints. Aligned speakers may share one position. Use unclear '
+                'only when the source cannot distinguish a position. Do not invent a '
+                'security topic or role to describe a routine diplomatic position.')
     if str(error) == 'role_rationale_contradicts_assigned_role':
         return ('\nThe role evidence or rationale contradicts the selected role. '
                 'under_pressure describes the attacked, coerced or threatened actor; '
@@ -4017,6 +4042,12 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
              "one heading are not fifteen main agenda matters. Do not flatten a final "
              "sub-item number into a total for the whole release. When the source does not "
              "state an unambiguous total, omit the total and summarize the actual categories.")
+    if classification:
+        task += (" A known single_viewpoint requires at least one attributed viewpoint record; "
+                 "multiple_viewpoints requires at least two competing propositions. Do not return "
+                 "a known viewpoint structure with an empty viewpoint list. Non-security content "
+                 "may have empty topics and roles while still reporting an attributable position. "
+                 "Use unclear only when the complete source cannot establish the viewpoint structure.")
     if stage == "translation":
         task += (" Preserve the counted noun and the attachment of each amount or qualifier: "
                  "criminal organizations dismantled are not cases, and a refinery contribution "
@@ -4183,6 +4214,8 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                     raise ModelOutputError("empty_summary" if summary_only else "empty_translation_or_summary",splittable=True)
                 if classification:
                     parsed = materialize_classification_quotes(parsed, passages)
+                    if viewpoint_structure_issues(parsed):
+                        raise TopicCoverageError('viewpoint_structure_without_attributed_propositions')
                     if not role_country_codes_match(parsed):
                         raise TopicCoverageError('role_country_code_mismatch')
                     if role_rationale_conflicts(parsed):

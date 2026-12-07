@@ -11310,5 +11310,74 @@
     "english_summary"
   ],
   "review_note": "The independently refetched complete4399-character official press-release body exactly matches the retained native source. It has13main numbered headings and15personnel sub-items under heading13(27leaf entries), not15matters overall. Remove the unsupported global count, describe the actual categories and proposal status in natural English, and retain majority-consent/no-session process and2Decemberevent date. Publication date3December is unchanged. The associated27session materials are separate linked documents and were not silently merged into this press-release corpus; no whole-annex or translation/source-date/topic/role/AI approval is claimed. Preserve ticker, source URL/IDs, all labels/status/AIdecisions/private seeds and signed history. Accept the independently confirmed count part of the old model allegation; omitting one secondary conference from an18-wordticker is not a substantive source error."
+},
+{
+  "id": "81b3cd47f79d25da53d2",
+  "review_origin": "source_reviewed_agent",
+  "reviewed_at": "2026-12-07T22:13:14.759936+00:00",
+  "source_url": "https://www.primeminister.am/en/press-release/item/2026/12/07/Nikol-Pashinyan-King-of-Jordan/",
+  "reviewed_source_sha256": "ff7183a2fadd3e8012a873001709270aa2d2613a35b35d25e740bbbc605a827b",
+  "source_text_sha256": "ff7183a2fadd3e8012a873001709270aa2d2613a35b35d25e740bbbc605a827b",
+  "source_evidence_fingerprint": "8ed86999259b55e7aaa326710bbb594ee92b4f826c171c5c5158d704b37060fa",
+  "reviewed_identity": {
+    "url": "https://www.primeminister.am/en/press-release/item/2026/12/07/Nikol-Pashinyan-King-of-Jordan/",
+    "title": "The Prime Minister of Armenia and the King of Jordan discuss issues related to the development of bilateral cooperation",
+    "published_at": "2026-12-06T20:00:00+00:00",
+    "source_text_chars": 1115,
+    "translated_text_chars": 1115
+  },
+  "viewpoints_only": true,
+  "viewpoints_before": [],
+  "viewpoint_structure_before": "single_viewpoint",
+  "viewpoints": [
+    {
+      "speaker": "King Abdullah II and Prime Minister Nikol Pashinyan",
+      "summary": "The King and Prime Minister emphasized the importance of developing bilateral relations.",
+      "target": "Armenia–Jordan relations",
+      "speaker_sentiment": "positive",
+      "evidence_quote": "deepening ties across various sectors. Prime Minister Pashinyan expressed gratitude for the warm hospitality, underscoring the importance of developing relations with Jordan."
+    }
+  ],
+  "viewpoint_structure": "single_viewpoint",
+  "review_scope": [
+    "viewpoints"
+  ],
+  "review_note": "The exact complete publisher English original and7December archive agree with the saved identity/date and source lengths. Restore the explicitly reported shared favorable position on bilateral cooperation, with a continuous literal source quotation and named attribution. No competing position is reported. Preserve correct non-security topics/roles/relevance, AI exclusion, summary/ticker/date/ID/private seeds/status and signed history. This source-reviewed agent correction is not human approval or a global source-audit pass. Full originals are retained in the private source-review receipt rather than reproduced in the public correction. The short literal evidence quotation and native-source digest identify the reviewed original.",
+  "reviewed_quote_sha256": "34115a7ac5f95fb0a260d0a8bec8c6b45cca5eac7d4248aea4125fd0364932bb"
+},
+{
+  "id": "f9a847a032fb640c3d95",
+  "review_origin": "source_reviewed_agent",
+  "reviewed_at": "2026-12-07T22:13:14.760396+00:00",
+  "source_url": "https://www.primeminister.am/en/press-release/item/2026/12/07/Nikol-Pashinyan-president-of-Italy/",
+  "reviewed_source_sha256": "84d272021a6b78421166c859eb3ba4529b6f5aadf178a86d49eee66d4d7b22d7",
+  "source_text_sha256": "84d272021a6b78421166c859eb3ba4529b6f5aadf178a86d49eee66d4d7b22d7",
+  "source_evidence_fingerprint": "6066bc957b37363da7304f9b9d8cf424dd160bf0d718d1361ae0ba58bb87fe30",
+  "reviewed_identity": {
+    "url": "https://www.primeminister.am/en/press-release/item/2026/12/07/Nikol-Pashinyan-president-of-Italy/",
+    "title": "Prime Minister Pashinyan holds brief conversation with the President of Italy",
+    "published_at": "2026-12-06T20:00:00+00:00",
+    "source_text_chars": 458,
+    "translated_text_chars": 458
+  },
+  "viewpoints_only": true,
+  "viewpoints_before": [],
+  "viewpoint_structure_before": "unclear",
+  "viewpoints": [
+    {
+      "speaker": "Nikol Pashinyan and Sergio Mattarella",
+      "summary": "The two leaders emphasized the importance of developing and expanding bilateral cooperation.",
+      "target": "Armenia–Italy cooperation",
+      "speaker_sentiment": "positive",
+      "evidence_quote": "Nikol Pashinyan and Sergio Mattarella emphasized the importance of the consistent development and expansion of ties across various sectors."
+    }
+  ],
+  "viewpoint_structure": "single_viewpoint",
+  "review_scope": [
+    "viewpoint_structure",
+    "viewpoints"
+  ],
+  "review_note": "The exact complete publisher English original and7December archive agree with the saved identity/date and source lengths. Restore the explicitly reported shared favorable position on bilateral cooperation, with a continuous literal source quotation and named attribution. No competing position is reported. Preserve correct non-security topics/roles/relevance, AI exclusion, summary/ticker/date/ID/private seeds/status and signed history. This source-reviewed agent correction is not human approval or a global source-audit pass. Full originals are retained in the private source-review receipt rather than reproduced in the public correction. The short literal evidence quotation and native-source digest identify the reviewed original.",
+  "reviewed_quote_sha256": "aa462dc75083daffccc4890d67b3951a2c994b67645f808248e5becf9def1b3a"
 }
 ]

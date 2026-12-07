@@ -251,6 +251,53 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             item["roles_source_reviewed_sha256"] = reviewed_hash
             applied.append(item["id"])
             continue
+        if "viewpoints_only" in correction:
+            # Restore one source-backed shared position without rewriting
+            # topics, roles, copy, qualification or private model provenance.
+            allowed = {'id', 'review_origin', 'reviewed_at', 'source_url',
+                       'reviewed_source_sha256', 'source_text_sha256',
+                       'source_evidence_fingerprint', 'review_note', 'review_scope',
+                       'reviewed_identity', 'reviewed_quote_sha256', 'viewpoints_only',
+                       'viewpoints_before', 'viewpoint_structure_before',
+                       'viewpoints', 'viewpoint_structure'}
+            before, after = correction.get('viewpoints_before'), correction.get('viewpoints')
+            old_structure = correction.get('viewpoint_structure_before')
+            scope = (['viewpoints'] if old_structure == 'single_viewpoint'
+                     else ['viewpoint_structure', 'viewpoints'])
+            valid = (correction['viewpoints_only'] is True
+                     and correction.get('review_origin') == 'source_reviewed_agent'
+                     and item.get('classification_status') == 'provisional'
+                     and not set(correction) - allowed and bool(evidence_fingerprint)
+                     and correction.get('reviewed_identity') == {
+                         key: item.get(key) for key in SOURCE_EVIDENCE_FIELDS}
+                     and not item.get('source_revision_pending') and not item.get('source_revision_sha256')
+                     and isinstance(reviewed_hash, str) and len(reviewed_hash) == 64
+                     and all(char in '0123456789abcdef' for char in reviewed_hash)
+                     and reviewed_hash == correction.get('source_text_sha256')
+                     and before == [] and isinstance(after, list) and len(after) == 1
+                     and isinstance(old_structure, str) and old_structure in {'single_viewpoint', 'unclear'}
+                     and correction.get('viewpoint_structure') == 'single_viewpoint'
+                     and item.get('viewpoint_structure') in {old_structure, 'single_viewpoint'}
+                     and item.get('viewpoints') in (before, after)
+                     and correction.get('review_scope') == scope)
+            if valid:
+                row = after[0]
+                valid = (isinstance(row, dict) and set(row) == {
+                    'speaker', 'summary', 'target', 'speaker_sentiment', 'evidence_quote'}
+                    and all(isinstance(value, str) and value.strip() for value in row.values())
+                    and row['speaker_sentiment'] in {'positive', 'negative', 'mixed', 'neutral', 'unclear'}
+                    and 20 <= len(row['evidence_quote']) <= 500
+                    and len(row['evidence_quote'].split()) <= 25
+                    and hashlib.sha256(row['evidence_quote'].encode()).hexdigest()
+                        == correction.get('reviewed_quote_sha256'))
+            if not valid:
+                stale.append(item['id'])
+                continue
+            item['viewpoints'] = after
+            item['viewpoint_structure'] = 'single_viewpoint'
+            item['source_text_sha256'] = reviewed_hash
+            applied.append(item['id'])
+            continue
         if "copy_only" in correction:
             # A bounded wording repair must not certify or change the remaining
             # classification, AI decision, signed history or private request pins.

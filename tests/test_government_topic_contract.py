@@ -34,7 +34,9 @@ class TopicContractTests(unittest.TestCase):
         for field in ("relevance", "topics", "topic_checks"):
             del labels[field]
         decisions = self.topic_review_answer({"water": "p1", "artificial_intelligence": "p1"})
-        return {**labels, "evidence_quote":"p1",
+        return {**labels, "evidence_quote":"p1", "viewpoints": [{
+                    "speaker": "Narrator", "summary": "The source describes the policy.",
+                    "target": "The policy", "speaker_sentiment": "neutral", "evidence_quote": "p1"}],
                 **{key: decisions[key] for key in ("source_sufficient", "topic_checks")}}
 
     def test_expanded_terms_are_consistent_in_priority_and_published_copy(self):
