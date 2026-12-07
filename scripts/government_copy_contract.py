@@ -6,6 +6,8 @@ from pathlib import Path
 # These are observed output-corruption shapes, not language or topic filters.
 # A literal occurrence in the supplied source remains quotable.
 _COPY_ARTIFACT = re.compile(r"(?<=[A-Za-z])\|(?=[A-Za-z])|[,;]\s*\.json\b|[\ufffd\U00010102]|[A-Za-z][’']\d{2,}(?:[.,]\d+)+\b|\b(?:and|or|but)[’'][A-Za-z]{2,}\b", re.I)
+_COPY_ENDING = re.compile(r'\b(?:a|an)\s+(?:capable|effective|reliable|powerful|strong)[.!?]?\s*$', re.I)
+_COPY_JOINED_VERB = re.compile(r'\b(?:improve|increase|reduce|ensure|strengthen|moderni[sz]e)(?:-[A-Za-z]+){3,}\b', re.I)
 
 
 def unsupported_copy_artifacts(source, fields):
@@ -13,7 +15,8 @@ def unsupported_copy_artifacts(source, fields):
     original = (source or '').casefold()
     return [{'field': field, 'artifact': match[0]}
             for field, value in fields.items() if isinstance(value, str)
-            for match in _COPY_ARTIFACT.finditer(value)
+            for pattern in (_COPY_ARTIFACT, _COPY_ENDING, _COPY_JOINED_VERB)
+            for match in pattern.finditer(value)
             if match[0].casefold() not in original]
 
 SOURCE_EVIDENCE_GUIDANCE = (
@@ -30,6 +33,9 @@ SOURCE_EVIDENCE_GUIDANCE = (
     "semantic match as a mismatch. To meet copy limits, omit secondary detail instead of "
     "joining an ordinary phrase with invented hyphens or changing its spaces. Retain "
     "natural established compounds and the source's actual proposal/approval status."
+    " End a ticker with a complete sentence or phrase; do not drop an adjective's noun "
+    "to meet the word limit. Name a person only when the supplied source identifies "
+    "them; do not expand an unnamed president or minister from outside knowledge."
 )
 
 COPY_FACT_GUIDANCE = (

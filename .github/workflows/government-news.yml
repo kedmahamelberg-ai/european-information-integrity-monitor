@@ -8,6 +8,7 @@ on:
       - '.github/workflows/government-news.yml'
       - 'scripts/collect_government_news.py'
       - 'data/government_corrections.json'
+      - 'data/government_summary_overrides.json'
       - 'scripts/government_topic_contract.py'
       - 'scripts/continue_government_ai_archive.py'
   workflow_dispatch:

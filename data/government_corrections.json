@@ -10056,5 +10056,105 @@
     },
     "topic_contract_version": "government-topics-2",
     "source_evidence_fingerprint_after": "21f0b85f834e986736efce1285b6a532f0113de5a33410a6bb47ba73b7fabb3f"
+  },
+  {
+    "id": "3bb0b529c177ee709677",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-07T08:30:34.858611+00:00",
+    "source_url": "https://primeminister.kz/kz/news/olzhas-bektenov-pen-roman-sklyar-karagandy-oblysynyn-aktivine-zhana-akimdi-tanystyrdy-32194",
+    "reviewed_source_sha256": "8d21a387e52cecdd1b3329c2af4860f024acca330b02f09adcc9d7609acb0f93",
+    "source_text_sha256": "8d21a387e52cecdd1b3329c2af4860f024acca330b02f09adcc9d7609acb0f93",
+    "source_evidence_fingerprint": "56edf64723b0af06f2b0513f98b727bb8d97183c46a3e3ec427095a22f1427a2",
+    "reviewed_identity": {
+      "url": "https://primeminister.kz/kz/news/olzhas-bektenov-pen-roman-sklyar-karagandy-oblysynyn-aktivine-zhana-akimdi-tanystyrdy-32194",
+      "title": "Олжас Бектенов пен Роман Скляр Қарағанды облысының активіне жаңа әкімді таныстырды",
+      "published_at": "2026-12-07T05:23:00+00:00",
+      "source_text_chars": 3898,
+      "translated_text_chars": 4069
+    },
+    "copy_only": true,
+    "copy_before": {
+      "ticker_message": "Kazakhstan’s prime minister outlined regional infrastructure upgrades, including water systems, and measures to modernize power plants and improve-energy-supply-reliability.",
+      "english_summary": "On December 7, 2026, President Kassym-Jomart Tokayev appointed Oraz Taurbekov as Karaganda Region’s akim after 173 deputies supported his candidacy. Prime Minister Olzhas Bektenov outlined regional priorities, including industrial productivity through digitalization and artificial intelligence, infrastructure upgrades, safety, employment and tourism."
+    },
+    "ticker_message": "Kazakhstan’s prime minister calls for reliable energy supplies and infrastructure upgrades in Karaganda Region.",
+    "review_scope": [
+      "ticker_message",
+      "english_summary"
+    ],
+    "review_note": "Complete exact original source read. Repair malformed ticker only, without reclassifying topics/roles/AI or certifying the remaining item audit. Keep all signed decisions, saved source identity, original classifications and private request pins. Current copy guard now rejects the observed generated verb-chain or unfinished adjective unless literally present in the source; no provider replay or global version reset. The full native article says the president appointed the regional leader but does not name Tokayev; keep the appointing office rather than add a personal identity from outside the supplied article. The explicit instruction to introduce AI for industrial productivity supports the unchanged independent AI decision; remaining topic/translation details still require their separate audit.",
+    "english_summary": "On December 7, 2026, Kazakhstan’s president appointed Oraz Taurbekov as Karaganda Region’s akim after 173 deputies supported his candidacy. Prime Minister Olzhas Bektenov outlined regional priorities, including industrial productivity through digitalization and artificial intelligence, infrastructure upgrades, safety, employment and tourism.",
+    "source_evidence_fingerprint_after": "56edf64723b0af06f2b0513f98b727bb8d97183c46a3e3ec427095a22f1427a2"
+  },
+  {
+    "id": "ea5fdead96fcb4967c72",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-07T08:30:34.859803+00:00",
+    "source_url": "https://www.primeminister.am/en/press-release/item/2026/12/05/Nikol-Pashinyan-Business-Workshop/",
+    "reviewed_source_sha256": "7bd331056a50f404fdd60f1cf0bf3f827ac17ff3e0ae65fde64e71f37c5624bc",
+    "source_text_sha256": "7bd331056a50f404fdd60f1cf0bf3f827ac17ff3e0ae65fde64e71f37c5624bc",
+    "source_evidence_fingerprint": "ce92f18884e3a5d4cef3a001233959a60aaf57c45006dfe308c3fd5337aebb3f",
+    "reviewed_identity": {
+      "url": "https://www.primeminister.am/en/press-release/item/2026/12/05/Nikol-Pashinyan-Business-Workshop/",
+      "title": "The state cannot solve any of the challenges it faces without economic development: Prime Minister attends a business workshop",
+      "published_at": "2026-12-04T20:00:00+00:00",
+      "source_text_chars": 10531,
+      "translated_text_chars": 10531
+    },
+    "copy_only": true,
+    "copy_before": {
+      "ticker_message": "Armenian PM links economic development to national security and says security requires strong institutions, services and a capable."
+    },
+    "ticker_message": "Armenia’s prime minister links economic development and tax revenue to the costs of national security.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "review_note": "Complete exact original source read. Repair malformed ticker only, without reclassifying topics/roles/AI or certifying the remaining item audit. Keep all signed decisions, saved source identity, original classifications and private request pins. Current copy guard now rejects the observed generated verb-chain or unfinished adjective unless literally present in the source; no provider replay or global version reset.",
+    "source_evidence_fingerprint_after": "ce92f18884e3a5d4cef3a001233959a60aaf57c45006dfe308c3fd5337aebb3f"
+  },
+  {
+    "id": "78a43947ff5a4560e2d7",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-07T09:05:28.914623+00:00",
+    "source_url": "https://www.whitehouse.gov/releases/2026/12/ambassador-waltz-attorney-general-blanche-take-president-trumps-winning-record-to-the-sunday-shows/",
+    "reviewed_source_sha256": "915d7b4090e89f01c84a94995c3b6fe2c93be41d023388ddd153bb66bdeb0c7c",
+    "source_text_sha256": "915d7b4090e89f01c84a94995c3b6fe2c93be41d023388ddd153bb66bdeb0c7c",
+    "source_evidence_fingerprint": "1ae23b5b129bc7baa10e76b1ab4bdd53fe8c04e595e20717728cb0cb89d0dca2",
+    "source_text_chars": 3353,
+    "translated_text_chars": 3353,
+    "source_repair_only": true,
+    "resolves_classification_error": "publisher_english_summary_invalid_length",
+    "review_note": "The complete exact English original and retained pending summary seed were inspected. The first summary exceeded 45 words before any classifier call; its overlong returned text was not retained. Use the exact-source-hash-bound reviewed summary without another summary model call, preserve the original pending checkpoint, and allow the ordinary first classification. This is not a classification approval or a human review. No AI claim is present; Nvidia/chip names alone do not establish AI.",
+    "source_evidence_fingerprint_after": "880ad119a781bbc4fe01841311368d0a6455ad7631ad077383ebc2d06d482843"
+  },
+  {
+    "id": "c888a90516a5710be7b0",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-07T09:05:28.915139+00:00",
+    "source_url": "https://english.www.gov.cn/news/202612/07/content_WS6b165ab7c6d00ca5f9a0ec77.html",
+    "reviewed_source_sha256": "f5b0ef24fe3bcecc5ec71219e7e1f1f80bb831ba8b6b19a363f74c57edd4d96b",
+    "source_text_sha256": "f5b0ef24fe3bcecc5ec71219e7e1f1f80bb831ba8b6b19a363f74c57edd4d96b",
+    "source_evidence_fingerprint": "ab7f739d47511053734d00b396f82904f39c39ef28e95161176005c5c80d5575",
+    "source_text_chars": 1004,
+    "translated_text_chars": 1004,
+    "source_repair_only": true,
+    "resolves_classification_error": "publisher_english_summary_invalid_length",
+    "review_note": "The complete exact English original and retained pending summary seed were inspected. The first summary exceeded 45 words before any classifier call; its overlong returned text was not retained. Use the exact-source-hash-bound reviewed summary without another summary model call, preserve the original pending checkpoint, and allow the ordinary first classification. This is not a classification approval or a human review. No AI claim is present; Nvidia/chip names alone do not establish AI.",
+    "source_evidence_fingerprint_after": "d2db457c208c3ad61e7340fb2c146b4ced772e818075bafe38f8fa63b98cd68c"
+  },
+  {
+    "id": "77c4d4e3922a374fa23a",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-07T09:05:28.915344+00:00",
+    "source_url": "https://www.canada.ca/en/women-gender-equality/news/2026/12/statement-by-minister-rechie-valdez-on-the-national-day-of-remembrance-and-action-on-violence-against-women.html",
+    "reviewed_source_sha256": "f007657cb74c2865dca8e971fb2b2d70eaf80e63f08ec82b77645b1d0f70403d",
+    "source_text_sha256": "f007657cb74c2865dca8e971fb2b2d70eaf80e63f08ec82b77645b1d0f70403d",
+    "source_evidence_fingerprint": "4f66a24f57e360e17611343a729b70f90d206750d22e79519c423164a1566b68",
+    "source_text_chars": 3605,
+    "translated_text_chars": 3605,
+    "source_repair_only": true,
+    "resolves_classification_error": "publisher_english_summary_invalid_length",
+    "review_note": "The complete exact English original and retained pending summary seed were inspected. The first summary exceeded 45 words before any classifier call; its overlong returned text was not retained. Use the exact-source-hash-bound reviewed summary without another summary model call, preserve the original pending checkpoint, and allow the ordinary first classification. This is not a classification approval or a human review. No AI claim is present; Nvidia/chip names alone do not establish AI.",
+    "source_evidence_fingerprint_after": "fd1b40cd49bdf3ee8516b55624904fd1931607065d5ffb614fc6eb42175fdb62"
   }
 ]

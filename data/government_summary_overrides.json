@@ -60,5 +60,35 @@
       "field": "classification_error: summary_exceeds_45_words",
       "evidence": "The full Bulgarian release covers cohesion funding, Black Sea security costs, EU revenue contributions and targeted non-military support for Bulgarian communities in Ukraine."
     }
+  },
+  {
+    "id": "78a43947ff5a4560e2d7",
+    "url": "https://www.whitehouse.gov/releases/2026/12/ambassador-waltz-attorney-general-blanche-take-president-trumps-winning-record-to-the-sunday-shows/",
+    "source_sha256": "915d7b4090e89f01c84a94995c3b6fe2c93be41d023388ddd153bb66bdeb0c7c",
+    "short_english_summary": "The White House highlights Mike Waltz’s and Todd Blanche’s television remarks on chip supply chains and export enforcement, Russia sanctions and Ukraine weapons sales. It also reports Blanche’s comments on justice for Fort Hood victims.",
+    "review_notes": {
+      "fault_type": "editorial_summary_validation",
+      "evidence": "The complete exact English original and retained pending summary seed were inspected. The first summary exceeded 45 words before any classifier call; its overlong returned text was not retained. Use the exact-source-hash-bound reviewed summary without another summary model call, preserve the original pending checkpoint, and allow the ordinary first classification. This is not a classification approval or a human review. No AI claim is present; Nvidia/chip names alone do not establish AI."
+    }
+  },
+  {
+    "id": "c888a90516a5710be7b0",
+    "url": "https://english.www.gov.cn/news/202612/07/content_WS6b165ab7c6d00ca5f9a0ec77.html",
+    "source_sha256": "f5b0ef24fe3bcecc5ec71219e7e1f1f80bb831ba8b6b19a363f74c57edd4d96b",
+    "short_english_summary": "Xi Jinping chaired a Communist Party leadership meeting on 2027 economic work and anti-corruption efforts. The meeting called for prioritising domestic demand and employment, more proactive fiscal policy and appropriately accommodative monetary policy.",
+    "review_notes": {
+      "fault_type": "editorial_summary_validation",
+      "evidence": "The complete exact English original and retained pending summary seed were inspected. The first summary exceeded 45 words before any classifier call; its overlong returned text was not retained. Use the exact-source-hash-bound reviewed summary without another summary model call, preserve the original pending checkpoint, and allow the ordinary first classification. This is not a classification approval or a human review. No AI claim is present; Nvidia/chip names alone do not establish AI."
+    }
+  },
+  {
+    "id": "77c4d4e3922a374fa23a",
+    "url": "https://www.canada.ca/en/women-gender-equality/news/2026/12/statement-by-minister-rechie-valdez-on-the-national-day-of-remembrance-and-action-on-violence-against-women.html",
+    "source_sha256": "f007657cb74c2865dca8e971fb2b2d70eaf80e63f08ec82b77645b1d0f70403d",
+    "short_english_summary": "Minister Rechie Valdez commemorated the 14 women killed at Polytechnique Montréal and described federal measures against gender-based violence. She outlined planned renewed funding for the national action plan and crisis hotlines, alongside support for victims and survivors.",
+    "review_notes": {
+      "fault_type": "editorial_summary_validation",
+      "evidence": "The complete exact English original and retained pending summary seed were inspected. The first summary exceeded 45 words before any classifier call; its overlong returned text was not retained. Use the exact-source-hash-bound reviewed summary without another summary model call, preserve the original pending checkpoint, and allow the ordinary first classification. This is not a classification approval or a human review. No AI claim is present; Nvidia/chip names alone do not establish AI."
+    }
   }
 ]

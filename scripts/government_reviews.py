@@ -147,6 +147,36 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
         if evidence_fingerprint and not citation_fingerprints(item,source_evidence_fingerprint)&allowed_evidence and not repaired_full_source:
             stale.append(item["id"])
             continue
+        if "copy_only" in correction:
+            # A bounded wording repair must not certify or change the remaining
+            # classification, AI decision, signed history or private request pins.
+            allowed = {"id", "review_origin", "reviewed_at", "source_url",
+                       "reviewed_source_sha256", "source_text_sha256",
+                       "source_evidence_fingerprint", "source_evidence_fingerprint_after",
+                       "review_note", "review_scope", "reviewed_identity", "copy_only",
+                       "copy_before", "english_summary", "ticker_message"}
+            before = correction.get("copy_before") or {}
+            fields = set(before)
+            if (correction["copy_only"] is not True
+                    or correction.get("review_origin") != "source_reviewed_agent"
+                    or item.get("classification_status") != "provisional"
+                    or not reviewed_hash or len(reviewed_hash) != 64
+                    or any(char not in "0123456789abcdef" for char in reviewed_hash)
+                    or reviewed_hash != correction.get("source_text_sha256")
+                    or not evidence_fingerprint or set(correction) - allowed
+                    or not fields or not fields <= {"english_summary", "ticker_message"}
+                    or set(correction.get("review_scope") or []) != fields
+                    or any(not isinstance(before[field], str)
+                           or not isinstance(correction.get(field), str)
+                           or not 1 <= len(correction[field].split()) <= (45 if field == "english_summary" else 18)
+                           or item.get(field) not in (before[field], correction[field])
+                           for field in fields)):
+                stale.append(item["id"])
+                continue
+            item.update({field: correction[field] for field in fields})
+            item["source_text_sha256"] = correction["source_text_sha256"]
+            applied.append(item["id"])
+            continue
         reviewed_ai = correction.get("reviewed_ai_announcement")
         ai_decision = None
         if reviewed_ai is not None:
