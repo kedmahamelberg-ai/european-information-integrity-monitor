@@ -88,6 +88,10 @@ class GovernmentSummaryIntegrityTests(unittest.TestCase):
         fixtures=json.loads((ROOT/'tests/fixtures/dec7_afternoon_summary_sources.json').read_text())
         self.assertEqual(set(fixtures), {x['id'] for x in corrections})
         for correction in corrections:
+            # This fixture exercises the original copy-only contract. The
+            # complete same-source follow-up is covered with retained records
+            # in test_government_followup_reviews.
+            correction = {k:v for k,v in correction.items() if k != 'viewpoint_followup'}
             source=fixtures[correction['id']]
             self.assertEqual(hashlib.sha256(source['complete_source'].encode()).hexdigest(),
                              correction['reviewed_source_sha256'])

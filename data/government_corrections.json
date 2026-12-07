@@ -10877,7 +10877,41 @@
       "ticker_message"
     ],
     "review_note": "December 7 afternoon summary-integrity repair: Complete exact original and its scheduled official archive identity read. Correct word concatenation, malformed script/punctuation or an unfinished sentence with fewer complete propositions under 45 words. Do not recertify or change any other topic, role, AI decision, translation, signed history or private model hold. The discarded successful translation seed prevents proving which internal model stage introduced every defect; observed output and the insufficient final copy guard are proved. Existing publisher extraction is complete. No model replay or audit policy/cohort reset. Follow-up exact-source review also repairs the unfinished/foreign-script ticker. The UK source explicitly announces a new package while continuing earlier support; no false removal of new is made. Its location claim is kept as service members in Ukraine rather than an inferred nationality. The Croatian source provides an 8December effective date for seven-day prices, with unchanged diesel. Provisional copy-only scope; other topic/role/translation fields remain unapproved.",
-    "ticker_message": "Croatia retains seven-day fuel-price regulations from 8 December: petrol and LPG prices rise; diesel stays unchanged."
+    "ticker_message": "Croatia retains seven-day fuel-price regulations from 8 December: petrol and LPG prices rise; diesel stays unchanged.",
+    "viewpoint_followup": {
+      "id": "bfe7cf2bfd0c10f95ebd",
+      "review_origin": "source_reviewed_agent",
+      "reviewed_at": "2026-12-07T23:07:29.179177+00:00",
+      "source_url": "https://vlada.gov.hr/od-utorka-nove-cijene-goriva-47718/47718",
+      "reviewed_source_sha256": "f35684ed74c526d5936b98f1a3dd8d75169856c2d9a733d6a625c40be1bdb726",
+      "source_text_sha256": "f35684ed74c526d5936b98f1a3dd8d75169856c2d9a733d6a625c40be1bdb726",
+      "source_evidence_fingerprint": "4610b95bcad8c0b225481a97e30f64dda6e924baa299f58c4de0a6e8be6a3d9f",
+      "reviewed_identity": {
+        "url": "https://vlada.gov.hr/od-utorka-nove-cijene-goriva-47718/47718",
+        "title": "Od utorka nove cijene goriva",
+        "published_at": "2026-12-06T23:00:00+00:00",
+        "source_text_chars": 2420,
+        "translated_text_chars": 2711
+      },
+      "viewpoints_only": true,
+      "viewpoints_before": [],
+      "viewpoint_structure_before": "single_viewpoint",
+      "viewpoints": [
+        {
+          "speaker": "Government of Croatia",
+          "summary": "The government adopted regulations continuing fuel-price controls.",
+          "target": "Fuel-price regulation",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "Danas je održana telefonska sjednica Vlade Republike Hrvatske na kojoj su donesene uredbe kojima Vlada nastavlja regulirati cijene goriva."
+        }
+      ],
+      "viewpoint_structure": "single_viewpoint",
+      "review_scope": [
+        "viewpoints"
+      ],
+      "reviewed_quote_sha256": "528a84e82d1765a9a9ce0e96225c49bab1d934cf88113426e3a609542dcbd69a",
+      "review_note": "The complete native original and exact 7 December archive entry were read. Restore one explicitly reported institutional or named-speaker proposition with a short continuous literal native-source excerpt. The foreign-language excerpt is retained as source evidence; the viewpoint summary is in English. Preserve all topics, roles, AI exclusion, summary/ticker, dates, source identity, translation status, private failed/completed seeds and signed history. This source-reviewed agent repair is not human approval or a complete translation/attachment/all-field audit. Complete originals remain in the private source-review receipt rather than the public correction."
+    }
   },
   {
     "id": "d4993def323171315f59",
@@ -10952,7 +10986,41 @@
     "review_scope": [
       "english_summary"
     ],
-    "review_note": "December 7 afternoon summary-integrity repair: Complete exact original and its scheduled official archive identity read. Correct word concatenation, malformed script/punctuation or an unfinished sentence with fewer complete propositions under 45 words. Do not recertify or change any other topic, role, AI decision, translation, signed history or private model hold. The discarded successful translation seed prevents proving which internal model stage introduced every defect; observed output and the insufficient final copy guard are proved. Existing publisher extraction is complete. No model replay or audit policy/cohort reset."
+    "review_note": "December 7 afternoon summary-integrity repair: Complete exact original and its scheduled official archive identity read. Correct word concatenation, malformed script/punctuation or an unfinished sentence with fewer complete propositions under 45 words. Do not recertify or change any other topic, role, AI decision, translation, signed history or private model hold. The discarded successful translation seed prevents proving which internal model stage introduced every defect; observed output and the insufficient final copy guard are proved. Existing publisher extraction is complete. No model replay or audit policy/cohort reset.",
+    "viewpoint_followup": {
+      "id": "fc867c09a25d44fe26f1",
+      "review_origin": "source_reviewed_agent",
+      "reviewed_at": "2026-12-07T23:07:29.178742+00:00",
+      "source_url": "https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-07-fastafulltrui-islands-kjorinn-varaforseti-mannrettindarads-sameinudu-thjodanna",
+      "reviewed_source_sha256": "50d9bab67e8dcaf668c55d0b0578786b9fcb5e92898f9781d32a0db5bebb7930",
+      "source_text_sha256": "50d9bab67e8dcaf668c55d0b0578786b9fcb5e92898f9781d32a0db5bebb7930",
+      "source_evidence_fingerprint": "0c2deac9d76d15ad742175970a77934e458bbd214724e8745d7806343cc293f8",
+      "reviewed_identity": {
+        "url": "https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-07-fastafulltrui-islands-kjorinn-varaforseti-mannrettindarads-sameinudu-thjodanna",
+        "title": "Fastafulltrúi Íslands kjörinn varaforseti mannréttindaráðs Sameinuðu þjóðanna",
+        "published_at": "2026-12-07T00:00:00+00:00",
+        "source_text_chars": 3084,
+        "translated_text_chars": 3558
+      },
+      "viewpoints_only": true,
+      "viewpoints_before": [],
+      "viewpoint_structure_before": "single_viewpoint",
+      "viewpoints": [
+        {
+          "speaker": "Iceland’s Ministry for Foreign Affairs",
+          "summary": "The ministry describes Iceland’s election to the council’s vice-presidency as an important milestone for its international human-rights work.",
+          "target": "Iceland’s election to the UN Human Rights Council vice-presidency",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Kjör fulltrúa Íslands í stöðu varaforseta mannréttindaráðsins er merkur áfangi í alþjóðastarfi Íslands á sviði mannréttinda."
+        }
+      ],
+      "viewpoint_structure": "single_viewpoint",
+      "review_scope": [
+        "viewpoints"
+      ],
+      "reviewed_quote_sha256": "7578ba998c3f32455fb759650f21def498172da24de7192eb3ace39c130d7762",
+      "review_note": "The complete native original and exact 7 December archive entry were read. Restore one explicitly reported institutional or named-speaker proposition with a short continuous literal native-source excerpt. The foreign-language excerpt is retained as source evidence; the viewpoint summary is in English. Preserve all topics, roles, AI exclusion, summary/ticker, dates, source identity, translation status, private failed/completed seeds and signed history. This source-reviewed agent repair is not human approval or a complete translation/attachment/all-field audit. Complete originals remain in the private source-review receipt rather than the public correction."
+    }
   },
   {
     "id": "79894606678489dd8417",
@@ -11379,5 +11447,39 @@
   ],
   "review_note": "The exact complete publisher English original and7December archive agree with the saved identity/date and source lengths. Restore the explicitly reported shared favorable position on bilateral cooperation, with a continuous literal source quotation and named attribution. No competing position is reported. Preserve correct non-security topics/roles/relevance, AI exclusion, summary/ticker/date/ID/private seeds/status and signed history. This source-reviewed agent correction is not human approval or a global source-audit pass. Full originals are retained in the private source-review receipt rather than reproduced in the public correction. The short literal evidence quotation and native-source digest identify the reviewed original.",
   "reviewed_quote_sha256": "aa462dc75083daffccc4890d67b3951a2c994b67645f808248e5becf9def1b3a"
-}
+},
+  {
+    "id": "d2fc92013d441696f462",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-07T23:07:29.179159+00:00",
+    "source_url": "https://gouvernement.lu/fr/actualites/toutes_actualites/communiques/2026/12-decembre/07-bettel-chine-etape-2.html",
+    "reviewed_source_sha256": "e003d34d6baa8ec10d22cce89cf5891e7833f394fad45f9fbb9b430b3e7837a5",
+    "source_text_sha256": "e003d34d6baa8ec10d22cce89cf5891e7833f394fad45f9fbb9b430b3e7837a5",
+    "source_evidence_fingerprint": "5c7857d3e59c3e59652692827da3ceb38e6a021298b744319be87e2ffd15c5bf",
+    "reviewed_identity": {
+      "url": "https://gouvernement.lu/fr/actualites/toutes_actualites/communiques/2026/12-decembre/07-bettel-chine-etape-2.html",
+      "title": "Deuxième étape de la visite de Xavier Bettel en République populaire de Chine à Zhengzhou",
+      "published_at": "2026-12-06T23:00:00+00:00",
+      "source_text_chars": 4187,
+      "translated_text_chars": 3719
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Xavier Bettel",
+        "summary": "Bettel emphasized the important role China can play in supporting global stability.",
+        "target": "China’s contribution to global stability",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Le ministre Bettel a souligné le rôle important que la Chine peut jouer en faveur de la stabilité mondiale"
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "0575a80406411849512b11d66651b8e55df3715e25eab0ee706ee3907b69cf99",
+    "review_note": "The complete native original and exact 7 December archive entry were read. Restore one explicitly reported institutional or named-speaker proposition with a short continuous literal native-source excerpt. The foreign-language excerpt is retained as source evidence; the viewpoint summary is in English. Preserve all topics, roles, AI exclusion, summary/ticker, dates, source identity, translation status, private failed/completed seeds and signed history. This source-reviewed agent repair is not human approval or a complete translation/attachment/all-field audit. Complete originals remain in the private source-review receipt rather than the public correction."
+  }
 ]
