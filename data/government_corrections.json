@@ -9517,5 +9517,159 @@
     "review_note": "Read the complete current official White House article through the approved web reader and independently matched the exact title/native18Nov in the official Fact Sheets archive. Correct Philippines OTHER to PHL and replace use/These-will paraphrases with continuous original quotations. Anchor U.S. preparedness to its own defence-industrial strategy and retain the actual planned Philippine/Thai defence capabilities. Add artificial_intelligence for the specified37million-dollar SI-enabled defence mission-support contract and63million-dollar defence-cloud initiative; source explicitly links Super Intelligence technology through the SI Exports Program. Add civil_protection for the expressly stated Basco Airport disaster-response modernization. Do not equate the technology/programme name with demonstrated AGI/superintelligence capability or infer maritime/territorial claims from general Indo-Pacific language. A reproduced validator rejects literal SI evidence because it recognizes only parenthetical acronym expansion; repair that narrow input gate with an explicit same-clause named-programme link, leaving security thresholds and public-copy expansion requirements intact. The approved web body normalizes to7145characters versus the old reader count7327; old7347character English/reader bytes are unavailable. Preserve existing source/translation counts and caches and do not install this normalized text as a private original or certify full historical translation QA. Bind only these source-proven fields to the saved evidence fingerprint; historical provider/publisher-revision cause remains unknown.",
     "source_evidence_fingerprint_after": "35748588a13bee0050c21ef1df78422c546346f7e18213db852d6ce087d76ffa",
     "topic_contract_version": "government-topics-2"
+  },
+  {
+    "id": "730f862044ad9cc0f379",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-07T03:11:31.554684+00:00",
+    "source_url": "https://www.gov.uk/government/news/commonwealth-heads-of-government-2026-statement-between-the-uk-and-australia",
+    "reviewed_source_sha256": "068ad575fbdab2d256187a42b56ca136dd0d9030d30667be7541e7ced01fe17e",
+    "source_text_sha256": "068ad575fbdab2d256187a42b56ca136dd0d9030d30667be7541e7ced01fe17e",
+    "source_evidence_fingerprint": "7ff972d26c92e2ed5d12ecfb3ce575e631293484a86ba9129f1216d442b03e58",
+    "source_language": "en",
+    "source_text_chars": 2768,
+    "translated_text_chars": 2768,
+    "translation_complete": true,
+    "translation_evidence": {
+      "source_text_sha256": "068ad575fbdab2d256187a42b56ca136dd0d9030d30667be7541e7ced01fe17e",
+      "english_translation": "A toxic online environment is a threat to all Commonwealth democracies. It threatens our values and undermines our people’s freedom and choices. Workplace violence in any context is unacceptable, including that faced by journalists and media who are crucial to protecting freedom and democracy. We also condemn rising violence and aggression towards all frontline workers, including health and retail workers. There are more than 6000 women parliamentarians across 180 State and Federal Parliaments in Commonwealth countries. We know that in Australia and the UK women parliamentarians are three times more likely to report receiving sexualised or gender-based threats, online and in person, than men in parliament. And in the UK and Australia, elected representatives have been killed or injured for doing their jobs, out in their communities. Similar horrific stories exist across the Commonwealth and disproportionately feature women parliamentarians as the targets. This erodes our democracies. Talented and principled people choose not to stand for election because of the hate they see their elected representatives and their families face. Addressing these harms requires collective action. Governments, technology companies, and other stakeholders must all play their part in creating safer online spaces that protect individuals and communities, support respectful public debate and enable safe participation in public life. At the UN General Assembly, our governments committed to working together to make the online environment safer and give people back their choice. The choice of what they see in their feeds, and the protections to ensure children are not exposed to harmful content online. Australia and the UK have also committed, through our bilateral Memorandums of Understanding to Collaborate on Ending Gender-based Violence and on Online Safety and Security, to deepen cooperation on shared online safety challenges, including technology-facilitated gender-based violence. We commit to working together with the Commonwealth Parliamentary Association, with the Commonwealth Women Parliamentarians, and with countries from across the Commonwealth to bring together technology, expertise and practical solutions to help protect parliamentarians from online abuse and support democratic participation across the Commonwealth. We’ll hold the first forum in 2027 and will engage all those in the Commonwealth who share these values. There are a range of software tools that are being trialled in our Parliaments and around the world, and we welcome and encourage this innovation. While we work to change attitudes, restore respectful debate and return people’s choice, in the short term we can commit to take steps together to protect our democracies.",
+      "translation_sha256": "068ad575fbdab2d256187a42b56ca136dd0d9030d30667be7541e7ced01fe17e"
+    },
+    "roles": [
+      {
+        "entity": "Australia",
+        "entity_code": "AUS",
+        "role": "readiness",
+        "evidence_quote": "Australia and the UK have also committed, through our bilateral Memorandums of Understanding to Collaborate on Ending Gender-based Violence and on Online Safety and Security, to deepen cooperation on shared online safety challenges",
+        "rationale": "The governments commit through bilateral memorandums to protective cooperation, practical tools and a forum to protect parliamentarians and democratic participation from abuse."
+      },
+      {
+        "entity": "United Kingdom",
+        "entity_code": "GBR",
+        "role": "readiness",
+        "evidence_quote": "Australia and the UK have also committed, through our bilateral Memorandums of Understanding to Collaborate on Ending Gender-based Violence and on Online Safety and Security, to deepen cooperation on shared online safety challenges",
+        "rationale": "The governments commit through bilateral memorandums to protective cooperation, practical tools and a forum to protect parliamentarians and democratic participation from abuse."
+      }
+    ],
+    "viewpoints": [
+      {
+        "speaker": "Australia and the UK governments",
+        "summary": "Online abuse and violence threaten democratic participation; governments and technology companies should cooperate on safer online spaces and protections for parliamentarians and children.",
+        "target": "Online abuse, gender-based threats and violence that undermine democratic participation",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "A toxic online environment is a threat to all Commonwealth democracies."
+      }
+    ],
+    "evidence_quote": "A toxic online environment is a threat to all Commonwealth democracies. It threatens our values and undermines our people’s freedom and choices.",
+    "english_summary": "The statement condemns online abuse and violence against workers, especially women parliamentarians, and calls for collective action to protect democratic participation. Australia and the UK will deepen online-safety cooperation and work with Commonwealth partners, including through a first forum in 2027.",
+    "ticker_message": "Australia and the UK pledge cooperation to curb online abuse and protect democratic participation.",
+    "short_rationale": "The joint statement identifies abuse, gender-based threats and violence as harms eroding democracy, and commits to protective cooperation and practical tools. Australia uses AUS. Software tools alone do not establish artificial intelligence, and no coordinated influence operation is asserted.",
+    "review_note": "Read complete2768-character primary English and exact GOV.UK Content API title, path and3Nov16:00:01UTC publication. Restore the literal English body, correct Australia OTHER to AUS and target the negative sentiment at abuse/threats rather than online safety or democracy itself. Preserve source-supported protective cooperation; no claim that a2027forum already occurred. Retain existing security topics without inventing coordinated disinformation, cyberattack or AI. Current UK reader already preserves publisher-declared English; historical2736-character provider input is unavailable, so no unproved new reader/provider cause is claimed.",
+    "topic_contract_version": "government-topics-2",
+    "source_evidence_fingerprint_after": "00771b3e3a3641e74cb64eac333bfe5e3418350d95ee38886d33f2a8066493b7"
+  },
+  {
+    "id": "a5e69810d79fac93f6a3",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-07T03:11:31.554684+00:00",
+    "source_url": "https://diplomatie.belgium.be/nl/nieuws/gezamenlijke-verklaring-van-de-internationale-contactgroep-voor-het-gebied-van-de-grote-meren-icg",
+    "reviewed_source_sha256": "de3c82a26bdc296bd2bf8a5e07822efd189fc983aa912a3917124290992fdf52",
+    "source_text_sha256": "de3c82a26bdc296bd2bf8a5e07822efd189fc983aa912a3917124290992fdf52",
+    "source_evidence_fingerprint": "04d1a31cfada27b6b2cb25b2e577f6b7aaccd6101ff38a3736a932414a25c600",
+    "source_language": "en",
+    "source_text_chars": 3311,
+    "translated_text_chars": 3310,
+    "translation_complete": true,
+    "translation_evidence": {
+      "source_text_sha256": "de3c82a26bdc296bd2bf8a5e07822efd189fc983aa912a3917124290992fdf52",
+      "english_translation": "Belgium, Canada, Denmark, the European Union, France, Germany, the Netherlands, Sweden, Switzerland, the United Kingdom and the United States of America as members of the International Contact Group (ICG) for the Great Lakes region, chaired by France, issue the following statement on the situation in the Democratic Republic of the Congo: The International Contact Group for the Great Lakes region (ICG) encourages all parties to the Washington Accords and Doha Framework to remain committed and engage in good faith to find a lasting and peaceful resolution of the conflict and to fulfil their obligations without delay. The ICG supports the efforts of the mediators, including those of the African Union, led by the President of the Council of the Togolese Republic, welcomes the co-facilitators’ recent visit to the region and reaffirms the importance of regional leadership. In light of recent political and security-related developments in the Democratic Republic of the Congo (DRC), the ICG welcomes the statement issued on 19 October by the President of the African Union Commission calling on all parties to exercise restraint. The ICG categorically rejects the pursuit of political objectives through the use of violence, as advocated by the recently created FRN (Front pour la Refondation de la Nation). It underscores the need for all parties to respect the rule of law and the Constitution of the Democratic Republic of the Congo and reiterates its commitment to the sovereignty, independence, unity and territorial integrity of the DRC. It recalls the importance of a peaceful and inclusive inter-Congolese dialogue involving all key Congolese stakeholders as an essential prerequisite for lasting peace in the DRC. Political differences and grievances cannot be resolved by military means. Guaranteeing rule of law and protection of fundamental rights is crucial to ensure that all political parties and civil society organisations can freely exercise their role. The ICG reiterates its deep concern over the continued fighting in eastern DRC and deplores the suffering inflicted on civilian populations . It urges all parties to honour their commitments made in Doha on 19 July 2025 to observe a ceasefire. The escalating use of drones has grave consequences for civilians and humanitarian workers. The ICG reminds the parties to implement UN Security Council Resolution 2773, which calls for the Rwanda Defence Forces to cease support to the M23 and immediately withdraw from DRC territory without preconditions, the dismantling of illegitimate parallel administrations in the DRC territory, and the neutralization of the FDLR. On the last point, recalling the ICG statement of August taking good note of the plan put forward by the DRC government, the ICG encourages them to present a clear action plan and timeline aimed at swiftly implementing the disarmament, demobilisation and reintegration protocol for FDLR groups. Against the backdrop of increasing humanitarian needs and the Ebola epidemic, the ICG urges all parties and armed groups to respect international humanitarian law and to ensure that humanitarian actors have full, safe and unimpeded access to populations in need. Our spokespersons Florinda Baleci florinda.baleci@diplobel.fed.be Maxime Ramon maxime.ramon@diplobel.fed.be",
+      "translation_sha256": "9639376a5402b121a7ed759ffff30f39eeb209476362e3c77a669a9a359dfea6"
+    },
+    "roles": [
+      {
+        "entity": "Rwanda Defence Forces",
+        "entity_code": "RWA",
+        "role": "projecting_power",
+        "evidence_quote": "the Rwanda Defence Forces to cease support to the M23 and immediately withdraw from DRC territory without preconditions",
+        "rationale": "The ICG cites a UN resolution requiring Rwandan forces to end support for M23 and withdraw from DRC territory; retain this attributed report of foreign military presence."
+      },
+      {
+        "entity": "Democratic Republic of the Congo",
+        "entity_code": "COD",
+        "role": "under_pressure",
+        "evidence_quote": "the continued fighting in eastern DRC",
+        "rationale": "The statement portrays the DRC as experiencing fighting, civilian suffering and foreign-force presence on its territory."
+      }
+    ],
+    "viewpoints": [
+      {
+        "speaker": "International Contact Group for the Great Lakes region",
+        "summary": "The ICG urges parties to pursue a peaceful resolution, respect the DRC’s sovereignty and territorial integrity, observe a ceasefire, withdraw foreign forces, and allow safe humanitarian access amid fighting and an Ebola epidemic.",
+        "target": "Continued fighting, political violence and civilian suffering in the DRC",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "The ICG reiterates its deep concern over the continued fighting in eastern DRC and deplores the suffering inflicted on civilian populations"
+      }
+    ],
+    "evidence_quote": "The ICG reiterates its deep concern over the continued fighting in eastern DRC and deplores the suffering inflicted on civilian populations",
+    "english_summary": "The International Contact Group calls for good-faith negotiations, restraint, inclusive dialogue, and a ceasefire in the DRC. It condemns political violence, urges implementation of UN Security Council Resolution 2773, and calls for protection of civilians and safe humanitarian access.",
+    "ticker_message": "International Contact Group urges a DRC ceasefire, civilian protection and safe humanitarian access amid an Ebola epidemic.",
+    "short_rationale": "The statement addresses armed conflict, foreign military presence, DRC sovereignty, international mediation, civilian protection, humanitarian access and an Ebola epidemic. Supporting mediation alone does not establish an ICG preparedness role. Rwanda Defence Forces are Rwandan (RWA), not Russian (RUS).",
+    "review_note": "Read complete3311-character English statement under Dutch navigation, including the spokesperson footer; only the Dutch footer heading is translated. Correct RUS to RWA for Rwanda Defence Forces and OTHER to COD for DRC. Remove ICG readiness inferred solely from backing mediators. Preserve attributed reported military withdrawal/support and actual victim role; do not infer verified troop numbers or a new attack. Replace rewritten cease supporting with literal cease support to and target negative sentiment at fighting/civilian harm. Add explicit institutional aliases to the actor-country guard; no bare RDF alias, catalog expansion, taxonomy change or model replay.",
+    "topic_contract_version": "government-topics-2",
+    "source_evidence_fingerprint_after": "1a5ac1f61c09fc6ab4e2339865017f2a845437e592751f7c8b4469d9ce158328"
+  },
+  {
+    "id": "6345a2b613c11c747939",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-07T03:11:31.554684+00:00",
+    "source_url": "https://www.canada.ca/en/global-affairs/news/2026/10/joint-statement-on-the-risk-of-famine-in-sudan.html",
+    "reviewed_source_sha256": "b2485796595b907577fd5ac5cb77a4f598cba3114b55afdf3e4b42785e09ae4c",
+    "source_text_sha256": "b2485796595b907577fd5ac5cb77a4f598cba3114b55afdf3e4b42785e09ae4c",
+    "source_evidence_fingerprint": "e8dd0b8b94d841b18edacfcd6e49476c61160ff9686f371bfd3f11ec1c956a0b",
+    "source_language": "en",
+    "source_text_chars": 3551,
+    "translated_text_chars": 3551,
+    "translation_complete": true,
+    "translation_evidence": {
+      "source_text_sha256": "b2485796595b907577fd5ac5cb77a4f598cba3114b55afdf3e4b42785e09ae4c",
+      "english_translation": "Joint statement on the risk of famine in Sudan From: Global Affairs Canada Statement October 23, 2026 - Ottawa, Canada - Global Affairs Canada The governments of Australia, Austria, Belgium, Bulgaria, Canada, Czech Republic, Denmark, Estonia, Finland, France, Germany, Republic of Ireland, Italy, Republic of Latvia, Luxembourg, Republic of Malta, Netherlands, Norway, Poland, Portugal, Slovak Republic, Slovenia, Spain, Sweden, Switzerland, United States of America, United Kingdom, Croatia, Cyprus, Hungary and the European Commission made the following statement today: “Sudan is experiencing an alarming deterioration in its food security. The risk of famine in the coming months, as warned by the Integrated Food Security Phase Classification, needs urgent action. There is no time to lose to save lives and prevent famine. “An estimated 19.5 million people (41% of the country’s population) are experiencing high levels of acute food insecurity, including 5 million facing emergency levels of food insecurity. Without immediate action to reverse the current trajectory, the number of children suffering from severe acute malnutrition could exceed the projected 825,000. The number of food insecure areas, initially assessed at 14, is expected to double. “Conflict is the key driver of Sudan’s hunger crisis, displacing millions of people, damaging critical infrastructure and disrupting healthcare provision, food production, supply chains and markets. The situation is being exacerbated by systematic obstruction of aid and the effects of El Niño, which has resulted in reduced rainfall and increased drought across over half of Sudan. “The parties to the conflict bear primary responsibility for alleviating the suffering of the Sudanese people. We urge the parties to lift all impediments on humanitarian assistance, allow and facilitate full, safe, rapid and unimpeded humanitarian access and protect humanitarian personnel. Left unchecked, these impediments will hamper the ability of the humanitarian response to address famine risk. In practice, we call on the parties to: authorize humanitarian operations through all crossline and cross-border routes, including air access into Darfur, which will allow for the rapid deployment of aid operations and timely aid worker medical evacuations sustain presence and protection of humanitarian personnel throughout Sudan, including reducing delays for visas and customs clearance, increasing the duration of visas and travel permits and removing additional permits, taxations and other bureaucratic requirements slowing aid delivery refrain from strikes on civilian infrastructure, including agriculture and food systems, which are critical to the delivery of essential services to the civilian population strengthen civil-military coordination to ensure the safety of humanitarians and humanitarian sites “In the face of a potential famine, we call on all members of the international community to urgently scale up funding in response to increased needs and support efforts to ensure assistance reaches those most in need. We further encourage development and financial institutions to adapt their ongoing programs to the food security situation and focus on the areas of greatest need. Together, we must act without delay to avert famine by supporting the winter cropping season and strengthening locally led responses. “We stand with the people of Sudan and humanitarian organizations who are working tirelessly and under extremely challenging conditions to provide life-saving assistance.”",
+      "translation_sha256": "b2485796595b907577fd5ac5cb77a4f598cba3114b55afdf3e4b42785e09ae4c"
+    },
+    "roles": [
+      {
+        "entity": "Sudan",
+        "entity_code": "SDN",
+        "role": "under_pressure",
+        "evidence_quote": "Conflict is the key driver of Sudan’s hunger crisis, displacing millions of people, damaging critical infrastructure and disrupting healthcare provision, food production, supply chains and markets.",
+        "rationale": "Sudan is portrayed as experiencing conflict-driven displacement, damage to essential systems and acute food insecurity."
+      }
+    ],
+    "viewpoints": [
+      {
+        "speaker": "Joint statement by the named governments and the European Commission",
+        "summary": "The signatories warn that conflict, aid obstruction and drought are driving Sudan toward famine, and urge humanitarian access, protection of aid workers and support for food production and locally led responses.",
+        "target": "Famine risk, conflict, aid obstruction and drought in Sudan",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "The risk of famine in the coming months, as warned by the Integrated Food Security Phase Classification, needs urgent action."
+      }
+    ],
+    "evidence_quote": "Conflict is the key driver of Sudan’s hunger crisis, displacing millions of people, damaging critical infrastructure and disrupting healthcare provision, food production, supply chains and markets.",
+    "english_summary": "Governments and the European Commission warn of rising famine risk in Sudan and urge conflict parties to remove aid obstacles, protect civilians and humanitarian workers, and enable access. They call for increased funding and support for winter crops and locally led relief.",
+    "ticker_message": "Governments warn of Sudan famine risk and urge humanitarian access, aid funding and food-production support.",
+    "topics": [
+      "food_security",
+      "armed_conflict",
+      "migration_displacement",
+      "critical_infrastructure",
+      "health_biosecurity",
+      "climate_environment",
+      "civil_protection",
+      "diplomacy_alliances",
+      "technology_supply_chains"
+    ],
+    "short_rationale": "Conflict disrupts food production, supply chains and healthcare and damages essential infrastructure, displacing millions. Drought and severe child malnutrition compound famine risk. The source urges humanitarian access, protection of food systems and aid delivery; an appeal alone does not establish preparedness by every signatory.",
+    "review_note": "Read complete3551-character official English and publisher-proven French counterpart/native23Oct2026. Its SHA matches the saved original. Restore literal key driver, healthcare provision and needs urgent action; old3639-character rewritten English is unavailable. Correct Sudan OTHER to SDN. Remove the collective signatories readiness inferred solely from an appeal. Negative sentiment concerns famine/conflict/obstruction rather than famine prevention. Add existing technology_supply_chains for explicitly disrupted supply chains and concrete protection of essential food systems/aid delivery; retain source-supported drought, severe acute child malnutrition, displacement, conflict and infrastructure topics. No AI in the complete original; no Brief AI entry manufactured.",
+    "topic_contract_version": "government-topics-2",
+    "source_evidence_fingerprint_after": "f9bf2e7daf06c46fdcff0d8e525b54f0c5493f459b0c3c9b497f3187b7a23ab8"
   }
 ]

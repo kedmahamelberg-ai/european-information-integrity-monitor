@@ -168,6 +168,10 @@ class CopyContractTests(unittest.TestCase):
             self.assertRegex(country['iso3'],r'^[A-Z]{3}$')
             self.assertIn(country['iso3'],c.ROLE_ENTITY_CODES)
         for entity,code,wrong in [('Rwanda','RWA','RUS'),
+                                 ('Rwanda Defence Forces','RWA','RUS'),
+                                 ('Rwanda Defense Forces','RWA','RUS'),
+                                 ('Rwandan Defence Forces','RWA','RUS'),
+                                 ('Rwandan Defense Forces','RWA','RUS'),
                                  ('Government of Rwanda','RWA','RUS'),
                                  ('Democratic Republic of the Congo','COD','OTHER'),
                                  ('Republic of the Congo','COG','COD'),
