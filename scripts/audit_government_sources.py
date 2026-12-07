@@ -195,6 +195,61 @@ def parse_audit_response(result):
     return parsed_outputs[0]["issues"][:5]
 
 
+def audit_request_failure(error, request, source, item):
+    """Retain bounded rejection metadata without provider text or another call."""
+    diagnostics = {
+        "stage": "model_request", "http_status": error.code,
+        "request_sha256": hashlib.sha256(request.data).hexdigest(),
+        "source_sha256": hashlib.sha256(source.encode()).hexdigest(),
+        "record_fingerprint": record_fingerprint(item),
+    }
+    secret = os.environ.get("OPENAI_API_KEY", "")
+    def safe_identifier(value, pattern):
+        if (isinstance(value, str) and re.fullmatch(pattern, value)
+                and not (secret and secret in value)
+                and not re.search(r"(?i)(?:sk[-_]|bearer|authorization)", value)):
+            return value
+        return None
+    request_id = safe_identifier((error.headers or {}).get("x-request-id"),
+                                 r"req_[A-Za-z0-9_-]{1,120}")
+    if request_id:
+        diagnostics["provider_request_id"] = request_id
+    try:
+        raw = error.read(16_385)
+        diagnostics.update(provider_body_bytes_read=len(raw),
+                           provider_body_truncated=len(raw) > 16_384,
+                           provider_body_prefix_sha256=hashlib.sha256(raw).hexdigest())
+        if len(raw) <= 16_384:
+            try:
+                envelope = json.loads(raw)
+            except (ValueError, UnicodeError):
+                envelope = None
+            detail = envelope.get("error") if isinstance(envelope, dict) else None
+            if isinstance(detail, dict):
+                for field in ("code", "type", "param"):
+                    value = safe_identifier(detail.get(field),
+                        r"[a-z][a-z0-9_.\[\]-]{0,99}" if field == "param"
+                        else r"[a-z][a-z0-9_]{0,63}")
+                    if value:
+                        diagnostics["provider_" + field] = value
+                message = detail.get("message")
+                if isinstance(message, str):
+                    # Messages can echo entire source passages or credentials.
+                    # Save only diagnostic categories, never the message itself.
+                    diagnostics["policy_denial"] = bool(re.search(
+                        r"safety|unsafe|flagged|moderation|polic(?:y|ies)|content_filter",
+                        message, re.I))
+                    diagnostics["input_too_large"] = bool(re.search(
+                        r"too large|context length|maximum context|token limit", message, re.I))
+                    diagnostics["schema_rejection"] = bool(re.search(
+                        r"json_schema|invalid schema|response format", message, re.I))
+    except (OSError, ValueError, TypeError):
+        diagnostics["provider_body_read_failed"] = True
+    finally:
+        error.close()
+    return diagnostics
+
+
 def audit_model(source, item, *, official_title=None, official_date=None, source_metadata=None):
     """An independent comparison; findings are candidates, never auto-approved."""
     fields = {key: item.get(key) for key in MODEL_FIELDS}
@@ -277,7 +332,7 @@ def audit_model(source, item, *, official_title=None, official_date=None, source
     except urllib.error.HTTPError as error:
         # Do not misreport a model request rejection as an inaccessible publisher.
         raise AuditEvaluationError("Audit API HTTP " + str(error.code),
-            diagnostics={"stage": "model_request", "http_status": error.code}) from error
+            diagnostics=audit_request_failure(error, http, source, item)) from error
     except json.JSONDecodeError as error:
         raise AuditEvaluationError("Audit API response envelope is invalid JSON",
             diagnostics={"stage": "response_envelope", "json_error_position": error.pos}) from error
