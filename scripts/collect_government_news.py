@@ -2014,13 +2014,50 @@ def discover_monaco(country,start,end):
     return entries,country["url"]
 
 
+def fetch_montenegro_html(url, *, archive=False):
+    """Keep Montenegro on the verified local source proxy when available.
+
+    GitHub's direct and IPv4 routes can time out while the publisher remains
+    reachable elsewhere. Only the exact public cabinet archive/article paths
+    use the already approved source proxy; model requests never do.
+    """
+    parsed = urllib.parse.urlsplit(url)
+    if (parsed.scheme != 'https' or parsed.netloc != 'www.gov.me' or parsed.fragment
+            or not (parsed.path == '/vijesti' if archive
+                    else re.fullmatch(r'/clanak/[^/?#]+', parsed.path))):
+        raise RuntimeError('Montenegro fetch left the official cabinet source')
+    proxy = os.getenv('MALTA_WARP_PROXY', '')
+    if not proxy:
+        reader = fetch_archive_with_route_fallback if archive else fetch
+        return reader(url, timeout=20)
+    endpoint = urllib.parse.urlsplit(proxy)
+    if (endpoint.scheme != 'socks5h' or endpoint.hostname != '127.0.0.1'
+            or endpoint.port != 40000 or endpoint.username or endpoint.password
+            or endpoint.path or endpoint.query or endpoint.fragment):
+        raise RuntimeError('Montenegro source proxy must be the verified local SOCKS5 endpoint')
+    command = ['curl', '-fsS', '--compressed', '--proto', '=https', '--max-time', '20',
+               '--max-filesize', '2000000', '--proxy', proxy, '-A', UA,
+               '--write-out', '\n%{http_code}', transport_url(url)]
+    try:
+        response = subprocess.run(command, capture_output=True, timeout=22)
+    except subprocess.TimeoutExpired as error:
+        raise TimeoutError('Montenegro source proxy timed out') from error
+    body, separator, status = response.stdout.rpartition(b'\n')
+    if response.returncode or not separator or status != b'200':
+        raise RuntimeError('Montenegro source proxy failed: '
+                           + response.stderr.decode('utf-8', 'replace')[:180])
+    if len(body) > 2_000_000 or b'<html' not in body.lower():
+        raise RuntimeError('Montenegro source proxy returned an invalid or oversized HTML body')
+    return url, body
+
+
 def discover_montenegro(country,start,end):
     """Read cabinet statements from the government's own cabinet-tagged archive."""
     first,last=start.astimezone(PODGORICA).date(),end.astimezone(PODGORICA).date()
     entries=[]; seen=set()
     for page_number in range(1,101):
         url=f"https://www.gov.me/vijesti?page={page_number}&sort=published_at&tags=239"
-        _,body=fetch_archive_with_route_fallback(url,timeout=20)
+        _,body=fetch_montenegro_html(url,archive=True)
         page=body.decode("utf-8","replace")
         cards=re.findall(r'<app-search-item\b.*?</app-search-item>',page,re.S)
         if not cards: raise RuntimeError("Montenegro cabinet archive has no news cards")
@@ -3168,7 +3205,7 @@ def article_text(item):
         if len(article)<40: raise RuntimeError("Vatican Governorate press release has no usable body text")
         return article
     if item["country_code"]=="ME":
-        _,body=fetch(item["url"],timeout=20)
+        _,body=fetch_montenegro_html(item["url"])
         parser=ClassText("ui-article"); parser.feed(body.decode("utf-8","replace"))
         article=re.sub(r"\s+"," "," ".join(parser.parts)).strip()
         if len(article)<40: raise RuntimeError("Montenegro cabinet statement has no usable body text")
