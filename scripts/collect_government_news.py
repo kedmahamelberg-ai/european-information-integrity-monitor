@@ -3699,7 +3699,9 @@ def final_response_json(result):
 
 def topic_source_passages(source):
     """Keep the complete source in order and give each evidence passage a stable ID."""
-    sentences = re.split(r"\n+|(?<=[.!?…])\s+", source)
+    # A closing quotation mark must not join one speaker's final sentence to
+    # the next attribution before the 400-character wrapping boundary.
+    sentences = re.split(r"\n+|(?<=[.!?…])\s+|(?<=[.!?…][\"”’'])\s+", source)
     passages = [part for sentence in sentences
                 for part in textwrap.wrap(" ".join(sentence.split()), width=400,
                                           break_long_words=False, break_on_hyphens=False)]

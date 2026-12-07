@@ -66,6 +66,21 @@ class MaltaSourceFieldsTests(unittest.TestCase):
         self.assertIn('previous speaker',text)
         self.assertIn('never generate or shorten its quotation',text)
 
+    def test_exact_native_quoted_sentence_boundary_keeps_the_next_speaker_complete(self):
+        correction=next(c for c in self.fixture['repairs'] if c['review_scope']==['viewpoints'])
+        source=correction['reviewed_source_text']
+        passages=list(collector.topic_source_passages(source).values())
+        author=next(p for p in passages if p.startswith('Nittama li dan il-ktieb'))
+        designer=next(p for p in passages if p.startswith('Matthew Azzopardi,'))
+        self.assertNotIn('Matthew Azzopardi',author)
+        self.assertTrue(author.endswith('pajjiżna.”'))
+        self.assertIn(correction['viewpoints'][2]['evidence_quote'],designer)
+        self.assertTrue(designer.endswith('Mario Baldacchino.”'))
+        self.assertEqual(' '.join(passages),' '.join(source.split()))
+        for closing in ['”','"',"’","'"]:
+            text='The author stated a complete proposition.'+closing+' The designer stated another complete proposition.'
+            self.assertEqual(len(collector.topic_source_passages(text)),2)
+
 
 if __name__ == '__main__':
     unittest.main()
