@@ -10,6 +10,28 @@ import collect_government_news as collector
 
 
 class AIAnnouncementTests(unittest.TestCase):
+    def test_completed_source_exclusions_are_not_reopened_by_retained_ai_words(self):
+        for reason in ('no_explicit_ai_reference','not_substantive_ai'):
+            item={'title':'Economic development','english_summary':'A business meeting.',
+                  'evidence_quote':'AI is listed among industries.',
+                  'ai_announcement_review_version':1,
+                  'ai_announcement':{'status':'excluded','reason':reason}}
+            before=copy.deepcopy(item)
+            with self.subTest(reason=reason):
+                self.assertFalse(collector.reopen_unscreened_ai_evidence(item))
+                self.assertEqual(item,before)
+
+    def test_old_field_only_screen_reopens_once_for_unscreened_ai_evidence(self):
+        item={'title':'Economic development','evidence_quote':'AI cooperation was discussed.',
+              'ai_announcement_review_version':1,
+              'ai_announcement':{'status':'excluded','reason':'no_ai_in_saved_monitor_record'}}
+        self.assertTrue(collector.reopen_unscreened_ai_evidence(item))
+        self.assertTrue(collector.ai_announcement_unattempted(item))
+        self.assertFalse(collector.reopen_unscreened_ai_evidence(item))
+        item.update(ai_announcement_review_version=1,
+                    ai_announcement={'status':'excluded','reason':'not_substantive_ai'})
+        self.assertFalse(collector.reopen_unscreened_ai_evidence(item))
+
     def test_legacy_failed_or_uncertain_inputs_are_held_before_source_or_model_calls(self):
         for reason in ('ModelOutputError:ai_announcement_quote_lacks_ai',
                        'ModelRequestError', 'HTTPError'):
