@@ -46,6 +46,9 @@ class SourceScreenRepairTests(unittest.TestCase):
         self.assertEqual(model.call_count,1) # Existing audit call, no second AI judgment.
         self.assertEqual([i['field'] for i in issues],['ai_announcement'])
         self.assertIn('incidental',issues[0]['explanation'])
+        self.assertIn('sztucznej inteligencji',issues[0]['evidence'])
+        completed={**item,'ai_announcement':{'status':'included'}}
+        self.assertFalse(audit.supported_issue(completed,issues[0]))
         self.assertTrue(audit.supported_issue(item,issues[0]))
         self.assertEqual(item['topics'],[])
         for reason in ('no_explicit_ai_reference','incidental_ai_reference'):

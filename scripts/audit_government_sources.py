@@ -13,11 +13,12 @@ import urllib.error
 
 from collect_government_news import (ClassText, HYBRID, article_text, ask_openai,
                                      canada_release_date, fetch, literal_publisher_english,
-                                     role_rationale_conflicts, source_contains_quotes, ai_reference)
+                                     role_rationale_conflicts, source_contains_quotes, ai_reference,
+                                     AI_ANNOUNCEMENT_TERMS)
 from government_reviews import source_evidence_fingerprint
 from government_copy_contract import COPY_FACT_GUIDANCE, copy_fact_issues
 from government_topic_contract import (TOPIC_GUIDANCE, TOPIC_CONTRACT_VERSION,
-                                       TOPIC_REVIEW_VERSION, AI_COPY_GUIDANCE)
+                                       TOPIC_REVIEW_VERSION, AI_COPY_GUIDANCE, AI_TERMS)
 from repair_government_full_speech import RECORD_ID, full_speech_text
 
 PUBLIC = "https://monitor.hamelberg-ai.com/government-data.json"
@@ -72,6 +73,13 @@ def supported_issue(item, issue, *, official_title=None, official_date=None):
     """Reject model no-ops and the UTC/local-day confusion, retaining real claims."""
     if isinstance(issue, dict) and issue.get("field") == "classification_status":
         return issue == classification_hold(item)
+    if (isinstance(issue, dict) and issue.get("field") == "ai_announcement"
+            and issue.get("kind") == "source_screen_coverage"
+            and (item.get("ai_announcement") or {}) !=
+                {"status": "excluded", "reason": "no_ai_in_saved_monitor_record"}):
+        # Only this exact coverage allegation becomes obsolete once a durable
+        # source decision replaces the copy-only screen. Keep other AI findings.
+        return False
     if not isinstance(issue, dict) or issue.get("field") not in PUBLISHED_FIELDS:
         return False
     explanation = str(issue.get("explanation", ""))
@@ -323,8 +331,11 @@ def audit_one(item):
     if ((item.get("ai_announcement") or {}) ==
             {"status": "excluded", "reason": "no_ai_in_saved_monitor_record"}
             and ai_reference(source)):
+        signal = AI_ANNOUNCEMENT_TERMS.search(source) or AI_TERMS.search(source)
+        excerpt = (source[max(0, signal.start()-180):signal.end()+300] if signal
+                   else "Complete source contains a contextually expanded AI reference.")
         issues.append({"field": "ai_announcement", "kind": "source_screen_coverage",
-            "evidence": "Complete official source contains an AI reference omitted by the legacy saved-copy screen.",
+            "evidence": excerpt,
             "explanation": "Verify whether AI is substantive or incidental against the complete original. A copy-only exclusion cannot establish that the full source lacks an eligible AI announcement; do not infer an AI security topic or include it from keywords alone."})
     saved_chars = item.get("source_text_chars")
     if isinstance(saved_chars, int) and saved_chars > 0 and (

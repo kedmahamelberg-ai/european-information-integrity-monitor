@@ -234,8 +234,6 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
         if ai_decision is not None:
             item["ai_announcement"] = ai_decision
             item["ai_announcement_review_version"] = 1
-            item["ai_announcement_source_reviewed"] = True
-            item["ai_announcement_source_sha256"] = correction["source_text_sha256"]
         if repaired_translation is not None:
             item["english_translation"] = repaired_translation
         if translation and "english_translation" in item:
