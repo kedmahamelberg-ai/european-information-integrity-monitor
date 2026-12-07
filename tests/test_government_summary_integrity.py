@@ -38,13 +38,21 @@ class GovernmentSummaryIntegrityTests(unittest.TestCase):
     def test_pipe_underscore_and_cyrillic_corruption_respect_literal_sources(self):
         for broken in ['Peace on Ukraine’s_terms.', 'A second,-federal-law-based,||||',
                        'Entryintoфорceawaitsdomesticapprovals.',
-                       'The contributions go to two offices and,,нее.']:
+                       'The contributions go to two offices and,,нее.',
+                       'New fuel prices apply.ನ್ನಡ']:
             self.assertTrue(unsupported_copy_artifacts('The complete official source.',
                                                        {'short_english_summary': broken}))
             self.assertFalse(unsupported_copy_artifacts(broken,
                                                         {'short_english_summary': broken}))
         self.assertFalse(unsupported_copy_artifacts('The source quotes Київ by its native name.',
                                                    {'english_summary':'The original name is Київ.'}))
+        for text in ['Sweden serves as NATO framework nation in.',
+                     'The UK supports Ukraine in defence of;']:
+            self.assertTrue(unsupported_copy_artifacts('A complete source.', {'ticker_message':text}))
+        self.assertFalse(unsupported_copy_artifacts('The minister announced participation.',
+                                                   {'ticker_message':'The ministry opts in.'}))
+        self.assertFalse(unsupported_copy_artifacts('The source quotes ಕನ್ನಡ.',
+                                                   {'ticker_message':'The quoted name is ಕನ್ನಡ.'}))
 
     def test_unfinished_long_summary_is_not_a_published_success(self):
         self.assertTrue(unsupported_copy_artifacts(
@@ -76,7 +84,7 @@ class GovernmentSummaryIntegrityTests(unittest.TestCase):
     def test_reviewed_repairs_change_only_bound_copy_and_keep_private_holds(self):
         corrections=[x for x in json.loads((ROOT/'data/government_corrections.json').read_text())
                      if x.get('review_note','').startswith('December 7 afternoon summary-integrity repair:')]
-        self.assertEqual(len(corrections), 11)
+        self.assertEqual(len(corrections), 12)
         fixtures=json.loads((ROOT/'tests/fixtures/dec7_afternoon_summary_sources.json').read_text())
         self.assertEqual(set(fixtures), {x['id'] for x in corrections})
         for correction in corrections:
@@ -85,6 +93,7 @@ class GovernmentSummaryIntegrityTests(unittest.TestCase):
                              correction['reviewed_source_sha256'])
             self.assertEqual(source['source_url'],correction['source_url'])
             old={**correction['reviewed_identity'], 'id':correction['id'],
+                 'english_summary':'Retained summary.',
                  **correction['copy_before'], 'classification_status':'provisional',
                  'topics':['energy'], 'roles':[], 'ai_announcement':{'status':'excluded'},
                  'ai_announcement_attempt':{'status':'failed','source':'retained exact seed'},
@@ -92,14 +101,14 @@ class GovernmentSummaryIntegrityTests(unittest.TestCase):
             before=copy.deepcopy(old)
             self.assertEqual(apply_confirmed_corrections([old],[correction]),([old['id']],[]))
             changed={k for k in set(old)|set(before) if old.get(k)!=before.get(k)}
-            self.assertEqual(changed, {'english_summary','source_text_sha256'})
+            self.assertEqual(changed, set(correction['review_scope']) | {'source_text_sha256'})
             self.assertLessEqual(len(old['english_summary'].split()),45)
             again=copy.deepcopy(old)
             apply_confirmed_corrections([old],[correction])
             self.assertEqual(old,again)
             signed={**before,'human_reviewed':True}; expected=copy.deepcopy(signed)
             apply_confirmed_corrections([signed],[correction]);self.assertEqual(signed,expected)
-            revised={**before,'english_summary':'A later independently changed summary.'}
+            revised={**before,next(iter(correction['copy_before'])):'A later independently changed copy field.'}
             expected=copy.deepcopy(revised)
             apply_confirmed_corrections([revised],[correction]);self.assertEqual(revised,expected)
 
