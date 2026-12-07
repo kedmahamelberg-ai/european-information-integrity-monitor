@@ -9346,5 +9346,176 @@
     "ticker_message": "UK PM proposes a values-led foreign-policy reset, stronger defence, UK–EU changes and global AI guardrails.",
     "review_note": "The complete 17628-character English original and official GOV.UK Content API identity/native 16Nov21:55:52UTC were read. Correct Iran OTHER to IRN; its sponsored attacks support the retained projecting_power role. Replace the nonliteral increase/continue main quotation and it-based Iran quotation with exact source wording; remove the invented comma inside the viewpoint quotation. Positive sentiment targets the PM’s own reset/alliances, not approval of Russia or Iran. Restore full literal publisher English, make the proposed global AI guardrails explicit in copy and preserve all current security topics, stable ID/date, independent AI qualification and provisional agent-review status. This narrow repair does not certify every possible topic/role omission or complete the historical audit. Existing literal-English, original-quote and country-name/code admission guards already protect new outputs; add regression against these actual historical failure shapes rather than invent a new provider cause or replay an old model input. The older 17589-character provider English is unavailable, so its exact producer/history is not proved.",
     "source_evidence_fingerprint_after": "fd7cf72a14065e67bfc69ac99c667015f6aad21fefd6d074bdee85be0081863c"
+  },
+  {
+    "id": "cd3b069f431907b4ba45",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-07T01:10:00.570021+00:00",
+    "source_url": "https://portugal.gov.pt/pt/gc25/comunicacao/comunicados/portugal-reforca-parceria-com-a-coreia-do-sul-na-agricultura-mar-e-florestas",
+    "reviewed_source_sha256": "54ba3add5d79c1558ffb959a265320747d33464558774f77d713aaa525be77c7",
+    "source_text_sha256": "54ba3add5d79c1558ffb959a265320747d33464558774f77d713aaa525be77c7",
+    "source_evidence_fingerprint": "fff15ea1382d62093a1ed5f1f4cd261d378919d8a94db9e8e20605bcb394f7f5",
+    "source_language": "pt",
+    "source_text_chars": 4224,
+    "translated_text_chars": 3910,
+    "translation_complete": true,
+    "translation_evidence": {
+      "source_text_sha256": "54ba3add5d79c1558ffb959a265320747d33464558774f77d713aaa525be77c7",
+      "english_translation": "The Minister of Agriculture and the Sea was in Seoul, where he strengthened the opening of the Korean market to Portuguese products. The visit led to the signing of cooperation agreements in maritime affairs, fisheries, fire prevention and forest health. Portugal and the Republic of Korea strengthened bilateral cooperation this week in agriculture, food, maritime affairs, fisheries and forestry during the official visit of the Minister of Agriculture and the Sea to South Korea. The visit had three central aims: create new opportunities for Portuguese products in the Korean market, deepen scientific and technological cooperation between the two countries, and turn good political relations into concrete projects of economic interest to Portugal. Opening new opportunities for Portuguese products. Opening and diversifying the Korean market for Portuguese agricultural and agri-food products was one of the visit's priorities. Portugal wants to advance market-access procedures while consolidating exports of products already present in Korea. Meetings with Korean authorities addressed matters including Rocha pears, pork, poultry and dairy products, as well as regulatory issues affecting products already exported. Agriculture and Sea Minister José Manuel Fernandes also met South Korean companies and importers, seeking new opportunities for Portuguese products such as wine, olive oil, pork, fish, preserves, fruit, cheese, and products with Protected Designation of Origin and Protected Geographical Indication status. \"Portugal has products that are unique and differentiated by their quality, safety, origin and authenticity. We want more Korean consumers to discover what Portugal has to offer,\" José Manuel Fernandes said. The visit also included a technical team from DGAV led by Director-General Susana Pombo, working directly with the Korean authorities on the different sanitary procedures and opening the market to new products. Portugal and Korea strengthen maritime cooperation. A Memorandum of Understanding on maritime and fisheries cooperation was signed during the visit. The agreement creates conditions to deepen cooperation in fisheries, aquaculture, science, technology, training, maritime safety and the blue economy, including exchanges of knowledge and professionals. José Manuel Fernandes stressed that \"the sea does not separate Portugal and Korea. The sea connects us. We want to turn this connection into concrete projects that bring our researchers, fishers, companies and institutions closer together.\" The agreement also provides for follow-up mechanisms to identify and develop joint projects. Technology and knowledge for fire prevention and pest and disease control. Portugal and Korea also strengthened forestry cooperation through a Memorandum dedicated to integrated fire management and the prevention and control of forest pests and diseases. Cooperation covers exchanges of specialists, training, monitoring, risk forecasting, early detection and the use of technologies such as drones and information systems applied to forest protection and management. The agreement also deepens existing cooperation between the two countries on forest health, extending field knowledge and experience gained in controlling pine wilt disease caused by the pine wood nematode. The Minister of Agriculture and the Sea argued that \"fires are fought before they start. Portugal has experience in integrated rural fire management and Korea has enormous scientific and technological capacity. We want to combine this expertise to better protect territories and populations.\" Tradition, innovation and technology. The agenda also included meetings with importers and Korean institutions connected with agriculture, cooperatives, food and gastronomy, with particular attention to technological innovation, precision agriculture and the economic development of agricultural products.",
+      "translation_sha256": "ecc7e46d2284e61ce8852452c00d37a989176a6a396ab67d2750beb8625b7d1f"
+    },
+    "topics": [
+      "civil_protection",
+      "climate_environment",
+      "diplomacy_alliances"
+    ],
+    "roles": [
+      {
+        "entity": "Portugal",
+        "entity_code": "PRT",
+        "role": "readiness",
+        "evidence_quote": "Cooperation covers exchanges of specialists, training, monitoring, risk forecasting, early detection and the use of technologies such as drones and information systems applied to forest protection and management.",
+        "rationale": "The signed forestry agreement provides practical prevention, monitoring and early-detection cooperation to protect territories and populations."
+      },
+      {
+        "entity": "Republic of Korea",
+        "entity_code": "KOR",
+        "role": "readiness",
+        "evidence_quote": "Cooperation covers exchanges of specialists, training, monitoring, risk forecasting, early detection and the use of technologies such as drones and information systems applied to forest protection and management.",
+        "rationale": "Korea participates in the signed agreement for practical forest-fire prevention, monitoring and early detection; this is not inferred from generic scientific capacity alone."
+      }
+    ],
+    "evidence_quote": "Cooperation covers exchanges of specialists, training, monitoring, risk forecasting, early detection and the use of technologies such as drones and information systems applied to forest protection and management.",
+    "viewpoints": [
+      {
+        "speaker": "José Manuel Fernandes, Portugal’s Minister of Agriculture and the Sea",
+        "summary": "Portugal and Korea should combine expertise through practical cooperation to protect territories and populations, while advancing bilateral work on agriculture, fisheries and forestry.",
+        "target": "Bilateral Portugal–Korea cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "We want to combine this expertise to better protect territories and populations."
+      }
+    ],
+    "english_summary": "Portugal and South Korea signed forestry cooperation covering fire prevention, risk forecasting, early detection and forest health to protect territories and populations. The visit also produced a maritime and fisheries memorandum and pursued market access for Portuguese agricultural products.",
+    "ticker_message": "Portugal and South Korea agree practical forest-fire prevention, early detection and forest-health cooperation.",
+    "short_rationale": "Signed forestry cooperation covers fire management, forecasting, early detection and forest-pest control to protect territories and populations. These are concrete civil-protection, environmental and security-cooperation measures. Product exports, sanitary market-access procedures and a general food-quality claim do not establish a collective food-security threat or food-supply resilience.",
+    "review_note": "Complete4224character Portuguese original and exact official public-search archive entry/native16Nov10:04Lisbon were read. Republic of Korea is KOR. Anchor both preparedness roles in the signed forestry agreement and its practical monitoring/early-detection measures, not generic technological capacity. Remove unsupported food_security: product quality/safety, export-market access and sanitary procedures do not establish a collective food threat or supply-chain protection. Keep civil_protection,climate_environment,diplomacy_alliances; a maritime-safety sector list and drones alone do not add maritime or AI topics. Supply complete reviewed English without changing native date/URL/ID or inventing human approval. Old4106character provider English is unavailable, so no exact historical producer cause is claimed.",
+    "source_evidence_fingerprint_after": "1429c3cd495f5c79c0377e0532a8035460e3f9629215cecd930d46a398da2b8f",
+    "topic_contract_version": "government-topics-2"
+  },
+  {
+    "id": "919b9753c32d638234a7",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-07T01:10:00.570021+00:00",
+    "source_url": "https://www.gov.bg/bg/prestsentar/novini/garantiraneto-na-mira-i-sigurnostta-e-obsht-prioritet-za-balgariya-i-sauditska-arabia",
+    "reviewed_source_sha256": "055391cccf6959fcd2457e8e2e2ef869c9fb37c26e5b4285b8133092c2aaf526",
+    "source_text_sha256": "055391cccf6959fcd2457e8e2e2ef869c9fb37c26e5b4285b8133092c2aaf526",
+    "source_evidence_fingerprint": "da5211472bb754f5646b8e725dedbd0fa4f16ad12d84fc3af887a7a250629fbe",
+    "source_language": "bg",
+    "source_text_chars": 2601,
+    "translated_text_chars": 2387,
+    "translation_complete": true,
+    "translation_evidence": {
+      "source_text_sha256": "055391cccf6959fcd2457e8e2e2ef869c9fb37c26e5b4285b8133092c2aaf526",
+      "english_translation": "Ensuring peace and security is a shared priority for Bulgaria and Saudi Arabia. 4 November 2026. Ensuring peace and security is a shared priority for Bulgaria and Saudi Arabia. This was the common position expressed today by Prime Minister Rumen Radev and the Kingdom's Interior Minister, HRH Prince Abdulaziz bin Saud bin Naif bin Abdulaziz Al Saud, at a meeting in the Council of Ministers. Deputy Prime Minister Ivo Hristov, Interior Minister Ivan Demerdzhiev and Foreign Minister Velislava Petrova-Chamova also took part. \"The Kingdom of Saudi Arabia is a leading political and economic factor in the Middle East and a key partner of Bulgaria in the Persian Gulf,\" Prime Minister Rumen Radev said. The Prime Minister reaffirmed Bulgaria's support for Saudi Arabia's diplomatic efforts to de-escalate tensions and end hostilities in the Middle East, and condemned attacks on civilian infrastructure in the country that had resulted in innocent victims and injuries. \"We see great potential in developing our bilateral relations in investment, trade, transport, science and education, the defence industry and energy. This visit is not only an expression of friendship between our countries, but also an opportunity to strengthen our cooperation in combating organised crime and terrorism, expand information sharing and combine our efforts to protect critical infrastructure and citizens,\" the Prime Minister added. Rumen Radev highlighted improved transport, energy and digital connectivity with neighbouring regions as a key issue in strengthening stability and ensuring reliable supply chains and energy resources for Europe. In this context, the Prime Minister outlined the importance of Saudi Arabia's participation in the summit in Bulgaria devoted to connectivity. This assessment is based on Saudi Arabia's proposed project for supplies of energy raw materials, forming a new corridor for energy diversification to Europe. For his part, Prince Abdulaziz bin Saud bin Naif bin Abdulaziz Al Saud stressed Saudi Arabia's readiness to raise relations with Bulgaria to a new, higher level. He said that during his meeting with Interior Minister Ivan Demerdzhiev they had discussed opportunities to expand cooperation on security and counterterrorism. \"Bulgaria's current political stability opens new opportunities for cooperation in many other areas of mutual interest,\" he added.",
+      "translation_sha256": "71c2c461be5525bf2bbed89c8570e326841f948ddbccd87f5149d8d6ecde1ab2"
+    },
+    "topics": [
+      "energy",
+      "technology_supply_chains",
+      "critical_infrastructure",
+      "terrorism_organised_crime",
+      "diplomacy_alliances",
+      "armed_conflict"
+    ],
+    "roles": [
+      {
+        "entity": "Saudi Arabia",
+        "entity_code": "SAU",
+        "role": "under_pressure",
+        "evidence_quote": "condemned attacks on civilian infrastructure in the country that had resulted in innocent victims and injuries",
+        "rationale": "The statement explicitly reports attacks on Saudi civilian infrastructure and resulting casualties."
+      }
+    ],
+    "evidence_quote": "The Prime Minister reaffirmed Bulgaria's support for Saudi Arabia's diplomatic efforts to de-escalate tensions and end hostilities in the Middle East, and condemned attacks on civilian infrastructure in the country that had resulted in innocent victims and injuries.",
+    "viewpoints": [
+      {
+        "speaker": "Prime Minister Rumen Radev",
+        "summary": "Bulgaria supports Saudi diplomatic efforts to de-escalate Middle East tensions and proposes joint work against organised crime and terrorism, protection of critical infrastructure, and improved energy connectivity and supply diversification to Europe.",
+        "target": "Bulgaria–Saudi relations, regional security, infrastructure protection, and energy supplies",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "This visit is not only an expression of friendship between our countries, but also an opportunity to strengthen our cooperation in combating organised crime and terrorism, expand information sharing and combine our efforts to protect critical infrastructure and citizens"
+      },
+      {
+        "speaker": "Prince Abdulaziz bin Saud bin Naif bin Abdulaziz Al Saud",
+        "summary": "Saudi Arabia is ready to elevate relations with Bulgaria and expand security and counterterrorism cooperation.",
+        "target": "Bilateral relations and security cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "He said that during his meeting with Interior Minister Ivan Demerdzhiev they had discussed opportunities to expand cooperation on security and counterterrorism."
+      }
+    ],
+    "english_summary": "Bulgaria and Saudi Arabia discussed cooperation against terrorism and protecting infrastructure. Bulgaria condemned attacks on Saudi civilian infrastructure and backed de-escalation efforts; the talks linked a proposed energy corridor to diversification and reliable supplies to Europe.",
+    "ticker_message": "Bulgaria and Saudi Arabia discuss counterterrorism, infrastructure protection and a proposed energy-diversification corridor.",
+    "short_rationale": "Proposed connectivity and energy-corridor work is explicitly tied to reliable supply chains and European energy diversification. The statement also addresses attacks on civilian infrastructure, its protection, counterterrorism and security cooperation. Ordinary investment opportunities do not establish financial security, and diplomatic willingness alone does not establish preparedness.",
+    "review_note": "Complete2601character Bulgarian original and exact Council of Ministers archive title/native4Nov were read; retain UTC3Nov22:00 and day precision. Correct Saudi Arabia OTHER to SAU and keep its source-supported victim role. Remove Bulgaria readiness: a diplomatic opportunity to expand coordination is not an implemented or concrete preparedness capability. Explicit reliable supply chains/energy diversification support technology_supply_chains; ordinary investment/trade possibilities do not independently establish economic_financial_security. Preserve counterterrorism, infrastructure, alliance and conflict topics and the two actual attributed positions. Provide complete reviewed English and source-literal evidence, without asserting a signed new security programme or completed corridor. Older2446character provider English is unavailable; no historical provider cause is inferred.",
+    "source_evidence_fingerprint_after": "1e2a85d824073356583a1e09da2f992a6b143aa058c95c305a5875a8bf54e58a",
+    "topic_contract_version": "government-topics-2"
+  },
+  {
+    "id": "18a35add3581da1674b9",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-07T01:10:00.570021+00:00",
+    "source_url": "https://www.whitehouse.gov/fact-sheets/2026/11/fact-sheet-president-donald-j-trump-secures-historic-economic-deals-for-american-workers-and-strengthens-americas-leadership-in-asia/",
+    "source_evidence_fingerprint": "35748588a13bee0050c21ef1df78422c546346f7e18213db852d6ce087d76ffa",
+    "reviewed_web_text_sha256": "36e7e17a719bfa95e594e52ca93615756ad205847d4e64e0bc4aef39d8621036",
+    "topics": [
+      "military_defence",
+      "diplomacy_alliances",
+      "economic_financial_security",
+      "technology_supply_chains",
+      "energy",
+      "critical_infrastructure",
+      "space_security",
+      "artificial_intelligence",
+      "civil_protection"
+    ],
+    "roles": [
+      {
+        "entity": "United States",
+        "entity_code": "USA",
+        "role": "readiness",
+        "evidence_quote": "President Trump’s America First Arms Transfer Strategy ensures that the surge in allies’ spending benefits the U.S. defense industry, reindustrializing America and supporting American jobs while arming our partners with the best capabilities in the world.",
+        "rationale": "The arms-transfer strategy expressly strengthens the U.S. defence industrial base while equipping partners."
+      },
+      {
+        "entity": "Philippines",
+        "entity_code": "PHL",
+        "role": "readiness",
+        "evidence_quote": "The United States will utilize $400 million in FMF for the Philippine military to expand its operational reach and deterrence capabilities in the South China Sea, including long-range fires, command and control, critical infrastructure, and multi-domain drones, supporting 1,500 American jobs.",
+        "rationale": "The financing is to expand Philippine operational reach and deterrence capabilities."
+      },
+      {
+        "entity": "Thailand",
+        "entity_code": "THA",
+        "role": "readiness",
+        "evidence_quote": "Separately, Thailand intends to commit up to $123 million toward the purchase of America’s High Mobility Artillery Rocket Systems (HIMARS).",
+        "rationale": "Thailand plans funding for long-range precision-fire capability; the proposed purchase is not described as completed."
+      }
+    ],
+    "evidence_quote": "The United States will utilize $400 million in FMF for the Philippine military to expand its operational reach and deterrence capabilities in the South China Sea, including long-range fires, command and control, critical infrastructure, and multi-domain drones, supporting 1,500 American jobs.",
+    "viewpoints": [
+      {
+        "speaker": "The White House",
+        "summary": "The White House presents the deals and investments as strengthening U.S. jobs and leadership, bolstering regional security, improving allied defence capabilities, and expanding trusted technology and infrastructure partnerships.",
+        "target": "U.S. economic and security partnerships across the Indo-Pacific",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "President Trump is leveraging strategic infrastructure to strengthen the U.S.-Philippine Alliance, secure critical supply chains, open new markets for American businesses, and support American workers."
+      }
+    ],
+    "english_summary": "The White House outlined Indo-Pacific defence and commercial deals, including Philippine mission-support and defence-cloud initiatives using Super Intelligence (SI) technology. It also described secure satellite communications, strategic supply chains, military fuel storage, airport modernization for disaster response, and regional SI infrastructure plans.",
+    "ticker_message": "White House Indo-Pacific deals include Super Intelligence defence initiatives, secure communications, supply chains and disaster-response infrastructure.",
+    "short_rationale": "The source describes defence financing, SI-enabled mission support and defence-cloud modernization, secure satellite communications, critical supply chains and military fuel storage. Airport modernization expressly supports disaster response. These support defensive AI and civil protection alongside the existing defence, alliance, economic-security, energy, supply-chain and space-security topics. Super Intelligence is the source's technology/programme name, not proof of achieved advanced capabilities.",
+    "review_note": "Read the complete current official White House article through the approved web reader and independently matched the exact title/native18Nov in the official Fact Sheets archive. Correct Philippines OTHER to PHL and replace use/These-will paraphrases with continuous original quotations. Anchor U.S. preparedness to its own defence-industrial strategy and retain the actual planned Philippine/Thai defence capabilities. Add artificial_intelligence for the specified37million-dollar SI-enabled defence mission-support contract and63million-dollar defence-cloud initiative; source explicitly links Super Intelligence technology through the SI Exports Program. Add civil_protection for the expressly stated Basco Airport disaster-response modernization. Do not equate the technology/programme name with demonstrated AGI/superintelligence capability or infer maritime/territorial claims from general Indo-Pacific language. A reproduced validator rejects literal SI evidence because it recognizes only parenthetical acronym expansion; repair that narrow input gate with an explicit same-clause named-programme link, leaving security thresholds and public-copy expansion requirements intact. The approved web body normalizes to7145characters versus the old reader count7327; old7347character English/reader bytes are unavailable. Preserve existing source/translation counts and caches and do not install this normalized text as a private original or certify full historical translation QA. Bind only these source-proven fields to the saved evidence fingerprint; historical provider/publisher-revision cause remains unknown.",
+    "source_evidence_fingerprint_after": "35748588a13bee0050c21ef1df78422c546346f7e18213db852d6ce087d76ffa",
+    "topic_contract_version": "government-topics-2"
   }
 ]
