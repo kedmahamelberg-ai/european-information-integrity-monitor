@@ -1,5 +1,6 @@
 """Independent AI-news labels do not change the security taxonomy."""
 import sys
+import copy
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -9,6 +10,84 @@ import collect_government_news as collector
 
 
 class AIAnnouncementTests(unittest.TestCase):
+    def test_legacy_failed_or_uncertain_inputs_are_held_before_source_or_model_calls(self):
+        for reason in ('ModelOutputError:ai_announcement_quote_lacks_ai',
+                       'ModelRequestError', 'HTTPError'):
+            item={'title':'AI strategy','topics':[],
+                  'ai_announcement':{'status':'unverified','reason':reason}}
+            with self.subTest(reason=reason), patch.object(collector,'article_text') as read, \
+                    patch.object(collector,'ask_openai') as model:
+                self.assertTrue(collector.ai_model_review_held(item))
+                self.assertFalse(collector.ai_announcement_unattempted(item))
+                with self.assertRaises(collector.ModelProcessingError):
+                    collector.review_saved_ai_announcement(item)
+                read.assert_not_called();model.assert_not_called()
+
+    def test_failed_validation_retains_exact_seed_and_is_not_replayed_next_pass(self):
+        source='The government launched an AI strategy.'
+        item={'title':'AI strategy','topics':[]}
+        bad={'substantive':True,'evidence_quote':'Invented AI quotation.',
+             'headline':'AI strategy launched','summary':source}
+        checkpoints=[]
+        with patch.object(collector,'article_text',return_value=source), \
+                patch.object(collector,'ask_openai',return_value=bad) as model:
+            with self.assertRaises(collector.ModelOutputError):
+                collector.review_saved_ai_announcement(item,
+                    on_checkpoint=lambda:checkpoints.append(copy.deepcopy(item)))
+        self.assertEqual(model.call_count,2)  # Existing one bounded feedback correction.
+        attempt=item['ai_announcement_attempt']
+        self.assertEqual(attempt['status'],'failed')
+        self.assertEqual(attempt['source'],source)
+        self.assertEqual(attempt['request_number'],2)
+        self.assertIn('ai_announcement_quote_not_in_source',attempt['validation_note'])
+        self.assertEqual(checkpoints[0]['ai_announcement_attempt']['status'],'started')
+        self.assertTrue(collector.ai_model_review_held(item))
+        with patch.object(collector,'article_text') as read, patch.object(collector,'ask_openai') as model:
+            with self.assertRaises(collector.ModelProcessingError):
+                collector.review_saved_ai_announcement(item)
+            read.assert_not_called();model.assert_not_called()
+
+    def test_interrupted_request_is_checkpointed_and_held(self):
+        source='The government launched an AI strategy.';item={'title':'AI strategy','topics':[]}
+        snapshots=[]
+        with patch.object(collector,'article_text',return_value=source), \
+                patch.object(collector,'ask_openai',side_effect=KeyboardInterrupt):
+            with self.assertRaises(KeyboardInterrupt):
+                collector.review_saved_ai_announcement(item,
+                    on_checkpoint=lambda:snapshots.append(copy.deepcopy(item)))
+        self.assertEqual(snapshots[0]['ai_announcement_attempt']['source'],source)
+        self.assertEqual(item['ai_announcement_attempt']['status'],'started')
+        self.assertTrue(collector.ai_model_review_held(item))
+        self.assertFalse(collector.ai_announcement_unattempted(item))
+
+    def test_known_source_read_failure_can_retry_before_any_model_attempt(self):
+        source='The government launched an AI strategy.';item={'title':'AI strategy','topics':[]}
+        with patch.object(collector,'article_text',side_effect=RuntimeError('source unavailable')), \
+                patch.object(collector,'ask_openai') as model:
+            with self.assertRaises(RuntimeError):collector.review_saved_ai_announcement(item)
+            model.assert_not_called()
+        item['ai_announcement']={'status':'unverified','reason':'RuntimeError'}
+        self.assertFalse(collector.ai_model_review_held(item))
+        answer={'substantive':True,'evidence_quote':source,'headline':'AI strategy launched','summary':source}
+        with patch.object(collector,'article_text',return_value=source), \
+                patch.object(collector,'ask_openai',return_value=answer) as model:
+            decision,_=collector.review_saved_ai_announcement(item)
+        self.assertEqual(decision['status'],'included');self.assertEqual(model.call_count,1)
+        self.assertNotIn('source',item['ai_announcement_attempt'])
+
+    def test_budget_placeholder_remains_fresh_but_failed_placeholder_does_not(self):
+        item={'ai_announcement':{'status':'unverified','reason':'classification_incomplete'}}
+        self.assertTrue(collector.ai_announcement_unattempted(item))
+        self.assertFalse(collector.ai_model_review_held(item))
+        item['ai_announcement_attempt']={'status':'started'}
+        self.assertFalse(collector.ai_announcement_unattempted(item))
+
+    def test_private_failed_seed_cannot_enter_reviewed_public_records(self):
+        from government_reviews import apply_confirmed_corrections
+        item={'id':'held','ai_announcement_attempt':{'source':'private exact input','status':'failed'}}
+        apply_confirmed_corrections([item],[],public=True)
+        self.assertNotIn('ai_announcement_attempt',item)
+
     def test_substantive_civilian_ai_is_included_with_literal_evidence(self):
         source = 'The government launched an AI strategy for public services.'
         answer = {'substantive': True, 'evidence_quote': source,

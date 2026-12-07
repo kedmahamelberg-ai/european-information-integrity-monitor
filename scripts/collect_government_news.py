@@ -3480,7 +3480,7 @@ def ai_reference(text):
     return has_explicit_ai_copy(text) or bool(AI_ANNOUNCEMENT_TERMS.search(str(text or "")))
 
 
-def review_ai_announcement(source, summary_hint=""):
+def review_ai_announcement(source, summary_hint="", *, on_model_request=None):
     """Independently review AI news and retry malformed copy once with feedback."""
     if not (ai_reference(source) or has_explicit_ai_copy(summary_hint)):
         return {"status": "excluded", "reason": "no_explicit_ai_reference"}
@@ -3489,6 +3489,8 @@ def review_ai_announcement(source, summary_hint=""):
         kwargs={"ai_announcement": True}
         if failure:
             kwargs["validation_note"]=failure
+        if on_model_request:
+            on_model_request(kwargs)
         result=ask_openai(source, False, **kwargs)
         try:
             return validate_ai_announcement_output(source, result)
@@ -3532,10 +3534,63 @@ def validate_ai_announcement_output(source, result):
             "headline": headline, "summary": summary}
 
 
-def review_saved_ai_announcement(item, cached_source=None):
+def ai_announcement_unattempted(item):
+    decision=item.get("ai_announcement") or {}
+    return (not ai_model_review_held(item) and
+            (not decision or (decision.get("status")=="unverified"
+             and decision.get("reason")=="classification_incomplete")))
+
+
+def ai_model_review_held(item):
+    """Keep failed/interrupted requests held; a new clock is not new evidence."""
+    attempt=item.get("ai_announcement_attempt") or {}
+    if attempt.get("status") in {"started", "failed"}:
+        return True
+    if attempt.get("status")=="source_unverified":
+        # This marker proves the previous failure preceded the model boundary.
+        return False
+    decision=item.get("ai_announcement") or {}
+    return (decision.get("status")=="unverified"
+            and decision.get("reason") not in
+                {"classification_incomplete", "source_revision_pending"})
+
+
+def review_saved_ai_announcement(item, cached_source=None, *, on_checkpoint=None):
     """Use the retained Monitor record before reopening its official source."""
+    if ai_model_review_held(item):
+        raise ModelProcessingError("ai_announcement_held_for_source_review")
+    def checkpoint():
+        if on_checkpoint:
+            on_checkpoint()
+    def review(source):
+        request_number=0
+        def pin_request(kwargs):
+            nonlocal request_number
+            request_number+=1
+            item["ai_announcement_attempt"]={
+                "status":"started", "source":source,
+                "source_sha256":hashlib.sha256(source.encode()).hexdigest(),
+                "model":os.getenv("GOVERNMENT_MODEL","gpt-6-luna"),
+                "code_ref":os.getenv("GITHUB_SHA", ""),
+                "validation_note":kwargs.get("validation_note", ""),
+                "request_number":request_number,
+                "at":dt.datetime.now(dt.timezone.utc).isoformat()}
+            checkpoint()
+        try:
+            decision=review_ai_announcement(source,item.get("english_summary", ""),
+                                            on_model_request=pin_request)
+        except Exception as error:
+            if request_number:
+                item["ai_announcement_attempt"].update(
+                    status="failed", error_type=type(error).__name__, error=str(error)[:250])
+                checkpoint()
+            raise
+        if request_number:
+            item["ai_announcement_attempt"]["status"]="completed"
+            item["ai_announcement_attempt"].pop("source",None)
+        return decision
     if cached_source:
-        return review_ai_announcement(cached_source, item.get("english_summary", "")), True
+        return review(cached_source), True
     if "artificial_intelligence" in item.get("topics", []):
         return {"status":"legacy_security_ai", "reason":"existing_ai_topic"}, False
     saved_copy=" ".join(str(item.get(key) or "") for key in
@@ -3543,10 +3598,15 @@ def review_saved_ai_announcement(item, cached_source=None):
                          "evidence_quote", "ai_topic_evidence_quote"))
     if not ai_reference(saved_copy):
         return {"status":"excluded", "reason":"no_ai_in_saved_monitor_record"}, False
-    source=article_text(item)
-    if not source:
-        raise ValueError("empty_official_source")
-    return review_ai_announcement(source, item.get("english_summary", "")), True
+    try:
+        source=article_text(item)
+        if not source:
+            raise ValueError("empty_official_source")
+    except Exception:
+        item["ai_announcement_attempt"]={"status":"source_unverified"}
+        checkpoint()
+        raise
+    return review(source), True
 
 
 def role_country_codes_match(labels):
@@ -4619,6 +4679,7 @@ def main():
             # previous security topics or ID were retained.
             item.pop("ai_announcement",None)
             item.pop("ai_announcement_review_version",None)
+            item.pop("ai_announcement_attempt",None)
             ai_source_cache[item["id"]]=item["english_translation"]
             item.pop("source_revision_pending",None); item.update(labels); item["related"]=labels["relevance"]=="related"; item["primary_narrative"]=(labels["topics"] or ["none_unclear"])[0]; item["secondary_narratives"]=labels["topics"][1:]; item["classification_status"]="provisional"; item["classifier_prompt_version"]=CLASSIFIER_PROMPT_VERSION; item["review_sample"]=(int(item["id"][:8],16)%100<3); item["calibration_item"]=bool(calibrating and not calibration_ids); item["source_text_chars"]=len(text); item["translated_text_chars"]=len(item["english_translation"]); item["translation_complete"]=True; item.pop("text",None); item.pop("english_translation",None); existing[item["id"]]=item; STATE.parent.mkdir(exist_ok=True); save_government_checkpoint(state,existing.values(),source_cursors,calibration_complete)
             print(f"Classified {position}/{cap}: {item['country_code']} {item['id']} "
@@ -4647,7 +4708,8 @@ def main():
                 if item.get("classification_status") in {"provisional", "human_reviewed", "needs_review"}
                 and not item.get("source_revision_pending")
                 and (not selected_codes or item.get("country_code") in selected_codes)
-                and item.get("ai_announcement_review_version") != 1]
+                and item.get("ai_announcement_review_version") != 1
+                and not ai_model_review_held(item)]
     ai_backlog.sort(key=lambda item:item.get("published_at", ""),reverse=True)
     ai_backlog.sort(key=lambda item:item.get("ai_announcement",{}).get("status")=="unverified")
     ai_reviewed_this_run=0
@@ -4660,7 +4722,9 @@ def main():
         checked_source=False
         try:
             source=ai_source_cache.get(item["id"])
-            decision,checked_source=review_saved_ai_announcement(item,source)
+            decision,checked_source=review_saved_ai_announcement(item,source,
+                on_checkpoint=lambda: save_government_checkpoint(
+                    state,existing.values(),source_cursors,calibration_complete))
             item["ai_announcement"]=decision
             item["ai_announcement_review_version"]=1
         except (TimeoutError, urllib.error.URLError, OSError, RuntimeError,
@@ -4686,7 +4750,7 @@ def main():
                      for item in existing.values())
     ai_unattempted=sum(item.get("classification_status") in {"provisional", "human_reviewed", "needs_review"}
                        and not item.get("source_revision_pending")
-                       and not item.get("ai_announcement")
+                       and ai_announcement_unattempted(item)
                        for item in existing.values())
     ai_unverified=sum((item.get("ai_announcement") or {}).get("status")=="unverified"
                       for item in existing.values())
@@ -4707,7 +4771,7 @@ def main():
         'fresh_pending':sum(fresh_pending(x) for x in out['items'])}
     STATE.parent.mkdir(exist_ok=True); state["last_successful_collection_end"]=cursor; save_government_checkpoint(state,out["items"],source_cursors,calibration_complete)
     PUBLIC.parent.mkdir(exist_ok=True)
-    private_fields = {"text", "english_translation", "translation_checkpoint", "recovered_topic_evidence",
+    private_fields = {"text", "english_translation", "translation_checkpoint", "recovered_topic_evidence", "ai_announcement_attempt",
                       "model_recovery_version", "topic_evidence", "classification_diagnostics"}
     public={**out,"items":[{k:v for k,v in item.items() if k not in private_fields} for item in out["items"]]}
     PUBLIC.write_text(json.dumps(public,ensure_ascii=False,indent=2)+"\n")
