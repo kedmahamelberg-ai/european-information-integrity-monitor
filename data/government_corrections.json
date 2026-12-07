@@ -10060,31 +10060,86 @@
   {
     "id": "3bb0b529c177ee709677",
     "review_origin": "source_reviewed_agent",
-    "reviewed_at": "2026-12-07T08:30:34.858611+00:00",
+    "reviewed_at": "2026-12-07T10:20:35.719720+00:00",
     "source_url": "https://primeminister.kz/kz/news/olzhas-bektenov-pen-roman-sklyar-karagandy-oblysynyn-aktivine-zhana-akimdi-tanystyrdy-32194",
     "reviewed_source_sha256": "8d21a387e52cecdd1b3329c2af4860f024acca330b02f09adcc9d7609acb0f93",
     "source_text_sha256": "8d21a387e52cecdd1b3329c2af4860f024acca330b02f09adcc9d7609acb0f93",
     "source_evidence_fingerprint": "56edf64723b0af06f2b0513f98b727bb8d97183c46a3e3ec427095a22f1427a2",
-    "reviewed_identity": {
-      "url": "https://primeminister.kz/kz/news/olzhas-bektenov-pen-roman-sklyar-karagandy-oblysynyn-aktivine-zhana-akimdi-tanystyrdy-32194",
-      "title": "Олжас Бектенов пен Роман Скляр Қарағанды облысының активіне жаңа әкімді таныстырды",
-      "published_at": "2026-12-07T05:23:00+00:00",
-      "source_text_chars": 3898,
-      "translated_text_chars": 4069
-    },
-    "copy_only": true,
-    "copy_before": {
-      "ticker_message": "Kazakhstan’s prime minister outlined regional infrastructure upgrades, including water systems, and measures to modernize power plants and improve-energy-supply-reliability.",
-      "english_summary": "On December 7, 2026, President Kassym-Jomart Tokayev appointed Oraz Taurbekov as Karaganda Region’s akim after 173 deputies supported his candidacy. Prime Minister Olzhas Bektenov outlined regional priorities, including industrial productivity through digitalization and artificial intelligence, infrastructure upgrades, safety, employment and tourism."
-    },
     "ticker_message": "Kazakhstan’s prime minister calls for reliable energy supplies and infrastructure upgrades in Karaganda Region.",
     "review_scope": [
+      "english_summary",
       "ticker_message",
-      "english_summary"
+      "topics",
+      "short_rationale"
     ],
-    "review_note": "Complete exact original source read. Repair malformed ticker only, without reclassifying topics/roles/AI or certifying the remaining item audit. Keep all signed decisions, saved source identity, original classifications and private request pins. Current copy guard now rejects the observed generated verb-chain or unfinished adjective unless literally present in the source; no provider replay or global version reset. The full native article says the president appointed the regional leader but does not name Tokayev; keep the appointing office rather than add a personal identity from outside the supplied article. The explicit instruction to introduce AI for industrial productivity supports the unchanged independent AI decision; remaining topic/translation details still require their separate audit.",
+    "review_note": "Complete exact 3898-character Kazakh original and dated archive read. Add the independently supported civil_protection topic for explicit mine/large-enterprise accident-prevention measures, consistent with the earlier source-reviewed Don mine item a92f8231ce4f0e2cb583. This is a concrete protective action, not an industrial-sector keyword or ordinary output target. Preserve all prior copy repairs, original source dates, existing topics, actor roles/viewpoints, AI-news decision and private request history. The industrial AI-productivity instruction remains general AI news; no artificial_intelligence security label is added. Source-reviewed provisional correction of these specified fields only, never signed human approval. Full item translation/remaining-field and historical source audits remain incomplete; source_reviewed identifies the source-backed correction, not completion of those separate audits.",
     "english_summary": "On December 7, 2026, Kazakhstan’s president appointed Oraz Taurbekov as Karaganda Region’s akim after 173 deputies supported his candidacy. Prime Minister Olzhas Bektenov outlined regional priorities, including industrial productivity through digitalization and artificial intelligence, infrastructure upgrades, safety, employment and tourism.",
-    "source_evidence_fingerprint_after": "56edf64723b0af06f2b0513f98b727bb8d97183c46a3e3ec427095a22f1427a2"
+    "source_evidence_fingerprint_after": "56edf64723b0af06f2b0513f98b727bb8d97183c46a3e3ec427095a22f1427a2",
+    "prior_copy_review": {
+      "id": "3bb0b529c177ee709677",
+      "review_origin": "source_reviewed_agent",
+      "reviewed_at": "2026-12-07T08:30:34.858611+00:00",
+      "source_url": "https://primeminister.kz/kz/news/olzhas-bektenov-pen-roman-sklyar-karagandy-oblysynyn-aktivine-zhana-akimdi-tanystyrdy-32194",
+      "reviewed_source_sha256": "8d21a387e52cecdd1b3329c2af4860f024acca330b02f09adcc9d7609acb0f93",
+      "source_text_sha256": "8d21a387e52cecdd1b3329c2af4860f024acca330b02f09adcc9d7609acb0f93",
+      "source_evidence_fingerprint": "56edf64723b0af06f2b0513f98b727bb8d97183c46a3e3ec427095a22f1427a2",
+      "reviewed_identity": {
+        "url": "https://primeminister.kz/kz/news/olzhas-bektenov-pen-roman-sklyar-karagandy-oblysynyn-aktivine-zhana-akimdi-tanystyrdy-32194",
+        "title": "Олжас Бектенов пен Роман Скляр Қарағанды облысының активіне жаңа әкімді таныстырды",
+        "published_at": "2026-12-07T05:23:00+00:00",
+        "source_text_chars": 3898,
+        "translated_text_chars": 4069
+      },
+      "copy_only": true,
+      "copy_before": {
+        "ticker_message": "Kazakhstan’s prime minister outlined regional infrastructure upgrades, including water systems, and measures to modernize power plants and improve-energy-supply-reliability.",
+        "english_summary": "On December 7, 2026, President Kassym-Jomart Tokayev appointed Oraz Taurbekov as Karaganda Region’s akim after 173 deputies supported his candidacy. Prime Minister Olzhas Bektenov outlined regional priorities, including industrial productivity through digitalization and artificial intelligence, infrastructure upgrades, safety, employment and tourism."
+      },
+      "ticker_message": "Kazakhstan’s prime minister calls for reliable energy supplies and infrastructure upgrades in Karaganda Region.",
+      "review_scope": [
+        "ticker_message",
+        "english_summary"
+      ],
+      "review_note": "Complete exact original source read. Repair malformed ticker only, without reclassifying topics/roles/AI or certifying the remaining item audit. Keep all signed decisions, saved source identity, original classifications and private request pins. Current copy guard now rejects the observed generated verb-chain or unfinished adjective unless literally present in the source; no provider replay or global version reset. The full native article says the president appointed the regional leader but does not name Tokayev; keep the appointing office rather than add a personal identity from outside the supplied article. The explicit instruction to introduce AI for industrial productivity supports the unchanged independent AI decision; remaining topic/translation details still require their separate audit.",
+      "english_summary": "On December 7, 2026, Kazakhstan’s president appointed Oraz Taurbekov as Karaganda Region’s akim after 173 deputies supported his candidacy. Prime Minister Olzhas Bektenov outlined regional priorities, including industrial productivity through digitalization and artificial intelligence, infrastructure upgrades, safety, employment and tourism.",
+      "source_evidence_fingerprint_after": "56edf64723b0af06f2b0513f98b727bb8d97183c46a3e3ec427095a22f1427a2"
+    },
+    "topics": [
+      "critical_infrastructure",
+      "energy",
+      "water",
+      "civil_protection"
+    ],
+    "short_rationale": "Critical infrastructure: the regional leadership was instructed to upgrade utility, transport and social infrastructure and modernize heating and electricity networks. Energy: the source calls for modernizing power plants, adding generating capacity and improving energy-supply reliability. Water: water infrastructure is explicitly included in the upgrade instructions. Civil protection: the regional leadership was instructed to modernize equipment, introduce monitoring systems and prevent industrial accidents in coal mines and large enterprises.",
+    "source_topic_review": {
+      "source_language": "kk",
+      "native_evidence_quote": "Жабдықтарды жаңғырту, заманауи бақылау жүйелерін енгізу, апаттардың алдын алу және кәсіпорын басшыларының жауапкершілігін арттыру нәтижесінде көмір шахталары мен ірі кәсіпорындардағы өнеркәсіптік қауіпсіздікке назар аудару тапсырылды.",
+      "source_text_sha256": "8d21a387e52cecdd1b3329c2af4860f024acca330b02f09adcc9d7609acb0f93",
+      "supported_addition": "civil_protection",
+      "unchanged_precedent_id": "a92f8231ce4f0e2cb583",
+      "faithful_English_meaning": "The instructions call for industrial safety in coal mines and large enterprises through equipment modernization, modern monitoring systems, accident prevention and greater accountability of enterprise managers."
+    },
+    "review_preconditions": {
+      "classification_status": [
+        "provisional"
+      ],
+      "relevance": [
+        "related"
+      ],
+      "topics": [
+        [
+          "critical_infrastructure",
+          "energy",
+          "water"
+        ],
+        [
+          "critical_infrastructure",
+          "energy",
+          "water",
+          "civil_protection"
+        ]
+      ]
+    }
   },
   {
     "id": "ea5fdead96fcb4967c72",
