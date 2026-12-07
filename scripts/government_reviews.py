@@ -1,5 +1,6 @@
 """Apply confirmed government reviews to retained and public checkpoints."""
 
+import copy
 import hashlib
 import json
 from government_coverage import publisher_identity
@@ -79,6 +80,33 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                 item.pop(field, None)
         correction = by_id.get(item.get("id"))
         if not correction:
+            continue
+        if 'viewpoint_followup' in correction:
+            # Explicitly extend a same-source copy review. Preserve legacy
+            # replacement semantics for all other historical corrections.
+            followup = correction['viewpoint_followup']
+            valid = (correction.get('copy_only') is True
+                     and isinstance(followup, dict)
+                     and followup.get('viewpoints_only') is True
+                     and 'viewpoint_followup' not in followup
+                     and all(followup.get(key) == correction.get(key) for key in (
+                         'id', 'review_origin', 'source_url', 'reviewed_source_sha256',
+                         'source_text_sha256', 'source_evidence_fingerprint', 'reviewed_identity')))
+            staged = copy.deepcopy(item)
+            if valid:
+                original = {key:value for key,value in correction.items()
+                            if key != 'viewpoint_followup'}
+                for step in (original, followup):
+                    accepted, held = apply_confirmed_corrections([staged], [step], public=public)
+                    if held or accepted != [item['id']]:
+                        valid = False
+                        break
+            if valid:
+                item.clear()
+                item.update(staged)
+                applied.append(item['id'])
+            else:
+                stale.append(item['id'])
             continue
         # Automated source reviews cannot supersede an owner's signed review.
         if correction.get("review_origin") == "source_reviewed_agent" and item.get("human_reviewed"):
