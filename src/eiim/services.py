@@ -508,9 +508,10 @@ class Classifier:
                 if kind == "sfi":
                     parsed = validate_classification(parsed)
                 elif kind == "hybrid":
-                    from .hybrid import validate_label
+                    from .hybrid import validate_label, materialize_video_evidence
 
-                    parsed = validate_label(parsed, json.loads(text))
+                    document = json.loads(text)
+                    parsed = validate_label(materialize_video_evidence(parsed, document), document)
                 elif kind == "hybrid_comments":
                     from .hybrid import validate_comments
 
