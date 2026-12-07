@@ -697,6 +697,83 @@ class HumanReviewTests(unittest.TestCase):
         self.assertEqual(out["collection"]["classified_comments"], 1)
 
 
+class SourceSelectedCitationTests(unittest.TestCase):
+    def test_video_schema_cannot_generate_paraphrased_evidence(self):
+        from eiim.hybrid import video_schema
+        shape = video_schema(document())
+        evidence = shape['properties']['content_reference']['properties']['evidence']
+        self.assertEqual(evidence['required'], ['source_id'])
+        self.assertEqual(set(evidence['properties']), {'source_id'})
+        self.assertEqual(evidence['properties']['source_id']['enum'], ['', 'transcript:0'])
+
+    def test_source_choices_do_not_duplicate_unbounded_transcripts_or_large_enums(self):
+        from eiim.hybrid import video_schema, materialize_video_evidence
+        doc = document();doc['sections'].append({'id':'transcript','text':doc['sections'][0]['text']})
+        choices = video_schema(doc)['properties']['evidence']['properties']['source_id']['enum']
+        self.assertNotIn('transcript', choices)
+        with self.assertRaisesRegex(ValueError, 'specific transcript section'):
+            materialize_video_evidence({'evidence':{'source_id':'transcript'}}, doc)
+        many = {'sections':[{'id':f'transcript:{n}','text':'Exact text.'} for n in range(101)]}
+        self.assertNotIn('enum', video_schema(many)['properties']['evidence']['properties']['source_id'])
+        with self.assertRaisesRegex(ValueError, 'Unknown video evidence'):
+            materialize_video_evidence({'evidence':{'source_id':'transcript:999'}}, many)
+
+    def test_provider_selected_source_is_materialized_once_and_cached(self):
+        import io
+        from unittest.mock import Mock
+        from eiim.services import Classifier
+        from eiim.hybrid import video_schema
+        doc = document();doc['comments'] = []
+        raw = label();raw['comments'] = []
+        def select(node):
+            if isinstance(node, dict):
+                if set(node) == {'quote', 'source_id'}:
+                    del node['quote']
+                for child in list(node.values()):select(child)
+            elif isinstance(node, list):
+                for child in node:select(child)
+        select(raw)
+        response = {'model':'fixture','usage':{},'choices':[{'finish_reason':'stop',
+                    'message':{'content':json.dumps(raw)}}]}
+        with patch.dict('os.environ', OPENAI_API_KEY='fixture'):
+            classifier = Classifier(MemoryStore(), 'test', Mock())
+        with patch('eiim.services.urllib.request.urlopen', return_value=io.BytesIO(json.dumps(response).encode())) as request:
+            result = classifier.request(json.dumps(doc), 'fixture', video_schema(doc), 'hybrid')
+            cached = classifier.request(json.dumps(doc), 'fixture', video_schema(doc), 'hybrid')
+        self.assertEqual(request.call_count, 1)
+        self.assertEqual(result, cached)
+        self.assertEqual(result['parsed']['content_reference']['evidence']['quote'], doc['sections'][0]['text'])
+        self.assertNotIn('quote', raw['content_reference']['evidence'])
+
+    def test_selected_citations_materialize_before_all_original_guards(self):
+        from eiim.hybrid import materialize_video_evidence
+        raw = label()
+        raw['evidence'] = {'source_id': 'transcript:0'}
+        raw['content_reference']['evidence'] = {'source_id': 'transcript:0'}
+        before = copy.deepcopy(raw)
+        result = validate_label(materialize_video_evidence(raw, document()), document())
+        self.assertEqual(result['evidence']['quote'], document()['sections'][0]['text'])
+        self.assertEqual(raw, before)
+        raw['content_reference']['evidence'] = {'source_id': 'unknown'}
+        with self.assertRaisesRegex(ValueError, 'Unknown video evidence'):
+            materialize_video_evidence(raw, document())
+        raw['content_reference']['evidence'] = {'source_id': ''}
+        with self.assertRaisesRegex(ValueError, 'exact evidence quotation is required'):
+            validate_label(materialize_video_evidence(raw, document()), document())
+
+    def test_legacy_paraphrase_and_nontranscript_execution_are_still_rejected(self):
+        from eiim.hybrid import materialize_video_evidence
+        raw = label()
+        raw['content_reference']['evidence'] = {'source_id': 'transcript:0', 'quote': 'We prepare defence.'}
+        with self.assertRaisesRegex(ValueError, 'quotation not found'):
+            validate_label(materialize_video_evidence(raw, document()), document())
+        doc = document();doc['sections'].append({'id':'title','text':'We must prepare our defence.'})
+        raw = label()
+        raw['execution'][0].update(status='present', evidence={'source_id':'title'})
+        with self.assertRaisesRegex(ValueError, 'Execution requires transcript evidence'):
+            validate_label(materialize_video_evidence(raw, doc), doc)
+
+
 class StagedCommentTests(unittest.TestCase):
     def test_video_stage_cannot_classify_calibration_comments(self):
         from eiim.hybrid import video_input, video_schema

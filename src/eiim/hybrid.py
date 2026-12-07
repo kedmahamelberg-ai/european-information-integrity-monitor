@@ -298,10 +298,66 @@ def repair_evidence_options(document, parsed):
     return list(selected.values())[:16]
 
 
-def video_schema():
+def video_schema(document=None):
     shape = schema()
     shape["properties"]["comments"].update(minItems=0, maxItems=0)
+    if document is not None:
+        source_ids = [s["id"] for s in document.get("sections", []) if s.get("text", "").strip()
+                      and (s["id"] != "transcript" or not any(
+                          x["id"].startswith("transcript:") for x in document.get("sections", [])))]
+        if len(source_ids) != len(set(source_ids)):
+            raise ValueError("Duplicate video evidence source IDs")
+
+        def select_sources(node):
+            if isinstance(node, dict):
+                properties = node.get("properties", {})
+                if set(properties) == {"quote", "source_id"}:
+                    del properties["quote"]
+                    node["required"] = ["source_id"]
+                    properties["source_id"] = {"type": "string"}
+                    # Five evidence positions share these choices. Bound repeated
+                    # enums; the local resolver always rejects nonexistent IDs.
+                    if len(source_ids) <= 100:
+                        properties["source_id"]["enum"] = ["", *source_ids]
+                for child in node.values():
+                    select_sources(child)
+            elif isinstance(node, list):
+                for child in node:
+                    select_sources(child)
+
+        select_sources(shape)
     return shape
+
+
+def materialize_video_evidence(value, document):
+    """Resolve selected IDs to literal input text, never accept generated quotes.
+
+    This is citation materialization, not a semantic review: the selected section
+    must still support its associated proposition, and all label guards apply.
+    Legacy quotation-bearing results remain subject to exact-quote validation.
+    """
+    value = copy.deepcopy(value)
+    sections = {s["id"]: s["text"] for s in document.get("sections", [])}
+    if len(sections) != len(document.get("sections", [])):
+        raise ValueError("Duplicate video evidence source IDs")
+
+    def resolve(node):
+        if isinstance(node, dict):
+            if set(node) == {"source_id"}:
+                ident = node["source_id"]
+                if ident and ident not in sections:
+                    raise ValueError("Unknown video evidence source ID")
+                if ident == "transcript" and any(key.startswith("transcript:") for key in sections):
+                    raise ValueError("Select a specific transcript section for video evidence")
+                node["quote"] = sections.get(ident, "")
+            for child in list(node.values()):
+                resolve(child)
+        elif isinstance(node, list):
+            for child in node:
+                resolve(child)
+
+    resolve(value)
+    return value
 
 
 def video_input(document):
@@ -651,8 +707,8 @@ def reclassify(store, batch, classifier=None, video_ids=None):
             video_document = video_input(document)
             result = classifier.request(
                 json.dumps(video_document, ensure_ascii=False),
-                prompt + "\nVIDEO-ONLY STAGE. Return comments=[] exactly. Classify only the current video sections. Calibration examples are separate historical examples, never current comments or current evidence.\n",
-                video_schema(),
+                prompt + "\nVIDEO-ONLY STAGE. Return comments=[] exactly. Classify only the current video sections. Calibration examples are separate historical examples, never current comments or current evidence. CITATION FORMAT: return only the supplied source_id for each evidence object, with no quote field. The runtime copies that exact section verbatim. Select only a section supporting the associated claim; an empty ID is allowed only where evidence is optional.\n",
+                video_schema(video_document),
                 "hybrid",
             )
             label = validate_label(result["parsed"], video_document)
