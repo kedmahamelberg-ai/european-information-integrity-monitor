@@ -10001,5 +10001,60 @@
     },
     "topic_contract_version": "government-topics-2",
     "source_evidence_fingerprint_after": "3feb121ed359f6b5170959b035b5556fd3d12dba30c8b56af992d3821af66a91"
+  },
+  {
+    "id": "fd8ae9a256ee58753059",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-07T07:31:49.648704+00:00",
+    "source_url": "https://www.canada.ca/en/global-affairs/news/2026/10/parliamentary-secretary-mona-fortier-to-travel-to-washington-dc.html",
+    "reviewed_source_sha256": "0d2b547609a662a46bfd38f47ffd9e2076c8bbab8596636d613bc2b47c5f0b37",
+    "source_text_sha256": "0d2b547609a662a46bfd38f47ffd9e2076c8bbab8596636d613bc2b47c5f0b37",
+    "source_evidence_fingerprint": "690fd289cf2d67d928079b14e4c712ce7ee99152a81618b815880470d5b43041",
+    "source_text_chars": 1443,
+    "translated_text_chars": 1443,
+    "translation_complete": true,
+    "source_language": "en",
+    "translation_evidence": {
+      "source_text_sha256": "0d2b547609a662a46bfd38f47ffd9e2076c8bbab8596636d613bc2b47c5f0b37",
+      "english_translation": "Parliamentary Secretary Mona Fortier to travel to Washington, D.C. From: Global Affairs Canada News release October 1, 2026 - Ottawa, Ontario - Global Affairs Canada The Honourable Anita Anand, Minister of Foreign Affairs, today announced that Mona Fortier, Parliamentary Secretary to the Minister of Foreign Affairs, will travel to Washington, D.C., to represent Minister Anand at the Organization of American States’ (OAS’s) Meeting of Consultation of Ministers of Foreign Ministers on the situation in Nicaragua. The meeting will address Nicaragua’s latest constitutional reforms, which further dismantle democratic institutions, exclude political opposition and entrench authoritarian rule. Nicaraguans must be free to choose their leaders through free, fair and credible elections and be free to enjoy their human rights. Quick facts Canada is the second-largest contributor to the OAS. It is a significant contributor to OAS security programming and electoral observation, as well as to its specialized bodies, including the Inter-American Commission on Human Rights and the Inter-American Commission of Women. On September 1, 2026, Nicaragua’s National Assembly approved the first vote on constitutional reforms that include barring individuals deemed “traitors” or “coup plotters” from political participation, further entrenching the Ortega-Murillo regime’s control. Related products Canada and the Organization of the American States",
+      "translation_sha256": "0d2b547609a662a46bfd38f47ffd9e2076c8bbab8596636d613bc2b47c5f0b37"
+    },
+    "evidence_status": "reported",
+    "topics": [
+      "political_institutions",
+      "diplomacy_alliances"
+    ],
+    "evidence_quote": "The meeting will address Nicaragua’s latest constitutional reforms, which further dismantle democratic institutions, exclude political opposition and entrench authoritarian rule.",
+    "roles": [
+      {
+        "entity": "Political opposition in Nicaragua",
+        "entity_code": "OTHER",
+        "role": "under_pressure",
+        "evidence_quote": "constitutional reforms, which further dismantle democratic institutions, exclude political opposition and entrench authoritarian rule.",
+        "rationale": "Canada describes constitutional provisions excluding political opposition and barring people deemed traitors or coup plotters from participation. Those restrictions target the opposition, not Nicaragua’s government as a victim."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Government of Canada / Global Affairs Canada",
+        "summary": "Canada condemns constitutional restrictions on political opposition and supports Nicaraguans choosing their leaders freely and enjoying human rights.",
+        "target": "Nicaragua’s constitutional restrictions on political participation and opposition",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "Nicaraguans must be free to choose their leaders through free, fair and credible elections and be free to enjoy their human rights."
+      }
+    ],
+    "english_summary": "Canada says Mona Fortier will attend an Organization of American States meeting in Washington on Nicaragua’s constitutional reforms. It says the reforms exclude political opponents and entrench authoritarian rule, and calls for free elections and human rights for Nicaraguans.",
+    "ticker_message": "Canada sends Mona Fortier to a meeting on Nicaragua’s constitutional reforms and exclusion of political opposition.",
+    "short_rationale": "Canada describes constitutional restrictions on political participation and opposition, supporting political institutions, alongside a substantive Organization of American States consultation. The affected actor is the political opposition; the source does not portray Nicaragua’s government as the victim.",
+    "review_note": "Read the complete1443-character official English release and verified its exact1October2026official Canada.caarchive entry and publisher-linkedFrenchalias. Preserve source/issuer/publication date and political_institutions/diplomacy_alliances. Resolve the country-code candidate by identifying the actual threatened opposition as a non-state populationOTHER, not blindly recoding Nicaragua’s state asNIC. Restore the exact positive human-rights wording and continuous full original English; the previous viewpoint quote omittedbe free. Full source contains no substantiveAIannouncement. Existing literal-quote validation and prompt instruction to distinguish affected populations from their home government already reject these legacyhybrid4 errors; preserve versions and held inputs.",
+    "reviewed_ai_announcement": {
+      "substantive": false,
+      "evidence_quote": "",
+      "headline": "",
+      "summary": ""
+    },
+    "topic_contract_version": "government-topics-2",
+    "source_evidence_fingerprint_after": "21f0b85f834e986736efce1285b6a532f0113de5a33410a6bb47ba73b7fabb3f"
   }
 ]
