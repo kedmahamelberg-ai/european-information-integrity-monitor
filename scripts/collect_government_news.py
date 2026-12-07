@@ -2015,7 +2015,7 @@ def discover_monaco(country,start,end):
 
 
 def fetch_montenegro_html(url, *, archive=False):
-    """Keep Montenegro on the verified local source proxy when available.
+    """Use bounded source-route alternatives after a Montenegro transport failure.
 
     GitHub's direct and IPv4 routes can time out while the publisher remains
     reachable elsewhere. Only the exact public cabinet archive/article paths
@@ -2027,19 +2027,37 @@ def fetch_montenegro_html(url, *, archive=False):
                     else re.fullmatch(r'/clanak/[^/?#]+', parsed.path))):
         raise RuntimeError('Montenegro fetch left the official cabinet source')
     proxy = os.getenv('MALTA_WARP_PROXY', '')
-    if not proxy:
-        reader = fetch_archive_with_route_fallback if archive else fetch
-        return reader(url, timeout=20)
     endpoint = urllib.parse.urlsplit(proxy)
-    if (endpoint.scheme != 'socks5h' or endpoint.hostname != '127.0.0.1'
+    if proxy and (endpoint.scheme != 'socks5h' or endpoint.hostname != '127.0.0.1'
             or endpoint.port != 40000 or endpoint.username or endpoint.password
             or endpoint.path or endpoint.query or endpoint.fragment):
         raise RuntimeError('Montenegro source proxy must be the verified local SOCKS5 endpoint')
+    reader = fetch_archive_with_route_fallback if archive else fetch
+    try:
+        return reader(url, timeout=20)
+    except urllib.error.HTTPError:
+        # A denial or missing article is not a network-route retry.
+        raise
+    except (urllib.error.URLError, TimeoutError, ConnectionError, subprocess.TimeoutExpired):
+        if not proxy:
+            raise
+    except RuntimeError as error:
+        if (not proxy or 'IPv4 fetch failed:' not in str(error)
+                or not re.search(r'curl:\s*\((?:5|6|7|28)\)', str(error))):
+            raise
     command = ['curl', '-fsS', '--compressed', '--proto', '=https', '--max-time', '20',
                '--max-filesize', '2000000', '--proxy', proxy, '-A', UA,
                '--write-out', '\n%{http_code}', transport_url(url)]
     try:
         response = subprocess.run(command, capture_output=True, timeout=22)
+        if response.returncode == 97:
+            # WARP can reject its destination handshake before any HTTP request.
+            # Resolve IPv4 locally while keeping the original HTTPS hostname,
+            # certificate verification and loopback proxy endpoint unchanged.
+            command = list(command)
+            command.insert(1, '-4')
+            command[command.index('--proxy') + 1] = 'socks5://127.0.0.1:40000'
+            response = subprocess.run(command, capture_output=True, timeout=22)
     except subprocess.TimeoutExpired as error:
         raise TimeoutError('Montenegro source proxy timed out') from error
     body, separator, status = response.stdout.rpartition(b'\n')
