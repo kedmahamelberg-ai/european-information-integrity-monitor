@@ -202,8 +202,49 @@ def foreign_minister_count_issues(source, fields):
     return issues
 
 
+def cabinet_agenda_count_issues(source, fields):
+    """Keep a nested personnel sublist distinct from the whole cabinet agenda."""
+    marker = re.search(r'\b(?:odlučila\s+o|decided\s+on)\s*:', source, re.I)
+    if not marker:
+        return []
+    agenda = source[marker.end():]
+    main = {int(value) for value in re.findall(
+        r'(?<![\w.\-])(\d{1,2})\.(?!\d)\s+(?=[^\W\d_])', agenda)}
+    main_count = 0
+    while main_count + 1 in main and main_count < 50:
+        main_count += 1
+    children = {}
+    for parent, child in re.findall(r'(?<![\w.\-])(\d{1,2})\.(\d{1,2})\.(?!\d)\s+', agenda):
+        children.setdefault(int(parent), set()).add(int(child))
+    if (main_count < 2 or not children
+            or any(parent > main_count or values != set(range(1, max(values) + 1))
+                   for parent, values in children.items())):
+        return []
+    child_counts = {len(values) for values in children.values()}
+    leaf_count = main_count - len(children) + sum(map(len, children.values()))
+    claim = re.compile(r'\b(?:decided|voted|ruled|approved)\b[^.!?;]{0,130}?\b('
+                       + _NUMBER + r')\s+(?:(?:listed|agenda|numbered)\s+)?'
+                       r'(?:matters|items|decisions)\b', re.I)
+    issues = []
+    for field, value in fields.items():
+        if not isinstance(value, str):
+            continue
+        for match in claim.finditer(value):
+            word = match[1].lower()
+            count = int(word) if word.isdigit() else _WORDS[word]
+            if count in child_counts and count not in {main_count, leaf_count}:
+                issues.append({'field': field, 'kind': 'editorial',
+                    'evidence': f'{main_count} main agenda headings; nested sublists of '
+                                + ', '.join(map(str, sorted(child_counts))) + ' items.',
+                    'explanation': f'Saved copy uses a nested sublist count ({count}) as '
+                                   f'the whole agenda count; the source has {main_count} main '
+                                   f'headings and {leaf_count} leaf entries.'})
+    return issues
+
+
 def copy_fact_issues(source, fields):
-    issues = nomination_count_issues(source, fields) + foreign_minister_count_issues(source, fields)
+    issues = (nomination_count_issues(source, fields) + foreign_minister_count_issues(source, fields)
+              + cabinet_agenda_count_issues(source, fields))
     facts = enumeration_facts(source)
     if facts is None:
         return issues

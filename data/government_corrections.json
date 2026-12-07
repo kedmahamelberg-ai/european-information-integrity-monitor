@@ -11285,5 +11285,30 @@
   "native_decision_quote": "Stjórn Tækniþróunarsjóðs hefur samþykkt að bjóða fulltrúum 45 verkefna sem sóttu um í sjóðinn á haustmisseri að ganga til samninga um nýja styrki.",
   "native_ai_quote": "Vegvísa 2.0 – Rekjanlegt gervigreindarlag fyrir gæðastarf skóla",
   "review_note": "The current complete6252-character official Icelandic source says the board approved inviting45projectrepresentatives to enter grant agreements. Preserve that invitation/negotiation stage in the AI headline. Named school-quality AI and AI-controlled fish-processing projects support the existing AI inclusion. The currentAI summary already states the invitation accurately, so preserve status, evidence, summary, all security topics, every other field and the completed private seed. Native date7December matches the source; the URL slug4December is not its publication date. Fresh source length differs20characters from saved metadata; do not claim a recovered exact historical translation, alter source/translation hashes or certify whole-item review."
+},
+{
+  "id": "cfe74e3c6e823594f7ae",
+  "review_origin": "source_reviewed_agent",
+  "reviewed_at": "2026-12-07T19:39:22.986213+00:00",
+  "source_url": "https://www.gov.me/clanak/saopstenje-o-odlukama-vlade-crne-gore-donijetim-na-telefonskoj-sjednici-odrzanoj-2-decembra-2026-godine",
+  "reviewed_source_sha256": "3e56376e708559bbeb713b099803633637aa3b44c1492753589466ba747146f6",
+  "source_text_sha256": "3e56376e708559bbeb713b099803633637aa3b44c1492753589466ba747146f6",
+  "source_evidence_fingerprint": "7a55f8f549fc637c9756c3f49a251a5de54beecaa78e608c371da920005b4d93",
+  "reviewed_identity": {
+    "url": "https://www.gov.me/clanak/saopstenje-o-odlukama-vlade-crne-gore-donijetim-na-telefonskoj-sjednici-odrzanoj-2-decembra-2026-godine",
+    "title": "Saopštenje o odlukama Vlade Crne Gore donijetim na telefonskoj sjednici održanoj 2. decembra 2026. godine",
+    "published_at": "2026-12-02T23:00:00+00:00",
+    "source_text_chars": 4399,
+    "translated_text_chars": 4846
+  },
+  "copy_only": true,
+  "copy_before": {
+    "english_summary": "On 2 December 2026, the Government decided without a session, with majority consent, on 15 listed matters, including draft laws, decisions, reports, rulebooks, travel platforms and personnel proposals; individual personnel outcomes were unspecified."
+  },
+  "english_summary": "Montenegro’s government used majority consent to decide on draft laws, administrative changes and proposed conference plans without meeting on 2 December 2026. Its published list also covers proposals for ending mandates, dismissals, appointments and acting appointments.",
+  "review_scope": [
+    "english_summary"
+  ],
+  "review_note": "The independently refetched complete4399-character official press-release body exactly matches the retained native source. It has13main numbered headings and15personnel sub-items under heading13(27leaf entries), not15matters overall. Remove the unsupported global count, describe the actual categories and proposal status in natural English, and retain majority-consent/no-session process and2Decemberevent date. Publication date3December is unchanged. The associated27session materials are separate linked documents and were not silently merged into this press-release corpus; no whole-annex or translation/source-date/topic/role/AI approval is claimed. Preserve ticker, source URL/IDs, all labels/status/AIdecisions/private seeds and signed history. Accept the independently confirmed count part of the old model allegation; omitting one secondary conference from an18-wordticker is not a substantive source error."
 }
 ]
