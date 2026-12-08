@@ -14,6 +14,7 @@ from government_reviews import apply_confirmed_corrections
 class Dec4ReviewedViewpointsTests(unittest.TestCase):
     def setUp(self):
         self.cases=json.loads((ROOT/'tests/fixtures/dec4-azerbaijan-georgia-canada-viewpoints.json').read_text())
+        self.cases.extend(json.loads((ROOT / 'tests/fixtures/dec4-canada-sweden-viewpoints.json').read_text()))
         self.reviews={r['id']:r for r in json.loads((ROOT/'data/government_corrections.json').read_text())}
 
     def test_existing_topic_review_retains_every_original_field_and_review_date(self):

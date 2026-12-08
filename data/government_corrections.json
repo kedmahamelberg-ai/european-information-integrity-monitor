@@ -12156,5 +12156,141 @@
     ],
     "reviewed_quote_sha256": "340655e18e98f4db96ab0cbefa5be094a3851f328c2af5fdac4b769bd7c1c844",
     "review_note": "The complete exact native original and matching official 4 December archive entry were read. Restore one literal-source attributed position. Asadov presents energy security as an important cooperation area; Totladze calls the documentary a bridge between the two countries. The Korean business report and Canadian lighting advisory remain neutral institutional reporting, not personal endorsement or completed outcomes. Preserve all prior source-reviewed labels/copy, AI decisions, roles, dates, source identities, translation status, private failed/completed inputs and signed reviews. This scoped provisional agent repair is not human approval or full historical/translation/annex certification."
+  },
+  {
+    "id": "6ab5820f2739c1807876",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T04:14:14.746274+00:00",
+    "source_url": "https://www.canada.ca/en/correctional-service/news/2026/12/assault-of-an-inmate-at-kent-institution.html",
+    "reviewed_source_sha256": "c5115b9e82e57bab544e1844015bfc39a6600d7237012ed17386d8a15902b5a1",
+    "source_text_sha256": "c5115b9e82e57bab544e1844015bfc39a6600d7237012ed17386d8a15902b5a1",
+    "source_evidence_fingerprint": "18da98f13f1ab75969bc116c234af77ff1c5309f9a4e1d2edee3d764da9c0fe8",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/correctional-service/news/2026/12/assault-of-an-inmate-at-kent-institution.html",
+      "title": "Assault of an inmate at Kent Institution",
+      "published_at": "2026-12-04T05:00:00+00:00",
+      "source_text_chars": 1006,
+      "translated_text_chars": 1006
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Correctional Service Canada",
+        "summary": "CSC says institutional safety and security remain its highest operational priority.",
+        "target": "Safety and security in federal correctional institutions",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "remains the highest priority in the operations of the federal correctional system."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "1aa6b295b3086a3831c0847b53080d300ac4c721adf5a1bcf428a58b0cb18d7f",
+    "review_note": "The complete exact official source and matching native 4 December archive entry were read. Restore one attributed position through the existing narrow source-bound path. CSC expressly prioritizes institutional safety. All three named fisheries speakers support continuing the research project, with aligned knowledge/ecosystem benefits; the literal excerpt is from Galbrand’s supporting statement and the joint speaker attribution follows their complete statements, not that excerpt alone. Both Swedish notices are neutral institutional announcements, not personal endorsement or completed conference outcomes. Preserve all prior security topics, roles, AI decisions, copy, native dates, source identity, translation status, private failed/completed inputs and signed history. Topic-boundary questions about routine scientific conservation or a conference agenda remain outside this metadata repair; no new security topic is inferred. This provisional agent review is not human or full historical/translation/annex certification."
+  },
+  {
+    "id": "471f3acc9ca4443795f1",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T04:14:14.746764+00:00",
+    "source_url": "https://www.canada.ca/en/fisheries-oceans/news/2026/12/fisheries-and-oceans-canada-authorizes-the-extension-of-the-atlantic-halibut-scientific-fishery-project-in-the-saguenay-fjord.html",
+    "reviewed_source_sha256": "e4f6b766a7844c591c5f400ef55a4eafb798147742f786048d3863e7957ab463",
+    "source_text_sha256": "e4f6b766a7844c591c5f400ef55a4eafb798147742f786048d3863e7957ab463",
+    "source_evidence_fingerprint": "0a622b46ea10f3ae48f507e7cd12f1abc6ffb7093702fc36c0a718c50998505e",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/fisheries-oceans/news/2026/12/fisheries-and-oceans-canada-authorizes-the-extension-of-the-atlantic-halibut-scientific-fishery-project-in-the-saguenay-fjord.html",
+      "title": "Fisheries and Oceans Canada authorizes the extension of the Atlantic Halibut Scientific Fishery Project in the Saguenay Fjord",
+      "published_at": "2026-12-04T05:00:00+00:00",
+      "source_text_chars": 4538,
+      "translated_text_chars": 4538
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Joanne Thompson, Daniel Gobeil and Marc-André Galbrand",
+        "summary": "The three speakers support continuing the scientific fishery to improve knowledge of halibut and the fjord ecosystem.",
+        "target": "Continuation of the Saguenay Fjord halibut research project",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "We are therefore very proud to continue this research project for another three years"
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "cead1cc28b0703a336e96f22dd0a14cbd7861a500bef58ea7bbaddbc4d0bfc25",
+    "review_note": "The complete exact official source and matching native 4 December archive entry were read. Restore one attributed position through the existing narrow source-bound path. CSC expressly prioritizes institutional safety. All three named fisheries speakers support continuing the research project, with aligned knowledge/ecosystem benefits; the literal excerpt is from Galbrand’s supporting statement and the joint speaker attribution follows their complete statements, not that excerpt alone. Both Swedish notices are neutral institutional announcements, not personal endorsement or completed conference outcomes. Preserve all prior security topics, roles, AI decisions, copy, native dates, source identity, translation status, private failed/completed inputs and signed history. Topic-boundary questions about routine scientific conservation or a conference agenda remain outside this metadata repair; no new security topic is inferred. This provisional agent review is not human or full historical/translation/annex certification."
+  },
+  {
+    "id": "863ea8a75418e8a6c158",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T04:14:14.746810+00:00",
+    "source_url": "https://www.regeringen.se/pressmeddelanden/2026/12/nya-statssekreterare-i-regeringskansliet/",
+    "reviewed_source_sha256": "59adf66855ed51648c725f5da0ff6b4d3af6445e6d45520963406e99248ce4f3",
+    "source_text_sha256": "59adf66855ed51648c725f5da0ff6b4d3af6445e6d45520963406e99248ce4f3",
+    "source_evidence_fingerprint": "0181b95113bca0f8cd653ec6b320690a4b6175c10f7555e9778ba8a55fd6eb36",
+    "reviewed_identity": {
+      "url": "https://www.regeringen.se/pressmeddelanden/2026/12/nya-statssekreterare-i-regeringskansliet/",
+      "title": "Nya statssekreterare i Regeringskansliet",
+      "published_at": "2026-12-03T23:00:00+00:00",
+      "source_text_chars": 2444,
+      "translated_text_chars": 2358
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Swedish government (official appointment notice)",
+        "summary": "The government announces the appointment of 23 state secretaries to the Government Offices.",
+        "target": "The appointment of 23 state secretaries",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "Regeringen har i dag utsett 23 statssekreterare i Regeringskansliet."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "420c5935119b2ebf64c2d9023c33962654d5d007cffbadd190285cce0c1abfce",
+    "review_note": "The complete exact official source and matching native 4 December archive entry were read. Restore one attributed position through the existing narrow source-bound path. CSC expressly prioritizes institutional safety. All three named fisheries speakers support continuing the research project, with aligned knowledge/ecosystem benefits; the literal excerpt is from Galbrand’s supporting statement and the joint speaker attribution follows their complete statements, not that excerpt alone. Both Swedish notices are neutral institutional announcements, not personal endorsement or completed conference outcomes. Preserve all prior security topics, roles, AI decisions, copy, native dates, source identity, translation status, private failed/completed inputs and signed history. Topic-boundary questions about routine scientific conservation or a conference agenda remain outside this metadata repair; no new security topic is inferred. This provisional agent review is not human or full historical/translation/annex certification."
+  },
+  {
+    "id": "0ae333413ad11937074e",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T04:14:14.746854+00:00",
+    "source_url": "https://www.regeringen.se/pressmeddelanden/2026/12/forsvarsministern-deltar-i-amerikansk-forsvarskonferens/",
+    "reviewed_source_sha256": "dff43ab597c6a5f5286eb50043aa86af92ed4168b507021e0dfe52694b4097ec",
+    "source_text_sha256": "dff43ab597c6a5f5286eb50043aa86af92ed4168b507021e0dfe52694b4097ec",
+    "source_evidence_fingerprint": "558faf7752b2da24d6f5d47cd51222124b18dc81301c27e0f73acc8360c2a29d",
+    "reviewed_identity": {
+      "url": "https://www.regeringen.se/pressmeddelanden/2026/12/forsvarsministern-deltar-i-amerikansk-forsvarskonferens/",
+      "title": "Försvarsministern deltar i amerikansk försvarskonferens",
+      "published_at": "2026-12-03T23:00:00+00:00",
+      "source_text_chars": 597,
+      "translated_text_chars": 671
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Swedish Government Offices (official announcement)",
+        "summary": "The Government Offices announce Jonson’s planned 4–5 December visit to the Ronald Reagan Defense Forum.",
+        "target": "Jonson’s planned attendance at the Ronald Reagan Defense Forum",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "Den 4 och 5 december reser försvarsminister Pål Jonson till USA."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "3371342f6adb2fbc490e4cd04920f9122d22382978a7f53155fecb6e22557c85",
+    "review_note": "The complete exact official source and matching native 4 December archive entry were read. Restore one attributed position through the existing narrow source-bound path. CSC expressly prioritizes institutional safety. All three named fisheries speakers support continuing the research project, with aligned knowledge/ecosystem benefits; the literal excerpt is from Galbrand’s supporting statement and the joint speaker attribution follows their complete statements, not that excerpt alone. Both Swedish notices are neutral institutional announcements, not personal endorsement or completed conference outcomes. Preserve all prior security topics, roles, AI decisions, copy, native dates, source identity, translation status, private failed/completed inputs and signed history. Topic-boundary questions about routine scientific conservation or a conference agenda remain outside this metadata repair; no new security topic is inferred. This provisional agent review is not human or full historical/translation/annex certification."
   }
 ]
