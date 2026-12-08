@@ -1,0 +1,39 @@
+[
+  {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202612/04/content_WS6b121c4bc6d00ca5f9a0ec38.html",
+    "title": "China's top diplomat holds talks with deputy PM of Luxembourg",
+    "published_at": "2026-12-03T16:00:00+00:00",
+    "published_date": "2026-12-04",
+    "publication_precision": "day",
+    "id": "7bfc7d6342462e062cc4",
+    "classification_status": "needs_review",
+    "classification_error": "topic_review_invalid_rationale_or_ticker",
+    "ai_announcement": {
+      "status": "included",
+      "evidence_quote": "in particular deepen exchanges and cooperation in air logistics, artificial intelligence, green industries and youth-related fields",
+      "headline": "Luxembourg’s Bettel Calls for Deeper AI Cooperation With China",
+      "summary": "During talks in Beijing on Dec. 3, 2026, Luxembourg Deputy Prime Minister Xavier Bettel said Luxembourg was willing to deepen exchanges and cooperation with China in artificial intelligence, among other fields; the statement describes a commitment to cooperation, not a reported implemented measure."
+    }
+  },
+  {
+    "country": "Canada",
+    "country_code": "CA",
+    "url": "https://www.canada.ca/en/economic-development-southern-ontario/news/2026/11/government-of-canada-invests-nearly-52-million-to-support-businesses-and-organizations-in-ottawa-and-surrounding-area.html",
+    "title": "Government of Canada invests nearly $52 million to support businesses and organizations in Ottawa and surrounding area",
+    "published_at": "2026-11-30T05:00:00+00:00",
+    "published_date": "2026-11-30",
+    "publication_precision": "day",
+    "source_text_sha256": "6a6b99762b8ccef99126b8e229b41071d4d5263a5408541f94cb55de7eed6285",
+    "id": "93795977079758c64f39",
+    "classification_status": "needs_review",
+    "classification_error": "invalid_focused_ai_evidence_or_copy",
+    "ai_announcement": {
+      "status": "included",
+      "evidence_quote": "The investments announced today will help companies scale in areas including defence and autonomous systems, artificial intelligence, life sciences and modern construction, while strengthening Canadian capabilities, supply chains and economic resilience.",
+      "headline": "Canada Announces Nearly $52 Million for Ottawa-Area Businesses, Including AI-Related Sectors",
+      "summary": "On November 30, 2026, Minister Evan Solomon announced nearly $52 million for 25 Ottawa-area businesses and organizations to scale and strengthen operations. The release lists artificial intelligence among the sectors the investments will support, but does not specify an AI-specific recipient or funding amount."
+    }
+  }
+]

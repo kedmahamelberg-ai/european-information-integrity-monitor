@@ -555,6 +555,47 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             item["ai_announcement"] = dict(after)
             applied.append(item["id"])
             continue
+        if correction.get('ai_broad_list_exclusion') is True:
+            # An independently read original can reject an already published
+            # list-only AI verdict without accepting the held security review.
+            # The exact old verdict, archive identity and source body are pinned;
+            # model failures, source revisions and signed reviews stay untouched.
+            allowed = {'id','review_origin','reviewed_at','source_url',
+                       'reviewed_source_sha256','reviewed_source_text',
+                       'source_evidence_fingerprint','source_identity_fingerprint',
+                       'review_note','ai_broad_list_exclusion',
+                       'ai_announcement_before','ai_announcement_after'}
+            source = correction.get('reviewed_source_text')
+            before = correction.get('ai_announcement_before')
+            after = correction.get('ai_announcement_after')
+            valid = (not set(correction)-allowed
+                     and correction.get('review_origin')=='source_reviewed_agent'
+                     and correction.get('source_url')==item.get('url')
+                     and correction.get('source_identity_fingerprint')==source_identity_fingerprint(item)
+                     and evidence_fingerprint==source_evidence_fingerprint(item)
+                     and item.get('classification_status')=='needs_review'
+                     and item.get('classification_error') in {
+                         'topic_review_invalid_rationale_or_ticker',
+                         'invalid_focused_ai_evidence_or_copy'}
+                     and not item.get('source_revision_pending')
+                     and retained_ai_attempt.get('status') not in {'started','failed'}
+                     and not (item.get('classification_diagnostics') or {}).get('policy_denial')
+                     and isinstance(source,str) and 300<=len(source)<=75_000
+                     and reviewed_hash==hashlib.sha256(source.encode()).hexdigest()
+                     and item.get('source_text_sha256') in (None,reviewed_hash)
+                     and isinstance(before,dict) and before.get('status')=='included'
+                     and after=={'status':'excluded','reason':'passing_sector_or_agenda_list'}
+                     and item.get('ai_announcement') in (before,after))
+            if valid:
+                from government_copy_contract import ai_quote_only_middle_of_list
+                valid=(isinstance(before.get('evidence_quote'),str)
+                       and before['evidence_quote'] in source
+                       and ai_quote_only_middle_of_list(before['evidence_quote']))
+            if not valid:
+                stale.append(item['id']);continue
+            item['ai_announcement']=dict(after)
+            applied.append(item['id'])
+            continue
         if "ai_announcement_only" in correction:
             # An independently reviewed source verdict is not a replay of the
             # failed model request. Preserve its private seed and hold unchanged,

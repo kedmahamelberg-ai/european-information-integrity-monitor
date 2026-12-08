@@ -49,6 +49,19 @@ def numbered_quote_prefix(source,quote):
     return None
 
 
+def ai_quote_only_middle_of_list(quote):
+    """Hold an AI mention offered only as one middle entry of a broad list.
+
+    This is a review gate, never an automatic negative AI decision. A source
+    with a concrete AI project should supply that project's own evidence.
+    """
+    value = str(quote or '')
+    for match in re.finditer(r'\b(?:artificial intelligence|AI)\b', value, re.I):
+        if value[:match.start()].rstrip().endswith(',') and value[match.end():].lstrip().startswith(','):
+            return True
+    return False
+
+
 def fused_copy_artifacts(source,fields):
     """Only observed spacing corruptions; never split words by dictionary guess."""
     original=(source or '').casefold()
@@ -286,6 +299,24 @@ def cabinet_agenda_count_issues(source, fields):
 def copy_fact_issues(source, fields):
     issues = (nomination_count_issues(source, fields) + foreign_minister_count_issues(source, fields)
               + cabinet_agenda_count_issues(source, fields) + faroese_office_issues(source, fields))
+    # An article that names a funding round may link its recipient breakdown
+    # separately.  Absence from the extracted release body is not evidence that
+    # no AI recipient or allocation was identified by the publisher.  Hold such
+    # generated negative claims for source review; never infer an allocation.
+    if re.search(r'\b(?:artificial intelligence|AI)\b', source, re.I):
+        for field, value in fields.items():
+            if not isinstance(value, str):
+                continue
+            claim = re.search(
+                r'\b(?:does not|doesn.t|did not|didn.t|fails to|no)\s+'
+                r'(?:identify|specify|name|list|disclose|report|give|provide)?\s*'
+                r'(?:an?\s+|any\s+)?AI[- ]specific\s+'
+                r'(?:recipient|company|project|allocation|funding|amount)s?\b',
+                value, re.I)
+            if claim and claim[0].casefold() not in source.casefold():
+                issues.append({'field': field, 'kind': 'editorial',
+                    'evidence': 'AI and a funding announcement occur in the source; linked official recipient details may be separate.',
+                    'explanation': 'The negative AI-recipient or allocation claim is not source-stated. Review official linked backgrounders before publishing it.'})
     facts = enumeration_facts(source)
     if facts is None:
         return issues
