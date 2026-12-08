@@ -12615,7 +12615,35 @@
       "viewpoints"
     ],
     "reviewed_quote_sha256": "d86d67a5b44624825f8ab957955e3863fec2b66eb0f14ddabbd7607d6fb15053",
-    "review_note": "The complete exact official source and matching native archive entry were read. Restore one attributed position through the existing source-bound path. Two Canadian media advisories and three Chinese meeting notices are neutral institutional reporting; they do not establish personal endorsements, policy agreements, completed future events or substantive AI/security claims. The full linked Italian cabinet communiqué supports the cabinet’s constitutional objection to Sardinia’s law, without inferring other topics from agencies or routine agenda lists. Preserve all prior copy/labels, roles, AI decisions, source identity, translation status, failed/completed inputs and signed reviews. This provisional agent metadata review is not human approval or full historical/translation/annex/topic certification."
+    "review_note": "The complete exact official source and matching native archive entry were read. Restore one attributed position through the existing source-bound path. Two Canadian media advisories and three Chinese meeting notices are neutral institutional reporting; they do not establish personal endorsements, policy agreements, completed future events or substantive AI/security claims. The full linked Italian cabinet communiqué supports the cabinet’s constitutional objection to Sardinia’s law, without inferring other topics from agencies or routine agenda lists. Preserve all prior copy/labels, roles, AI decisions, source identity, translation status, failed/completed inputs and signed reviews. This provisional agent metadata review is not human approval or full historical/translation/annex/topic certification.",
+    "source_metadata_followup": {
+      "id": "6fd83eb047af3c382dcb",
+      "review_origin": "source_reviewed_agent",
+      "source_url": "https://www.canada.ca/en/natural-resources-canada/news/2026/11/minister-hodgson-to-make-significant-forest-sector-announcement.html",
+      "reviewed_source_sha256": "6d350e71b7a58f41fbf757cd34a94f4da125eddbde9be81dcea296d417ac0df7",
+      "source_text_sha256": "6d350e71b7a58f41fbf757cd34a94f4da125eddbde9be81dcea296d417ac0df7",
+      "source_evidence_fingerprint": "3f17d59018189d0a7bca89ea3ce39efb92ae2f06a9a6b6d02211192eda03d01e",
+      "reviewed_identity": {
+        "url": "https://www.canada.ca/en/natural-resources-canada/news/2026/11/minister-hodgson-to-make-significant-forest-sector-announcement.html",
+        "title": "Minister Hodgson to make significant forest sector announcement",
+        "published_at": "2026-11-25T05:00:00+00:00",
+        "source_text_chars": 1779,
+        "translated_text_chars": 1733
+      },
+      "reviewed_at": "2026-12-08T13:07:04.875096+00:00",
+      "reviewed_source_text": "Minister Hodgson to make significant forest sector announcement From: Natural Resources Canada Media advisory TLA’AMIN NATION, BRITISH COLUMBIA — The Honourable Tim Hodgson, Minister of Energy and Natural Resources, will make a significant announcement regarding the future of Canada’s forest sector. Media availability will follow. Prior to the Minister’s press conference, Government of Canada officials will host an embargoed media technical briefing. 1) Media Technical Briefing Event: Virtual (via Zoom) Date: Friday, November 27, 2026 Time: 8:30 a.m. PCT 2) Press Conference Event: Hybrid (in person and virtual) Date: Friday, November 27, 2026 Time: 10:00 a.m. PCT All accredited media are asked to pre-register by emailing media@nrcan-rncan.gc.ca . Details on how to participate will be provided upon registration. Embargo Terms By participating, media understand and agree to the terms of the embargo. The embargo on the documents and information provided will remain in effect until Minister Hodgson starts delivering his remarks at the press conference on November 27, 2026. Participants will not publicly discuss or release the materials or information in any manner until the embargo is lifted. The technical briefing will be on background only and on a not-for-attribution basis. Should the terms of the embargo be breached, participants and/or their organizations may not be permitted to participate in future Government of Canada embargoed briefings. Accessing Embargoed Documents Participants should contact Media Relations at the Department of Natural Resources Canada at media@nrcan-rncan.gc.ca to receive briefing materials in advance. By receiving materials in advance, participants agree to keep them under embargo until the embargo is lifted, as per above.",
+      "source_metadata_only": true,
+      "review_scope": [
+        "ticker_message"
+      ],
+      "metadata_before": {
+        "ticker_message": "Natural Resources Minister Tim Hodgson will announce a forest-sector measure at a November 27 press conference."
+      },
+      "metadata_after": {
+        "ticker_message": "Natural Resources Minister Tim Hodgson will make a forest-sector announcement at a November 27 press conference."
+      },
+      "review_note": "The complete official media advisory schedules a future announcement and embargoed briefing; it does not disclose a forest-sector measure. Replace only the overclaimed ticker; retain the earlier reviewed viewpoint correction and all other fields."
+    }
   },
   {
     "id": "59138e891f96d43153b2",
