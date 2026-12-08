@@ -30,6 +30,31 @@ SOURCE = 'The complete original names The Malta Trust Foundation. Its actual end
 
 
 class GovernmentSourceEvidenceTests(unittest.TestCase):
+    def test_only_exact_reviewed_san_marino_documents_can_be_captured_without_releasing_hold(self):
+        repair=json.loads((ROOT/'data/government_document_repairs.json').read_text())[0]
+        from government_pdf_sources import POLICY
+        record={'id':repair['id'],'url':repair['source_url'],'country_code':'SM',
+                'source_documents':repair['documents'],'source_extraction_version':POLICY,
+                'source_text_sha256':hashlib.sha256(SOURCE.encode()).hexdigest(),
+                'classification_status':'needs_review','classification_error':'unsupported_generated_copy_artifact'}
+        snapshot={'items':[record]};before=copy.deepcopy(snapshot)
+        self.assertEqual(evidence.build_plan(snapshot,record['id'])['items'],[record])
+        for field,value in [('id','1'*20),('url',record['url'].replace('7fa599e1','8fa599e1')),
+                            ('source_documents',[]),('source_extraction_version','unreviewed')]:
+            self.assertFalse(evidence.allowed_item({**record,field:value}))
+        with tempfile.TemporaryDirectory() as tmp,patch.object(collector,'ask_openai') as provider:
+            args=['--ids',record['id'],'--plan-file',str(Path(tmp)/'plan.json'),'--output',str(Path(tmp)/'source.json')]
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(evidence.main(args+['--plan'],snapshot_loader=lambda:snapshot),0)
+                self.assertEqual(evidence.main(args,reader=lambda r:SOURCE),0)
+            report=json.loads((Path(tmp)/'source.json').read_text())
+            self.assertEqual(report['model_calls_for_capture'],0)
+            self.assertEqual(report['records'][record['id']]['source_text_sha256'],record['source_text_sha256'])
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(evidence.main(args,reader=lambda r:SOURCE+' different platform text'),1)
+            self.assertIn('differs from the held input',json.loads((Path(tmp)/'source.json').read_text())['source_access_failures'][0]['error'])
+        provider.assert_not_called();self.assertEqual(snapshot,before)
+
     def test_exact_saved_official_ids_only_no_arbitrary_fetch_targets(self):
         snapshot={'as_of':'2026-12-07T14:00:00Z','items':[item()]}
         original=copy.deepcopy(snapshot)

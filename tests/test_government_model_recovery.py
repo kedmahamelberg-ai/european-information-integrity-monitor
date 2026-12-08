@@ -22,6 +22,22 @@ def translation(text):
 
 
 class GovernmentModelRecoveryTests(unittest.TestCase):
+    def test_rejected_copy_retains_exact_input_output_request_and_issue_without_retry(self):
+        source='Complete official speech with every native sentence retained.'
+        rejected={'english_translation':'Faithful translation.', 'short_english_summary':'The government improves bad|word.'}
+        response={'id':'response-proof','status':'completed','output_text':json.dumps(rejected)}
+        with patch.dict(os.environ,OPENAI_API_KEY='test',GITHUB_RUN_ID='proof',GITHUB_SHA='commit'),patch.object(
+                collector.urllib.request,'urlopen',return_value=self.response(response)) as call:
+            with self.assertRaisesRegex(collector.ModelOutputError,'unsupported_generated_copy_artifact') as caught:
+                collector.ask_openai(source,False)
+        d=caught.exception.diagnostics
+        self.assertEqual(d['source_text'],source);self.assertEqual(d['source_sha256'],hashlib.sha256(source.encode()).hexdigest())
+        self.assertEqual(d['rejected_output'],rejected);self.assertEqual(d['response_id'],'response-proof')
+        self.assertTrue(d['copy_issues']);self.assertEqual(d['request']['input'][-1]['content'],source)
+        self.assertEqual(d['request_sha256'],hashlib.sha256(json.dumps(d['request'],ensure_ascii=False,
+            sort_keys=True,separators=(',',':')).encode()).hexdigest())
+        self.assertNotIn('Authorization',json.dumps(d));self.assertEqual(call.call_count,1)
+
     def response(self, value):
         return io.BytesIO(json.dumps(value).encode())
 
@@ -274,6 +290,8 @@ class GovernmentModelRecoveryTests(unittest.TestCase):
             self.assertEqual(published["older"]["classification_status"], "provisional")
             self.assertNotIn("translation_checkpoint",saved[records[0]["id"]])
             self.assertEqual(saved[records[1]["id"]]["classification_status"],"needs_review")
+            self.assertEqual(saved[records[1]["id"]]["text"],records[1]['url'])
+            self.assertNotIn('text',published[records[1]['id']])
             self.assertIn("translation_checkpoint",saved[records[1]["id"]])
             self.assertNotIn("PRIVATE TRANSLATION",public.read_text())
             self.assertNotIn("translation_checkpoint",public.read_text())
