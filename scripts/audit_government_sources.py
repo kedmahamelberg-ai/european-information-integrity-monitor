@@ -18,7 +18,7 @@ from collect_government_news import (ClassText, HYBRID, article_text, ask_openai
                                      viewpoint_structure_issues)
 from government_reviews import source_evidence_fingerprint
 from government_source_evidence import retain_source_evidence
-from government_copy_contract import COPY_FACT_GUIDANCE, copy_fact_issues
+from government_copy_contract import COPY_FACT_GUIDANCE, copy_fact_issues, fused_copy_artifacts
 from government_topic_contract import (TOPIC_GUIDANCE, TOPIC_CONTRACT_VERSION,
                                        TOPIC_REVIEW_VERSION, AI_COPY_GUIDANCE, AI_TERMS)
 from repair_government_full_speech import RECORD_ID, full_speech_text
@@ -353,6 +353,9 @@ def classification_hold(item):
 
 
 def audit_one(item):
+    if ((item.get('classification_diagnostics') or {}).get('policy_denial') is True
+            or (item.get('model_evaluation_hold') or {}).get('reason')=='provider_policy_denial'):
+        raise AuditEvaluationError('Current provider policy hold requires external resolution; no model request')
     # Collection readers may update metadata when following a full communiqué.
     # Those updates are source evidence, not replacements for the saved record
     # whose dates, fields and fingerprint this independent audit must check.
@@ -460,6 +463,10 @@ def record_fingerprint(item):
 
 
 def held_model_input(item, previous, finding):
+    if (item.get('source_revision_pending')
+            or (item.get('classification_diagnostics') or {}).get('policy_denial') is True
+            or (item.get('model_evaluation_hold') or {}).get('reason')=='provider_policy_denial'):
+        return True
     failed = (previous.get('outcome') in {'evaluation_incomplete', 'started'}
               or finding.get('status') == 'evaluation_incomplete'
               or any('JSONDecodeError' in issue.get('explanation', '')
@@ -554,20 +561,31 @@ def ai_copy_integrity(items):
         if not isinstance(headline, str) or not isinstance(summary, str):
             continue
         checked += 1
+        issues=[]
         if grant_invitation_overstatement(summary, headline):
+            issues.append({"field": "ai_announcement.headline", "kind": "editorial",
+                "evidence": summary,
+                "explanation": "The published AI summary describes an approved invitation to "
+                "enter grant agreements, while the headline states grant approval or award. "
+                "This deterministic cross-field candidate needs complete original-source "
+                "review; it is not a new AI qualification or a full-source audit pass."})
+        for issue in fused_copy_artifacts('',{
+                'english_summary':item.get('english_summary'),
+                'ticker_message':item.get('ticker_message'),
+                'ai_announcement.headline':headline,'ai_announcement.summary':summary}):
+            issues.append({'field':issue['field'],'kind':'editorial','evidence':issue['artifact'],
+                'explanation':'Observed fused words in cached copy require complete source review; '
+                              'this guard does not change a label, release a held input or call a model.'})
+        if issues:
             fingerprint = hashlib.sha256(json.dumps(
-                {"url": item.get("url"), "ai_announcement": decision},
+                {"url": item.get("url"), "ai_announcement": decision,
+                 "english_summary":item.get('english_summary'),'ticker_message':item.get('ticker_message')},
                 ensure_ascii=False, sort_keys=True).encode()).hexdigest()
             findings[item["id"]] = {
                 "country_code": item.get("country_code"), "source_url": item.get("url"),
                 "status": "candidate_requires_source_review", "input_fingerprint": fingerprint,
-                "issues": [{"field": "ai_announcement.headline", "kind": "editorial",
-                    "evidence": summary,
-                    "explanation": "The published AI summary describes an approved invitation to "
-                    "enter grant agreements, while the headline states grant approval or award. "
-                    "This deterministic cross-field candidate needs complete original-source "
-                    "review; it is not a new AI qualification or a full-source audit pass."}]}
-    return {"scope": "AI grant-stage headline/summary consistency; no source or qualification approval",
+                "issues": issues}
+    return {"scope": "AI grant-stage consistency and observed copy fusions; no source or qualification approval",
             "checked_announcements": checked, "findings": findings,
             "source_review_complete": False, "model_requests": 0}
 
