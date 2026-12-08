@@ -1,13 +1,16 @@
-name: Install free official Word reader
-description: Supply the bounded legacy Word reader used by government collection and source audits
+name: Install free official document readers
+description: Supply bounded Word and PDF readers, including free local Italian OCR
 runs:
   using: composite
   steps:
-    - name: Install distribution Word reader
+    - name: Install distribution document readers
       shell: bash
       run: |
-        if ! command -v antiword >/dev/null 2>&1; then
+        if ! command -v antiword >/dev/null 2>&1 || ! command -v pdftoppm >/dev/null 2>&1 || ! command -v tesseract >/dev/null 2>&1 || ! tesseract --list-langs 2>/dev/null | grep -qx ita; then
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends antiword
+          sudo apt-get install -y --no-install-recommends antiword poppler-utils tesseract-ocr tesseract-ocr-ita
         fi
         antiword -h >/dev/null 2>&1 || test "$?" -eq 1
+    - name: Install the pinned PDF text reader
+      shell: bash
+      run: python -m pip install '.[government]'

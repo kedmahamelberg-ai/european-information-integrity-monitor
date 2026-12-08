@@ -3168,9 +3168,8 @@ def article_text(item):
         if len(article)<40: raise RuntimeError("Norway government news has no usable article body")
         return article
     if item["country_code"]=="SM":
-        body=item.get("text","")
-        if len(body)<40: raise RuntimeError("San Marino official communication has no usable body text")
-        return body
+        from government_pdf_sources import read_san_marino
+        return read_san_marino(item,fetch)
     if item["country_code"]=="MT":
         body=item.get("text","")
         if len(body)<40:
@@ -4625,6 +4624,17 @@ def main():
     _, stale_corrections=apply_confirmed_corrections(existing.values(),corrections)
     if stale_corrections:
         print(f"Skipped {len(stale_corrections)} government reviews whose source evidence changed",flush=True)
+    document_repairs=CORRECTIONS.parent/'government_document_repairs.json'
+    # Stage historical full-document repairs during a normal collection, not
+    # during the push-only publication or a continuation of existing inputs.
+    if (document_repairs.exists() and not args.classify_only
+            and not args.discovery_only and not args.fresh_pending_only):
+        from government_pdf_sources import stage_approved_repairs
+        approved=json.loads(document_repairs.read_text())
+        if selected_codes:approved=[r for r in approved if existing.get(r['id'],{}).get('country_code') in selected_codes]
+        staged_documents=stage_approved_repairs(existing,approved,article_text)
+        for ident in staged_documents:
+            print(f"Staged source-reviewed complete official documents for one new classification: {ident}",flush=True)
     for item in existing.values():
         if requeue_reviewed_attachment(item):
             print(f"Requeued source-reviewed China attachment {item['id']}",flush=True)

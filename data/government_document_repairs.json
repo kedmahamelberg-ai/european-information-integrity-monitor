@@ -1,0 +1,26 @@
+[
+  {
+    "id": "786c0596ca5c9ec29aba",
+    "source_url": "https://www.gov.sm/pub1/EsteriSM/dettaglio_notizia.html?idItem=7fa599e1-0379-4971-8b84-593c31afa662",
+    "source_evidence_fingerprint": "ff5e57adb2005c5845e15a6a4fa8747bc26adb6fc5822f118431a9cda24eba40",
+    "documents": [
+      {
+        "url": "https://www.gov.sm/pub1/EsteriSM/dam/jcr:cd5fa101-e201-4ad9-9deb-f727d7a6c2b4/2026.10.01_Discorso%20Capitani%20Reggenti%201%20ottobre%202026.pdf",
+        "pdf_sha256": "4628f013d056b4cbb22669476f518dd93e6362fa7f7e945a71a5ad2cd3d20ab6"
+      },
+      {
+        "url": "https://www.gov.sm/pub1/EsteriSM/dam/jcr:25eac3f1-95f5-4e29-a00d-5995492f1918/2026.10.01_Discorso%20Nunzio%20Apostolico.pdf",
+        "pdf_sha256": "64220092fe8f39f30c03375b48c1c43d3d22dba49bc920ade21bf6eb0b03de21"
+      },
+      {
+        "url": "https://www.gov.sm/pub1/EsteriSM/dam/jcr:21ec7e4a-f864-43b3-bc2e-e03677d2dc10/2026.10.01_Discorso%20Segretario%20di%20Stato%20per%20gli%20Affari%20Esteri%20presentazione%20dell'Oratore%20Ufficiale.pdf",
+        "pdf_sha256": "fa9f4a0aee63eef568bf22ce34a077eb88952abee2398ac64fda9f0a50becf7e"
+      },
+      {
+        "url": "https://www.gov.sm/pub1/EsteriSM/dam/jcr:1dfd345c-cbfc-4e4d-a691-843a9ab06ce9/2026.10.01_Orazione%20Ufficiale.pdf",
+        "pdf_sha256": "6ee424d320da07c7a18c06214fe6dea62527b1912ede05f56837f76baede2a84"
+      }
+    ],
+    "review_note": "The Oct 1 official archive and article were verified and all four labelled primary speech PDFs (35 pages) were read. Pages 15–17 of the Captains Regent speech contain a substantive AI governance position. The old 462-character link notice was not the full source. This authorizes one classification of newly recovered evidence, not a replay or human approval. Two unlabelled legacy PDFs have independently verified different speakers and occasions; exclude only their exact reviewed bytes. Preserve existing failed inputs and human reviews. Stage this unreviewed record only when all four PDF hashes and the old source identity match."
+  }
+]

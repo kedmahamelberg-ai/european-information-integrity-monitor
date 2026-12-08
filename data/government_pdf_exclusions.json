@@ -1,0 +1,12 @@
+{
+  "https://www.gov.sm/pub1/EsteriSM/dettaglio_notizia.html?idItem=7fa599e1-0379-4971-8b84-593c31afa662": {
+    "https://www.gov.sm/pub1/EsteriSM/dam/jcr:053acb09-242d-4644-aa64-2b1bb5859c7a/IT_Discorso%20di%20Insediamento.pdf": {
+      "pdf_sha256": "4aaf27cc8bc4fc0e0dd84d33ebb0457b798fbaaf5851d50884ef0de3184b974f",
+      "reason": "Punctuation-only legacy link: PDF metadata is 30 September 2025 and its first page addresses Nuncio Petar Rajic; the labelled 2026 speech addresses Edgar Peña Parra."
+    },
+    "https://www.esteri.sm/pub2/EsteriSM/dam/jcr:5a0e2d57-b81f-43b9-a338-7bb5f71760af/IT_Orazione%20Ufficiale.pdf": {
+      "pdf_sha256": "10353582e5525e866ea37bbdc9ff86655c89be40996adcc312df99942c96c8c5",
+      "reason": "Punctuation-only legacy link: PDF metadata is 27 September 2024 and the speaker represents the Community of Sant’Egidio; the labelled 2026 official orator is Andorra’s foreign minister Imma Tor Faus."
+    }
+  }
+}
