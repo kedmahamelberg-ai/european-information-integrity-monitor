@@ -19,6 +19,8 @@ class FollowupReviewTests(unittest.TestCase):
         self.cases.extend(json.loads((ROOT / 'tests/fixtures/dec4-azerbaijan-georgia-canada-viewpoints.json').read_text()))
         self.cases.extend(json.loads((ROOT / 'tests/fixtures/dec4-canada-sweden-viewpoints.json').read_text()))
         self.cases.extend(json.loads((ROOT / 'tests/fixtures/dec4-kosovo-canada-montenegro-viewpoints.json').read_text()))
+        self.cases.extend(json.loads((ROOT / 'tests/fixtures/nov17-25-canada-china-italy-viewpoints.json').read_text()))
+        self.cases.extend(json.loads((ROOT / 'tests/fixtures/nov11-16-five-country-viewpoints.json').read_text()))
         self.reviews = {row['id']: row for row in json.loads((ROOT / 'data/government_corrections.json').read_text())}
 
     def test_source_repairs_change_only_viewpoints_and_adopt_the_reviewed_native_hash(self):

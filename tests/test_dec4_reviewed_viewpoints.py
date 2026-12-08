@@ -16,6 +16,8 @@ class Dec4ReviewedViewpointsTests(unittest.TestCase):
         self.cases=json.loads((ROOT/'tests/fixtures/dec4-azerbaijan-georgia-canada-viewpoints.json').read_text())
         self.cases.extend(json.loads((ROOT / 'tests/fixtures/dec4-canada-sweden-viewpoints.json').read_text()))
         self.cases.extend(json.loads((ROOT / 'tests/fixtures/dec4-kosovo-canada-montenegro-viewpoints.json').read_text()))
+        self.cases.extend(json.loads((ROOT / 'tests/fixtures/nov17-25-canada-china-italy-viewpoints.json').read_text()))
+        self.cases.extend(json.loads((ROOT / 'tests/fixtures/nov11-16-five-country-viewpoints.json').read_text()))
         self.reviews={r['id']:r for r in json.loads((ROOT/'data/government_corrections.json').read_text())}
 
     def test_existing_topic_review_retains_every_original_field_and_review_date(self):
