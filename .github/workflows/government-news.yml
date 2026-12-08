@@ -13,6 +13,7 @@ on:
       - 'data/government_corrections.json'
       - 'data/government_document_repairs.json'
       - 'data/government_pdf_exclusions.json'
+      - 'data/government_translation_overrides.json'
       - 'data/government_summary_overrides.json'
       - 'scripts/government_topic_contract.py'
       - 'scripts/continue_government_ai_archive.py'

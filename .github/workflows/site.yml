@@ -78,6 +78,8 @@ jobs:
               'scripts/government_pdf_sources.py',
               'data/government_document_repairs.json',
               'data/government_pdf_exclusions.json',
+              'scripts/government_translation_repairs.py',
+              'data/government_translation_overrides.json',
               'tests/test_government_word_sources.py',
               'tests/test_china_saved_notice_recovery.py',
               'tests/test_government_security_agreement_roles.py',
