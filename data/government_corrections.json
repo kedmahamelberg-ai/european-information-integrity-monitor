@@ -11794,23 +11794,48 @@
       "source_text_chars": 563,
       "translated_text_chars": 589
     },
-    "viewpoints_only": true,
-    "viewpoints_before": [],
-    "viewpoint_structure_before": "single_viewpoint",
-    "viewpoints": [
-      {
-        "speaker": "Georgian Foreign Ministry (official report)",
-        "summary": "The ministry reports discussion of hosting the next Georgia–Türkiye–Azerbaijan political dialogue in Tbilisi early next year.",
-        "target": "Hosting the next trilateral political dialogue in Tbilisi",
-        "speaker_sentiment": "neutral",
-        "evidence_quote": "საქართველოს, თურქეთსა და აზერბაიჯანს შორის სამმხრივი პოლიტიკური დიალოგის მორიგი შეხვედრის თბილისში მასპინძლობას მომავალი წლის დასაწყისში."
-      }
-    ],
-    "viewpoint_structure": "single_viewpoint",
+    "copy_only": true,
+    "copy_before": {
+      "ticker_message": "Georgia, Türkiye and Azerbaijan discussed bilateral cooperation and a possible trilateral dialogue meeting in Tbilisi."
+    },
+    "ticker_message": "Georgia and Türkiye discussed bilateral ties and hosting a trilateral dialogue with Azerbaijan in Tbilisi.",
     "review_scope": [
-      "viewpoints"
+      "ticker_message"
     ],
-    "reviewed_quote_sha256": "24a041b985a3bdaa54e9609af2c82b3db09c22960c3bdeb4b7b5b30524c0e349",
-    "review_note": "The exact complete native original and matching 5 or 6 December official archive entry were independently read. Restore a source-backed attributed proposition with a short continuous literal excerpt. The Armenian office reports its own travel announcements neutrally; arrival and planned participation are not personal endorsements or evidence of conference outcomes. The Georgian report of discussion is neutral and does not imply a signed agreement or a committed meeting. The Malaysia meeting expressly emphasizes high-level dialogue; Forssmed expressly plans to press for results and accountability. Preserve all security topics, roles, AI decisions, summary/ticker, dates, source identity, translation status, private failed/completed inputs and signed history. Official reporting attribution is not presumed personal speech. This scoped agent metadata review is not human approval or a complete topic/translation/annex audit. Complete originals remain private; the public correction retains only the short literal excerpts and evidence digests."
+    "review_note": "The complete exact Georgian original and matching 5 December archive identify only Maka Bochorishvili and Hakan Fidan as the participants. Azerbaijan appears in discussion of a future trilateral political dialogue. Correct the ticker’s unsupported implication that Azerbaijan participated in this meeting; preserve discussion/planning rather than claim agreement or implementation. The saved source extraction length matches the complete original. The successful translation seed is not retained, so the precise generation stage that introduced the actor conflation remains unproved. Existing source-bound copy and atomic viewpoint-follow-up gates reapply this exact reviewed correction and hold source revisions or conflicting signed decisions; the real record exercises those repository regression gates. No model replay, policy/cohort reset or claim that all semantic errors are prevented. All labels, AI decisions, summary, dates, source identity, private holds and signed history remain unchanged.",
+    "viewpoint_followup": {
+      "id": "b8ef35faf4f73b1336f7",
+      "review_origin": "source_reviewed_agent",
+      "reviewed_at": "2026-12-08T01:15:53.472752+00:00",
+      "source_url": "https://mfa.gov.ge/news/387699-maka-botchorishvili-turqetis-respublikis-sagareo-saqmeta-ministrs-haqan-phidans-shekhvda",
+      "reviewed_source_sha256": "628e830dd099a354a6af65c346aecd2d7de9f349e73bcb791abf5806ef5cbc13",
+      "source_text_sha256": "628e830dd099a354a6af65c346aecd2d7de9f349e73bcb791abf5806ef5cbc13",
+      "source_evidence_fingerprint": "e37b6d138703aa38605bab646e8d680132f155ffc7cb05a0b5ac01381652ceb5",
+      "reviewed_identity": {
+        "url": "https://mfa.gov.ge/news/387699-maka-botchorishvili-turqetis-respublikis-sagareo-saqmeta-ministrs-haqan-phidans-shekhvda",
+        "title": "მაკა ბოჭორიშვილი თურქეთის რესპუბლიკის საგარეო საქმეთა მინისტრს ჰაქან ფიდანს შეხვდა",
+        "published_at": "2026-12-05T11:04:09.067000+00:00",
+        "source_text_chars": 563,
+        "translated_text_chars": 589
+      },
+      "viewpoints_only": true,
+      "viewpoints_before": [],
+      "viewpoint_structure_before": "single_viewpoint",
+      "viewpoints": [
+        {
+          "speaker": "Georgian Foreign Ministry (official report)",
+          "summary": "The ministry reports discussion of hosting the next Georgia–Türkiye–Azerbaijan political dialogue in Tbilisi early next year.",
+          "target": "Hosting the next trilateral political dialogue in Tbilisi",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "საქართველოს, თურქეთსა და აზერბაიჯანს შორის სამმხრივი პოლიტიკური დიალოგის მორიგი შეხვედრის თბილისში მასპინძლობას მომავალი წლის დასაწყისში."
+        }
+      ],
+      "viewpoint_structure": "single_viewpoint",
+      "review_scope": [
+        "viewpoints"
+      ],
+      "reviewed_quote_sha256": "24a041b985a3bdaa54e9609af2c82b3db09c22960c3bdeb4b7b5b30524c0e349",
+      "review_note": "The exact complete native original and matching 5 or 6 December official archive entry were independently read. Restore a source-backed attributed proposition with a short continuous literal excerpt. The Armenian office reports its own travel announcements neutrally; arrival and planned participation are not personal endorsements or evidence of conference outcomes. The Georgian report of discussion is neutral and does not imply a signed agreement or a committed meeting. The Malaysia meeting expressly emphasizes high-level dialogue; Forssmed expressly plans to press for results and accountability. Preserve all security topics, roles, AI decisions, summary/ticker, dates, source identity, translation status, private failed/completed inputs and signed history. Official reporting attribution is not presumed personal speech. This scoped agent metadata review is not human approval or a complete topic/translation/annex audit. Complete originals remain private; the public correction retains only the short literal excerpts and evidence digests."
+    }
   }
 ]
