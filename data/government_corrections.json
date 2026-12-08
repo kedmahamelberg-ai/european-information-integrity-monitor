@@ -7044,6 +7044,57 @@
     "ticker_message": "Azerbaijan highlights energy-security cooperation and practical peace steps with Armenia, including reopening cargo transit.",
     "recovered_topic_evidence": {
       "diplomacy_alliances": "Azərbaycanla Ermənistan arasında davamlı sülhün əldə edilməsi istiqamətində mühüm praktiki addımlar atılır. Azərbaycan Ermənistana yüklərin tranzitinə qoyulmuş məhdudiyyətləri aradan qaldırıb və bu ölkəyə neft məhsullarının ixracına başlayıb."
+    },
+    "viewpoints": [
+      {
+        "speaker": "Ali Asadov",
+        "summary": "Asadov presents energy security as an important area of regional cooperation.",
+        "target": "Regional energy-security cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Enerji təhlükəsizliyinin əməkdaşlığın digər mühüm istiqaməti olduğu bildirilib."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "reviewed_identity": {
+      "url": "https://nk.gov.az/az/xeberler/matbuat-xidmatinin-malumati/bas-nazir-eli-esedov-tehranda-iqtisadi-emekdasliq-3589",
+      "title": "Baş nazir Əli Əsədov Tehranda İqtisadi Əməkdaşlıq Təşkilatının 18-ci Zirvə görüşündə iştirak edib",
+      "published_at": "2026-12-04T14:50:00+00:00",
+      "source_text_chars": 4590,
+      "translated_text_chars": 4575
+    },
+    "viewpoint_source_review": {
+      "id": "136f6124fd2202da9109",
+      "review_origin": "source_reviewed_agent",
+      "reviewed_at": "2026-12-08T03:13:20.151552+00:00",
+      "source_url": "https://nk.gov.az/az/xeberler/matbuat-xidmatinin-malumati/bas-nazir-eli-esedov-tehranda-iqtisadi-emekdasliq-3589",
+      "reviewed_source_sha256": "24f9caf44476e7aae17e689c926127c99ee0ea8795772cb74249e1df47a6a3ee",
+      "source_text_sha256": "24f9caf44476e7aae17e689c926127c99ee0ea8795772cb74249e1df47a6a3ee",
+      "source_evidence_fingerprint": "47d07d09f2266830eb31c328c5d69c4ccf153322ace48ba9fded63e0fa89988f",
+      "reviewed_identity": {
+        "url": "https://nk.gov.az/az/xeberler/matbuat-xidmatinin-malumati/bas-nazir-eli-esedov-tehranda-iqtisadi-emekdasliq-3589",
+        "title": "Baş nazir Əli Əsədov Tehranda İqtisadi Əməkdaşlıq Təşkilatının 18-ci Zirvə görüşündə iştirak edib",
+        "published_at": "2026-12-04T14:50:00+00:00",
+        "source_text_chars": 4590,
+        "translated_text_chars": 4575
+      },
+      "viewpoints_only": true,
+      "viewpoints_before": [],
+      "viewpoint_structure_before": "single_viewpoint",
+      "viewpoints": [
+        {
+          "speaker": "Ali Asadov",
+          "summary": "Asadov presents energy security as an important area of regional cooperation.",
+          "target": "Regional energy-security cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Enerji təhlükəsizliyinin əməkdaşlığın digər mühüm istiqaməti olduğu bildirilib."
+        }
+      ],
+      "viewpoint_structure": "single_viewpoint",
+      "review_scope": [
+        "viewpoints"
+      ],
+      "reviewed_quote_sha256": "9ba3388ae0dd663c9db3efbb26ae76d6599f2ab33c22c0211f3529bddb5ce00b",
+      "review_note": "The complete exact native original and matching official 4 December archive entry were read. Restore one literal-source attributed position. Asadov presents energy security as an important cooperation area; Totladze calls the documentary a bridge between the two countries. The Korean business report and Canadian lighting advisory remain neutral institutional reporting, not personal endorsement or completed outcomes. Preserve all prior source-reviewed labels/copy, AI decisions, roles, dates, source identities, translation status, private failed/completed inputs and signed reviews. This scoped provisional agent repair is not human approval or full historical/translation/annex certification."
     }
   },
   {
@@ -11059,7 +11110,41 @@
     "review_scope": [
       "english_summary"
     ],
-    "review_note": "December 7 afternoon summary-integrity repair: Complete exact original and its scheduled official archive identity read. Correct word concatenation, malformed script/punctuation or an unfinished sentence with fewer complete propositions under 45 words. Do not recertify or change any other topic, role, AI decision, translation, signed history or private model hold. The discarded successful translation seed prevents proving which internal model stage introduced every defect; observed output and the insufficient final copy guard are proved. Existing publisher extraction is complete. No model replay or audit policy/cohort reset."
+    "review_note": "December 7 afternoon summary-integrity repair: Complete exact original and its scheduled official archive identity read. Correct word concatenation, malformed script/punctuation or an unfinished sentence with fewer complete propositions under 45 words. Do not recertify or change any other topic, role, AI decision, translation, signed history or private model hold. The discarded successful translation seed prevents proving which internal model stage introduced every defect; observed output and the insufficient final copy guard are proved. Existing publisher extraction is complete. No model replay or audit policy/cohort reset.",
+    "viewpoint_followup": {
+      "id": "d61f644a6bbe14250fe8",
+      "review_origin": "source_reviewed_agent",
+      "reviewed_at": "2026-12-08T03:13:20.152043+00:00",
+      "source_url": "https://mfa.gov.ge/news/677934-aleqsandre-khvtisiashvilma-shekhvedra-gamarta-koreis-respublikis-vatchrobis-mretsvelobisa-da-resurse",
+      "reviewed_source_sha256": "5b244bbd7db5d1f9eb6201512b89b613a05c44ece1bb6f2dee0637245d47bcf8",
+      "source_text_sha256": "5b244bbd7db5d1f9eb6201512b89b613a05c44ece1bb6f2dee0637245d47bcf8",
+      "source_evidence_fingerprint": "c3082f07a4ae571a392c343f64220fc4b7cf672feae5864b90a837c3d1c6e95f",
+      "reviewed_identity": {
+        "url": "https://mfa.gov.ge/news/677934-aleqsandre-khvtisiashvilma-shekhvedra-gamarta-koreis-respublikis-vatchrobis-mretsvelobisa-da-resurse",
+        "title": "ალექსანდრე ხვთისიაშვილმა შეხვედრა გამართა კორეის რესპუბლიკის ვაჭრობის, მრეწველობისა და რესურსების მინისტრის მოადგილესთან, ჰე-ჯინ კვონთან",
+        "published_at": "2026-12-04T06:21:05+00:00",
+        "source_text_chars": 1508,
+        "translated_text_chars": 1439
+      },
+      "viewpoints_only": true,
+      "viewpoints_before": [],
+      "viewpoint_structure_before": "single_viewpoint",
+      "viewpoints": [
+        {
+          "speaker": "Georgian Foreign Ministry (official report)",
+          "summary": "The ministry reports readiness to help companies from the two countries establish business links.",
+          "target": "Business links between Georgian and South Korean companies",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "გამოითქვა მზადყოფნა, ორი ქვეყნის კომპანიებს შორის საქმიანი კავშირების დამყარების ხელშეწყობასთან დაკავშირებით."
+        }
+      ],
+      "viewpoint_structure": "single_viewpoint",
+      "review_scope": [
+        "viewpoints"
+      ],
+      "reviewed_quote_sha256": "d040f53b82f335e13d45494433d578a5c2d46dcbd390f08d796d266282c3b80a",
+      "review_note": "The complete exact native original and matching official 4 December archive entry were read. Restore one literal-source attributed position. Asadov presents energy security as an important cooperation area; Totladze calls the documentary a bridge between the two countries. The Korean business report and Canadian lighting advisory remain neutral institutional reporting, not personal endorsement or completed outcomes. Preserve all prior source-reviewed labels/copy, AI decisions, roles, dates, source identities, translation status, private failed/completed inputs and signed reviews. This scoped provisional agent repair is not human approval or full historical/translation/annex certification."
+    }
   },
   {
     "id": "fc867c09a25d44fe26f1",
@@ -12003,5 +12088,73 @@
     ],
     "reviewed_quote_sha256": "876a84b4759723d554e5d8bb64cadc5bb4e51a24506f4f71d6097ffd2ea36f71",
     "review_note": "The exact complete native original and matching 4 or 5 December official archive entry were independently read. Restore one source-backed attributed proposition. The Georgian office announcement and Azerbaijan–Iraq meeting report remain neutral institutional reporting, not personal endorsement or completed conference outcomes. The Azerbaijan–Iran source expressly reports satisfaction; Margue expressly supports a targeted proposed extension of powers. The original Azerbaijani text’s split word in the exact evidence excerpt is publisher wording, retained literally. Preserve all security topics, roles, AI decisions, copy, dates, source identity, translation status, private failed/completed inputs and signed history. Earlier valid copy repairs remain unchanged and apply atomically with this follow-up. Complete originals remain private; this scoped agent review is not human or full translation/annex/topic certification."
+  },
+  {
+    "id": "8dd43f9caadb0c3b9b1d",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T03:13:20.151982+00:00",
+    "source_url": "https://mfa.gov.ge/news/439386-sagareo-saqmeta-ministris-moadgile-khatuna-totladze-dokumenturi-philmis-egviptis-qartveli-mbrdzanebl",
+    "reviewed_source_sha256": "9504afd2029851a187212604a94811a852a09585d6e1e4101bee15f8d41613e7",
+    "source_text_sha256": "9504afd2029851a187212604a94811a852a09585d6e1e4101bee15f8d41613e7",
+    "source_evidence_fingerprint": "9aa65867c62302dbe4a14ddb597a8608e95aa940bfdc0b135645deb27f8e6e9a",
+    "reviewed_identity": {
+      "url": "https://mfa.gov.ge/news/439386-sagareo-saqmeta-ministris-moadgile-khatuna-totladze-dokumenturi-philmis-egviptis-qartveli-mbrdzanebl",
+      "title": "საგარეო საქმეთა მინისტრის მოადგილე ხათუნა თოთლაძე დოკუმენტური ფილმის „ეგვიპტის ქართველი მბრძანებლები – მამლუქები“ პრემიერას დაესწრო",
+      "published_at": "2026-12-04T09:45:12+00:00",
+      "source_text_chars": 1296,
+      "translated_text_chars": 1279
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Khatuna Totladze",
+        "summary": "Totladze describes the documentary as a bridge between Georgia and Egypt.",
+        "target": "The documentary on Georgian Mamluks in Egypt",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "მინისტრის მოადგილემ ფილმს საქართველოსა და ეგვიპტეს შორის ერთგვარი ხიდი უწოდა"
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "901aaab196be1588aacf73332dffbfb25e2dba28c75ba4340cba22abeca29883",
+    "review_note": "The complete exact native original and matching official 4 December archive entry were read. Restore one literal-source attributed position. Asadov presents energy security as an important cooperation area; Totladze calls the documentary a bridge between the two countries. The Korean business report and Canadian lighting advisory remain neutral institutional reporting, not personal endorsement or completed outcomes. Preserve all prior source-reviewed labels/copy, AI decisions, roles, dates, source identities, translation status, private failed/completed inputs and signed reviews. This scoped provisional agent repair is not human approval or full historical/translation/annex certification."
+  },
+  {
+    "id": "59aded9f8d02d5a0dde4",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T03:13:20.152110+00:00",
+    "source_url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/12/samuel-de-champlain-bridge-special-illumination-for-the-national-day-of-remembrance-and-action-on-violence-against-women.html",
+    "reviewed_source_sha256": "e7c808bdcfc5ac90d43661f2406bdcc25dd4c8d882df5a61092654218d728961",
+    "source_text_sha256": "e7c808bdcfc5ac90d43661f2406bdcc25dd4c8d882df5a61092654218d728961",
+    "source_evidence_fingerprint": "148bed3dcc57daadaf66f1147727671d4e1b99485402ff126d00690adcabd980",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/12/samuel-de-champlain-bridge-special-illumination-for-the-national-day-of-remembrance-and-action-on-violence-against-women.html",
+      "title": "Samuel De Champlain Bridge: Special Illumination for the National Day of Remembrance and Action on Violence Against Women",
+      "published_at": "2026-12-04T05:00:00+00:00",
+      "source_text_chars": 497,
+      "translated_text_chars": 497
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Housing, Infrastructure and Communities Canada",
+        "summary": "The department announces bridge lighting on 6 December for remembrance of violence against women.",
+        "target": "The 6 December bridge illumination for remembrance of violence against women",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "the Samuel De Champlain Bridge will be lit up in white and purple"
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "340655e18e98f4db96ab0cbefa5be094a3851f328c2af5fdac4b769bd7c1c844",
+    "review_note": "The complete exact native original and matching official 4 December archive entry were read. Restore one literal-source attributed position. Asadov presents energy security as an important cooperation area; Totladze calls the documentary a bridge between the two countries. The Korean business report and Canadian lighting advisory remain neutral institutional reporting, not personal endorsement or completed outcomes. Preserve all prior source-reviewed labels/copy, AI decisions, roles, dates, source identities, translation status, private failed/completed inputs and signed reviews. This scoped provisional agent repair is not human approval or full historical/translation/annex certification."
   }
 ]

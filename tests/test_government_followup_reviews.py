@@ -16,6 +16,7 @@ class FollowupReviewTests(unittest.TestCase):
         self.cases.extend(json.loads((ROOT / 'tests/fixtures/dec6-georgia-canada-viewpoints.json').read_text()))
         self.cases.extend(json.loads((ROOT / 'tests/fixtures/dec5-6-five-missing-viewpoints.json').read_text()))
         self.cases.extend(json.loads((ROOT / 'tests/fixtures/dec4-5-georgia-azerbaijan-luxembourg-viewpoints.json').read_text()))
+        self.cases.extend(json.loads((ROOT / 'tests/fixtures/dec4-azerbaijan-georgia-canada-viewpoints.json').read_text()))
         self.reviews = {row['id']: row for row in json.loads((ROOT / 'data/government_corrections.json').read_text())}
 
     def test_source_repairs_change_only_viewpoints_and_adopt_the_reviewed_native_hash(self):
@@ -23,6 +24,10 @@ class FollowupReviewTests(unittest.TestCase):
             item = copy.deepcopy(case['private_record'])
             item['ai_announcement_attempt'] = {'status':'failed', 'fingerprint':'keep-exact-failed-input'}
             review = self.reviews[item['id']]
+            if case.get('retained_general_topic_review'):
+                # The public-safe fixture omits private topic evidence, which
+                # the retained checkpoint already has from its earlier review.
+                item['recovered_topic_evidence'] = copy.deepcopy(review['recovered_topic_evidence'])
             followup = review.get('viewpoint_followup', review)
             expected = copy.deepcopy(item)
             expected.update(viewpoints=followup['viewpoints'], source_text_sha256=followup['source_text_sha256'])
