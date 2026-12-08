@@ -20,6 +20,7 @@ class NumberedAIQuote(unittest.TestCase):
 
     def test_only_the_proven_next_item_marker_is_removed(self):
         self.assertEqual(numbered_quote_prefix(self.source,self.bad),self.bad[:-4])
+        self.assertEqual(numbered_quote_prefix(self.source,'11. '+self.bad),'11. '+self.bad[:-4])
         for source,quote in [('The AI office approved 12. Plans continue.','The AI office approved 12.'),
             ('11. The AI office approved 12. 12. Other measures 13. Final item','The AI office approved 12.'),
             ('AI plans end in 2030.','AI plans end in 2030.'),

@@ -37,7 +37,9 @@ def numbered_quote_prefix(source,quote):
     match=re.fullmatch(r'(.+\S)\s+(\d{1,2})\.',value)
     if not match or not 2<=int(match[2])<=98:return None
     number=int(match[2])
-    pattern=r'(?<![\w.])'+str(number-1)+r'\.\s+'+re.escape(value)
+    own_marker=re.match(str(number-1)+r'\.\s+',value)
+    pattern=(r'(?<![\w.])'+(re.escape(value) if own_marker else
+             str(number-1)+r'\.\s+'+re.escape(value)))
     for located in re.finditer(pattern,original):
         tail=original[located.end():]
         following=re.search(r'(?<![\w.])(\d{1,2})\.\s+(?=[^\W\d_])',tail)
