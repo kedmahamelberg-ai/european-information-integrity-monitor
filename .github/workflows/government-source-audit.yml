@@ -17,7 +17,7 @@ on:
         default: "15"
         type: string
       source_ids:
-        description: Optional 1-3 saved Malta DOI IDs for source-only evidence capture, with zero model calls
+        description: Optional 1-3 approved saved source IDs for source-only evidence capture, with zero model calls
         required: false
         default: ""
         type: string
@@ -113,11 +113,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: ./.github/actions/setup-word-reader
       - name: Plan exact source-only reads
+        id: source_plan
         run: python scripts/government_source_evidence.py --ids "$SOURCE_CAPTURE_IDS" --request-file config/government_source_evidence_request.json --plan
       - name: Connect the already approved Malta archive route
         id: malta_warp
-        if: vars.MALTA_WARP_TERMS_APPROVED == 'true'
+        if: steps.source_plan.outputs.needs_malta == 'true' && vars.MALTA_WARP_TERMS_APPROVED == 'true'
         continue-on-error: true
         env:
           MALTA_WARP_TERMS_APPROVED: ${{ vars.MALTA_WARP_TERMS_APPROVED }}

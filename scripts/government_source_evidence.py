@@ -1,4 +1,4 @@
-"""Bounded private originals for Malta's runner-only approved reader route.
+"""Bounded private originals for reviewed official runner source readers.
 
 Source capture never calls a model, rewrites a record, or resets an audit pin.
 It also retains the already-fetched originals during ordinary scheduled audits.
@@ -23,6 +23,17 @@ MALTA_PATH = re.compile(r'/press-release/\d{4}/pr\d{6}(?:en)?(?:-\d+)?/?')
 
 def allowed_item(item):
     url = urlsplit(str(item.get('url', '')))
+    if item.get('country_code')=='SM':
+        # One source-reviewed speech input needs a zero-model runner capture
+        # after a failed translation discarded its platform-specific OCR text.
+        # This is not permission to fetch arbitrary URLs or release a model hold.
+        from government_pdf_sources import POLICY,official_article
+        repairs=json.loads((Path(__file__).resolve().parents[1]/'data/government_document_repairs.json').read_text())
+        proof=next((x for x in repairs if x['id']==item.get('id') and x['source_url']==item.get('url')),None)
+        documents=[{'url':x.get('url'),'pdf_sha256':x.get('pdf_sha256')} for x in item.get('source_documents',[])]
+        return bool(proof and official_article(item['url'])
+                    and item.get('source_extraction_version')==POLICY
+                    and documents==proof['documents'])
     return (item.get('country_code') == 'MT' and IDENT.fullmatch(str(item.get('id', '')))
             and url.scheme == 'https' and url.netloc == 'departmentofinformation.gov.mt'
             and not url.query and not url.fragment and MALTA_PATH.fullmatch(url.path))
@@ -39,7 +50,7 @@ def build_plan(snapshot, ids):
     for ident in values:
         matches = [item for item in items if item.get('id') == ident]
         if len(matches) != 1 or not allowed_item(matches[0]):
-            raise ValueError('Capture ID is not a unique official Malta DOI record: ' + ident)
+            raise ValueError('Capture ID is not a unique approved official source record: ' + ident)
         selected.append(copy.deepcopy(matches[0]))
     return {'version': 1, 'source_only': True, 'model_calls': 0,
             'snapshot_as_of': snapshot.get('as_of'), 'items': selected}
@@ -64,7 +75,7 @@ def retain_source_evidence(item, source, retrieved=None, *, output=None):
         'saved_record': copy.deepcopy(item),
         'retrieved_identity': {key:metadata[key] for key in (
             'url', 'title', 'published_at', 'published_date', 'full_source_url',
-            'source_extraction_version') if key in metadata},
+            'source_extraction_version','source_documents','source_ignored_documents') if key in metadata},
         'source_text': source, 'source_text_chars': len(source),
         'source_text_sha256': hashlib.sha256(source.encode()).hexdigest(),
         'complete_reader_result': True, 'source_audit_pass_claimed': False}
@@ -102,7 +113,7 @@ def main(argv=None, *, snapshot_loader=None, reader=None):
         args.plan_file.write_text(json.dumps(plan, ensure_ascii=False, indent=2) + '\n')
         if os.environ.get('GITHUB_OUTPUT'):
             with open(os.environ['GITHUB_OUTPUT'], 'a') as stream:
-                stream.write('needs_malta=true\n')
+                stream.write('needs_malta='+str(any(x.get('country_code')=='MT' for x in plan['items'])).lower()+'\n')
         print(json.dumps({'planned_ids': [item['id'] for item in plan['items']], 'model_calls': 0}))
         return 0
     plan = json.loads(args.plan_file.read_text())
@@ -116,6 +127,9 @@ def main(argv=None, *, snapshot_loader=None, reader=None):
         try:
             retrieved = copy.deepcopy(item)
             source = reader(retrieved)
+            if (item.get('country_code')=='SM'
+                    and hashlib.sha256(source.encode()).hexdigest()!=item.get('source_text_sha256')):
+                raise ValueError('Runner complete source differs from the held input; no recovery or reseeding allowed')
             if not retain_source_evidence(item, source, retrieved, output=args.output):
                 raise ValueError('Source evidence cap reached')
         except Exception as error:

@@ -4233,9 +4233,20 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                 if any(invented_translation_notice(text, parsed.get(field, ""))
                        for field in ("english_translation", "short_english_summary")):
                     raise ModelOutputError("invented_translation_truncation_notice")
-                if unsupported_copy_artifacts(text, {key: parsed.get(key) for key in
-                                                    ("short_english_summary", "ticker_message")}):
-                    raise ModelOutputError("unsupported_generated_copy_artifact")
+                copy_issues=unsupported_copy_artifacts(text, {key: parsed.get(key) for key in
+                                                    ("short_english_summary", "ticker_message")})
+                if copy_issues:
+                    # Preserve the rejected prose and exact input privately.
+                    # A generic error code alone cannot establish what failed,
+                    # and is never permission to replay the same model input.
+                    raise ModelOutputError("unsupported_generated_copy_artifact",diagnostics={
+                        "stage":stage,"source_sha256":hashlib.sha256(text.encode()).hexdigest(),
+                        "source_text":text,"rejected_output":parsed,"copy_issues":copy_issues,
+                        "request_sha256":hashlib.sha256(json.dumps(req,ensure_ascii=False,
+                            sort_keys=True,separators=(',',':')).encode()).hexdigest(),
+                        "request":req,"response_id":result.get('id'),
+                        "run_id":os.environ.get('GITHUB_RUN_ID',''),
+                        "commit":os.environ.get('GITHUB_SHA','')})
                 if copy_fact_issues(text, {key: parsed.get(key) for key in ("english_translation", "short_english_summary", "ticker_message")}):
                     raise ModelOutputError("copy_count_contradicts_complete_source_list")
                 return parsed
@@ -4794,6 +4805,10 @@ def main():
                 continue
             item.pop("classification_error",None)
             if not text: item["classification_status"]="no_text"; existing[item["id"]]=item; continue
+            # Keep the exact full reader result while a translation is partial.
+            # Platform-dependent OCR cannot reconstruct a discarded input from
+            # its hash alone. Success still removes this private field below.
+            item['text']=text
             try:
                 publisher_english = literal_publisher_english(item, text)
                 def save_translation_progress():
@@ -4879,7 +4894,9 @@ def main():
                 model_failures.append(diagnostic)
                 # Retain the exact complete API source privately for source review;
                 # a later continuation must not switch to a different HTML seed.
-                if item["country_code"] not in {"MT","CH"}: item.pop("text",None)
+                # The full source, completed chunks and rejected output must
+                # remain available for source review; never refetch/reseed a
+                # failed translation merely because its text was discarded.
                 existing[item["id"]]=item
                 save_government_checkpoint(state,existing.values(),source_cursors,calibration_complete)
                 print(f"::warning::Model processing deferred {item['country_code']} {item['id']}: {item['classification_error']}",flush=True)
