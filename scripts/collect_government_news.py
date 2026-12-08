@@ -4044,7 +4044,9 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
              "state an unambiguous total, omit the total and summarize the actual categories.")
     if classification:
         task += (" A known single_viewpoint requires at least one attributed viewpoint record; "
-                 "multiple_viewpoints requires at least two competing propositions. Do not return "
+                 "multiple_viewpoints requires at least two distinct attributed propositions. "
+                 "Aligned speakers may share one position; several people or policy topics "
+                 "do not automatically establish competing views. Do not return "
                  "a known viewpoint structure with an empty viewpoint list. Non-security content "
                  "may have empty topics and roles while still reporting an attributable position. "
                  "Use unclear only when the complete source cannot establish the viewpoint structure.")
@@ -4060,6 +4062,10 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
              "from a president. A media update after a committee meeting is addressed to "
              "the media, not automatically to that committee. Preserve publication versus "
              "event dates and whether remarks are scheduled or have been delivered.")
+    task += (" In Faroese government context, Løgmaður and Icelandic lögmaður Færeyja "
+             "mean Prime Minister of the Faroe Islands, not lawyer. A bare meeting notice "
+             "does not establish that bilateral or regional issues were discussed when "
+             "the source gives no agenda or account of the talks.")
     task += (" Preserve the unit of a count: nominations, distinct people, terms and board "
              "positions are different. One person nominated for an unfinished term and "
              "reappointment is two nominations for one person. Preserve every material "
@@ -4231,7 +4237,7 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                 if unsupported_copy_artifacts(text, {key: parsed.get(key) for key in
                                                     ("short_english_summary", "ticker_message")}):
                     raise ModelOutputError("unsupported_generated_copy_artifact")
-                if copy_fact_issues(text, {key: parsed.get(key) for key in ("short_english_summary", "ticker_message")}):
+                if copy_fact_issues(text, {key: parsed.get(key) for key in ("english_translation", "short_english_summary", "ticker_message")}):
                     raise ModelOutputError("copy_count_contradicts_complete_source_list")
                 return parsed
             raise ModelOutputError("empty_model_output",splittable=True)
@@ -4493,6 +4499,8 @@ def translate_document(source_text, checkpoint=None, on_progress=None, *, source
             if any(invented_translation_notice(chunk,result.get(field, ""))
                    for field in ("english_translation", "short_english_summary")):
                 raise ModelOutputError("cached_translation_contains_invented_truncation_notice")
+            if copy_fact_issues(chunk,{field:result.get(field) for field in ('english_translation','short_english_summary')}):
+                raise ModelOutputError('cached_translation_source_fact_conflict')
             return result
         try:
             result=ask_openai(chunk,False)
@@ -4509,6 +4517,8 @@ def translate_document(source_text, checkpoint=None, on_progress=None, *, source
         if any(invented_translation_notice(chunk,result.get(field, ""))
                for field in ("english_translation", "short_english_summary")):
             raise ModelOutputError("invented_translation_truncation_notice")
+        if copy_fact_issues(chunk,{field:result.get(field) for field in ('english_translation','short_english_summary')}):
+            raise ModelOutputError('translation_source_fact_conflict')
         checkpoint[key]=result
         if on_progress: on_progress()
         return result

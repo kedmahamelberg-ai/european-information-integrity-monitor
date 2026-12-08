@@ -21,6 +21,7 @@ class FollowupReviewTests(unittest.TestCase):
         self.cases.extend(json.loads((ROOT / 'tests/fixtures/dec4-kosovo-canada-montenegro-viewpoints.json').read_text()))
         self.cases.extend(json.loads((ROOT / 'tests/fixtures/nov17-25-canada-china-italy-viewpoints.json').read_text()))
         self.cases.extend(json.loads((ROOT / 'tests/fixtures/nov11-16-five-country-viewpoints.json').read_text()))
+        self.cases.extend(json.loads((ROOT / 'tests/fixtures/oct9-nov10-canada-china-viewpoints.json').read_text()))
         self.reviews = {row['id']: row for row in json.loads((ROOT / 'data/government_corrections.json').read_text())}
 
     def test_source_repairs_change_only_viewpoints_and_adopt_the_reviewed_native_hash(self):
@@ -35,6 +36,8 @@ class FollowupReviewTests(unittest.TestCase):
             followup = review.get('viewpoint_followup', review)
             expected = copy.deepcopy(item)
             expected.update(viewpoints=followup['viewpoints'], source_text_sha256=followup['source_text_sha256'])
+            if 'source_metadata_followup' in review:
+                expected.update(review['source_metadata_followup']['metadata_after'])
             for _ in range(2):
                 self.assertEqual(apply_confirmed_corrections([item], [review]), ([item['id']], []))
                 self.assertEqual(item, expected)
