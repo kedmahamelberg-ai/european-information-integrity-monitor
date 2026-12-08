@@ -62,6 +62,20 @@ def ai_quote_only_middle_of_list(quote):
     return False
 
 
+def ai_quote_names_funded_project(quote):
+    """Keep a named, costed AI investment eligible despite a technology list.
+
+    A concrete recipient receiving funds to invest in AI is different from a
+    diplomatic wish list or a release-wide sector inventory. The source quote
+    must carry the recipient, amount and investment action together.
+    """
+    value = str(quote or '')
+    return bool(re.search(
+        r'\b[A-Z][A-Za-z0-9 .&-]{2,80}\s+is receiving:\s*\$[\d,]+'
+        r'(?:\s*\([^)]{1,40}\))?\s+to invest in\b', value)
+        and re.search(r'\b(?:artificial intelligence|AI)\b', value, re.I))
+
+
 def fused_copy_artifacts(source,fields):
     """Only observed spacing corruptions; never split words by dictionary guess."""
     original=(source or '').casefold()

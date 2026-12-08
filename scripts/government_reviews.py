@@ -97,6 +97,37 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
         correction = by_id.get(item.get("id"))
         if not correction:
             continue
+        if 'ai_broad_list_followup' in correction:
+            # Keep an earlier source/copy correction active when a later,
+            # independently reviewed AI verdict for the same ID is withdrawn.
+            # Apply both to a staged record so a stale step changes nothing.
+            followup = correction['ai_broad_list_followup']
+            valid = (isinstance(followup,dict)
+                     and followup.get('ai_broad_list_exclusion') is True
+                     and 'ai_broad_list_followup' not in followup
+                     and correction.get('review_origin')=='source_reviewed_agent'
+                     and not item.get('human_reviewed')
+                     and not item.get('source_revision_pending')
+                     and retained_ai_attempt.get('status') not in {'started','failed'}
+                     and not (item.get('classification_diagnostics') or {}).get('policy_denial')
+                     and all(followup.get(key)==correction.get(key) for key in (
+                         'id','review_origin','source_url')))
+            staged=copy.deepcopy(item)
+            if valid:
+                original={k:v for k,v in correction.items()
+                          if k!='ai_broad_list_followup'}
+                accepted,held=apply_confirmed_corrections([staged],[original],public=public)
+                valid=not held and accepted==[item['id']]
+                # Older fixture/checkpoint revisions never had an independent
+                # AI verdict. Keep their original source review effective;
+                # only withdraw the exact later included verdict when present.
+                if valid and staged.get('ai_announcement') is not None:
+                    accepted,held=apply_confirmed_corrections([staged],[followup],public=public)
+                    valid=not held and accepted==[item['id']]
+            if valid:
+                item.clear();item.update(staged);applied.append(item['id'])
+            else:stale.append(item['id'])
+            continue
         if 'source_metadata_followup' in correction:
             followup = correction['source_metadata_followup']
             valid = (correction.get('viewpoints_only') is True
@@ -557,26 +588,31 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             continue
         if correction.get('ai_broad_list_exclusion') is True:
             # An independently read original can reject an already published
-            # list-only AI verdict without accepting the held security review.
+            # list-only AI verdict without changing the security classification.
             # The exact old verdict, archive identity and source body are pinned;
             # model failures, source revisions and signed reviews stay untouched.
             allowed = {'id','review_origin','reviewed_at','source_url',
                        'reviewed_source_sha256','reviewed_source_text',
                        'source_evidence_fingerprint','source_identity_fingerprint',
                        'review_note','ai_broad_list_exclusion',
+                       'reviewed_classification_status',
                        'ai_announcement_before','ai_announcement_after'}
             source = correction.get('reviewed_source_text')
             before = correction.get('ai_announcement_before')
             after = correction.get('ai_announcement_after')
+            reviewed_status = correction.get('reviewed_classification_status','needs_review')
             valid = (not set(correction)-allowed
                      and correction.get('review_origin')=='source_reviewed_agent'
                      and correction.get('source_url')==item.get('url')
                      and correction.get('source_identity_fingerprint')==source_identity_fingerprint(item)
                      and evidence_fingerprint==source_evidence_fingerprint(item)
-                     and item.get('classification_status')=='needs_review'
-                     and item.get('classification_error') in {
+                     and reviewed_status in {'needs_review','provisional'}
+                     and item.get('classification_status')==reviewed_status
+                     and (item.get('classification_error') in {
                          'topic_review_invalid_rationale_or_ticker',
                          'invalid_focused_ai_evidence_or_copy'}
+                          if reviewed_status=='needs_review'
+                          else not item.get('classification_error'))
                      and not item.get('source_revision_pending')
                      and retained_ai_attempt.get('status') not in {'started','failed'}
                      and not (item.get('classification_diagnostics') or {}).get('policy_denial')
