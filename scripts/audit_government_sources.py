@@ -41,6 +41,7 @@ PUBLISHED_FIELDS = {"ai_announcement", "title", "published_at", "published_date"
 NO_FINDING = re.compile(
     r"\b(?:match(?:es|ing)? the (?:official )?(?:article|source)|"
     r"no (?:title|date|topic|role|label|source) mismatch|"
+    r"no factual mismatch(?=[.!]?\s*$)|"
     r"not a finding|cannot be verified or contradicted|"
     r"no concrete topic-label mismatch|"
     r"(?:topic|label|role) is supported by|"

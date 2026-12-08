@@ -278,6 +278,53 @@ class SourceAuditTests(unittest.TestCase):
                  "explanation": "The saved AI label is unsupported; this is not a substantive AI action."}
         self.assertTrue(supported_issue(self.item, issue))
 
+    def test_explicit_terminal_no_factual_mismatch_is_not_a_finding(self):
+        case=json.loads((Path(__file__).parent/'fixtures/dec2-canada-explicit-audit-nonfinding.json').read_text())
+        self.assertFalse(supported_issue(case['item'],case['finding']['issues'][0]))
+        self.assertEqual(audit_fingerprint(case['item']),case['expected_audit_fingerprint'])
+        self.assertEqual(audit.AUDIT_RULESET_VERSION,4)
+
+    def test_qualified_or_quoted_factual_mismatch_text_keeps_real_claims(self):
+        issue={'field':'english_summary','kind':'source_extraction','evidence':'The source describes a proposed measure.'}
+        for explanation in [
+            'There is no factual mismatch in the title, but the summary changes the proposal to a completed action.',
+            'The document says "no factual mismatch", but the summary gives a different date.',
+            'The summary has a factual mismatch: the proposal is not yet implemented.']:
+            self.assertTrue(supported_issue(self.item,{**issue,'explanation':explanation}))
+
+    def test_existing_cache_prunes_only_the_terminal_nonfinding_without_model_replay(self):
+        case=json.loads((Path(__file__).parent/'fixtures/dec2-canada-explicit-audit-nonfinding.json').read_text())
+        item=case['item'];ident=item['id'];fingerprint=audit_fingerprint(item)
+        state={'version':1,'checked':{ident:{'fingerprint':fingerprint,'issue_count':1}},
+               'attempted':{ident:{'fingerprint':fingerprint,'outcome':'completed'}},
+               'findings':{ident:copy.deepcopy(case['finding'])},
+               'backfill_cohorts':{'pinned':{'ids':[ident],'policy_sha256':'preserve-policy'}},
+               'seen_ids':[ident]}
+        before=copy.deepcopy(state)
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'audit.json';report=Path(directory)/'report.json'
+            path.write_text(json.dumps(state))
+            with patch.object(audit,'STATE',path),patch.object(audit,'REPORT',report), \
+                 patch.object(audit,'fetch_snapshot',return_value={'as_of':'2026-12-08','items':[item]}), \
+                 patch.object(audit,'audit_one') as model,patch.object(audit,'article_text') as source, \
+                 patch.object(sys,'argv',['audit','--limit','1']):
+                audit.main()
+            saved=json.loads(path.read_text());output=json.loads(report.read_text())
+            self.assertNotIn(ident,saved['findings'])
+            for key in ['checked','attempted','backfill_cohorts']:
+                self.assertEqual(saved[key],before[key])
+            self.assertEqual(output['newly_attempted_ids'],[])
+            model.assert_not_called();source.assert_not_called()
+        # A mixed result retains its concrete fault; held input states are never pruned.
+        real={'field':'ticker_message','kind':'editorial','evidence':'The measure is proposed.',
+              'explanation':'The ticker incorrectly claims the measure is already implemented.'}
+        mixed={ident:{'status':'candidate_requires_source_review',
+                      'issues':case['finding']['issues']+[real]}}
+        reconcile_findings(mixed,[item]);self.assertEqual(mixed[ident]['issues'],[real])
+        for status in ['evaluation_incomplete','source_unverified']:
+            held={ident:{'status':status,'issues':copy.deepcopy(case['finding']['issues'])}}
+            expected=copy.deepcopy(held);reconcile_findings(held,[item]);self.assertEqual(held,expected)
+
     def test_plan_identifies_malta_without_running_model_or_saving_state(self):
         with tempfile.TemporaryDirectory() as directory:
             state = Path(directory) / "state.json"
