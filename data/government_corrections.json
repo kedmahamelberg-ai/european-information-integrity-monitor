@@ -12513,5 +12513,549 @@
     ],
     "reviewed_quote_sha256": "5b313014e5d6dfc650d8597fd52904b215331840d20ffc778392f5d8a191bfe4",
     "review_note": "The complete exact official source and matching native archive entry were read. Restore one attributed position through existing source-bound paths. Kosovo’s two participants expressly commit to deeper relations, without inferring a security topic from a list of possible cooperation sectors. Joly expressly supports youth engagement with astronauts/STEM; the programming’s broad list including AI is incidental and does not create substantive AI eligibility. The Montenegro personnel notice and three Canadian media advisories remain neutral institutional reporting, not personal endorsement or completed event/policy outcomes. Publication and future event dates remain distinct. Preserve all prior copy/labels, roles, AI decisions, source identity, translation status, failed/completed inputs and signed reviews. This provisional agent metadata review is not human approval or full historical/translation/annex/topic certification."
+  },
+  {
+    "id": "6fd83eb047af3c382dcb",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T06:17:30.385264+00:00",
+    "source_url": "https://www.canada.ca/en/natural-resources-canada/news/2026/11/minister-hodgson-to-make-significant-forest-sector-announcement.html",
+    "reviewed_source_sha256": "6d350e71b7a58f41fbf757cd34a94f4da125eddbde9be81dcea296d417ac0df7",
+    "source_text_sha256": "6d350e71b7a58f41fbf757cd34a94f4da125eddbde9be81dcea296d417ac0df7",
+    "source_evidence_fingerprint": "3f17d59018189d0a7bca89ea3ce39efb92ae2f06a9a6b6d02211192eda03d01e",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/natural-resources-canada/news/2026/11/minister-hodgson-to-make-significant-forest-sector-announcement.html",
+      "title": "Minister Hodgson to make significant forest sector announcement",
+      "published_at": "2026-11-25T05:00:00+00:00",
+      "source_text_chars": 1779,
+      "translated_text_chars": 1733
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Natural Resources Canada (official media advisory)",
+        "summary": "The department announces a planned forest-sector announcement by Minister Tim Hodgson, followed by media availability.",
+        "target": "Hodgson’s planned forest-sector announcement",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "will make a significant announcement regarding the future of Canada’s forest sector. Media availability will follow."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "d86d67a5b44624825f8ab957955e3863fec2b66eb0f14ddabbd7607d6fb15053",
+    "review_note": "The complete exact official source and matching native archive entry were read. Restore one attributed position through the existing source-bound path. Two Canadian media advisories and three Chinese meeting notices are neutral institutional reporting; they do not establish personal endorsements, policy agreements, completed future events or substantive AI/security claims. The full linked Italian cabinet communiqué supports the cabinet’s constitutional objection to Sardinia’s law, without inferring other topics from agencies or routine agenda lists. Preserve all prior copy/labels, roles, AI decisions, source identity, translation status, failed/completed inputs and signed reviews. This provisional agent metadata review is not human approval or full historical/translation/annex/topic certification."
+  },
+  {
+    "id": "59138e891f96d43153b2",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T06:17:30.385666+00:00",
+    "source_url": "https://www.canada.ca/en/department-finance/news/2026/11/minister-champagne-to-hold-media-callback-following-his-visit-to-the-gulf-region.html",
+    "reviewed_source_sha256": "afe87df109b03e0b8040bf4d0d59ab0a8d716d56324b99607fd795620448bbf3",
+    "source_text_sha256": "afe87df109b03e0b8040bf4d0d59ab0a8d716d56324b99607fd795620448bbf3",
+    "source_evidence_fingerprint": "b832db22175183e9f6f51e81c066baeb91e3794ad9fc1c935f4937fe66572d0d",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/department-finance/news/2026/11/minister-champagne-to-hold-media-callback-following-his-visit-to-the-gulf-region.html",
+      "title": "Minister Champagne to hold media callback following his visit to the Gulf region",
+      "published_at": "2026-11-25T05:00:00+00:00",
+      "source_text_chars": 639,
+      "translated_text_chars": 641
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Department of Finance Canada (official media advisory)",
+        "summary": "The department announces a planned media callback about Champagne’s Gulf visit and efforts to advance trade diversification and investment partnerships.",
+        "target": "Champagne’s planned media callback following his Gulf visit",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "The Minister will highlight his visit to the Gulf region to advance trade diversification and investment partnerships"
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "330daa6107d30a19ed7800eec348a93dca2071d81871f5be9d3f46b7b20226b3",
+    "review_note": "The complete exact official source and matching native archive entry were read. Restore one attributed position through the existing source-bound path. Two Canadian media advisories and three Chinese meeting notices are neutral institutional reporting; they do not establish personal endorsements, policy agreements, completed future events or substantive AI/security claims. The full linked Italian cabinet communiqué supports the cabinet’s constitutional objection to Sardinia’s law, without inferring other topics from agencies or routine agenda lists. Preserve all prior copy/labels, roles, AI decisions, source identity, translation status, failed/completed inputs and signed reviews. This provisional agent metadata review is not human approval or full historical/translation/annex/topic certification."
+  },
+  {
+    "id": "4e10e1ac5e3ffa0bb73c",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T06:17:30.385727+00:00",
+    "source_url": "https://www.governo.it/it/articolo/consiglio-dei-ministri-n-198/33144",
+    "reviewed_source_sha256": "dd0bfe372d10a1eba10e0b9db1d4848ff0c0ff68aa596661d89f7e395259f2c9",
+    "source_text_sha256": "dd0bfe372d10a1eba10e0b9db1d4848ff0c0ff68aa596661d89f7e395259f2c9",
+    "source_evidence_fingerprint": "920ab8e4d625d3d6c773b255fbd8ba31717e6d92336be1718b7471063b591eef",
+    "reviewed_identity": {
+      "url": "https://www.governo.it/it/articolo/consiglio-dei-ministri-n-198/33144",
+      "title": "Consiglio dei Ministri n. 198",
+      "published_at": "2026-11-18T18:34:50+00:00",
+      "source_text_chars": 13181,
+      "translated_text_chars": 12351
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Council of Ministers of Italy",
+        "summary": "The cabinet challenges Sardinia’s regional law, arguing that provisions exceed regional powers and conflict with constitutional requirements on public finances, equality and impartial administration.",
+        "target": "Sardinia’s regional law no. 22 of 21 September 2026",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "talune disposizioni, eccedendo dalle competenze statutarie e ponendosi in contrasto con la normativa statale in materia di coordinamento della finanza pubblica"
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "183fe7e382742d399b93502ac097dd1bda47c35d97b8c6832d5207d4cda4d7d5",
+    "review_note": "The complete exact official source and matching native archive entry were read. Restore one attributed position through the existing source-bound path. Two Canadian media advisories and three Chinese meeting notices are neutral institutional reporting; they do not establish personal endorsements, policy agreements, completed future events or substantive AI/security claims. The full linked Italian cabinet communiqué supports the cabinet’s constitutional objection to Sardinia’s law, without inferring other topics from agencies or routine agenda lists. Preserve all prior copy/labels, roles, AI decisions, source identity, translation status, failed/completed inputs and signed reviews. This provisional agent metadata review is not human approval or full historical/translation/annex/topic certification."
+  },
+  {
+    "id": "070603fae2fa2138408d",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T06:17:30.385782+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/18/content_WS6afd189ac6d00ca5f9a0e61a.html",
+    "reviewed_source_sha256": "547bae761fca36ea2061bc17cacfac5bff9deaa0c5857035ed10bf9c818340c1",
+    "source_text_sha256": "547bae761fca36ea2061bc17cacfac5bff9deaa0c5857035ed10bf9c818340c1",
+    "source_evidence_fingerprint": "7c0f3e39317546bcc783be204a3bce33271a3dfb7e051316f69ee57dc8c6ae27",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/18/content_WS6afd189ac6d00ca5f9a0e61a.html",
+      "title": "Xi meets ROK president in Shenzhen",
+      "published_at": "2026-11-17T16:00:00+00:00",
+      "source_text_chars": 293,
+      "translated_text_chars": 310
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "China’s government English news portal (official meeting report)",
+        "summary": "The official report states that Xi Jinping met South Korean President Lee Jae Myung in Shenzhen while Lee was attending the APEC leaders’ meeting.",
+        "target": "The reported Xi–Lee meeting in Shenzhen",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "Xi Jinping on Wednesday met with President of the Republic of Korea (ROK) Lee Jae Myung in Shenzhen"
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "6c3af70d7db94528b7a887b780a7aab4b89925ee2bddc2dad0b43fd474cad280",
+    "review_note": "The complete exact official source and matching native archive entry were read. Restore one attributed position through the existing source-bound path. Two Canadian media advisories and three Chinese meeting notices are neutral institutional reporting; they do not establish personal endorsements, policy agreements, completed future events or substantive AI/security claims. The full linked Italian cabinet communiqué supports the cabinet’s constitutional objection to Sardinia’s law, without inferring other topics from agencies or routine agenda lists. Preserve all prior copy/labels, roles, AI decisions, source identity, translation status, failed/completed inputs and signed reviews. This provisional agent metadata review is not human approval or full historical/translation/annex/topic certification."
+  },
+  {
+    "id": "5227ad95e458682dd4f0",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T06:17:30.385832+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/17/content_WS6afc15f2c6d00ca5f9a0e5a9.html",
+    "reviewed_source_sha256": "fdf9a45cb14005e77950e55022aaf18e5d0406cfcc5dac246293d47c9650000e",
+    "source_text_sha256": "fdf9a45cb14005e77950e55022aaf18e5d0406cfcc5dac246293d47c9650000e",
+    "source_evidence_fingerprint": "d58a15eca97df79ee21e1ef362bb1214268a126c75c7a0e26978eaa1467ed394",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/17/content_WS6afc15f2c6d00ca5f9a0e5a9.html",
+      "title": "Xi meets Peruvian president in Shenzhen",
+      "published_at": "2026-11-16T16:00:00+00:00",
+      "source_text_chars": 274,
+      "translated_text_chars": 263
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "China’s government English news portal (official meeting report)",
+        "summary": "The official report states that Xi Jinping met Peruvian President Keiko Fujimori in Shenzhen ahead of the APEC leaders’ meeting.",
+        "target": "The reported Xi–Fujimori meeting in Shenzhen",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "Xi Jinping on Tuesday met with Peruvian President Keiko Fujimori in Shenzhen."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "8f7faad653a536086bac90b80a0f04b98626995c8db831a6617a937c4090f4c2",
+    "review_note": "The complete exact official source and matching native archive entry were read. Restore one attributed position through the existing source-bound path. Two Canadian media advisories and three Chinese meeting notices are neutral institutional reporting; they do not establish personal endorsements, policy agreements, completed future events or substantive AI/security claims. The full linked Italian cabinet communiqué supports the cabinet’s constitutional objection to Sardinia’s law, without inferring other topics from agencies or routine agenda lists. Preserve all prior copy/labels, roles, AI decisions, source identity, translation status, failed/completed inputs and signed reviews. This provisional agent metadata review is not human approval or full historical/translation/annex/topic certification."
+  },
+  {
+    "id": "04db00a2a0debbb2a284",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T06:17:30.385882+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/17/content_WS6afbca7fc6d00ca5f9a0e572.html",
+    "reviewed_source_sha256": "4f03528ef1e0f63ae915dd192eec880d579411b8e6d0d435db5a9ae34afe5a79",
+    "source_text_sha256": "4f03528ef1e0f63ae915dd192eec880d579411b8e6d0d435db5a9ae34afe5a79",
+    "source_evidence_fingerprint": "850cf9fbf2e0b68a0dcae3fd38c0d09081c854e98e431bc0499b81f643939b28",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/17/content_WS6afbca7fc6d00ca5f9a0e572.html",
+      "title": "Xi meets Canadian PM in Shenzhen",
+      "published_at": "2026-11-16T16:00:00+00:00",
+      "source_text_chars": 276,
+      "translated_text_chars": 265
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "China’s government English news portal (official meeting report)",
+        "summary": "The official report states that Xi Jinping met Canadian Prime Minister Mark Carney in Shenzhen ahead of the APEC leaders’ meeting.",
+        "target": "The reported Xi–Carney meeting in Shenzhen",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "Xi Jinping on Tuesday met with Canadian Prime Minister Mark Carney in Shenzhen."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "18f290cc12fd92eee75b1843cf7274af8aa512add17efe584960caddbd4269f7",
+    "review_note": "The complete exact official source and matching native archive entry were read. Restore one attributed position through the existing source-bound path. Two Canadian media advisories and three Chinese meeting notices are neutral institutional reporting; they do not establish personal endorsements, policy agreements, completed future events or substantive AI/security claims. The full linked Italian cabinet communiqué supports the cabinet’s constitutional objection to Sardinia’s law, without inferring other topics from agencies or routine agenda lists. Preserve all prior copy/labels, roles, AI decisions, source identity, translation status, failed/completed inputs and signed reviews. This provisional agent metadata review is not human approval or full historical/translation/annex/topic certification."
+  },
+  {
+    "id": "0edf8d79beaf83cf5fef",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T06:19:30.561197+00:00",
+    "source_url": "https://portugal.gov.pt/pt/gc25/comunicacao/comunicados/agenda-do-primeiro-ministro-para-16-de-novembro-de-2026",
+    "reviewed_source_sha256": "c899b5ed79b95f10b30acb36d996d12e574262ffefab23dec45d025ba7b336a6",
+    "source_text_sha256": "c899b5ed79b95f10b30acb36d996d12e574262ffefab23dec45d025ba7b336a6",
+    "source_evidence_fingerprint": "b2bb57e05e9ae66e8a7988f02de39a41717816758be11df72748acf7f75b920a",
+    "reviewed_identity": {
+      "url": "https://portugal.gov.pt/pt/gc25/comunicacao/comunicados/agenda-do-primeiro-ministro-para-16-de-novembro-de-2026",
+      "title": "Agenda do Primeiro-Ministro para 16 de novembro de 2026",
+      "published_at": "2026-11-14T12:56:00+00:00",
+      "source_text_chars": 589,
+      "translated_text_chars": 561
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Prime Minister’s Office of Portugal (official agenda)",
+        "summary": "The office schedules a groundbreaking ceremony in Vila Nova de Gaia and an interministerial maritime affairs meeting in Nazaré for 16 November.",
+        "target": "The prime minister’s scheduled events on 16 November",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "Reunião da Comissão Interministerial para os Assuntos do Mar (CIAM)"
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "286d51ef2a3ed436e0c51ddcdca494921b0ab35abcf81f9ffbf438a39b929658",
+    "review_note": "The complete exact official source and matching native archive entry were read. Restore one neutral institutional statement through the existing source-bound path: these are event, travel, meeting or media notices, not endorsements, substantive policy outcomes or completed future events. An energy-security conference name and an AI ministerial title do not establish security or substantive AI claims. Keep publication dates distinct from scheduled event dates. Preserve all prior copy/labels, roles, AI decisions, source identity, translation status, failed/completed inputs and signed reviews. This provisional agent metadata review is not human approval or full historical/translation/annex/topic certification."
+  },
+  {
+    "id": "ea7ec570d33a28abcf2c",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T06:19:30.561472+00:00",
+    "source_url": "https://www.primeminister.am/en/press-release/item/2026/11/14/Anons/",
+    "reviewed_source_sha256": "291af2c9f54d31066a7d4dfa2272eac7f2f29caa40cb6d9d5c735c08b9dae3b0",
+    "source_text_sha256": "291af2c9f54d31066a7d4dfa2272eac7f2f29caa40cb6d9d5c735c08b9dae3b0",
+    "source_evidence_fingerprint": "54a7aefc4c87de8755a856b6b3cefd5cd7f8e60952e012f4d1a59905c7155ee6",
+    "reviewed_identity": {
+      "url": "https://www.primeminister.am/en/press-release/item/2026/11/14/Anons/",
+      "title": "The Prime Minister departs for Cambodia on a working visit",
+      "published_at": "2026-11-13T20:00:00+00:00",
+      "source_text_chars": 352,
+      "translated_text_chars": 348
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Prime Minister’s Office of Armenia (official visit notice)",
+        "summary": "The office reports Pashinyan’s working visit to Cambodia, with planned participation in the Francophonie Summit and bilateral meetings.",
+        "target": "Pashinyan’s reported Cambodia visit and planned meetings",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "Bilateral meetings between Prime Minister Pashinyan and his foreign counterparts are also scheduled as part of the visit."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "ce79b6bfb9e55286fedfba8c5a8edef4fea4218626a5094fd5f7a7ff2649cc67",
+    "review_note": "The complete exact official source and matching native archive entry were read. Restore one neutral institutional statement through the existing source-bound path: these are event, travel, meeting or media notices, not endorsements, substantive policy outcomes or completed future events. An energy-security conference name and an AI ministerial title do not establish security or substantive AI claims. Keep publication dates distinct from scheduled event dates. Preserve all prior copy/labels, roles, AI decisions, source identity, translation status, failed/completed inputs and signed reviews. This provisional agent metadata review is not human approval or full historical/translation/annex/topic certification."
+  },
+  {
+    "id": "574b003af7545937068d",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T06:19:30.561527+00:00",
+    "source_url": "https://www.primeminister.am/en/press-release/item/2026/11/14/Nikol-Pashinyan-visit-to-Cambodia/",
+    "reviewed_source_sha256": "2d83071b0acfb09c04c0f703f179a1abc541fef99acf8c21bcbed0faf3a0b7f2",
+    "source_text_sha256": "2d83071b0acfb09c04c0f703f179a1abc541fef99acf8c21bcbed0faf3a0b7f2",
+    "source_evidence_fingerprint": "cc63c898bc7806e0b86a03e00d21812850e8f8cd60c3747f950576d586d95ba8",
+    "reviewed_identity": {
+      "url": "https://www.primeminister.am/en/press-release/item/2026/11/14/Nikol-Pashinyan-visit-to-Cambodia/",
+      "title": "The Prime Minister arrives in Cambodia",
+      "published_at": "2026-11-13T20:00:00+00:00",
+      "source_text_chars": 407,
+      "translated_text_chars": 400
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Prime Minister’s Office of Armenia (official arrival notice)",
+        "summary": "The office reports Pashinyan’s arrival in Cambodia and planned participation in the Francophonie Summit in Phnom Penh.",
+        "target": "Pashinyan’s arrival and planned summit participation",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "Prime Minister Nikol Pashinyan has arrived in the Kingdom of Cambodia on a working visit."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "19e021fde441e02dcd540a2c2f099af0ef0f6f83564f586610714476681c1b5d",
+    "review_note": "The complete exact official source and matching native archive entry were read. Restore one neutral institutional statement through the existing source-bound path: these are event, travel, meeting or media notices, not endorsements, substantive policy outcomes or completed future events. An energy-security conference name and an AI ministerial title do not establish security or substantive AI claims. Keep publication dates distinct from scheduled event dates. Preserve all prior copy/labels, roles, AI decisions, source identity, translation status, failed/completed inputs and signed reviews. This provisional agent metadata review is not human approval or full historical/translation/annex/topic certification."
+  },
+  {
+    "id": "0f6b220c892a329d62f0",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T06:19:30.561579+00:00",
+    "source_url": "https://www.governo.it/it/articolo/consiglio-europeo-informale-di-dublino/33111",
+    "reviewed_source_sha256": "d74779d254b52d3e90371167c5c7d616e9d718ff29f36a19af1f67d2727e2ec1",
+    "source_text_sha256": "d74779d254b52d3e90371167c5c7d616e9d718ff29f36a19af1f67d2727e2ec1",
+    "source_evidence_fingerprint": "ebb42c600d2941e40397ae26dc54c6d495df5e40b333fa01ee00b4204beffff8",
+    "reviewed_identity": {
+      "url": "https://www.governo.it/it/articolo/consiglio-europeo-informale-di-dublino/33111",
+      "title": "Consiglio europeo informale di Dublino",
+      "published_at": "2026-11-13T09:37:57+00:00",
+      "source_text_chars": 152,
+      "translated_text_chars": 169
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Presidency of the Council of Ministers of Italy (official meeting notice)",
+        "summary": "The office reports Meloni’s participation in the informal European Council meeting in Dublin.",
+        "target": "Meloni’s reported participation in the Dublin meeting",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "ha partecipato oggi a Dublino alla riunione informale dei Capi di Stato e di Governo del Consiglio europeo."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "94e43a05bc5778b1efc0e6c881ea03d2714fceeb0b366d84ca433ba0b58d178c",
+    "review_note": "The complete exact official source and matching native archive entry were read. Restore one neutral institutional statement through the existing source-bound path: these are event, travel, meeting or media notices, not endorsements, substantive policy outcomes or completed future events. An energy-security conference name and an AI ministerial title do not establish security or substantive AI claims. Keep publication dates distinct from scheduled event dates. Preserve all prior copy/labels, roles, AI decisions, source identity, translation status, failed/completed inputs and signed reviews. This provisional agent metadata review is not human approval or full historical/translation/annex/topic certification."
+  },
+  {
+    "id": "7c8358e4ecc0a8d0d4b4",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T06:19:30.561632+00:00",
+    "source_url": "https://www.canada.ca/en/health-canada/news/2026/11/parliamentary-secretary-maggie-chi-to-highlight-federal-budget-investments-in-community-recreational-facilities-and-ice-rinks.html",
+    "reviewed_source_sha256": "32a786c50c6903b861f635b834538ce8d083265b141b037f547b99561acf0841",
+    "source_text_sha256": "32a786c50c6903b861f635b834538ce8d083265b141b037f547b99561acf0841",
+    "source_evidence_fingerprint": "a315c9e20db6bd57a6eabcfd24b19c7d8f773fc32dddda9c7f36ae11f6fcb44c",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/health-canada/news/2026/11/parliamentary-secretary-maggie-chi-to-highlight-federal-budget-investments-in-community-recreational-facilities-and-ice-rinks.html",
+      "title": "Parliamentary Secretary Maggie Chi to highlight federal budget investments in community recreational facilities and ice rinks",
+      "published_at": "2026-11-13T05:00:00+00:00",
+      "source_text_chars": 654,
+      "translated_text_chars": 666
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Health Canada (official media advisory)",
+        "summary": "The department announces a planned event with Maggie Chi and Helena Jaczek to highlight federal budget investments, followed by media availability.",
+        "target": "The planned budget-investment event in Whitchurch-Stouffville",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "A media availability will follow the event."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "35f622e18b89324914e10733adeac40cadc39fd46cf24562aec15ba09df634a2",
+    "review_note": "The complete exact official source and matching native archive entry were read. Restore one neutral institutional statement through the existing source-bound path: these are event, travel, meeting or media notices, not endorsements, substantive policy outcomes or completed future events. An energy-security conference name and an AI ministerial title do not establish security or substantive AI claims. Keep publication dates distinct from scheduled event dates. Preserve all prior copy/labels, roles, AI decisions, source identity, translation status, failed/completed inputs and signed reviews. This provisional agent metadata review is not human approval or full historical/translation/annex/topic certification."
+  },
+  {
+    "id": "6fa761cad0446b49158c",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T06:19:30.561686+00:00",
+    "source_url": "https://www.canada.ca/en/natural-resources-canada/news/2026/11/parliamentary-secretary-hogan-to-speak-at-energy-security-forum-conference.html",
+    "reviewed_source_sha256": "308eccdf4661a445883791f8b15dcdbdcf393611ba2bb3b8c87f192379c8d609",
+    "source_text_sha256": "308eccdf4661a445883791f8b15dcdbdcf393611ba2bb3b8c87f192379c8d609",
+    "source_evidence_fingerprint": "2657d7cce5f77257b52b0c790f94e759fabf7e91a0cfd3651115b5b45027f37a",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/natural-resources-canada/news/2026/11/parliamentary-secretary-hogan-to-speak-at-energy-security-forum-conference.html",
+      "title": "Parliamentary Secretary Hogan to speak at energy security forum conference",
+      "published_at": "2026-11-13T05:00:00+00:00",
+      "source_text_chars": 555,
+      "translated_text_chars": 567
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Natural Resources Canada (official media advisory)",
+        "summary": "The department announces Hogan’s planned keynote remarks at the Canadian Global Affairs Institute’s Energy Security Forum Conference.",
+        "target": "Hogan’s scheduled conference remarks",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "will deliver keynote remarks at the 2026 Energy Security Forum Conference, hosted by the Canadian Global Affairs Institute."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "a7bc731ea920c3b73ecf5959f2b565a6ebe2f4b60c570cdedd6e83b10429e238",
+    "review_note": "The complete exact official source and matching native archive entry were read. Restore one neutral institutional statement through the existing source-bound path: these are event, travel, meeting or media notices, not endorsements, substantive policy outcomes or completed future events. An energy-security conference name and an AI ministerial title do not establish security or substantive AI claims. Keep publication dates distinct from scheduled event dates. Preserve all prior copy/labels, roles, AI decisions, source identity, translation status, failed/completed inputs and signed reviews. This provisional agent metadata review is not human approval or full historical/translation/annex/topic certification."
+  },
+  {
+    "id": "c6e9d639c43b87c5f1f4",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T06:19:30.561739+00:00",
+    "source_url": "https://www.canada.ca/fr/affaires-mondiales/nouvelles/2026/11/le-secretaire-detat-sarai-soulignera-la-megadeduction-a-la-productivite-et-des-mesures-du-budget-de-2026.html",
+    "reviewed_source_sha256": "7918cdbae13546b1b95cff0b17366c6656c118f7ec925a61dfd305c489491aa9",
+    "source_text_sha256": "7918cdbae13546b1b95cff0b17366c6656c118f7ec925a61dfd305c489491aa9",
+    "source_evidence_fingerprint": "585f5e1aaf7df8cf57893701f7db602be29c3d30d925bf41a55dd23bd168fb4e",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/fr/affaires-mondiales/nouvelles/2026/11/le-secretaire-detat-sarai-soulignera-la-megadeduction-a-la-productivite-et-des-mesures-du-budget-de-2026.html",
+      "title": "Le secrétaire d’État Sarai soulignera la Mégadéduction à la productivité et des mesures du Budget de 2026",
+      "published_at": "2026-11-12T05:00:00+00:00",
+      "source_text_chars": 1010,
+      "translated_text_chars": 837
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Global Affairs Canada (official media advisory)",
+        "summary": "The department announces Sarai’s planned Surrey press conference about the Productivity Super-Deduction and other Budget 2026 measures.",
+        "target": "Sarai’s planned Budget 2026 press conference in Surrey",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "pour souligner la Mégadéduction à la productivité du gouvernement du Canada et d’autres mesures du Budget de 2026"
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "344649c246412473a41e636f686c7fc1a59d729fefe3969ae52b82bf2a484792",
+    "review_note": "The complete exact official source and matching native archive entry were read. Restore one neutral institutional statement through the existing source-bound path: these are event, travel, meeting or media notices, not endorsements, substantive policy outcomes or completed future events. An energy-security conference name and an AI ministerial title do not establish security or substantive AI claims. Keep publication dates distinct from scheduled event dates. Preserve all prior copy/labels, roles, AI decisions, source identity, translation status, failed/completed inputs and signed reviews. This provisional agent metadata review is not human approval or full historical/translation/annex/topic certification."
+  },
+  {
+    "id": "2afab1dd603291735f85",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T06:19:30.561804+00:00",
+    "source_url": "https://www.canada.ca/fr/developpement-economique-sud-ontario/nouvelles/2026/11/le-ministre-solomon-soulignera-le-soutien-accorde-par-le-gouvernement-du-canada-dans-le-cadre-du-budget-de-2026-aux-industries-de-lontario.html",
+    "reviewed_source_sha256": "18223c4618abe29a26918de489e5683f9c77316565fc375d788f7fa3f47fb6c9",
+    "source_text_sha256": "18223c4618abe29a26918de489e5683f9c77316565fc375d788f7fa3f47fb6c9",
+    "source_evidence_fingerprint": "382e1c699abbf66df5b320abda2c1e81a159970000b0ac24550d5febed05ad9f",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/fr/developpement-economique-sud-ontario/nouvelles/2026/11/le-ministre-solomon-soulignera-le-soutien-accorde-par-le-gouvernement-du-canada-dans-le-cadre-du-budget-de-2026-aux-industries-de-lontario.html",
+      "title": "Le ministre Solomon soulignera le soutien accordé par le gouvernement du Canada dans le cadre du Budget de 2026 aux industries de l’Ontario",
+      "published_at": "2026-11-12T05:00:00+00:00",
+      "source_text_chars": 1238,
+      "translated_text_chars": 1022
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Federal Economic Development Agency for Southern Ontario (official media advisory)",
+        "summary": "The agency announces Solomon’s planned London business visit to highlight Budget 2026 investments supporting Ontario industries, followed by a press briefing.",
+        "target": "Solomon’s planned London business visit and budget announcement",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "Un point de presse suivra l’annonce en personne."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "1ca410abf69c5ab0606e1671d1a205d1b1cc74571c580b2fda1b1c05a67f8907",
+    "review_note": "The complete exact official source and matching native archive entry were read. Restore one neutral institutional statement through the existing source-bound path: these are event, travel, meeting or media notices, not endorsements, substantive policy outcomes or completed future events. An energy-security conference name and an AI ministerial title do not establish security or substantive AI claims. Keep publication dates distinct from scheduled event dates. Preserve all prior copy/labels, roles, AI decisions, source identity, translation status, failed/completed inputs and signed reviews. This provisional agent metadata review is not human approval or full historical/translation/annex/topic certification."
+  },
+  {
+    "id": "20ed7a2649cb5c71496f",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T06:19:30.561849+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/12/content_WS6af526b8c6d00ca5f9a0e3a9.html",
+    "reviewed_source_sha256": "8bf04918977d3e12435ca8626110f24893cd22c68cfc4c01bbb5231eb9272bf7",
+    "source_text_sha256": "8bf04918977d3e12435ca8626110f24893cd22c68cfc4c01bbb5231eb9272bf7",
+    "source_evidence_fingerprint": "fa1e9f66e36c94280b919393356cad48ebf3a2f6fb9ebc857df75bc478bf9563",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/12/content_WS6af526b8c6d00ca5f9a0e3a9.html",
+      "title": "China holds gathering to mark 160th anniversary of Sun Yat-sen's birth",
+      "published_at": "2026-11-11T16:00:00+00:00",
+      "source_text_chars": 1736,
+      "translated_text_chars": 1683
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "China’s government English news portal (official event report)",
+        "summary": "The official report states that China held a Beijing gathering marking the 160th anniversary of Sun Yat-sen’s birth, addressed by Xi Jinping.",
+        "target": "The reported Sun Yat-sen commemorative gathering in Beijing",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "China on Thursday held a gathering in Beijing to commemorate the 160th anniversary of Sun Yat-sen's birth."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "c56e6de538041437dd1795228cd17d116f8cecc31425491134b70df0360e7033",
+    "review_note": "The complete exact official source and matching native archive entry were read. Restore one neutral institutional statement through the existing source-bound path: these are event, travel, meeting or media notices, not endorsements, substantive policy outcomes or completed future events. An energy-security conference name and an AI ministerial title do not establish security or substantive AI claims. Keep publication dates distinct from scheduled event dates. Preserve all prior copy/labels, roles, AI decisions, source identity, translation status, failed/completed inputs and signed reviews. This provisional agent metadata review is not human approval or full historical/translation/annex/topic certification."
+  },
+  {
+    "id": "bc8144ef17702f7155b5",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T06:19:30.561887+00:00",
+    "source_url": "https://www.canada.ca/fr/relations-couronne-autochtones-affaires-nord/nouvelles/2026/11/la-ministre-alty-annoncera-les-investissements-du-budget-de-2026-en-matiere-de-culture.html",
+    "reviewed_source_sha256": "2955d7f402d9232288a766cd84d61d1946475723b8ea4e0be0cfc9c1e36dd740",
+    "source_text_sha256": "2955d7f402d9232288a766cd84d61d1946475723b8ea4e0be0cfc9c1e36dd740",
+    "source_evidence_fingerprint": "a6cfd41ff0a1071c43d1b092a3d969adaab028c5e5f31c15180834c0aa05db8a",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/fr/relations-couronne-autochtones-affaires-nord/nouvelles/2026/11/la-ministre-alty-annoncera-les-investissements-du-budget-de-2026-en-matiere-de-culture.html",
+      "title": "La ministre Alty annoncera les investissements du Budget de 2026 en matière de culture",
+      "published_at": "2026-11-11T05:00:00+00:00",
+      "source_text_chars": 723,
+      "translated_text_chars": 613
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Crown-Indigenous Relations and Northern Affairs Canada (official media advisory)",
+        "summary": "The department announces Alty’s planned Yellowknife event presenting federal budget investments in culture and affordability, followed by a press briefing.",
+        "target": "Alty’s planned budget-investment event in Yellowknife",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "pour présenter les investissements consacrés à la culture et l'abordabilité prévus dans le budget fédéral."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "3104b830a2981e09b0d49d356fad1bf8e0be6733d95e928c5f43422f3871e3a8",
+    "review_note": "The complete exact official source and matching native archive entry were read. Restore one neutral institutional statement through the existing source-bound path: these are event, travel, meeting or media notices, not endorsements, substantive policy outcomes or completed future events. An energy-security conference name and an AI ministerial title do not establish security or substantive AI claims. Keep publication dates distinct from scheduled event dates. Preserve all prior copy/labels, roles, AI decisions, source identity, translation status, failed/completed inputs and signed reviews. This provisional agent metadata review is not human approval or full historical/translation/annex/topic certification."
   }
 ]
