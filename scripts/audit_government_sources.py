@@ -563,6 +563,11 @@ def ai_copy_integrity(items):
             continue
         checked += 1
         issues=[]
+        if re.search(r'\s+\d{1,2}\.$',str(decision.get('evidence_quote') or '').strip()):
+            issues.append({'field':'ai_announcement.evidence_quote','kind':'editorial',
+                'evidence':decision['evidence_quote'],
+                'explanation':'A bare trailing number may belong to the next numbered source item. '
+                    'Inspect the original list boundary; this candidate does not change qualification or retry a model.'})
         if grant_invitation_overstatement(summary, headline):
             issues.append({"field": "ai_announcement.headline", "kind": "editorial",
                 "evidence": summary,

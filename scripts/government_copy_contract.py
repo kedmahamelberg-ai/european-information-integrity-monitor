@@ -30,6 +30,23 @@ _COPY_OBSERVED_MALFORMATION = re.compile(
 _COPY_JOINED_CONJUNCTION = re.compile(r'\b(?:and|but|or)[A-Z][a-z]+')
 
 
+def numbered_quote_prefix(source,quote):
+    """Recognize a quote ending in the next item number of a consecutive list."""
+    clean=lambda value:' '.join(str(value or '').split()).casefold()
+    original,value=clean(source),clean(quote)
+    match=re.fullmatch(r'(.+\S)\s+(\d{1,2})\.',value)
+    if not match or not 2<=int(match[2])<=98:return None
+    number=int(match[2])
+    pattern=r'(?<![\w.])'+str(number-1)+r'\.\s+'+re.escape(value)
+    for located in re.finditer(pattern,original):
+        tail=original[located.end():]
+        following=re.search(r'(?<![\w.])(\d{1,2})\.\s+(?=[^\W\d_])',tail)
+        if re.match(r'\s+[^\W\d_]',tail) and following and int(following[1])==number+1:
+            # Preserve the reviewed quotation's exact original spelling/case.
+            return re.sub(r'\s+\d{1,2}\.$','',str(quote).strip()).strip()
+    return None
+
+
 def fused_copy_artifacts(source,fields):
     """Only observed spacing corruptions; never split words by dictionary guess."""
     original=(source or '').casefold()
