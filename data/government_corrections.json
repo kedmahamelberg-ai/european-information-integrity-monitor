@@ -11642,5 +11642,200 @@
     ],
     "reviewed_quote_sha256": "cbf74ae98788f5fb35c5b611a2d1eb09a5cede5eac47a639f3a300ac61c5c7cf",
     "review_note": "The exact complete native original and matching 6 December dated archive entry were independently read. Restore one explicitly attributed proposition with a continuous literal source excerpt and an English viewpoint summary. Georgia’s cultural invitation is reported neutrally; routine forum or trade participation is not automatically a security narrative. Preserve all topics, roles, AI decisions, summary/ticker, dates, source identity, translation status, private failed/completed inputs and signed history. This scoped agent metadata review is not human approval or a complete topic/translation/annex audit. The Canadian sport release’s separate proposed safeguarding measure remains on the source/topic review queue; no topic decision is inferred from this viewpoint repair. Complete originals remain private; the public correction retains only the short literal excerpt and evidence digests."
+  },
+  {
+    "id": "669fdfd175e604505e31",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T01:15:53.471340+00:00",
+    "source_url": "https://www.regeringen.se/pressmeddelanden/2026/12/sjukvards--och-aldreminister-jakob-forssmed-leder-forhandlingar-pa-globalt-ministermote-om-antibiotikaresistens-i-nigeria/",
+    "reviewed_source_sha256": "3c563a796f8fa86a9f98b2279abca1656d9c90b64d9cecaebcfda07c6f2277cb",
+    "source_text_sha256": "3c563a796f8fa86a9f98b2279abca1656d9c90b64d9cecaebcfda07c6f2277cb",
+    "source_evidence_fingerprint": "8f313a2037a9320e479ab6323f6cdd3ef4aba0c68cd21251b45787968f2e6d14",
+    "reviewed_identity": {
+      "url": "https://www.regeringen.se/pressmeddelanden/2026/12/sjukvards--och-aldreminister-jakob-forssmed-leder-forhandlingar-pa-globalt-ministermote-om-antibiotikaresistens-i-nigeria/",
+      "title": "Sjukvårds- och äldreminister Jakob Forssmed leder förhandlingar på globalt ministermöte om antibiotikaresistens i Nigeria",
+      "published_at": "2026-12-05T23:00:00+00:00",
+      "source_text_chars": 857,
+      "translated_text_chars": 879
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Jakob Forssmed",
+        "summary": "Forssmed will press for greater focus on results and accountability in global antimicrobial-resistance governance.",
+        "target": "Results and accountability in global antimicrobial-resistance governance",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "driva frågor om ökat resultatfokus och ansvarstagande i styrningen av det globala AMR-arbetet."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "92fea1cc3a73867679d21927c4a7c95fdfbee23c3c0af46e0bec31990a7584a4",
+    "review_note": "The exact complete native original and matching 5 or 6 December official archive entry were independently read. Restore a source-backed attributed proposition with a short continuous literal excerpt. The Armenian office reports its own travel announcements neutrally; arrival and planned participation are not personal endorsements or evidence of conference outcomes. The Georgian report of discussion is neutral and does not imply a signed agreement or a committed meeting. The Malaysia meeting expressly emphasizes high-level dialogue; Forssmed expressly plans to press for results and accountability. Preserve all security topics, roles, AI decisions, summary/ticker, dates, source identity, translation status, private failed/completed inputs and signed history. Official reporting attribution is not presumed personal speech. This scoped agent metadata review is not human approval or a complete topic/translation/annex audit. Complete originals remain private; the public correction retains only the short literal excerpts and evidence digests."
+  },
+  {
+    "id": "284df9b98f62fb19a5e8",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T01:15:53.472619+00:00",
+    "source_url": "https://www.primeminister.am/en/press-release/item/2026/12/06/Nikol-Pashinyan-visit-to-Jordan/",
+    "reviewed_source_sha256": "33aca60059da29ceb2d82dbb24a4ecd755d202b837e9416853ed3c5e32701afe",
+    "source_text_sha256": "33aca60059da29ceb2d82dbb24a4ecd755d202b837e9416853ed3c5e32701afe",
+    "source_evidence_fingerprint": "91a9f40f7dc0b920ac7c1288781c56314c3312b9f63eb37ee04c7914d9ba113a",
+    "reviewed_identity": {
+      "url": "https://www.primeminister.am/en/press-release/item/2026/12/06/Nikol-Pashinyan-visit-to-Jordan/",
+      "title": "The Prime Minister arrives in Jordan",
+      "published_at": "2026-12-05T20:00:00+00:00",
+      "source_text_chars": 384,
+      "translated_text_chars": 384
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Armenian prime minister’s office (official announcement)",
+        "summary": "The prime minister’s office reports Pashinyan’s arrival in Jordan on a working visit.",
+        "target": "Pashinyan’s working visit to Jordan",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "Prime Minister Nikol Pashinyan has arrived in the Hashemite Kingdom of Jordan on a working visit."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "865f71be0fd059fe2f4551b0c0e5a7f647db33d16a897d95a8bdbdfa61b50f7c",
+    "review_note": "The exact complete native original and matching 5 or 6 December official archive entry were independently read. Restore a source-backed attributed proposition with a short continuous literal excerpt. The Armenian office reports its own travel announcements neutrally; arrival and planned participation are not personal endorsements or evidence of conference outcomes. The Georgian report of discussion is neutral and does not imply a signed agreement or a committed meeting. The Malaysia meeting expressly emphasizes high-level dialogue; Forssmed expressly plans to press for results and accountability. Preserve all security topics, roles, AI decisions, summary/ticker, dates, source identity, translation status, private failed/completed inputs and signed history. Official reporting attribution is not presumed personal speech. This scoped agent metadata review is not human approval or a complete topic/translation/annex audit. Complete originals remain private; the public correction retains only the short literal excerpts and evidence digests."
+  },
+  {
+    "id": "e359219d3027b38c6c77",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T01:15:53.472666+00:00",
+    "source_url": "https://www.primeminister.am/en/press-release/item/2026/12/06/Anons/",
+    "reviewed_source_sha256": "1f9fb2acf646875c9a68e3fe3f8f2078617facd3d5cc8c4a897756250c746e37",
+    "source_text_sha256": "1f9fb2acf646875c9a68e3fe3f8f2078617facd3d5cc8c4a897756250c746e37",
+    "source_evidence_fingerprint": "2e0ddf8c5eb9e0737cb92ed4138565b33ff2b66f008436703ac002a21fd706f1",
+    "reviewed_identity": {
+      "url": "https://www.primeminister.am/en/press-release/item/2026/12/06/Anons/",
+      "title": "The Prime Minister departs for Jordan on a working visit",
+      "published_at": "2026-12-05T20:00:00+00:00",
+      "source_text_chars": 233,
+      "translated_text_chars": 233
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Armenian prime minister’s office (official announcement)",
+        "summary": "The prime minister’s office announces Pashinyan’s planned participation in the 7 December “Humanitarianism in Times of War” conference.",
+        "target": "Pashinyan’s planned participation in the Jordan conference on 7 December",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "On December 7, the Prime Minister will participate in a high-level international conference titled \"Humanitarianism in Times of War.\""
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "6a6d98766b2ed61b32e89cd755b6bc32f70104b6295fa66c5f241ef71ebe959a",
+    "review_note": "The exact complete native original and matching 5 or 6 December official archive entry were independently read. Restore a source-backed attributed proposition with a short continuous literal excerpt. The Armenian office reports its own travel announcements neutrally; arrival and planned participation are not personal endorsements or evidence of conference outcomes. The Georgian report of discussion is neutral and does not imply a signed agreement or a committed meeting. The Malaysia meeting expressly emphasizes high-level dialogue; Forssmed expressly plans to press for results and accountability. Preserve all security topics, roles, AI decisions, summary/ticker, dates, source identity, translation status, private failed/completed inputs and signed history. Official reporting attribution is not presumed personal speech. This scoped agent metadata review is not human approval or a complete topic/translation/annex audit. Complete originals remain private; the public correction retains only the short literal excerpts and evidence digests."
+  },
+  {
+    "id": "85eb88a662fa4d1c884e",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T01:15:53.472708+00:00",
+    "source_url": "https://mfa.gov.ge/news/558851-maka-botchorishvili-malaiziis-vitse-premiers-shekhvda",
+    "reviewed_source_sha256": "332968222875587d3d445feefdfbc33cd5273aaecf5ecb476b26b41cfc46efc5",
+    "source_text_sha256": "332968222875587d3d445feefdfbc33cd5273aaecf5ecb476b26b41cfc46efc5",
+    "source_evidence_fingerprint": "e38cf425094cafec4a2998c64c849b66aa489eeb6196f91058e365a9e2081906",
+    "reviewed_identity": {
+      "url": "https://mfa.gov.ge/news/558851-maka-botchorishvili-malaiziis-vitse-premiers-shekhvda",
+      "title": "მაკა ბოჭორიშვილი მალაიზიის ვიცე-პრემიერს შეხვდა",
+      "published_at": "2026-12-05T11:22:06.154000+00:00",
+      "source_text_chars": 667,
+      "translated_text_chars": 664
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Participants in the Georgia–Malaysia ministerial meeting",
+        "summary": "The participants emphasized the importance of high-level political dialogue between the two countries.",
+        "target": "High-level political dialogue between Georgia and Malaysia",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "ხაზი გაესვა ორ ქვეყანას შორის მაღალი დონის პოლიტიკური დიალოგის მნიშვნელობას."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "72fafad07dad221d08fa1b57725e5b627857d9be1073932af55c40437e62f695",
+    "review_note": "The exact complete native original and matching 5 or 6 December official archive entry were independently read. Restore a source-backed attributed proposition with a short continuous literal excerpt. The Armenian office reports its own travel announcements neutrally; arrival and planned participation are not personal endorsements or evidence of conference outcomes. The Georgian report of discussion is neutral and does not imply a signed agreement or a committed meeting. The Malaysia meeting expressly emphasizes high-level dialogue; Forssmed expressly plans to press for results and accountability. Preserve all security topics, roles, AI decisions, summary/ticker, dates, source identity, translation status, private failed/completed inputs and signed history. Official reporting attribution is not presumed personal speech. This scoped agent metadata review is not human approval or a complete topic/translation/annex audit. Complete originals remain private; the public correction retains only the short literal excerpts and evidence digests."
+  },
+  {
+    "id": "b8ef35faf4f73b1336f7",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T01:15:53.472752+00:00",
+    "source_url": "https://mfa.gov.ge/news/387699-maka-botchorishvili-turqetis-respublikis-sagareo-saqmeta-ministrs-haqan-phidans-shekhvda",
+    "reviewed_source_sha256": "628e830dd099a354a6af65c346aecd2d7de9f349e73bcb791abf5806ef5cbc13",
+    "source_text_sha256": "628e830dd099a354a6af65c346aecd2d7de9f349e73bcb791abf5806ef5cbc13",
+    "source_evidence_fingerprint": "e37b6d138703aa38605bab646e8d680132f155ffc7cb05a0b5ac01381652ceb5",
+    "reviewed_identity": {
+      "url": "https://mfa.gov.ge/news/387699-maka-botchorishvili-turqetis-respublikis-sagareo-saqmeta-ministrs-haqan-phidans-shekhvda",
+      "title": "მაკა ბოჭორიშვილი თურქეთის რესპუბლიკის საგარეო საქმეთა მინისტრს ჰაქან ფიდანს შეხვდა",
+      "published_at": "2026-12-05T11:04:09.067000+00:00",
+      "source_text_chars": 563,
+      "translated_text_chars": 589
+    },
+    "copy_only": true,
+    "copy_before": {
+      "ticker_message": "Georgia, Türkiye and Azerbaijan discussed bilateral cooperation and a possible trilateral dialogue meeting in Tbilisi."
+    },
+    "ticker_message": "Georgia and Türkiye discussed bilateral ties and hosting a trilateral dialogue with Azerbaijan in Tbilisi.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "review_note": "The complete exact Georgian original and matching 5 December archive identify only Maka Bochorishvili and Hakan Fidan as the participants. Azerbaijan appears in discussion of a future trilateral political dialogue. Correct the ticker’s unsupported implication that Azerbaijan participated in this meeting; preserve discussion/planning rather than claim agreement or implementation. The saved source extraction length matches the complete original. The successful translation seed is not retained, so the precise generation stage that introduced the actor conflation remains unproved. Existing source-bound copy and atomic viewpoint-follow-up gates reapply this exact reviewed correction and hold source revisions or conflicting signed decisions; the real record exercises those repository regression gates. No model replay, policy/cohort reset or claim that all semantic errors are prevented. All labels, AI decisions, summary, dates, source identity, private holds and signed history remain unchanged.",
+    "viewpoint_followup": {
+      "id": "b8ef35faf4f73b1336f7",
+      "review_origin": "source_reviewed_agent",
+      "reviewed_at": "2026-12-08T01:15:53.472752+00:00",
+      "source_url": "https://mfa.gov.ge/news/387699-maka-botchorishvili-turqetis-respublikis-sagareo-saqmeta-ministrs-haqan-phidans-shekhvda",
+      "reviewed_source_sha256": "628e830dd099a354a6af65c346aecd2d7de9f349e73bcb791abf5806ef5cbc13",
+      "source_text_sha256": "628e830dd099a354a6af65c346aecd2d7de9f349e73bcb791abf5806ef5cbc13",
+      "source_evidence_fingerprint": "e37b6d138703aa38605bab646e8d680132f155ffc7cb05a0b5ac01381652ceb5",
+      "reviewed_identity": {
+        "url": "https://mfa.gov.ge/news/387699-maka-botchorishvili-turqetis-respublikis-sagareo-saqmeta-ministrs-haqan-phidans-shekhvda",
+        "title": "მაკა ბოჭორიშვილი თურქეთის რესპუბლიკის საგარეო საქმეთა მინისტრს ჰაქან ფიდანს შეხვდა",
+        "published_at": "2026-12-05T11:04:09.067000+00:00",
+        "source_text_chars": 563,
+        "translated_text_chars": 589
+      },
+      "viewpoints_only": true,
+      "viewpoints_before": [],
+      "viewpoint_structure_before": "single_viewpoint",
+      "viewpoints": [
+        {
+          "speaker": "Georgian Foreign Ministry (official report)",
+          "summary": "The ministry reports discussion of hosting the next Georgia–Türkiye–Azerbaijan political dialogue in Tbilisi early next year.",
+          "target": "Hosting the next trilateral political dialogue in Tbilisi",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "საქართველოს, თურქეთსა და აზერბაიჯანს შორის სამმხრივი პოლიტიკური დიალოგის მორიგი შეხვედრის თბილისში მასპინძლობას მომავალი წლის დასაწყისში."
+        }
+      ],
+      "viewpoint_structure": "single_viewpoint",
+      "review_scope": [
+        "viewpoints"
+      ],
+      "reviewed_quote_sha256": "24a041b985a3bdaa54e9609af2c82b3db09c22960c3bdeb4b7b5b30524c0e349",
+      "review_note": "The exact complete native original and matching 5 or 6 December official archive entry were independently read. Restore a source-backed attributed proposition with a short continuous literal excerpt. The Armenian office reports its own travel announcements neutrally; arrival and planned participation are not personal endorsements or evidence of conference outcomes. The Georgian report of discussion is neutral and does not imply a signed agreement or a committed meeting. The Malaysia meeting expressly emphasizes high-level dialogue; Forssmed expressly plans to press for results and accountability. Preserve all security topics, roles, AI decisions, summary/ticker, dates, source identity, translation status, private failed/completed inputs and signed history. Official reporting attribution is not presumed personal speech. This scoped agent metadata review is not human approval or a complete topic/translation/annex audit. Complete originals remain private; the public correction retains only the short literal excerpts and evidence digests."
+    }
   }
 ]
