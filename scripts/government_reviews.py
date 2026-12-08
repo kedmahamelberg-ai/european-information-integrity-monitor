@@ -81,6 +81,31 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
         correction = by_id.get(item.get("id"))
         if not correction:
             continue
+        if 'source_metadata_followup' in correction:
+            followup = correction['source_metadata_followup']
+            valid = (correction.get('viewpoints_only') is True
+                     and isinstance(followup,dict)
+                     and followup.get('source_metadata_only') is True
+                     and 'source_metadata_followup' not in followup
+                     and all(followup.get(key)==correction.get(key) for key in (
+                         'id','review_origin','source_url','reviewed_source_sha256',
+                         'source_text_sha256','source_evidence_fingerprint','reviewed_identity')))
+            staged=copy.deepcopy(item)
+            if valid and {'viewpoints','viewpoint_structure'} <= set(followup.get('metadata_after') or {}):
+                # This follow-up explicitly covers every field written by its
+                # earlier viewpoint-only repair, including an idempotent final state.
+                accepted,held=apply_confirmed_corrections([staged],[followup],public=public)
+                if not held and accepted==[item['id']]:
+                    item.clear();item.update(staged);applied.append(item['id']);continue
+            if valid:
+                original={k:v for k,v in correction.items() if k!='source_metadata_followup'}
+                for step in (original,followup):
+                    accepted,held=apply_confirmed_corrections([staged],[step],public=public)
+                    if held or accepted!=[item['id']]:valid=False;break
+            if valid:
+                item.clear();item.update(staged);applied.append(item['id'])
+            else:stale.append(item['id'])
+            continue
         if 'viewpoint_followup' in correction:
             # Explicitly extend a same-source copy review. Preserve legacy
             # replacement semantics for all other historical corrections.
@@ -185,6 +210,92 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             bool(item.get("source_text_sha256")))
         if evidence_fingerprint and not citation_fingerprints(item,source_evidence_fingerprint)&allowed_evidence and not repaired_full_source:
             stale.append(item["id"])
+            continue
+        if "source_metadata_only" in correction:
+            # Repair inspected legacy quotations/attribution without certifying
+            # topics, AI eligibility, translations or an owner's signed review.
+            allowed = {'id', 'review_origin', 'reviewed_at', 'source_url',
+                       'reviewed_source_sha256', 'source_text_sha256',
+                       'source_evidence_fingerprint', 'reviewed_identity',
+                       'reviewed_source_text', 'review_note', 'review_scope',
+                       'source_metadata_only', 'metadata_before', 'metadata_after'}
+            before, after = correction.get('metadata_before'), correction.get('metadata_after')
+            source = correction.get('reviewed_source_text')
+            fields = {'evidence_quote', 'viewpoints', 'viewpoint_structure',
+                      'roles', 'english_summary', 'ticker_message'}
+            valid = (correction['source_metadata_only'] is True
+                     and correction.get('review_origin') == 'source_reviewed_agent'
+                     and item.get('classification_status') == 'provisional'
+                     and not item.get('source_revision_pending')
+                     and not item.get('source_revision_sha256')
+                     and not set(correction) - allowed
+                     and bool(evidence_fingerprint) and bool(reviewed_hash)
+                     and reviewed_hash == correction.get('source_text_sha256')
+                     and correction.get('reviewed_identity') == {
+                         key:item.get(key) for key in SOURCE_EVIDENCE_FIELDS}
+                     and isinstance(source, str) and 40 <= len(source) <= 75_000
+                     and hashlib.sha256(source.encode()).hexdigest() == reviewed_hash
+                     and isinstance(before, dict) and isinstance(after, dict)
+                     and bool(after) and set(before) == set(after)
+                     and set(after) <= fields
+                     and set(correction.get('review_scope') or []) == set(after)
+                     and all(item.get(key) in (before[key], after[key]) for key in after))
+            if valid:
+                from collect_government_news import source_contains_quotes, viewpoint_structure_issues
+                for field in ('english_summary', 'ticker_message'):
+                    if field in after:
+                        valid = valid and isinstance(after[field], str) and 1 <= len(after[field].split()) <= (45 if field == 'english_summary' else 18)
+                if valid:
+                    from government_copy_contract import copy_fact_issues, unsupported_copy_artifacts
+                    copy_fields={k:v for k,v in after.items() if k in {'english_summary','ticker_message'}}
+                    valid = not copy_fact_issues(source,copy_fields) and not unsupported_copy_artifacts(source,copy_fields)
+                quoted = {k:v for k,v in after.items() if k in {'evidence_quote','roles','viewpoints'}}
+                valid = valid and isinstance(quoted.get('evidence_quote',''),str)
+                for field in ('roles','viewpoints'):
+                    if field in quoted:
+                        valid = (valid and isinstance(quoted[field],list)
+                                 and all(isinstance(row,dict) and isinstance(row.get('evidence_quote',''),str)
+                                         for row in quoted[field]))
+                valid = valid and source_contains_quotes(source, quoted)
+                if 'evidence_quote' in quoted:
+                    valid = valid and 20 <= len(quoted['evidence_quote']) <= 500 and len(quoted['evidence_quote'].split()) <= 25
+                if 'viewpoints' in after or 'viewpoint_structure' in after:
+                    valid = valid and {'viewpoints','viewpoint_structure'} <= set(after)
+                    valid = valid and after['viewpoint_structure'] == 'single_viewpoint'
+                    valid = valid and before['viewpoint_structure'] in {'single_viewpoint','multiple_viewpoints'}
+                    valid = valid and isinstance(before['viewpoints'], list) and len(before['viewpoints']) <= 1
+                    valid = valid and isinstance(after['viewpoints'], list) and len(after['viewpoints']) == 1
+                    valid = valid and not viewpoint_structure_issues(after)
+                    if valid:
+                        row=after['viewpoints'][0]
+                        valid = (isinstance(row, dict) and set(row) == {
+                            'speaker','summary','target','speaker_sentiment','evidence_quote'}
+                            and all(isinstance(v,str) and v.strip() for v in row.values())
+                            and row['speaker_sentiment'] in {'positive','negative','mixed','neutral','unclear'}
+                            and 20 <= len(row['evidence_quote']) <= 500
+                            and len(row['evidence_quote'].split()) <= 25)
+                if 'roles' in after:
+                    # Permit inspected removals or literal quotation repairs,
+                    # never new actors, role assignments or rationales.
+                    valid = valid and isinstance(before['roles'],list) and isinstance(after['roles'],list)
+                    if valid:
+                        from collect_government_news import ROLE_ENTITY_CODES
+                        remaining=list(before['roles'])
+                        for row in after['roles']:
+                            match=next((i for i,old in enumerate(remaining)
+                                        if {k:v for k,v in old.items() if k not in {'evidence_quote','entity_code'}} ==
+                                           {k:v for k,v in row.items() if k not in {'evidence_quote','entity_code'}}
+                                        and (row.get('entity_code')==old.get('entity_code') or
+                                             (old.get('entity_code') not in ROLE_ENTITY_CODES
+                                              and row.get('entity_code')=='OTHER'))),None)
+                            if match is None: valid=False;break
+                            remaining.pop(match)
+            if not valid:
+                stale.append(item['id'])
+                continue
+            item.update(copy.deepcopy(after))
+            item['source_text_sha256'] = reviewed_hash
+            applied.append(item['id'])
             continue
         if "source_fields_only" in correction:
             # Exact-source identity/evidence repair; never recertify the rest

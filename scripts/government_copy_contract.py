@@ -251,7 +251,7 @@ def cabinet_agenda_count_issues(source, fields):
 
 def copy_fact_issues(source, fields):
     issues = (nomination_count_issues(source, fields) + foreign_minister_count_issues(source, fields)
-              + cabinet_agenda_count_issues(source, fields))
+              + cabinet_agenda_count_issues(source, fields) + faroese_office_issues(source, fields))
     facts = enumeration_facts(source)
     if facts is None:
         return issues
@@ -269,6 +269,17 @@ def copy_fact_issues(source, fields):
                         'evidence':facts['evidence'],
                         'explanation':f'Complete official list gives {facts[unit]} {unit}; saved copy says {count}.'})
     return issues
+
+
+def faroese_office_issues(source, fields):
+    """The Faroese head-of-government title is not a legal profession."""
+    title = re.search(r'\b(?:lögmann\w*|løgma(?:ður|nn\w*))\s+Færeyja\b', source, re.I)
+    if not title:
+        return []
+    return [{'field':field, 'kind':'editorial', 'evidence':title[0],
+             'explanation':'The Faroese office is prime minister, not lawyer.'}
+            for field,value in fields.items() if isinstance(value,str)
+            and re.search(r'\b(?:Faroe Islands?\s+lawyer|Faroese\s+lawyer|lawyer\s+(?:of|from)\s+(?:the\s+)?Faroe Islands?)\b', value, re.I)]
 
 
 def nomination_count_issues(source, fields):
