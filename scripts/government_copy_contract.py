@@ -331,6 +331,18 @@ def copy_fact_issues(source, fields):
                 issues.append({'field': field, 'kind': 'editorial',
                     'evidence': 'AI and a funding announcement occur in the source; linked official recipient details may be separate.',
                     'explanation': 'The negative AI-recipient or allocation claim is not source-stated. Review official linked backgrounders before publishing it.'})
+    # A bare media advisory announces a future press event, not the content of
+    # the embargoed decision. Hold generated claims of an unspecified measure
+    # when the full source offers only the future-announcement notice.
+    if (re.search(r'\bMedia advisory\b', source, re.I)
+            and re.search(r'\bwill make a significant announcement regarding\b', source, re.I)
+            and not re.search(r'\b(?:measure|initiative|policy|programme|program|grant|investment)\b', source, re.I)):
+        for field,value in fields.items():
+            if (isinstance(value,str)
+                    and re.search(r'\bwill announce\b[^.!?]{0,100}\bmeasure\b', value, re.I)):
+                issues.append({'field':field,'kind':'editorial',
+                    'evidence':'The complete media advisory states only a future announcement and embargoed briefing.',
+                    'explanation':'A specific measure is not disclosed in this advisory; describe the announcement without supplying its content.'})
     facts = enumeration_facts(source)
     if facts is None:
         return issues
