@@ -3,6 +3,7 @@
 import copy
 import hashlib
 import json
+from pathlib import Path
 from government_coverage import publisher_identity
 
 
@@ -14,6 +15,27 @@ SOURCE_EVIDENCE_FIELDS = (
     "url", "title", "published_at", "source_text_chars",
     "translated_text_chars",
 )
+
+
+def load_confirmed_corrections(path):
+    """Load legacy reviews plus small source-bound additions in stable order."""
+    path = Path(path)
+    corrections = json.loads(path.read_text()) if path.exists() else []
+    if not isinstance(corrections, list):
+        raise ValueError(f'Invalid government corrections: {path}')
+    legacy_ids = {row.get('id') for row in corrections if isinstance(row, dict)}
+    added_ids = set()
+    for addition in sorted((path.parent / 'government_corrections.d').glob('*.json')):
+        rows = json.loads(addition.read_text())
+        if (not isinstance(rows, list) or not rows
+                or any(not isinstance(row, dict) or not row.get('id')
+                       or row['id'] in legacy_ids or row['id'] in added_ids
+                       for row in rows)
+                or len({row['id'] for row in rows}) != len(rows)):
+            raise ValueError(f'Invalid or duplicate government correction: {addition}')
+        corrections.extend(rows)
+        added_ids.update(row['id'] for row in rows)
+    return corrections
 REVIEW_FIELDS = (
     "confidence", "topic_contract_version", "topic_review_version",
     "ai_topic_evidence_quote", "recovered_topic_evidence", "topic_evidence",

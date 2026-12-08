@@ -9,7 +9,7 @@ source = ROOT / "apps/dashboard"
 out = ROOT / "build"
 out.mkdir(exist_ok=True)
 from collect_government_news import COLLECTOR_READY_CODES, canonical_government_items, SOURCE_TIMEZONES
-from government_reviews import apply_confirmed_corrections,public_government_item
+from government_reviews import apply_confirmed_corrections,load_confirmed_corrections,public_government_item
 from government_freshness import stamp_collection_cutoffs, retain_native_publication_day, choose_public_government_snapshot
 government_sources = json.loads((ROOT / "config/government_sources.json").read_text())["sources"]
 (out / "government-sources.json").write_text(json.dumps({"sources": [
@@ -57,7 +57,7 @@ if not gov_public.exists():
     snapshot = snapshot or {"items": []}
     snapshot["items"] = list(canonical_government_items(snapshot["items"]).values())
     corrections_file = ROOT / "data" / "government_corrections.json"
-    corrections = json.loads(corrections_file.read_text()) if corrections_file.exists() else []
+    corrections = load_confirmed_corrections(corrections_file)
     for item in snapshot["items"]:
         retain_native_publication_day(item, SOURCE_TIMEZONES)
     _, stale = apply_confirmed_corrections(snapshot["items"], corrections, public=True)
