@@ -15,6 +15,7 @@ class FollowupReviewTests(unittest.TestCase):
         self.cases = json.loads((ROOT / 'tests/fixtures/three-native-missing-viewpoints.json').read_text())
         self.cases.extend(json.loads((ROOT / 'tests/fixtures/dec6-georgia-canada-viewpoints.json').read_text()))
         self.cases.extend(json.loads((ROOT / 'tests/fixtures/dec5-6-five-missing-viewpoints.json').read_text()))
+        self.cases.extend(json.loads((ROOT / 'tests/fixtures/dec4-5-georgia-azerbaijan-luxembourg-viewpoints.json').read_text()))
         self.reviews = {row['id']: row for row in json.loads((ROOT / 'data/government_corrections.json').read_text())}
 
     def test_source_repairs_change_only_viewpoints_and_adopt_the_reviewed_native_hash(self):
@@ -28,7 +29,7 @@ class FollowupReviewTests(unittest.TestCase):
             for _ in range(2):
                 self.assertEqual(apply_confirmed_corrections([item], [review]), ([item['id']], []))
                 self.assertEqual(item, expected)
-            self.assertNotIn('source_reviewed', item)
+            self.assertEqual(item.get('source_reviewed'), case['private_record'].get('source_reviewed'))
             self.assertFalse(item.get('human_reviewed'))
 
     def test_an_earlier_bad_copy_is_repaired_before_the_same_source_viewpoint_followup(self):

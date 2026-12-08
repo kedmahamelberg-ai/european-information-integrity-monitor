@@ -7122,7 +7122,57 @@
     "source_evidence_fingerprint": "04d49c1f8888bbe83fae588d486ef53e4c56a533123f8c9929fcce1ce228d7dc",
     "english_summary": "EU ministers agreed a general approach on firearms-trafficking rules. Luxembourg supported extending the European Public Prosecutor’s Office mandate to violations of EU restrictive measures.",
     "ticker_message": "Luxembourg backs extending European Public Prosecutor’s Office powers to violations of EU restrictive measures.",
-    "review_note": "Complete French original supports a targeted extension to violations of restrictive measures. Removed unsupported numeric suffix; existing labels and other fields retained. Historical raw model output is unavailable."
+    "review_note": "Complete French original supports a targeted extension to violations of restrictive measures. Removed unsupported numeric suffix; existing labels and other fields retained. Historical raw model output is unavailable.",
+    "copy_only": true,
+    "copy_before": {
+      "english_summary": "EU ministers agreed a general approach on firearms-trafficking rules; Luxembourg backed expanding the EPPO’s remit to EU restrictive-measures’25.000",
+      "ticker_message": "EU ministers agreed a general approach on firearms-trafficking rules; Luxembourg backed expanding the EPPO’s remit to EU restrictive-measures’25.000"
+    },
+    "reviewed_identity": {
+      "url": "https://gouvernement.lu/fr/actualites/toutes_actualites/communiques/2026/12-decembre/04-margue-conseil-justice.html",
+      "title": "Elisabeth Margue a participé au Conseil \"Justice et affaires intérieures\" à Bruxelles",
+      "published_at": "2026-12-04T15:50:00+00:00",
+      "source_text_chars": 1981,
+      "translated_text_chars": 1728
+    },
+    "review_scope": [
+      "english_summary",
+      "ticker_message"
+    ],
+    "viewpoint_followup": {
+      "id": "660a87019ebde50d9db4",
+      "review_origin": "source_reviewed_agent",
+      "reviewed_at": "2026-12-08T02:13:25.908305+00:00",
+      "source_url": "https://gouvernement.lu/fr/actualites/toutes_actualites/communiques/2026/12-decembre/04-margue-conseil-justice.html",
+      "reviewed_source_sha256": "37d1a42aeb9b0612289d6fafec83eb66724375679f62d41bcda19378b2b624d4",
+      "source_text_sha256": "37d1a42aeb9b0612289d6fafec83eb66724375679f62d41bcda19378b2b624d4",
+      "source_evidence_fingerprint": "04d49c1f8888bbe83fae588d486ef53e4c56a533123f8c9929fcce1ce228d7dc",
+      "reviewed_identity": {
+        "url": "https://gouvernement.lu/fr/actualites/toutes_actualites/communiques/2026/12-decembre/04-margue-conseil-justice.html",
+        "title": "Elisabeth Margue a participé au Conseil \"Justice et affaires intérieures\" à Bruxelles",
+        "published_at": "2026-12-04T15:50:00+00:00",
+        "source_text_chars": 1981,
+        "translated_text_chars": 1728
+      },
+      "viewpoints_only": true,
+      "viewpoints_before": [],
+      "viewpoint_structure_before": "single_viewpoint",
+      "viewpoints": [
+        {
+          "speaker": "Elisabeth Margue",
+          "summary": "Margue supports a targeted extension of European Public Prosecutor’s Office powers to violations of EU restrictive measures.",
+          "target": "Extending European Public Prosecutor’s Office powers to violations of EU restrictive measures",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "s'est déclarée favorable à une extension ciblée de la compétence du Parquet européen aux violations des mesures restrictives de l'Union européenne."
+        }
+      ],
+      "viewpoint_structure": "single_viewpoint",
+      "review_scope": [
+        "viewpoints"
+      ],
+      "reviewed_quote_sha256": "49fdfcdb717eba1874161b29628bc9bcae5f28a081a77a8a64254f6ff9e532dc",
+      "review_note": "The exact complete native original and matching 4 or 5 December official archive entry were independently read. Restore one source-backed attributed proposition. The Georgian office announcement and Azerbaijan–Iraq meeting report remain neutral institutional reporting, not personal endorsement or completed conference outcomes. The Azerbaijan–Iran source expressly reports satisfaction; Margue expressly supports a targeted proposed extension of powers. The original Azerbaijani text’s split word in the exact evidence excerpt is publisher wording, retained literally. Preserve all security topics, roles, AI decisions, copy, dates, source identity, translation status, private failed/completed inputs and signed history. Earlier valid copy repairs remain unchanged and apply atomically with this follow-up. Complete originals remain private; this scoped agent review is not human or full translation/annex/topic certification."
+    }
   },
   {
     "id": "6a81574b21194cf3b3c2",
@@ -7389,7 +7439,55 @@
     "source_text_sha256": "da94987aa0889138db85c7f9e2d29e8ff04f6908a0494c0eac96c56ed9d75959",
     "source_evidence_fingerprint": "b4c771ca6db2c3ac70589eb9cfac6707d3cfc013c722f7d305b4a80e8ee05d07",
     "ticker_message": "Azerbaijani Prime Minister Ali Asadov met Iraqi President Nizar Amidi to discuss expanding bilateral cooperation.",
-    "review_note": "Complete Azerbaijani original explicitly distinguishes Azerbaijan’s Prime Minister from Iraq’s President. The prior summary/title already identified both offices correctly; repair only the ticker. Historical English seed unavailable; no extraction cause claimed."
+    "review_note": "Complete Azerbaijani original explicitly distinguishes Azerbaijan’s Prime Minister from Iraq’s President. The prior summary/title already identified both offices correctly; repair only the ticker. Historical English seed unavailable; no extraction cause claimed.",
+    "copy_only": true,
+    "copy_before": {
+      "ticker_message": "Azerbaijan and Iraq’s presidents met and discussed prospects for broader cooperation."
+    },
+    "reviewed_identity": {
+      "url": "https://nk.gov.az/az/xeberler/matbuat-xidmatinin-malumati/bas-nazir-eli-esedov-tehranda-iraqin-prezidenti-il-3590",
+      "title": "Baş nazir Əli Əsədov Tehranda İraqın Prezidenti ilə görüşüb",
+      "published_at": "2026-12-04T17:47:00+00:00",
+      "source_text_chars": 345,
+      "translated_text_chars": 322
+    },
+    "review_scope": [
+      "ticker_message"
+    ],
+    "viewpoint_followup": {
+      "id": "52e18079ee10b888754d",
+      "review_origin": "source_reviewed_agent",
+      "reviewed_at": "2026-12-08T02:13:25.908239+00:00",
+      "source_url": "https://nk.gov.az/az/xeberler/matbuat-xidmatinin-malumati/bas-nazir-eli-esedov-tehranda-iraqin-prezidenti-il-3590",
+      "reviewed_source_sha256": "da94987aa0889138db85c7f9e2d29e8ff04f6908a0494c0eac96c56ed9d75959",
+      "source_text_sha256": "da94987aa0889138db85c7f9e2d29e8ff04f6908a0494c0eac96c56ed9d75959",
+      "source_evidence_fingerprint": "b4c771ca6db2c3ac70589eb9cfac6707d3cfc013c722f7d305b4a80e8ee05d07",
+      "reviewed_identity": {
+        "url": "https://nk.gov.az/az/xeberler/matbuat-xidmatinin-malumati/bas-nazir-eli-esedov-tehranda-iraqin-prezidenti-il-3590",
+        "title": "Baş nazir Əli Əsədov Tehranda İraqın Prezidenti ilə görüşüb",
+        "published_at": "2026-12-04T17:47:00+00:00",
+        "source_text_chars": 345,
+        "translated_text_chars": 322
+      },
+      "viewpoints_only": true,
+      "viewpoints_before": [],
+      "viewpoint_structure_before": "single_viewpoint",
+      "viewpoints": [
+        {
+          "speaker": "Azerbaijani Cabinet of Ministers (official report)",
+          "summary": "The Cabinet reports discussion of prospects for expanding Azerbaijan–Iraq cooperation.",
+          "target": "Prospects for expanding Azerbaijan–Iraq cooperation",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "Görüşdə Azərbaycan-İraq əməkdaşlığının müxtəlif sahələrdə daha da genişləndirilməsi perspektivl əri barədə fikir mübadiləsi aparılıb."
+        }
+      ],
+      "viewpoint_structure": "single_viewpoint",
+      "review_scope": [
+        "viewpoints"
+      ],
+      "reviewed_quote_sha256": "38b79d06982b461bf9e3539dab381cde6799097667490dc1e0a6114bb0a73cdc",
+      "review_note": "The exact complete native original and matching 4 or 5 December official archive entry were independently read. Restore one source-backed attributed proposition. The Georgian office announcement and Azerbaijan–Iraq meeting report remain neutral institutional reporting, not personal endorsement or completed conference outcomes. The Azerbaijan–Iran source expressly reports satisfaction; Margue expressly supports a targeted proposed extension of powers. The original Azerbaijani text’s split word in the exact evidence excerpt is publisher wording, retained literally. Preserve all security topics, roles, AI decisions, copy, dates, source identity, translation status, private failed/completed inputs and signed history. Earlier valid copy repairs remain unchanged and apply atomically with this follow-up. Complete originals remain private; this scoped agent review is not human or full translation/annex/topic certification."
+    }
   },
   {
     "id": "7145c685eb003f6bcc95",
@@ -11837,5 +11935,73 @@
       "reviewed_quote_sha256": "24a041b985a3bdaa54e9609af2c82b3db09c22960c3bdeb4b7b5b30524c0e349",
       "review_note": "The exact complete native original and matching 5 or 6 December official archive entry were independently read. Restore a source-backed attributed proposition with a short continuous literal excerpt. The Armenian office reports its own travel announcements neutrally; arrival and planned participation are not personal endorsements or evidence of conference outcomes. The Georgian report of discussion is neutral and does not imply a signed agreement or a committed meeting. The Malaysia meeting expressly emphasizes high-level dialogue; Forssmed expressly plans to press for results and accountability. Preserve all security topics, roles, AI decisions, summary/ticker, dates, source identity, translation status, private failed/completed inputs and signed history. Official reporting attribution is not presumed personal speech. This scoped agent metadata review is not human approval or a complete topic/translation/annex audit. Complete originals remain private; the public correction retains only the short literal excerpts and evidence digests."
     }
+  },
+  {
+    "id": "232f022d7adb82cce7e5",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T02:13:25.907978+00:00",
+    "source_url": "https://mfa.gov.ge/news/227501-saqartvelos-vitse-premieri-sagareo-saqmeta-ministri-maka-botchorishvili-monatsileobas-miighebs-katar",
+    "reviewed_source_sha256": "82d064d57ea43661712f47e8f383275511a37ea16437d4d2582be04b2ea3cbbb",
+    "source_text_sha256": "82d064d57ea43661712f47e8f383275511a37ea16437d4d2582be04b2ea3cbbb",
+    "source_evidence_fingerprint": "85b24faa9fbd9540e02ff4dfc3bd06914a5fffd89bcc3d4dea8ace54b65e0732",
+    "reviewed_identity": {
+      "url": "https://mfa.gov.ge/news/227501-saqartvelos-vitse-premieri-sagareo-saqmeta-ministri-maka-botchorishvili-monatsileobas-miighebs-katar",
+      "title": "მაკა ბოჭორიშვილი მონაწილეობას მიიღებს კატარის სახელმწიფოში, \"დოჰას ფორუმში\"",
+      "published_at": "2026-12-05T01:49:35.955000+00:00",
+      "source_text_chars": 240,
+      "translated_text_chars": 268
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Georgian Foreign Ministry (official announcement)",
+        "summary": "The ministry announces Bochorishvili’s planned participation in the Doha Forum on 5–6 December.",
+        "target": "Bochorishvili’s planned Doha Forum visit",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "საქართველოს ვიცე-პრემიერი, საგარეო საქმეთა მინისტრი მაკა ბოჭორიშვილი მონაწილეობას მიიღებს კატარის სახელმწიფოში, \"დოჰას ფორუმში\"."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "fa2ea743987d4026e8ee134887953731cb248f097376a99bc586a47ecad36ce5",
+    "review_note": "The exact complete native original and matching 4 or 5 December official archive entry were independently read. Restore one source-backed attributed proposition. The Georgian office announcement and Azerbaijan–Iraq meeting report remain neutral institutional reporting, not personal endorsement or completed conference outcomes. The Azerbaijan–Iran source expressly reports satisfaction; Margue expressly supports a targeted proposed extension of powers. The original Azerbaijani text’s split word in the exact evidence excerpt is publisher wording, retained literally. Preserve all security topics, roles, AI decisions, copy, dates, source identity, translation status, private failed/completed inputs and signed history. Earlier valid copy repairs remain unchanged and apply atomically with this follow-up. Complete originals remain private; this scoped agent review is not human or full translation/annex/topic certification."
+  },
+  {
+    "id": "539d7845bb8a5fa0d69d",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T02:13:25.908183+00:00",
+    "source_url": "https://nk.gov.az/az/xeberler/matbuat-xidmatinin-malumati/bas-nazir-eli-esedov-tehranda-iran-prezidenti-mesu-3591",
+    "reviewed_source_sha256": "912c4161d7925c4201055cfcf7409259165229b133c5f17e4e876f195d784836",
+    "source_text_sha256": "912c4161d7925c4201055cfcf7409259165229b133c5f17e4e876f195d784836",
+    "source_evidence_fingerprint": "6d16ea9c1716abcd84ea890545940f12bad06ca9ecefa91ec1c55ba56136a26e",
+    "reviewed_identity": {
+      "url": "https://nk.gov.az/az/xeberler/matbuat-xidmatinin-malumati/bas-nazir-eli-esedov-tehranda-iran-prezidenti-mesu-3591",
+      "title": "Baş nazir Əli Əsədov Tehranda İran Prezidenti Məsud Pezeşkian ilə görüşüb",
+      "published_at": "2026-12-04T18:26:00+00:00",
+      "source_text_chars": 869,
+      "translated_text_chars": 838
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Participants in the Azerbaijan–Iran meeting",
+        "summary": "The participants expressed satisfaction with the development of Azerbaijan–Iran relations based on friendship and good neighbourliness.",
+        "target": "The development of Azerbaijan–Iran relations",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Dostluq və mehriban qonşuluq prinsiplərinə əsaslanan Azərbaycan-İran münasibətlərinin inkişafı məmnunluqla qeyd olunub."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "876a84b4759723d554e5d8bb64cadc5bb4e51a24506f4f71d6097ffd2ea36f71",
+    "review_note": "The exact complete native original and matching 4 or 5 December official archive entry were independently read. Restore one source-backed attributed proposition. The Georgian office announcement and Azerbaijan–Iraq meeting report remain neutral institutional reporting, not personal endorsement or completed conference outcomes. The Azerbaijan–Iran source expressly reports satisfaction; Margue expressly supports a targeted proposed extension of powers. The original Azerbaijani text’s split word in the exact evidence excerpt is publisher wording, retained literally. Preserve all security topics, roles, AI decisions, copy, dates, source identity, translation status, private failed/completed inputs and signed history. Earlier valid copy repairs remain unchanged and apply atomically with this follow-up. Complete originals remain private; this scoped agent review is not human or full translation/annex/topic certification."
   }
 ]
