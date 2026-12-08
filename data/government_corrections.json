@@ -15194,5 +15194,61 @@
     "native_decision_quote": "O Ministério da Educação, Ciência e Inovação organiza, em parceria com a Organização para a Cooperação e o Desenvolvimento Económico (OCDE), a 9.ª edição do Global Forum on the Future of Education and Skills 2040, que vai decorrer entre os dias 9 e 11 de dezembro no Pavilhão de Portugal, em Lisboa.",
     "native_ai_quote": "No mesmo sentido, os resultados do PISA 2025 evidenciam a necessidade de reduzir as desigualdades de oportunidades e de preparar as crianças e jovens para uma sociedade em constante transformação, com a inteligência artificial, cada vez mais, a colocar novas exigências ao currículo, à avaliação e ao papel dos professores.",
     "review_note": "Complete native release and upcoming9–11Decemberprogramme read. Replace fused toAI-relatedchallenges with concise supported wording; preserve included verdict, headline, literal AI evidence, incomplete security classification/error, private failure pins and all review flags. This is not a classification recovery."
+  },
+  {
+    "id": "7f7b5e37b28153ddbf63",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T09:44:00+00:00",
+    "source_url": "https://valitsus.ee/uudised/pressikutse-noorte-sotsiaalmeedia-mojude-ja-vaimse-tervise-noukoja-ning-valitsuse",
+    "reviewed_source_sha256": "ca6ce6d585e9bcb2355409aeaf4561393233939f354e2ab8b6e9f00f6fe71519",
+    "reviewed_source_text": "Head ajakirjanikud! Neljapäeval, 10. detsembril toimub Rüütelkonna hoones valitsuse ning noorte sotsiaalmeedia mõjude ja vaimse tervise nõukoja ühisistung. Sellele järgneval ühisel pressikonverentsil tutvustab nõukoda oma peamisi soovitusi, kuidas vähendada sotsiaalmeedia ja videomängukeskkondade kahjulikku mõju noorte vaimsele tervisele. Kell 11 saavad ajakirjanikud jäädvustada ühisistungi algushetki Omariikluse saalis. Kell 12 algab Maapäeva saalis valitsuse ja nõukoja ühine pressikonverents. Osalevad peaminister Kristen Michal, teised valitsuse liikmed, nõukoja juht Andra Siibak ning nõukoja liikmed Jaan Aru, Henry Kask ja Maia Klaassen. Pärast pressikonverentsi saavad ajakirjanikud teha nõukoja liikmetega eraldi intervjuusid. Pressikonverentsi saab jälgida ka otseülekandes YouTube’is. 2026. aasta augustis kutsus peaminister Kristen Michal kokku ekspertide nõukoja, mille ülesanne oli töötada välja ettepanekud sotsiaalmeedia ja videomängukeskkondade negatiivsete mõjude vähendamiseks noorte vaimsele tervisele ning teadlikuma ja turvalisema digikeskkonna kujundamiseks. Nõukoja soovitused on suunatud nii riigile, platvormidele, haridusasutustele, lapsevanematele, aga ka noortele endile. Nõukoda tutvustab raporti peamisi soovitusi, terviklik raport valmib detsembri lõpuks. Soovituste koostamisel on nõukoda tuginenud teadusuuringutele, teiste riikide kogemustele ja Eesti noorte endi ettepanekutele. Oktoobris ja novembris korraldasid Tartu Ülikooli meediauuringute tudengid kõigis 15 maakonnas kokku 100 töötuba, kus osales üle 1550 õpilase 4.–12. klassist. Palume kajastamissoovist teada anda hiljemalt kolmapäeval, 9. detsembril kella 16-ks aadressil [email protected] . Palume kirja märkida oma nimi, väljaanne ja isikukood ning võtta kohale tulles kaasa isikut tõendav dokument. Kommunikatsioonibüroo, Riigikantselei [email protected]",
+    "source_evidence_fingerprint": "e47a52e9045cb94df2a2d41779584abc420b6dcecf8a4a39937013c926605734",
+    "reviewed_identity": {
+      "url": "https://valitsus.ee/uudised/pressikutse-noorte-sotsiaalmeedia-mojude-ja-vaimse-tervise-noukoja-ning-valitsuse",
+      "title": "Pressikutse: noorte sotsiaalmeedia mõjude ja vaimse tervise nõukoja ning valitsuse ühisistung ja pressikonverents",
+      "published_at": "2026-12-07T16:00:06+00:00",
+      "source_text_chars": 1858,
+      "translated_text_chars": 2095
+    },
+    "source_text_sha256": "ca6ce6d585e9bcb2355409aeaf4561393233939f354e2ab8b6e9f00f6fe71519",
+    "source_metadata_only": true,
+    "metadata_before": {
+      "english_summary": "The Government and an expert council will present recommendations on reducing social media and video-game harms to young people’s mental health at a joint press conference on 10 December. The council, convened by Prime Minister Kristen Michal in August 2026, will complete its full report,-informed,by-December’s-end."
+    },
+    "metadata_after": {
+      "english_summary": "Estonia’s government and an expert council will present recommendations on reducing social media and video-game harms to young people’s mental health on 10 December. The council’s full report, informed by research and young people’s proposals, is due by December’s end."
+    },
+    "review_scope": [
+      "english_summary"
+    ],
+    "review_note": "Complete original read. Repair malformed generated prose only; keep future recommendations/report status (Estonia) and the original 10% by 2030 mortality target (Sweden). Preserve all labels, independent AI decision, attributed positions, signed reviews and failed/completed pins. Broader topic/all-field QA remains separate."
+  },
+  {
+    "id": "95542c463492576b04b0",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T09:44:00+00:00",
+    "source_url": "https://www.regeringen.se/pressmeddelanden/2026/12/ny-oberoende-expertpanel-ska-bekampa-antibiotikaresistens/",
+    "reviewed_source_sha256": "bddb373d94fb6d983365600400f26af4b39fb7a460da08282a96dc382c5f3aa4",
+    "reviewed_source_text": "En ny global expertpanel, IPEA, inrättas för att stärka arbetet mot antibiotikaresistens och annan antimikrobiell resistens (AMR). Panelen ska ta fram oberoende vetenskapligt underlag som hjälper länder att fatta välgrundade beslut. – Ett starkare globalt arbete mot antibiotikaresistens kräver inte bara politisk vilja, utan också trovärdigt och oberoende vetenskapligt underlag. IPEA kan fylla den luckan genom att ge den vetenskapliga grund som behövs för mer ambitiösa och effektiva åtgärder, säger sjukvårds- och äldreminister Jakob Forssmed. Den oberoende expertpanelen Independent Panel on Evidence for Action against Antimicrobial Resistance (IPEA) inrättas av Världshälsoorganisationen (WHO), FN:s livsmedels- och jordbruksorganisation (FAO), FN:s miljöprogram (UNEP) och Världsorganisationen för djurhälsa (WOAH). Beslutet är en central del i det arbete som pågår vid det globala ministermötet i Nigeria, där Sverige spelar en ledande roll i förhandlingarna. Precis som på klimatområdet, med dess expertpanel, markerar inrättandet av IPEA att det globala arbetet behöver skalas upp i linje med den kunskap som finns. Panelens syfte är att stärka det vetenskapliga underlaget utifrån ett \"One Health\"-perspektiv, där människors, djurs och miljöns hälsa ses som nära sammanlänkade. IPEA ska genomföra oberoende bedömningar, bevaka nya risker och hjälpa länder att omsätta forskning i praktiska åtgärder. För att säkerställa objektiviteten utses 30 experter genom en öppen och meritbaserad process. Det är avgörande att panelen förblir oberoende från politiska och kommersiella intressen. Målet är att minska antalet dödsfall kopplade till antibiotikaresistens med 10 procent till 2030. Genom IPEA ska länder få bättre underlag för att förebygga resistens och använda antibiotika på ett ansvarsfullt sätt.",
+    "source_evidence_fingerprint": "27a1b155db894a2c7cfe9ceb938a0bdf7ac799b8f09b9de594fc3270a658d86b",
+    "reviewed_identity": {
+      "url": "https://www.regeringen.se/pressmeddelanden/2026/12/ny-oberoende-expertpanel-ska-bekampa-antibiotikaresistens/",
+      "title": "Ny oberoende expertpanel ska bekämpa antibiotikaresistens",
+      "published_at": "2026-12-06T23:00:00+00:00",
+      "source_text_chars": 1812,
+      "translated_text_chars": 1922
+    },
+    "source_text_sha256": "bddb373d94fb6d983365600400f26af4b39fb7a460da08282a96dc382c5f3aa4",
+    "source_metadata_only": true,
+    "metadata_before": {
+      "english_summary": "WHO, FAO, UNEP and WOAH are establishing the independent IPEA expert panel to assess antimicrobial-resistance evidence and risks and help countries translate research into action. Thirty experts will be selected through an open, merit-based process; the stated goal is to reduce deaths linked to antibiotic-resistantance-related?"
+    },
+    "metadata_after": {
+      "english_summary": "WHO, FAO, UNEP and WOAH are establishing IPEA, an independent panel of 30 experts, to assess antimicrobial-resistance evidence and help countries act. The stated goal is to reduce deaths linked to antibiotic resistance by 10% by 2030."
+    },
+    "review_scope": [
+      "english_summary"
+    ],
+    "review_note": "Complete original read. Repair malformed generated prose only; keep future recommendations/report status (Estonia) and the original 10% by 2030 mortality target (Sweden). Preserve all labels, independent AI decision, attributed positions, signed reviews and failed/completed pins. Broader topic/all-field QA remains separate."
   }
 ]
