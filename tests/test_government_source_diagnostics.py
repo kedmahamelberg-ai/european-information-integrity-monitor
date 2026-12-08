@@ -28,6 +28,14 @@ class GovernmentSourceDiagnosticsTests(unittest.TestCase):
         result = collector.source_failure_diagnostic(urllib.error.URLError(socket.timeout()))
         self.assertEqual(result["error_category"], "timeout_or_network_path")
 
+    def test_proxy_handshake_failure_is_not_reported_as_page_format_change(self):
+        error = RuntimeError("Montenegro source proxy failed (HTTP unknown, curl 97): "
+                             "curl: (97) cannot complete SOCKS5 connection to www.gov.me. (4)")
+        result = collector.source_failure_diagnostic(error)
+        self.assertEqual(result["error_category"], "timeout_or_network_path")
+        self.assertIsNone(result["http_status"])
+        self.assertTrue(result["needs_independent_check"])
+
     def test_successful_fetch_with_broken_page_format_needs_collector_review(self):
         result = collector.source_failure_diagnostic(RuntimeError("News card has no publication date"))
         self.assertEqual(result["error_category"], "collector_or_page_format_changed")

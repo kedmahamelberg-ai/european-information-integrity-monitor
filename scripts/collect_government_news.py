@@ -550,6 +550,11 @@ def source_failure_diagnostic(error):
         category = "dns_failure"
     elif isinstance(reason, (TimeoutError, socket.timeout)) or "timed out" in str(error).lower():
         category = "timeout_or_network_path"
+    elif (isinstance(error, RuntimeError) and re.search(
+            r'\bsource proxy failed \(HTTP unknown, curl (?:5|6|7|28|97)\)',
+            str(error))):
+        # A proxy handshake or transport failure did not fetch a page to parse.
+        category = "timeout_or_network_path"
     elif isinstance(reason, http.client.IncompleteRead):
         category = "incomplete_response"
     elif isinstance(reason, http.client.RemoteDisconnected):
