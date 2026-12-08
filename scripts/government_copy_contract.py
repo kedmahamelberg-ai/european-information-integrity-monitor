@@ -26,7 +26,8 @@ _COPY_FUSED_AI = re.compile(r'\b(?:to|for|with|on|about|including)AI(?=\b|[-A-Z]
 _COPY_OBSERVED_FUSION = re.compile(r'\bandgreateraccountabilityfor\b',re.I)
 _COPY_AI_WORD_FUSION = re.compile(r'\b[A-Za-z]*artificialintelligence[A-Za-z]*\b',re.I)
 _COPY_OBSERVED_MALFORMATION = re.compile(
-    r'\breport\s*,\s*-informed\s*,\s*by-|\bantibiotic-resistantance-related\?',re.I)
+    r'\breport\s*,\s*-informed\s*,\s*by-|\bantibiotic-resistantance-related\?'
+    r'|\bwater-sectoral\?',re.I)
 _COPY_JOINED_CONJUNCTION = re.compile(r'\b(?:and|but|or)[A-Z][a-z]+')
 
 

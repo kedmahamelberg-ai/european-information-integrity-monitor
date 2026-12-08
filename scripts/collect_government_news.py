@@ -29,7 +29,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT / "src"))
 from eiim.storage import Store
-from government_reviews import apply_confirmed_corrections
+from government_reviews import apply_confirmed_corrections,load_confirmed_corrections
 from government_tls import official_tls_context
 from government_copy_contract import (COPY_FACT_GUIDANCE, copy_fact_issues,
                                       invented_translation_notice, unsupported_copy_artifacts)
@@ -4650,7 +4650,7 @@ def main():
     existing=canonical_government_items(state.get("items",[])); sources_status=[]; candidates=[]; discovered_links={}; article_failures=[]; model_failures=[]
     ai_source_cache={}
     identity_index=index_records(existing.values())
-    corrections=json.loads(CORRECTIONS.read_text()) if CORRECTIONS.exists() else []
+    corrections=load_confirmed_corrections(CORRECTIONS)
     correction_map={x["id"]:x for x in corrections if x.get("id")}
     summary_overrides=json.loads(SUMMARY_OVERRIDES.read_text()) if SUMMARY_OVERRIDES.exists() else []
     summary_override_map={x["id"]:x for x in summary_overrides}
