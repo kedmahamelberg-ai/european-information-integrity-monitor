@@ -49,6 +49,19 @@ def numbered_quote_prefix(source,quote):
     return None
 
 
+def ai_quote_only_middle_of_list(quote):
+    """Hold an AI mention offered only as one middle entry of a broad list.
+
+    This is a review gate, never an automatic negative AI decision. A source
+    with a concrete AI project should supply that project's own evidence.
+    """
+    value = str(quote or '')
+    for match in re.finditer(r'\b(?:artificial intelligence|AI)\b', value, re.I):
+        if value[:match.start()].rstrip().endswith(',') and value[match.end():].lstrip().startswith(','):
+            return True
+    return False
+
+
 def fused_copy_artifacts(source,fields):
     """Only observed spacing corruptions; never split words by dictionary guess."""
     original=(source or '').casefold()
