@@ -1,0 +1,71 @@
+{
+  "item": {
+    "country": "Canada",
+    "country_code": "CA",
+    "url": "https://www.canada.ca/en/space-agency/news/2026/12/canadian-youth-connect-with-canadian-space-agency-astronaut-through-lets-talk-science-nationwide-contest.html",
+    "title": "Canadian youth connect with Canadian Space Agency astronaut through Let’s Talk Science nationwide contest",
+    "published_at": "2026-12-02T05:00:00+00:00",
+    "source_language": "en",
+    "published_date": "2026-12-02",
+    "publication_precision": "day",
+    "source_aliases": [
+      "https://www.canada.ca/fr/agence-spatiale/nouvelles/2026/12/des-eleves-canadiens-entrent-en-contact-avec-un-astronaute-de-lagence-spatiale-canadienne-grace-a-un-concours-de-parlons-sciences.html"
+    ],
+    "source_extraction_version": "canada-official-news-body-v2",
+    "source_text_sha256": "14285b5c7aee013d5f1e8b318d375d4ab9c0ff0e79b547f9dd48240989845840",
+    "id": "83d7c2b92f3aa0ca9a72",
+    "classification_status": "provisional",
+    "english_summary": "Canadian students connected with an astronaut in an education event promoting space and STEM careers.",
+    "evidence_status": "reported",
+    "evidence_quote": "",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Mélanie Joly",
+        "summary": "Joly supports opportunities for young Canadians to engage with astronauts and STEM to inspire future discovery.",
+        "target": "Young Canadians’ engagement with astronauts and STEM",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "we are helping turn curiosity into ambition and ambition into discovery."
+      }
+    ],
+    "confidence": 0.98,
+    "short_rationale": "This is an educational outreach announcement about a student contest and astronaut call. References to food security, food sovereignty, climate change and AI appear as broad challenges highlighted by programming, not as specific security risks, policies, protections or actions. Space exploration is presented as inspiration and STEM education, not space security.",
+    "ticker_message": "Canadian students connected with an astronaut in an education event promoting space and STEM careers.",
+    "topics": [],
+    "relevance": "not_related",
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-3",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-7",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 4309,
+    "translated_text_chars": 4309,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "incidental_ai_reference"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "finding": {
+    "country_code": "CA",
+    "source_url": "https://www.canada.ca/en/space-agency/news/2026/12/canadian-youth-connect-with-canadian-space-agency-astronaut-through-lets-talk-science-nationwide-contest.html",
+    "issues": [
+      {
+        "field": "title",
+        "kind": "source_extraction",
+        "evidence": "Canadian youth connect with Canadian Space Agency astronaut through Let’s Talk Science nationwide contest",
+        "explanation": "The saved title says “Canadian” youth and astronaut, but the official page title is “Canadian youth connect with Canadian Space Agency astronaut through Let’s Talk Science nationwide contest.” No factual mismatch."
+      }
+    ],
+    "status": "candidate_requires_source_review",
+    "checked_at": "2026-12-08T05:30:48.324041+00:00"
+  },
+  "source_sha256": "14285b5c7aee013d5f1e8b318d375d4ab9c0ff0e79b547f9dd48240989845840",
+  "source_article_title": "Canadian youth connect with Canadian Space Agency astronaut through Let’s Talk Science nationwide contest",
+  "expected_audit_fingerprint": "0aa044d5493a6cc28bfcc24c850026d217bbf4570832b6fd419b3c2367f04773"
+}
