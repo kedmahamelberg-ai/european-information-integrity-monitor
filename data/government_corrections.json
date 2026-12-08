@@ -15250,5 +15250,36 @@
       "english_summary"
     ],
     "review_note": "Complete original read. Repair malformed generated prose only; keep future recommendations/report status (Estonia) and the original 10% by 2030 mortality target (Sweden). Preserve all labels, independent AI decision, attributed positions, signed reviews and failed/completed pins. Broader topic/all-field QA remains separate."
+  },
+  {
+    "id": "bbba1097cfc3348ac408",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T10:08:00+00:00",
+    "source_url": "https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-07-nordurlond-og-eystrasaltsrikin-efla-samstarf-um-netoryggi",
+    "reviewed_source_sha256": "d3095ce7b77b0aff5a4f0bc3f172571158c4682491d159244e9593afb0e53d21",
+    "reviewed_source_text": "7. desember 2026 / Utanríkisráðuneytið Norðurlönd og Eystrasaltsríkin efla samstarf um netöryggi Fulltrúar netöryggisyfirvalda Norðurlanda og Eystrasaltsríkjanna. Fulltrúar netöryggisyfirvalda Norðurlanda og Eystrasaltsríkjanna komu nýverið saman á fyrsta fundi Nordic Baltic Cyber Consortium (NBCC) í Kaupmannahöfn. Með fundinum hefst nýr áfangi í samstarfinu, sem miðar að því að efla sameiginlegar varnir gegn netógnum og styrkja upplýsingamiðlun á sviði netöryggis. Að NBCC standa Danmörk, Svíþjóð, Noregur, Finnland, Ísland, Eistland, Lettland og Litháen. Danska stofnunin um samfélagsöryggi (Styrelsen for Samfundssikkerhed) leiðir samstarfið og samhæfir það frá Kaupmannahöfn. Samstarfið felur meðal annars í sér aukna miðlun upplýsinga um netatvik, netógnir og veikleika, samnýtingu netógnargreininga og þróun nýrrar tækni. Þannig skapast sameiginleg stöðumynd af netógnum á svæðinu og meiri geta til að greina netárásir og bregðast við þeim. „Netöryggi er orðið órjúfanlegur hluti af öryggi og vörnum Íslands. Ógnirnar beinast ekki að einstaka ríki heldur svæðinu öllu og því skiptir sköpum að við stöndum þétt saman með okkar nánustu bandalagsríkjum,\" segir Þorgerður Katrín Gunnarsdóttir utanríkisráðherra. \"Í NBCC fær Ísland aðgang að þekkingu og upplýsingum sem gera okkur betur kleift að greina hættur snemma og vernda mikilvæga innviði, stofnanir og fyrirtæki sem almenningur á Íslandi reiðir sig á sínu hversdagslífi.\" NBCC er styrkt af Evrópusambandinu og er ætlað að leggja traustan grunn að samstarfi Norðurlanda og Eystrasaltsríkjanna á sviði netöryggis til framtíðar. Magni R. Sigurðsson, forstöðumaður CERT-IS hjá utanríkisráðuneytinu, tók þátt í fundinum fyrir hönd Íslands. Utanríkismál Öryggis- og varnarmál Netöryggi Til baka Var efnið hjálplegt? Nei Já",
+    "source_evidence_fingerprint": "23fbe7f506a840edec9428d8ee8e810e170f1da1ec36622abd86c9f09f0f6400",
+    "reviewed_identity": {
+      "url": "https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-07-nordurlond-og-eystrasaltsrikin-efla-samstarf-um-netoryggi",
+      "title": "Norðurlönd og Eystrasaltsríkin efla samstarf um netöryggi",
+      "published_at": "2026-12-07T00:00:00+00:00",
+      "source_text_chars": 1779,
+      "translated_text_chars": 2053
+    },
+    "source_text_sha256": "d3095ce7b77b0aff5a4f0bc3f172571158c4682491d159244e9593afb0e53d21",
+    "source_metadata_only": true,
+    "metadata_before": {
+      "english_summary": "The Nordic Baltic Cyber Consortium held its first meeting in Copenhagen, beginning cooperation among eight countries on sharing cyber incident and threat information, threat analyses and technology development. Led from Copenhagen by Denmark’s societal security agency and funded by the EU, the consortium aims tostrengthen,defences,regionalcybersecurity,andIceland’saccess,toinformation.",
+      "ticker_message": "Nordic and Baltic countries launch a consortium to strengthen cyber defences and protect critical infrastructure."
+    },
+    "metadata_after": {
+      "english_summary": "Eight Nordic and Baltic countries began cyber-defence cooperation through the Nordic Baltic Cyber Consortium. Denmark’s societal-security agency coordinates it from Copenhagen. EU funding supports the work, which aims to improve threat-information sharing, joint situational awareness and Iceland’s ability to protect essential infrastructure.",
+      "ticker_message": "Iceland joins Nordic-Baltic cyber cooperation to share threat information and protect important infrastructure, institutions and businesses."
+    },
+    "review_scope": [
+      "english_summary",
+      "ticker_message"
+    ],
+    "review_note": "Complete Icelandic source read and all published fields compared. Repair malformed joined words and make Iceland’s role explicit. The Danish agency’s coordinating role and EU support are independently stated in the original. Existing cyber/critical infrastructure/cooperation topics and attributed positions are source-supported; do not apply the audit’s unsupported funding/role-quotation allegations. Old full model translation is not retained, so full translation audit is not claimed. Keep signed reviews, independentAI and all private pins."
   }
 ]

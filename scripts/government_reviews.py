@@ -164,6 +164,14 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                 stale.append(item["id"])
                 continue
         reviewed_hash = correction.get("reviewed_source_sha256")
+        if (reviewed_hash and item.get('source_revision_pending')
+                and item.get('source_revision_sha256')
+                and reviewed_hash!=item['source_revision_sha256']
+                and correction.get('resolves_source_revision_sha256')!=item['source_revision_sha256']):
+            # A cached review of the old body cannot approve or erase evidence
+            # for a newly observed revision at the same publisher URL.
+            stale.append(item['id'])
+            continue
         if (reviewed_hash and item.get("source_text_sha256")
                 and item["source_text_sha256"] not in
                     {reviewed_hash, correction.get("source_text_sha256")}):
