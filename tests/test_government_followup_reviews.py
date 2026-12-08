@@ -13,9 +13,10 @@ from government_reviews import apply_confirmed_corrections, PRIVATE_CHECKPOINT_F
 class FollowupReviewTests(unittest.TestCase):
     def setUp(self):
         self.cases = json.loads((ROOT / 'tests/fixtures/three-native-missing-viewpoints.json').read_text())
+        self.cases.extend(json.loads((ROOT / 'tests/fixtures/dec6-georgia-canada-viewpoints.json').read_text()))
         self.reviews = {row['id']: row for row in json.loads((ROOT / 'data/government_corrections.json').read_text())}
 
-    def test_three_source_repairs_change_only_viewpoints_and_adopt_the_reviewed_native_hash(self):
+    def test_source_repairs_change_only_viewpoints_and_adopt_the_reviewed_native_hash(self):
         for case in self.cases:
             item = copy.deepcopy(case['private_record'])
             item['ai_announcement_attempt'] = {'status':'failed', 'fingerprint':'keep-exact-failed-input'}
