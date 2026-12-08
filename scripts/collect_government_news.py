@@ -3667,6 +3667,9 @@ def reopen_unscreened_ai_evidence(item):
 
 def ai_model_review_held(item):
     """Keep failed/interrupted requests held; a new clock is not new evidence."""
+    if ((item.get('classification_diagnostics') or {}).get('policy_denial') is True
+            or (item.get('model_evaluation_hold') or {}).get('reason')=='provider_policy_denial'):
+        return True
     attempt=item.get("ai_announcement_attempt") or {}
     if attempt.get("status") in {"started", "failed"}:
         return True
@@ -5053,9 +5056,8 @@ def main():
         'fresh_pending':sum(fresh_pending(x) for x in out['items'])}
     STATE.parent.mkdir(exist_ok=True); state["last_successful_collection_end"]=cursor; save_government_checkpoint(state,out["items"],source_cursors,calibration_complete)
     PUBLIC.parent.mkdir(exist_ok=True)
-    private_fields = {"text", "english_translation", "translation_checkpoint", "recovered_topic_evidence", "ai_announcement_attempt",
-                      "model_recovery_version", "topic_evidence", "classification_diagnostics"}
-    public={**out,"items":[{k:v for k,v in item.items() if k not in private_fields} for item in out["items"]]}
+    from government_reviews import public_government_item
+    public={**out,"items":[public_government_item(item) for item in out["items"]]}
     PUBLIC.write_text(json.dumps(public,ensure_ascii=False,indent=2)+"\n")
     (PUBLIC.parent / "government-source-diagnostics.json").write_text(json.dumps({
         "observed_at":now.isoformat(),"window_start":start.isoformat(),"window_end":end.isoformat(),

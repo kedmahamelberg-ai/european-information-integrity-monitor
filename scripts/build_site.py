@@ -9,7 +9,7 @@ source = ROOT / "apps/dashboard"
 out = ROOT / "build"
 out.mkdir(exist_ok=True)
 from collect_government_news import COLLECTOR_READY_CODES, canonical_government_items, SOURCE_TIMEZONES
-from government_reviews import apply_confirmed_corrections
+from government_reviews import apply_confirmed_corrections,public_government_item
 from government_freshness import stamp_collection_cutoffs, retain_native_publication_day, choose_public_government_snapshot
 government_sources = json.loads((ROOT / "config/government_sources.json").read_text())["sources"]
 (out / "government-sources.json").write_text(json.dumps({"sources": [
@@ -35,8 +35,7 @@ if not gov_public.exists():
         snapshot = {
             "as_of": state.get("last_successful_collection_end"),
             "checkpoint_run_id": (state.get("classification_progress") or {}).get("run_id"),
-            "items": [{k: v for k, v in item.items() if k not in {"text", "english_translation", "translation_checkpoint", "model_recovery_version", "topic_evidence", "recovered_topic_evidence", "classification_diagnostics", "ai_announcement_attempt"}}
-                      for item in state.get("items", [])],
+            "items": [public_government_item(item) for item in state.get("items", [])],
         }
 if not gov_public.exists() and ("--live" in sys.argv or "--camera-only" in sys.argv or "--government-only" in sys.argv):
     request = urllib.request.Request(
@@ -74,6 +73,9 @@ if not gov_public.exists():
 # The interactive dashboard needs display fields, not every research quotation/role.
 # Keep all IDs, labels, dates, source links and page copy; Brief keeps the full feed.
 from government_display import display_snapshot
+full=json.loads(gov_public.read_text())
+full['items']=[public_government_item(item) for item in full['items']]
+gov_public.write_text(json.dumps(full,ensure_ascii=False,indent=2)+'\n')
 (out / "government-display.json").write_text(json.dumps(
     display_snapshot(json.loads(gov_public.read_text())), ensure_ascii=False,
     separators=(",", ":")) + "\n")

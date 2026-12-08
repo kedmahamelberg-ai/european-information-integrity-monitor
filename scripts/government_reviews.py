@@ -33,6 +33,22 @@ PRIVATE_CHECKPOINT_FIELDS = frozenset({
 })
 
 
+def public_government_item(item):
+    """Keep a failed revision as a source stub, never publish its unaccepted prose."""
+    public={k:v for k,v in item.items() if k not in PRIVATE_CHECKPOINT_FIELDS}
+    diagnostics=item.get('classification_diagnostics') or {}
+    if diagnostics.get('policy_denial') is True:
+        public['model_evaluation_hold']={'reason':'provider_policy_denial',
+            'stage':diagnostics.get('stage'),'input_sha256':diagnostics.get('source_sha256')}
+    if item.get('source_revision_pending') and not item.get('human_reviewed'):
+        for field in ('english_summary','ticker_message','short_rationale','evidence_quote',
+                      'roles','topics','viewpoints','viewpoint_structure','related','relevance',
+                      'primary_narrative','secondary_narratives','confidence','source_reviewed',
+                      'translation_complete','translated_text_chars'):
+            public.pop(field,None)
+    return public
+
+
 def source_fingerprint(item):
     """Bind a review to the saved source evidence, independent of AI labels."""
     source = {key: item.get(key) for key in SOURCE_FIELDS}

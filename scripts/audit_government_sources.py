@@ -353,6 +353,9 @@ def classification_hold(item):
 
 
 def audit_one(item):
+    if ((item.get('classification_diagnostics') or {}).get('policy_denial') is True
+            or (item.get('model_evaluation_hold') or {}).get('reason')=='provider_policy_denial'):
+        raise AuditEvaluationError('Current provider policy hold requires external resolution; no model request')
     # Collection readers may update metadata when following a full communiqué.
     # Those updates are source evidence, not replacements for the saved record
     # whose dates, fields and fingerprint this independent audit must check.
@@ -460,6 +463,10 @@ def record_fingerprint(item):
 
 
 def held_model_input(item, previous, finding):
+    if (item.get('source_revision_pending')
+            or (item.get('classification_diagnostics') or {}).get('policy_denial') is True
+            or (item.get('model_evaluation_hold') or {}).get('reason')=='provider_policy_denial'):
+        return True
     failed = (previous.get('outcome') in {'evaluation_incomplete', 'started'}
               or finding.get('status') == 'evaluation_incomplete'
               or any('JSONDecodeError' in issue.get('explanation', '')

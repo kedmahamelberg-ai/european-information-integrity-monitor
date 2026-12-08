@@ -1,5 +1,5 @@
 """Compact, lossless-for-display government projection; full research feed stays separate."""
-DISPLAY_FIELDS = frozenset('id country country_code url full_source_url title published_at published_date publication_precision classification_status related topics primary_narrative secondary_narratives english_summary ticker_message short_rationale confidence source_reviewed human_reviewed'.split())
+DISPLAY_FIELDS = frozenset('id country country_code url full_source_url title published_at published_date publication_precision classification_status related topics primary_narrative secondary_narratives english_summary ticker_message short_rationale confidence source_reviewed human_reviewed source_revision_pending'.split())
 
 def display_snapshot(snapshot):
     items = snapshot.get('items', [])
