@@ -465,7 +465,8 @@ def record_fingerprint(item):
 def held_model_input(item, previous, finding):
     if (item.get('source_revision_pending')
             or (item.get('classification_diagnostics') or {}).get('policy_denial') is True
-            or (item.get('model_evaluation_hold') or {}).get('reason')=='provider_policy_denial'):
+            or (item.get('model_evaluation_hold') or {}).get('reason')=='provider_policy_denial'
+            or (finding.get('diagnostics') or {}).get('policy_denial') is True):
         return True
     failed = (previous.get('outcome') in {'evaluation_incomplete', 'started'}
               or finding.get('status') == 'evaluation_incomplete'
@@ -590,6 +591,26 @@ def ai_copy_integrity(items):
             "source_review_complete": False, "model_requests": 0}
 
 
+def cached_copy_integrity(items):
+    """Flag observed malformed prose on every record; no source/label approval."""
+    findings={}
+    for item in items:
+        fields={key:item.get(key) for key in ('english_summary','ticker_message','short_rationale')}
+        issues=fused_copy_artifacts(item.get('text') or '',fields)
+        if not issues:
+            continue
+        fingerprint=hashlib.sha256(json.dumps({'url':item.get('url'),**fields},
+            ensure_ascii=False,sort_keys=True).encode()).hexdigest()
+        findings[item['id']]={'country_code':item.get('country_code'),'source_url':item.get('url'),
+            'status':'candidate_requires_source_review','input_fingerprint':fingerprint,
+            'human_reviewed':bool(item.get('human_reviewed')),
+            'issues':[{'field':issue['field'],'kind':'editorial','evidence':issue['artifact'],
+                'explanation':'Observed malformed generated prose; inspect the full original before correction.'}
+                for issue in issues]}
+    return {'scope':'Observed malformed cached prose across all topics; no source or label approval',
+            'checked_records':len(items),'findings':findings,'source_review_complete':False,'model_requests':0}
+
+
 def viewpoint_integrity(items):
     """Check every cached record without inventing positions or retrying models."""
     findings = {}
@@ -661,6 +682,11 @@ def main():
     new_copy_ids = sorted(ident for ident, finding in integrity["findings"].items()
         if previous_copy_findings.get(ident, {}).get("input_fingerprint") != finding["input_fingerprint"])
     state["ai_copy_integrity"] = integrity
+    previous_cached_copy=(state.get('cached_copy_integrity') or {}).get('findings',{})
+    cached_copy=cached_copy_integrity(snapshot['items'])
+    new_cached_copy_ids=sorted(ident for ident,finding in cached_copy['findings'].items()
+        if previous_cached_copy.get(ident,{}).get('input_fingerprint')!=finding['input_fingerprint'])
+    state['cached_copy_integrity']=cached_copy
     previous_viewpoint_findings = (state.get('viewpoint_integrity') or {}).get('findings', {})
     viewpoint_check = viewpoint_integrity(snapshot['items'])
     new_viewpoint_ids = sorted(ident for ident, finding in viewpoint_check['findings'].items()
@@ -735,14 +761,18 @@ def main():
         **audit_progress(snapshot["items"], checked, findings, attempted),
         "newly_attempted_ids": processed,
         "ai_copy_integrity": integrity, "newly_ai_copy_flagged_ids": new_copy_ids,
+        "cached_copy_integrity":cached_copy,"newly_cached_copy_flagged_ids":new_cached_copy_ids,
         "viewpoint_integrity": viewpoint_check, "newly_viewpoint_flagged_ids": new_viewpoint_ids,
         "open_candidate_findings": combine_audit_findings(
-            combine_audit_findings(findings, integrity["findings"]), viewpoint_check['findings'])},
+            combine_audit_findings(combine_audit_findings(findings, integrity["findings"]),
+                                  cached_copy['findings']), viewpoint_check['findings'])},
         ensure_ascii=False, indent=2) + "\n")
     print(json.dumps({"attempted": len(processed), "checked_total": len(checked),
                       "open_candidates": len(findings),
                       "ai_copy_announcements_checked": integrity["checked_announcements"],
                       "ai_copy_candidates": len(integrity["findings"]),
+                      "cached_copy_records_checked":cached_copy['checked_records'],
+                      "cached_copy_candidates":len(cached_copy['findings']),
                       "viewpoint_records_checked": viewpoint_check['checked_records'],
                       "viewpoint_candidates": len(viewpoint_check['findings'])}))
 
