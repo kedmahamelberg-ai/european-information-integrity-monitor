@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 
 from collect_government_news import ModelOutputError, validate_ai_announcement_output
-from government_copy_contract import ai_quote_only_middle_of_list
+from government_copy_contract import ai_quote_only_middle_of_list, ai_quote_names_funded_project
 from government_reviews import apply_confirmed_corrections
 
 
@@ -72,6 +72,22 @@ class AiBroadListHoldsTests(unittest.TestCase):
         project = ('Canada will provide $500,000 to commercialize DistillerSR’s '
                    'AI-enabled literature review platform.')
         self.assertFalse(ai_quote_only_middle_of_list(project))
+
+    def test_named_funded_ai_investment_is_not_held_as_an_incidental_list(self):
+        source = ('Novid Inc. is receiving: $965,000 (non-repayable) to invest in '
+                  'new equipment, software, AI, robotics and business systems at '
+                  'its Rosenort operations.')
+        self.assertTrue(ai_quote_only_middle_of_list(source))
+        self.assertTrue(ai_quote_names_funded_project(source))
+        answer = {'substantive': True, 'evidence_quote': source,
+                  'headline': 'Canada funds Novid AI investment',
+                  'summary': 'Novid Inc. is receiving $965,000 to invest in AI and other systems.'}
+        self.assertEqual(validate_ai_announcement_output(source, answer)['status'],
+                         'included')
+        broad = ('The investments will help companies scale in areas including '
+                 'defence, artificial intelligence, life sciences and construction.')
+        self.assertTrue(ai_quote_only_middle_of_list(broad))
+        self.assertFalse(ai_quote_names_funded_project(broad))
 
 
 if __name__ == '__main__':

@@ -1,0 +1,488 @@
+[
+  {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202612/02/content_WS6b0fbcebc6d00ca5f9a0eb49.html",
+    "title": "China remains committed to integrating with world economy for shared development: premier",
+    "published_at": "2026-12-01T16:00:00+00:00",
+    "published_date": "2026-12-02",
+    "publication_precision": "day",
+    "id": "6a6ce3219f5e8c2a0d12",
+    "classification_status": "provisional",
+    "english_summary": "At the “1+10” Dialogue, Li Qiang called for regulatory cooperation against systemic financial risks and greater technology sharing. He said China’s supply capacity helps stabilize industrial and supply chains facing disruption, while reaffirming economic openness.",
+    "relevance": "related",
+    "topics": [
+      "economic_financial_security",
+      "technology_supply_chains"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "Third, over-concentration of capital is building up systemic risks. We need to resolutely promote the diversified and balanced allocation of capital, strengthen prevention and control of international financial risks, and enhance regulatory cooperation to build a stronger firewall against systemic risks.",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Chinese Premier Li Qiang",
+        "summary": "Li calls for diversified capital allocation and regulatory cooperation to prevent systemic financial risks.",
+        "target": "Systemic financial risks",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "Third, over-concentration of capital is building up systemic risks. We need to resolutely promote the diversified and balanced allocation of capital, strengthen prevention and control of international financial risks, and enhance regulatory cooperation to build a stronger firewall against systemic risks."
+      },
+      {
+        "speaker": "Heads of the participating international economic organizations",
+        "summary": "The participating organizations praise China’s economic resilience and growth as a stabilizing force for the world economy.",
+        "target": "China’s economic resilience and growth",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "The heads of the participating organizations applauded China's new achievements in high-quality development, and said that the Chinese economy, with its resilience and growth, provides a stabilizing force and an important engine for the world economy."
+      }
+    ],
+    "confidence": 0.96,
+    "short_rationale": "Li identifies capital concentration as a systemic financial risk and calls for preventive regulation and diversified allocation. He also describes China’s supply capability as protecting global industrial and supply chains against severing risks. AI appears only in a cooperation-sector list and does not qualify separately.",
+    "ticker_message": "Li urges cooperation against systemic financial risks and says China helps stabilize threatened supply chains.",
+    "topic_contract_version": "government-topics-1",
+    "related": true,
+    "primary_narrative": "economic_financial_security",
+    "secondary_narratives": [
+      "technology_supply_chains"
+    ],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 4876,
+    "translated_text_chars": 4876,
+    "translation_complete": true,
+    "source_text_sha256": "185466ce119a8b9cb65d720a1e047455068a299b37e2526302f9d9876d3fef54",
+    "source_language": "en",
+    "human_reviewed": false,
+    "source_reviewed": true,
+    "ai_announcement": {
+      "status": "included",
+      "evidence_quote": "The participating organizations also expressed readiness to strengthen cooperation with China in such areas as trade, finance, AI, green transition and poverty alleviation, uphold multilateralism and supply chain stability, and promote sustainable development.",
+      "headline": "International organizations express readiness to cooperate with China on AI",
+      "summary": "At the Dec. 2, 2026, dialogue in Xiamen, participating international organizations expressed readiness to strengthen cooperation with China on AI, alongside trade, finance, green transition and other areas."
+    },
+    "ai_announcement_review_version": 1
+  },
+  {
+    "country": "Canada",
+    "country_code": "CA",
+    "url": "https://www.canada.ca/en/department-finance/news/2026/11/minister-champagne-advances-financial-trade-and-investment-partnerships-with-qatar-and-the-united-arab-emirates.html",
+    "title": "Minister Champagne advances financial, trade and investment partnerships with Qatar and the United Arab Emirates",
+    "published_at": "2026-11-26T05:00:00+00:00",
+    "published_date": "2026-11-26",
+    "publication_precision": "day",
+    "id": "0e5d69e1dd8833a17361",
+    "english_summary": "Minister Champagne visited Qatar and the UAE from November 21 to 26, 2026, promoting Canadian investment opportunities and stronger commercial ties. The release highlights Canadian financial-sector expansions in the Gulf and recent investment agreements, alongside cooperation in technology, government services and other sectors.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Department of Finance Canada",
+        "summary": "Canada describes Minister Champagne’s Gulf visit and investment agreements as ways to expand trade and investment ties and create opportunities for Canadian businesses.",
+        "target": "Canada’s financial, trade and investment partnerships with Qatar and the UAE",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "By deepening our partnerships with Qatar and the United Arab Emirates, we are attracting the investment that creates good jobs for Canadian workers"
+      }
+    ],
+    "confidence": 0.91,
+    "short_rationale": "The release describes routine investment promotion, commercial partnerships and investor protections, but identifies no strategic economic vulnerability, essential-system dependency or other concrete security risk or resilience measure. Mentions of energy, critical minerals, AI and defence are opportunities or sectors, not substantive security propositions.",
+    "ticker_message": "Canada promotes investment and commercial partnerships with Qatar and the UAE.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classification_status": "provisional",
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 5987,
+    "translated_text_chars": 6036,
+    "translation_complete": true,
+    "source_aliases": [
+      "https://www.canada.ca/fr/ministere-finances/nouvelles/2026/11/le-ministre-champagne-fait-progresser-les-partenariats-avec-le-qatar-et-les-emirats-arabes-unis-dans-le-domaine-des-finances-du-commerce-et-de-linv.html"
+    ],
+    "ai_announcement": {
+      "status": "included",
+      "evidence_quote": "highlighting opportunities in infrastructure, energy, critical minerals, artificial intelligence, digital infrastructure, advanced manufacturing and financial services.",
+      "headline": "Canada’s Finance Minister Promotes AI Opportunities During Gulf Investment Visit",
+      "summary": "During his November 21–26, 2026 visit to Qatar and the UAE, Finance Minister François-Philippe Champagne promoted Canada as an investment destination, including opportunities in artificial intelligence. The release describes AI as an investment opportunity, not a new AI policy or funding allocation."
+    },
+    "ai_announcement_review_version": 1
+  },
+  {
+    "country": "Canada",
+    "country_code": "CA",
+    "url": "https://www.canada.ca/en/department-finance/news/2026/11/biographical-notes--ellen-yifan-chen.html",
+    "title": "Biographical Notes – Ellen Yifan Chen",
+    "published_at": "2026-11-17T05:00:00+00:00",
+    "source_language": "en",
+    "published_date": "2026-11-17",
+    "publication_precision": "day",
+    "source_aliases": [
+      "https://www.canada.ca/fr/ministere-finances/nouvelles/2026/11/notice-biographique--ellen-yifan-chen.html"
+    ],
+    "source_extraction_version": "canada-official-news-body-v2",
+    "source_text_sha256": "2ce379e974495cd3b4ca53524db5d8db7a6b12ca7b2839878a06474ab4339fca",
+    "id": "ea3fd2d3e10dcb1647fc",
+    "classification_status": "provisional",
+    "english_summary": "The backgrounder outlines Ellen Yifan Chen’s legal, corporate and governance experience, including her current role at TELUS, prior work at Audiokinetic, board service with the National Battlefields Commission, and her education and professional credentials.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Department of Finance Canada",
+        "summary": "The backgrounder provides biographical information about Ellen Yifan Chen, including her legal, corporate, governance and board experience.",
+        "target": "Ellen Yifan Chen’s professional background and qualifications",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "Ms. Ellen Yifan Chen is a corporate executive, trilingual lawyer and governance specialist"
+      }
+    ],
+    "confidence": 0.98,
+    "short_rationale": "This is a biographical backgrounder. References to cyber-resilience, AI, privacy and critical digital infrastructure describe Ms. Chen’s professional responsibilities, not a concrete security risk, protection measure or resilience action by the communication.",
+    "ticker_message": "Finance Canada publishes biographical notes on governance specialist Ellen Yifan Chen.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 1870,
+    "translated_text_chars": 1853,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "included",
+      "evidence_quote": "Ms. Chen currently serves as Principal Counsel at TELUS, where she advises on enterprise cyber resilience strategy, artificial intelligence, and privacy in support of critical digital infrastructure.",
+      "headline": "Finance Canada Backgrounder Notes Ellen Yifan Chen’s Work Advising TELUS on Artificial Intelligence",
+      "summary": "A Department of Finance Canada backgrounder describes Ellen Yifan Chen’s role as TELUS Principal Counsel, advising on artificial intelligence, enterprise cyber resilience strategy and privacy in support of critical digital infrastructure."
+    },
+    "ai_announcement_review_version": 1
+  },
+  {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/17/content_WS6afbfe76c6d00ca5f9a0e57c.html",
+    "title": "Xi says improvement, development of China-Canada relations right choice",
+    "published_at": "2026-11-16T16:00:00+00:00",
+    "published_date": "2026-11-17",
+    "publication_precision": "day",
+    "id": "924de6d09540e4772508",
+    "classification_status": "provisional",
+    "english_summary": "Xi Jinping and Mark Carney discussed strengthening China-Canada relations through political trust, expanded cooperation, people-to-people exchanges and multilateral coordination. Carney said Canada would pursue cooperation across several sectors and work with China to promote Asia-Pacific stability, multilateralism and free trade.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "Xi said China and Canada should better coordinate efforts to deepen cooperation in traditional areas such as trade, energy, agriculture and finance",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Xi Jinping",
+        "summary": "Xi advocated improving China-Canada relations and expanding bilateral cooperation, while managing disagreements and coordinating on multilateral governance.",
+        "target": "China-Canada relations and international cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "China is ready to work with Canada to further advance their new strategic partnership"
+      },
+      {
+        "speaker": "Mark Carney",
+        "summary": "Carney supported deepening cooperation with China in trade, investment, energy, agriculture, AI and other areas, and advancing Asia-Pacific cooperation and free trade.",
+        "target": "Canada-China relations and regional cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Canada will work with China to pursue stronger cooperation in trade, investment, new energy, agricultural products, artificial intelligence, tourism and other areas"
+      }
+    ],
+    "confidence": 0.94,
+    "short_rationale": "The article reports a diplomatic meeting and proposals for bilateral cooperation in trade, energy, agriculture and other areas, but states no concrete security risk, protection measure, strategic dependency or resilience action. AI is listed as a cooperation area without a specific AI security measure.",
+    "ticker_message": "Xi and Carney call for broader China-Canada cooperation and stronger bilateral ties.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 3173,
+    "translated_text_chars": 3151,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "included",
+      "evidence_quote": "Canada will work with China to pursue stronger cooperation in trade, investment, new energy, agricultural products, artificial intelligence, tourism and other areas, reduce the list of irritants, and expand the list of cooperation, he said.",
+      "headline": "Carney Says Canada Will Pursue Stronger AI Cooperation with China",
+      "summary": "During his Nov. 17, 2026 meeting with Xi Jinping, Canadian Prime Minister Mark Carney said Canada would work with China to pursue stronger cooperation in artificial intelligence, among other areas; the statement describes an intention, not an implemented measure."
+    },
+    "ai_announcement_review_version": 1
+  },
+  {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/06/content_WS6aede1eac6d00ca5f9a0e265.html",
+    "title": "Chinese premier holds talks with Austrian chancellor",
+    "published_at": "2026-11-05T16:00:00+00:00",
+    "published_date": "2026-11-06",
+    "publication_precision": "day",
+    "id": "2eb15fca5198006e120d",
+    "classification_status": "provisional",
+    "english_summary": "Chinese Premier Li Qiang and Austrian Chancellor Christian Stocker discussed bilateral ties, trade, investment, technology, cultural exchanges and cooperation at multilateral forums during Stocker’s official visit. They witnessed the signing of cooperation documents covering economy and trade, social security and other areas.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "The two sides should strengthen exchanges and cooperation in fields such as culture, tourism and education",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Li Qiang",
+        "summary": "China and Austria should expand cooperation, including in trade, new energy, artificial intelligence, the digital economy and advanced manufacturing.",
+        "target": "China–Austria relations",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "He also called on both sides to expand cooperation in areas such as new energy, artificial intelligence, the digital economy and advanced manufacturing."
+      },
+      {
+        "speaker": "Christian Stocker",
+        "summary": "Austria is willing to deepen practical cooperation with China, including in trade, artificial intelligence, investment, tourism and culture.",
+        "target": "China–Austria relations",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Austria is committed to promoting the friendly strategic partnership between the two countries and is willing to enhance mutual understanding with China, deepen practical cooperation in areas such as economy and trade, artificial intelligence, investment, tourism and culture"
+      }
+    ],
+    "confidence": 0.98,
+    "short_rationale": "This reports a routine bilateral meeting and cooperation agenda. AI and new energy are mentioned as ordinary areas of cooperation, without a specific security risk, strategic dependency or resilience measure.",
+    "ticker_message": "China and Austria agree to deepen bilateral cooperation across trade, technology, culture and other fields.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 2967,
+    "translated_text_chars": 2952,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "included",
+      "evidence_quote": "The premier also called on both sides to expand cooperation in areas such as new energy, artificial intelligence, digital economy and advanced manufacturing.",
+      "headline": "China and Austria Call for Expanded Cooperation on Artificial Intelligence",
+      "summary": "During talks in Beijing on Nov. 6, 2026, Chinese Premier Li Qiang called for China and Austria to expand cooperation in artificial intelligence, among other fields. Austrian Chancellor Christian Stocker also said Austria was willing to deepen practical cooperation in AI."
+    },
+    "ai_announcement_review_version": 1
+  },
+  {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/18/content_WS6ad3f2a0c6d00ca5f9a0dc05.html",
+    "title": "Chinese premier says China ready to strengthen alignment of development strategies with Uzbekistan",
+    "published_at": "2026-10-17T16:00:00+00:00",
+    "published_date": "2026-10-18",
+    "publication_precision": "day",
+    "id": "9138bdf2ebc1d9908d43",
+    "classification_status": "provisional",
+    "english_summary": "During an official visit to Uzbekistan, Chinese Premier Li Qiang and Prime Minister Abdulla Aripov discussed expanding cooperation in infrastructure, trade, agriculture, energy, technology and other fields. They witnessed the signing of cooperation documents and affirmed support for closer bilateral and multilateral ties.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "China stands ready to strengthen the alignment of development strategies with Uzbekistan",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Chinese Premier Li Qiang",
+        "summary": "China is ready to deepen bilateral cooperation across energy, resources, infrastructure, agriculture, AI and other areas.",
+        "target": "Uzbekistan",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "China stands ready to strengthen the alignment of development strategies with Uzbekistan"
+      },
+      {
+        "speaker": "Uzbek Prime Minister Abdulla Aripov",
+        "summary": "Uzbekistan is willing to advance railway and other bilateral projects and expand cooperation in trade, energy, minerals, technology and other fields.",
+        "target": "China",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "fully promote the construction of the China-Kyrgyzstan-Uzbekistan railway"
+      }
+    ],
+    "confidence": 0.94,
+    "short_rationale": "The report describes routine bilateral cooperation and diplomatic engagement. It states no concrete security risk, strategic dependency, protection measure, or resilience action. AI and energy are cooperation areas, not security propositions here.",
+    "ticker_message": "China and Uzbekistan pledge broader cooperation across infrastructure, energy, agriculture and technology.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 3978,
+    "translated_text_chars": 3973,
+    "translation_complete": true,
+    "human_reviewed": false,
+    "source_reviewed": true,
+    "ai_announcement": {
+      "status": "included",
+      "evidence_quote": "China stands ready to strengthen the alignment of development strategies with Uzbekistan and deepen cooperation in energy and resources, artificial intelligence, modern agriculture and other areas.",
+      "headline": "Li Qiang proposes deeper China-Uzbekistan cooperation on artificial intelligence",
+      "summary": "During talks in Tashkent on Oct. 17, 2026, Chinese Premier Li Qiang said China was ready to deepen cooperation with Uzbekistan in artificial intelligence, among other fields. Uzbek Prime Minister Abdulla Aripov also said Uzbekistan was willing to deepen cooperation with China in artificial intelligence."
+    },
+    "ai_announcement_review_version": 1
+  },
+  {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/16/content_WS6ad16ec0c6d00ca5f9a0db71.html",
+    "title": "Chinese premier holds talks with Togo's president of Council of Ministers",
+    "published_at": "2026-10-15T16:00:00+00:00",
+    "published_date": "2026-10-16",
+    "publication_precision": "day",
+    "id": "86d6d37ed232fedce144",
+    "classification_status": "provisional",
+    "english_summary": "Li Qiang and Faure Gnassingbé discussed strengthening China-Togo ties and cooperation in trade, agriculture, infrastructure, finance and other areas. They also addressed people-to-people exchanges, China-Africa cooperation, regional stability and Togo’s support for the one-China principle.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "Li said that China is willing to work with Togo to always remain good brothers and good partners who trust each other.",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Chinese Premier Li Qiang",
+        "summary": "China seeks to deepen bilateral cooperation and contribute to peace and development in Africa.",
+        "target": "Togo and African countries",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "actively implement the 10 partnership actions between China and Africa"
+      },
+      {
+        "speaker": "Togo President of the Council of Ministers Faure Essozimna Gnassingbé",
+        "summary": "Togo supports the one-China principle, closer practical cooperation, and dialogue and coordination to support regional peace and stability.",
+        "target": "China and regional African issues",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Togo supports resolving differences and addressing hotspot issues in Africa through dialogue, and is willing to strengthen multilateral coordination with China to safeguard regional peace and stability"
+      }
+    ],
+    "confidence": 0.95,
+    "short_rationale": "This is a routine bilateral meeting focused on development and cooperation. References to regional peace and stability do not identify a concrete security risk, protection measure, or resilience action; AI is only listed among cooperation fields.",
+    "ticker_message": "China and Togo discuss expanding bilateral development and trade cooperation.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 3150,
+    "translated_text_chars": 3141,
+    "translation_complete": true,
+    "human_reviewed": false,
+    "source_reviewed": true,
+    "ai_announcement": {
+      "status": "included",
+      "evidence_quote": "Togo firmly supports the one-China principle, and is willing to deepen practical cooperation with China in such fields as economy and trade, investment, agricultural products, customs quarantine science and technology, artificial intelligence, infrastructure, and education and training, to improve the well-being of the two peoples, he said.",
+      "headline": "Togo Expresses Willingness to Deepen Practical Cooperation with China on Artificial Intelligence",
+      "summary": "During talks in Beijing on Oct. 15, 2026, Togo’s President of the Council of Ministers Faure Essozimna Gnassingbé said Togo was willing to deepen practical cooperation with China in areas including artificial intelligence; the release reports a stated willingness, not an implemented cooperation measure."
+    },
+    "ai_announcement_review_version": 1
+  },
+  {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/13/content_WS6acd753dc6d00ca5f9a0da20.html",
+    "title": "Chinese premier meets Vietnam's National Assembly chairman",
+    "published_at": "2026-10-12T16:00:00+00:00",
+    "published_date": "2026-10-13",
+    "publication_precision": "day",
+    "id": "f009d69947424b1476dd",
+    "classification_status": "provisional",
+    "english_summary": "Chinese Premier Li Qiang and Vietnam’s National Assembly chairman Tran Thanh Man discussed strengthening bilateral friendship, trade, cooperation, and legislative and people-to-people exchanges. Man reaffirmed Vietnam’s one-China policy and support for close relations, while welcoming China’s development achievements.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "Li said China is willing to work with Vietnam to continue their traditional friendship, enhance unity and mutual trust, expand mutually beneficial cooperation",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Li Qiang",
+        "summary": "China is willing to deepen friendship, economic cooperation and coordination with Vietnam, including in multilateral forums to address risks and challenges.",
+        "target": "China-Vietnam relations and regional cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "China is ready to enhance communication and collaboration with Vietnam under multilateral frameworks such as APEC, China-ASEAN and Lancang-Mekong Cooperation to jointly address risks and challenges"
+      },
+      {
+        "speaker": "Tran Thanh Man",
+        "summary": "Vietnam regards China as a foreign-relations priority, adheres to the one-China policy and supports exchanges with China.",
+        "target": "China and bilateral relations",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Vietnam has always regarded China as a top priority and a strategic choice in its foreign relations, firmly adheres to the one-China policy"
+      }
+    ],
+    "confidence": 0.95,
+    "short_rationale": "This reports a routine bilateral meeting and broad cooperation commitments. References to regional stability, risks and challenges, AI, and clean energy do not state a concrete security risk, protection measure, essential-system dependency, territorial claim, or resilience action.",
+    "ticker_message": "China and Vietnam pledge closer cooperation across trade, connectivity, energy and regional forums.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": true,
+    "calibration_item": false,
+    "source_text_chars": 2537,
+    "translated_text_chars": 2552,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "included",
+      "evidence_quote": "continuously improve the quality and efficiency of cooperation in areas such as connectivity, artificial intelligence, clean energy and the digital economy.",
+      "headline": "Li Qiang calls for stronger China-Vietnam cooperation, including in artificial intelligence",
+      "summary": "At a meeting in Beijing on Oct. 12, 2026, Chinese Premier Li Qiang said China was ready to work with Vietnam to improve cooperation in areas including artificial intelligence, connectivity, clean energy and the digital economy."
+    },
+    "ai_announcement_review_version": 1
+  },
+  {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/10/content_WS6aca3ea8c6d00ca5f9a0d9a7.html",
+    "title": "China, EU reaffirm stable, balanced ties as key trading partners: commerce ministry",
+    "published_at": "2026-10-09T16:00:00+00:00",
+    "published_date": "2026-10-10",
+    "publication_precision": "day",
+    "id": "b3d8d1f52a8edb0c1b0b",
+    "classification_status": "provisional",
+    "english_summary": "China and the EU reaffirmed their commitment to stable, balanced trade and agreed to address differences through dialogue under WTO rules. They discussed market access, tariffs, export controls and cooperation, and scheduled their next mechanism meeting for March 2027.",
+    "relevance": "related",
+    "topics": [
+      "economic_financial_security",
+      "technology_supply_chains",
+      "diplomacy_alliances"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "Stable and healthy China-EU economic and trade relations serve their shared interests and also inject certainty and positive momentum into global economic growth and the stability of industrial and supply chains",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Chinese Ministry of Commerce official",
+        "summary": "China and the EU should manage trade differences through dialogue and maintain stable, balanced trade ties, which the official says support supply-chain stability.",
+        "target": "China-EU trade relationship",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "China and the EU had both the willingness and the wisdom to manage and properly resolve differences through dialogue and consultation, effectively preventing tensions from escalating"
+      }
+    ],
+    "confidence": 0.93,
+    "short_rationale": "The official describes trade and economic relations as supporting industrial and supply-chain stability and reports bilateral consultation to manage trade differences. Trade-security framing is substantive, but no specific AI action is described.",
+    "ticker_message": "China and the EU reaffirm trade dialogue, aiming to manage differences and support supply-chain stability.",
+    "related": true,
+    "primary_narrative": "economic_financial_security",
+    "secondary_narratives": [
+      "technology_supply_chains",
+      "diplomacy_alliances"
+    ],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 3768,
+    "translated_text_chars": 3749,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "included",
+      "evidence_quote": "They agreed that China and the EU have significant potential for cooperation in new energy, artificial intelligence, trade in services, the digital economy, and green and low-carbon development, and that they could further explore new opportunities and expand areas of cooperation.",
+      "headline": "China and EU Identify AI as a Potential Area for Further Cooperation",
+      "summary": "At their trade and investment consultation meeting in Beijing, China and the EU identified artificial intelligence as an area with potential for cooperation and agreed to explore opportunities; the statement does not announce a specific AI initiative."
+    },
+    "ai_announcement_review_version": 1
+  }
+]
