@@ -3624,6 +3624,9 @@ def validate_ai_announcement_output(source, result):
         raise ModelOutputError("ai_announcement_missing_quote")
     if not source_contains_quotes(source, {"evidence_quote": quote}):
         raise ModelOutputError("ai_announcement_quote_not_in_source")
+    from government_copy_contract import numbered_quote_prefix
+    if numbered_quote_prefix(source,quote) is not None:
+        raise ModelOutputError('ai_announcement_quote_crosses_numbered_item_boundary')
     if not ai_reference(quote):
         raise ModelOutputError("ai_announcement_quote_lacks_ai")
     if not 1 <= len(headline.split()) <= 18:
@@ -4003,6 +4006,7 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
         )
     if ai_announcement:
         task = (
+            "Keep evidence quotations within their source proposition; never append the next numbered list item's marker. "
             "Independently label whether this complete official government communication reports a "
             "substantive artificial-intelligence development, use, policy, investment, research, "
             "cooperation or risk. This is an AI-news label, independent of the security taxonomy. "

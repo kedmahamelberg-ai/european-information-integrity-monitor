@@ -498,6 +498,7 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                        "reviewed_source_sha256", "reviewed_source_text",
                        "source_evidence_fingerprint", "reviewed_identity",
                        "review_note", "review_scope", "ai_copy_only",
+                       "ai_quote_boundary_only",
                        "ai_announcement_before", "ai_announcement",
                        "native_decision_quote", "native_ai_quote"}
             before, after = correction.get("ai_announcement_before"), correction.get("ai_announcement")
@@ -505,7 +506,9 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             scope=correction.get('review_scope')
             headline_only=scope==['ai_announcement.headline']
             summary_only=scope==['ai_announcement.summary']
-            changed_field='headline' if headline_only else 'summary'
+            quote_only=(scope==['ai_announcement.evidence_quote']
+                        and correction.get('ai_quote_boundary_only') is True)
+            changed_field='headline' if headline_only else ('evidence_quote' if quote_only else 'summary')
             valid = (correction["ai_copy_only"] is True
                      and correction.get("review_origin") == "source_reviewed_agent"
                      and (item.get("classification_status") == "provisional"
@@ -514,7 +517,8 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                      and not item.get("source_revision_pending")
                      and retained_ai_attempt.get("status") not in {"started", "failed"}
                      and not set(correction) - allowed
-                     and (headline_only or summary_only)
+                     and (headline_only or summary_only or quote_only)
+                     and ('ai_quote_boundary_only' not in correction or quote_only)
                      and bool(evidence_fingerprint) and bool(reviewed_hash)
                      and len(reviewed_hash) == 64
                      and isinstance(source, str) and 300 <= len(source) <= 75_000
@@ -529,8 +533,14 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             if valid:
                 from collect_government_news import ai_reference, has_explicit_ai_copy
                 from government_copy_contract import unsupported_copy_artifacts,copy_fact_issues
+                if quote_only:
+                    from government_copy_contract import numbered_quote_prefix
+                    valid=(numbered_quote_prefix(source,before['evidence_quote'])==after['evidence_quote']
+                           and after['evidence_quote'] in source
+                           and ai_reference(after['evidence_quote'])
+                           and not (item.get('classification_diagnostics') or {}).get('policy_denial'))
                 quotes = [correction.get("native_decision_quote"), correction.get("native_ai_quote")]
-                valid = (all(isinstance(quote, str) and 20 <= len(quote) <= 800
+                valid = valid and (all(isinstance(quote, str) and 20 <= len(quote) <= 800
                              and quote in source for quote in quotes)
                          and ai_reference(quotes[1])
                          and 1 <= len(after["headline"].split()) <= 18
