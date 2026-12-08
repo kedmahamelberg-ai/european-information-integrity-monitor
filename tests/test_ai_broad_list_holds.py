@@ -1,14 +1,15 @@
 import copy
 import json
+import sys
 import unittest
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
 
 from collect_government_news import ModelOutputError, validate_ai_announcement_output
 from government_copy_contract import ai_quote_only_middle_of_list
 from government_reviews import apply_confirmed_corrections
-
-
-ROOT = Path(__file__).resolve().parents[1]
 
 
 class AiBroadListHoldsTests(unittest.TestCase):
