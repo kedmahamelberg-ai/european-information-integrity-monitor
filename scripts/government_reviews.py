@@ -468,7 +468,7 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             applied.append(item["id"])
             continue
         if "ai_copy_only" in correction:
-            # Edit one included announcement headline after native-source review;
+            # Edit one included announcement copy field after native-source review;
             # never requalify it, certify other fields, or replace its model seed.
             allowed = {"id", "review_origin", "reviewed_at", "source_url",
                        "reviewed_source_sha256", "reviewed_source_text",
@@ -478,13 +478,19 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                        "native_decision_quote", "native_ai_quote"}
             before, after = correction.get("ai_announcement_before"), correction.get("ai_announcement")
             source = correction.get("reviewed_source_text")
+            scope=correction.get('review_scope')
+            headline_only=scope==['ai_announcement.headline']
+            summary_only=scope==['ai_announcement.summary']
+            changed_field='headline' if headline_only else 'summary'
             valid = (correction["ai_copy_only"] is True
                      and correction.get("review_origin") == "source_reviewed_agent"
-                     and item.get("classification_status") == "provisional"
+                     and (item.get("classification_status") == "provisional"
+                          or (summary_only and item.get('classification_status')=='needs_review'
+                              and item.get('classification_error')=='unsupported_generated_copy_artifact'))
                      and not item.get("source_revision_pending")
                      and retained_ai_attempt.get("status") not in {"started", "failed"}
                      and not set(correction) - allowed
-                     and correction.get("review_scope") == ["ai_announcement.headline"]
+                     and (headline_only or summary_only)
                      and bool(evidence_fingerprint) and bool(reviewed_hash)
                      and len(reviewed_hash) == 64
                      and isinstance(source, str) and 300 <= len(source) <= 75_000
@@ -493,17 +499,22 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                      and set(before) == set(after) == {"status", "evidence_quote", "headline", "summary"}
                      and all(isinstance(value, str) for value in [*before.values(), *after.values()])
                      and before.get("status") == after.get("status") == "included"
-                     and before.get("headline") != after.get("headline")
-                     and all(before[key] == after[key] for key in before if key != "headline")
+                     and before.get(changed_field) != after.get(changed_field)
+                     and all(before[key] == after[key] for key in before if key != changed_field)
                      and item.get("ai_announcement") in (before, after))
             if valid:
                 from collect_government_news import ai_reference, has_explicit_ai_copy
+                from government_copy_contract import unsupported_copy_artifacts,copy_fact_issues
                 quotes = [correction.get("native_decision_quote"), correction.get("native_ai_quote")]
                 valid = (all(isinstance(quote, str) and 20 <= len(quote) <= 800
                              and quote in source for quote in quotes)
                          and ai_reference(quotes[1])
                          and 1 <= len(after["headline"].split()) <= 18
-                         and has_explicit_ai_copy(after["headline"]))
+                         and has_explicit_ai_copy(after["headline"])
+                         and 1<=len(after['summary'].split())<=45
+                         and has_explicit_ai_copy(after['summary'])
+                         and not unsupported_copy_artifacts(source,{'ticker_message':after['headline'],'short_english_summary':after['summary']})
+                         and not copy_fact_issues(source,{'ticker_message':after['headline'],'short_english_summary':after['summary']}))
             if not valid:
                 stale.append(item["id"])
                 continue
