@@ -11506,5 +11506,141 @@
       "english_summary"
     ],
     "review_note": "The exact complete native original and dated official archive were read before collection and checked against the new saved release. Replace the malformed trailing diagnostic source-does-notReport fragment with a complete source-supported summary under45 words. The IBRD amount is an upper bound for a loan being negotiated, not secured or disbursed funding. Preserve source publication7December/event4December, all topics/roles/viewpoints, no_explicit_ai_reference exclusion, ticker, translation status, signed history and private failed/completed inputs. The successful raw translation/model seed was not retained, so the precise internal stage introducing this fragment is unproved; the saved corruption and missing final guard are proved. This is scoped agent copy review, not human or full translation/annex certification."
+  },
+  {
+    "id": "9dfaf61bf0ef304d4ee5",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T00:13:36.581235+00:00",
+    "source_url": "https://mfa.gov.ge/news/753739-saqartvelos-vitse-premierma-sagareo-saqmeta-ministrma-maka-botchorishvilma-dohas-phorumshi-miigho-mo",
+    "reviewed_source_sha256": "77504609cffc366073d9897c85efeb54b97c06fa4d7929b9a33827386c21fb2f",
+    "source_text_sha256": "77504609cffc366073d9897c85efeb54b97c06fa4d7929b9a33827386c21fb2f",
+    "source_evidence_fingerprint": "8e996caee429c47dc039aa8a7a27ebcc773147d29f07ae77f52d945a0a5a530a",
+    "reviewed_identity": {
+      "url": "https://mfa.gov.ge/news/753739-saqartvelos-vitse-premierma-sagareo-saqmeta-ministrma-maka-botchorishvilma-dohas-phorumshi-miigho-mo",
+      "title": "საქართველოს ვიცე-პრემიერმა, საგარეო საქმეთა მინისტრმა მაკა ბოჭორიშვილმა „დოჰას ფორუმში“ მიიღო მონაწილეობა",
+      "published_at": "2026-12-06T09:12:16.808000+00:00",
+      "source_text_chars": 1773,
+      "translated_text_chars": 1731
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Maka Bochorishvili",
+        "summary": "Bochorishvili highlighted Georgia’s important role in connectivity between Europe and Asia.",
+        "target": "Georgia’s role in Europe–Asia connectivity",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "საგარეო საქმეთა მინისტრმა ყურადღება გაამახვილა საქართველოს მნიშვნელოვან როლზე ევროპისა და აზიის დაკავშირებადობის თვალსაზრისით"
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "6fbeae59efe5b40d51856978c119aacc645e964c355e6e230d0c3f094f9b51c6",
+    "review_note": "The exact complete native original and matching 6 December dated archive entry were independently read. Restore one explicitly attributed proposition with a continuous literal source excerpt and an English viewpoint summary. Georgia’s cultural invitation is reported neutrally; routine forum or trade participation is not automatically a security narrative. Preserve all topics, roles, AI decisions, summary/ticker, dates, source identity, translation status, private failed/completed inputs and signed history. This scoped agent metadata review is not human approval or a complete topic/translation/annex audit. The Canadian sport release’s separate proposed safeguarding measure remains on the source/topic review queue; no topic decision is inferred from this viewpoint repair. Complete originals remain private; the public correction retains only the short literal excerpt and evidence digests."
+  },
+  {
+    "id": "23405c3067cab975faca",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T00:13:36.581589+00:00",
+    "source_url": "https://mfa.gov.ge/news/727865-maka-botchorishvili-kataris-muzeumebis-sameurveo-sabtchos-tavmjdomares-sheikha-al-maiasa-bint-hamad",
+    "reviewed_source_sha256": "28486f5354cc8e08cd61271319ac9a6d0d668efb62f38bb6843b30076237d5ec",
+    "source_text_sha256": "28486f5354cc8e08cd61271319ac9a6d0d668efb62f38bb6843b30076237d5ec",
+    "source_evidence_fingerprint": "2c08210108a1d938a0b8b0aff67387039d4915efb9a99c6d3fb24d5ef02f22b9",
+    "reviewed_identity": {
+      "url": "https://mfa.gov.ge/news/727865-maka-botchorishvili-kataris-muzeumebis-sameurveo-sabtchos-tavmjdomares-sheikha-al-maiasa-bint-hamad",
+      "title": "მაკა ბოჭორიშვილი კატარის მუზეუმების სამეურვეო საბჭოს თავმჯდომარეს, შეიხა ალ მაიასა ბინტ ჰამად ბინ ხალიფა ალ-თანის შეხვდა",
+      "published_at": "2026-12-06T08:49:12.823000+00:00",
+      "source_text_chars": 495,
+      "translated_text_chars": 508
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Maka Bochorishvili",
+        "summary": "Bochorishvili invited Qatar Museums chair Sheikha Al Mayassa to visit Georgia.",
+        "target": "A visit to Georgia by Qatar Museums chair Sheikha Al Mayassa",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "მაკა ბოჭორიშვილმა შეიხა ალ მაიასა ბინტ ჰამად ბინ ხალიფა ალ-თანი საქართველოში ვიზიტით მოიწვია."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "b0967cf383e7d3d4c23b727f93ce27cf6d8f9e3720ca50a6fef2363bc5442825",
+    "review_note": "The exact complete native original and matching 6 December dated archive entry were independently read. Restore one explicitly attributed proposition with a continuous literal source excerpt and an English viewpoint summary. Georgia’s cultural invitation is reported neutrally; routine forum or trade participation is not automatically a security narrative. Preserve all topics, roles, AI decisions, summary/ticker, dates, source identity, translation status, private failed/completed inputs and signed history. This scoped agent metadata review is not human approval or a complete topic/translation/annex audit. The Canadian sport release’s separate proposed safeguarding measure remains on the source/topic review queue; no topic decision is inferred from this viewpoint repair. Complete originals remain private; the public correction retains only the short literal excerpt and evidence digests."
+  },
+  {
+    "id": "e45a68cc64eb706f38da",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T00:13:36.581636+00:00",
+    "source_url": "https://www.canada.ca/en/canadian-heritage/news/2026/12/building-canada-strong-through-sport-member-of-parliament-michael-ma-announces-15-million-to-help-badminton-canada-host-the-2027-bwf-world-champion.html",
+    "reviewed_source_sha256": "de8bfc8bb46c70a61a34848d7a9f15f11e0bbf1337e6c3b83db6d652e4c51a0e",
+    "source_text_sha256": "de8bfc8bb46c70a61a34848d7a9f15f11e0bbf1337e6c3b83db6d652e4c51a0e",
+    "source_evidence_fingerprint": "dc8c73c6f0f8ef93d705234862dee599ccc2d1b18882f4a34d4bc65ca8d1ca87",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/canadian-heritage/news/2026/12/building-canada-strong-through-sport-member-of-parliament-michael-ma-announces-15-million-to-help-badminton-canada-host-the-2027-bwf-world-champion.html",
+      "title": "Building Canada Strong through sport: Member of Parliament Michael Ma announces $1.5 million to help Badminton Canada host the 2027 BWF World Championships",
+      "published_at": "2026-12-06T05:00:00+00:00",
+      "source_text_chars": 7390,
+      "translated_text_chars": 7390
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Michael Ma",
+        "summary": "Ma says international badminton events bring the community together and support the local economy.",
+        "target": "Hosting international badminton events",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Events like these bring our community together, support our local economy"
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "5e8eeaa4589eac58c9b135cdf900d8574392321d39a4f019ba47b42d29b5567a",
+    "review_note": "The exact complete native original and matching 6 December dated archive entry were independently read. Restore one explicitly attributed proposition with a continuous literal source excerpt and an English viewpoint summary. Georgia’s cultural invitation is reported neutrally; routine forum or trade participation is not automatically a security narrative. Preserve all topics, roles, AI decisions, summary/ticker, dates, source identity, translation status, private failed/completed inputs and signed history. This scoped agent metadata review is not human approval or a complete topic/translation/annex audit. The Canadian sport release’s separate proposed safeguarding measure remains on the source/topic review queue; no topic decision is inferred from this viewpoint repair. Complete originals remain private; the public correction retains only the short literal excerpt and evidence digests."
+  },
+  {
+    "id": "60448c9cda8c4ebcbab4",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T00:13:36.581677+00:00",
+    "source_url": "https://www.canada.ca/en/global-affairs/news/2026/12/minister-sidhu-strengthens-canada-india-economic-ties-during-visit-to-mumbai-and-new-delhi.html",
+    "reviewed_source_sha256": "5eb48cf45710b20bb9762da15cea75e72c9ed761047420fb06768efd0f905518",
+    "source_text_sha256": "5eb48cf45710b20bb9762da15cea75e72c9ed761047420fb06768efd0f905518",
+    "source_evidence_fingerprint": "b92ccb32da8da0f721b8a8d9f545e66df2f74925596b6b34ad72d05f1e24fe6b",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/global-affairs/news/2026/12/minister-sidhu-strengthens-canada-india-economic-ties-during-visit-to-mumbai-and-new-delhi.html",
+      "title": "Minister Sidhu strengthens Canada-India economic ties during visit to Mumbai and New Delhi",
+      "published_at": "2026-12-06T05:00:00+00:00",
+      "source_text_chars": 3916,
+      "translated_text_chars": 3916
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Maninder Sidhu",
+        "summary": "Sidhu says diversifying trade with partners such as India creates business opportunities and jobs.",
+        "target": "Diversifying trade with India",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Diversifying our trade with partners like India means new opportunities for Canadian businesses, well-paying jobs for our workers"
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "cbf74ae98788f5fb35c5b611a2d1eb09a5cede5eac47a639f3a300ac61c5c7cf",
+    "review_note": "The exact complete native original and matching 6 December dated archive entry were independently read. Restore one explicitly attributed proposition with a continuous literal source excerpt and an English viewpoint summary. Georgia’s cultural invitation is reported neutrally; routine forum or trade participation is not automatically a security narrative. Preserve all topics, roles, AI decisions, summary/ticker, dates, source identity, translation status, private failed/completed inputs and signed history. This scoped agent metadata review is not human approval or a complete topic/translation/annex audit. The Canadian sport release’s separate proposed safeguarding measure remains on the source/topic review queue; no topic decision is inferred from this viewpoint repair. Complete originals remain private; the public correction retains only the short literal excerpt and evidence digests."
   }
 ]
