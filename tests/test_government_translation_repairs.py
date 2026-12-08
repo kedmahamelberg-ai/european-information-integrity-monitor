@@ -1,0 +1,107 @@
+"""One inspected translation chunk is replaced; no rejected request is replayed."""
+import copy
+import hashlib
+import json
+import os
+from pathlib import Path
+import sys
+import unittest
+from unittest.mock import patch
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'scripts'))
+import collect_government_news as collector
+import government_translation_repairs as repairer
+from government_reviews import source_evidence_fingerprint
+
+
+class ReviewedTranslationChunkTests(unittest.TestCase):
+    def fixture(self):
+        review=copy.deepcopy(json.loads((ROOT/'data/government_translation_overrides.json').read_text())[0])
+        source=review['native_source'];sha=review['source_text_sha256']
+        cp={'translation-plan-sentence-v1:'+sha:{'boundary_policy':'sentence-v1'}}
+        for i,chunk in enumerate(collector.translation_chunks(source,sentence_boundaries=True)[:3]):
+            key=hashlib.sha256(('gpt-6-luna\ntranslation-v2\n'+chunk).encode()).hexdigest()
+            # Synthetic accepted outputs; private production checkpoints never
+            # become public regression fixtures.
+            cp[key]={'english_translation':'Accepted completed section '+str(i+1)+'.',
+                     'short_english_summary':'Accepted summary.'}
+        item={'id':review['id'],'url':review['source_url'],'title':'Same official speech',
+              'country_code':'SM','published_at':'2026-09-30T22:00:00+00:00',
+              'source_text_sha256':sha,'source_text_chars':len(source),'translated_text_chars':498,
+              'source_revision_pending':True,'source_revision_sha256':sha,
+              'source_documents':review['documents'],'classification_status':'needs_review',
+              'classification_error':'unsupported_generated_copy_artifact','translation_checkpoint':cp,
+              'topics':[],'relevance':'not_related','viewpoints':[],
+              'ai_announcement':{'status':'unverified','reason':'source_revision_pending'}}
+        review['checkpoint_before_sha256']=repairer.digest(cp)
+        review['source_evidence_fingerprint']=source_evidence_fingerprint(item)
+        return item,review
+
+    def test_exact_repair_adds_only_reviewed_chunk_and_preserves_every_previous_pin(self):
+        item,review=self.fixture();old=copy.deepcopy(item)
+        self.assertEqual(repairer.stage_reviewed_chunks({item['id']:item},[review]),[item['id']])
+        self.assertEqual(item['classification_status'],'pending_classification')
+        self.assertEqual(item['classification_error'],old['classification_error'])
+        self.assertEqual(item['text'],review['native_source']);self.assertFalse(item['translation_complete'])
+        for key,value in old['translation_checkpoint'].items():self.assertEqual(item['translation_checkpoint'][key],value)
+        self.assertEqual(item['translation_checkpoint'][review['checkpoint_key']],review['reviewed_translation'])
+        for field in ('topics','relevance','viewpoints','ai_announcement'):self.assertEqual(item[field],old[field])
+        self.assertEqual(item['translation_checkpoint']['source_bound_chunk_repair_previous']['original_checkpoint'],old['translation_checkpoint'])
+
+    def test_never_requeues_same_repair_after_success_or_another_failure(self):
+        item,review=self.fixture();repairer.stage_reviewed_chunks({item['id']:item},[review])
+        for status in ('needs_review','provisional','pending_classification'):
+            item['classification_status']=status;item['classification_error']='A later held failure'
+            before=copy.deepcopy(item)
+            self.assertEqual(repairer.stage_reviewed_chunks({item['id']:item},[review]),[])
+            self.assertEqual(item,before)
+
+    def test_changed_source_checkpoints_error_and_protected_reviews_remain_held(self):
+        for key,value in [('url','https://example.invalid'),('source_text_sha256','0'*64),
+                          ('title','Changed source'),('source_text_chars',1),('source_revision_pending',False),
+                          ('human_reviewed',True),('source_reviewed',True),
+                          ('classification_error','http_400_invalid_prompt'),
+                          ('classification_diagnostics',{'policy_denial':True}),
+                          ('model_recovery_version','previous-held-input'),
+                          ('classification_failure_history',[{'error':'refusal'}]),
+                          ('withhold_reason','Pinned hold'),('english_translation','A different input'),
+                          ('text','Different native source'),
+                          ('translation_checkpoint',{}),('source_documents',[]),
+                          ('ai_announcement_attempt',{'status':'failed','source':'Pinned source'})]:
+            item,review=self.fixture();item[key]=value;before=copy.deepcopy(item)
+            with self.subTest(key=key),self.assertRaises(RuntimeError):repairer.stage_reviewed_chunks({item['id']:item},[review])
+            self.assertEqual(item,before)
+        item,review=self.fixture()
+        with patch.dict(os.environ,GOVERNMENT_MODEL='different-model'),self.assertRaises(RuntimeError):
+            repairer.stage_reviewed_chunks({item['id']:item},[review])
+
+    def test_changed_reviewed_chunk_or_native_plan_cannot_be_applied(self):
+        for change in [('chunk_source_sha256','0'*64),('checkpoint_key','0'*64),
+                       ('native_source','Other source'),('review_origin','unreviewed')]:
+            item,review=self.fixture();review[change[0]]=change[1];before=copy.deepcopy(item)
+            with self.subTest(field=change[0]),self.assertRaises(RuntimeError):repairer.stage_reviewed_chunks({item['id']:item},[review])
+            self.assertEqual(item,before)
+
+    def test_continuation_calls_only_the_four_never_attempted_chunks_and_summary(self):
+        item,review=self.fixture();old=copy.deepcopy(item)
+        repairer.stage_reviewed_chunks({item['id']:item},[review]);calls=[]
+        def provider(source,classification,**kwargs):
+            calls.append((source,kwargs))
+            if kwargs.get('summary_only'):return {'short_english_summary':'Complete source summary.'}
+            return {'english_translation':'Later translated section.','short_english_summary':'Later summary.'}
+        with patch.object(collector,'ask_openai',side_effect=provider):
+            translated,summary=collector.translate_document(item['text'],item['translation_checkpoint'])
+        chunks=collector.translation_chunks(review['native_source'],sentence_boundaries=True)
+        self.assertEqual([x[0] for x in calls if not x[1].get('summary_only')],chunks[4:])
+        self.assertIn(review['reviewed_translation']['english_translation'],translated)
+        for value in old['translation_checkpoint'].values():
+            if 'english_translation' in value:self.assertIn(value['english_translation'],translated)
+        item['english_translation']=translated;collector.finish_translation_checkpoint(item)
+        saved=item['translation_checkpoint']
+        self.assertEqual(saved['source_bound_chunk_repair_previous']['original_checkpoint'],old['translation_checkpoint'])
+        self.assertEqual(saved['completed_review_translation']['english_translation'],translated)
+        self.assertEqual(saved['completed_review_translation']['source_text'],review['native_source'])
+
+
+if __name__=='__main__':unittest.main()

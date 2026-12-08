@@ -4471,6 +4471,18 @@ def finish_translation_checkpoint(item):
     """Discard completed translation work, retaining reviewed failure history."""
     checkpoint = item.get("translation_checkpoint") or {}
     previous = checkpoint.get("source_bound_summary_previous") or {}
+    reviewed_chunk=checkpoint.get('source_bound_chunk_repair_previous')
+    if reviewed_chunk:
+        # Retain this one recovery's old pins and complete new translation for
+        # independent source review. Neither is included in public snapshots.
+        item['translation_checkpoint']={
+            'source_bound_chunk_repair_previous':reviewed_chunk,
+            'completed_review_translation':{
+                'source_text':item.get('text',''),
+                'source_text_sha256':item.get('source_text_sha256'),
+                'english_translation':item.get('english_translation','')}}
+        if previous:item['translation_checkpoint']['source_bound_summary_previous']=previous
+        return
     if previous:
         item["translation_checkpoint"] = {
             "source_bound_summary_previous": previous,
@@ -4636,6 +4648,15 @@ def main():
     if stale_corrections:
         print(f"Skipped {len(stale_corrections)} government reviews whose source evidence changed",flush=True)
     document_repairs=CORRECTIONS.parent/'government_document_repairs.json'
+    chunk_repairs=CORRECTIONS.parent/'government_translation_overrides.json'
+    chunk_repair_ids=set()
+    if chunk_repairs.exists() and not args.discovery_only and not args.fresh_pending_only:
+        from government_translation_repairs import stage_reviewed_chunks
+        reviewed_chunks=json.loads(chunk_repairs.read_text())
+        if selected_codes:reviewed_chunks=[r for r in reviewed_chunks if existing.get(r['id'],{}).get('country_code') in selected_codes]
+        chunk_repair_ids=set(stage_reviewed_chunks(existing,reviewed_chunks))
+        for ident in sorted(chunk_repair_ids):
+            print(f'Applied source-reviewed translation chunk without replaying failed request: {ident}',flush=True)
     # Stage historical full-document repairs during a normal collection, not
     # during the push-only publication or a continuation of existing inputs.
     if (document_repairs.exists() and not args.classify_only
@@ -4770,6 +4791,7 @@ def main():
         # Approved source-bound repairs reuse translations already paid for and
         # are completed before unrelated fresh archive backfill work.
         candidates.sort(key=lambda item: (
+            item['id'] not in chunk_repair_ids,
             item["id"] not in summary_override_map,
             item.get("model_recovery_version") == CLASSIFIER_PROMPT_VERSION,
             classification_order(item),
