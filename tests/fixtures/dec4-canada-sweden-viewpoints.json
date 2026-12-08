@@ -1,0 +1,184 @@
+[
+  {
+    "private_record": {
+      "country": "Canada",
+      "country_code": "CA",
+      "url": "https://www.canada.ca/en/correctional-service/news/2026/12/assault-of-an-inmate-at-kent-institution.html",
+      "title": "Assault of an inmate at Kent Institution",
+      "published_at": "2026-12-04T05:00:00+00:00",
+      "source_language": "en",
+      "published_date": "2026-12-04",
+      "publication_precision": "day",
+      "source_aliases": [
+        "https://www.canada.ca/fr/service-correctionnel/nouvelles/2026/12/agression-contre-un-detenu-a-letablissement-de-kent.html"
+      ],
+      "source_extraction_version": "canada-official-news-body-v2",
+      "source_text_sha256": "c5115b9e82e57bab544e1844015bfc39a6600d7237012ed17386d8a15902b5a1",
+      "id": "6ab5820f2739c1807876",
+      "classification_status": "provisional",
+      "english_summary": "Correctional Service Canada reported that an inmate was assaulted at Kent Institution on December 2, 2026. The injured inmate was taken to hospital; police and the institution are investigating. The assailant was identified, and the service will review the incident and take appropriate measures.",
+      "evidence_status": "reported",
+      "evidence_quote": "Assault of an inmate at Kent Institution From: Correctional Service Canada News release December 4, 2026 – Agassiz, British Columbia – Correctional Service Canada On December 2, 2026, an inmate was the victim of an assault at Kent Institution, a maximum-security federal institution.",
+      "roles": [],
+      "viewpoint_structure": "single_viewpoint",
+      "viewpoints": [],
+      "confidence": 0.98,
+      "short_rationale": "The release reports an assault at a maximum-security federal institution and says the Correctional Service of Canada will review the incident and take appropriate measures to prevent similar incidents, directly addressing institutional safety and security.",
+      "ticker_message": "Correctional Service Canada is reviewing an inmate assault at Kent Institution to help prevent similar incidents.",
+      "topics": [
+        "other_security"
+      ],
+      "relevance": "related",
+      "topic_contract_version": "government-topics-2",
+      "topic_review_version": "government-topic-review-4",
+      "related": true,
+      "primary_narrative": "other_security",
+      "secondary_narratives": [],
+      "classifier_prompt_version": "government-hybrid-7",
+      "review_sample": false,
+      "calibration_item": false,
+      "source_text_chars": 1006,
+      "translated_text_chars": 1006,
+      "translation_complete": true,
+      "ai_announcement": {
+        "status": "excluded",
+        "reason": "no_ai_in_saved_monitor_record"
+      },
+      "ai_announcement_review_version": 1
+    },
+    "source_sha256": "c5115b9e82e57bab544e1844015bfc39a6600d7237012ed17386d8a15902b5a1"
+  },
+  {
+    "private_record": {
+      "country": "Canada",
+      "country_code": "CA",
+      "url": "https://www.canada.ca/en/fisheries-oceans/news/2026/12/fisheries-and-oceans-canada-authorizes-the-extension-of-the-atlantic-halibut-scientific-fishery-project-in-the-saguenay-fjord.html",
+      "title": "Fisheries and Oceans Canada authorizes the extension of the Atlantic Halibut Scientific Fishery Project in the Saguenay Fjord",
+      "published_at": "2026-12-04T05:00:00+00:00",
+      "source_language": "en",
+      "published_date": "2026-12-04",
+      "publication_precision": "day",
+      "source_aliases": [
+        "https://www.canada.ca/fr/peches-oceans/nouvelles/2026/12/peches-et-oceans-canada-autorise-la-poursuite-du-projet-de-peche-scientifique-du-fletan-atlantique-dans-le-fjord-du-saguenay.html"
+      ],
+      "source_extraction_version": "canada-official-news-body-v2",
+      "source_text_sha256": "e4f6b766a7844c591c5f400ef55a4eafb798147742f786048d3863e7957ab463",
+      "id": "471f3acc9ca4443795f1",
+      "classification_status": "provisional",
+      "english_summary": "On December 4, 2026, Daniel Gobeil announced renewal through 2029 of Contact Nature’s scientific halibut licence for the Saguenay Fjord, allowing research with UQAC and the Musée du Fjord to catch up to 50 halibut annually, at least 85 cm long; recreational fishing remains prohibited.",
+      "evidence_status": "reported",
+      "evidence_quote": "Analysis of these samples will help improve understanding of, among other things, the distribution of Atlantic halibut in the Saguenay Fjord, the stability of its migratory patterns, and the impact of its presence on other groundfish species.",
+      "roles": [],
+      "viewpoint_structure": "single_viewpoint",
+      "viewpoints": [],
+      "confidence": 0.97,
+      "short_rationale": "The renewed scientific fishery project responds to the need to understand the Atlantic halibut population, its migration and its effects on other groundfish, supporting informed resource-conservation decisions.",
+      "ticker_message": "Canada renews Saguenay Fjord halibut research licence through 2029 to study the population, migration and ecosystem interactions.",
+      "topics": [
+        "climate_environment"
+      ],
+      "relevance": "related",
+      "topic_contract_version": "government-topics-2",
+      "topic_review_version": "government-topic-review-4",
+      "related": true,
+      "primary_narrative": "climate_environment",
+      "secondary_narratives": [],
+      "classifier_prompt_version": "government-hybrid-7",
+      "review_sample": false,
+      "calibration_item": false,
+      "source_text_chars": 4538,
+      "translated_text_chars": 4538,
+      "translation_complete": true,
+      "ai_announcement": {
+        "status": "excluded",
+        "reason": "no_ai_in_saved_monitor_record"
+      },
+      "ai_announcement_review_version": 1
+    },
+    "source_sha256": "e4f6b766a7844c591c5f400ef55a4eafb798147742f786048d3863e7957ab463"
+  },
+  {
+    "private_record": {
+      "country": "Sweden",
+      "country_code": "SE",
+      "url": "https://www.regeringen.se/pressmeddelanden/2026/12/nya-statssekreterare-i-regeringskansliet/",
+      "title": "Nya statssekreterare i Regeringskansliet",
+      "published_at": "2026-12-03T23:00:00+00:00",
+      "published_date": "2026-12-04",
+      "publication_precision": "day",
+      "id": "863ea8a75418e8a6c158",
+      "english_summary": "The Government today appointed 23 state secretaries to the Government Offices. Appointments include Johan Stuart as the Prime Minister’s state secretary and Karin Olofsdotter as cabinet secretary to Foreign Minister Ebba Busch; several appointees had previously worked at the Government Offices.",
+      "evidence_status": "reported",
+      "evidence_quote": "",
+      "roles": [],
+      "viewpoint_structure": "single_viewpoint",
+      "viewpoints": [],
+      "confidence": 0.99,
+      "short_rationale": "The source reports routine appointments of state secretaries across government offices and ministries. It states no concrete security risk, protection measure, essential-system dependency, territorial claim, or resilience action, so no security topic or actor role is supported.",
+      "ticker_message": "Sweden appoints 23 state secretaries to government offices.",
+      "topics": [],
+      "relevance": "not_related",
+      "topic_contract_version": "government-topics-2",
+      "topic_review_version": "government-topic-review-4",
+      "related": false,
+      "primary_narrative": "none_unclear",
+      "secondary_narratives": [],
+      "classification_status": "provisional",
+      "classifier_prompt_version": "government-hybrid-7",
+      "review_sample": false,
+      "calibration_item": false,
+      "source_text_chars": 2444,
+      "translated_text_chars": 2358,
+      "translation_complete": true,
+      "ai_announcement": {
+        "status": "excluded",
+        "reason": "no_ai_in_saved_monitor_record"
+      },
+      "ai_announcement_review_version": 1
+    },
+    "source_sha256": "59adf66855ed51648c725f5da0ff6b4d3af6445e6d45520963406e99248ce4f3"
+  },
+  {
+    "private_record": {
+      "country": "Sweden",
+      "country_code": "SE",
+      "url": "https://www.regeringen.se/pressmeddelanden/2026/12/forsvarsministern-deltar-i-amerikansk-forsvarskonferens/",
+      "title": "Försvarsministern deltar i amerikansk försvarskonferens",
+      "published_at": "2026-12-03T23:00:00+00:00",
+      "published_date": "2026-12-04",
+      "publication_precision": "day",
+      "id": "0ae333413ad11937074e",
+      "english_summary": "Minister for Defence Pål Jonson will attend the Ronald Reagan Defense Forum in Simi Valley, California, on 4–5 December. The forum brings together politicians, the armed forces and think tanks to discuss American security. This will be his fourth consecutive year attending.",
+      "evidence_status": "reported",
+      "evidence_quote": "During the visit, the minister takes part in the defence conference Ronald Reagan Defense Forum outside Los Angeles.",
+      "roles": [],
+      "viewpoint_structure": "single_viewpoint",
+      "viewpoints": [],
+      "confidence": 0.98,
+      "short_rationale": "The defence minister participates in a defence conference that brings together politicians, armed forces and think tanks to discuss American security.",
+      "ticker_message": "Swedish Defence Minister Pål Jonson attends the Ronald Reagan Defense Forum in California to discuss American security.",
+      "topics": [
+        "military_defence"
+      ],
+      "relevance": "related",
+      "topic_contract_version": "government-topics-2",
+      "topic_review_version": "government-topic-review-4",
+      "related": true,
+      "primary_narrative": "military_defence",
+      "secondary_narratives": [],
+      "classification_status": "provisional",
+      "classifier_prompt_version": "government-hybrid-7",
+      "review_sample": false,
+      "calibration_item": false,
+      "source_text_chars": 597,
+      "translated_text_chars": 671,
+      "translation_complete": true,
+      "ai_announcement": {
+        "status": "excluded",
+        "reason": "no_ai_in_saved_monitor_record"
+      },
+      "ai_announcement_review_version": 1
+    },
+    "source_sha256": "dff43ab597c6a5f5286eb50043aa86af92ed4168b507021e0dfe52694b4097ec"
+  }
+]
