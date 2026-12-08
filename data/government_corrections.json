@@ -7479,7 +7479,58 @@
     "ticker_message": "LeBlanc will brief media on internal trade barriers after the Committee on Internal Trade meeting.",
     "english_summary": "On December 4, 2026, Minister Dominic LeBlanc is scheduled to update the media on progress to remove internal trade barriers after a Committee on Internal Trade meeting.",
     "short_rationale": "The advisory schedules a media update after the Committee on Internal Trade meeting. It announces routine internal-trade discussions without a concrete security risk, protective measure or essential-system dependency.",
-    "review_note": "Correct the audience to media, not the Committee. Preserve future status and publication/event dates. Remove the unnecessary defensive final summary sentence; existing not-related decision and empty topics retained."
+    "review_note": "Correct the audience to media, not the Committee. Preserve future status and publication/event dates. Remove the unnecessary defensive final summary sentence; existing not-related decision and empty topics retained.",
+    "viewpoints": [
+      {
+        "speaker": "Intergovernmental Affairs (official media advisory)",
+        "summary": "The department announces a planned LeBlanc media update after the Committee on Internal Trade meeting.",
+        "target": "LeBlanc’s planned media update on internal trade barriers",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "will provide an update on progress to remove internal trade barriers"
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/intergovernmental-affairs/news/2026/12/minister-leblanc-to-update-on-progress-to-remove-internal-trade-barriers.html",
+      "title": "Minister LeBlanc to update on progress to remove internal trade barriers",
+      "published_at": "2026-12-03T05:00:00+00:00",
+      "source_text_chars": 750,
+      "translated_text_chars": 750
+    },
+    "viewpoint_source_review": {
+      "id": "663c39da2e5539f2f416",
+      "review_origin": "source_reviewed_agent",
+      "reviewed_at": "2026-12-08T05:19:20.873110+00:00",
+      "source_url": "https://www.canada.ca/en/intergovernmental-affairs/news/2026/12/minister-leblanc-to-update-on-progress-to-remove-internal-trade-barriers.html",
+      "reviewed_source_sha256": "42ce13d07c86887c02ee794a1a38c36e1e90f05ade7f04985fc740a37a4f7f01",
+      "source_text_sha256": "42ce13d07c86887c02ee794a1a38c36e1e90f05ade7f04985fc740a37a4f7f01",
+      "source_evidence_fingerprint": "03b542467c3d3486510f2329fc65009897e52b9aa83d70e58a7c0c6551973f83",
+      "reviewed_identity": {
+        "url": "https://www.canada.ca/en/intergovernmental-affairs/news/2026/12/minister-leblanc-to-update-on-progress-to-remove-internal-trade-barriers.html",
+        "title": "Minister LeBlanc to update on progress to remove internal trade barriers",
+        "published_at": "2026-12-03T05:00:00+00:00",
+        "source_text_chars": 750,
+        "translated_text_chars": 750
+      },
+      "viewpoints_only": true,
+      "viewpoints_before": [],
+      "viewpoint_structure_before": "single_viewpoint",
+      "viewpoints": [
+        {
+          "speaker": "Intergovernmental Affairs (official media advisory)",
+          "summary": "The department announces a planned LeBlanc media update after the Committee on Internal Trade meeting.",
+          "target": "LeBlanc’s planned media update on internal trade barriers",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "will provide an update on progress to remove internal trade barriers"
+        }
+      ],
+      "viewpoint_structure": "single_viewpoint",
+      "review_scope": [
+        "viewpoints"
+      ],
+      "reviewed_quote_sha256": "0592ce1d8cfb469bf622c737d4a38b88950a0b34087f88c8f585978c445d0661",
+      "review_note": "The complete exact official source and matching native archive entry were read. Restore one attributed position through existing source-bound paths. Kosovo’s two participants expressly commit to deeper relations, without inferring a security topic from a list of possible cooperation sectors. Joly expressly supports youth engagement with astronauts/STEM; the programming’s broad list including AI is incidental and does not create substantive AI eligibility. The Montenegro personnel notice and three Canadian media advisories remain neutral institutional reporting, not personal endorsement or completed event/policy outcomes. Publication and future event dates remain distinct. Preserve all prior copy/labels, roles, AI decisions, source identity, translation status, failed/completed inputs and signed reviews. This provisional agent metadata review is not human approval or full historical/translation/annex/topic certification."
+    }
   },
   {
     "id": "52e18079ee10b888754d",
@@ -12292,5 +12343,175 @@
     ],
     "reviewed_quote_sha256": "3371342f6adb2fbc490e4cd04920f9122d22382978a7f53155fecb6e22557c85",
     "review_note": "The complete exact official source and matching native 4 December archive entry were read. Restore one attributed position through the existing narrow source-bound path. CSC expressly prioritizes institutional safety. All three named fisheries speakers support continuing the research project, with aligned knowledge/ecosystem benefits; the literal excerpt is from Galbrand’s supporting statement and the joint speaker attribution follows their complete statements, not that excerpt alone. Both Swedish notices are neutral institutional announcements, not personal endorsement or completed conference outcomes. Preserve all prior security topics, roles, AI decisions, copy, native dates, source identity, translation status, private failed/completed inputs and signed history. Topic-boundary questions about routine scientific conservation or a conference agenda remain outside this metadata repair; no new security topic is inferred. This provisional agent review is not human or full historical/translation/annex certification."
+  },
+  {
+    "id": "0bb1734acf14b6ba69dd",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T05:19:20.872714+00:00",
+    "source_url": "https://kryeministri.rks-gov.net/news/kryeministri-kurti-priti-ne-takim-mireseardhes-ambasadorin-jorezident-te-shtetit-te-kuvajtit-al-ajmi/",
+    "reviewed_source_sha256": "8c49ae1fc720b4ccafd44a185bb5abd2f3e13b5d0333faa816703097f7b2cd75",
+    "source_text_sha256": "8c49ae1fc720b4ccafd44a185bb5abd2f3e13b5d0333faa816703097f7b2cd75",
+    "source_evidence_fingerprint": "321b926d677fb76fff8f1a7c46e7f1bdc38d4572a1e7768a77c13f2412336d47",
+    "reviewed_identity": {
+      "url": "https://kryeministri.rks-gov.net/news/kryeministri-kurti-priti-ne-takim-mireseardhes-ambasadorin-jorezident-te-shtetit-te-kuvajtit-al-ajmi/",
+      "title": "Kryeministri Kurti priti në takim mirëseardhës ambasadorin jorezident të Shtetit të Kuvajtit, Al-Ajmi",
+      "published_at": "2026-12-03T23:00:00+00:00",
+      "source_text_chars": 933,
+      "translated_text_chars": 960
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Albin Kurti and Mohsen Obaid Al-Ajmi",
+        "summary": "The prime minister and ambassador express their commitment to deepening Kosovo–Kuwait relations.",
+        "target": "Deepening Kosovo–Kuwait relations",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "kryeministri dhe ambasadori shprehën vullnetin dhe përkushtimin për thellimin e marrëdhënieve dypalëshe."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "2595773fa631f4dfdd81994c5dac61a281cd7606cd554be7a85c0ef64d63f008",
+    "review_note": "The complete exact official source and matching native archive entry were read. Restore one attributed position through existing source-bound paths. Kosovo’s two participants expressly commit to deeper relations, without inferring a security topic from a list of possible cooperation sectors. Joly expressly supports youth engagement with astronauts/STEM; the programming’s broad list including AI is incidental and does not create substantive AI eligibility. The Montenegro personnel notice and three Canadian media advisories remain neutral institutional reporting, not personal endorsement or completed event/policy outcomes. Publication and future event dates remain distinct. Preserve all prior copy/labels, roles, AI decisions, source identity, translation status, failed/completed inputs and signed reviews. This provisional agent metadata review is not human approval or full historical/translation/annex/topic certification."
+  },
+  {
+    "id": "83d7c2b92f3aa0ca9a72",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T05:19:20.873195+00:00",
+    "source_url": "https://www.canada.ca/en/space-agency/news/2026/12/canadian-youth-connect-with-canadian-space-agency-astronaut-through-lets-talk-science-nationwide-contest.html",
+    "reviewed_source_sha256": "14285b5c7aee013d5f1e8b318d375d4ab9c0ff0e79b547f9dd48240989845840",
+    "source_text_sha256": "14285b5c7aee013d5f1e8b318d375d4ab9c0ff0e79b547f9dd48240989845840",
+    "source_evidence_fingerprint": "331455a1bb7854b2141134a79c2e57acb6158cca8f3e0994b3dfc5418b157d0d",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/space-agency/news/2026/12/canadian-youth-connect-with-canadian-space-agency-astronaut-through-lets-talk-science-nationwide-contest.html",
+      "title": "Canadian youth connect with Canadian Space Agency astronaut through Let’s Talk Science nationwide contest",
+      "published_at": "2026-12-02T05:00:00+00:00",
+      "source_text_chars": 4309,
+      "translated_text_chars": 4309
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Mélanie Joly",
+        "summary": "Joly supports opportunities for young Canadians to engage with astronauts and STEM to inspire future discovery.",
+        "target": "Young Canadians’ engagement with astronauts and STEM",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "we are helping turn curiosity into ambition and ambition into discovery."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "351f9b42e902b41a33eba2556ee1ac78f667b1ce129bba87c09480cb90a2044c",
+    "review_note": "The complete exact official source and matching native archive entry were read. Restore one attributed position through existing source-bound paths. Kosovo’s two participants expressly commit to deeper relations, without inferring a security topic from a list of possible cooperation sectors. Joly expressly supports youth engagement with astronauts/STEM; the programming’s broad list including AI is incidental and does not create substantive AI eligibility. The Montenegro personnel notice and three Canadian media advisories remain neutral institutional reporting, not personal endorsement or completed event/policy outcomes. Publication and future event dates remain distinct. Preserve all prior copy/labels, roles, AI decisions, source identity, translation status, failed/completed inputs and signed reviews. This provisional agent metadata review is not human approval or full historical/translation/annex/topic certification."
+  },
+  {
+    "id": "a9c485f9a5993eb911ea",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T05:19:20.873254+00:00",
+    "source_url": "https://www.gov.me/clanak/saopstenje-o-kadrovskim-pitanjima-sa-144-sjednice-vlade-crne-gore",
+    "reviewed_source_sha256": "1242a6253bbda38e1e3f2d10dabc39657ec9005f4f0902bb65065bc687444564",
+    "source_text_sha256": "1242a6253bbda38e1e3f2d10dabc39657ec9005f4f0902bb65065bc687444564",
+    "source_evidence_fingerprint": "e230d3016b88a499864f014de83b7e3c2acee780f041cd9ea1f446f2d870cd9f",
+    "reviewed_identity": {
+      "url": "https://www.gov.me/clanak/saopstenje-o-kadrovskim-pitanjima-sa-144-sjednice-vlade-crne-gore",
+      "title": "Saopštenje o kadrovskim pitanjima sa 144. sjednice Vlade Crne Gore",
+      "published_at": "2026-11-26T23:00:00+00:00",
+      "source_text_chars": 855,
+      "translated_text_chars": 872
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Government of Montenegro (official personnel notice)",
+        "summary": "The government reports adopting several personnel decisions at its 144th session.",
+        "target": "Personnel decisions adopted at the 144th government session",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "U tom kontekstu, Vlada je donijela:"
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "0bbac71c0c61234e08ac5677f013193d8cabb648015160bd7b4b8a672ab6f304",
+    "review_note": "The complete exact official source and matching native archive entry were read. Restore one attributed position through existing source-bound paths. Kosovo’s two participants expressly commit to deeper relations, without inferring a security topic from a list of possible cooperation sectors. Joly expressly supports youth engagement with astronauts/STEM; the programming’s broad list including AI is incidental and does not create substantive AI eligibility. The Montenegro personnel notice and three Canadian media advisories remain neutral institutional reporting, not personal endorsement or completed event/policy outcomes. Publication and future event dates remain distinct. Preserve all prior copy/labels, roles, AI decisions, source identity, translation status, failed/completed inputs and signed reviews. This provisional agent metadata review is not human approval or full historical/translation/annex/topic certification."
+  },
+  {
+    "id": "4b7babab269e06914e81",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T05:19:20.873319+00:00",
+    "source_url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/11/infrastructure-announcement-in-halifax.html",
+    "reviewed_source_sha256": "58b0557446075827e608d8f9780cb69b3348885b4d11cc3c1da6b4f88b67c154",
+    "source_text_sha256": "58b0557446075827e608d8f9780cb69b3348885b4d11cc3c1da6b4f88b67c154",
+    "source_evidence_fingerprint": "80ccf33e0aa636fc38fff0c128270b6c8ba4260631ce399e6c57eefb02f2aefb",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/11/infrastructure-announcement-in-halifax.html",
+      "title": "Infrastructure Announcement in Halifax",
+      "published_at": "2026-11-26T05:00:00+00:00",
+      "source_text_chars": 610,
+      "translated_text_chars": 614
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Housing, Infrastructure and Communities Canada (official media advisory)",
+        "summary": "The department invites media to an infrastructure announcement in Halifax on 27 November.",
+        "target": "The planned infrastructure announcement in Halifax",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "Members of the media are invited to an infrastructure announcement"
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "e15d0a5c295da2b081d74dae8bda67615455a25f802092e14ede63306d984bc8",
+    "review_note": "The complete exact official source and matching native archive entry were read. Restore one attributed position through existing source-bound paths. Kosovo’s two participants expressly commit to deeper relations, without inferring a security topic from a list of possible cooperation sectors. Joly expressly supports youth engagement with astronauts/STEM; the programming’s broad list including AI is incidental and does not create substantive AI eligibility. The Montenegro personnel notice and three Canadian media advisories remain neutral institutional reporting, not personal endorsement or completed event/policy outcomes. Publication and future event dates remain distinct. Preserve all prior copy/labels, roles, AI decisions, source identity, translation status, failed/completed inputs and signed reviews. This provisional agent metadata review is not human approval or full historical/translation/annex/topic certification."
+  },
+  {
+    "id": "e251ee81be2126c82510",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-08T05:19:20.873373+00:00",
+    "source_url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/11/infrastructure-and-housing-announcement-in-winnipeg.html",
+    "reviewed_source_sha256": "c3a0b7c2b319ff3e21c3e27b657e2ad5d531bb2e4b300b3567afb46afdfcc869",
+    "source_text_sha256": "c3a0b7c2b319ff3e21c3e27b657e2ad5d531bb2e4b300b3567afb46afdfcc869",
+    "source_evidence_fingerprint": "edb5f647aae20673f9c4e5b032cc2f55b1b228c3432f37eb2f5a4ca9bad02376",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/11/infrastructure-and-housing-announcement-in-winnipeg.html",
+      "title": "Infrastructure and Housing Announcement in Winnipeg",
+      "published_at": "2026-11-26T05:00:00+00:00",
+      "source_text_chars": 649,
+      "translated_text_chars": 663
+    },
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Housing, Infrastructure and Communities Canada (official media advisory)",
+        "summary": "The department invites media to an announcement in Winnipeg on 27 November.",
+        "target": "The planned announcement in Winnipeg",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "Members of the media are invited to an announcement"
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "5b313014e5d6dfc650d8597fd52904b215331840d20ffc778392f5d8a191bfe4",
+    "review_note": "The complete exact official source and matching native archive entry were read. Restore one attributed position through existing source-bound paths. Kosovo’s two participants expressly commit to deeper relations, without inferring a security topic from a list of possible cooperation sectors. Joly expressly supports youth engagement with astronauts/STEM; the programming’s broad list including AI is incidental and does not create substantive AI eligibility. The Montenegro personnel notice and three Canadian media advisories remain neutral institutional reporting, not personal endorsement or completed event/policy outcomes. Publication and future event dates remain distinct. Preserve all prior copy/labels, roles, AI decisions, source identity, translation status, failed/completed inputs and signed reviews. This provisional agent metadata review is not human approval or full historical/translation/annex/topic certification."
   }
 ]
