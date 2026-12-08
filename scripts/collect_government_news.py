@@ -3069,6 +3069,10 @@ def extract_china_docx_attachment(document, title):
 
 
 def article_text(item):
+    if item.get('country_code')=='BY' and item.get('source_revision_pending'):
+        from government_source_revisions import staged_native
+        pinned=staged_native(item)
+        if pinned is not None:return pinned
     if canonical_source_url(item["url"]) != item["url"]:
         item = dict(item, url=canonical_source_url(item["url"]))
     reviewed_path = ROOT / "data/government_full_sources.json"
@@ -4473,6 +4477,15 @@ def summarize_publisher_english(source, checkpoint, on_progress=None, *, source_
 def finish_translation_checkpoint(item):
     """Discard completed translation work, retaining reviewed failure history."""
     checkpoint = item.get("translation_checkpoint") or {}
+    if checkpoint.get('source_revision_current'):
+        # Keep each prior input/pin and this complete new reading privately.
+        # No successful or failed source revision is replayed to reconstruct it.
+        checkpoint['completed_source_revision']={
+            'source_text_sha256':item.get('source_text_sha256'),
+            'native_source':item.get('text',''),
+            'english_translation':item.get('english_translation','')}
+        item['translation_checkpoint']=checkpoint
+        return
     previous = checkpoint.get("source_bound_summary_previous") or {}
     reviewed_chunk=checkpoint.get('source_bound_chunk_repair_previous')
     if reviewed_chunk:
@@ -4643,7 +4656,8 @@ def main():
     # available while the independent source audit reviews archived releases.
     for item in existing.values():
         retain_native_publication_day(item, SOURCE_TIMEZONES)
-        if item.get("source_revision_pending"):
+        if (item.get("source_revision_pending")
+                and not item.get('human_reviewed') and not item.get('source_reviewed')):
             item["ai_announcement"]={"status":"unverified",
                                      "reason":"source_revision_pending"}
             item.pop("ai_announcement_review_version",None)
@@ -4682,6 +4696,14 @@ def main():
                           and not x.get("human_reviewed") and not x.get("source_reviewed")
                           and (not args.fresh_pending_only or fresh_pending(x))
                           and (not selected_codes or x["country_code"] in selected_codes))
+    # A same-URL live speech can grow after its archive publication time. Check
+    # recent saved Belarus records during normal collection, independently of
+    # the incremental archive cutoff; never do this on push/classify-only runs.
+    if not args.discovery_only and any(source['iso2']=='BY' for source in selected_sources):
+        from government_source_revisions import probe_recent_belarus
+        revisions=probe_recent_belarus(existing.values(),source_metadata.setdefault('BY',{}),end,article_text)
+        candidates.extend(existing[ident] for ident in revisions['staged_ids'])
+        print('Belarus recent-source revision check: '+json.dumps(revisions),flush=True)
     # Discover the official sources concurrently and log each completion.
     # With bounded request timeouts, slow sites cannot stall the whole batch.
     with ThreadPoolExecutor(max_workers=16) as pool:
@@ -4796,6 +4818,7 @@ def main():
         candidates.sort(key=lambda item: (
             item['id'] not in chunk_repair_ids,
             item["id"] not in summary_override_map,
+            not bool((item.get('translation_checkpoint') or {}).get('source_revision_current')),
             item.get("model_recovery_version") == CLASSIFIER_PROMPT_VERSION,
             classification_order(item),
         ))
