@@ -3,10 +3,12 @@ import copy
 import base64
 import hashlib
 import json
+import os
 from pathlib import Path
 import sys
 import shutil
 import subprocess
+import time
 import zlib
 import unittest
 from unittest.mock import patch, Mock
@@ -29,6 +31,19 @@ def html(links):
 
 
 class CompleteDocumentTests(unittest.TestCase):
+    def test_ocr_process_uses_stdin_one_cpu_thread_and_bounded_deadline(self):
+        calls=[]
+        def run(args,**kw):
+            calls.append((args,kw))
+            if args[0]=='pdftoppm':Path(args[-1]+'.png').write_bytes(b'PNG')
+            return subprocess.CompletedProcess(args,0,stdout=b'Complete original page',stderr=b'')
+        with patch.object(pdf.shutil,'which',return_value='/usr/bin/reader'),patch.object(pdf.subprocess,'run',side_effect=run):
+            self.assertEqual(pdf.ocr_pdf_page(RAW,1,time.monotonic()+180),'Complete original page')
+        ocr=calls[1][1]
+        self.assertEqual(ocr['input'],b'PNG');self.assertEqual(ocr['env']['OMP_THREAD_LIMIT'],'1')
+        self.assertEqual(ocr['env'].get('PATH'),os.environ.get('PATH'))
+        self.assertLessEqual(ocr['timeout'],40);self.assertNotIn('shell',ocr)
+
     @unittest.skipUnless(shutil.which('pdftoppm') and shutil.which('tesseract')
                          and 'ita' in subprocess.run(['tesseract','--list-langs'],capture_output=True,text=True).stdout.split(),
                          'free Italian OCR is installed by the production/CI document-reader action')

@@ -8,6 +8,7 @@ import hashlib
 from html.parser import HTMLParser
 import io
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -89,7 +90,10 @@ def ocr_pdf_page(pdf,page,deadline):
                        check=True,capture_output=True,timeout=min(20,remaining))
         result=subprocess.run(['tesseract','stdin','stdout','-l','ita','--psm','6'],
                               input=prefix.with_suffix('.png').read_bytes(),capture_output=True,
-                              check=True,timeout=min(20,max(1,deadline-time.monotonic())))
+                              # Several OCR workers must not each spawn a team
+                              # of OpenMP threads on a small GitHub runner.
+                              env={**os.environ,'OMP_THREAD_LIMIT':'1'},
+                              check=True,timeout=min(40,max(1,deadline-time.monotonic())))
     return result.stdout.decode('utf-8','strict')
 
 
