@@ -1,0 +1,55 @@
+{
+  "item": {
+    "country": "Canada",
+    "url": "https://www.canada.ca/en/atlantic-canada-opportunities/news/2026/10/federal-investment-of-3-million-strengthens-businesses-in-northern-new-brunswick0.html",
+    "title": "Federal investment of $3 million strengthens businesses in northern New Brunswick",
+    "published_at": "2026-10-27T04:00:00+00:00",
+    "published_date": "2026-10-27",
+    "publication_precision": "day",
+    "id": "0bb41c369c09eece0717",
+    "english_summary": "The Government of Canada announced more than $3 million for 17 northern New Brunswick businesses through ACOA’s REGI program. Funding will support productivity, innovation, energy efficiency, tourism, business planning, market access, and sustainable regional growth.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_quote": "federal investments totaling more than $3 million for 17 businesses across northern New Brunswick",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Government of Canada / Atlantic Canada Opportunities Agency",
+        "summary": "Federal funding is intended to help regional businesses improve productivity, diversify, and grow.",
+        "target": "Businesses and communities in northern New Brunswick",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "These strategic investments will support quality jobs, foster sustainable economic growth, and help local enterprises remain competitive in an evolving global economy."
+      }
+    ],
+    "short_rationale": "The release describes routine business-development funding and economic growth, without stating a concrete strategic vulnerability, essential-system dependency, or security or resilience measure.",
+    "ticker_message": "Canada invests more than $3 million to support 17 businesses in northern New Brunswick."
+  },
+  "finding": {
+    "country_code": "CA",
+    "source_url": "https://www.canada.ca/en/atlantic-canada-opportunities/news/2026/10/federal-investment-of-3-million-strengthens-businesses-in-northern-new-brunswick0.html",
+    "issues": [
+      {
+        "field": "published_at",
+        "kind": "date",
+        "evidence": "Official Canada.ca article date: 2026-10-29",
+        "explanation": "Saved date is 2026-10-27"
+      },
+      {
+        "field": "published_date",
+        "kind": "date",
+        "evidence": "October 27, 2026 · Edmundston, New Brunswick",
+        "explanation": "The official article’s local publication date is October 27, 2026, not the supplied official_local_date of October 29, 2026. The saved published_date is correct."
+      },
+      {
+        "field": "title",
+        "kind": "source_extraction",
+        "evidence": "Federal investment of $3 million strengthens businesses in northern New Brunswick",
+        "explanation": "The saved title adds “$3 million” as an exact amount, while the article says investments totaled “more than $3 million.”"
+      }
+    ],
+    "status": "candidate_requires_source_review",
+    "checked_at": "2026-12-06T06:58:32.237067+00:00"
+  },
+  "expected_record_fingerprint": "cc3f0d11731a097e6eb5e455e4da9437f6558fea014b80c0317c70a00cdc224a"
+}
