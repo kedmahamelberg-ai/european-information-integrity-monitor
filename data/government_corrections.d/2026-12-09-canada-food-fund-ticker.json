@@ -1,0 +1,27 @@
+[
+  {
+    "id": "3eb1aff2b12b2a86ce0f",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-09T18:11:24.632222+00:00",
+    "source_url": "https://www.canada.ca/en/agriculture-agri-food/news/2026/12/canada-and-ontario-10-million-to-protect-farmers-and-food-processors.html",
+    "reviewed_source_sha256": "3c8811413b2ebbcae7362524e785dab4fa60f417295678f6c9f069870061f9a5",
+    "source_text_sha256": "3c8811413b2ebbcae7362524e785dab4fa60f417295678f6c9f069870061f9a5",
+    "source_evidence_fingerprint": "b0927ba4321600fc1234cbb4b5a1ab094eebdaef01c43717fbabb5fabd796d48",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/agriculture-agri-food/news/2026/12/canada-and-ontario-10-million-to-protect-farmers-and-food-processors.html",
+      "title": "Canada and Ontario $10 million to protect farmers and food processors",
+      "published_at": "2026-12-08T05:00:00+00:00",
+      "source_text_chars": 5659,
+      "translated_text_chars": 5659
+    },
+    "review_note": "The complete 5659-character official English release was read and matched saved extraction length. The ticker ends in the malformed phrase 'domestic-food-supply-chain'. This correction replaces ticker_message only; summary, labels, AI eligibility, dates and private model history remain unchanged.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "ticker_message": "Canada and Ontario announce up to $10 million to help tariff-affected agri-food businesses diversify markets and strengthen domestic-food-supply-chain"
+    },
+    "ticker_message": "Canada and Ontario offer up to $10 million to help tariff-affected agri-food businesses diversify markets and improve productivity."
+  }
+]
