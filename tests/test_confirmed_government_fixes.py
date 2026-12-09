@@ -636,6 +636,27 @@ class ConfirmedGovernmentFixes(unittest.TestCase):
             verify_publication(report, expected, read, pause=Mock())
         self.assertEqual(read.call_count, 1)
 
+    def test_stale_edge_missing_new_archive_ids_waits_then_checks_exact_fields(self):
+        record = dict(id='new-id', url='https://www.govern.ad/ca/w/new-release')
+        item = dict(record, country_code='AD')
+        report = dict(sources=[dict(country_code='AD', source_url='https://www.govern.ad/',
+                                    status='complete', full_reconciliation=False,
+                                    archive_unique_records=1, archive_records=[record])],
+                      active_country_codes=['AD'], disabled_country_codes=[])
+        expected = dict(as_of='new', items=[item])
+        old = dict(as_of='old', items=[])
+        read = Mock(side_effect=[old, expected])
+        pause = Mock()
+        result = verify_publication(report, expected, read, pause=pause)
+        self.assertTrue(result['saved_publication_fields_match'])
+        self.assertEqual(result['missing_records'], [])
+        self.assertEqual(read.call_count, 2)
+        pause.assert_called_once_with(5)
+        read = Mock(return_value=dict(as_of='new', items=[]))
+        with self.assertRaisesRegex(ValueError, 'absent from live Monitor'):
+            verify_publication(report, expected, read, pause=Mock())
+        self.assertEqual(read.call_count, 1)
+
     def test_source_hash_change_cannot_apply_a_confirmed_old_correction(self):
         item = dict(id='review', source_text_sha256='changed', english_summary='New original.')
         correction = dict(id='review', review_origin='source_reviewed_agent', reviewed_source_sha256='old', english_summary='Old correction.')
