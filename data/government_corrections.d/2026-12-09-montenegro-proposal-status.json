@@ -1,0 +1,58 @@
+[
+  {
+    "id": "6fb83496c35741c80415",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-09T00:52:36.369984+00:00",
+    "source_url": "https://www.gov.me/clanak/saopstenje-o-odlukama-vlade-crne-gore-donijetim-na-telefonskoj-sjednici-odrzanoj-19-oktobra-2026-godine",
+    "reviewed_source_sha256": "e38fcf95e9376b0b41b46f96805d0c41c2b02c068b98968355ec7b42f4b8e5fc",
+    "source_text_sha256": "e38fcf95e9376b0b41b46f96805d0c41c2b02c068b98968355ec7b42f4b8e5fc",
+    "source_evidence_fingerprint": "4fe0c5695148cf3846e5c28e041ea613f4f3b035484764a6fbf97e35240dd4f2",
+    "reviewed_identity": {
+      "url": "https://www.gov.me/clanak/saopstenje-o-odlukama-vlade-crne-gore-donijetim-na-telefonskoj-sjednici-odrzanoj-19-oktobra-2026-godine",
+      "title": "Saopštenje o odlukama Vlade Crne Gore donijetim na telefonskoj sjednici održanoj 19. oktobra 2026. godine",
+      "published_at": "2026-10-19T22:00:00+00:00",
+      "source_text_chars": 444,
+      "translated_text_chars": 546
+    },
+    "reviewed_source_text": "Vlada je 19. oktobra 2026. godine, u skladu sa članom 10 Uredbe o Vladi, bez održavanja sjednice, na osnovu pribavljene saglasnosti većine članova Vlade, odlučila o: Predlogu odluke o umanjenju iznosa akcize za promet bezolovnog benzina i gasnih ulja, Predlogu odluke o nazivu gradskog bazena u Opštini Kotor, Predlogu odluke o naknadnom odobravanju spomen-obilježja u Opštini Kotor i Predlogu amandmana na Predlog za promjenu Ustava Crne Gore.",
+    "review_note": "The release was published 20 October but reports a 19 October telephone meeting. It says the government decided on four proposals; it does not establish an enacted constitutional amendment. Preserve the publisher publication date and the proposed status in all copy.",
+    "review_scope": [
+      "english_summary",
+      "ticker_message",
+      "evidence_quote",
+      "viewpoints",
+      "viewpoint_structure"
+    ],
+    "source_metadata_only": true,
+    "metadata_before": {
+      "english_summary": "On October 19, 2026, the Government made decisions on reducing excise taxes for fuels, naming a city pool, approving a commemorative monument, and amending the Constitution of Montenegro without holding a session, based on majority consent.",
+      "ticker_message": "Montenegro government approves tax reduction, city pool naming, monument, and constitutional amendment proposals.",
+      "evidence_quote": "The Government decided on reducing excise tax on petrol and gas oils, naming a city pool, approving a commemorative monument, and amending the Constitution.",
+      "viewpoints": [
+        {
+          "speaker": "Government of Montenegro",
+          "summary": "The government made several policy decisions including tax reductions, place naming, monument approval, and constitutional amendments.",
+          "target": "Government decisions on excise tax, city pool, monument, and constitutional amendment",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "The Government ... decided on: the Proposal to reduce the excise tax amount on the sale of unleaded petrol and gas oils, the Proposal for the name of the city pool in the Municipality of Kotor, the Proposal for subsequent approval of a commemorative monument in the Municipality of Kotor, and the Proposal for amendments to the Draft for changing the Constitution of Montenegro."
+        }
+      ],
+      "viewpoint_structure": "single_viewpoint"
+    },
+    "metadata_after": {
+      "english_summary": "Montenegro's government reported decisions on four proposals at its 19 October telephone meeting: lower fuel excise duty, naming Kotor's city pool, subsequent approval of a Kotor memorial, and amendments to a proposed constitutional change.",
+      "ticker_message": "Montenegro cabinet reports decisions on four proposals, including fuel excise and a proposed constitutional change.",
+      "evidence_quote": "Predlogu amandmana na Predlog za promjenu Ustava Crne Gore.",
+      "viewpoints": [
+        {
+          "speaker": "Government of Montenegro",
+          "summary": "The cabinet reported deciding on proposals covering fuel excise, Kotor’s pool and memorial, and amendments to a proposed constitutional change.",
+          "target": "Four proposals on fuel excise, local naming and memorial approval, and a proposed constitutional change",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "Predlogu amandmana na Predlog za promjenu Ustava Crne Gore."
+        }
+      ],
+      "viewpoint_structure": "single_viewpoint"
+    }
+  }
+]
