@@ -1,5 +1,55 @@
 [
   {
+    "id": "5e04f8395278175c45e1",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-09T00:57:03.613809+00:00",
+    "source_url": "https://www.gov.me/clanak/saopstenje-o-kadrovskim-pitanjima-sa-142-sjednice-vlade-crne-gore",
+    "reviewed_source_sha256": "bebb9c12c28ac30abe54315e4296d64b2755952e262a61c307922e9781da873a",
+    "source_text_sha256": "bebb9c12c28ac30abe54315e4296d64b2755952e262a61c307922e9781da873a",
+    "source_evidence_fingerprint": "d2bc9c53a45246d2e8653d7a2b5d58ada90ddc31ce460d7e2a3b7693aa16821c",
+    "reviewed_identity": {
+      "url": "https://www.gov.me/clanak/saopstenje-o-kadrovskim-pitanjima-sa-142-sjednice-vlade-crne-gore",
+      "title": "Saopštenje o kadrovskim pitanjima sa 142. sjednice Vlade Crne Gore",
+      "published_at": "2026-10-14T22:00:00+00:00",
+      "source_text_chars": 2019,
+      "translated_text_chars": 2191
+    },
+    "reviewed_source_text": "Vlada Crne Gore je, na danas održanoj 142. sjednici kojom je predsjedavao potpredsjednik Vlade za bezbjednost, odbranu, borbu protiv kriminala i unutrašnju politiku mr Aleksa Bečić , razmotrila više kadrovskih pitanja. U tom kontekstu, Vlada je: donijela Rješenje o prestanku mandata sekretarke Ministarstva zdravlja Nade Milatović , donijela Rješenje o prestanku vršenja dužnosti v. d. generalne direktorice Direktorata za inspekcijski nadzor u Ministarstvu turizma Milene Tošić , donijela Rješenje o postavljenju Milene Tošić za sekretarku Ministarstva turizma, donijela Rješenje o razrješenju članova Odbora direktora Društva sa ograničenom odgovornošću za transport putnika i robe u vazdušnom saobraćaju „ToMontenegro“: Tihomira Dragaša , Mitra Šušića , Aleksandre Gardašević - Slavuljice , Petra Glomazića i Giuseppea Renge , donijela Rješenje o imenovanju Vukadina Stojanovića , Tihomira Dragaša , Mitra Šušića , Petra Glomazića i Jelene Stamenić za članove Odbora direktora Društva sa ograničenom odgovornošću za transport putnika i robe u vazdušnom saobraćaju „ToMontenegro“ , donijela rješenje o postavljenju mr Almedine Vukić-Martinović za pomoćnicu generalnog sekretara Vlade Crne Gore – rukovoditeljku Sektora za strateško planiranje i koordinaciju politika Vlade, donijela rješenje o postavljenju Ivana Brajkovića za pomoćnika generalnog sekretara Vlade Crne Gore – rukovodioca Sektora za poslove protokola, donijela Rješenje o prestanku vršenja dužnosti v. d. članice Državne komisije za žalbe Jelene Dajević , donijela Rješenje o razrješenju člana Odbora direktora Zavoda za hitnu medicinsku pomoć Crne Gore Mladena Milovića , donijela Rješenje o imenovanju Vlada Simonovića za člana Odbora direktora Zavoda za hitnu medicinsku pomoć Crne Gore odredila Dejanu Uskoković za punomoćnicu – predstavnicu državnog kapitala na X vanrednoj Skupštini akcionara Društva „Novi Prvoborac“ AD Herceg Novi i donijela Rješenje o imenovanju Aleksandra Novosela za člana Odbora direktora \"Novi Prvoborac\" AD Herceg Novi.",
+    "review_note": "The public evidence quotations were English paraphrases of the Montenegrin source. Restore two continuous native passages for the top-level and viewpoint evidence while preserving the factual summary, ticker, date, topics, AI exclusion and other fields.",
+    "review_scope": [
+      "evidence_quote",
+      "viewpoints",
+      "viewpoint_structure"
+    ],
+    "source_metadata_only": true,
+    "metadata_before": {
+      "evidence_quote": "The Government of Montenegro adopted numerous personnel decisions including secretaries, board members, and proxies for various government bodies and companies.",
+      "viewpoints": [
+        {
+          "speaker": "Government of Montenegro",
+          "summary": "The government reviewed and approved various personnel appointments and terminations across ministries and state-owned companies at its 142nd session.",
+          "target": "Government ministries and state-owned enterprises",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "The Government adopted decisions about termination and appointment of secretaries, directors, board members, and proxies in different ministries and companies."
+        }
+      ],
+      "viewpoint_structure": "single_viewpoint"
+    },
+    "metadata_after": {
+      "evidence_quote": "Vlada je: donijela Rješenje o prestanku mandata sekretarke Ministarstva zdravlja Nade Milatović",
+      "viewpoints": [
+        {
+          "speaker": "Government of Montenegro",
+          "summary": "The government reviewed and approved various personnel appointments and terminations across ministries and state-owned companies at its 142nd session.",
+          "target": "Government ministries and state-owned enterprises",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "donijela Rješenje o imenovanju Vlada Simonovića za člana Odbora direktora Zavoda za hitnu medicinsku pomoć Crne Gore"
+        }
+      ],
+      "viewpoint_structure": "single_viewpoint"
+    }
+  },
+  {
     "id": "6fb83496c35741c80415",
     "review_origin": "source_reviewed_agent",
     "reviewed_at": "2026-12-09T00:52:36.369984+00:00",
