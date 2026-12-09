@@ -1,0 +1,30 @@
+[
+  {
+    "id": "17a7d18fc6cdc9480c94",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-09T19:51:16.296768+00:00",
+    "source_url": "https://gouvernement.lu/fr/actualites/toutes_actualites/communiques/2026/12-decembre/07-deprez-conseil-epsco-bruxelles.html",
+    "source_evidence_fingerprint": "1a0717cc7003e386fc9ebec6298b81d355f28c55e6af26583970f257a2ab1695",
+    "reviewed_identity": {
+      "url": "https://gouvernement.lu/fr/actualites/toutes_actualites/communiques/2026/12-decembre/07-deprez-conseil-epsco-bruxelles.html",
+      "title": "Martine Deprez participe au Conseil EPSCO consacré à l'emploi et à la politique sociale à Bruxelles",
+      "published_at": "2026-12-07T17:25:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_translation_sha256": "d5215ded50d9fcb96893482e572636c33ac8821a04e34407d0afc9be1cfe4866",
+    "reviewed_official_excerpt": "Crée le 07.12.2026\nDernière modification le 07.12.2026\nEn date du 7 décembre 2025, la ministre de la Santé et de la Sécurité sociale, Martine Deprez, a participé à Bruxelles à la réunion du Conseil \"Emploi, politique sociale, santé et consommateurs\" (EPSCO) consacrée à l'emploi et à la politique sociale.\n[…]\nPrésenté par la Commission européenne le 15 septembre 2026\n[…]\nDate de l'événement\n07.12.2026",
+    "publisher_created_date": "2026-12-07",
+    "publisher_event_date": "2026-12-07",
+    "publisher_body_date": "7 décembre 2025",
+    "review_note": "The complete official communiqué was read at the exact source URL. Its created, modified and event dates say 7 December 2026, but the opening sentence says 7 December 2025 while citing a Commission proposal of 15 September 2026. The publisher conflict is unresolved. The replacement summary omits an event year and removes fused text. Classification and AI exclusion remain held/unchanged; no model input is replayed.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "On 7 December 2025, Luxembourg Health and Social Security Minister Martine Deprez attended the EPSCO Council meeting in Brussels. Ministers agreed general approaches on the ESSPASS draft regulation and public employment services cooperation, and discussed social protection financing, disability inclusion through digital and assistive technologies,-EuropeanSemester,Commission’sAutumnPackage,otherfiles."
+    },
+    "publisher_date_conflict_copy_only": true,
+    "english_summary": "Luxembourg said Health and Social Security Minister Martine Deprez attended an EPSCO meeting in Brussels. Ministers set out positions on a proposed European Social Security Pass, adopted an approach on employment-service cooperation, and discussed social-protection financing and disability inclusion."
+  }
+]
