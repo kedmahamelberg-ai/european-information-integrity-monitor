@@ -325,6 +325,36 @@ class SourceAuditTests(unittest.TestCase):
             held={ident:{'status':status,'issues':copy.deepcopy(case['finding']['issues'])}}
             expected=copy.deepcopy(held);reconcile_findings(held,[item]);self.assertEqual(held,expected)
 
+    def test_source_reviewed_canada_false_allegations_are_removed_exactly(self):
+        case = json.loads((Path(__file__).parent / 'fixtures' /
+            'dec9-canada-source-audit-nonfinding.json').read_text())
+        item = case['item']
+        ident = item['id']
+        self.assertEqual(audit.record_fingerprint(item),
+                         case['expected_record_fingerprint'])
+        self.assertEqual(audit.SOURCE_REVIEWED_NONFINDINGS[ident]['record_fingerprint'],
+                         case['expected_record_fingerprint'])
+        findings = {ident: copy.deepcopy(case['finding'])}
+        reconcile_findings(findings, [item])
+        self.assertNotIn(ident, findings)
+
+        # A new claim or changed saved record needs its own source review.
+        new_issue = dict(case['finding']['issues'][0],
+                         explanation='The saved date differs from a newly revised page.')
+        findings = {ident: {'status': 'candidate_requires_source_review',
+                            'issues': case['finding']['issues'] + [new_issue]}}
+        reconcile_findings(findings, [item])
+        self.assertEqual(findings[ident]['issues'], [new_issue])
+        changed_item = dict(item, published_date='2026-10-28')
+        findings = {ident: copy.deepcopy(case['finding'])}
+        reconcile_findings(findings, [changed_item])
+        self.assertEqual(findings[ident]['issues'], case['finding']['issues'])
+
+        # Provider holds are never silently dismissed, even with exact issue text.
+        held = {ident: dict(case['finding'], status='evaluation_incomplete')}
+        reconcile_findings(held, [item])
+        self.assertEqual(held[ident]['issues'], case['finding']['issues'])
+
     def test_plan_identifies_malta_without_running_model_or_saving_state(self):
         with tempfile.TemporaryDirectory() as directory:
             state = Path(directory) / "state.json"
