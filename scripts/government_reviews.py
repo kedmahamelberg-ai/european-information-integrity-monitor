@@ -150,6 +150,32 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                 item.clear();item.update(staged);applied.append(item['id'])
             else:stale.append(item['id'])
             continue
+        if 'source_drift_quote_followup' in correction:
+            # Keep the existing source-checked summary repair for this ID and
+            # add only a separately pinned quotation repair from the publisher's
+            # current full page. Both steps must be valid on one staged record.
+            followup = correction['source_drift_quote_followup']
+            valid = (isinstance(followup, dict)
+                     and followup.get('source_drift_quote_repair') is True
+                     and 'source_drift_quote_followup' not in followup
+                     and item.get('source_text_sha256') == correction.get('source_text_sha256')
+                     and all(followup.get(key) == correction.get(key) for key in (
+                         'id', 'review_origin', 'source_url', 'source_text_sha256',
+                         'source_evidence_fingerprint')))
+            staged = copy.deepcopy(item)
+            if valid:
+                original = {key:value for key,value in correction.items()
+                            if key != 'source_drift_quote_followup'}
+                for step in (original, followup):
+                    accepted, held = apply_confirmed_corrections([staged], [step], public=public)
+                    if held or accepted != [item['id']]:
+                        valid = False
+                        break
+            if valid:
+                item.clear(); item.update(staged); applied.append(item['id'])
+            else:
+                stale.append(item['id'])
+            continue
         if 'source_metadata_followup' in correction:
             followup = correction['source_metadata_followup']
             valid = (correction.get('viewpoints_only') is True
@@ -314,6 +340,61 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             bool(item.get("source_text_sha256")))
         if evidence_fingerprint and not citation_fingerprints(item,source_evidence_fingerprint)&allowed_evidence and not repaired_full_source:
             stale.append(item["id"])
+            continue
+        if correction.get('source_drift_quote_repair') is True:
+            # A publisher may revise an English page after an older checkpoint
+            # discarded its text. Correct literal quotations from the current
+            # official page without treating that revision as a new topic or AI
+            # judgment. Pin both the old record and the independently read page.
+            allowed = {'id', 'review_origin', 'reviewed_at', 'source_url',
+                       'source_text_sha256', 'reviewed_source_sha256',
+                       'reviewed_source_text', 'source_evidence_fingerprint',
+                       'source_evidence_fingerprint_after', 'reviewed_identity',
+                       'source_drift_quote_repair', 'metadata_before',
+                       'metadata_after', 'review_note', 'review_scope'}
+            before, after = correction.get('metadata_before'), correction.get('metadata_after')
+            source = correction.get('reviewed_source_text')
+            fields = {'evidence_quote', 'roles', 'viewpoints'}
+            valid = (not set(correction) - allowed
+                     and correction.get('review_origin') == 'source_reviewed_agent'
+                     and correction.get('source_url') == item.get('url')
+                     and item.get('classification_status') == 'provisional'
+                     and not item.get('source_revision_pending')
+                     and not item.get('source_revision_sha256')
+                     and item.get('source_text_sha256') == correction.get('source_text_sha256')
+                     and reviewed_hash != item.get('source_text_sha256')
+                     and correction.get('reviewed_identity') == {
+                         key:item.get(key) for key in SOURCE_EVIDENCE_FIELDS}
+                     and isinstance(source, str) and 300 <= len(source) <= 75_000
+                     and hashlib.sha256(source.encode()).hexdigest() == reviewed_hash
+                     and isinstance(before, dict) and isinstance(after, dict)
+                     and bool(after) and set(before) == set(after)
+                     and set(after) <= fields
+                     and set(correction.get('review_scope') or []) == set(after)
+                     and all(item.get(key) in (before[key], after[key]) for key in after))
+            if valid:
+                for field in ('roles', 'viewpoints'):
+                    if field not in after:
+                        continue
+                    old_rows, new_rows = before[field], after[field]
+                    valid = (isinstance(old_rows, list) and isinstance(new_rows, list)
+                             and len(old_rows) == len(new_rows)
+                             and all(isinstance(old, dict) and isinstance(new, dict)
+                                     and set(old) == set(new)
+                                     and {key:value for key,value in old.items() if key != 'evidence_quote'}
+                                         == {key:value for key,value in new.items() if key != 'evidence_quote'}
+                                     for old, new in zip(old_rows, new_rows)))
+                    if not valid:
+                        break
+            if valid:
+                from collect_government_news import source_contains_quotes
+                valid = source_contains_quotes(source, after)
+            if not valid:
+                stale.append(item['id'])
+                continue
+            for key, value in after.items():
+                item[key] = copy.deepcopy(value)
+            applied.append(item['id'])
             continue
         if "source_metadata_only" in correction:
             # Repair inspected legacy quotations/attribution without certifying

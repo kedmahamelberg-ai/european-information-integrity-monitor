@@ -1,0 +1,75 @@
+{
+  "country": "Canada",
+  "country_code": "CA",
+  "url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/11/backgrounder-government-of-canada-announces-support-for-45-canadian-companies-through-the-ai-compute-access-fund.html",
+  "title": "Government of Canada boosts AI innovation from Canadian SMEs with $700 million expansion of the AI Compute Access Fund",
+  "published_at": "2026-11-26T05:00:00+00:00",
+  "source_language": "en",
+  "published_date": "2026-11-26",
+  "publication_precision": "day",
+  "source_aliases": [
+    "https://www.canada.ca/fr/innovation-sciences-developpement-economique/nouvelles/2026/11/document-dinformation--le-gouvernement-du-canada-annonce-son-soutien-a-45-entreprises-canadiennes-par-lintermediaire-du-fonds-dacces-a-une-capacite.html"
+  ],
+  "source_extraction_version": "canada-official-news-body-v2",
+  "source_text_sha256": "1077c0e55c834b3c5c729273f72c14665c9763fafb92fa9f77d230f458c8d2de",
+  "id": "7a75e8b457aad440fea1",
+  "english_summary": "Canada’s backgrounder details more than $52 million for 45 AI Compute Access Fund recipients announced on 26 November. Projects cover applications including cybersecurity, energy and health, using computing support to develop and scale Canadian AI.",
+  "relevance": "related",
+  "topics": [
+    "artificial_intelligence",
+    "technology_supply_chains",
+    "cyber",
+    "energy",
+    "food_security",
+    "critical_infrastructure",
+    "health_biosecurity"
+  ],
+  "evidence_status": "reported",
+  "evidence_quote": "The Government of Canada is supporting Canadian small and medium-sized enterprises through the AI Compute Access Fund, helping innovative companies offset the high cost of the computing resources they need to develop, scale and commercialize artificial intelligence (AI) solutions made in Canada.",
+  "roles": [
+    {
+      "entity": "Canada",
+      "entity_code": "CAN",
+      "role": "readiness",
+      "evidence_quote": "reflecting its ongoing commitment to strengthening Canada’s AI ecosystem",
+      "rationale": "The fund supports domestic AI development and commercialization by helping firms access computing resources, strengthening national technology capacity."
+    }
+  ],
+  "viewpoint_structure": "single_viewpoint",
+  "viewpoints": [
+    {
+      "speaker": "Government of Canada",
+      "summary": "The government is expanding support for Canadian SMEs to access computing resources and develop, scale and commercialize AI products, including projects addressing cybersecurity, energy reliability, food production and health applications.",
+      "target": "Strengthening Canadian AI innovation and capacity through funding for SMEs",
+      "speaker_sentiment": "positive",
+      "evidence_quote": "helping innovative companies offset the high cost of the computing resources they need to develop, scale and commercialize artificial intelligence (AI) solutions made in Canada."
+    }
+  ],
+  "confidence": 0.95,
+  "short_rationale": "The announcement explicitly aims to strengthen Canada’s AI ecosystem and domestic AI capability. Specific funded projects include cybersecurity and software-supply-chain security tools, grid reliability, farm disease detection and health applications; the health projects concern tools and care applications rather than a collective health threat.",
+  "ticker_message": "Canada expands AI compute funding for SMEs, supporting domestic AI capacity and projects in cybersecurity, energy, food and health.",
+  "related": true,
+  "primary_narrative": "artificial_intelligence",
+  "secondary_narratives": [
+    "technology_supply_chains",
+    "cyber",
+    "energy",
+    "food_security",
+    "critical_infrastructure",
+    "health_biosecurity"
+  ],
+  "classification_status": "provisional",
+  "classifier_prompt_version": "government-hybrid-4",
+  "review_sample": false,
+  "calibration_item": false,
+  "source_text_chars": 12402,
+  "translated_text_chars": 13051,
+  "translation_complete": true,
+  "human_reviewed": false,
+  "source_reviewed": true,
+  "ai_announcement": {
+    "status": "legacy_security_ai",
+    "reason": "existing_ai_topic"
+  },
+  "ai_announcement_review_version": 1
+}
