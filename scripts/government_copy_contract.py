@@ -314,6 +314,23 @@ def cabinet_agenda_count_issues(source, fields):
 def copy_fact_issues(source, fields):
     issues = (nomination_count_issues(source, fields) + foreign_minister_count_issues(source, fields)
               + cabinet_agenda_count_issues(source, fields) + faroese_office_issues(source, fields))
+    # This cabinet notice records decisions *on proposals*. It does not say
+    # that the proposed constitutional change took effect. Hold the two
+    # observed English overstatements while leaving other cabinet decisions
+    # and later, explicit adoption notices to their own source review.
+    if re.search(r'Predlogu amandmana na Predlog za promjenu Ustava Crne Gore', source, re.I):
+        for field, value in fields.items():
+            if not isinstance(value, str):
+                continue
+            asserted_change = (re.search(r'\b(?:amended|amending)\b[^.!?]{0,40}\bConstitution\b', value, re.I)
+                               and not re.search(r'\b(?:proposal|proposed|draft)\b', value, re.I))
+            asserted_approval = re.search(
+                r'\b(?:approves?|approved|adopts?|adopted)\b[^.!?]{0,120}'
+                r'\bconstitutional amendment proposals?\b', value, re.I)
+            if asserted_change or asserted_approval:
+                issues.append({'field': field, 'kind': 'editorial',
+                    'evidence': 'Predlogu amandmana na Predlog za promjenu Ustava Crne Gore',
+                    'explanation': 'The official notice says the cabinet decided on a proposal; it does not establish an enacted constitutional change or approval of the amendment proposal.'})
     # An article that names a funding round may link its recipient breakdown
     # separately.  Absence from the extracted release body is not evidence that
     # no AI recipient or allocation was identified by the publisher.  Hold such
