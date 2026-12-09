@@ -175,6 +175,33 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                 item.clear();item.update(staged);applied.append(item['id'])
             else:stale.append(item['id'])
             continue
+        if 'source_taxonomy_followup' in correction:
+            # Compose a later full-source taxonomy review with an earlier
+            # quotation-only repair for the same stable ID. Neither step may
+            # overwrite a signed review or a held model/source revision.
+            followup = correction['source_taxonomy_followup']
+            valid = (correction.get('source_metadata_only') is True
+                     and isinstance(followup, dict)
+                     and followup.get('source_taxonomy_only') is True
+                     and 'source_taxonomy_followup' not in followup
+                     and all(followup.get(key) == correction.get(key) for key in (
+                         'id', 'review_origin', 'source_url', 'reviewed_source_sha256',
+                         'source_text_sha256', 'source_evidence_fingerprint',
+                         'reviewed_identity', 'reviewed_source_text')))
+            staged = copy.deepcopy(item)
+            if valid:
+                original = {key: value for key, value in correction.items()
+                            if key != 'source_taxonomy_followup'}
+                for step in (original, followup):
+                    accepted, held = apply_confirmed_corrections([staged], [step], public=public)
+                    if held or accepted != [item['id']]:
+                        valid = False
+                        break
+            if valid:
+                item.clear(); item.update(staged); applied.append(item['id'])
+            else:
+                stale.append(item['id'])
+            continue
         if 'viewpoint_followup' in correction:
             # Explicitly extend a same-source copy review. Preserve legacy
             # replacement semantics for all other historical corrections.
@@ -372,6 +399,80 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                 continue
             item.update(copy.deepcopy(after))
             item['source_text_sha256'] = reviewed_hash
+            applied.append(item['id'])
+            continue
+        if "source_taxonomy_only" in correction:
+            # Remove source-disproved security labels while retaining a
+            # separately qualified civilian AI announcement for Brief.
+            allowed = {'id', 'review_origin', 'reviewed_at', 'source_url',
+                       'reviewed_source_sha256', 'source_text_sha256',
+                       'source_evidence_fingerprint', 'reviewed_identity',
+                       'reviewed_source_text', 'review_note', 'review_scope',
+                       'source_taxonomy_only', 'topics_before', 'topics',
+                       'short_rationale_before', 'short_rationale',
+                       'ticker_message_before', 'ticker_message',
+                       'ai_announcement_before', 'reviewed_ai_announcement'}
+            source = correction.get('reviewed_source_text')
+            before = correction.get('topics_before')
+            after = correction.get('topics')
+            ai_before = correction.get('ai_announcement_before')
+            valid = (correction['source_taxonomy_only'] is True
+                     and correction.get('review_origin') == 'source_reviewed_agent'
+                     and item.get('classification_status') == 'provisional'
+                     and not item.get('human_reviewed')
+                     and not item.get('source_revision_pending')
+                     and not item.get('source_revision_sha256')
+                     and retained_ai_attempt.get('status') not in {'started', 'failed'}
+                     and not (item.get('classification_diagnostics') or {}).get('policy_denial')
+                     and not set(correction) - allowed
+                     and correction.get('review_scope') == [
+                         'topics', 'short_rationale', 'ticker_message', 'ai_announcement']
+                     and correction.get('source_url') == item.get('url')
+                     and correction.get('reviewed_identity') == {
+                         key: item.get(key) for key in SOURCE_EVIDENCE_FIELDS}
+                     and bool(evidence_fingerprint) and bool(reviewed_hash)
+                     and reviewed_hash == correction.get('source_text_sha256')
+                     and isinstance(source, str) and 300 <= len(source) <= 75_000
+                     and hashlib.sha256(source.encode()).hexdigest() == reviewed_hash
+                     and isinstance(before, list) and isinstance(after, list)
+                     and bool(after) and len(after) == len(set(after))
+                     and set(after) < set(before)
+                     and [topic for topic in before if topic in after] == after
+                     and 'artificial_intelligence' in before
+                     and 'artificial_intelligence' not in after
+                     and item.get('topics') in (before, after)
+                     and ai_before == {'status': 'legacy_security_ai',
+                                       'reason': 'existing_ai_topic'}
+                     and all(isinstance(correction.get(field), str)
+                             and 1 <= len(correction[field].split()) <= limit
+                             and item.get(field) in (correction[field + '_before'],
+                                                     correction[field])
+                             for field, limit in (('short_rationale', 100),
+                                                  ('ticker_message', 18))))
+            ai_decision = None
+            if valid:
+                try:
+                    from collect_government_news import validate_ai_announcement_output
+                    ai_decision = validate_ai_announcement_output(
+                        source, correction['reviewed_ai_announcement'])
+                except (KeyError, TypeError, ValueError, RuntimeError):
+                    valid = False
+                else:
+                    valid = (ai_decision.get('status') == 'included'
+                             and item.get('ai_announcement') in (ai_before, ai_decision))
+            if not valid:
+                stale.append(item['id'])
+                continue
+            item['topics'] = list(after)
+            item['primary_narrative'] = after[0]
+            item['secondary_narratives'] = after[1:]
+            item['short_rationale'] = correction['short_rationale']
+            item['ticker_message'] = correction['ticker_message']
+            item['ai_announcement'] = ai_decision
+            item['ai_announcement_review_version'] = 1
+            item['ai_announcement_source_reviewed_sha256'] = reviewed_hash
+            item['source_text_sha256'] = reviewed_hash
+            item['source_reviewed'] = True
             applied.append(item['id'])
             continue
         if "source_fields_only" in correction:
