@@ -1,0 +1,52 @@
+[
+  {
+    "id": "64b1ed53fb82bd14f023",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-09T14:51:00+00:00",
+    "source_url": "https://english.www.gov.cn/news/202612/09/content_WS6b19506bc6d00ca5f9a0ed29.html",
+    "reviewed_source_sha256": "56b039b47876d1d0604cebfeecaebd796a15371d06dc6920cc7f3a6ea2fe440d",
+    "source_text_sha256": "56b039b47876d1d0604cebfeecaebd796a15371d06dc6920cc7f3a6ea2fe440d",
+    "source_evidence_fingerprint": "7ab6013417e7c84fecd75b2e3c22de27aa11d005b2c4ea8b5050c8ed769ef92e",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202612/09/content_WS6b19506bc6d00ca5f9a0ed29.html",
+      "title": "Xi signs order to promulgate regulations on military strategic planning",
+      "published_at": "2026-12-08T16:00:00+00:00",
+      "source_text_chars": 702,
+      "translated_text_chars": 702
+    },
+    "reviewed_source_text": "BEIJING, Dec. 9 -- Xi Jinping, chairman of the Central Military Commission, has signed an order to promulgate a set of regulations on work related to military strategic planning. The regulations, which will take effect on Jan. 1, 2027, serve as the basis for strategic planning by the People's Liberation Army and the People's Armed Police Force. They are of great significance for improving the effectiveness of strategic management and advancing high-quality modernization of national defense and the armed forces. The regulations, among others, reaffirm the principle that oversight is a prerequisite for military development and aim to build a more robust supervision system for strategic planning.",
+    "review_note": "The complete 702-character official English report was read. The saved evidence quote began mid-date because source passage segmentation split after Jan. This repair changes only the literal quotation fields; the military label, summary, publication date, and AI exclusion remain unchanged.",
+    "review_scope": [
+      "evidence_quote",
+      "viewpoints",
+      "viewpoint_structure"
+    ],
+    "source_metadata_only": true,
+    "metadata_before": {
+      "evidence_quote": "1, 2027, serve as the basis for strategic planning by the People's Liberation Army and the People's Armed Police Force.",
+      "viewpoints": [
+        {
+          "speaker": "Official report",
+          "summary": "The regulations provide a basis for strategic planning by the PLA and People's Armed Police Force, and aim to strengthen oversight and improve defence modernization.",
+          "target": "Military strategic-planning regulations",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "1, 2027, serve as the basis for strategic planning by the People's Liberation Army and the People's Armed Police Force."
+        }
+      ],
+      "viewpoint_structure": "single_viewpoint"
+    },
+    "metadata_after": {
+      "evidence_quote": "The regulations, which will take effect on Jan. 1, 2027, serve as the basis for strategic planning by the People's Liberation Army",
+      "viewpoints": [
+        {
+          "speaker": "Official report",
+          "summary": "The regulations provide a basis for strategic planning by the PLA and People's Armed Police Force, and aim to strengthen oversight and improve defence modernization.",
+          "target": "Military strategic-planning regulations",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "The regulations, which will take effect on Jan. 1, 2027, serve as the basis for strategic planning by the People's Liberation Army"
+        }
+      ],
+      "viewpoint_structure": "single_viewpoint"
+    }
+  }
+]
