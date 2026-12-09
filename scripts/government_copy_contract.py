@@ -29,6 +29,7 @@ _COPY_OBSERVED_MALFORMATION = re.compile(
     r'\breport\s*,\s*-informed\s*,\s*by-|\bantibiotic-resistantance-related\?'
     r'|\bwater-sectoral\?',re.I)
 _COPY_JOINED_CONJUNCTION = re.compile(r'\b(?:and|but|or)[A-Z][a-z]+')
+_COPY_GARBLED_COMPOUND_QUESTION = re.compile(r'\b[A-Za-z]+(?:-[A-Za-z]+){2,}\?\s*$')
 
 
 def numbered_quote_prefix(source,quote):
@@ -82,7 +83,7 @@ def fused_copy_artifacts(source,fields):
     original=(source or '').casefold()
     return [{'field':field,'artifact':match[0]}
             for field,value in fields.items() if isinstance(value,str)
-            for pattern in (_COPY_FUSED_AI,_COPY_OBSERVED_FUSION,_COPY_AI_WORD_FUSION,_COPY_OBSERVED_MALFORMATION,_COPY_JOINED_CONJUNCTION)
+            for pattern in (_COPY_FUSED_AI,_COPY_OBSERVED_FUSION,_COPY_AI_WORD_FUSION,_COPY_OBSERVED_MALFORMATION,_COPY_JOINED_CONJUNCTION,_COPY_GARBLED_COMPOUND_QUESTION)
             for match in pattern.finditer(value) if match[0].casefold() not in original]
 
 
@@ -122,7 +123,7 @@ def unsupported_copy_artifacts(source, fields):
             for pattern in (_COPY_ARTIFACT, _COPY_ENDING, _COPY_JOINED_VERB,
                             _COPY_MIXED_SCRIPT, _COPY_SEPARATORS, _COPY_DANGLING_OBJECT,
                             _COPY_CYRILLIC_TOKEN, _COPY_JOINED_NEGATION,
-                            _COPY_INCOMPLETE_REPORT,_COPY_FUSED_AI,_COPY_OBSERVED_FUSION,_COPY_AI_WORD_FUSION,_COPY_OBSERVED_MALFORMATION,_COPY_JOINED_CONJUNCTION)
+                            _COPY_INCOMPLETE_REPORT,_COPY_FUSED_AI,_COPY_OBSERVED_FUSION,_COPY_AI_WORD_FUSION,_COPY_OBSERVED_MALFORMATION,_COPY_JOINED_CONJUNCTION,_COPY_GARBLED_COMPOUND_QUESTION)
             for match in pattern.finditer(value)
             if match[0].casefold() not in original]
     for field, value in fields.items():
