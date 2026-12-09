@@ -1,0 +1,76 @@
+{
+  "country": "United Kingdom",
+  "country_code": "GB",
+  "url": "https://www.gov.uk/government/news/pm-meeting-with-chancellor-merz-of-germany-8-october-2026",
+  "title": "PM meeting with Chancellor Merz of Germany: 8 October 2026",
+  "published_at": "2026-10-08T17:23:27+00:00",
+  "id": "384a59c2766a45a1d279",
+  "english_summary": "UK Prime Minister and German Chancellor Merz met to strengthen UK-Germany partnership, coordinate on European security, hybrid threats, support for Ukraine, defense collaboration, migration control, and enhance UK-EU relations, aiming for joint cabinet consultations in the coming year.",
+  "relevance": "related",
+  "topics": [
+    "information_influence",
+    "diplomacy_alliances",
+    "military_defence",
+    "migration_displacement",
+    "economic_financial_security"
+  ],
+  "evidence_status": "reported",
+  "evidence_quote": "Both leaders emphasized the need for a strong, collective European response to Russia’s hybrid threats and endorsed a new UK-Germany partnership to enhance information sharing, contingency planning, and crisis response. They agreed to further efforts to counter malicious misinformation threatening European democracies' resilience. They reaffirmed unwavering support for Ukraine and discussed efforts toward a just, lasting peace, agreeing to maintain pressure on Russia this winter. On migration, they agreed on the necessity of close cooperation to tackle illegal migration and criminal gangs, appreciating German law enforcement's crackdown efforts and planning continued discussions on deeper collaboration.",
+  "roles": [
+    {
+      "entity": "United Kingdom",
+      "entity_code": "GBR",
+      "role": "readiness",
+      "evidence_quote": "Both leaders emphasized the need for a strong, collective European response to Russia’s hybrid threats and endorsed a new UK-Germany partnership to enhance information sharing, contingency planning, and crisis response.",
+      "rationale": "The UK is preparing and strengthening collective resilience to hybrid threats with Germany."
+    },
+    {
+      "entity": "Germany",
+      "entity_code": "DEU",
+      "role": "readiness",
+      "evidence_quote": "They agreed to further efforts to counter malicious misinformation threatening European democracies' resilience.",
+      "rationale": "Germany is engaged in readiness actions to protect democratic resilience against misinformation."
+    }
+  ],
+  "viewpoint_structure": "multiple_viewpoints",
+  "viewpoints": [
+    {
+      "speaker": "Prime Minister of the UK",
+      "summary": "The UK commits to strong collective European defense against Russian hybrid threats and emphasizes stronger UK-EU partnership for security and economic growth.",
+      "target": "European security and UK-EU partnership",
+      "speaker_sentiment": "positive",
+      "evidence_quote": "The Prime Minister expressed solidarity with Germany following the attempted Russian drone attack... reaffirmed unwavering support for Ukraine... reiterated the UK's commitment to a stronger partnership with the EU focused on practical benefits for citizens and businesses."
+    },
+    {
+      "speaker": "Chancellor Friedrich Merz of Germany",
+      "summary": "Germany supports enhanced UK-Germany cooperation to counter hybrid threats and values joint efforts on migration and defense collaboration.",
+      "target": "UK-Germany relations and European resilience",
+      "speaker_sentiment": "positive",
+      "evidence_quote": "They welcomed the strength of the UK-Germany partnership under the Kensington Treaty... discussed potential German participation in the Global Combat Air Programme... agreed on the necessity of close cooperation to tackle illegal migration and criminal gangs."
+    }
+  ],
+  "confidence": 0.95,
+  "short_rationale": "The UK and Germany jointly commit to enhancing collective European resilience against hybrid threats, misinformation, and illegal migration, and deepen defense and economic cooperation.",
+  "ticker_message": "UK and Germany strengthen cooperation on hybrid threats, defense, migration, and UK-EU partnership.",
+  "related": true,
+  "primary_narrative": "information_influence",
+  "secondary_narratives": [
+    "diplomacy_alliances",
+    "military_defence",
+    "migration_displacement",
+    "economic_financial_security"
+  ],
+  "classification_status": "provisional",
+  "classifier_prompt_version": "government-hybrid-4",
+  "review_sample": false,
+  "calibration_item": false,
+  "source_text_chars": 2434,
+  "translated_text_chars": 1723,
+  "translation_complete": true,
+  "published_date": "2026-10-08",
+  "ai_announcement": {
+    "status": "excluded",
+    "reason": "no_ai_in_saved_monitor_record"
+  },
+  "ai_announcement_review_version": 1
+}
