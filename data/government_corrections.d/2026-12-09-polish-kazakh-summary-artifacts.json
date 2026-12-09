@@ -1,0 +1,52 @@
+[
+  {
+    "id": "6866d8609a7e68c2b674",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-09T17:57:50.475137+00:00",
+    "source_url": "https://primeminister.kz/kz/news/elimizde-sumen-zhabdyktau-zhane-su-buru-zhelilerin-zhangyrtuga-11-trln-tenge-bagyttalady-32200",
+    "reviewed_source_sha256": "8f8857ad1369afb179d83a4d05e2c3cdb1470d437664423b32a4466525c16286",
+    "source_text_sha256": "8f8857ad1369afb179d83a4d05e2c3cdb1470d437664423b32a4466525c16286",
+    "source_evidence_fingerprint": "40f3c084369ef4e9dcae0677699038b80ca1dfb31f5f5883715fe36097bcead1",
+    "reviewed_identity": {
+      "url": "https://primeminister.kz/kz/news/elimizde-sumen-zhabdyktau-zhane-su-buru-zhelilerin-zhangyrtuga-11-trln-tenge-bagyttalady-32200",
+      "title": "Елімізде сумен жабдықтау және су бұру желілерін жаңғыртуға 1,1 трлн теңге бағытталады",
+      "published_at": "2026-12-08T06:46:00+00:00",
+      "source_text_chars": 5031,
+      "translated_text_chars": 4984
+    },
+    "review_note": "The complete 5031-character official source was read and matched saved extraction length. The saved English summary contains malformed joined copy. This bounded source-reviewed repair replaces only english_summary; labels, AI eligibility, dates and private model history remain unchanged.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "english_summary": "At a Government meeting on 8 December 2026, Vice Minister Kuandyk Kazhkenov said the national energy and utilities modernization project provides 1.1 trillion tenge to upgrade 7,800 kilometres of water and wastewater networks. He also outlined ongoing projects, this year’s budget allocations and plans for,applications,automation,Smart,Turmys,digitalization."
+    },
+    "english_summary": "At a government meeting on 8 December, Vice Minister Kuandyk Kazhkenov said Kazakhstan’s national programme will upgrade 7,800 kilometres of water and wastewater networks at a projected cost of 1.1 trillion tenge. He also outlined plans for meters, automation and a unified digital platform."
+  },
+  {
+    "id": "a88701e547e4f5d64945",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-09T17:57:50.624296+00:00",
+    "source_url": "https://www.gov.pl/web/premier/komunikat-po-posiedzeniu-rady-ministrow116",
+    "reviewed_source_sha256": "a970cc6c3056473402dce0832dd8304bbb233c89cf00efc588058a0af5e0ef71",
+    "source_text_sha256": "a970cc6c3056473402dce0832dd8304bbb233c89cf00efc588058a0af5e0ef71",
+    "source_evidence_fingerprint": "7f10a7255f11e9faf6eccb8e47a8986a326da7767765b5908a675b9eb33528aa",
+    "reviewed_identity": {
+      "url": "https://www.gov.pl/web/premier/komunikat-po-posiedzeniu-rady-ministrow116",
+      "title": "Komunikat po posiedzeniu Rady Ministrów",
+      "published_at": "2026-12-07T23:00:00+00:00",
+      "source_text_chars": 1754,
+      "translated_text_chars": 1811
+    },
+    "review_note": "The complete 1754-character official source was read and matched saved extraction length. The saved English summary contains malformed joined copy. This bounded source-reviewed repair replaces only english_summary; labels, AI eligibility, dates and private model history remain unchanged.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "english_summary": "On 8 December 2026, the Council of Ministers adopted a draft law to standardize and digitize transport data, create a national register of stops and stations, and require digital timetables. It also approved simplified temporary-residence procedures for eligible nationals of selected countries, with a 60-day,-conditional-on-no-obstacles,-rule."
+    },
+    "english_summary": "Poland’s cabinet approved a draft law to standardise and digitise transport data, including a national register of stops and digital timetables. It also approved simpler temporary residence procedures for eligible nationals of selected countries. Without an objection within 60 days, the case is concluded automatically."
+  }
+]
