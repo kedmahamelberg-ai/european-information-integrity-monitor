@@ -2431,16 +2431,36 @@
   {
     "id": "988bc52e00995f14128a",
     "fault_type": "editorial",
-    "published_field": "english_summary",
-    "evidence": "The full article calls for digital infrastructure and broad AI application within its innovation discussion. It contains no data-governance proposal and does not specify an industrial-innovation purpose for AI. Its governance reference concerns cross-border anti-corruption.",
+    "published_field": "english_summary, ticker_message, evidence_quote, viewpoints[0].evidence_quote",
+    "evidence": "The full article calls for digital infrastructure and broad AI application within its innovation discussion. It contains no data-governance proposal and does not specify an industrial-innovation purpose for AI. Its governance reference concerns cross-border anti-corruption. The saved top quotation substitutes cross-border anti-corruption and an added article-opening phrase for the original wording; the viewpoint quotation ends “both” where the source says “them.”",
     "english_summary": "At the APEC leaders’ meeting in Shenzhen, Xi urged wider AI use and digital infrastructure investment, stronger trade and connectivity, and cooperation on energy, food security and a green transition.",
     "ticker_message": "Xi urges wider AI use and stronger Asia-Pacific trade, connectivity, energy and food-security cooperation.",
     "review_origin": "source_reviewed_agent",
     "source_url": "https://english.www.gov.cn/news/202611/19/content_WS6afe6164c6d00ca5f9a0e70d.html",
     "source_evidence_fingerprint": "9ae6f2dad10ebe607e6feba1fd80b6b7dd969fdd45012e1c015057ff3016ee1e",
+    "reviewed_source_sha256": "4169a890ffbe114a7a5c82188f29f9b847a88671213e064232d8b24361273f20",
     "source_text_sha256": "4169a890ffbe114a7a5c82188f29f9b847a88671213e064232d8b24361273f20",
     "reviewed_page_sha256": "9005d707868923b67bbb952dfec65d76a5d72caf9ddf4f67e7542f648ce28fa1",
-    "source_hash_scope": "Complete 1320-character article body; the separately reviewed page includes photo captions."
+    "source_hash_scope": "Complete 1320-character article body; the separately reviewed page includes photo captions.",
+    "reviewed_source_text": "SHENZHEN, Nov. 19 -- Chinese President Xi Jinping on Thursday said China is an advocate, promoter and forerunner in Asia-Pacific economic cooperation, and it is ready to work with all parties to build the pillars that support an Asia-Pacific community. Xi made the remarks at the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting, held in Shenzhen in south China's Guangdong Province. Stressing the importance of stronger economic and trade ties underpinning such a community, Xi said efforts should be made to facilitate trade and investment, advance digitalization, and lower barriers to them. On upgrading connectivity, he called for measures to improve infrastructure networks, enhance coordination in policies and regulations, promote people-to-people exchanges, and foster mutual understanding and closer bonds among peoples. Emphasizing innovation, Xi said greater efforts need to be made to build digital infrastructure and promote the broad application of artificial intelligence. Xi stressed the importance of development, calling on regional economies to advance cooperation on energy and food security, anti-corruption governance across borders, and green and low-carbon transition. He also called for efforts to improve the people's well-being and increase investment in human capital.",
+    "literal_quotes_source_bound": true,
+    "review_scope": [
+      "english_summary",
+      "ticker_message",
+      "evidence_quote",
+      "viewpoints"
+    ],
+    "review_note": "This scoped follow-up corrects two nonliteral quotations in the exact previously reviewed publisher body. It preserves the earlier English summary and ticker correction, all labels and the independent AI verdict; the security-topic audit remains a separate candidate.",
+    "evidence_quote": "Xi stressed the importance of development, calling on regional economies to advance cooperation on energy and food security",
+    "viewpoints": [
+      {
+        "speaker": "Chinese President Xi Jinping",
+        "summary": "Xi advocated stronger Asia-Pacific economic cooperation, including trade and investment facilitation, digital infrastructure and AI adoption, and cooperation on energy, food security and low-carbon development.",
+        "target": "APEC economies and Asia-Pacific cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Xi said efforts should be made to facilitate trade and investment, advance digitalization, and lower barriers to them."
+      }
+    ]
   },
   {
     "id": "b4287079579f46e5f20c",

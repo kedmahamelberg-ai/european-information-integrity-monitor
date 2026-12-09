@@ -742,6 +742,23 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             if previous not in ({"status": "excluded", "reason": "no_ai_in_saved_monitor_record"}, ai_decision):
                 stale.append(item["id"])
                 continue
+        if correction.get("literal_quotes_source_bound"):
+            # A reviewed copy correction may also repair legacy quotations.
+            # Bind every replacement passage to the retained complete source;
+            # never accept a reconstructed quote from a summary or model claim.
+            source = correction.get("reviewed_source_text")
+            quoted = {key: correction[key] for key in ("evidence_quote", "roles", "viewpoints")
+                      if key in correction}
+            if (correction.get("review_origin") != "source_reviewed_agent"
+                    or not isinstance(source, str) or not 300 <= len(source) <= 75_000
+                    or not reviewed_hash or hashlib.sha256(source.encode()).hexdigest() != reviewed_hash
+                    or not quoted):
+                stale.append(item["id"])
+                continue
+            from collect_government_news import source_contains_quotes
+            if not source_contains_quotes(source, quoted):
+                stale.append(item["id"])
+                continue
         if correction.get("publication_date_only"):
             # A source-date repair must also work on unclassified and held records.
             item["published_date"] = correction["published_date"]
