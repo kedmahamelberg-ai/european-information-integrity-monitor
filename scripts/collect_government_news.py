@@ -2450,7 +2450,20 @@ def discover_san_marino(country,start,end):
     # preserving the feed's total/offset completeness checks below.
     rows=[]; total=None; page_size=250
     for offset in range(0,100_000,page_size):
-        _,body=fetch_archive_with_route_fallback(f"{api}&limit={page_size}&offset={offset}",limit=12_000_000,timeout=60)
+        page_url=f"{api}&limit={page_size}&offset={offset}"
+        try:
+            _,body=fetch_archive_with_route_fallback(page_url,limit=12_000_000,timeout=60)
+        except RuntimeError as error:
+            # The official apex host serves the same Magnolia delivery feed.
+            # Try it only when the www host's IPv4 transport timed out; do
+            # not mask malformed pages, HTTP denials, or incomplete archives.
+            if not (str(error).startswith('IPv4 fetch failed:')
+                    and ('curl: (28)' in str(error) or 'timed out' in str(error).lower())):
+                raise
+            alternate=page_url.replace('https://www.gov.sm/','https://gov.sm/',1)
+            print('::warning::San Marino official www feed timed out; trying the identical apex feed: '
+                  +alternate,flush=True)
+            _,body=fetch_archive_with_route_fallback(alternate,limit=12_000_000,timeout=60)
         payload=json.loads(body)
         page=payload.get("results")
         reported_total=payload.get("total")
