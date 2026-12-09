@@ -1,0 +1,27 @@
+[
+  {
+    "id": "e56447bdee8c63750bed",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-09T16:50:00+00:00",
+    "source_url": "https://diplomatie.belgium.be/nl/nieuws/dertig-jaar-na-de-vredesakkoorden-spreekt-maxime-prevot-opnieuw-belgische-steun-uit-voor-guatemala",
+    "reviewed_source_sha256": "e9198830566a937d2c5cdb7602dcae73ab1381895b0e0dbcd171eb944e2c89f1",
+    "source_text_sha256": "e9198830566a937d2c5cdb7602dcae73ab1381895b0e0dbcd171eb944e2c89f1",
+    "source_evidence_fingerprint": "dca0ce51aa1ec19e259485c9e47b00929030b4d5d8a70b2117a4983de963a82d",
+    "reviewed_identity": {
+      "url": "https://diplomatie.belgium.be/nl/nieuws/dertig-jaar-na-de-vredesakkoorden-spreekt-maxime-prevot-opnieuw-belgische-steun-uit-voor-guatemala",
+      "title": "Dertig jaar na de vredesakkoorden spreekt Maxime Prévot opnieuw Belgische steun uit voor Guatemala",
+      "published_at": "2026-12-08T23:00:00+00:00",
+      "source_text_chars": 3793,
+      "translated_text_chars": 3660
+    },
+    "review_note": "The complete 3793-character Dutch official release was read. The saved English summary ends with the unsupported malformed phrase 'Guatemalan-NGO-led-up?'. The source says Belgium allocated EUR 12.5 million for NGO projects during 2022–2026. This bounded repair replaces only the summary with source-supported complete copy; labels, roles, AI exclusion, dates and private model history remain unchanged.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "english_summary": "Belgian Deputy Prime Minister and Foreign Minister Maxime Prévot visits Guatemala on 9 December to reaffirm support for democratic institutions and the rule of law, mark 30 years since the peace accords, discuss economic ties, and meet development organisations. Belgium allocates €12.5 million to Guatemalan-NGO-led-up?"
+    },
+    "english_summary": "Belgian Foreign Minister Maxime Prévot visits Guatemala on 9 December to mark 30 years since the peace accords, reaffirm support for democratic institutions and the rule of law, discuss economic ties, and meet development organisations and their local partners."
+  }
+]
