@@ -1,0 +1,177 @@
+[
+  {
+    "id": "6568bf4de90d7ce7ce30",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-09T17:49:15.784272+00:00",
+    "source_url": "https://www.govern.ad/ca/w/medi-ambient-participa-en-un-projecte-europeu-per-protegir-l-almesquera-i-recuperar-els-ecosistemes-fluvials-d-andorra",
+    "reviewed_source_sha256": "bd631e51161054a7af6c7000c8b357771888e476c4dd7564124876b0d8236118",
+    "source_text_sha256": "bd631e51161054a7af6c7000c8b357771888e476c4dd7564124876b0d8236118",
+    "source_evidence_fingerprint": "1873a521c5320e56f022dc99771c1dcb1b55d33f4044aa1fb56126c5c02a3dab",
+    "reviewed_identity": {
+      "url": "https://www.govern.ad/ca/w/medi-ambient-participa-en-un-projecte-europeu-per-protegir-l-almesquera-i-recuperar-els-ecosistemes-fluvials-d-andorra",
+      "title": "Medi Ambient participa en un projecte europeu per protegir l’almesquera i recuperar els ecosistemes fluvials d’Andorra",
+      "published_at": "2026-12-08T23:00:00+00:00",
+      "source_text_chars": 3060,
+      "translated_text_chars": 2933
+    },
+    "review_note": "The complete 3060-character official source was read. The saved English summary contains malformed joined or truncated copy. This bounded source-reviewed repair replaces only english_summary; labels, AI eligibility, dates and private model history remain unchanged.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "english_summary": "Andorra’s Ministry of Environment, Agriculture and Livestock will join LIFE Save Desman and coordinate a national action plan to protect the critically endangered Pyrenean desman. Measures will focus on the Os and Madriu rivers; a status assessment is planned for 2027. The EU co-funded project,volving?"
+    },
+    "english_summary": "Andorra’s environment ministry will join the LIFE Save Desman project and coordinate a national action plan to protect the critically endangered Pyrenean desman. Measures will focus on the Os and Madriu rivers, with a detailed assessment of the species and river habitats planned for 2027."
+  },
+  {
+    "id": "395620152689d7c76449",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-09T17:49:15.784304+00:00",
+    "source_url": "https://www.regeringen.se/pressmeddelanden/2026/12/energiminister-carl-oskar-bohlin-deltar-pa-energiradets-mote-i-bryssel/",
+    "reviewed_source_sha256": "28ad71e9df482684886b7512cd624637bfe4564f0ca76ec7b59018920220055b",
+    "source_text_sha256": "28ad71e9df482684886b7512cd624637bfe4564f0ca76ec7b59018920220055b",
+    "source_evidence_fingerprint": "b34c2d0a94e5ce87618f3797529fc15f755dff133b0b9b9f8830d9778070ff6c",
+    "reviewed_identity": {
+      "url": "https://www.regeringen.se/pressmeddelanden/2026/12/energiminister-carl-oskar-bohlin-deltar-pa-energiradets-mote-i-bryssel/",
+      "title": "Energiminister Carl-Oskar Bohlin deltar på energirådets möte i Bryssel",
+      "published_at": "2026-12-08T23:00:00+00:00",
+      "source_text_chars": 1146,
+      "translated_text_chars": 1323
+    },
+    "review_note": "The complete 1146-character official source was read. The saved English summary contains malformed joined or truncated copy. This bounded source-reviewed repair replaces only english_summary; labels, AI eligibility, dates and private model history remain unchanged.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "english_summary": "On 10 December, Sweden’s energy minister is due to attend a TTE Council meeting. Ministers are expected to adopt a general approach on proposed electricity-bill measures; this would lead to interinstitutional negotiations in spring 2027, not enactment. They will also debate energy security and proposed,incomplete?"
+    },
+    "english_summary": "Sweden’s energy minister is due to attend the TTE Council meeting in Brussels on 10 December. Ministers expect a general approach on proposed electricity-bill measures. If agreed, negotiations with the Commission and Parliament would follow in spring 2027. Energy security is also on the agenda."
+  },
+  {
+    "id": "9d562f65394cadbc5d65",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-09T17:49:15.784319+00:00",
+    "source_url": "https://www.whitehouse.gov/releases/2026/12/a-police-chief-is-dead-minnesota-democrats-built-the-sanctuary-where-his-accused-killer-roamed-free/",
+    "reviewed_source_sha256": "9d6ca073690aadfc3969f9f8e889ae86e0f5a72e826dbb73600c9ef14dcd2b54",
+    "source_text_sha256": "9d6ca073690aadfc3969f9f8e889ae86e0f5a72e826dbb73600c9ef14dcd2b54",
+    "source_evidence_fingerprint": "5ee27c9068e7265620d79e1d64732fee701564f8fbba56ad8e404637e38f1597",
+    "reviewed_identity": {
+      "url": "https://www.whitehouse.gov/releases/2026/12/a-police-chief-is-dead-minnesota-democrats-built-the-sanctuary-where-his-accused-killer-roamed-free/",
+      "title": "A Police Chief Is Dead. Minnesota Democrats Built the “Sanctuary” Where His Accused Killer Roamed Free.",
+      "published_at": "2026-12-08T17:37:53+00:00",
+      "source_text_chars": 2034,
+      "translated_text_chars": 2034
+    },
+    "review_note": "The complete 2034-character official source was read. The saved English summary contains malformed joined or truncated copy. This bounded source-reviewed repair replaces only english_summary; labels, AI eligibility, dates and private model history remain unchanged.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "english_summary": "The White House said December 8, 2026, that Minnesota Democrats’ sanctuary policies contributed to Police Chief Craig Bell’s December 4 killing and defended the Trump administration’s immigration enforcement. The release alleged an arrested suspect was an undocumented immigrant with 11 convictions and criticized named state,local,county?"
+    },
+    "english_summary": "The White House blamed Minnesota Democrats’ sanctuary policies for the killing of Police Chief Craig Bell on 4 December and defended federal immigration enforcement. Its 8 December release alleged that an arrested suspect was an undocumented immigrant with 11 convictions."
+  },
+  {
+    "id": "0546ecdf060ce3ac8e80",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-09T17:49:15.784344+00:00",
+    "source_url": "https://primeminister.kz/kz/news/kazakstanda-14-mln-gektar-zher-memleket-menshigine-kaytaryldy-32207",
+    "reviewed_source_sha256": "7bd7e80168948347dbb43d9ef426648be7a03ea51f95c0df0e3c72a246081873",
+    "source_text_sha256": "7bd7e80168948347dbb43d9ef426648be7a03ea51f95c0df0e3c72a246081873",
+    "source_evidence_fingerprint": "39f293b762a17fae76151abd2f0e3ee1b85f70a0c5b8d70ec22586dba6fd2a83",
+    "reviewed_identity": {
+      "url": "https://primeminister.kz/kz/news/kazakstanda-14-mln-gektar-zher-memleket-menshigine-kaytaryldy-32207",
+      "title": "Қазақстанда 1,4 млн гектар жер мемлекет меншігіне қайтарылды",
+      "published_at": "2026-12-08T16:22:00+00:00",
+      "source_text_chars": 4681,
+      "translated_text_chars": 4759
+    },
+    "review_note": "The complete 4681-character official source was read. The saved English summary contains malformed joined or truncated copy. This bounded source-reviewed repair replaces only english_summary; labels, AI eligibility, dates and private model history remain unchanged.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "english_summary": "At a December 8, 2026 commission meeting chaired by Deputy Prime Minister Serik Zhumangarin, officials discussed land redistribution and pasture access. Nearly 1.4 million hectares were returned to state ownership; 4.3 million hectares were redistributed this year. Zhumangarin instructed regions to update pasture-shortage assessments and,02?"
+    },
+    "english_summary": "At a commission meeting chaired by Deputy Prime Minister Serik Zhumangarin, Kazakhstan reviewed land redistribution and pasture access. Nearly 1.4 million hectares have returned to state ownership, and 4.3 million hectares have been redistributed this year. Zhumangarin instructed regions to update pasture-shortage assessments."
+  },
+  {
+    "id": "36e0a965ec106180fe71",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-09T17:49:15.784365+00:00",
+    "source_url": "https://primeminister.kz/kz/news/kazakstan-duniezhuzilik-bank-tobynyn-su-bolashakka-bastar-zhol-water-forward-zhahandyk-bastamasyna-kosyldy-32206",
+    "reviewed_source_sha256": "013191d68836c79ea7ab590b2ed401b08e77b570aabc76a56da6e5ccf76dfeea",
+    "source_text_sha256": "013191d68836c79ea7ab590b2ed401b08e77b570aabc76a56da6e5ccf76dfeea",
+    "source_evidence_fingerprint": "04348b9710d6db33cf8ea0eeb0339d1f96a41c92402f208ff75a2bb907f66f99",
+    "reviewed_identity": {
+      "url": "https://primeminister.kz/kz/news/kazakstan-duniezhuzilik-bank-tobynyn-su-bolashakka-bastar-zhol-water-forward-zhahandyk-bastamasyna-kosyldy-32206",
+      "title": "Қазақстан Дүниежүзілік банк тобының «Су – болашаққа бастар жол» (Water Forward) жаһандық бастамасына қосылды",
+      "published_at": "2026-12-08T13:05:00+00:00",
+      "source_text_chars": 3531,
+      "translated_text_chars": 3492
+    },
+    "review_note": "The complete 3531-character official source was read. The saved English summary contains malformed joined or truncated copy. This bounded source-reviewed repair replaces only english_summary; labels, AI eligibility, dates and private model history remain unchanged.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "english_summary": "On 8 December 2026, Kazakhstan joined the World Bank Group’s Water Forward initiative at the UN Water Conference in Abu Dhabi. Kazakhstan and the Bank developed a 2027–2030 Water Compact targeting about $8.4 billion in investment by 2030 for water infrastructure, digital and water-saving technologies,-sectoral-efficiency,ecosystems,with-water-and-food-security-goals."
+    },
+    "english_summary": "Kazakhstan joined the World Bank Group’s Water Forward initiative at the UN Water Conference in Abu Dhabi on 8 December. A 2027–2030 Water Compact aims to attract about $8.4 billion by 2030 to modernise water infrastructure and introduce water-saving and digital technologies."
+  },
+  {
+    "id": "8bbd244a373ea8ecd581",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-09T17:49:15.784383+00:00",
+    "source_url": "https://www.gov.bg/bg/prestsentar/novini/premierat-rumen-radev-obsadi-s-vanshniya-ministar-na-kralstvo-maroko-podhodi-za-zasilvane-na-pragmatizma-v-dvustrannoto-satrudnichestvo",
+    "reviewed_source_sha256": "f96a6bcd003a54f84103ff2acfae3220a147b1702cb1b4a33e00a485b722dd3f",
+    "source_text_sha256": "f96a6bcd003a54f84103ff2acfae3220a147b1702cb1b4a33e00a485b722dd3f",
+    "source_evidence_fingerprint": "2cf159a5bbb40f4711a844872b86bb60d27b43b8f59f93560df508901a222693",
+    "reviewed_identity": {
+      "url": "https://www.gov.bg/bg/prestsentar/novini/premierat-rumen-radev-obsadi-s-vanshniya-ministar-na-kralstvo-maroko-podhodi-za-zasilvane-na-pragmatizma-v-dvustrannoto-satrudnichestvo",
+      "title": "Премиерът Румен Радев обсъди с външния министър на Кралство Мароко подходи за засилване на прагматизма в двустранното сътрудничество",
+      "published_at": "2026-12-07T22:00:00+00:00",
+      "source_text_chars": 1542,
+      "translated_text_chars": 1593
+    },
+    "review_note": "The complete 1542-character official source was read. The saved English summary contains malformed joined or truncated copy. This bounded source-reviewed repair replaces only english_summary; labels, AI eligibility, dates and private model history remain unchanged.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "english_summary": "Prime Minister Rumen Radev and Moroccan Foreign Minister Nasser Bourita discussed trade, energy, defense-industry and connectivity cooperation, as well as joint efforts against illegal migration and human trafficking through greater information exchange between security services. Bourita invited Radev to visit Morocco on behalf of King,emohammed?"
+    },
+    "english_summary": "Bulgarian Prime Minister Rumen Radev and Moroccan Foreign Minister Nasser Bourita discussed trade, energy, defence industry and connectivity. They discussed action against illegal migration and human trafficking through closer information exchange between security services. Bourita invited Radev to Morocco on behalf of King Mohammed VI."
+  },
+  {
+    "id": "d138d3e00cc41bb05290",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-09T17:49:15.784396+00:00",
+    "source_url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/12/07/bijdrage-van-euro-350-miljoen-voor-oekraine",
+    "reviewed_source_sha256": "d87bdcba5a5cfd3aa262615b5a684d841b171e489dc10a69834848384073a359",
+    "source_text_sha256": "d87bdcba5a5cfd3aa262615b5a684d841b171e489dc10a69834848384073a359",
+    "source_evidence_fingerprint": "e92d5b8da383470113beb7bcf8e21b9af7bd0e2f889814674920e9497e8a807f",
+    "reviewed_identity": {
+      "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/12/07/bijdrage-van-euro-350-miljoen-voor-oekraine",
+      "title": "Bijdrage van € 350 miljoen voor Oekraïne",
+      "published_at": "2026-12-07T14:52:00+00:00",
+      "source_text_chars": 1763,
+      "translated_text_chars": 1583
+    },
+    "review_note": "The complete 1763-character official source was read. The saved English summary contains malformed joined or truncated copy. This bounded source-reviewed repair replaces only english_summary; labels, AI eligibility, dates and private model history remain unchanged.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "english_summary": "On 7 December 2026, Minister Dilan Yeşilgöz-Zegerius announced an additional €350 million Dutch contribution to PURL, funded from money already earmarked for military aid, to provide Ukraine with urgently needed US-stock weapons. The Netherlands had donated a €500 million PURL package in 2025; Yeşilgöz urged-allies-to-share-support."
+    },
+    "english_summary": "The Netherlands announced an additional €350 million for Ukraine’s PURL weapons initiative on 7 December, using funds already earmarked for military aid. The package will help Ukraine obtain urgently needed weapons from US stocks. Minister Dilan Yeşilgöz-Zegerius urged other allies to contribute."
+  }
+]
