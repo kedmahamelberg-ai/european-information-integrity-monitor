@@ -1,0 +1,77 @@
+{
+  "country": "China",
+  "country_code": "CN",
+  "url": "https://english.www.gov.cn/news/202611/17/content_WS6afba4a5c6d00ca5f9a0e545.html",
+  "title": "Full Text: Remarks by Chinese Premier Li Qiang at the 29th China-ASEAN Summit",
+  "published_at": "2026-11-16T16:00:00+00:00",
+  "published_date": "2026-11-17",
+  "publication_precision": "day",
+  "id": "3814133e4f6eef0b021b",
+  "classification_status": "provisional",
+  "english_summary": "Li Qiang urged closer China-ASEAN coordination to advance peace, prosperity and public welfare, highlighting trade, investment, connectivity, energy and AI cooperation. He also proposed scholarships, professional training and stronger law enforcement ties, and called for dialogue and an early South China Sea Code of Conduct.",
+  "relevance": "related",
+  "topics": [
+    "diplomacy_alliances",
+    "sovereignty_borders",
+    "energy",
+    "technology_supply_chains",
+    "artificial_intelligence",
+    "food_security",
+    "civil_protection",
+    "terrorism_organised_crime"
+  ],
+  "evidence_status": "reported",
+  "evidence_quote": "China looks forward to the early adoption of a Code of Conduct in the South China Sea",
+  "roles": [
+    {
+      "entity": "China",
+      "entity_code": "CHN",
+      "role": "readiness",
+      "evidence_quote": "stands ready to step up cooperation with ASEAN on poverty reduction, disaster prevention and mitigation and food security",
+      "rationale": "China presents planned cooperation on disaster preparedness and food security as measures to strengthen regional resilience."
+    },
+    {
+      "entity": "China and ASEAN",
+      "entity_code": "OTHER",
+      "role": "readiness",
+      "evidence_quote": "We should jointly build an even closer China-ASEAN community with a shared future",
+      "rationale": "The speech calls for collective action to preserve regional peace, stability and development."
+    }
+  ],
+  "viewpoint_structure": "single_viewpoint",
+  "viewpoints": [
+    {
+      "speaker": "Li Qiang, Premier of the State Council of the People's Republic of China",
+      "summary": "China and ASEAN should deepen cooperation to preserve regional peace and stability, advance economic and energy cooperation, and strengthen resilience through disaster mitigation and food security efforts.",
+      "target": "China and ASEAN countries",
+      "speaker_sentiment": "positive",
+      "evidence_quote": "We should jointly build an even closer China-ASEAN community with a shared future"
+    }
+  ],
+  "confidence": 0.9,
+  "short_rationale": "Li Qiang advocates collective regional stability and cooperation, including a South China Sea Code of Conduct, energy partnership, supply-chain collaboration, AI cooperation, disaster mitigation and food security.",
+  "ticker_message": "China urges deeper ASEAN cooperation on regional stability, energy, AI, supply chains and food security.",
+  "related": true,
+  "primary_narrative": "diplomacy_alliances",
+  "secondary_narratives": [
+    "sovereignty_borders",
+    "energy",
+    "technology_supply_chains",
+    "artificial_intelligence",
+    "food_security",
+    "civil_protection",
+    "terrorism_organised_crime"
+  ],
+  "classifier_prompt_version": "government-hybrid-4",
+  "review_sample": false,
+  "calibration_item": false,
+  "source_text_chars": 6696,
+  "translated_text_chars": 6649,
+  "translation_complete": true,
+  "ai_announcement": {
+    "status": "legacy_security_ai",
+    "reason": "existing_ai_topic"
+  },
+  "ai_announcement_review_version": 1,
+  "source_text_sha256": "7cef687ff4a95de19615ddb057cc5373e18132e1df8cdc0d393538cc00c9c0a7"
+}

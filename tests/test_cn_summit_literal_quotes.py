@@ -27,20 +27,23 @@ class ChinaSummitLiteralQuotesTest(unittest.TestCase):
         self.assertTrue(source_contains_quotes(source, review['metadata_after']))
         self.assertEqual(set(review['review_scope']), {'evidence_quote', 'roles'})
 
-    def test_repair_preserves_labels_ai_eligibility_and_review_status(self):
+    def test_literal_repair_composes_with_later_source_review(self):
         review = self.review
-        original = dict(review['reviewed_identity'],
-            id=review['id'], classification_status='provisional', relevance='related',
-            topics=['diplomacy_alliances', 'sovereignty_borders', 'energy',
-                    'technology_supply_chains', 'artificial_intelligence',
-                    'food_security', 'civil_protection', 'terrorism_organised_crime'],
-            ai_announcement={'status': 'legacy_security_ai', 'reason': 'existing_ai_topic'},
-            published_date='2026-11-17', **review['metadata_before'])
+        original = json.loads((ROOT / 'tests/fixtures/china-asean-security-taxonomy.json').read_text())
         self.assertEqual(source_evidence_fingerprint(original), review['source_evidence_fingerprint'])
         item = copy.deepcopy(original)
+        literal_only = {key:value for key,value in review.items()
+                        if key != 'source_taxonomy_followup'}
+        self.assertEqual(apply_confirmed_corrections([item], [literal_only]), ([review['id']], []))
+        self.assertEqual(item['topics'], original['topics'])
+        self.assertEqual(item['ai_announcement'], original['ai_announcement'])
+        self.assertEqual(item['evidence_quote'], review['metadata_after']['evidence_quote'])
+        self.assertEqual(item['roles'], review['metadata_after']['roles'])
         self.assertEqual(apply_confirmed_corrections([item], [review]), ([review['id']], []))
-        for field in ('topics', 'ai_announcement', 'published_date', 'url', 'title'):
+        for field in ('published_date', 'url', 'title'):
             self.assertEqual(item[field], original[field])
+        self.assertNotIn('artificial_intelligence', item['topics'])
+        self.assertEqual(item['ai_announcement']['status'], 'included')
         self.assertFalse(item.get('human_reviewed', False))
         self.assertEqual(item['evidence_quote'], review['metadata_after']['evidence_quote'])
         self.assertEqual(item['roles'], review['metadata_after']['roles'])

@@ -4001,6 +4001,16 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
             "the security threshold, and leave only the ticker empty. Do not replace the "
             "reason with an unexplained generic exclusion."
         )
+    if checks_topics or topic_candidates:
+        # Collector-only clarification. The historical source auditor keeps
+        # its pinned policy hash and previously checked item fingerprints.
+        task += (" In a speech with separate security and economic-development sections, "
+                 "assess each proposal in its own stated context. Do not borrow the speech's "
+                 "general security framing to turn an AI cooperation year, energy partnership "
+                 "or industrial supply-chain collaboration presented as growth measures into "
+                 "security topics. Retain independently supported security topics elsewhere in "
+                 "the speech. A separately substantive civilian AI announcement can qualify "
+                 "for the government-AI feed without the artificial_intelligence security topic.")
     if ai_review:
         task = (
             "Independently decide whether this complete official source contains a substantive "
