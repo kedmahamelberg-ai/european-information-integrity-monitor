@@ -1,0 +1,32 @@
+[
+  {
+    "id": "00a07377061ceef829ca",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-09T18:49:10.545411+00:00",
+    "source_url": "https://valitsus.ee/uudised/meediakutse-balti-peaministrid-kohtuvad-reedel-tallinnas",
+    "source_evidence_fingerprint": "f162df30989ac38c054e9c28cb5000f68b5c53a86f51e5f7b5293a1a980a6a95",
+    "reviewed_identity": {
+      "url": "https://valitsus.ee/uudised/meediakutse-balti-peaministrid-kohtuvad-reedel-tallinnas",
+      "title": "Meediakutse: Balti peaministrid kohtuvad reedel Tallinnas",
+      "published_at": "2026-12-09T09:15:20+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "a5276157cbbe8887b3f777fa139a59dc1670d32ea27e9cf21ed8d89935bdcf93",
+    "reviewed_translation_sha256": "b6545dad805d81e9385ce68b3b1e32110996b93d7ee5503009bcb88250fc30bd",
+    "rejected_request_sha256": "27b874f412c674db4f7e2292c3d611ef01924646e12e6e8601d0a1cad8d050d1",
+    "rejected_response_sha256": "512f7190b71ff3832cd098ce57c69ab8f3b077ca2b695062d08d7ed495678337",
+    "review_note": "The complete 1396-character original Estonian media notice and retained 1628-character English translation were read. Both identify a planned 11 December Baltic prime ministers meeting in Tallinn and the listed security, defence, Ukraine, Rail Baltica and EU-budget agenda. The failed topic response is retained unchanged; only the malformed cached summary and an absent ticker are replaced. Classification remains needs_review and no topic or AI verdict is approved.",
+    "review_scope": [
+      "english_summary",
+      "ticker_message"
+    ],
+    "copy_before": {
+      "english_summary": "Estonia’s prime minister will meet the prime ministers of Latvia and Lithuania in Tallinn on 11 December 2026, concluding Estonia’s presidency year in the Baltic Council of Ministers. Planned talks include regional security, defence cooperation, Ukraine support, shared infrastructure and EU budget priorities; a joint,-languages?",
+      "ticker_message": null
+    },
+    "rejected_topic_copy_only": true,
+    "english_summary": "Estonia said the prime ministers of Estonia, Latvia and Lithuania will meet in Tallinn on 11 December. They plan to discuss regional security, Baltic defence cooperation, support for Ukraine, Rail Baltica funding and EU support for eastern-border countries.",
+    "ticker_message": "Baltic leaders plan talks on regional security, defence cooperation, Ukraine support and Rail Baltica funding."
+  }
+]
