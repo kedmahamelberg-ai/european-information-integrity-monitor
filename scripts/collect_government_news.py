@@ -3828,7 +3828,9 @@ def topic_source_passages(source):
     """Keep the complete source in order and give each evidence passage a stable ID."""
     # A closing quotation mark must not join one speaker's final sentence to
     # the next attribution before the 400-character wrapping boundary.
-    sentences = re.split(r"\n+|(?<=[.!?…])\s+|(?<=[.!?…][\"”’'])\s+", source)
+    # A date such as "Jan. 1, 2027" is one proposition; splitting after
+    # the month abbreviation made a saved evidence passage start "1, 2027".
+    sentences = re.split(r"\n+|(?<=[.!?…])\s+(?!\d)|(?<=[.!?…][\"”’'])\s+(?!\d)", source)
     passages = [part for sentence in sentences
                 for part in textwrap.wrap(" ".join(sentence.split()), width=400,
                                           break_long_words=False, break_on_hyphens=False)]
