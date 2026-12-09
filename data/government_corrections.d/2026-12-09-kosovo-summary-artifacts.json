@@ -1,0 +1,52 @@
+[
+  {
+    "id": "fbb16a9ea0905eb648b0",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-09T18:01:13.543807+00:00",
+    "source_url": "https://kryeministri.rks-gov.net/news/kryeministri-kurti-mori-pjese-ne-konferencen-e-katert-vjetore-te-sektorit-te-qumeshtit/",
+    "reviewed_source_sha256": "6893f0aa3b3ae4fd96baa32e42ba9980eaad1442cd142e1006e5210f7f6aa593",
+    "source_text_sha256": "6893f0aa3b3ae4fd96baa32e42ba9980eaad1442cd142e1006e5210f7f6aa593",
+    "source_evidence_fingerprint": "42fc9abfa2440cb2905b50e122198fa04fcbc9638efbc276031fb0f5ce7753fb",
+    "reviewed_identity": {
+      "url": "https://kryeministri.rks-gov.net/news/kryeministri-kurti-mori-pjese-ne-konferencen-e-katert-vjetore-te-sektorit-te-qumeshtit/",
+      "title": "Kryeministri Kurti mori pjesë në Konferencën e Katërt Vjetore të Sektorit të Qumështit",
+      "published_at": "2026-12-07T23:00:00+00:00",
+      "source_text_chars": 1934,
+      "translated_text_chars": 1929
+    },
+    "review_note": "The complete 1934-character official Albanian article was read and independently resolved in the web reader. The collector-shaped body matched saved extraction length, though a direct request returned HTTP 403. The saved English summary contains malformed joined copy. This correction replaces only english_summary; labels, AI eligibility, dates and private model history remain unchanged.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "english_summary": "On 8 December 2026, Kosovo Prime Minister Albin Kurti addressed the dairy sector’s fourth annual conference, organized by the Kosovo Dairy Producers Association. He called for producer support, agricultural insurance, farm modernization and greater processing capacity, and said this year’s market-stabilization measures should underpin long-term,-quality-focused-sector-development."
+    },
+    "english_summary": "At Kosovo’s dairy sector conference on 8 December, Prime Minister Albin Kurti called for producer organisations, agricultural insurance, farm modernisation and more processing capacity. He said measures to stabilise markets and strengthen fair competition this year should support the sector’s long-term development."
+  },
+  {
+    "id": "153396bf6e46319142d0",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-09T18:01:13.949335+00:00",
+    "source_url": "https://kryeministri.rks-gov.net/news/fjala-e-kryeministrit-kurti-ne-konferencen-e-perbashket-per-media-me-komisioneren-e-be-se-per-zgjerim-kos/",
+    "reviewed_source_sha256": "cae9e3c211073f690bf15469fdf335d088eeaf154ab4a77e022af7b457438c1a",
+    "source_text_sha256": "cae9e3c211073f690bf15469fdf335d088eeaf154ab4a77e022af7b457438c1a",
+    "source_evidence_fingerprint": "4cc7f3fcbc607a432c7891a8247192279dce59750d537dfdf579b9efa178396e",
+    "reviewed_identity": {
+      "url": "https://kryeministri.rks-gov.net/news/fjala-e-kryeministrit-kurti-ne-konferencen-e-perbashket-per-media-me-komisioneren-e-be-se-per-zgjerim-kos/",
+      "title": "Fjala e Kryeministrit Kurti në konferencën e përbashkët për media me Komisioneren e BE-së për Zgjerim, Kos",
+      "published_at": "2026-12-06T23:00:00+00:00",
+      "source_text_chars": 7361,
+      "translated_text_chars": 7235
+    },
+    "review_note": "The complete 7361-character official Albanian article was read and independently resolved in the web reader. The collector-shaped body matched saved extraction length, though a direct request returned HTTP 403. The saved English summary contains malformed joined copy. This correction replaces only english_summary; labels, AI eligibility, dates and private model history remain unchanged.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "english_summary": "On 7 December 2026, Prime Minister Albin Kurti urged EU recognition of Kosovo’s reforms and support over delays to an EU-contracted €86 million power-plant filtering project. He also called for the EU Council to request a Commission Opinion on Kosovo’s membership application and for candidate-country-status."
+    },
+    "english_summary": "At a joint press conference with EU Enlargement Commissioner Marta Kos, Prime Minister Albin Kurti sought Council action to request a Commission opinion on Kosovo’s membership application. He also warned that delays to an EU-contracted power-plant filter project threatened winter electricity supply."
+  }
+]
