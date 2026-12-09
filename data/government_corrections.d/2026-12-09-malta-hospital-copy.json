@@ -1,0 +1,29 @@
+[
+  {
+    "id": "2281e6579f7372ce7fbe",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-09T18:30:28.141973+00:00",
+    "source_url": "https://departmentofinformation.gov.mt/press-release/2026/pr262118",
+    "source_evidence_fingerprint": "24730fbb23e448e1edd66b66b83e70068ec120bc98d2a2fec6e320da1b3be01f",
+    "reviewed_identity": {
+      "url": "https://departmentofinformation.gov.mt/press-release/2026/pr262118",
+      "title": "STQARRIJA MILL-UFFIĊĊJU TAD-DEPUTAT PRIM MINISTRU U MINISTERU GĦAS-SAĦĦA U MILL-MINISTERU GĦALL-FONDI EWROPEJ, ID-DJALOGU SOĊJALI U L-PROTEZZJONI TAL-KONSUMATUR Investiment ta’ €5 miljun f’tagħmir mediku ġdid għall-Isptar Mater Dei",
+      "published_at": "2026-12-06T23:00:00+00:00",
+      "source_text_chars": 2780,
+      "translated_text_chars": 2689
+    },
+    "saved_source_text_sha256": null,
+    "saved_source_text_chars": 2780,
+    "reviewed_current_source_sha256": "f00a05882c2043b81c2773fbc5a3423828299576e6c17b1cb071edea16dbf604",
+    "reviewed_current_source_text_chars": 2773,
+    "review_note": "The complete 7 December PR262118 Maltese release was read from the official publisher through an independent web reader because the collector network returned HTTP 403. The hash pins the normalized official article body (web-reader lines 53–63), not the collector extraction. The official text confirms €5 million in equipment, €3.3 million ERDF funding, more than 100 patients using the digital X-ray system in four weeks, and additional ultrasound and laboratory equipment. The saved 2780-character extraction is not overwritten; only malformed English display copy is corrected.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "Deputy Prime Minister and Health Minister Ian Borg and Minister Keith Azzopardi Tanti visited Mater Dei Hospital, where over 100 patients had benefited from a new digital X-ray system in its first four weeks. A €5 million equipment investment includes €3.3 million in European Regional-Development-Fund—funding?"
+    },
+    "source_drift_copy_only": true,
+    "english_summary": "Malta announced €5 million in new medical equipment for Mater Dei Hospital, including €3.3 million from the European Regional Development Fund. More than 100 patients used its new digital X-ray system in the first four weeks. The investment also includes ultrasound and laboratory equipment."
+  }
+]
