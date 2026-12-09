@@ -1,0 +1,61 @@
+[
+  {
+    "id": "7d345c4a47d098bb2e99",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-09T02:50:22.070524+00:00",
+    "source_url": "https://www.gov.sm/pub1/EsteriSM/dettaglio_notizia.html?idItem=66ff84f7-0dfa-4068-8623-e4df70743b71",
+    "reviewed_source_sha256": "912b25a4b53d17243b35cacec4337eefdaa1314b8738dae7ead80fa7eae716ae",
+    "source_text_sha256": "912b25a4b53d17243b35cacec4337eefdaa1314b8738dae7ead80fa7eae716ae",
+    "source_evidence_fingerprint": "2d08f5c068093b4a06234a5d517aca24f16dc5fef6aed4aa658ca79833319ea7",
+    "reviewed_identity": {
+      "url": "https://www.gov.sm/pub1/EsteriSM/dettaglio_notizia.html?idItem=66ff84f7-0dfa-4068-8623-e4df70743b71",
+      "title": "Accordo di Associazione con l'Unione europea: Il Consiglio Grande e Generale approva la Ratifica",
+      "published_at": "2026-11-24T23:00:00+00:00",
+      "source_text_chars": 3165,
+      "translated_text_chars": 3086
+    },
+    "reviewed_source_text": "Con 46 voti favorevoli nessun contrario e 4 astensioni, il Parlamento sammarinese dà il via libera all'Accordo. Beccari: ‘Il voto di oggi segna una linea tra quello che è stato San Marino e una nuova proiezione internazionale del Paese’. San Marino, 25 novembre 2026 – La Repubblica di San Marino compie un nuovo e fondamentale passo nel percorso di Associazione con l'Unione europea. Il Consiglio Grande e Generale ha approvato la ratifica dell'Accordo di Associazione, sottoscritto a Bruxelles lo scorso 19 ottobre dal Segretario di Stato per gli Affari Esteri, Luca Beccari , insieme al Commissario europeo per il Commercio e la Sicurezza economica, Maroš Šefčovič . La ratifica è stata approvata con 46 voti favorevoli, nessun contrario e 4 astensioni a testimonianza di un sostegno ampio e trasversale a una scelta strategica per il futuro del Paese. Nel suo intervento in Aula, il Segretario di Stato per gli Affari Esteri, Luca Beccari, ha sottolineato il valore politico del dibattito e del risultato raggiunto, riconoscendo nella convergenza tra le diverse forze politiche uno degli elementi più significativi. Il Segretario di Stato ha quindi voluto rivolgere un ringraziamento a tutte le persone e le realtà che, nel corso di quindici anni, hanno contribuito alla costruzione e al raggiungimento di questo risultato: il personale diplomatico e tecnico, i capi negoziatori, i capi missione a Bruxelles, gli esperti e il professor Roberto Baratta. Un riconoscimento particolare è stato rivolto al personale della Segreteria di Stato per gli Affari Esteri, ai Segretari di Stato che lo hanno preceduto, alle forze politiche e ai Consiglieri che hanno sostenuto il percorso, nonché alle organizzazioni sindacali e datoriali che hanno accompagnato il confronto e creduto nel progetto. La ratifica parlamentare apre ora una nuova fase, orientata alla preparazione e alla concreta attuazione dell'intesa. Beccari ha rassicurato l'Aula sul lavoro già avviato dagli uffici in vista dell'applicazione provvisoria, sottolineando che questo passaggio sarà accompagnato da un'attività consiliare dedicata e da un impegno coordinato delle strutture istituzionali e amministrative. ‘ Non partiamo da zero. L'entrata in vigore provvisoria aprirà una nuova fase di lavoro, anche consiliare, sulla quale gli uffici lavorano da tempo. Il voto di oggi non è semplicemente un voto su un accordo: segna una linea tra quello che è stato San Marino e una nuova proiezione internazionale del Paese, che fino a poco tempo fa appariva insperata’, ha dichiarato il titolare degli Esteri, poi ha indicato con chiarezza la direzione del lavoro che attende la Repubblica: ‘Da domani apriamo una nuova fase di messa a terra degli strumenti necessari per raccogliere appieno i benefici di questa formidabile intesa’. Il completamento delle procedure previste dalle parti e il progressivo avvio dell'applicazione dell'Accordo richiederanno il coinvolgimento delle istituzioni, della Pubblica Amministrazione, del sistema economico e dell'intera comunità sammarinese. Sarà un lavoro che dovrà tradurre gli impegni assunti in opportunità concrete per cittadini, imprese e nuove generazioni.",
+    "review_scope": [
+      "english_summary",
+      "ticker_message",
+      "topics",
+      "short_rationale",
+      "evidence_quote",
+      "viewpoints"
+    ],
+    "review_note": "The parliament approved ratification, with completion of procedures and provisional application still ahead. General future benefits do not supply an economic-security vulnerability or protection measure. Beccari discussed ongoing government-office preparations, but the article itself identifies broader participation in implementation. Preserve the supported diplomacy label and AI exclusion.",
+    "review_preconditions": {
+      "classification_status": [
+        "provisional"
+      ],
+      "relevance": [
+        "related"
+      ],
+      "topics": [
+        [
+          "diplomacy_alliances",
+          "economic_financial_security"
+        ],
+        [
+          "diplomacy_alliances"
+        ]
+      ]
+    },
+    "english_summary": "San Marino’s Great and General Council approved ratification of the EU Association Agreement by 46 votes to none, with four abstentions. Foreign Affairs Secretary Luca Beccari called the vote a turning point and said government offices are preparing for provisional application; further procedures and implementation remain ahead.",
+    "ticker_message": "San Marino’s parliament approves ratification of its EU Association Agreement; provisional application and further procedures lie ahead.",
+    "topics": [
+      "diplomacy_alliances"
+    ],
+    "short_rationale": "The Council’s vote advances San Marino’s association with the EU, a substantive diplomatic relationship. The release describes implementation and expected opportunities, but no economic vulnerability, strategic protection or resilience measure to support an economic-financial-security label.",
+    "evidence_quote": "Il Consiglio Grande e Generale ha approvato la ratifica dell'Accordo di Associazione",
+    "viewpoints": [
+      {
+        "speaker": "Luca Beccari, Secretary of State for Foreign Affairs",
+        "summary": "Beccari presents the parliamentary approval of ratification as a strategic turning point that opens a new international outlook and begins work to realise its benefits.",
+        "target": "San Marino’s EU Association Agreement and its implementation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Il voto di oggi non è semplicemente un voto su un accordo: segna una linea tra quello che è stato San Marino e una nuova proiezione internazionale del Paese"
+      }
+    ]
+  }
+]
