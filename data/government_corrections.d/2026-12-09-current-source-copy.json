@@ -1,0 +1,83 @@
+[
+  {
+    "id": "8eb956d8b5433da9cdfb",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-09T18:25:05.530328+00:00",
+    "source_url": "https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-08-12-5-milljona-evra-life-styrkur-til-ad-efla-vidnamsthrott-islands-gagnvart-loftslagsbreytingum",
+    "source_evidence_fingerprint": "c29896f97d2c7f527109f0e3e8909e9d05aa0e50a014b17b769f67a0a97914f4",
+    "reviewed_identity": {
+      "url": "https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-08-12-5-milljona-evra-life-styrkur-til-ad-efla-vidnamsthrott-islands-gagnvart-loftslagsbreytingum",
+      "title": "12,5 milljóna evra LIFE-styrkur til að efla viðnámsþrótt Íslands gagnvart loftslagsbreytingum",
+      "published_at": "2026-12-08T00:00:00+00:00",
+      "source_text_chars": 4959,
+      "translated_text_chars": 5517
+    },
+    "saved_source_text_sha256": null,
+    "saved_source_text_chars": 4959,
+    "reviewed_current_source_sha256": "413af9e868f99da9329f1707b87472cf74b0f83df9adeb3cf6bf92758e501205",
+    "reviewed_current_source_text_chars": 5109,
+    "review_note": "The full current official page was independently read with the Monitor extractor. Its length differs from the saved classified extraction; this correction changes only malformed display copy and does not approve the source revision, classification or AI verdict.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "On 8 December 2026, Iceland’s Environment, Energy and Climate Ministry announced that LIFE-IceNAP received a nearly €12.5 million EU LIFE grant for nationwide climate adaptation. Led by the ministry, the project runs from February 2027 to January 2033 and brings together public bodies, researchers and12?"
+    },
+    "source_drift_copy_only": true,
+    "english_summary": "Iceland’s Environment, Energy and Climate Ministry announced an EU LIFE grant of nearly €12.5 million for LIFE-IceNAP. Running from February 2027 to January 2033, the nationwide climate-adaptation project is led by the ministry with 12 other grant recipients."
+  },
+  {
+    "id": "5888dc36b50beb0d11a9",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-09T18:25:05.531238+00:00",
+    "source_url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/12/07/gemeenten-krijgen-tijdelijke-aanvulling-op-budget-voor-inburgering",
+    "source_evidence_fingerprint": "6a40d4f91e7a5e998e3707eb84cbd32bfba9f24ab8a47083382d0974e21a6126",
+    "reviewed_identity": {
+      "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/12/07/gemeenten-krijgen-tijdelijke-aanvulling-op-budget-voor-inburgering",
+      "title": "Gemeenten krijgen tijdelijke aanvulling op budget voor inburgering",
+      "published_at": "2026-12-07T14:54:00+00:00",
+      "source_text_chars": 1660,
+      "translated_text_chars": 1756
+    },
+    "saved_source_text_sha256": null,
+    "saved_source_text_chars": 1660,
+    "reviewed_current_source_sha256": "7c232ce69eff126da9e83811925e693beaab7e2264ca9bfe28d33462e0cc1da6",
+    "reviewed_current_source_text_chars": 1659,
+    "review_note": "The full current official page was independently read with the Monitor extractor. Its length differs from the saved classified extraction; this correction changes only malformed display copy and does not approve the source revision, classification or AI verdict.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "The Ministry of Social Affairs and Employment and the VNG agreed on €93 million in temporary additional municipal funding for integration duties through 2029; €31 million had already been paid in 2026. Their letter of intent also commits them to discuss funding and municipal duties,whiletheVNGsupportsagovernmentapproachaimingfor75,000morenewcomersinworkinfouryears."
+    },
+    "source_drift_copy_only": true,
+    "english_summary": "The Dutch ministry and VNG agreed €93 million in temporary municipal integration funding through 2029, including €31 million paid in 2026. They will review duties and funding. The VNG also backs a government goal of 75,000 more newcomers in work within four years."
+  },
+  {
+    "id": "5b4129a78e3205a52993",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-09T18:25:05.531490+00:00",
+    "source_url": "https://www.canada.ca/en/financial-consumer-agency/news/2026/12/fcac-is-renewing-the-national-financial-literacy-strategy-to-meet-canadians-changing-needs.html",
+    "source_evidence_fingerprint": "4097c3779b7ed930432e69283363306846d425b279034b6ec2aca8ca52abdc2b",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/financial-consumer-agency/news/2026/12/fcac-is-renewing-the-national-financial-literacy-strategy-to-meet-canadians-changing-needs.html",
+      "title": "FCAC is renewing the National Financial Literacy Strategy to meet Canadians’ changing needs",
+      "published_at": "2026-12-08T05:00:00+00:00",
+      "source_text_chars": 4301,
+      "translated_text_chars": 4301
+    },
+    "saved_source_text_sha256": "a6806a7643051a5248695354ad17e0aaba2db7a622e2d9dd288a1862137b4a78",
+    "saved_source_text_chars": 4301,
+    "reviewed_current_source_sha256": "65faf4dd85078ebf79d9b445d14458e540c654b1c4477d6030a0763631137353",
+    "reviewed_current_source_text_chars": 4309,
+    "review_note": "The full current official page was independently read with the Monitor extractor. Its length differs from the saved classified extraction; this correction changes only malformed display copy and does not approve the source revision, classification or AI verdict.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_before": {
+      "ticker_message": "Canada is renewing its financial-literacy strategy, including efforts to address fraud and misleading content; the strategy is due,The〕}"
+    },
+    "source_drift_copy_only": true,
+    "ticker_message": "Canada’s renewed financial-literacy strategy will launch in 2027, with partners addressing fraud, misleading content and consumer needs."
+  }
+]
