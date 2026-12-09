@@ -703,6 +703,50 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             item['source_text_sha256'] = reviewed_hash
             applied.append(item['id'])
             continue
+        if "source_drift_copy_only" in correction:
+            # A current official page may differ slightly from the archived
+            # extraction. Repair display copy against that independently read
+            # page without rewriting the saved extraction, labels or review.
+            allowed = {'id', 'review_origin', 'reviewed_at', 'source_url',
+                       'source_evidence_fingerprint', 'reviewed_identity',
+                       'saved_source_text_sha256', 'saved_source_text_chars',
+                       'reviewed_current_source_sha256', 'reviewed_current_source_text_chars',
+                       'review_note', 'review_scope', 'copy_before',
+                       'source_drift_copy_only', 'english_summary', 'ticker_message'}
+            before = correction.get('copy_before') or {}
+            fields = set(before)
+            current_hash = correction.get('reviewed_current_source_sha256')
+            if (correction['source_drift_copy_only'] is not True
+                    or correction.get('review_origin') != 'source_reviewed_agent'
+                    or item.get('classification_status') != 'provisional'
+                    or item.get('source_revision_pending') or item.get('human_reviewed')
+                    or set(correction) - allowed or not evidence_fingerprint
+                    or correction.get('reviewed_identity') != {
+                        key: item.get(key) for key in SOURCE_EVIDENCE_FIELDS}
+                    or correction.get('source_url') != item.get('url')
+                    or correction.get('saved_source_text_sha256') != item.get('source_text_sha256')
+                    or correction.get('saved_source_text_chars') != item.get('source_text_chars')
+                    or not isinstance(current_hash, str) or len(current_hash) != 64
+                    or any(char not in '0123456789abcdef' for char in current_hash)
+                    or not isinstance(correction.get('reviewed_current_source_text_chars'), int)
+                    or not 80 <= correction['reviewed_current_source_text_chars'] <= 75_000
+                    or not fields or not fields <= {'english_summary', 'ticker_message'}
+                    or set(correction.get('review_scope') or []) != fields
+                    or any(not isinstance(before[field], str)
+                           or not isinstance(correction.get(field), str)
+                           or not 1 <= len(correction[field].split()) <= (
+                               45 if field == 'english_summary' else 18)
+                           or item.get(field) not in (before[field], correction[field])
+                           for field in fields)):
+                stale.append(item['id'])
+                continue
+            from government_copy_contract import unsupported_copy_artifacts
+            if unsupported_copy_artifacts('', {field: correction[field] for field in fields}):
+                stale.append(item['id'])
+                continue
+            item.update({field: correction[field] for field in fields})
+            applied.append(item['id'])
+            continue
         if "copy_only" in correction:
             # A bounded wording repair must not certify or change the remaining
             # classification, AI decision, signed history or private request pins.
