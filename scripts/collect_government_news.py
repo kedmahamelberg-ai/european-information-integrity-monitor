@@ -72,6 +72,7 @@ STATE = ROOT / "data/government_state.json"
 PUBLIC = ROOT / "build/government-data.json"
 CORRECTIONS = ROOT / "data/government_corrections.json"
 SUMMARY_OVERRIDES = ROOT / "data/government_summary_overrides.json"
+REJECTED_TRANSLATION_REVIEWS = ROOT / "data/government_rejected_translation_reviews.json"
 REVIEW_QUEUE = ROOT / "build/government-review-queue.json"
 UA = "EuropeanSecurityMonitor/1.0 (public research; contact: monitor@hamelberg-ai.com)"
 BROWSER_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36"
@@ -4531,6 +4532,16 @@ def finish_translation_checkpoint(item):
         item['translation_checkpoint']=checkpoint
         return
     previous = checkpoint.get("source_bound_summary_previous") or {}
+    reviewed_rejection=checkpoint.get('source_bound_rejected_translation_previous')
+    if reviewed_rejection:
+        item['translation_checkpoint']={
+            'source_bound_rejected_translation_previous':reviewed_rejection,
+            'completed_review_translation':{
+                'source_text':item.get('text',''),
+                'source_text_sha256':hashlib.sha256(item.get('text','').encode()).hexdigest(),
+                'english_translation':item.get('english_translation','')}}
+        if previous:item['translation_checkpoint']['source_bound_summary_previous']=previous
+        return
     reviewed_chunk=checkpoint.get('source_bound_chunk_repair_previous')
     if reviewed_chunk:
         # Retain this one recovery's old pins and complete new translation for
@@ -4711,6 +4722,14 @@ def main():
     document_repairs=CORRECTIONS.parent/'government_document_repairs.json'
     chunk_repairs=CORRECTIONS.parent/'government_translation_overrides.json'
     chunk_repair_ids=set()
+    rejected_translation_ids=set()
+    if REJECTED_TRANSLATION_REVIEWS.exists() and not args.discovery_only and not args.fresh_pending_only:
+        from government_translation_repairs import stage_reviewed_rejected_translations
+        reviews=json.loads(REJECTED_TRANSLATION_REVIEWS.read_text())
+        if selected_codes:reviews=[r for r in reviews if existing.get(r['id'],{}).get('country_code') in selected_codes]
+        rejected_translation_ids=set(stage_reviewed_rejected_translations(existing,reviews))
+        for ident in sorted(rejected_translation_ids):
+            print(f'Applied full source-reviewed translation and summary without replay: {ident}',flush=True)
     if chunk_repairs.exists() and not args.discovery_only and not args.fresh_pending_only:
         from government_translation_repairs import stage_reviewed_chunks
         reviewed_chunks=json.loads(chunk_repairs.read_text())
@@ -4860,6 +4879,7 @@ def main():
         # Approved source-bound repairs reuse translations already paid for and
         # are completed before unrelated fresh archive backfill work.
         candidates.sort(key=lambda item: (
+            item['id'] not in rejected_translation_ids,
             item['id'] not in chunk_repair_ids,
             item["id"] not in summary_override_map,
             not bool((item.get('translation_checkpoint') or {}).get('source_revision_current')),
@@ -4902,6 +4922,10 @@ def main():
             # its hash alone. Success still removes this private field below.
             item['text']=text
             try:
+                reviewed_rejection=(item.get('translation_checkpoint') or {}).get(
+                    'source_bound_rejected_translation_previous') or {}
+                if reviewed_rejection and hashlib.sha256(text.encode()).hexdigest()!=reviewed_rejection['source_sha256']:
+                    raise ModelOutputError('source_bound_translation_source_changed')
                 publisher_english = literal_publisher_english(item, text)
                 def save_translation_progress():
                     existing[item["id"]]=item

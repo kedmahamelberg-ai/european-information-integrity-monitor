@@ -104,4 +104,85 @@ class ReviewedTranslationChunkTests(unittest.TestCase):
         self.assertEqual(saved['completed_review_translation']['source_text'],review['native_source'])
 
 
+class ReviewedRejectedTranslationTests(unittest.TestCase):
+    def fixture(self):
+        source=('Croatia launched civil protection training and equipment with European funding. '
+                'The minister described crisis response preparations and an investigation. ')*5
+        source=source.strip()
+        translation=source
+        summary='Croatia funded civil protection training and equipment to strengthen crisis response.'
+        source_sha=hashlib.sha256(source.encode()).hexdigest()
+        rejected={'english_translation':translation,
+                  'short_english_summary':'Croatia funded protection,预计inMaynextyear.'}
+        diagnostics={'stage':'translation','source_sha256':source_sha,
+                     'request_sha256':'a'*64,'response_id':'resp_test',
+                     'rejected_output':rejected}
+        item={'id':'reviewed-croatia','country_code':'HR','url':'https://vlada.gov.hr/reviewed/1',
+              'title':'Civil protection investment','published_at':'2026-12-07T23:00:00+00:00',
+              'text':source,'classification_status':'needs_review',
+              'classification_error':'unsupported_generated_copy_artifact',
+              'classification_diagnostics':diagnostics,'translation_checkpoint':{}}
+        chunk=collector.translation_chunks(source,sentence_boundaries=True)[0]
+        review={'id':item['id'],'review_origin':'source_reviewed_agent',
+                'source_url':item['url'],'source_title':item['title'],
+                'source_evidence_fingerprint':source_evidence_fingerprint(item),
+                'source_text_sha256':source_sha,'source_text_chars':len(source),
+                'reviewed_native_source':source,
+                'classification_error':item['classification_error'],
+                'diagnostics_sha256':repairer.digest(diagnostics),
+                'rejected_output_sha256':repairer.digest(rejected),
+                'request_sha256':diagnostics['request_sha256'],
+                'response_id':diagnostics['response_id'],
+                'checkpoint_before_sha256':repairer.digest({}),
+                'model':'gpt-6-luna',
+                'checkpoint_key':hashlib.sha256(('gpt-6-luna\ntranslation-v2\n'+chunk).encode()).hexdigest(),
+                'reviewed_translation':translation,'reviewed_summary':summary}
+        return item,review
+
+    def test_exact_review_reuses_translation_without_replaying_rejected_request(self):
+        item,review=self.fixture();original=copy.deepcopy(item)
+        self.assertEqual(repairer.stage_reviewed_rejected_translations(
+            {item['id']:item},[review]),[item['id']])
+        self.assertEqual(item['classification_status'],'pending_classification')
+        self.assertEqual(item['classification_diagnostics'],original['classification_diagnostics'])
+        with patch.object(collector,'ask_openai',side_effect=AssertionError('model replay')):
+            translation,summary=collector.translate_document(
+                item['text'],item['translation_checkpoint'])
+        self.assertEqual((translation,summary),
+                         (review['reviewed_translation'],review['reviewed_summary']))
+        item.update(english_translation=translation,english_summary=summary)
+        collector.finish_translation_checkpoint(item)
+        self.assertEqual(item['translation_checkpoint']
+            ['source_bound_rejected_translation_previous']['original_diagnostics'],
+            original['classification_diagnostics'])
+        self.assertEqual(item['translation_checkpoint']
+            ['completed_review_translation']['english_translation'],translation)
+        self.assertEqual(repairer.stage_reviewed_rejected_translations(
+            {item['id']:item},[review]),[])
+
+    def test_changed_source_rejection_or_signed_record_remains_held(self):
+        for field,value in [('text','Changed official source. '*20),
+                            ('classification_diagnostics',{'stage':'translation','policy_denial':True}),
+                            ('human_reviewed',True),('source_reviewed',True),
+                            ('classification_error','http_400_invalid_prompt'),
+                            ('translation_checkpoint',{'other_pin':True})]:
+            item,review=self.fixture();item[field]=value;before=copy.deepcopy(item)
+            with self.subTest(field=field):
+                self.assertEqual(repairer.stage_reviewed_rejected_translations(
+                    {item['id']:item},[review]),[])
+                self.assertEqual(item,before)
+
+    def test_reviewed_real_source_and_copy_are_pinned_to_exact_hashes(self):
+        review=json.loads((ROOT/'data/government_rejected_translation_reviews.json').read_text())[0]
+        self.assertEqual(review['id'],'839aea07a814de0f262e')
+        self.assertEqual(hashlib.sha256(review['reviewed_native_source'].encode()).hexdigest(),
+                         review['source_text_sha256'])
+        self.assertEqual(len(review['reviewed_native_source']),review['source_text_chars'])
+        self.assertEqual(len(review['reviewed_summary'].split()),40)
+        self.assertFalse(collector.unsupported_copy_artifacts(
+            review['reviewed_native_source'],
+            {'english_translation':review['reviewed_translation'],
+             'short_english_summary':review['reviewed_summary']}))
+
+
 if __name__=='__main__':unittest.main()
