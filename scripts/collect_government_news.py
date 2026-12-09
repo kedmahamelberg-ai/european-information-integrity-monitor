@@ -1391,7 +1391,9 @@ def discover_croatia(country,start,end):
     """Use the Croatian cabinet's own dated news filter, never site-wide links."""
     first,last=start.astimezone(ZAGREB).date(),end.astimezone(ZAGREB).date()
     entries=[]; seen=set()
-    for page_number in range(1,21):
+    # The dated archive reached page 20 by 9 December 2026. Follow its own
+    # next-page links to an empty page, with a finite safety limit.
+    for page_number in range(1,101):
         query=urllib.parse.urlencode({"datumOd":first.strftime("%d.%m.%Y"),"datumDo":last.strftime("%d.%m.%Y"),"page":page_number})
         _,body=fetch(f'{country["url"]}?{query}')
         page=body.decode("utf-8","replace")
@@ -1415,7 +1417,7 @@ def discover_croatia(country,start,end):
                             "published_at":published.isoformat(),"published_date":day.isoformat(),
                             "publication_precision":"day","text":""})
         if count==0 or not re.search(r'page=' + str(page_number+1) + r'(?:["\']|&)',page): break
-    else: raise RuntimeError("Croatian government news filter exceeded 20 pages")
+    else: raise RuntimeError("Croatian government news filter exceeded 100 pages")
     return entries,country["url"]
 
 
@@ -2444,8 +2446,9 @@ def discover_switzerland(country,start,end):
 def discover_san_marino(country,start,end):
     """Use the active foreign ministry News e Comunicati archive and its own JSON feed."""
     api="https://www.gov.sm/pub1/.rest/delivery/esteri-news?lang=it"
-    # The API caps each response at 1,000 items, even when total is larger.
-    rows=[]; total=None; page_size=1000
+    # Smaller official pages avoid multi-megabyte responses timing out while
+    # preserving the feed's total/offset completeness checks below.
+    rows=[]; total=None; page_size=250
     for offset in range(0,100_000,page_size):
         _,body=fetch_archive_with_route_fallback(f"{api}&limit={page_size}&offset={offset}",limit=12_000_000,timeout=60)
         payload=json.loads(body)

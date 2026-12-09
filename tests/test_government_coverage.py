@@ -99,6 +99,33 @@ class GovernmentCoverageTests(unittest.TestCase):
         self.assertEqual({i["url"] for i in items}, expected)
         self.assertTrue(all(i["country_code"]=="CH" for i in items))
 
+    def test_croatian_archive_follows_page_twenty_to_terminal_empty_page(self):
+        # The official October–December filter had three 1 October cards on
+        # page 20 and linked page 21, which was empty on 9 December 2026.
+        country={'name':'Croatia','url':'https://vlada.gov.hr/vijesti/8'}
+        def page(number):
+            if number==21:
+                return '<div class="news-list-wrapper"></div>'
+            count=3 if number==20 else 12
+            cards=''.join(
+                f'<div class="news-list-item"><a href="/vijesti/release-{number}-{i}/{number*100+i}">'
+                f'<h2>Release {number}-{i}</h2></a><div class="date-list">01.10.2026.</div>'
+                for i in range(count))
+            return ('<div class="news-list-wrapper">'+cards+
+                    f'<div class="pagination-wrapper"><a href="?page={number+1}">Next</a></div>')
+        def fetch(url):
+            from urllib.parse import parse_qs,urlsplit
+            number=int(parse_qs(urlsplit(url).query)['page'][0])
+            return url,page(number).encode()
+        with patch.object(collector,'fetch',side_effect=fetch) as mocked:
+            items,_=collector.discover_croatia(country,
+                dt.datetime.fromisoformat('2026-10-01T00:00:00+02:00'),
+                dt.datetime.fromisoformat('2026-12-09T14:00:00+01:00'))
+        self.assertEqual(len(items),19*12+3)
+        self.assertEqual(mocked.call_count,21)
+        self.assertEqual(len({item['url'] for item in items}),len(items))
+        self.assertTrue(all(item['country_code']=='HR' for item in items))
+
     def test_swiss_published_lead_and_full_body_are_both_retained_once(self):
         page=self.swiss_page(0,1)
         row=page["items"][0]

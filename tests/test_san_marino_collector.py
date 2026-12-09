@@ -22,8 +22,10 @@ def row(number, day):
 
 class SanMarinoCollectorTests(unittest.TestCase):
     def test_reads_all_pages_including_recent_items_on_later_page(self):
-        pages=[{"total":1001,"offset":0,"limit":1000,"results":[row(i,"2020-01-01") for i in range(1000)]},
-               {"total":1001,"offset":1000,"limit":1000,"results":[row(1000,"2026-11-12")]}]
+        pages=[{"total":501,"offset":offset,"limit":250,
+                "results":[row(i,"2026-11-12" if i==500 else "2020-01-01")
+                           for i in range(offset,min(offset+250,501))]}
+               for offset in (0,250,500)]
         country={"iso2":"SM","name":"San Marino","url":"https://www.gov.sm/pub1/EsteriSM/Ufficio-Stampa/News-e-Comunicati.html"}
         start=dt.datetime(2026,11,9,tzinfo=collector.ROME)
         end=dt.datetime(2026,11,15,tzinfo=collector.ROME)
@@ -31,7 +33,8 @@ class SanMarinoCollectorTests(unittest.TestCase):
             items,_=collector.discover_san_marino(country,start,end)
         self.assertEqual(len(items),1)
         self.assertEqual(items[0]["published_date"],"2026-11-12")
-        self.assertIn("offset=1000",fetch.call_args_list[1].args[0])
+        self.assertEqual(fetch.call_count,3)
+        self.assertIn("limit=250&offset=500",fetch.call_args_list[2].args[0])
 
 
 if __name__ == "__main__": unittest.main()
