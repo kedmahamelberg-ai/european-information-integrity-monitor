@@ -1,0 +1,81 @@
+[
+  {
+    "id": "384a59c2766a45a1d279",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-09T13:17:37.904269+00:00",
+    "source_url": "https://www.gov.uk/government/news/pm-meeting-with-chancellor-merz-of-germany-8-october-2026",
+    "reviewed_source_sha256": "4bce058ee5518633766d72e95fb2d202be8efa0a9e328459899da40397b09114",
+    "source_text_sha256": "4bce058ee5518633766d72e95fb2d202be8efa0a9e328459899da40397b09114",
+    "source_evidence_fingerprint": "fb60c99a8d119572d7b6ce881fdc41d3ea0a0b6abe32f7c9790d935ead962cc5",
+    "reviewed_source_text": "The Prime Minister met Chancellor Friedrich Merz of Germany in Berlin today. The leaders welcomed the strength of the UK-Germany partnership under the Kensington Treaty and agreed to set a high level of ambition for its next phase. The Prime Minister expressed solidarity with Germany following the attempted Russian drone attack at Leipzig airport. The leaders agreed on the need for a strong, collective European response to Russia’s hybrid threats, and welcomed the new UK-Germany partnership to deepen information sharing, contingency planning, and crisis response. They agreed there was opportunity to go further, and to work together to counter the malicious misinformation that threatens the resilience of Europe’s democracies. The leaders reaffirmed their unwavering support for Ukraine and discussed efforts to secure a just and lasting peace. They agreed on the need to keep up the pressure on Russia this winter. The leaders spoke about the prospect of German participation in the Global Combat Air Programme (GCAP) to develop a 6th generation stealth fighter jet. They agreed closer collaboration on defence supports the interests of both countries, as well as our allies, and committed to tasking their teams to engage further on this issue. On migration, the leaders agreed that close cooperation is essential to tackling illegal migration and the criminal gangs behind it. The Prime Minister thanked Chancellor Merz for German law enforcement’s efforts to crack down on smuggling gangs and both leaders welcomed the Home Secretary’s recent meeting with Interior Minister Dobrindt and agreed to continue discussions on deeper collaboration. The Prime Minister said the UK was committed to building a stronger, more ambitious partnership with the EU, focused on delivering practical benefits for citizens and businesses both at home and across the rest of Europe. He underlined the importance of a successful UK-EU Summit this year and the clear benefits that would follow, from jobs to growth, as the UK and EU work together to strengthen European industry, security, and resilience. The two leaders discussed the shared challenges faced by British and European industries and the need for a collective response. The Prime Minister and Chancellor Merz agreed that their teams would take forward the priorities discussed today and looked forward to bringing both their cabinets together for joint consultations next year.",
+    "literal_quotes_source_bound": true,
+    "review_scope": [
+      "topics",
+      "short_rationale",
+      "evidence_quote",
+      "roles",
+      "viewpoint_structure",
+      "viewpoints",
+      "ticker_message"
+    ],
+    "review_preconditions": {
+      "classification_status": [
+        "provisional"
+      ],
+      "relevance": [
+        "related"
+      ],
+      "topics": [
+        [
+          "information_influence",
+          "diplomacy_alliances",
+          "military_defence",
+          "migration_displacement",
+          "economic_financial_security"
+        ],
+        [
+          "information_influence",
+          "diplomacy_alliances",
+          "military_defence",
+          "migration_displacement"
+        ]
+      ]
+    },
+    "review_note": "The complete 2,434-character official UK readout and 8 October publication page were read. The title date is supported by the official title and date; the economic-security candidate is confirmed because jobs, growth and undefined industry challenges state no strategic economic vulnerability or protective measure. Existing evidence/role/viewpoint quotations are reconstructed rather than continuous source passages. Replace them with exact original wording and collapse duplicated leader-specific viewpoints into one accurately attributed joint position. Preserve source identity, date, summary, substantive hybrid-threat/defence/migration labels and AI exclusion. The complete saved translation was unavailable, so this review does not certify it.",
+    "topics": [
+      "information_influence",
+      "diplomacy_alliances",
+      "military_defence",
+      "migration_displacement"
+    ],
+    "short_rationale": "The leaders backed a collective response to Russian hybrid threats and misinformation, discussed defence cooperation and support for Ukraine, and agreed to work against migrant-smuggling gangs. The industry discussion gives no specific economic-security vulnerability or protective measure.",
+    "ticker_message": "UK and Germany plan closer cooperation on hybrid threats, defence and migrant smuggling.",
+    "evidence_quote": "The leaders agreed on the need for a strong, collective European response to Russia’s hybrid threats",
+    "roles": [
+      {
+        "entity": "United Kingdom",
+        "entity_code": "GBR",
+        "role": "readiness",
+        "evidence_quote": "welcomed the new UK-Germany partnership to deepen information sharing, contingency planning, and crisis response",
+        "rationale": "The UK joins an information-sharing and crisis-response partnership against Russian hybrid threats."
+      },
+      {
+        "entity": "Germany",
+        "entity_code": "DEU",
+        "role": "readiness",
+        "evidence_quote": "welcomed the new UK-Germany partnership to deepen information sharing, contingency planning, and crisis response",
+        "rationale": "Germany joins the same information-sharing and crisis-response partnership against Russian hybrid threats."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "UK Prime Minister and Chancellor Friedrich Merz",
+        "summary": "The leaders support a collective response to Russian hybrid threats and closer cooperation on information sharing, contingency planning and crisis response.",
+        "target": "Collective European response to Russian hybrid threats",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "The leaders agreed on the need for a strong, collective European response to Russia’s hybrid threats"
+      }
+    ]
+  }
+]

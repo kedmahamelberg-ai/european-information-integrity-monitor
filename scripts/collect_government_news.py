@@ -4010,7 +4010,10 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                  "or industrial supply-chain collaboration presented as growth measures into "
                  "security topics. Retain independently supported security topics elsewhere in "
                  "the speech. A separately substantive civilian AI announcement can qualify "
-                 "for the government-AI feed without the artificial_intelligence security topic.")
+                 "for the government-AI feed without the artificial_intelligence security topic. "
+                 "Shared industry challenges, jobs or growth, and a call for collective response "
+                 "without a named strategic vulnerability or protective measure do not establish "
+                 "economic_financial_security.")
     if ai_review:
         task = (
             "Independently decide whether this complete official source contains a substantive "
