@@ -136,6 +136,12 @@ def topic_rationale_conflicts(rationale, selected):
     The absence of one kind of risk is not a rejection of a valid governance
     measure. Match qualification/selection denials, not every 'no risk' phrase.
     """
+    # A model cannot justify economic security from generic opportunities
+    # after explicitly acknowledging that the source states no threat or
+    # resilience measure. Hold the contradiction for source review.
+    if ('economic_financial_security' in selected
+            and re.search(r'does not identify (?:a|any) (?:specific )?security threat or resilience measure', rationale, re.I)):
+        return True
     aliases = {
         'artificial_intelligence': r'(?:artificial[ _]intelligence|AI|GenAI|AGI|superintelligence)',
         'cyber': r'(?:cyber|cybersecurity|cyber[ -]security)',
