@@ -177,8 +177,13 @@ jobs:
           # Regression fixtures and tests do not require a live video/DB export.
           # Keep unknown production paths on the full publication route.
           production = {path for path in changed if not path.startswith('tests/')}
+          correction_manifests = {
+              path for path in production
+              if path.startswith('data/government_corrections.d/') and path.endswith('.json')
+              and '/' not in path.removeprefix('data/government_corrections.d/')
+          }
           with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
-              output.write(f"government_only={'true' if changed and production <= allowed else 'false'}\n")
+              output.write(f"government_only={'true' if changed and production - correction_manifests <= allowed else 'false'}\n")
           PY
       - name: Build public export
         env:
