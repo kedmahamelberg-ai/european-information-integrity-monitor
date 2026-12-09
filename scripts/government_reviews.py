@@ -703,6 +703,60 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             item['source_text_sha256'] = reviewed_hash
             applied.append(item['id'])
             continue
+        if correction.get('rejected_topic_copy_only') is True:
+            # Recover only copy after reading the exact retained source and
+            # rejected topic response. The failed classification stays held.
+            allowed = {'id', 'review_origin', 'reviewed_at', 'source_url',
+                       'source_evidence_fingerprint', 'reviewed_identity',
+                       'reviewed_native_sha256', 'reviewed_translation_sha256',
+                       'rejected_request_sha256', 'rejected_response_sha256',
+                       'review_note', 'review_scope', 'copy_before',
+                       'rejected_topic_copy_only', 'english_summary', 'ticker_message'}
+            diagnostics = item.get('classification_diagnostics') or {}
+            native = item.get('text')
+            translation = item.get('english_translation')
+            before = correction.get('copy_before') or {}
+            fields = set(before)
+            rejected = diagnostics.get('rejected_output')
+            rejected_sha = (hashlib.sha256(json.dumps(rejected, ensure_ascii=False,
+                sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+                if isinstance(rejected, dict) else None)
+            if (set(correction) - allowed
+                    or correction.get('review_origin') != 'source_reviewed_agent'
+                    or item.get('classification_status') != 'needs_review'
+                    or item.get('classification_error') != 'unsupported_generated_copy_artifact'
+                    or item.get('human_reviewed') or item.get('source_revision_pending')
+                    or diagnostics.get('stage') != 'topic_review'
+                    or diagnostics.get('policy_denial')
+                    or not evidence_fingerprint
+                    or correction.get('reviewed_identity') != {
+                        key: item.get(key) for key in SOURCE_EVIDENCE_FIELDS}
+                    or correction.get('source_url') != item.get('url')
+                    or not isinstance(native, str) or not 300 <= len(native) <= 75_000
+                    or not isinstance(translation, str) or not 300 <= len(translation) <= 75_000
+                    or hashlib.sha256(native.encode()).hexdigest() != correction.get('reviewed_native_sha256')
+                    or hashlib.sha256(translation.encode()).hexdigest() != correction.get('reviewed_translation_sha256')
+                    or diagnostics.get('source_sha256') != correction.get('reviewed_translation_sha256')
+                    or diagnostics.get('request_sha256') != correction.get('rejected_request_sha256')
+                    or rejected_sha != correction.get('rejected_response_sha256')
+                    or fields != {'english_summary', 'ticker_message'}
+                    or set(correction.get('review_scope') or []) != fields
+                    or any(not (isinstance(before[field], str)
+                                or (field == 'ticker_message' and before[field] is None))
+                           or not isinstance(correction.get(field), str)
+                           or not 1 <= len(correction[field].split()) <= (
+                               45 if field == 'english_summary' else 18)
+                           or item.get(field) not in (before[field], correction[field])
+                           for field in fields)):
+                stale.append(item['id'])
+                continue
+            from government_copy_contract import unsupported_copy_artifacts
+            if unsupported_copy_artifacts(translation, {field: correction[field] for field in fields}):
+                stale.append(item['id'])
+                continue
+            item.update({field: correction[field] for field in fields})
+            applied.append(item['id'])
+            continue
         if "source_drift_copy_only" in correction:
             # A current official page may differ slightly from the archived
             # extraction. Repair display copy against that independently read
