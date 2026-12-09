@@ -28,6 +28,8 @@ STATE = Path("data/government_source_audit.json")
 REPORT = Path("government-source-audit-report.json")
 INPUT_REPAIRS_PATH = Path(__file__).resolve().parents[1] / "config/government_audit_input_repairs.json"
 SOURCE_INPUT_REPAIRS = json.loads(INPUT_REPAIRS_PATH.read_text()) if INPUT_REPAIRS_PATH.exists() else {}
+NONFINDINGS_PATH = Path(__file__).resolve().parents[1] / "data/government_source_audit_nonfindings.json"
+SOURCE_REVIEWED_NONFINDINGS = json.loads(NONFINDINGS_PATH.read_text()) if NONFINDINGS_PATH.exists() else {}
 MODEL_FIELDS = ("title", "published_at", "published_date", "publication_precision",
                 "country", "english_summary",
                 "ticker_message", "relevance", "topics", "roles",
@@ -106,6 +108,19 @@ def supported_issue(item, issue, *, official_title=None, official_date=None):
                ("kind", "evidence", "explanation"))
 
 
+def source_reviewed_nonfinding(item, issue):
+    """Dismiss only an exact, source-reviewed allegation against an unchanged record."""
+    review = SOURCE_REVIEWED_NONFINDINGS.get(item.get("id"))
+    if not review or not isinstance(issue, dict):
+        return False
+    if (item.get("url") != review.get("source_url") or
+            record_fingerprint(item) != review.get("record_fingerprint")):
+        return False
+    issue_sha = hashlib.sha256(json.dumps(issue, ensure_ascii=False,
+        sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+    return issue_sha in review.get("issue_sha256", [])
+
+
 def reconcile_findings(findings, items):
     """Prune only demonstrable audit noise from an existing checkpoint."""
     by_id = {item["id"]: item for item in items}
@@ -114,7 +129,8 @@ def reconcile_findings(findings, items):
         if not item or finding.get("status") in {"source_unverified", "evaluation_incomplete"}:
             continue
         issues = [issue for issue in finding.get("issues", [])
-                  if supported_issue(item, issue)]
+                  if supported_issue(item, issue) and
+                  not source_reviewed_nonfinding(item, issue)]
         if issues:
             finding["issues"] = issues
         else:
