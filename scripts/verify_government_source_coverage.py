@@ -21,6 +21,11 @@ class PublicationNotReady(ValueError):
 def verify(report, snapshot, expected=None):
     if not isinstance(snapshot.get('items'),list) or not snapshot.get('as_of'):
         raise ValueError('Live government snapshot is invalid')
+    # A successful Pages deployment can reach the public edge a few seconds
+    # after the deploy action returns. Identify an older edition before its
+    # naturally missing new archive IDs are treated as a collection failure.
+    if expected is not None and snapshot['as_of'] != expected['as_of']:
+        raise PublicationNotReady('The live government deployment does not match the saved publication cutoff')
     sources=report.get('sources') or []
     codes=[row['country_code'] for row in sources]
     if set(codes)!=set(report.get('active_country_codes',[])) or len(codes)!=len(set(codes)):
@@ -68,8 +73,6 @@ def verify(report, snapshot, expected=None):
     if missing:
         raise ValueError('Official archive records absent from live Monitor: '+json.dumps(missing[:8]))
     if expected is not None:
-        if snapshot['as_of']!=expected['as_of']:
-            raise PublicationNotReady('The live government deployment does not match the saved publication cutoff')
         saved={item['id']:item for item in expected['items']}
         live={item['id']:item for item in snapshot['items']}
         changed=[]
