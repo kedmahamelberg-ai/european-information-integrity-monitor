@@ -11,6 +11,7 @@ from government_reviews import apply_confirmed_corrections
 from government_copy_contract import unsupported_copy_artifacts
 
 REVIEWS = json.loads((ROOT / 'data/government_corrections.d/2026-12-09-current-source-copy.json').read_text())
+REVIEWS += json.loads((ROOT / 'data/government_corrections.d/2026-12-09-malta-hospital-copy.json').read_text())
 
 
 class CurrentSourceCopyRepair(unittest.TestCase):
@@ -45,6 +46,12 @@ class CurrentSourceCopyRepair(unittest.TestCase):
                 held = self.item(review)
                 held['source_revision_pending'] = True
                 self.assertEqual(apply_confirmed_corrections([held], [review]), ([], [held['id']]))
+
+    def test_literal_source_hyphen_chain_is_not_rewritten(self):
+        review = next(row for row in REVIEWS if row['id'] == '2281e6579f7372ce7fbe')
+        old = review['copy_before']['english_summary']
+        self.assertTrue(unsupported_copy_artifacts('', {'english_summary': old}))
+        self.assertFalse(unsupported_copy_artifacts(old, {'english_summary': old}))
 
 
 if __name__ == '__main__':
