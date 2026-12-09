@@ -1,0 +1,52 @@
+[
+  {
+    "id": "384f870e0095f1b0f5ee",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-09T13:28:20.669021+00:00",
+    "source_url": "https://portugal.gov.pt/pt/gc25/comunicacao/comunicados/justica-next-assinala-encerramento-do-prr-e-debate-futuro-da-transformacao-digital-da-justica",
+    "reviewed_source_sha256": "0a3185becaa473e647bbe0b3981fb91f89aaff4a00b6b331b4a01944d62e7f8f",
+    "source_text_sha256": "0a3185becaa473e647bbe0b3981fb91f89aaff4a00b6b331b4a01944d62e7f8f",
+    "source_evidence_fingerprint": "72db07f87490de38f6c0baa7345b1264bd3405baf1701327c0dea8dc7ab9575d",
+    "reviewed_identity": {
+      "url": "https://portugal.gov.pt/pt/gc25/comunicacao/comunicados/justica-next-assinala-encerramento-do-prr-e-debate-futuro-da-transformacao-digital-da-justica",
+      "title": "JUSTIÇA NEXT assinala encerramento do PRR e debate futuro da transformação digital da Justiça",
+      "published_at": "2026-11-27T08:06:00+00:00",
+      "source_text_chars": 3765,
+      "translated_text_chars": 3745
+    },
+    "reviewed_source_text": "Congresso promovido pelo Ministério da Justiça e organizado pelo IGFEJ, realiza-se a 27 de novembro, no Auditório da Polícia Judiciária, em Lisboa, das 09h00 às 17h00, e reúne responsáveis institucionais, especialistas e profissionais do setor Inovar, Integrar, Transformar, é o mote de um dia dedicado aos resultados alcançados e aos próximos desafios da modernização da Justiça ESPAÇO NEXT apresenta uma mostra de projetos, soluções e equipamentos desenvolvidos por sete organismos da Justiça no âmbito do PRR PRR da Justiça: 311,9 milhões de euros de dotação, 99% de execução financeira, 78 projetos concluídos, num total de 86 Um dia para conhecer, experimentar e refletir sobre a transformação tecnológica da Justiça O Instituto de Gestão Financeira e Equipamentos da Justiça (IGFEJ), em articulação com o Ministério da Justiça, promove, no dia 27 de novembro, o congresso JUSTIÇA NEXT, que assinala o encerramento do Plano de Recuperação e Resiliência (PRR) na área da Justiça. O encontro decorre entre as 9h00 e as 17h00, no Auditório da Polícia Judiciária, em Lisboa. A sessão de abertura contará com a intervenção da Secretária de Estado da Justiça, Ana Luísa Machado. Na sessão de encerramento, a Ministra da Justiça, Rita Alarcão Júdice, fará a intervenção de fecho do congresso. Sob o mote “Inovar, Integrar, Transformar”, o congresso reúne responsáveis institucionais, organismos, especialistas e profissionais para apresentar os projetos desenvolvidos e os resultados alcançados através dos investimentos do PRR, bem como debater o seu impacto na atividade dos serviços e no funcionamento do sistema de Justiça. Com uma dotação de 311,9 milhões de euros, o PRR permitiu acelerar a modernização tecnológica e digital da Justiça, através de investimentos em infraestruturas, equipamentos, sistemas de informação, interoperabilidade e serviços digitais. Dos 86 projetos previstos, 75 estão concluídos, correspondendo a uma execução financeira de 99% do investimento. Foram também aprovadas pela Comissão Europeia as 11 metas de desembolso acordadas e desenvolvidas mais de 40 ligações de interoperabilidade entre sistemas de informação da Justiça. O programa do JUSTIÇA NEXT inclui keynotes, painéis de discussão e mesas-redondas, proporcionando um espaço de partilha de experiências e reflexão sobre os resultados alcançados e os desafios que se colocam à continuidade da transformação digital. ESPAÇO NEXT dá a conhecer projetos e soluções desenvolvidos no âmbito do PRR Para além dos momentos de debate, o congresso integra o ESPAÇO NEXT, uma área de exposição onde oito organismos da Justiça — Secretaria-Geral do Ministério da Justiça (SGMJ), Direção-Geral da Política de Justiça (DGPJ), Direção-Geral da Administração da Justiça (DGAJ), Instituto de Gestão Financeira e Equipamentos da Justiça, I.P. (IGFEJ), Instituto dos Registos e do Notariado (IRN), Instituto Nacional da Propriedade Industrial (INPI), Instituto Nacional de Medicina Legal e Ciências Forenses (INMLCF) e Polícia Judiciária (PJ) — vão apresentar projetos, soluções e iniciativas desenvolvidos no âmbito do PRR. Os participantes terão oportunidade de conhecer de perto aplicações, equipamentos e soluções tecnológicas, perceber como estão a ser utilizadas e contactar diretamente com as equipas responsáveis pela sua implementação. O congresso terá também os olhos postos no futuro, através de uma aplicação que permitirá aos participantes partilhar a sua visão para a Justiça em 2030. A terminar o dia, a mesa-redonda “E depois do PRR?” irá centrar-se nos próximos desafios e nas condições necessárias para dar continuidade à modernização da Justiça, consolidando os resultados alcançados e assegurando a evolução dos serviços. Saiba mais em: https://justicanext.justica.gov.pt/",
+    "review_note": "The complete 3,765-character Portuguese original and official 27 November date were read. The summary describes projects and results without claiming all 86 completed; the source itself has conflicting teaser/body counts (78/75 projects, seven/eight exhibitors). This repair changes only two reconstructed English quotation fields to exact continuous Portuguese source passages. It does not certify the full saved translation, alter the not-related classification or infer AI from a digital-justice event.",
+    "review_scope": [
+      "evidence_quote",
+      "viewpoints",
+      "viewpoint_structure"
+    ],
+    "source_metadata_only": true,
+    "metadata_before": {
+      "evidence_quote": "“A day to learn about, experience and reflect on the technological transformation of Justice.”",
+      "viewpoints": [
+        {
+          "speaker": "Portuguese Ministry of Justice and IGFEJ",
+          "summary": "The organisers present a congress showcasing projects and results from PRR-funded technological modernisation of Justice and discussing future challenges.",
+          "target": "The JUSTIÇA NEXT congress and Justice-sector modernisation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "“The congress will bring together institutional leaders, public bodies, experts and professionals to present projects developed and results achieved through PRR investments”"
+        }
+      ],
+      "viewpoint_structure": "single_viewpoint"
+    },
+    "metadata_after": {
+      "evidence_quote": "Um dia para conhecer, experimentar e refletir sobre a transformação tecnológica da Justiça",
+      "viewpoints": [
+        {
+          "speaker": "Portuguese Ministry of Justice and IGFEJ",
+          "summary": "The organisers present a congress showcasing projects and results from PRR-funded technological modernisation of Justice and discussing future challenges.",
+          "target": "The JUSTIÇA NEXT congress and Justice-sector modernisation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "o congresso reúne responsáveis institucionais, organismos, especialistas e profissionais para apresentar os projetos desenvolvidos e os resultados alcançados"
+        }
+      ],
+      "viewpoint_structure": "single_viewpoint"
+    }
+  }
+]

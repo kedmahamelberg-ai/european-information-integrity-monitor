@@ -1,0 +1,44 @@
+{
+  "country": "Portugal",
+  "country_code": "PT",
+  "url": "https://portugal.gov.pt/pt/gc25/comunicacao/comunicados/justica-next-assinala-encerramento-do-prr-e-debate-futuro-da-transformacao-digital-da-justica",
+  "title": "JUSTIÇA NEXT assinala encerramento do PRR e debate futuro da transformação digital da Justiça",
+  "published_at": "2026-11-27T08:06:00+00:00",
+  "published_date": "2026-11-27",
+  "publication_precision": "instant",
+  "id": "384f870e0095f1b0f5ee",
+  "english_summary": "The Ministry of Justice and IGFEJ will hold the JUSTIÇA NEXT congress in Lisbon on 27 November to present PRR-funded modernisation projects and results, showcase solutions from Justice bodies, and discuss future challenges for the digital transformation of Justice.",
+  "relevance": "not_related",
+  "topics": [],
+  "evidence_status": "reported",
+  "evidence_quote": "“A day to learn about, experience and reflect on the technological transformation of Justice.”",
+  "roles": [],
+  "viewpoint_structure": "single_viewpoint",
+  "viewpoints": [
+    {
+      "speaker": "Portuguese Ministry of Justice and IGFEJ",
+      "summary": "The organisers present a congress showcasing projects and results from PRR-funded technological modernisation of Justice and discussing future challenges.",
+      "target": "The JUSTIÇA NEXT congress and Justice-sector modernisation",
+      "speaker_sentiment": "positive",
+      "evidence_quote": "“The congress will bring together institutional leaders, public bodies, experts and professionals to present projects developed and results achieved through PRR investments”"
+    }
+  ],
+  "confidence": 0.94,
+  "short_rationale": "The communication promotes a routine congress and reports completed digital-modernisation projects, funding and interoperability links. It does not state a concrete security risk, essential-system vulnerability, protection measure or resilience action.",
+  "ticker_message": "Portugal’s JUSTIÇA NEXT congress will showcase PRR-funded digital modernisation projects across the Justice system.",
+  "related": false,
+  "primary_narrative": "none_unclear",
+  "secondary_narratives": [],
+  "classification_status": "provisional",
+  "classifier_prompt_version": "government-hybrid-4",
+  "review_sample": false,
+  "calibration_item": false,
+  "source_text_chars": 3765,
+  "translated_text_chars": 3745,
+  "translation_complete": true,
+  "ai_announcement": {
+    "status": "excluded",
+    "reason": "no_ai_in_saved_monitor_record"
+  },
+  "ai_announcement_review_version": 1
+}
