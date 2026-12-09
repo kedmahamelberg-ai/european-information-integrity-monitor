@@ -11,6 +11,7 @@ on:
       - 'scripts/government_pdf_sources.py'
       - '.github/actions/setup-word-reader/action.yml'
       - 'data/government_corrections.json'
+      - 'data/government_corrections.d/**'
       - 'data/government_document_repairs.json'
       - 'data/government_pdf_exclusions.json'
       - 'data/government_translation_overrides.json'
@@ -105,7 +106,7 @@ jobs:
       COLLECTION_COUNTRIES: ${{ inputs.countries }}
       CLASSIFY_ONLY: ${{ inputs.classify_only || github.event_name == 'push' }}
       DISCOVERY_ONLY: ${{ inputs.discovery_only }}
-      FRESH_PENDING_ONLY: ${{ inputs.fresh_pending_only }}
+      FRESH_PENDING_ONLY: ${{ inputs.fresh_pending_only || github.event_name == 'push' }}
       DAILY_PHASE: ${{ inputs.daily_phase }}
       MALTA_WARP_TERMS_APPROVED: ${{ vars.MALTA_WARP_TERMS_APPROVED }}
     steps:

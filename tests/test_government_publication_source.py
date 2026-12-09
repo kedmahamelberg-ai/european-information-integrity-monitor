@@ -15,6 +15,8 @@ class GovernmentPublicationSourceTests(unittest.TestCase):
         block=workflow.split('      - name: Build public dashboard\n')[1].split('      - uses:')[0]
         script=textwrap.dedent(block.split('        run: |\n')[1])
         self.assertIn("CLASSIFY_ONLY: ${{ inputs.classify_only || github.event_name == 'push' }}",workflow)
+        self.assertIn("'data/government_corrections.d/**'",workflow)
+        self.assertIn("FRESH_PENDING_ONLY: ${{ inputs.fresh_pending_only || github.event_name == 'push' }}",workflow)
         for value,expected in [('true','--government-only'),('false','--live'),('','--live')]:
             with self.subTest(classify_only=value),tempfile.TemporaryDirectory() as tmp:
                 stub=Path(tmp)/'python';out=Path(tmp)/'arguments'
@@ -28,6 +30,8 @@ class GovernmentPublicationSourceTests(unittest.TestCase):
         script=textwrap.dedent(re.search(r"python - <<'PY'\n(.*?)\n\s+PY\n",workflow,re.S)[1])
         cases=[
             (['data/government_corrections.json','tests/new-source-fixture.json','tests/test_new.py'],True),
+            (['data/government_corrections.d/source-reviewed.json','tests/test_new.py'],True),
+            (['data/government_corrections.d/nested/unknown.json'],False),
             (['scripts/government_reviews.py','scripts/collect_government_news.py','tests/test_new.py'],True),
             (['scripts/government_source_evidence.py','config/government_source_evidence_request.json','tests/test_new.py'],True),
             (['scripts/audit_government_sources.py','scripts/publish_government_audit_findings.py','tests/test_new.py'],True),
