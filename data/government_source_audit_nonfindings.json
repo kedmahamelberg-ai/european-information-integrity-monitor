@@ -1,0 +1,16 @@
+{
+  "0bb41c369c09eece0717": {
+    "source_url": "https://www.canada.ca/en/atlantic-canada-opportunities/news/2026/10/federal-investment-of-3-million-strengthens-businesses-in-northern-new-brunswick0.html",
+    "record_fingerprint": "cc3f0d11731a097e6eb5e455e4da9437f6558fea014b80c0317c70a00cdc224a",
+    "issue_sha256": [
+      "3740479aec38bd62b520fecad47594b5120f8d56a2a9b7bd9754f79fc3aa616b",
+      "e12e549bb6b2f88b3299c8149f30862e1f4a36a1c97c48909db0ca61bb589299",
+      "1b47386a0e4a28eb8258f376306de713baf3d767192a7de4079c84bd78788287"
+    ],
+    "official_title": "Federal investment of $3 million strengthens businesses in northern New Brunswick",
+    "official_local_date": "2026-10-27",
+    "review_evidence": "Official ACOA page heading exactly matches the saved $3 million headline. Visible dateline and page details both show 2026-10-27; the body describes more than $3 million. The three stored audit allegations contradict those visible source fields.",
+    "reviewed_at": "2026-12-09",
+    "correction_reference": "data/government_corrections.json"
+  }
+}
