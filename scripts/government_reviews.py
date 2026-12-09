@@ -757,6 +757,61 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             item.update({field: correction[field] for field in fields})
             applied.append(item['id'])
             continue
+        if correction.get('publisher_date_conflict_copy_only') is True:
+            # The retained translation can survive after the native text and
+            # rejected model response are unavailable. Repair only a summary
+            # checked against the official page; keep classification held.
+            allowed = {'id', 'review_origin', 'reviewed_at', 'source_url',
+                       'source_evidence_fingerprint', 'reviewed_identity',
+                       'reviewed_translation_sha256', 'reviewed_official_excerpt',
+                       'publisher_created_date', 'publisher_event_date',
+                       'publisher_body_date', 'review_note', 'review_scope',
+                       'copy_before', 'publisher_date_conflict_copy_only',
+                       'english_summary'}
+            translation = item.get('english_translation')
+            excerpt = correction.get('reviewed_official_excerpt')
+            before = correction.get('copy_before') or {}
+            diagnostics = item.get('classification_diagnostics') or {}
+            if (set(correction) - allowed
+                    or correction.get('review_origin') != 'source_reviewed_agent'
+                    or item.get('classification_status') != 'needs_review'
+                    or item.get('classification_error') != 'unsupported_generated_copy_artifact'
+                    or item.get('human_reviewed') or item.get('source_revision_pending')
+                    or diagnostics.get('policy_denial')
+                    or item.get('text') is not None
+                    or not evidence_fingerprint
+                    or correction.get('reviewed_identity') != {
+                        key: item.get(key) for key in SOURCE_EVIDENCE_FIELDS}
+                    or correction.get('source_url') != item.get('url')
+                    or not isinstance(translation, str) or not 300 <= len(translation) <= 75_000
+                    or hashlib.sha256(translation.encode()).hexdigest()
+                        != correction.get('reviewed_translation_sha256')
+                    or not isinstance(excerpt, str) or not 100 <= len(excerpt) <= 2000
+                    or not isinstance(correction.get('publisher_body_date'), str)
+                    or not isinstance(correction.get('english_summary'), str)
+                    or correction.get('publisher_created_date') != item.get('published_date')
+                    or correction.get('publisher_event_date') != item.get('published_date')
+                    or correction.get('publisher_body_date') not in excerpt
+                    or correction.get('publisher_body_date', '')[-4:]
+                        == correction.get('publisher_created_date', '')[:4]
+                    or correction.get('publisher_body_date', '')[-4:]
+                        in correction.get('english_summary', '')
+                    or correction.get('review_scope') != ['english_summary']
+                    or set(before) != {'english_summary'}
+                    or not isinstance(before['english_summary'], str)
+                    or item.get('english_summary') not in (before['english_summary'],
+                                                            correction.get('english_summary'))
+                    or not 1 <= len(correction['english_summary'].split()) <= 45):
+                stale.append(item['id'])
+                continue
+            from government_copy_contract import unsupported_copy_artifacts
+            if unsupported_copy_artifacts(translation, {
+                    'english_summary': correction['english_summary']}):
+                stale.append(item['id'])
+                continue
+            item['english_summary'] = correction['english_summary']
+            applied.append(item['id'])
+            continue
         if "source_drift_copy_only" in correction:
             # A current official page may differ slightly from the archived
             # extraction. Repair display copy against that independently read
