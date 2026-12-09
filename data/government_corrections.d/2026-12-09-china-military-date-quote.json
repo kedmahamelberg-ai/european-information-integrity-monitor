@@ -18,7 +18,8 @@
     "review_note": "The complete 702-character official English report was read. The saved evidence quote began mid-date because source passage segmentation split after Jan. This repair changes only the literal quotation fields; the military label, summary, publication date, and AI exclusion remain unchanged.",
     "review_scope": [
       "evidence_quote",
-      "viewpoints"
+      "viewpoints",
+      "viewpoint_structure"
     ],
     "source_metadata_only": true,
     "metadata_before": {
@@ -31,7 +32,8 @@
           "speaker_sentiment": "positive",
           "evidence_quote": "1, 2027, serve as the basis for strategic planning by the People's Liberation Army and the People's Armed Police Force."
         }
-      ]
+      ],
+      "viewpoint_structure": "single_viewpoint"
     },
     "metadata_after": {
       "evidence_quote": "The regulations, which will take effect on Jan. 1, 2027, serve as the basis for strategic planning by the People's Liberation Army",
@@ -43,7 +45,8 @@
           "speaker_sentiment": "positive",
           "evidence_quote": "The regulations, which will take effect on Jan. 1, 2027, serve as the basis for strategic planning by the People's Liberation Army"
         }
-      ]
+      ],
+      "viewpoint_structure": "single_viewpoint"
     }
   }
 ]
