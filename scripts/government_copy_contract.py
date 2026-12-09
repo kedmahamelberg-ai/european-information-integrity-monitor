@@ -314,6 +314,15 @@ def cabinet_agenda_count_issues(source, fields):
 def copy_fact_issues(source, fields):
     issues = (nomination_count_issues(source, fields) + foreign_minister_count_issues(source, fields)
               + cabinet_agenda_count_issues(source, fields) + faroese_office_issues(source, fields))
+    # Parliamentary approval of ratification is a stage in the agreement
+    # process when the same release says that procedures remain unfinished.
+    if ("ha approvato la ratifica dell'Accordo di Associazione" in source
+            and "Il completamento delle procedure previste dalle parti" in source):
+        for field, value in fields.items():
+            if isinstance(value, str) and re.search(r'\bparliament\s+ratif(?:ies|ied)\b', value, re.I):
+                issues.append({'field': field, 'kind': 'editorial',
+                    'evidence': "ha approvato la ratifica dell'Accordo di Associazione",
+                    'explanation': 'Parliament approved ratification; the official release says further procedures remain.'})
     # This cabinet notice records decisions *on proposals*. It does not say
     # that the proposed constitutional change took effect. Hold the two
     # observed English overstatements while leaving other cabinet decisions
