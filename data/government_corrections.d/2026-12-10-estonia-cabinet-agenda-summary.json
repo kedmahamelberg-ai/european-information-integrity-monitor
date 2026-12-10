@@ -1,0 +1,25 @@
+[
+  {
+    "id": "3008fb8fae11ffded0fe",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-10T11:04:46+00:00",
+    "source_url": "https://valitsus.ee/uudised/valitsuse-kabinetinoupidamise-paevakord-10-detsember-2026",
+    "reviewed_source_sha256": "ad8ccc81298e2bdcebcf3bfa7bf2d842ac4ee5c67494ed25282f16d2fbbf61ec",
+    "source_text_sha256": "ad8ccc81298e2bdcebcf3bfa7bf2d842ac4ee5c67494ed25282f16d2fbbf61ec",
+    "source_evidence_fingerprint": "00e601ad50144238bb3f9da0a42a6f04c7e3a9ab0c658f8f8d91c49a16f42f79",
+    "reviewed_identity": {
+      "url": "https://valitsus.ee/uudised/valitsuse-kabinetinoupidamise-paevakord-10-detsember-2026",
+      "title": "Valitsuse kabinetinõupidamise päevakord, 10. detsember 2026",
+      "published_at": "2026-12-10T06:05:30+00:00",
+      "source_text_chars": 6075,
+      "translated_text_chars": 7038
+    },
+    "review_note": "Read the complete 6075-character official Estonian Cabinet agenda. Item 7, headed 'Digital services in the AI era', describes a briefing on risks related to AI development and existing cryptography; it does not identify digital services as the object of those risks. Item 11 proposes both a labour-shortage occupations list and a maximum number of 2027 fixed-term residence permits for those occupations. The existing AI, defence, borders and cooperation labels are outside this bounded copy review.",
+    "review_scope": ["english_summary"],
+    "copy_only": true,
+    "copy_before": {
+      "english_summary": "The agenda includes preparations for Estonia and Ukraine’s January 2027 recovery conference, proposed 2026–27 reserve measures for communities affected by border closures, and briefings on AI-related risks to digital services and cryptography. The Government may establish a labour-shortage occupations list for up to five years."
+    },
+    "english_summary": "The agenda covers Ukraine’s January 2027 recovery conference, assistance for areas affected by Estonia–Russia border closures, and briefings on defence planning and risks related to AI development and cryptography. Draft regulations would set a labour-shortage occupations list and a 2027 cap on fixed-term residence permits."
+  }
+]
