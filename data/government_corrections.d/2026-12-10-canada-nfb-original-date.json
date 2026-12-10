@@ -1,0 +1,35 @@
+[
+  {
+    "id": "19eb09eaf2f045771e30",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-10T11:21:00+00:00",
+    "source_url": "https://www.canada.ca/en/national-film-board/news/2026/12/carol-nguyens-still-night-burning-house-to-have-its-international-premiere-at-idfa-international-documentary-film-festival-amsterdam-also-presentin.html",
+    "reviewed_source_sha256": "eb700d3cdbad2762eb3a6caf3bbe4e0942d1792ba137a13c3129b8d9293aa9bd",
+    "source_text_sha256": "eb700d3cdbad2762eb3a6caf3bbe4e0942d1792ba137a13c3129b8d9293aa9bd",
+    "source_evidence_fingerprint": "e41f955769d7a7c2f84099eac9a7b980b64eafa1ef4c86d1556cc24667a367b4",
+    "source_evidence_fingerprint_after": "14e609d19eefd3786c70d7562ad54db076e916f748b93b5acbc88354b035d740",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/national-film-board/news/2026/12/carol-nguyens-still-night-burning-house-to-have-its-international-premiere-at-idfa-international-documentary-film-festival-amsterdam-also-presentin.html",
+      "title": "Carol Nguyen’s Still Night, Burning House to have its international premiere at IDFA. International Documentary Film Festival Amsterdam also presenting Alanis Obomsawin’s 1993 classic Kanehsatake: 270 Years of Resistance.",
+      "published_at": "2026-12-09T05:00:00+00:00",
+      "source_text_chars": 3658,
+      "translated_text_chars": 3658
+    },
+    "reviewed_source_text": "Carol Nguyen’s Still Night, Burning House to have its international premiere at IDFA. International Documentary Film Festival Amsterdam also presenting Alanis Obomsawin’s 1993 classic Kanehsatake: 270 Years of Resistance. From: National Film Board News release October 13, 2026 – Montreal – National Film Board of Canada (NFB) Vietnamese-Canadian filmmaker Carol Nguyen ’s feature documentary debut, Still Night, Burning House , will have its international premiere on November 15 at International Documentary Film Festival Amsterdam (IDFA) . Taking place November 12 to 22, this prestigious showcase of the world’s best non-fiction storytelling will also screen trailblazing Abenaki filmmaker Alanis Obomsawin ’s landmark NFB documentary Kanehsatake: 270 Years of Resistance . A Metafilms , National Film Board of Canada (NFB) and Portage Films co-production, Still Night, Burning House follows the director’s family on a journey to Vietnam , where they face long-unspoken questions about an uncle’s mysterious death. Carol Nguyen will be in attendance at the IDFA premiere , which comes after the film’s world premiere earlier this fall at the Toronto International Film Festival (TIFF). The festival will present legendary director Alanis Obomsawin’s award-winning 1993 NFB film Kanehsatake: 270 Years of Resistance as part of its multi-year focus program, Dead Angle: Common Ground . This year’s program explores the act of finding common ground: how people come together through solidarity, collective resistance, community and public space. About Carol Nguyen’s Still Night, Burning House (76 min; Metafilms/NFB/Portage Films) Producers: Audrey-Ann Dupuis-Pierre (Portage Films); Robert Vroom and Ariel Nasr (NFB) Executive producers: Sylvain Corbeil (Metafilms), Nathalie Cloutier (NFB), Bob Moore ( EyeSteelFilm ) and Anh Duy Vo Dinh (Spotlight Production) Press kit: mediaspace.nfb.ca/epk/still-night-burning-house In her deeply personal debut feature, Carol Nguyen charts her Toronto family’s first reunion since her uncle’s mysterious death . Travelling together to Vietnam , the family embarks on a revelatory—and at times uncanny—journey through intergenerational trauma and many-layered loss . With care and probing curiosity, Nguyen guides her loved ones as they navigate unsealed medical records and a decades-long silence , ultimately leading them back to each other. A metaphysical poem for complex mourning, Still Night, Burning House shows how storytelling can transform grief into collective healing . Following its 2026 festival tour, the film will have its Canadian theatrical release in spring 2027 . Carol Nguyen is a Montreal-based, Vietnamese-Canadian filmmaker whose films explore themes of cultural identity, family and silence. Still Night, Burning House is the follow-up and companion to her 2019 short No Crying at the Dinner Table , which received over 15 awards and was selected for more than 100 festivals, including IDFA 2019. About Kanehsatake: 270 Years of Resistance (1993) Kanehsatake: 270 Years of Resistance is an acclaimed feature-length documentary on the 1990 Kanien’kéhaka (Mohawk) uprising in Kanehsatake and Oka, Quebec . The film received 15 international awards , including the Distinguished Documentary Achievement Award from the International Documentary Association and the Award for Best Canadian Feature Film from the Toronto Festival of Festivals (now known as TIFF). A member of the Abenaki Nation and one of Canada’s most distinguished artists, Alanis Obomsawin has been a trailblazing champion of Indigenous storytelling and cinema throughout a legendary career at the NFB that began in 1967. – 30 –",
+    "publication_dateline": "October 13, 2026 – Montreal – National Film Board of Canada (NFB)",
+    "review_note": "The complete 3658-character official National Film Board release was read. The page metadata and JSON-LD both say 9 December 2026, but the explicit opening release dateline says 13 October 2026 in Montreal. The November 15 IDFA premiere was a future event at original issue, not a December publication. Change only saved and public publication dates; keep the stable URL, classification, AI exclusion, summary and source body unchanged.",
+    "review_scope": [
+      "published_at",
+      "published_date"
+    ],
+    "publication_timestamp_only": true,
+    "publication_before": {
+      "published_at": "2026-12-09T05:00:00+00:00",
+      "published_date": "2026-12-09"
+    },
+    "publication_after": {
+      "published_at": "2026-10-13T04:00:00+00:00",
+      "published_date": "2026-10-13"
+    }
+  }
+]

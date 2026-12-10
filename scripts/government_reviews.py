@@ -1,9 +1,12 @@
 """Apply confirmed government reviews to retained and public checkpoints."""
 
 import copy
+import datetime as dt
 import hashlib
 import json
+import re
 from pathlib import Path
+from zoneinfo import ZoneInfo
 from government_coverage import publisher_identity
 
 
@@ -1101,6 +1104,57 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             if not source_contains_quotes(source, quoted):
                 stale.append(item["id"])
                 continue
+        if correction.get("publication_timestamp_only") is True:
+            # A CMS update can give an old Canadian release a new index and
+            # JSON-LD date. Change only the two display/sort dates when an
+            # independently read original dateline and exact body are pinned.
+            allowed = {"id", "review_origin", "reviewed_at", "source_url",
+                       "reviewed_source_sha256", "source_text_sha256",
+                       "source_evidence_fingerprint", "source_evidence_fingerprint_after",
+                       "reviewed_identity", "reviewed_source_text",
+                       "publication_dateline", "review_note", "review_scope",
+                       "publication_timestamp_only", "publication_before",
+                       "publication_after"}
+            before, after = correction.get("publication_before"), correction.get("publication_after")
+            source, dateline = correction.get("reviewed_source_text"), correction.get("publication_dateline")
+            valid = (not set(correction) - allowed
+                     and correction.get("review_origin") == "source_reviewed_agent"
+                     and item.get("country_code") == "CA"
+                     and not item.get("source_revision_pending")
+                     and isinstance(source, str) and 80 <= len(source) <= 75_000
+                     and hashlib.sha256(source.encode()).hexdigest() == reviewed_hash
+                     and reviewed_hash == correction.get("source_text_sha256")
+                     and item.get("source_text_sha256") == reviewed_hash
+                     and isinstance(dateline, str) and dateline in source
+                     and bool(re.search(r"\s+[–—-]\s+\S.{1,120}\s+[–—-]\s+\S", dateline))
+                     and isinstance(before, dict) and isinstance(after, dict)
+                     and set(before) == set(after) == {"published_at", "published_date"}
+                     and set(correction.get("review_scope") or []) == set(after)
+                     and all(item.get(key) in (before[key], after[key]) for key in after)
+                     and correction.get("reviewed_identity") == {
+                         key: (before["published_at"] if key == "published_at" else item.get(key))
+                         for key in SOURCE_EVIDENCE_FIELDS}
+                     and correction.get("source_evidence_fingerprint_after")
+                         == source_evidence_fingerprint({**item, **after}))
+            if valid:
+                try:
+                    from collect_government_news import CANADA_DATELINE
+                    date_match = CANADA_DATELINE.fullmatch(dateline)
+                    original_day = dt.datetime.strptime(" ".join(date_match.groups()), "%B %d %Y").date()
+                    instant = dt.datetime.fromisoformat(after["published_at"])
+                    local = instant.astimezone(ZoneInfo("America/Toronto"))
+                    valid = (instant.tzinfo is not None
+                             and original_day.isoformat() == after["published_date"]
+                             and local.date() == original_day
+                             and local.hour == local.minute == local.second == 0)
+                except (AttributeError, TypeError, ValueError):
+                    valid = False
+            if not valid:
+                stale.append(item["id"])
+                continue
+            item.update(after)
+            applied.append(item["id"])
+            continue
         if correction.get("publication_date_only"):
             # A source-date repair must also work on unclassified and held records.
             item["published_date"] = correction["published_date"]

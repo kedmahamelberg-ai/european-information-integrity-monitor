@@ -2780,7 +2780,7 @@ class CanadaReleaseText(ClassText):
 
 
 CANADA_TEXT_POLICY = "canada-official-news-body-v2"
-CANADA_DATE_POLICY = "canada-publication-date-v3"
+CANADA_DATE_POLICY = "canada-publication-date-v4"
 
 
 def canada_structured_publication_day(markup):
@@ -2815,13 +2815,20 @@ def canada_news_metadata(url):
     # Only an opening standalone dateline can override stale metadata. Media
     # advisories include later event schedules (for example "When: Friday,
     # November 27") which are not additional publication datelines.
-    datelines = [CANADA_DATELINE.fullmatch(p) for p in parser.paragraphs[:4]
+    datelines = [(p, CANADA_DATELINE.fullmatch(p)) for p in parser.paragraphs[:4]
                  if not re.match(r'^(?:when|date|dates|time|event date)\s*:',p,re.I)]
     # The opening dateline identifies publication. Later standalone dates can
     # be event details even when their "Date" label is a separate HTML element.
-    opening_dateline=next((match for match in datelines if match),None)
-    if opening_dateline and canada_structured_publication_day(markup) != issued:
-        issued=dt.datetime.strptime(" ".join(opening_dateline.groups()),"%B %d %Y").date()
+    opening_dateline=next(((paragraph, match) for paragraph,match in datelines if match),None)
+    if opening_dateline:
+        paragraph, match = opening_dateline
+        # A dated release dateline identifies the original issue even when
+        # dcterms.issued and JSON-LD both reflect a later CMS republication.
+        # A bare date can instead be a speech or event date; keep the existing
+        # metadata precedence for those ambiguous cases.
+        has_place_and_issuer = bool(re.search(r'\s+[–—-]\s+\S.{1,120}\s+[–—-]\s+\S', paragraph))
+        if has_place_and_issuer or canada_structured_publication_day(markup) != issued:
+            issued=dt.datetime.strptime(" ".join(match.groups()),"%B %d %Y").date()
     article = re.split(r"\s+(?:Contacts|Personnes-ressources)\s+", article, maxsplit=1)[0]
     return {"day": issued, "alternates": parser.alternates, "text": article,
             "title": " ".join("".join(parser.heading).split())}
