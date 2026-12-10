@@ -4125,6 +4125,17 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
              "deportation of criminal offenders generally. Keep detention and deportation "
              "propositions separate, and retain attribution and proposed versus enacted status.")
     if classification or topic_review or topic_candidates:
+        task += (" An administrative cabinet list does not become a security narrative "
+                 "because it mentions proposed technical documentation for a border "
+                 "crossing, a water system serving a ski centre, or a ministry unit "
+                 "whose name contains security. For sovereignty_borders identify a "
+                 "source-stated territorial or border-security proposition; for "
+                 "critical_infrastructure identify an essential-service dependency "
+                 "or protection measure; for civil_protection identify a concrete "
+                 "hazard and collective protective action. Preserve whether each "
+                 "listed measure is a proposal, a decision on a proposal, or an "
+                 "implemented measure. Check each numbered item independently; "
+                 "do not infer the whole list shares one security purpose.")
         task += (" Review protective actions independently of the headline and other topics. "
                  "An explicit instruction to modernize mine or large-plant equipment, introduce "
                  "monitoring and prevent industrial accidents can independently support "
