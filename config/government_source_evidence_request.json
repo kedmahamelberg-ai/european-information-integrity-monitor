@@ -1,9 +1,9 @@
 {
   "version": 1,
   "source_only": true,
-  "request_id": "2026-12-08-san-marino-held-translation-exact-source",
-  "reason": "Capture the exact platform-specific complete source for the source-reviewed four-PDF San Marino input whose fourth translation summary failed. Require the held native source hash and all four PDF identities; do not classify, replay, clear a hold or approve any record. The previous three Malta source reviews are complete.",
+  "request_id": "2026-12-10-malta-cosac-ai-copy-exact-source",
+  "reason": "Capture the complete official PR262130 COSAC release for saved item 56adffeeee5985da7524 through the already approved Malta route. The source supports substantive AI discussion, but saved English and AI summaries contain malformed characters and wording. Pin the exact native text and source SHA for bounded correction; do not classify, replay a model request, clear a hold or approve a record.",
   "ids": [
-    "786c0596ca5c9ec29aba"
+    "56adffeeee5985da7524"
   ]
 }
