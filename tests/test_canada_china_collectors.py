@@ -26,6 +26,17 @@ class BenchmarkCollectorTest(unittest.TestCase):
             info = collector.canada_news_metadata('source')
         self.assertEqual(info["day"], dt.date(2026, 11, 13))
 
+    def test_explicit_release_dateline_overrides_later_agreeing_cms_dates(self):
+        markup = (b'<meta name="dcterms.issued" content="2026-12-09">'
+                  b'<script type="application/ld+json">{"@type":"NewsArticle",'
+                  b'"datePublished":"2026-12-09"}</script>'
+                  b'<div class="news-release-container"><p>From: National Film Board</p>'
+                  b'<p>A film will premiere on November 15 at IDFA.</p>'
+                  b'<p>October 13, 2026 \xe2\x80\x93 Montreal \xe2\x80\x93 National Film Board of Canada</p>'
+                  b'<p>' + b'x' * 90 + b'</p></div>')
+        with patch.object(collector, 'fetch', return_value=(None, markup)):
+            self.assertEqual(collector.canada_news_metadata('source')['day'], dt.date(2026, 10, 13))
+
     def test_full_text_attachment_notice_with_other_wording_is_never_article_copy(self):
         record = {"country_code": "CN", "title": "Full text: Keynote address",
                   "url": "https://english.www.gov.cn/news/202610/15/content_WSabc.html"}
