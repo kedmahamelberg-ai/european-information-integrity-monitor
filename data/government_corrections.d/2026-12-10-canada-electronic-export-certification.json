@@ -1,0 +1,36 @@
+[
+  {
+    "id": "ae905579fd1fbe30599a",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-10T09:58:17+00:00",
+    "source_url": "https://www.canada.ca/en/food-inspection-agency/news/2026/12/canada-launches-electronic-export-certificates-for-plant-and-plant-products-to-brazil-and-the-philippines-supporting-over-480-million-in-trade.html",
+    "reviewed_source_sha256": "50d2de626fce5573e34d32be0588e2215e1510e6890c5f27998b711f7d752b52",
+    "source_text_sha256": "50d2de626fce5573e34d32be0588e2215e1510e6890c5f27998b711f7d752b52",
+    "reviewed_source_text": "Canada launches electronic export certificates for plant and plant products to Brazil and the Philippines, supporting over $480 million in trade From: Canadian Food Inspection Agency News release December 9, 2026 Ottawa, ON Canadian exporters shipping grain, forestry products and other plant commodities to Brazil and the Philippines will now benefit from faster, more secure electronic certification, supporting more than $480 million in annual trade including $124 million in forestry products and $300 million in grain exports. The Canadian Food Inspection Agency (CFIA) has announced it is now issuing electronic phytosanitary export certificates for plant and plant products destined for Brazil and the Philippines. The CFIA is reducing risk of errors and fraud and providing more timely and reliable services to exporters. By moving from paper-based processes to secure electronic systems, delivery times will be shorter and costs associated with mailing paper documents will be eliminated. Quotes “Canadian producers, harvesters and processors grow and make some of the highest-quality agricultural products in the world. By expanding electronic phytosanitary certification to Brazil and the Philippines, we are helping Canadians get their products to international customers more efficiently while reducing costs and paperwork. This modernization strengthens Canada’s trade infrastructure, supports more than $480 million in annual exports, and demonstrates our commitment to creating new opportunities for Canadian businesses in global markets.\" --The Honourable Heath MacDonald, Minister of Agriculture and Agri-Food Quick facts Canada’s agriculture and agri-food sector contributes approximately $150 billion to the GDP and supports over 2.3 million jobs across the country. Canada exports approximately $120 billion and imports $80 billion in agri-food, fish, seafood, and forestry products annually. Globally, 97 countries are actively exchanging electronic phytosanitary certificates, with approximately 250,000 certificates exchanged each month. Phytosanitary certificates certify that the plants or plant products: o have been inspected according to appropriate procedures o are considered free from regulated pests o conform with the current phytosanitary requirements of the importing country. Canada – Philippines Trade: In 2025, Canada exported $406.5 million in plant products to the Philippines supported by 1,223 phytosanitary certificates. The majority of the certificates were issued for grain and grain products valued at $248 million, followed by forestry products valued at $123 million. Canada – Brazil Trade: In 2025, Canada exported $73.2 million in plant products to Brazil supported by 662 phytosanitary certificates. Grain and grain products accounted for most of the certificates and were valued at $47.5 million. Associated links These electronic phytosanitary certificates are available on the My CFIA online portal For more information visit - My CFIA account",
+    "source_evidence_fingerprint": "bfbfcbcedde333df07c72293efc516c023d8e491457a8d5dcdbe536bd0701b4c",
+    "review_preconditions": {
+      "classification_status": [
+        "provisional"
+      ],
+      "relevance": [
+        "related",
+        "not_related"
+      ],
+      "topics": [
+        [
+          "food_security"
+        ],
+        []
+      ]
+    },
+    "review_note": "The new action is digitizing existing plant-export certificates for Brazil and the Philippines to reduce administrative errors, fraud, delay and cost. The article explains what existing certificates attest, but does not state a collective food-supply threat or a new protective measure for food supplies. The prior food_security label and rationale transfer the certificate background to a security claim. Keep the accurate title, date, summary, ticker and independent no-AI decision.",
+    "relevance": "not_related",
+    "topics": [],
+    "topic_evidence": {},
+    "roles": [],
+    "viewpoints": [],
+    "viewpoint_structure": "unclear",
+    "evidence_quote": "",
+    "short_rationale": "The release announces digital export certification and trade-service improvements. Existing certificates verify inspection and pest requirements, but the new measure is not presented as protecting collective food supplies or addressing a food-security threat."
+  }
+]

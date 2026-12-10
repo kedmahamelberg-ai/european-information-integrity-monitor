@@ -4136,6 +4136,15 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                  "listed measure is a proposal, a decision on a proposal, or an "
                  "implemented measure. Check each numbered item independently; "
                  "do not infer the whole list shares one security purpose.")
+        task += (" Digitizing an existing export certificate to reduce paperwork, "
+                 "delivery time, errors or fraud is not by itself a food_security "
+                 "measure. A certificate's background inspection or pest-free "
+                 "requirement does not turn the newly announced administrative "
+                 "change into food-supply protection. Require the complete source "
+                 "to connect the reported action to a collective food-supply "
+                 "threat, dependency or protective measure before selecting "
+                 "food_security; do not infer that connection from the agency "
+                 "name or an existing certificate's purpose.")
         task += (" Review protective actions independently of the headline and other topics. "
                  "An explicit instruction to modernize mine or large-plant equipment, introduce "
                  "monitoring and prevent industrial accidents can independently support "
