@@ -16,6 +16,7 @@ _COPY_WORD = re.compile(r"[A-Za-z0-9]+(?:[’'][A-Za-z0-9]+)*[’']?")
 _COPY_DANGLING_OBJECT = re.compile(
     r'\b(?:expanding|increasing|promoting)\s+(?:agricultural|municipal|national|Georgian)[.!?]?\s*$', re.I)
 _COPY_DANGLING_PREPOSITION = re.compile(r'\b(in|of|to|for|with|from|and|or)[;,.!?]\s*$', re.I)
+_COPY_DANGLING_POSSESSIVE = re.compile(r"\b(?:the|a|an|its)\s+[A-Za-z][A-Za-z -]{1,70}[’']s[.!?]\s*$", re.I)
 _COPY_JOINED_NEGATION = re.compile(
     r'\b(?:does|do|did)\s+not[A-Z][A-Za-z]+\b')
 _COPY_INCOMPLETE_REPORT = re.compile(
@@ -130,6 +131,7 @@ def unsupported_copy_artifacts(source, fields):
             for pattern in (_COPY_ARTIFACT, _COPY_ENDING, _COPY_JOINED_VERB,
                             _COPY_MIXED_SCRIPT, _COPY_SEPARATORS, _COPY_DANGLING_OBJECT,
                             _COPY_CYRILLIC_TOKEN, _COPY_JOINED_NEGATION,
+                            _COPY_DANGLING_POSSESSIVE,
                             _COPY_INCOMPLETE_REPORT,_COPY_FUSED_AI,_COPY_OBSERVED_FUSION,_COPY_AI_WORD_FUSION,_COPY_OBSERVED_MALFORMATION,_COPY_JOINED_CONJUNCTION,_COPY_GARBLED_COMPOUND_QUESTION,
                             _COPY_JOINED_COMMA,_COPY_GARBLED_HYPHEN_CHAIN,_COPY_JOINED_NUMBER_QUESTION,_COPY_GARBLED_CANDIDATE_STATUS,_COPY_GARBLED_EMDASH_QUESTION)
             for match in pattern.finditer(value)
