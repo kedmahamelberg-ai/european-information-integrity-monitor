@@ -4,6 +4,7 @@ import zlib
 import copy
 import hashlib
 import json
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -121,7 +122,7 @@ class OfficialWordTests(unittest.TestCase):
             workflow = (ROOT / ".github/workflows" / filename).read_text()
             for job in jobs:
                 with self.subTest(workflow=filename, job=job):
-                    block = workflow.split(f"\n  {job}:\n", 1)[1].split("\n  ", 1)[0]
+                    block = re.search(rf"(?ms)^  {re.escape(job)}:\n(.*?)(?=^  [A-Za-z_][\w-]*:|\Z)", workflow).group(1)
                     self.assertIn("runs-on: ubuntu-24.04", block)
                     self.assertIn("uses: ./.github/actions/setup-word-reader", block)
 
