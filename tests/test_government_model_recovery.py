@@ -215,6 +215,45 @@ class GovernmentModelRecoveryTests(unittest.TestCase):
         self.assertIsNone(collector.source_bound_summary_override(item,source+" changed",{item["id"]:override}))
         self.assertIsNone(collector.source_bound_summary_override({**item,"url":item["url"]+"?changed"},source,{item["id"]:override}))
 
+    def test_rejected_english_summary_recovery_requires_reviewed_seed_and_preserves_rejection(self):
+        source="Official English report with complete original figures and decisions."
+        source_sha=hashlib.sha256(source.encode()).hexdigest()
+        item={"id":"reviewed-id","url":"https://english.www.gov.cn/news/example.html",
+              "classification_status":"needs_review",
+              "classification_error":"unsupported_generated_copy_artifact",
+              "text":source,"english_translation":source,
+              "classification_diagnostics":{
+                  "stage":"summary","source_sha256":source_sha,"source_text":source,
+                  "request_sha256":"rejected-request","rejected_output":{
+                      "short_english_summary":"Malformed first,among"},
+                  "copy_issues":[{"artifact":",among"}]}}
+        override={"id":item["id"],"url":item["url"],"source_sha256":source_sha,
+                  "rejected_summary_recovery":True,"rejected_request_sha256":"rejected-request",
+                  "short_english_summary":"Official report gave the figures and decisions."}
+        cases=[({"rejected_request_sha256":"other"},False),
+               ({"source_sha256":"changed"},False),
+               ({"url":item["url"]+"?changed"},False),
+               ({"rejected_summary_recovery":False},False)]
+        for changes, expected in cases:
+            held=dict(item)
+            self.assertEqual(collector.requeue_reviewed_rejected_summary(
+                held,{item["id"]:{**override,**changes}}),expected)
+            self.assertEqual(held["classification_status"],"needs_review")
+        for changes in ({"human_reviewed":True},{"source_reviewed":True},
+                        {"source_revision_pending":True},{"text":source+" changed"}):
+            held={**item,**changes}
+            self.assertFalse(collector.requeue_reviewed_rejected_summary(
+                held,{item["id"]:override}))
+        held=dict(item)
+        with patch.object(collector,"ask_openai") as model:
+            self.assertTrue(collector.requeue_reviewed_rejected_summary(
+                held,{item["id"]:override}))
+            model.assert_not_called()
+        self.assertEqual(held["classification_status"],"pending_classification")
+        self.assertEqual(held["classification_error"],item["classification_error"])
+        self.assertEqual(held["classification_diagnostics"],item["classification_diagnostics"])
+        self.assertFalse(collector.fresh_pending(held))
+
     def test_source_bound_summary_preserves_full_translation_without_resummarizing(self):
         with patch.object(collector,"ask_openai",return_value={"english_translation":"Complete translated source.","short_english_summary":"word "*60}) as call:
             self.assertEqual(collector.translate_document("Official source",source_bound_summary="Verified concise summary."),
