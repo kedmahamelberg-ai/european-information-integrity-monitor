@@ -177,6 +177,22 @@ class SourceAuditTests(unittest.TestCase):
             select_batch([self.item, item2], {}, previous, 15, now)],
             ["example-next"])
 
+    def test_due_source_access_retry_follows_never_attempted_item(self):
+        now = dt.datetime(2026, 12, 10, tzinfo=dt.timezone.utc)
+        old = dict(self.item, id='a-source-403', published_date='2026-10-10',
+                   published_at='2026-10-10T09:00:00+00:00')
+        new = dict(old, id='z-never-attempted')
+        attempted = {old['id']: {'fingerprint': audit_fingerprint(old),
+                     'at': (now-dt.timedelta(hours=25)).isoformat(),
+                     'outcome': 'source_unverified'}}
+        batch = select_batch([old, new], {}, attempted, 2, now,
+                             seen_ids={old['id'],new['id']})
+        self.assertEqual([item['id'] for item in batch],
+                         ['z-never-attempted','a-source-403'])
+        self.assertEqual([item['id'] for item in select_batch(
+                         [old], {}, attempted, 1, now, seen_ids={old['id']})],
+                         ['a-source-403'])
+
     def test_new_or_changed_publication_precedes_backlog(self):
         now = dt.datetime(2026, 11, 18, tzinfo=dt.timezone.utc)
         old = dict(self.item, id="a-old", published_date="2026-10-01", published_at="2026-10-01T04:00:00+00:00")
