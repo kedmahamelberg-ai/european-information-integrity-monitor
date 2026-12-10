@@ -1,0 +1,39 @@
+[
+  {
+    "id": "c569f631dc27799e5a55",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-10T06:59:55.134075+00:00",
+    "source_url": "https://www.gov.me/clanak/saopstenje-o-odlukama-vlade-crne-gore-donijetim-na-telefonskoj-sjednici-odrzanoj-14-oktobra-2026-godine",
+    "reviewed_source_sha256": "5e5f183c3ee2b98eed9c67f0d2ad91a733b3812dd9c16f84e4d555b300fbef5c",
+    "source_text_sha256": "5e5f183c3ee2b98eed9c67f0d2ad91a733b3812dd9c16f84e4d555b300fbef5c",
+    "reviewed_source_text": "Vlada je 14. oktobra 2026. godine, u skladu sa članom 10 Uredbe o Vladi, bez održavanja sjednice, na osnovu pribavljene saglasnosti većine članova Vlade, odlučila o: 1. Predlogu amandmana na Predlog zakona o izmjenama i dopunama Zakona o strancima , 2. Informaciji o lokaciji koju čine katastarske parcele br. 771, 772, 773/1 i 774 KO Baošići, opština Herceg Novi , 3. Informaciji o obezbjeđivanju sredstava iz tekuće budžetske rezerve za sufinansiranje međunarodne Award kampanje filma „Planina“ , 4. Predlogu urbanističko-tehničkih uslova za izradu tehničke dokumentacije za građenje objekta socijalne zaštite na katastarskoj parceli broj 3605 KO Nikšić, koja se nalazi u Istočnoj prostornoj zoni, urbanistička jedinica 13 - Gračanica sjever, na površini za stanovanje srednje gustine - SS, u Generalnom urbanističkom rješenju, u zahvatu Izmjena i dopuna Prostorno urbanističkog plana opštine Nikšić („Službeni list CG“, broj 72/24), Opština Nikšić, po zahtjevu Elektroprivrede Crne Gore AD Nikšić , 5. Predlogu urbanističko-tehničkih uslova za izradu tehničke dokumentacije za rekonstrukciju u smislu dogradnje i nadogradnje graničnog prelaza Ilino brdo, opština Nikšić, na magistralnom putnom pravcu M-7 Nikšić - Trebinje, u zahvatu Prostornog plana Crne Gore („Službeni list CG“, broj 68/25), po zahtjevu Uprave za bezbjednost hrane, veterinu i fitosanitarne poslove , 6. Predlogu urbanističko-tehničkih uslova za izradu tehničke dokumentacije za rekonstrukciju u smislu dogradnje i nadogradnje graničnog prelaza Dobrakovo, opština Bijelo Polje, na magistralnom putnom pravcu M-2 Bijelo Polje – Prijepolje, u zahvatu Prostornog plana Crne Gore („Službeni list CG“, broj 68/25), po zahtjevu Uprave za bezbjednost hrane, veterinu i fitosanitarne poslove , 7. Predlogu urbanističko-tehničkih uslova za izradu tehničke dokumentacije za izgradnju sistema vodosnabdijevanja za potrebe Ski centra Kolašin 1600, na lokaciji koju čine katastarske parcele br. 973/1, 971/1, 977, 978, 970, 927, 900/8, 1068, 1057/15, 900/7 i 940/1 KO Smrčje, Opština Kolašin, u zahvatu Prostornog plana posebne namjene „Bjelasica i Komovi“ („Službeni list CG“, broj 04/11), po zahtjevu Ministarstva turizma , 8. Kadrovskim pitanjim a 8.1. Predlogu za prestanak vršenja dužnosti v. d. generalnog direktora Direktorata za infrastrukturu, informacionu bezbjednost, digitalizaciju i e-servise u Ministarstvu javne uprave i 8.2. Predlogu za određivanje vršioca dužnosti generalnog direktora Direktorata za infrastrukturu, informacionu bezbjednost, digitalizaciju i e-servise u Ministarstvu javne uprave .",
+    "source_evidence_fingerprint": "fd8c281fb0c6a48d8a5cf10241660992c4549e2126cf205bd887f6f114eb2692",
+    "review_preconditions": {
+      "classification_status": [
+        "provisional"
+      ],
+      "relevance": [
+        "related",
+        "not_related"
+      ],
+      "topics": [
+        [
+          "critical_infrastructure",
+          "sovereignty_borders",
+          "civil_protection"
+        ],
+        []
+      ]
+    },
+    "review_note": "Full 2,576-character official statement and dated archive page independently read. It lists draft/legal/technical and staffing items. Border-crossing technical documentation is not a territorial or security measure; ski-centre water supply is not described as an essential service; no civil protection measure is stated. Correct only this source-proven administrative agenda record. The original security viewpoint and English evidence quote inferred national criticality, so withdraw them. General classifier prompt must warn on this failure mode; audit remains separate from approval.",
+    "relevance": "not_related",
+    "topics": [],
+    "roles": [],
+    "viewpoints": [],
+    "viewpoint_structure": "unclear",
+    "evidence_quote": "",
+    "english_summary": "On 14 October, Montenegro’s government decided without meeting on a draft amendment concerning foreigners and proposals for technical documentation for two border crossings, a ski-centre water system and a social-care building. The notice also lists location, budget and staffing matters.",
+    "ticker_message": "Montenegro lists draft legislation and proposed technical conditions for border crossings and a ski-centre water system.",
+    "short_rationale": "The notice lists administrative proposals and decisions without a stated security risk, essential-service dependency, territorial claim or collective protection measure. A ski-centre water system and border-crossing technical documentation do not establish critical infrastructure or sovereignty topics."
+  }
+]
