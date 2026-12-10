@@ -33,6 +33,7 @@ _COPY_JOINED_CONJUNCTION = re.compile(r'\b(?:and|but|or)[A-Z][a-z]+')
 _COPY_GARBLED_COMPOUND_QUESTION = re.compile(r'\b[A-Za-z]+(?:-[A-Za-z]+){2,}\?\s*$')
 _COPY_JOINED_COMMA = re.compile(r',[A-Za-z-][A-Za-z-]*|,\d{1,2}\?\s*$')
 _COPY_GARBLED_HYPHEN_CHAIN = re.compile(r'\b[A-Za-z]+(?:-[A-Za-z]+){3,}[.!?]?\s*$')
+_COPY_GARBLED_EU_STRATEGY = re.compile(r'\bEU-sectoral-strategy\b', re.I)
 _COPY_JOINED_NUMBER_QUESTION = re.compile(r'\b(?:and|or|but)\d{1,2}\?\s*$', re.I)
 _COPY_GARBLED_CANDIDATE_STATUS = re.compile(r'\bfor candidate-country-status[.!?]?\s*$', re.I)
 _COPY_GARBLED_EMDASH_QUESTION = re.compile(
@@ -91,7 +92,7 @@ def fused_copy_artifacts(source,fields):
     return [{'field':field,'artifact':match[0]}
             for field,value in fields.items() if isinstance(value,str)
             for pattern in (_COPY_FUSED_AI,_COPY_OBSERVED_FUSION,_COPY_AI_WORD_FUSION,_COPY_OBSERVED_MALFORMATION,_COPY_JOINED_CONJUNCTION,_COPY_GARBLED_COMPOUND_QUESTION,
-                            _COPY_JOINED_COMMA,_COPY_GARBLED_HYPHEN_CHAIN,_COPY_JOINED_NUMBER_QUESTION,_COPY_GARBLED_CANDIDATE_STATUS,_COPY_GARBLED_EMDASH_QUESTION)
+                            _COPY_JOINED_COMMA,_COPY_GARBLED_HYPHEN_CHAIN,_COPY_GARBLED_EU_STRATEGY,_COPY_JOINED_NUMBER_QUESTION,_COPY_GARBLED_CANDIDATE_STATUS,_COPY_GARBLED_EMDASH_QUESTION)
             for match in pattern.finditer(value) if match[0].casefold() not in original]
 
 
@@ -133,12 +134,15 @@ def unsupported_copy_artifacts(source, fields):
                             _COPY_CYRILLIC_TOKEN, _COPY_JOINED_NEGATION,
                             _COPY_DANGLING_POSSESSIVE,
                             _COPY_INCOMPLETE_REPORT,_COPY_FUSED_AI,_COPY_OBSERVED_FUSION,_COPY_AI_WORD_FUSION,_COPY_OBSERVED_MALFORMATION,_COPY_JOINED_CONJUNCTION,_COPY_GARBLED_COMPOUND_QUESTION,
-                            _COPY_JOINED_COMMA,_COPY_GARBLED_HYPHEN_CHAIN,_COPY_JOINED_NUMBER_QUESTION,_COPY_GARBLED_CANDIDATE_STATUS,_COPY_GARBLED_EMDASH_QUESTION)
+                            _COPY_JOINED_COMMA,_COPY_GARBLED_HYPHEN_CHAIN,_COPY_GARBLED_EU_STRATEGY,_COPY_JOINED_NUMBER_QUESTION,_COPY_GARBLED_CANDIDATE_STATUS,_COPY_GARBLED_EMDASH_QUESTION)
             for match in pattern.finditer(value)
             if match[0].casefold() not in original]
     for field, value in fields.items():
         if not isinstance(value, str):
             continue
+        issues.extend({'field': field, 'artifact': f'unsupported_format_character_U+{ord(char):04X}'}
+                      for char in sorted(set(value))
+                      if unicodedata.category(char) == 'Cf' and char not in (source or ''))
         issues.extend({'field': field, 'artifact': word}
                       for word in collapsed_source_phrases(source, value))
         # English copy can quote native names, but an unrelated isolated

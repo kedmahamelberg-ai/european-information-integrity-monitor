@@ -1,0 +1,64 @@
+[
+  {
+    "id": "56adffeeee5985da7524",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-10T13:03:19.013049+00:00",
+    "source_url": "https://departmentofinformation.gov.mt/press-release/2026/pr262130",
+    "source_evidence_fingerprint": "71e1da13992838afd456eebbbbdf818cde401883e1e525398a673f795cb6e25f",
+    "reviewed_identity": {
+      "url": "https://departmentofinformation.gov.mt/press-release/2026/pr262130",
+      "title": "PRESS RELEASE BY THE HOUSE OF REPRESENTATIVES Maltese Parliamentary delegation participates in the COSAC plenary meeting in Dublin",
+      "published_at": "2026-12-08T23:00:00+00:00",
+      "source_text_chars": 3015,
+      "translated_text_chars": 3015
+    },
+    "saved_source_text_sha256": null,
+    "saved_source_text_chars": 3015,
+    "reviewed_current_source_sha256": "83158d1ce80ef66762ef0c05a2865901c2253792a39ee180698f29a26ff58aab",
+    "reviewed_current_source_text_chars": 3006,
+    "review_note": "The complete current official PR262130 was captured by the approved runner; its text is 3006 characters versus the saved extraction’s 3015. Correct only the saved English summary while retaining the original extraction metadata, labels, date, and source URL.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "Maltese parliamentarians John Grech and Frank Anthony Tabone attended COSAC’s 76th plenary in Dublin, held 6–8 December. The plenary adopted a political contribution. Grech called for continued investment in AI, protection for creative work used to train AI systems, an EU cultural-sector AI strategy, and,⁤stronger‍cybersecurity‍cooperation."
+    },
+    "source_drift_copy_only": true,
+    "english_summary": "MPs John Grech and Frank Anthony Tabone attended COSAC’s Dublin plenary on 6–8 December. Grech backed AI investment in healthcare, science and mathematics, urged protection for creative work used without permission to train AI, and called for closer EU cooperation against cyberattacks on essential services.",
+    "ai_copy_followup": {
+      "id": "56adffeeee5985da7524",
+      "review_origin": "source_reviewed_agent",
+      "reviewed_at": "2026-12-10T13:03:19.013049+00:00",
+      "source_url": "https://departmentofinformation.gov.mt/press-release/2026/pr262130",
+      "source_evidence_fingerprint": "71e1da13992838afd456eebbbbdf818cde401883e1e525398a673f795cb6e25f",
+      "reviewed_identity": {
+        "url": "https://departmentofinformation.gov.mt/press-release/2026/pr262130",
+        "title": "PRESS RELEASE BY THE HOUSE OF REPRESENTATIVES Maltese Parliamentary delegation participates in the COSAC plenary meeting in Dublin",
+        "published_at": "2026-12-08T23:00:00+00:00",
+        "source_text_chars": 3015,
+        "translated_text_chars": 3015
+      },
+      "reviewed_source_sha256": "83158d1ce80ef66762ef0c05a2865901c2253792a39ee180698f29a26ff58aab",
+      "reviewed_source_text": "John Grech and Frank Anthony Tabone represented the Maltese Parliament at the 76th plenary meeting of the Conference of Parliamentary Committees for Union Affairs (COSAC), held in Dublin from 6 to 8 December during Ireland’s Presidency of the Council of the European Union. The COSAC plenary in Dublin discussed the priorities of the Irish Presidency of the Council of the European Union, EU enlargement and the future of relations with neighbouring countries. Parliamentarians also considered how to adapt to climate change, ensure a fair transition to a greener economy, advance the UN Sustainable Development Goals and build a safe and secure Digital Single Market. In the debate on the Irish Presidency’s priorities, Grech welcomed its focus on competitiveness, cybersecurity and maritime security. He noted that Malta and Ireland, as island Member States, share an interest in reliable transport links that give their businesses and workers access to the Single Market. Grech called for simpler EU funding applications and clearer guidance for small businesses, start-ups and voluntary organisations. He stressed that complex procedures could cost businesses investment opportunities and prevent volunteers from accessing funds for their work. He also underlined the importance of preserving Member States’ decision-making powers in matters of taxation that fall within national competence. During the session on climate policy, Grech called for the EU Emissions Trading System (ETS) to take greater account of Malta’s dependence on air and sea transport. He explained that a student leaving Malta to study abroad, a patient travelling for specialist treatment or a family visiting relatives on the European mainland must take a flight or a sea crossing. Higher transport costs therefore affect everyday life in Malta, as well as businesses that depend on imported goods. On maritime transport, Grech advocated a global approach to emissions through the International Maritime Organization so that shipping operators compete on equal terms. In the session on the Digital Single Market, Grech supported continued investment in artificial intelligence, particularly in healthcare, science and mathematics, where advances can improve people’s quality of life. He called for stronger protection for artists and other creative professionals whose work is used without permission to train AI systems, putting their livelihoods at risk. In this context, he welcomed the prospect of an EU strategy on AI for the cultural and creative sectors. Turning to cybersecurity, Grech urged Member States to work more closely together to prepare for attacks that can disrupt hospitals, blood banks and food retailers within hours. He called for closer cooperation, less bureaucracy and stronger safeguards in both AI and cybersecurity. During the concluding session, the plenary adopted a political text in the form of contribution focusing on the main topics discussed in the sessions together with concluding remarks.",
+      "review_scope": [
+        "ai_announcement.summary"
+      ],
+      "ai_copy_only": true,
+      "ai_announcement_before": {
+        "status": "included",
+        "evidence_quote": "In the session on the Digital Single Market, Grech supported continued investment in artificial intelligence, particularly in healthcare, science and mathematics, where advances can improve people’s quality of life.",
+        "headline": "Grech backs AI investment and stronger protections for creative professionals",
+        "summary": "At the COSAC meeting in Dublin, Maltese MP John Grech supported continued AI investment in healthcare, science and mathematics and called for stronger protection for creative professionals whose work is used without permission to train AI systems. He also welcomed the prospect of an EU-sectoral-strategy."
+      },
+      "ai_announcement": {
+        "status": "included",
+        "evidence_quote": "In the session on the Digital Single Market, Grech supported continued investment in artificial intelligence, particularly in healthcare, science and mathematics, where advances can improve people’s quality of life.",
+        "headline": "Grech backs AI investment and stronger protections for creative professionals",
+        "summary": "At COSAC in Dublin, Maltese MP John Grech backed AI investment in healthcare, science and mathematics. He urged protection for artists whose work is used without permission to train AI systems and welcomed a prospective EU strategy for AI in cultural and creative sectors."
+      },
+      "native_decision_quote": "In this context, he welcomed the prospect of an EU strategy on AI for the cultural and creative sectors.",
+      "native_ai_quote": "In the session on the Digital Single Market, Grech supported continued investment in artificial intelligence, particularly in healthcare, science and mathematics, where advances can improve people’s quality of life.",
+      "review_note": "The complete official PR262130 supports the existing included AI decision. Replace only the malformed announcement summary; preserve headline, quote, labels, dates, source identity and private seed."
+    }
+  }
+]
