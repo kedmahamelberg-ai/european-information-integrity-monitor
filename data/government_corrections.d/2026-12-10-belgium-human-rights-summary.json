@@ -1,0 +1,27 @@
+[
+  {
+    "id": "525d696afa466740de81",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-10T12:06:00+00:00",
+    "source_url": "https://diplomatie.belgium.be/nl/nieuws/buitenlandse-zaken-komt-wereldwijd-op-voor-mensenrechten-ondanks-toenemende-druk",
+    "reviewed_source_sha256": "4bc1d0792abc26cc7d35c568ec8a8d744d2723fdfd14deaae04105c6c8629c29",
+    "source_text_sha256": "4bc1d0792abc26cc7d35c568ec8a8d744d2723fdfd14deaae04105c6c8629c29",
+    "source_evidence_fingerprint": "c2470de55ea85a9017a964f74a0501a27c868f40f2b03e329c3990d329b65fc5",
+    "reviewed_identity": {
+      "url": "https://diplomatie.belgium.be/nl/nieuws/buitenlandse-zaken-komt-wereldwijd-op-voor-mensenrechten-ondanks-toenemende-druk",
+      "title": "Buitenlandse Zaken komt wereldwijd op voor mensenrechten ondanks toenemende druk",
+      "published_at": "2026-12-09T23:00:00+00:00",
+      "source_text_chars": 3423,
+      "translated_text_chars": 3162
+    },
+    "review_note": "The complete 3423-character Dutch Foreign Affairs original was read. The saved English summary ends mid-possessive at “the Council of Europe’s.” The source specifies a new €1 million contribution to the Belgian Fiduciary Fund at the Council of Europe, €200,000 for each of two Syria evidence mechanisms, and €2.5 million annually above the regular OHCHR contribution. This bounded correction changes only the summary; all topics, attribution, AI exclusion and other copy remain provisional.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "english_summary": "Belgium says human rights remain a priority and will support the forthcoming EU Action Plan on Human Rights and Democracy (2028–2034). It provides annual OHCHR core-budget support and project funding for two Syria mechanisms, and a new €1 million contribution to the Council of Europe’s."
+    },
+    "english_summary": "Belgium says defending human rights remains a priority and will support the planned EU Action Plan for 2028–34. It commits €2.5 million annually to OHCHR, €200,000 each to two Syria evidence mechanisms, and €1 million to the Belgian Fiduciary Fund at the Council of Europe."
+  }
+]
