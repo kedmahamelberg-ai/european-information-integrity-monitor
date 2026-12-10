@@ -114,7 +114,7 @@ class ReviewedRejectedTranslationTests(unittest.TestCase):
         source_sha=hashlib.sha256(source.encode()).hexdigest()
         rejected={'english_translation':translation,
                   'short_english_summary':'Croatia funded protection,预计inMaynextyear.'}
-        diagnostics={'stage':'translation','source_sha256':source_sha,
+        diagnostics={'stage':'translation','source_sha256':source_sha,'source_text':source,
                      'request_sha256':'a'*64,'response_id':'resp_test',
                      'rejected_output':rejected}
         item={'id':'reviewed-croatia','country_code':'HR','url':'https://vlada.gov.hr/reviewed/1',
@@ -173,7 +173,8 @@ class ReviewedRejectedTranslationTests(unittest.TestCase):
                 self.assertEqual(item,before)
 
     def test_reviewed_real_source_and_copy_are_pinned_to_exact_hashes(self):
-        review=json.loads((ROOT/'data/government_rejected_translation_reviews.json').read_text())[0]
+        reviews=json.loads((ROOT/'data/government_rejected_translation_reviews.json').read_text())
+        review=reviews[0]
         self.assertEqual(review['id'],'839aea07a814de0f262e')
         self.assertEqual(hashlib.sha256(review['reviewed_native_source'].encode()).hexdigest(),
                          review['source_text_sha256'])
@@ -183,6 +184,67 @@ class ReviewedRejectedTranslationTests(unittest.TestCase):
             review['reviewed_native_source'],
             {'english_translation':review['reviewed_translation'],
              'short_english_summary':review['reviewed_summary']}))
+        second=reviews[1]
+        self.assertEqual(second['id'],'013eab324bff6453b55f')
+        chunks=collector.translation_chunks(second['reviewed_native_source'],sentence_boundaries=True)
+        self.assertEqual(len(chunks),2)
+        self.assertEqual(chunks[0],second['reviewed_native_chunk'])
+        self.assertEqual(hashlib.sha256(chunks[0].encode()).hexdigest(),second['source_chunk_sha256'])
+        self.assertEqual(hashlib.sha256(second['reviewed_native_source'].encode()).hexdigest(),second['source_text_sha256'])
+        self.assertLessEqual(len(second['reviewed_summary'].split()),45)
+        self.assertFalse(collector.unsupported_copy_artifacts(
+            chunks[0],{'english_translation':second['reviewed_translation'],
+                       'short_english_summary':second['reviewed_summary']}))
+
+    def test_exact_rejected_first_chunk_is_reused_and_only_new_chunk_is_requested(self):
+        source=('Croatia met the OECD criteria. The government discussed the EU border. '*100).strip()
+        chunks=collector.translation_chunks(source,sentence_boundaries=True)
+        self.assertEqual(len(chunks),2)
+        source_sha=hashlib.sha256(source.encode()).hexdigest()
+        first_sha=hashlib.sha256(chunks[0].encode()).hexdigest()
+        rejected={'english_translation':chunks[0],
+                  'short_english_summary':'Croatia met the criteria [sic]'}
+        diagnostics={'stage':'translation','source_sha256':first_sha,
+                     'source_text':chunks[0], 'request_sha256':'b'*64,
+                     'response_id':'resp_first_chunk','rejected_output':rejected}
+        cp={'translation-plan-sentence-v1:'+source_sha:{'boundary_policy':'sentence-v1'}}
+        item={'id':'croatia-two-chunks','country_code':'HR','url':'https://vlada.gov.hr/reviewed/2',
+              'title':'OECD statement','text':source,'classification_status':'needs_review',
+              'classification_error':'unsupported_generated_copy_artifact',
+              'classification_diagnostics':diagnostics,'translation_checkpoint':cp}
+        review={'id':item['id'],'review_origin':'source_reviewed_agent',
+                'source_url':item['url'],'source_title':item['title'],
+                'source_evidence_fingerprint':source_evidence_fingerprint(item),
+                'source_text_sha256':source_sha,'source_text_chars':len(source),
+                'reviewed_native_source':source,'source_chunk_sha256':first_sha,
+                'source_chunk_chars':len(chunks[0]),'reviewed_native_chunk':chunks[0],
+                'classification_error':item['classification_error'],
+                'diagnostics_sha256':repairer.digest(diagnostics),
+                'rejected_output_sha256':repairer.digest(rejected),
+                'request_sha256':diagnostics['request_sha256'],
+                'response_id':diagnostics['response_id'],
+                'checkpoint_before_sha256':repairer.digest(cp),'model':'gpt-6-luna',
+                'checkpoint_key':hashlib.sha256(('gpt-6-luna\ntranslation-v2\n'+chunks[0]).encode()).hexdigest(),
+                'reviewed_translation':chunks[0],
+                'reviewed_summary':'Croatia met the OECD criteria and discussed the EU border.'}
+        original=copy.deepcopy(item)
+        self.assertEqual(repairer.stage_reviewed_rejected_translations(
+            {item['id']:item},[review]),[item['id']])
+        calls=[]
+        def provider(chunk,classification,**kwargs):
+            calls.append((chunk,kwargs))
+            if kwargs.get('summary_only'):
+                return {'short_english_summary':'Croatia discussed OECD criteria and the EU border.'}
+            return {'english_translation':chunk,
+                    'short_english_summary':'The government discussed the EU border.'}
+        with patch.object(collector,'ask_openai',side_effect=provider):
+            translated,summary=collector.translate_document(source,item['translation_checkpoint'])
+        self.assertEqual([x[0] for x in calls if not x[1].get('summary_only')],chunks[1:])
+        self.assertIn(chunks[0],translated)
+        self.assertEqual(item['classification_diagnostics'],original['classification_diagnostics'])
+        self.assertEqual(item['translation_checkpoint']
+                         ['source_bound_rejected_translation_previous']['original_checkpoint'],cp)
+        self.assertTrue(summary)
 
 
 if __name__=='__main__':unittest.main()

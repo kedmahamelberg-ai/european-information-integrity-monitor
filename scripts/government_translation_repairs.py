@@ -30,8 +30,9 @@ def stage_reviewed_rejected_translations(items, reviews):
         rejected=diagnostics.get('rejected_output') or {}
         source_sha=hashlib.sha256(source.encode()).hexdigest()
         chunks=translation_chunks(source,sentence_boundaries=True)
-        key=(hashlib.sha256((review.get('model','')+'\ntranslation-v2\n'+chunks[0]).encode()).hexdigest()
-             if len(chunks)==1 else None)
+        first_chunk=chunks[0] if chunks else ''
+        first_sha=hashlib.sha256(first_chunk.encode()).hexdigest()
+        key=hashlib.sha256((review.get('model','')+'\ntranslation-v2\n'+first_chunk).encode()).hexdigest()
         result={'english_translation':review.get('reviewed_translation'),
                 'short_english_summary':review.get('reviewed_summary')}
         valid=(review.get('review_origin')=='source_reviewed_agent'
@@ -47,8 +48,11 @@ def stage_reviewed_rejected_translations(items, reviews):
                and not item.get('english_translation')
                and diagnostics.get('stage')=='translation'
                and not diagnostics.get('policy_denial')
-               and diagnostics.get('source_sha256')==source_sha==review.get('source_text_sha256')
+               and source_sha==review.get('source_text_sha256')
                and source==review.get('reviewed_native_source')
+               and diagnostics.get('source_sha256')==first_sha==review.get('source_chunk_sha256',first_sha)
+               and diagnostics.get('source_text')==first_chunk==review.get('reviewed_native_chunk',source)
+               and len(first_chunk)==review.get('source_chunk_chars',len(source))
                and diagnostics.get('request_sha256')==review.get('request_sha256')
                and diagnostics.get('response_id')==review.get('response_id')
                and digest(diagnostics)==review.get('diagnostics_sha256')
@@ -60,7 +64,7 @@ def stage_reviewed_rejected_translations(items, reviews):
                and review.get('model')==os.getenv('GOVERNMENT_MODEL','gpt-6-luna')
                and digest(checkpoint)==review.get('checkpoint_before_sha256')
                and key==review.get('checkpoint_key') and key not in checkpoint
-               and len(translation_chunks(source))==1
+               and (len(chunks)==1 or checkpoint.get('translation-plan-sentence-v1:'+source_sha)=={'boundary_policy':'sentence-v1'})
                and isinstance(result['english_translation'],str)
                and 300<=len(result['english_translation'])<=75_000
                and isinstance(result['short_english_summary'],str)
