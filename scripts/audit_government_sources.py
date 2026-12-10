@@ -506,6 +506,11 @@ def select_batch(items, checked, attempted, limit, now, seen_ids=None, findings=
     def priority(item):
         ident = item.get("id", "")
         fingerprint = audit_fingerprint(item)
+        previous = attempted.get(ident, {})
+        # A permitted 24-hour source retry remains eligible, but must not
+        # consume the batch ahead of an item that has never been attempted.
+        source_retry = (previous.get('outcome') == 'source_unverified'
+                        and previous.get('fingerprint') == fingerprint)
         changed = ident in checked and checked[ident].get("fingerprint") != fingerprint
         repaired = corrected_source_input_due(item, checked.get(ident, {}), attempted.get(ident, {}))
         newly_seen = ident not in seen_ids
@@ -516,7 +521,7 @@ def select_batch(items, checked, attempted, limit, now, seen_ids=None, findings=
             recent = False
         # A coverage/ruleset upgrade reopens older checks too. It must not
         # postpone new publications behind the entire historical backlog.
-        return (not recent, not repaired, ident in checked, not changed, not newly_seen,
+        return (not recent, not repaired, source_retry, ident in checked, not changed, not newly_seen,
                 item.get("country_code") not in BENCHMARKS, ident)
     ordered = sorted(items, key=priority)
     pending = []
