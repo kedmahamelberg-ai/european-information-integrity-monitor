@@ -194,6 +194,13 @@ def classification_order(item):
 # Verified publisher rename: retain the existing classified canonical record.
 SOURCE_URL_ALIASES = {"https://www.rijksoverheid.nl/actueel/nieuws/2026/10/19/persbericht-laat-je-niet-interneppen": "https://www.rijksoverheid.nl/actueel/nieuws/2026/10/19/we-twijfelen-allemaal-maar-klikken-toch-vier-op-de-tien-heeft-weleens-klikspijt"}
 SOURCE_URL_ALIASES.update({
+    # Canada replaced both language editions of this Dec 3 advisory with the
+    # Dec 4 version for the same minister, event and location. The official
+    # archive links only the latter; neither old URL remains accessible.
+    "https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/minister-joly-to-announce-support-for-canadas-automobile-industry.html":
+        "https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/minister-joly-to-announce-support-for-canadas-automobile-industry0.html",
+    "https://www.canada.ca/fr/innovation-sciences-developpement-economique/nouvelles/2026/12/la-ministre-joly-annoncera-un-soutien-a-lindustrie-automobile-canadienne.html":
+        "https://www.canada.ca/fr/innovation-sciences-developpement-economique/nouvelles/2026/12/la-ministre-joly-annoncera-un-soutien-a-lindustrie-automobile-canadienne0.html",
     "https://primeminister.kz/kz/news/meks-ulttyk-zhobasyn-zhuzege-asyru-kanat-bozymbaev-zhobalyk-kensenin-otyrysyn-otkizdi-32042":
         "https://primeminister.kz/kz/news/ekszh-ulttyk-zhobasyn-zhuzege-asyru-kanat-bozymbaev-zhobalyk-kensenin-otyrysyn-otkizdi-32042",
     "https://media.gov.gr/simeia-synentefksis-yfypourgou-para-to-prothypourgo-kai-kyvernitikou-ekprosopou-pavlou-marinaki-stin-ekpompi-ston-eksosti-tous-skai-1003-kai-tous-dimosiografous-antoni-antzoleto-kai-gianni-kant/":
@@ -203,7 +210,11 @@ STABLE_SOURCE_IDS = {
     SOURCE_URL_ALIASES[old]: ident for old, ident in (
         ("https://primeminister.kz/kz/news/meks-ulttyk-zhobasyn-zhuzege-asyru-kanat-bozymbaev-zhobalyk-kensenin-otyrysyn-otkizdi-32042", "8106788210277bf9e221"),
         ("https://media.gov.gr/simeia-synentefksis-yfypourgou-para-to-prothypourgo-kai-kyvernitikou-ekprosopou-pavlou-marinaki-stin-ekpompi-ston-eksosti-tous-skai-1003-kai-tous-dimosiografous-antoni-antzoleto-kai-gianni-kant/", "ba25c064692188229ba3"),
+        ("https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/minister-joly-to-announce-support-for-canadas-automobile-industry.html", "9dcc9def8006dda12527"),
     )}
+
+CANADA_CURRENT_ADVISORY_URL = SOURCE_URL_ALIASES[
+    "https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/minister-joly-to-announce-support-for-canadas-automobile-industry.html"]
 
 
 def source_record_id(url):
@@ -217,7 +228,7 @@ def canonical_source_url(url):
 
 def canonical_government_items(items):
     """Merge verified URL aliases before selecting anything for classification."""
-    result = {}; identities = {}
+    result = {}; identities = {}; current_revision_origin = {}
     priority = {"human_reviewed": 5, "provisional": 4, "needs_review": 3,
                 "pending_classification": 2, "awaiting_calibration": 1}
     def rank(item):
@@ -226,6 +237,10 @@ def canonical_government_items(items):
                 item.get('country_code')=='MT' and urllib.parse.urlsplit(item['url']).hostname=='www.gov.mt')
     for original in items:
         item = dict(original)
+        # This exact official successor wins an otherwise tied provisional
+        # merge, independent of checkpoint order. Reviewed decisions still win.
+        is_current_revision = (resolved_source_url(item.get('url', '')) == CANADA_CURRENT_ADVISORY_URL
+                               and item.get('country_code') == 'CA')
         if (not item.get("classification_status") and not item.get("human_reviewed")
                 and not any(key in item for key in ("relevance", "topics", "roles", "viewpoints"))):
             item["classification_status"] = "pending_classification"
@@ -248,10 +263,15 @@ def canonical_government_items(items):
                         urllib.parse.urlsplit(record['url']).hostname=='www.gov.mt')
                 return (*rank(record)[:2],legacy)
             stable_id=(item['id'] if identity_rank(item)>identity_rank(previous) else previous['id'])
-            if rank(previous) >= rank(item):
+            previous_is_current = current_revision_origin.get(previous['id'], False)
+            if (rank(previous) > rank(item) or
+                    (rank(previous) == rank(item) and
+                     (previous_is_current or not is_current_revision))):
                 item = dict(previous)
+                is_current_revision = previous_is_current
             if stable_id!=previous['id']:
                 result.pop(previous['id'])
+                current_revision_origin.pop(previous['id'], None)
             item['id']=stable_id
         # DOI moved its archive. A release number is the stable publisher ID;
         # use only a current URL actually observed in the same release's aliases.
@@ -266,6 +286,7 @@ def canonical_government_items(items):
         if aliases:
             item["source_aliases"] = sorted(aliases)
         result[item["id"]] = item
+        current_revision_origin[item['id']] = is_current_revision
         identities[identity]=item['id']
     return result
 
