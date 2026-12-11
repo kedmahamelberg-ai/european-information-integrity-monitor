@@ -9,7 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from government_copy_contract import fused_copy_artifacts, unsupported_copy_artifacts
-from government_reviews import apply_confirmed_corrections, source_evidence_fingerprint
+from government_reviews import (apply_confirmed_corrections, public_government_item,
+                                source_evidence_fingerprint)
 from collect_government_news import ModelOutputError, validate_ai_announcement_output
 
 
@@ -59,6 +60,16 @@ class AndorraAICurrencyCopyTest(unittest.TestCase):
             "short_english_summary": after["ai_announcement"]["summary"]}))
         self.assertEqual(apply_confirmed_corrections([after], [review]),
                          ([before["id"]], []))
+
+    def test_public_export_repair_changes_only_the_announcement(self):
+        before = public_government_item(self.item())
+        after = copy.deepcopy(before)
+        self.assertEqual(apply_confirmed_corrections([after], [self.review],
+                                                     public=True),
+                         ([before["id"]], []))
+        self.assertEqual({key for key in after if after[key] != before[key]},
+                         {"ai_announcement"})
+        self.assertEqual(after["ai_announcement"], self.review["ai_announcement"])
 
     def test_changed_source_or_protected_decision_holds(self):
         for mutation in (
