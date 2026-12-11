@@ -391,7 +391,7 @@ def audit_one(item):
         source_metadata = {key:source_item[key] for key in (
             "published_at", "published_date", "full_source_url", "source_text_sha256")
             if key in source_item}
-    if item.get("country_code") in {"CN", "LU", "KZ"}:
+    if item.get("country_code") in {"CN", "LU", "KZ", "GB"}:
         try:
             official_title, official_date = official_page_metadata(item)
         except Exception:
