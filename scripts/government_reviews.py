@@ -1010,7 +1010,8 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                      and item.get('classification_status')==reviewed_status
                      and (item.get('classification_error') in {
                          'topic_review_invalid_rationale_or_ticker',
-                         'invalid_focused_ai_evidence_or_copy'}
+                         'invalid_focused_ai_evidence_or_copy',
+                         'unsupported_generated_copy_artifact'}
                           if reviewed_status=='needs_review'
                           else not item.get('classification_error'))
                      and not item.get('source_revision_pending')
@@ -1019,6 +1020,8 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                      and isinstance(source,str) and 300<=len(source)<=75_000
                      and reviewed_hash==hashlib.sha256(source.encode()).hexdigest()
                      and item.get('source_text_sha256') in (None,reviewed_hash)
+                     and (not item.get('text') or
+                          hashlib.sha256(item['text'].encode()).hexdigest()==reviewed_hash)
                      and isinstance(before,dict) and before.get('status')=='included'
                      and after=={'status':'excluded','reason':'passing_sector_or_agenda_list'}
                      and item.get('ai_announcement') in (before,after))
