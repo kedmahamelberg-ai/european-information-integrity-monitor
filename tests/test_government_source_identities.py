@@ -22,6 +22,49 @@ class PublisherIdentityTests(unittest.TestCase):
         self.assertFalse(collector.summary_reports_source_access('Canada will reject incomplete funding applications.'))
         self.assertFalse(collector.summary_reports_source_access('The government announced funding for 45 AI companies.'))
 
+    def test_canada_revised_advisory_merges_to_current_source_in_either_order(self):
+        old='https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/minister-joly-to-announce-support-for-canadas-automobile-industry.html'
+        new=old.replace('industry.html','industry0.html')
+        old_fr='https://www.canada.ca/fr/innovation-sciences-developpement-economique/nouvelles/2026/12/la-ministre-joly-annoncera-un-soutien-a-lindustrie-automobile-canadienne.html'
+        new_fr=old_fr.replace('canadienne.html','canadienne0.html')
+        previous={'id':'9dcc9def8006dda12527','country_code':'CA','url':old,
+                  'classification_status':'provisional','published_date':'2026-12-03',
+                  'english_summary':'Old advisory timing.','source_text_sha256':'old-hash',
+                  'source_aliases':[old_fr]}
+        current={'id':'e1d3575917fc015401ba','country_code':'CA','url':new,
+                 'classification_status':'provisional','published_date':'2026-12-04',
+                 'english_summary':'Current advisory timing.','source_text_sha256':'new-hash',
+                 'source_aliases':[new_fr]}
+        self.assertEqual(collector.source_record_id(old), previous['id'])
+        self.assertEqual(collector.source_record_id(new), previous['id'])
+        self.assertEqual(collector.canonical_source_url(old_fr), new_fr)
+        for order in ([previous,current],[current,previous]):
+            merged=list(collector.canonical_government_items(order).values())
+            self.assertEqual(len(merged),1)
+            row=merged[0]
+            self.assertEqual(row['id'],previous['id'])
+            self.assertEqual(row['url'],new)
+            self.assertEqual(row['published_date'],'2026-12-04')
+            self.assertEqual(row['english_summary'],current['english_summary'])
+            self.assertEqual(row['source_text_sha256'],current['source_text_sha256'])
+            self.assertEqual(row['source_aliases'],sorted([old,old_fr,new_fr]))
+            self.assertEqual(list(collector.canonical_government_items(merged).values()),merged)
+        distinct={**current,'id':'distinct','url':new.replace('industry0.html','industry1.html')}
+        self.assertEqual(len(collector.canonical_government_items([current,distinct])),2)
+
+    def test_canada_revised_advisory_does_not_replace_owner_review(self):
+        old='https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/minister-joly-to-announce-support-for-canadas-automobile-industry.html'
+        new=old.replace('industry.html','industry0.html')
+        reviewed={'id':'9dcc9def8006dda12527','country_code':'CA','url':old,
+                  'human_reviewed':True,'classification_status':'human_reviewed',
+                  'english_summary':'Owner reviewed copy.'}
+        current={'id':'e1d3575917fc015401ba','country_code':'CA','url':new,
+                 'classification_status':'provisional','english_summary':'Model copy.'}
+        for order in ([reviewed,current],[current,reviewed]):
+            row=next(iter(collector.canonical_government_items(order).values()))
+            self.assertEqual(row['id'],reviewed['id'])
+            self.assertEqual(row['english_summary'],reviewed['english_summary'])
+
     def test_every_verified_rename_keeps_the_original_record_id(self):
         for row in self.rows:
             with self.subTest(id=row['id']):
