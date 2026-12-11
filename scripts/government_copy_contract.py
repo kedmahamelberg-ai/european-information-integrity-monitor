@@ -40,6 +40,10 @@ _COPY_GARBLED_EMDASH_QUESTION = re.compile(
     r'\b[A-Za-z]+(?:-[A-Za-z]+){2,}[—–][A-Za-z]+\?\s*$')
 
 
+_COPY_CURRENCY_FUSION = re.compile(
+    r'(?<![A-Za-z])(?:a|an|the)?€\d{1,3}(?:[.,]\d{3})+[a-z]{8,}', re.I)
+
+
 def numbered_quote_prefix(source,quote):
     """Recognize a quote ending in the next item number of a consecutive list."""
     clean=lambda value:' '.join(str(value or '').split()).casefold()
@@ -92,7 +96,7 @@ def fused_copy_artifacts(source,fields):
     return [{'field':field,'artifact':match[0]}
             for field,value in fields.items() if isinstance(value,str)
             for pattern in (_COPY_FUSED_AI,_COPY_OBSERVED_FUSION,_COPY_AI_WORD_FUSION,_COPY_OBSERVED_MALFORMATION,_COPY_JOINED_CONJUNCTION,_COPY_GARBLED_COMPOUND_QUESTION,
-                            _COPY_JOINED_COMMA,_COPY_GARBLED_HYPHEN_CHAIN,_COPY_GARBLED_EU_STRATEGY,_COPY_JOINED_NUMBER_QUESTION,_COPY_GARBLED_CANDIDATE_STATUS,_COPY_GARBLED_EMDASH_QUESTION)
+                            _COPY_JOINED_COMMA,_COPY_GARBLED_HYPHEN_CHAIN,_COPY_GARBLED_EU_STRATEGY,_COPY_JOINED_NUMBER_QUESTION,_COPY_GARBLED_CANDIDATE_STATUS,_COPY_GARBLED_EMDASH_QUESTION,_COPY_CURRENCY_FUSION)
             for match in pattern.finditer(value) if match[0].casefold() not in original]
 
 
@@ -134,7 +138,7 @@ def unsupported_copy_artifacts(source, fields):
                             _COPY_CYRILLIC_TOKEN, _COPY_JOINED_NEGATION,
                             _COPY_DANGLING_POSSESSIVE,
                             _COPY_INCOMPLETE_REPORT,_COPY_FUSED_AI,_COPY_OBSERVED_FUSION,_COPY_AI_WORD_FUSION,_COPY_OBSERVED_MALFORMATION,_COPY_JOINED_CONJUNCTION,_COPY_GARBLED_COMPOUND_QUESTION,
-                            _COPY_JOINED_COMMA,_COPY_GARBLED_HYPHEN_CHAIN,_COPY_GARBLED_EU_STRATEGY,_COPY_JOINED_NUMBER_QUESTION,_COPY_GARBLED_CANDIDATE_STATUS,_COPY_GARBLED_EMDASH_QUESTION)
+                            _COPY_JOINED_COMMA,_COPY_GARBLED_HYPHEN_CHAIN,_COPY_GARBLED_EU_STRATEGY,_COPY_JOINED_NUMBER_QUESTION,_COPY_GARBLED_CANDIDATE_STATUS,_COPY_GARBLED_EMDASH_QUESTION,_COPY_CURRENCY_FUSION)
             for match in pattern.finditer(value)
             if match[0].casefold() not in original]
     for field, value in fields.items():
