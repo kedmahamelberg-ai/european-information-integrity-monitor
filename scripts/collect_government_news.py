@@ -1005,6 +1005,15 @@ def andorra_news_date(value):
     return dt.date(int(match.group(3)),CATALAN_MONTHS[match.group(2)],int(match.group(1)))
 
 
+def valid_andorra_news_url(url):
+    """Accept only official single-segment slugs, including percent-encoded Catalan letters."""
+    try:
+        decoded=urllib.parse.unquote(url,errors="strict")
+    except UnicodeDecodeError:
+        return False
+    return bool(re.fullmatch(r"https://www\.govern\.ad/ca/w/[a-z0-9à-öø-ÿ-]+",decoded))
+
+
 def discover_andorra(country,start,end):
     """Page through dated cards in the government's Actualitat news section."""
     first,last=start.astimezone(ANDORRA).date(),end.astimezone(ANDORRA).date()
@@ -1024,7 +1033,7 @@ def discover_andorra(country,start,end):
             oldest=day if oldest is None or day<oldest else oldest
             if not first<=day<=last: continue
             article_url=urllib.parse.urljoin(country["url"],html.unescape(title_match.group(1)))
-            if not re.fullmatch(r'https://www\.govern\.ad/ca/w/[a-z0-9-]+',article_url):
+            if not valid_andorra_news_url(article_url):
                 raise RuntimeError(f"Unexpected Andorran news URL: {article_url}")
             if article_url in seen: continue
             seen.add(article_url)
