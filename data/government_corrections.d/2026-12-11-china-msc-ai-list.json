@@ -1,0 +1,25 @@
+[
+  {
+    "id": "0048c2bf2de08ad5ded1",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-11T15:59:45.743475+00:00",
+    "source_url": "https://english.www.gov.cn/news/202612/11/content_WS6b1b655cc6d00ca5f9a0ed51.html",
+    "reviewed_source_sha256": "af3c59cfb2cb3dbca4f0d481226f4569b6d85a7c691537b2281ac93aaa8dfe72",
+    "reviewed_source_text": "Chinese Foreign Minister Wang Yi, also a member of the Political Bureau of the Communist Party of China Central Committee, meets with Wolfgang Ischinger, chairman of the Munich Security Conference (MSC), in Beijing, capital of China, Dec. 10, 2026. [Photo/Xinhua] BEIJING, Dec. 10 -- Chinese foreign minister Wang Yi met with Wolfgang Ischinger, chairman of the Munich Security Conference (MSC), in Beijing on Thursday. Wang, also a member of the Political Bureau of the Communist Party of China Central Committee, said that in recent years, the MSC has grown into an important forum in international politics and security, and China attaches great importance to it. Wang said the Chinese side welcomes Germany's constructive role in world peace and stability through the MSC. No matter how the international situation changes, China, as a responsible major country, will always maintain the continuity and stability of its policies, Wang said, adding that China remains committed to upholding the UN Charter, practicing multilateralism, resolving international and regional conflicts through dialogue and consultation, and maintaining friendly relations with all countries. Wang said China stands ready to work with all parties, including Europe, through the MSC platform to help reform and improve the global governance system and address the various deficits facing the world. Ischinger said that the tremendous development of the MSC over the past two decades would not have been possible without strong support from China. The MSC looks forward to China's continued active participation in the conference and to China providing Chinese wisdom and solutions through this platform for common issues facing the international community, such as rebuilding the international order and mutual trust among countries, resolving regional conflicts, and addressing challenges posed by artificial intelligence, Ischinger added.",
+    "source_evidence_fingerprint": "ff33b2d4e31304524802a7bec89cdebf82c24f6e0c7f81a3844070cd21aece0a",
+    "source_identity_fingerprint": "74fdcabe7e71f516a2c873831095117adbced5d8ddbd582a3da5daf4a7dae231",
+    "review_note": "The complete 11 December official English report was read. Foreign Minister Wang Yi discusses the Munich Security Conference and global governance. Ischinger lists AI challenges only as the final example among international issues; no AI initiative, measure, use, investment or substantive cooperation is announced. The independent AI feed decision overstates a passing agenda reference. Withdraw only that AI announcement; keep the held security classification and its source diagnostics unchanged.",
+    "ai_broad_list_exclusion": true,
+    "reviewed_classification_status": "needs_review",
+    "ai_announcement_before": {
+      "status": "included",
+      "evidence_quote": "The MSC looks forward to China's continued active participation in the conference and to China providing Chinese wisdom and solutions through this platform for common issues facing the international community, such as rebuilding the international order and mutual trust among countries, resolving regional conflicts, and addressing challenges posed by artificial intelligence, Ischinger added.",
+      "headline": "Ischinger Urges China to Help Address AI Challenges Through Munich Security Conference",
+      "summary": "At a Dec. 10 meeting in Beijing, MSC chairman Wolfgang Ischinger said the conference looks forward to China’s participation and contributions on shared issues, including challenges posed by artificial intelligence."
+    },
+    "ai_announcement_after": {
+      "status": "excluded",
+      "reason": "passing_sector_or_agenda_list"
+    }
+  }
+]

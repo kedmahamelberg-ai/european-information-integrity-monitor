@@ -60,7 +60,7 @@ def numbered_quote_prefix(source,quote):
 
 
 def ai_quote_only_middle_of_list(quote):
-    """Hold an AI mention offered only as one middle entry of a broad list.
+    """Hold an AI mention offered only as an entry of a broad list.
 
     This is a review gate, never an automatic negative AI decision. A source
     with a concrete AI project should supply that project's own evidence.
@@ -68,6 +68,14 @@ def ai_quote_only_middle_of_list(quote):
     value = str(quote or '')
     for match in re.finditer(r'\b(?:artificial intelligence|AI)\b', value, re.I):
         if value[:match.start()].rstrip().endswith(',') and value[match.end():].lstrip().startswith(','):
+            return True
+        # A final "and addressing AI challenges" entry is still an agenda
+        # mention. The old middle-entry check missed it because no comma
+        # follows the AI term before the speaker attribution.
+        before = value[:match.start()]
+        if (re.search(r'\b(?:such as|including)\b[^.!?]{0,400},[^.!?]{0,250},\s*'
+                      r'(?:and|or)\s+[^.!?]{0,120}$', before, re.I)
+                and re.match(r'\s*(?:[,.;]|$)', value[match.end():])):
             return True
     return False
 
