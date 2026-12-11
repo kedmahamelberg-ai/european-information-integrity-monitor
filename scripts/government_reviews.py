@@ -986,7 +986,8 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             item["ai_announcement"] = dict(after)
             applied.append(item["id"])
             continue
-        if correction.get('ai_broad_list_exclusion') is True:
+        if (correction.get('ai_broad_list_exclusion') is True
+                or correction.get('ai_credential_only_exclusion') is True):
             # An independently read original can reject an already published
             # list-only AI verdict without changing the security classification.
             # The exact old verdict, archive identity and source body are pinned;
@@ -995,13 +996,17 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                        'reviewed_source_sha256','reviewed_source_text',
                        'source_evidence_fingerprint','source_identity_fingerprint',
                        'review_note','ai_broad_list_exclusion',
+                       'ai_credential_only_exclusion',
                        'reviewed_classification_status',
                        'ai_announcement_before','ai_announcement_after'}
             source = correction.get('reviewed_source_text')
             before = correction.get('ai_announcement_before')
             after = correction.get('ai_announcement_after')
             reviewed_status = correction.get('reviewed_classification_status','needs_review')
-            valid = (not set(correction)-allowed
+            credential_only = correction.get('ai_credential_only_exclusion') is True
+            valid = (not (correction.get('ai_broad_list_exclusion') is True
+                              and credential_only)
+                     and not set(correction)-allowed
                      and correction.get('review_origin')=='source_reviewed_agent'
                      and correction.get('source_url')==item.get('url')
                      and correction.get('source_identity_fingerprint')==source_identity_fingerprint(item)
@@ -1020,13 +1025,18 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                      and reviewed_hash==hashlib.sha256(source.encode()).hexdigest()
                      and item.get('source_text_sha256') in (None,reviewed_hash)
                      and isinstance(before,dict) and before.get('status')=='included'
-                     and after=={'status':'excluded','reason':'passing_sector_or_agenda_list'}
+                     and after=={'status':'excluded','reason':(
+                         'personnel_expertise_only' if credential_only
+                         else 'passing_sector_or_agenda_list')}
                      and item.get('ai_announcement') in (before,after))
             if valid:
-                from government_copy_contract import ai_quote_only_middle_of_list
+                from government_copy_contract import (ai_quote_only_middle_of_list,
+                                                      ai_quote_only_credential)
                 valid=(isinstance(before.get('evidence_quote'),str)
                        and before['evidence_quote'] in source
-                       and ai_quote_only_middle_of_list(before['evidence_quote']))
+                       and (ai_quote_only_credential(source,before['evidence_quote'])
+                            if credential_only else
+                            ai_quote_only_middle_of_list(before['evidence_quote'])))
             if not valid:
                 stale.append(item['id']);continue
             item['ai_announcement']=dict(after)

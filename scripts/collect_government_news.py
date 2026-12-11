@@ -3654,13 +3654,16 @@ def validate_ai_announcement_output(source, result):
     if not source_contains_quotes(source, {"evidence_quote": quote}):
         raise ModelOutputError("ai_announcement_quote_not_in_source")
     from government_copy_contract import (numbered_quote_prefix,
-        ai_quote_only_middle_of_list,ai_quote_names_funded_project)
+        ai_quote_only_middle_of_list,ai_quote_only_credential,
+        ai_quote_names_funded_project)
     if numbered_quote_prefix(source,quote) is not None:
         raise ModelOutputError('ai_announcement_quote_crosses_numbered_item_boundary')
     if not ai_reference(quote):
         raise ModelOutputError("ai_announcement_quote_lacks_ai")
     if ai_quote_only_middle_of_list(quote) and not ai_quote_names_funded_project(quote):
         raise ModelOutputError('ai_announcement_evidence_only_broad_list')
+    if ai_quote_only_credential(source, quote):
+        raise ModelOutputError('ai_announcement_evidence_only_personnel_credential')
     if not 1 <= len(headline.split()) <= 18:
         raise ModelOutputError("ai_announcement_headline_length")
     if not 1 <= len(summary.split()) <= 45:

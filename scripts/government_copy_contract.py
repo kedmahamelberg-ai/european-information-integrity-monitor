@@ -72,6 +72,28 @@ def ai_quote_only_middle_of_list(quote):
     return False
 
 
+def ai_quote_only_credential(source, quote):
+    """Hold a sole AI mention that describes a person's credentials.
+
+    This is a review gate, never an automatic negative decision. A separate
+    source statement about an AI project or policy remains eligible for review.
+    """
+    source = str(source or '')
+    quote = str(quote or '')
+    ai = r'\b(?:artificial intelligence|AI)\b'
+    if quote not in source or len(list(re.finditer(ai, source, re.I))) != 1:
+        return False
+    return bool(re.search(
+        r'\b(?:recognized leader|recognised leader|expertise|expert|experience|'
+        r'background|skills|specialist)\b\s+(?:in|with|on)\b[^.!?]{0,160}' + ai,
+        quote, re.I)
+        and not re.search(r'\b(?:will|plans?|announces?|launches?|deploys?|'
+                          r'develops?|funds?|invests?|regulates?|uses?|pilots?)\b'
+                          r'[^.!?]{0,80}' + ai, quote, re.I)
+        and not re.search(ai + r'[^.!?]{0,80}\b(?:project|system|programme|program|'
+                          r'policy|strategy|model|platform|service)\b', quote, re.I))
+
+
 def ai_quote_names_funded_project(quote):
     """Keep a named, costed AI investment eligible despite a technology list.
 
