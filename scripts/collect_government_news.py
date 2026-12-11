@@ -75,6 +75,10 @@ SUMMARY_OVERRIDES = ROOT / "data/government_summary_overrides.json"
 REJECTED_TRANSLATION_REVIEWS = ROOT / "data/government_rejected_translation_reviews.json"
 REVIEW_QUEUE = ROOT / "build/government-review-queue.json"
 UA = "EuropeanSecurityMonitor/1.0 (public research; contact: monitor@hamelberg-ai.com)"
+# Iceland's article pages now embed full-resolution photographs as data URIs.
+# Keep the larger raw-page bound specific to its verified official article path;
+# only extracted article text is sent to translation and classification.
+ICELAND_ARTICLE_HTML_LIMIT = 24_000_000
 BROWSER_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36"
 AMSTERDAM = ZoneInfo("Europe/Amsterdam")
 YEREVAN = ZoneInfo("Asia/Yerevan")
@@ -3399,7 +3403,11 @@ def article_text(item):
         if len(article)<40: raise RuntimeError("Moldovan government statement has no article text")
         return article
     if item["country_code"]=="IS":
-        _,body=fetch(item["url"])
+        if not re.fullmatch(
+                r'https://www\.stjornarradid\.is/efst-a-baugi/frettir/stok-frett/'
+                r'[a-z0-9][a-z0-9-]*', item["url"]):
+            raise RuntimeError("Icelandic article is outside the verified official news archive")
+        _,body=fetch(item["url"],limit=ICELAND_ARTICLE_HTML_LIMIT,timeout=25)
         article=official_article_text(body)
         if len(article)<40: raise RuntimeError("Icelandic government article has no usable text")
         return article
