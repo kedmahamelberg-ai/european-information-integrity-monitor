@@ -2732,6 +2732,37 @@ def source_bound_summary_override(item, source_text, overrides):
     return summary
 
 
+def requeue_reviewed_rejected_summary(item, overrides):
+    """Resume an English article only after its rejected summary is source reviewed.
+
+    The rejected model request and output stay in the private checkpoint. The
+    reviewed summary replaces only that failed stage; classification has not
+    yet been attempted for this article. A changed source stays held.
+    """
+    if (item.get("classification_status") != "needs_review"
+            or item.get("classification_error") != "unsupported_generated_copy_artifact"
+            or item.get("human_reviewed") or item.get("source_reviewed")
+            or item.get("source_revision_pending") or item.get("withhold_reason")
+            or item.get("model_recovery_version") or item.get("english_summary")):
+        return False
+    override = overrides.get(item.get("id")) or {}
+    diagnostic = item.get("classification_diagnostics") or {}
+    source = item.get("text") or ""
+    if (not override.get("rejected_summary_recovery")
+            or diagnostic.get("stage") != "summary"
+            or not diagnostic.get("rejected_output", {}).get("short_english_summary")
+            or not diagnostic.get("copy_issues")
+            or not diagnostic.get("request_sha256")
+            or override.get("rejected_request_sha256") != diagnostic["request_sha256"]
+            or diagnostic.get("source_text") != source
+            or diagnostic.get("source_sha256") != hashlib.sha256(source.encode()).hexdigest()
+            or item.get("english_translation") != source
+            or source_bound_summary_override(item, source, overrides) is None):
+        return False
+    item["classification_status"] = "pending_classification"
+    return True
+
+
 def requeue_reviewed_attachment(item):
     """Retry only the China attachment whose full official text is now verified."""
     if (item.get("id") != "c20b880177123988076f"
@@ -4792,8 +4823,13 @@ def main():
         for ident in staged_documents:
             print(f"Staged source-reviewed complete official documents for one new classification: {ident}",flush=True)
     for item in existing.values():
+        if selected_codes and item["country_code"] not in selected_codes:
+            continue
         if requeue_reviewed_attachment(item):
             print(f"Requeued source-reviewed China attachment {item['id']}",flush=True)
+        if (not args.discovery_only and not args.fresh_pending_only
+                and requeue_reviewed_rejected_summary(item, summary_override_map)):
+            print(f"Staged source-reviewed rejected summary without replay: {item['id']}",flush=True)
     if calibration_complete:
         # Historical semantic failures require a source/seed correction, not a
         # version-only retry. Keep provenance when older checkpoints erased it.
