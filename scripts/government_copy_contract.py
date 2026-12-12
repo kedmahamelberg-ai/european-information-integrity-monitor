@@ -104,6 +104,43 @@ def ai_quote_only_middle_of_list(quote):
     return False
 
 
+def ai_quote_only_credential(source, quote):
+    """Hold AI evidence that only describes a person's prior credentials.
+
+    This is a review gate, never an automatic negative decision. A separate
+    source statement about an AI project or policy remains eligible for review.
+    """
+    source = str(source or '')
+    quote = str(quote or '')
+    ai = r'\b(?:artificial intelligence|AI)\b'
+    mentions = list(re.finditer(ai, source, re.I))
+    if quote not in source or not re.search(ai, quote, re.I) or not mentions:
+        return False
+    # This gate applies only when every AI reference in the article belongs to
+    # a personnel biography. An independent AI measure elsewhere may qualify.
+    credential_context = re.compile(
+        r'\b(?:recognized leader|recognised leader|expertise|expert|experience|'
+        r'background|skills|specialist|holds? patents?|degree|M\.?S\.?|Ph\.?D\.?)\b',
+        re.I)
+    if any(not credential_context.search(source[max(0, match.start()-110):match.start()])
+           for match in mentions):
+        return False
+    credential = bool(re.search(
+        r'\b(?:recognized leader|recognised leader|expertise|expert|experience|'
+        r'background|skills|specialist)\b\s+(?:in|with|on)\b[^.!?]{0,160}' + ai,
+        quote, re.I)
+        or re.search(r'\bholds? patents?\s+for\s+AI[- ]driven\b', quote, re.I)
+        or re.search(r'\b(?:earned|holds?|completing)\b[^.!?]{0,80}'
+                     r'\b(?:degree|M\.?S\.?|Ph\.?D\.?)\s+in\s+artificial intelligence\b',
+                     quote, re.I))
+    return (credential
+        and not re.search(r'\b(?:will|plans?|announces?|launches?|deploys?|'
+                          r'develops?|funds?|invests?|regulates?|uses?|pilots?)\b'
+                          r'[^.!?]{0,80}' + ai, quote, re.I)
+        and not re.search(ai + r'[^.!?]{0,80}\b(?:project|system|programme|program|'
+                          r'policy|strategy|model|platform|service)\b', quote, re.I))
+
+
 def ai_quote_names_funded_project(quote):
     """Keep a named, costed AI investment eligible despite a technology list.
 
