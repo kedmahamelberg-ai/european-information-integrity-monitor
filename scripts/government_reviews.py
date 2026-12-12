@@ -1019,8 +1019,8 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                      and not item.get('human_reviewed')
                      and not item.get('source_revision_pending')
                      and not item.get('source_text_sha256')
-                     and retained_ai_attempt.get('status')=='completed'
-                     and retained_ai_attempt.get('source_sha256')==correction.get('ai_announcement_attempt_source_sha256')
+                     and (public or (retained_ai_attempt.get('status')=='completed'
+                          and retained_ai_attempt.get('source_sha256')==correction.get('ai_announcement_attempt_source_sha256')))
                      and isinstance(native,str) and 1000<=len(native)<=75_000
                      and hashlib.sha256(native.encode()).hexdigest()==reviewed_hash
                      and isinstance(correction.get('native_ai_quote'),str)
