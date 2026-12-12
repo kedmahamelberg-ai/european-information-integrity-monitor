@@ -62,6 +62,21 @@ def numbered_quote_prefix(source,quote):
     return None
 
 
+def numbered_quote_crosses_ordinal_item(source, quote):
+    """Return the supported prefix when a quote spills into the next item.
+
+    Portuguese government priorities use ordinal markers such as ``6.ª``.
+    The next item's prose is a separate proposition, even when the quote is
+    continuous and passes the literal-source check.
+    """
+    value = ' '.join(str(quote or '').split())
+    original = ' '.join(str(source or '').split())
+    if value not in original:
+        return None
+    marker = re.search(r'(?<=\.)\s+[2-9]\d?\.[ªº]\s+(?=[A-ZÀ-Ý])', value)
+    return value[:marker.start()].strip() if marker else None
+
+
 def ai_quote_only_middle_of_list(quote):
     """Hold an AI mention offered only as an entry of a broad list.
 
