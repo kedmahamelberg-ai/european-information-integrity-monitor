@@ -43,6 +43,10 @@ _COPY_UNFINISHED_POSSESSIVE = re.compile(
     r'\b(?:including|completion of)\b[^.!?]{0,100}[\wÀ-ÿ][’\']s[.!?]\s*$', re.I)
 _COPY_JOINED_ARTICLE_YEAR = re.compile(
     r'\b(?:by|of|for|in|to|from|with)?the(?:19|20)\d{2}[A-Z]{2,}[a-z]*\b')
+_COPY_BROKEN_SENTENCE_END = re.compile(r'(?:,\s*\.|\?\.)\s*$')
+_COPY_JOINED_FOR_CHAIN = re.compile(r'\b[a-z]{4,}for-[a-z]+(?:-[a-z]+)+\b', re.I)
+_COPY_OBSERVED_COPY_FUSION = re.compile(
+    r'\b(?:safeguardingtraditions|digital-transition-area)\b', re.I)
 
 
 def numbered_quote_prefix(source,quote):
@@ -177,7 +181,8 @@ def unsupported_copy_artifacts(source, fields):
                             _COPY_INCOMPLETE_REPORT,_COPY_FUSED_AI,_COPY_OBSERVED_FUSION,_COPY_AI_WORD_FUSION,_COPY_OBSERVED_MALFORMATION,_COPY_JOINED_CONJUNCTION,_COPY_GARBLED_COMPOUND_QUESTION,
                             _COPY_JOINED_COMMA,_COPY_GARBLED_HYPHEN_CHAIN,_COPY_GARBLED_EU_STRATEGY,_COPY_JOINED_NUMBER_QUESTION,_COPY_GARBLED_CANDIDATE_STATUS,_COPY_GARBLED_EMDASH_QUESTION,
                             _COPY_COMMA_FRAGMENT_QUESTION,_COPY_UNFINISHED_POSSESSIVE,
-                            _COPY_JOINED_ARTICLE_YEAR)
+                            _COPY_JOINED_ARTICLE_YEAR,_COPY_BROKEN_SENTENCE_END,
+                            _COPY_JOINED_FOR_CHAIN,_COPY_OBSERVED_COPY_FUSION)
             for match in pattern.finditer(value)
             if match[0].casefold() not in original]
     for field, value in fields.items():
