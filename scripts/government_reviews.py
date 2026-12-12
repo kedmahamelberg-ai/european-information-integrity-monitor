@@ -856,14 +856,38 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                        'source_evidence_fingerprint', 'reviewed_identity',
                        'saved_source_text_sha256', 'saved_source_text_chars',
                        'reviewed_current_source_sha256', 'reviewed_current_source_text_chars',
+                       'saved_native_sha256', 'saved_translation_sha256',
+                       'rejected_stage', 'rejected_request_sha256',
+                       'rejected_response_sha256',
                        'review_note', 'review_scope', 'copy_before',
                        'source_drift_copy_only', 'english_summary', 'ticker_message'}
             before = correction.get('copy_before') or {}
             fields = set(before)
             current_hash = correction.get('reviewed_current_source_sha256')
+            rejected_copy = item.get('classification_status') == 'needs_review'
+            diagnostics = item.get('classification_diagnostics') or {}
+            rejected = diagnostics.get('rejected_output')
+            rejected_sha = (hashlib.sha256(json.dumps(rejected, ensure_ascii=False,
+                sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+                if isinstance(rejected, dict) else None)
             if (correction['source_drift_copy_only'] is not True
                     or correction.get('review_origin') != 'source_reviewed_agent'
-                    or item.get('classification_status') != 'provisional'
+                    or item.get('classification_status') not in {'provisional', 'needs_review'}
+                    or (rejected_copy and (
+                        item.get('classification_error') != 'unsupported_generated_copy_artifact'
+                        or not all(isinstance(correction.get(key), str) and
+                                   len(correction[key]) == 64 for key in (
+                                       'saved_native_sha256', 'saved_translation_sha256',
+                                       'rejected_request_sha256', 'rejected_response_sha256'))
+                        or not isinstance(correction.get('rejected_stage'), str)
+                        or (not public and (
+                            hashlib.sha256((item.get('text') or '').encode()).hexdigest()
+                                != correction.get('saved_native_sha256')
+                            or hashlib.sha256((item.get('english_translation') or '').encode()).hexdigest()
+                                != correction.get('saved_translation_sha256')
+                            or diagnostics.get('stage') != correction.get('rejected_stage')
+                            or diagnostics.get('request_sha256') != correction.get('rejected_request_sha256')
+                            or rejected_sha != correction.get('rejected_response_sha256')))))
                     or item.get('source_revision_pending') or item.get('human_reviewed')
                     or set(correction) - allowed or not evidence_fingerprint
                     or correction.get('reviewed_identity') != {
