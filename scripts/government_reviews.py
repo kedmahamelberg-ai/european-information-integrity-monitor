@@ -943,7 +943,7 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             valid = (correction["ai_copy_only"] is True
                      and correction.get("review_origin") == "source_reviewed_agent"
                      and (item.get("classification_status") == "provisional"
-                          or (summary_only and item.get('classification_status')=='needs_review'
+                          or ((summary_only or quote_only) and item.get('classification_status')=='needs_review'
                               and item.get('classification_error')=='unsupported_generated_copy_artifact'))
                      and not item.get("source_revision_pending")
                      and retained_ai_attempt.get("status") not in {"started", "failed"}
@@ -965,8 +965,10 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                 from collect_government_news import ai_reference, has_explicit_ai_copy
                 from government_copy_contract import unsupported_copy_artifacts,copy_fact_issues
                 if quote_only:
-                    from government_copy_contract import numbered_quote_prefix
-                    valid=(numbered_quote_prefix(source,before['evidence_quote'])==after['evidence_quote']
+                    from government_copy_contract import (numbered_quote_prefix,
+                        numbered_quote_crosses_ordinal_item)
+                    valid=((numbered_quote_prefix(source,before['evidence_quote'])==after['evidence_quote']
+                            or numbered_quote_crosses_ordinal_item(source,before['evidence_quote'])==after['evidence_quote'])
                            and after['evidence_quote'] in source
                            and ai_reference(after['evidence_quote'])
                            and not (item.get('classification_diagnostics') or {}).get('policy_denial'))
