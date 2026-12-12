@@ -38,6 +38,9 @@ _COPY_JOINED_NUMBER_QUESTION = re.compile(r'\b(?:and|or|but)\d{1,2}\?\s*$', re.I
 _COPY_GARBLED_CANDIDATE_STATUS = re.compile(r'\bfor candidate-country-status[.!?]?\s*$', re.I)
 _COPY_GARBLED_EMDASH_QUESTION = re.compile(
     r'\b[A-Za-z]+(?:-[A-Za-z]+){2,}[—–][A-Za-z]+\?\s*$')
+_COPY_COMMA_FRAGMENT_QUESTION = re.compile(r'[,;][—–-]?[A-Za-z]+\?\s*$')
+_COPY_UNFINISHED_POSSESSIVE = re.compile(
+    r'\b(?:including|completion of)\b[^.!?]{0,100}[\wÀ-ÿ][’\']s[.!?]\s*$', re.I)
 
 
 def numbered_quote_prefix(source,quote):
@@ -94,6 +97,19 @@ def ai_quote_names_funded_project(quote):
         and re.search(r'\b(?:artificial intelligence|AI)\b', value, re.I))
 
 
+def ai_quote_only_generic_future_trend(quote):
+    """A forecast of AI advances alone is not evidence of an AI action.
+
+    This rejects an insufficient quoted proposition, not the whole source. A
+    substantive source can still qualify with a different concrete quotation.
+    """
+    value = ' '.join(str(quote or '').split())
+    return bool(re.search(
+        r'\b(?:reality|realities|future)\b[^.!?]{0,100}'
+        r'\b(?:advance|advances|advancement|developments?)\b[^.!?]{0,100}'
+        r'\b(?:artificial intelligence|AI)\b', value, re.I))
+
+
 def fused_copy_artifacts(source,fields):
     """Only observed spacing corruptions; never split words by dictionary guess."""
     original=(source or '').casefold()
@@ -142,7 +158,8 @@ def unsupported_copy_artifacts(source, fields):
                             _COPY_CYRILLIC_TOKEN, _COPY_JOINED_NEGATION,
                             _COPY_DANGLING_POSSESSIVE,
                             _COPY_INCOMPLETE_REPORT,_COPY_FUSED_AI,_COPY_OBSERVED_FUSION,_COPY_AI_WORD_FUSION,_COPY_OBSERVED_MALFORMATION,_COPY_JOINED_CONJUNCTION,_COPY_GARBLED_COMPOUND_QUESTION,
-                            _COPY_JOINED_COMMA,_COPY_GARBLED_HYPHEN_CHAIN,_COPY_GARBLED_EU_STRATEGY,_COPY_JOINED_NUMBER_QUESTION,_COPY_GARBLED_CANDIDATE_STATUS,_COPY_GARBLED_EMDASH_QUESTION)
+                            _COPY_JOINED_COMMA,_COPY_GARBLED_HYPHEN_CHAIN,_COPY_GARBLED_EU_STRATEGY,_COPY_JOINED_NUMBER_QUESTION,_COPY_GARBLED_CANDIDATE_STATUS,_COPY_GARBLED_EMDASH_QUESTION,
+                            _COPY_COMMA_FRAGMENT_QUESTION,_COPY_UNFINISHED_POSSESSIVE)
             for match in pattern.finditer(value)
             if match[0].casefold() not in original]
     for field, value in fields.items():
