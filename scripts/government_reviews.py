@@ -26,18 +26,33 @@ def load_confirmed_corrections(path):
     corrections = json.loads(path.read_text()) if path.exists() else []
     if not isinstance(corrections, list):
         raise ValueError(f'Invalid government corrections: {path}')
-    legacy_ids = {row.get('id') for row in corrections if isinstance(row, dict)}
+    legacy_by_id = {row.get('id'): row for row in corrections if isinstance(row, dict)}
     added_ids = set()
     for addition in sorted((path.parent / 'government_corrections.d').glob('*.json')):
         rows = json.loads(addition.read_text())
         if (not isinstance(rows, list) or not rows
                 or any(not isinstance(row, dict) or not row.get('id')
-                       or row['id'] in legacy_ids or row['id'] in added_ids
+                       or row['id'] in added_ids
                        for row in rows)
                 or len({row['id'] for row in rows}) != len(rows)):
             raise ValueError(f'Invalid or duplicate government correction: {addition}')
-        corrections.extend(rows)
-        added_ids.update(row['id'] for row in rows)
+        for row in rows:
+            old = legacy_by_id.get(row['id'])
+            if old:
+                # An independently reviewed AI verdict can follow a prior
+                # source/topic repair for the same stable item. Keep both
+                # checks atomic rather than replacing the older correction.
+                if (row.get('ai_broad_list_exclusion') is not True
+                        or old.get('ai_broad_list_followup') is not None
+                        or old.get('review_origin') != 'source_reviewed_agent'
+                        or any(old.get(key) != row.get(key) for key in (
+                            'id', 'review_origin', 'source_url',
+                            'source_evidence_fingerprint'))):
+                    raise ValueError(f'Invalid or duplicate government correction: {addition}')
+                old['ai_broad_list_followup'] = row
+            else:
+                corrections.append(row)
+            added_ids.add(row['id'])
     return corrections
 REVIEW_FIELDS = (
     "confidence", "topic_contract_version", "topic_review_version",

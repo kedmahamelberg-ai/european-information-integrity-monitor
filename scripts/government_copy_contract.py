@@ -90,6 +90,12 @@ def ai_quote_only_middle_of_list(quote):
     with a concrete AI project should supply that project's own evidence.
     """
     value = str(quote or '')
+    # A generic fund's first listed sector is still a sector-list mention.
+    # An amount for the overall fund does not identify a funded AI project.
+    if re.search(r'\b(?:areas|sectors|industries|fields)\s+(?:like|including)\s+'
+                 r'(?:artificial intelligence|AI)\s*,\s*[^,.;]{2,90}\s*,\s*[^.;]{2,220}',
+                 value, re.I):
+        return True
     for match in re.finditer(r'\b(?:artificial intelligence|AI)\b', value, re.I):
         if value[:match.start()].rstrip().endswith(',') and value[match.end():].lstrip().startswith(','):
             return True
