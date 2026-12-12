@@ -122,6 +122,18 @@ class Dec12AIFutureAndSummaryGuard(unittest.TestCase):
         self.assertEqual(item['ai_announcement_attempt'], before['ai_announcement_attempt'])
         self.assertEqual(apply_confirmed_corrections([item], [self.malta]), ([item['id']], []))
 
+    def test_public_export_applies_without_private_model_attempt(self):
+        item = self.malta_item()
+        item.pop('ai_announcement_attempt')
+        self.assertEqual(apply_confirmed_corrections([item], [self.malta], public=True),
+                         ([item['id']], []))
+        self.assertEqual(item['ai_announcement'],
+                         {'status': 'excluded', 'reason': 'incidental_future_ai_reference'})
+        changed = {**self.malta_item(), 'english_summary': 'A later reviewed summary.'}
+        changed.pop('ai_announcement_attempt')
+        self.assertEqual(apply_confirmed_corrections([changed], [self.malta], public=True),
+                         ([], [changed['id']]))
+
     def test_changed_source_or_reviewed_decision_is_not_overwritten(self):
         for change in ({'human_reviewed': True}, {'source_revision_pending': True},
                        {'source_text_sha256': 'f'*64},
