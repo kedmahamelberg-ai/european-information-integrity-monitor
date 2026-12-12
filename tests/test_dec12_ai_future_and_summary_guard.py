@@ -1,0 +1,89 @@
+"""Pin the two Dec 12 source-reviewed publication defects and their guards."""
+import copy
+import json
+from pathlib import Path
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+import collect_government_news as collector
+from government_copy_contract import unsupported_copy_artifacts
+from government_reviews import (apply_confirmed_corrections,
+                                source_evidence_fingerprint,
+                                source_identity_fingerprint)
+
+
+class Dec12AIFutureAndSummaryGuard(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        rows = json.loads((ROOT / 'data/government_corrections.d' /
+                           '2026-12-12-iceland-malta-ai-copy.json').read_text())
+        cls.iceland, cls.malta = rows
+
+    def malta_item(self):
+        row = self.malta
+        item = {**row['reviewed_identity'], 'id': row['id'],
+                'classification_status': 'provisional',
+                'english_summary': row['copy_before']['english_summary'],
+                'ai_announcement': copy.deepcopy(row['ai_announcement_before']),
+                'ai_announcement_attempt': {'status': 'completed',
+                    'source_sha256': row['ai_announcement_attempt_source_sha256']},
+                'topics': [], 'ticker_message': 'Malta inaugurated a school refurbishment.'}
+        self.assertEqual(source_evidence_fingerprint(item), row['source_evidence_fingerprint'])
+        self.assertEqual(source_identity_fingerprint(item), row['source_identity_fingerprint'])
+        return item
+
+    def test_generic_future_sentence_cannot_qualify_as_ai_news(self):
+        source = self.malta['ai_announcement_before']['evidence_quote']
+        result = {'substantive': True,
+                  'evidence_quote': source,
+                  'headline': 'Malta Links School Investment to AI Advances',
+                  'summary': 'Malta mentioned future AI advances at a school opening.'}
+        with self.assertRaisesRegex(collector.ModelOutputError,
+                                    'ai_announcement_evidence_only_future_trend'):
+            collector.validate_ai_announcement_output(source, result)
+        specific = ('The government funded an AI question interface for '
+                    'company and property information.')
+        good = {**result, 'evidence_quote': specific,
+                'headline': 'Iceland Funds AI Question Interface',
+                'summary': 'Iceland funded an AI question interface for company data.'}
+        self.assertEqual(collector.validate_ai_announcement_output(specific, good)['status'],
+                         'included')
+
+    def test_both_broken_45_word_endings_are_held_before_publication(self):
+        for row in (self.iceland, self.malta):
+            self.assertTrue(unsupported_copy_artifacts('', row['copy_before']))
+            self.assertFalse(unsupported_copy_artifacts('',
+                {'english_summary': row['english_summary']}))
+            self.assertLessEqual(len(row['english_summary'].split()), 45)
+
+    def test_source_pinned_atomic_malta_repair_preserves_other_labels(self):
+        item = self.malta_item(); before = copy.deepcopy(item)
+        self.assertEqual(apply_confirmed_corrections([item], [self.malta]), ([item['id']], []))
+        self.assertEqual({k for k in set(item)|set(before) if item.get(k)!=before.get(k)},
+                         {'english_summary','ai_announcement'})
+        self.assertEqual(item['ai_announcement'],
+                         {'status':'excluded','reason':'incidental_future_ai_reference'})
+        self.assertEqual(item['topics'], before['topics'])
+        self.assertEqual(item['ai_announcement_attempt'], before['ai_announcement_attempt'])
+        self.assertEqual(apply_confirmed_corrections([item], [self.malta]), ([item['id']], []))
+
+    def test_changed_source_or_reviewed_decision_is_not_overwritten(self):
+        for change in ({'human_reviewed': True}, {'source_revision_pending': True},
+                       {'source_text_sha256': 'f'*64},
+                       {'ai_announcement_attempt': {'status':'failed'}},
+                       {'ai_announcement': {'status':'excluded','reason':'later_review'}}):
+            item = {**self.malta_item(), **change}; before = copy.deepcopy(item)
+            self.assertEqual(apply_confirmed_corrections([item], [self.malta]),
+                             ([], [item['id']]))
+            self.assertEqual(item, before)
+        altered = copy.deepcopy(self.malta)
+        altered['reviewed_source_text'] += ' Later revision.'
+        item = self.malta_item()
+        self.assertEqual(apply_confirmed_corrections([item], [altered]),
+                         ([], [item['id']]))
+
+
+if __name__ == '__main__':
+    unittest.main()
