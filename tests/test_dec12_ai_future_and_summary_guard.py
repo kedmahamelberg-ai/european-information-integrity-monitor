@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -50,6 +51,18 @@ class Dec12AIFutureAndSummaryGuard(unittest.TestCase):
                 'summary': 'Iceland funded an AI question interface for company data.'}
         self.assertEqual(collector.validate_ai_announcement_output(specific, good)['status'],
                          'included')
+
+    def test_ai_review_prompt_explains_the_non_ai_investment_boundary(self):
+        from test_government_topic_contract import TopicContractTests
+        fixture = TopicContractTests()
+        answer = {'substantive': False, 'evidence_quote': '',
+                  'headline': '', 'summary': ''}
+        with patch.dict(collector.os.environ, OPENAI_API_KEY='test'), \
+                fixture.call_classifier(answer) as request:
+            collector.ask_openai('The government opened a school and mentioned future AI advances.',
+                                 False, ai_announcement=True)
+        task = json.loads(request.call_args.args[0].data)['input'][0]['content']
+        self.assertIn('A school, building or other non-AI investment does not become an AI', task)
 
     def test_both_broken_45_word_endings_are_held_before_publication(self):
         for row in (self.iceland, self.malta):
