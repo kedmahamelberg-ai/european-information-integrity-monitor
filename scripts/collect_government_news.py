@@ -3692,13 +3692,19 @@ def validate_ai_announcement_output(source, result):
     if not source_contains_quotes(source, {"evidence_quote": quote}):
         raise ModelOutputError("ai_announcement_quote_not_in_source")
     from government_copy_contract import (numbered_quote_prefix,
-        ai_quote_only_middle_of_list,ai_quote_names_funded_project)
+        numbered_quote_crosses_ordinal_item,
+        ai_quote_only_middle_of_list,ai_quote_names_funded_project,
+        ai_quote_only_generic_future_trend)
     if numbered_quote_prefix(source,quote) is not None:
+        raise ModelOutputError('ai_announcement_quote_crosses_numbered_item_boundary')
+    if numbered_quote_crosses_ordinal_item(source,quote) is not None:
         raise ModelOutputError('ai_announcement_quote_crosses_numbered_item_boundary')
     if not ai_reference(quote):
         raise ModelOutputError("ai_announcement_quote_lacks_ai")
     if ai_quote_only_middle_of_list(quote) and not ai_quote_names_funded_project(quote):
         raise ModelOutputError('ai_announcement_evidence_only_broad_list')
+    if ai_quote_only_generic_future_trend(quote):
+        raise ModelOutputError('ai_announcement_evidence_only_future_trend')
     if not 1 <= len(headline.split()) <= 18:
         raise ModelOutputError("ai_announcement_headline_length")
     if not 1 <= len(summary.split()) <= 45:
@@ -4092,7 +4098,7 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
         )
     if ai_announcement:
         task = (
-            "Keep evidence quotations within their source proposition; never append the next numbered list item's marker. "
+            "Keep evidence quotations within their source proposition; never append the next numbered list item's marker or prose. "
             "Independently label whether this complete official government communication reports a "
             "substantive artificial-intelligence development, use, policy, investment, research, "
             "cooperation or risk. This is an AI-news label, independent of the security taxonomy. "
@@ -4109,6 +4115,10 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                  "the complete article establishes a substantive AI action or position. The "
                  "options are evidence choices, not positive labels. A ministry name or "
                  "incidental mention still requires false and empty copy. Read the full source.")
+        task += (" A school, building or other non-AI investment does not become an AI "
+                 "announcement because a speaker names future advances in AI as a general "
+                 "reality. Require an actual AI measure, use, investment, or specific policy "
+                 "position in this communication; a future-trends sentence alone is false.")
         task += (" An approved invitation to negotiate or enter grant agreements is not "
                  "an awarded grant. Keep that invitation/negotiation stage explicit in the "
                  "headline and summary; do not turn approval of the invitation into approval "

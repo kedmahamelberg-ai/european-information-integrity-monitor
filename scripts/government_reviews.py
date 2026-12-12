@@ -943,7 +943,7 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             valid = (correction["ai_copy_only"] is True
                      and correction.get("review_origin") == "source_reviewed_agent"
                      and (item.get("classification_status") == "provisional"
-                          or (summary_only and item.get('classification_status')=='needs_review'
+                          or ((summary_only or quote_only) and item.get('classification_status')=='needs_review'
                               and item.get('classification_error')=='unsupported_generated_copy_artifact'))
                      and not item.get("source_revision_pending")
                      and retained_ai_attempt.get("status") not in {"started", "failed"}
@@ -965,8 +965,10 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                 from collect_government_news import ai_reference, has_explicit_ai_copy
                 from government_copy_contract import unsupported_copy_artifacts,copy_fact_issues
                 if quote_only:
-                    from government_copy_contract import numbered_quote_prefix
-                    valid=(numbered_quote_prefix(source,before['evidence_quote'])==after['evidence_quote']
+                    from government_copy_contract import (numbered_quote_prefix,
+                        numbered_quote_crosses_ordinal_item)
+                    valid=((numbered_quote_prefix(source,before['evidence_quote'])==after['evidence_quote']
+                            or numbered_quote_crosses_ordinal_item(source,before['evidence_quote'])==after['evidence_quote'])
                            and after['evidence_quote'] in source
                            and ai_reference(after['evidence_quote'])
                            and not (item.get('classification_diagnostics') or {}).get('policy_denial'))
@@ -985,6 +987,57 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                 continue
             item["ai_announcement"] = dict(after)
             applied.append(item["id"])
+            continue
+        if correction.get('ai_incidental_future_exclusion') is True:
+            # A source-reviewed false positive may also have an unfinished
+            # summary. Pin both original fields and change them atomically;
+            # never reopen a signed, revised, or failed model decision.
+            allowed = {'id','review_origin','reviewed_at','source_url',
+                       'reviewed_source_sha256','reviewed_source_text',
+                       'source_evidence_fingerprint','source_identity_fingerprint',
+                       'reviewed_identity',
+                       'ai_announcement_attempt_source_sha256','native_ai_quote',
+                       'review_note','review_scope','ai_incidental_future_exclusion',
+                       'copy_before','english_summary','ai_announcement_before',
+                       'ai_announcement_after'}
+            native = correction.get('reviewed_source_text')
+            old_summary = (correction.get('copy_before') or {}).get('english_summary')
+            new_summary = correction.get('english_summary')
+            before, after = (correction.get('ai_announcement_before'),
+                             correction.get('ai_announcement_after'))
+            from government_copy_contract import (
+                ai_quote_only_generic_future_trend, unsupported_copy_artifacts)
+            valid = (not set(correction)-allowed
+                     and correction.get('review_origin')=='source_reviewed_agent'
+                     and correction.get('source_url')==item.get('url')
+                     and correction.get('source_identity_fingerprint')==source_identity_fingerprint(item)
+                     and evidence_fingerprint==source_evidence_fingerprint(item)
+                     and correction.get('reviewed_identity')=={
+                         key:item.get(key) for key in SOURCE_EVIDENCE_FIELDS}
+                     and correction.get('review_scope')==['english_summary','ai_announcement']
+                     and item.get('classification_status')=='provisional'
+                     and not item.get('human_reviewed')
+                     and not item.get('source_revision_pending')
+                     and not item.get('source_text_sha256')
+                     and retained_ai_attempt.get('status')=='completed'
+                     and retained_ai_attempt.get('source_sha256')==correction.get('ai_announcement_attempt_source_sha256')
+                     and isinstance(native,str) and 1000<=len(native)<=75_000
+                     and hashlib.sha256(native.encode()).hexdigest()==reviewed_hash
+                     and isinstance(correction.get('native_ai_quote'),str)
+                     and correction['native_ai_quote'] in native
+                     and isinstance(before,dict) and before.get('status')=='included'
+                     and ai_quote_only_generic_future_trend(before.get('evidence_quote'))
+                     and after=={'status':'excluded','reason':'incidental_future_ai_reference'}
+                     and isinstance(old_summary,str) and isinstance(new_summary,str)
+                     and 1<=len(new_summary.split())<=45
+                     and not unsupported_copy_artifacts(native,{'english_summary':new_summary})
+                     and ((item.get('english_summary')==old_summary and item.get('ai_announcement')==before)
+                          or (item.get('english_summary')==new_summary and item.get('ai_announcement')==after)))
+            if not valid:
+                stale.append(item['id']);continue
+            item['english_summary']=new_summary
+            item['ai_announcement']=dict(after)
+            applied.append(item['id'])
             continue
         if correction.get('ai_broad_list_exclusion') is True:
             # An independently read original can reject an already published
