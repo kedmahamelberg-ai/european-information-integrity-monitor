@@ -1,0 +1,29 @@
+[
+  {
+    "id": "66b49e7db631b241a282",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-12T12:12:49.230531+00:00",
+    "source_url": "https://departmentofinformation.gov.mt/press-release/2026/pr262145",
+    "source_evidence_fingerprint": "082e45ba34d02cf8446ed3e88c39b59b7c5439f65709948deb2d7e3306f099a3",
+    "reviewed_identity": {
+      "url": "https://departmentofinformation.gov.mt/press-release/2026/pr262145",
+      "title": "STQARRIJA MILL-MINISTERU GĦALL-INKLUŻJONI U L-VOLONTARJAT Jitħabbru r-rebbieħa tal-Premju Nazzjonali għall-Volontarjat 2026",
+      "published_at": "2026-12-10T23:00:00+00:00",
+      "source_text_chars": 3293,
+      "translated_text_chars": 3103
+    },
+    "saved_source_text_sha256": null,
+    "saved_source_text_chars": 3293,
+    "reviewed_current_source_sha256": "531b5187738b59bd7f70aa715b2a49e8c8c2fe5ea7f8ea22d828f81f6367bf3d",
+    "reviewed_current_source_text_chars": 3285,
+    "review_note": "The complete 11 December 2026 official Malta release PR262145 was independently read. It reports 79 nominations, seven awards, Adrianne Mercieca as Volunteer of the Year, and ACICA support for more than 150 children in alternative care. The published summary fuses ordinary words into bythe2025VOPSscheme. Correct only the English summary; leave source extraction metadata, classification, AI exclusion and signed review status unchanged. No source drift has been established; the current-source path is used because the saved body text is not retained in the public checkpoint.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "The Malta Council for the Voluntary Sector held its 15th National Voluntary Awards ceremony, presenting seven awards from 79 nominations. Adrianne Mercieca won Volunteer of the Year; ACICA received the project award for supporting over 150 minors in alternative care through a project funded bythe2025VOPSscheme."
+    },
+    "source_drift_copy_only": true,
+    "english_summary": "The Malta Council for the Voluntary Sector named seven volunteering award winners from 79 nominations. Adrianne Mercieca received Volunteer of the Year; ACICA won project of the year for supporting more than 150 children in alternative care through training and life skills."
+  }
+]
