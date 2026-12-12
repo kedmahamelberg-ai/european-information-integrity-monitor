@@ -1,0 +1,29 @@
+name: Ensure Monitor site publication
+on:
+  workflow_run:
+    workflows: ["Continue saved government classification"]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+  actions: write
+jobs:
+  dispatch_if_stale:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository
+    concurrency:
+      group: monitor-site-publication-backstop
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check latest site run and dispatch only an unpublished main revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/ensure_monitor_publication.py
