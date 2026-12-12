@@ -954,6 +954,10 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                      and len(reviewed_hash) == 64
                      and isinstance(source, str) and 300 <= len(source) <= 75_000
                      and hashlib.sha256(source.encode()).hexdigest() == reviewed_hash
+                     and (item.get('classification_status') != 'needs_review'
+                          or not isinstance(item.get('text'), str)
+                          or hashlib.sha256(item['text'].encode()).hexdigest()
+                              == reviewed_hash)
                      and isinstance(before, dict) and isinstance(after, dict)
                      and set(before) == set(after) == {"status", "evidence_quote", "headline", "summary"}
                      and all(isinstance(value, str) for value in [*before.values(), *after.values()])
