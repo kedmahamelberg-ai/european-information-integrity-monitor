@@ -10,11 +10,10 @@ class YouTubeCountryDiscoveryTest(unittest.TestCase):
         self.assertIn("FR", expected)
         self.assertIn('"France"', expected["FR"])
         self.assertEqual(len(expected), 52)
-        rows = [{"payload": {"resource": "search", "parameters": {"q": query}}}
-                for query in expected.values()]
-        self.assertEqual(missing_queries(rows), [])
-        rows = [row for row in rows if row["payload"]["parameters"]["q"] != expected["FR"]]
-        self.assertEqual(missing_queries(rows), ["FR"])
+        queries = list(expected.values())
+        self.assertEqual(missing_queries(queries), [])
+        queries.remove(expected["FR"])
+        self.assertEqual(missing_queries(queries), ["FR"])
 
 
 if __name__ == "__main__":
