@@ -30,9 +30,9 @@ class DiscoveryCueTests(unittest.TestCase):
     def test_one_whole_week_search_per_country_and_deduplicated_ids(self):
         geography = {
             "countries": [
-                {"country_name": "France", "english_demonym": "French", "local_names": [],
+                {"iso2": "FR", "country_name": "France", "english_demonym": "French", "local_names": [],
                  "variants": [], "major_city_cues": ["Paris", "Marseille", "Lyon"]},
-                {"country_name": "Portugal", "english_demonym": "Portuguese", "local_names": [],
+                {"iso2": "PT", "country_name": "Portugal", "english_demonym": "Portuguese", "local_names": [],
                  "variants": [], "major_city_cues": ["Lisbon", "Porto", "Braga"]},
             ]
         }

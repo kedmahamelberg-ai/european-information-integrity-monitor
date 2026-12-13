@@ -4,8 +4,15 @@ on:
     - cron: "37 0 * * 0"
       timezone: "Europe/Amsterdam"
   workflow_dispatch:
+    inputs:
+      resume_existing:
+        description: Resume a reviewed partial batch after inspecting its saved evidence
+        required: false
+        type: boolean
+        default: false
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -26,21 +33,33 @@ jobs:
       # Hosted YouTube audio has repeatedly failed bot checks, even with cookies.
       # The scheduled Mac recovery handles audio after the sample is frozen.
       EIIM_ENABLE_AUDIO_TRANSCRIPTION: "false"
+      GITHUB_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Gate duplicate or failed weekly collection
+        id: due
+        env:
+          RESUME_EXISTING: ${{ inputs.resume_existing }}
+        run: PYTHONPATH=src python scripts/research_collection_gate.py --collect
       - name: Verify live configuration
+        if: steps.due.outputs.collect == 'true'
         run: |
           test "$EIIM_ENABLE_LIVE" = "true" || { echo '::error::EIIM_ENABLE_LIVE must be true for scheduled collection'; exit 1; }
           PYTHONPATH=src python -m eiim.cli preflight > /tmp/eiim-preflight.json
           python -c 'import json,sys; x=json.load(open("/tmp/eiim-preflight.json")); print(x); sys.exit(0 if x["ready"] else 1)'
       - name: Install collection dependencies
+        if: steps.due.outputs.collect == 'true'
         run: pip install '.[live,audio]'
       - name: Collect and classify completed Amsterdam week
+        if: steps.due.outputs.collect == 'true'
         shell: bash
         run: PYTHONPATH=src python -m eiim.hybrid --collect | tee run-report.json
+      - name: Verify all country searches were recorded
+        if: steps.due.outputs.collect == 'true'
+        run: PYTHONPATH=src python scripts/check_youtube_country_discovery.py
       - name: Publish non-sensitive run report
         if: always()
         run: |

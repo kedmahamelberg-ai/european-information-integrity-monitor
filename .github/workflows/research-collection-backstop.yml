@@ -1,0 +1,27 @@
+name: Ensure weekly YouTube collection
+on:
+  workflow_run:
+    # This audit is dispatched by the existing independent hourly clock.
+    # A missing Sunday GitHub schedule gets one catch-up after 07:00 Amsterdam.
+    workflows: ["Government full-source audit"]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+  actions: write
+jobs:
+  dispatch:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dispatch only a missing completed Amsterdam week
+        run: PYTHONPATH=src python scripts/research_collection_gate.py --backstop
