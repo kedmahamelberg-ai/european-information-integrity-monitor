@@ -43,6 +43,7 @@ class Store:
             "eiim_read_pipeline_public",
             "eiim_read_pipeline_page",
             "eiim_read_candidate_page",
+            "eiim_recorded_youtube_queries",
             "eiim_progress",
             "eiim_write",
             "eiim_save_public_summary",
