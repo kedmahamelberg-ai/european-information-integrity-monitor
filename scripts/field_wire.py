@@ -109,6 +109,8 @@ def dispatch_row(row):
 
 BASE = "https://monitor.hamelberg-ai.com/field-wire/"
 TEMPLATE = Template(Path(__file__).with_name("field_wire.html").read_text())
+BRAND_HTML = ('<a class="brand" href="/"><span class="brand-mark">⌖</span>'
+              '<b>ESM</b><span>EUROPEAN SECURITY<br>MONITOR</span></a>')
 
 
 def render_page(path, rows, stamp, dated, chart, dates, earlier=()):
@@ -146,6 +148,7 @@ def render_page(path, rows, stamp, dated, chart, dates, earlier=()):
             filings.append(f"<table><thead><tr>{head}</tr></thead><tbody>{dispatch_row(row)}</tbody></table>")
         earlier_html = '<section><h2>Earlier filings</h2>' + "".join(filings) + '</section>'
     path.write_text(TEMPLATE.substitute(
+        brand=BRAND_HTML,
         title=text(title), canonical=canonical, description=text(desc), preview_meta=preview_meta,
         figure=figure, earlier=earlier_html, history=history, stamp=stamp, edition_path=edition_path,
         edition_link=f'<a href="{edition_path}">Edition · {stamp}</a>' if stamp else '',
@@ -176,6 +179,7 @@ def edition_search_headline(html, stamp):
 
 def search_metadata(html, stamp=None):
     """Describe the visible collection and restore branding on saved editions."""
+    html = html.replace('<a class="brand" href="/">⌖ ESM</a>', BRAND_HTML, 1)
     if not re.search(r'<link\b[^>]*rel="(?:shortcut )?icon"', html, re.I):
         html = html.replace("</head>", '<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png"></head>', 1)
     def meta(pattern):
