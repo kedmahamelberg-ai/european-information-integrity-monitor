@@ -13,7 +13,7 @@ jobs:
   dispatch:
     if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     env:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
@@ -25,3 +25,12 @@ jobs:
           python-version: "3.12"
       - name: Dispatch only a missing completed Amsterdam week
         run: PYTHONPATH=src python scripts/research_collection_gate.py --backstop
+      - name: Check Amsterdam comment refresh due slot
+        id: comment_due
+        run: python scripts/comment_refresh_backstop.py --due-only >> "$GITHUB_OUTPUT"
+      - name: Install inference dependencies for a due comment refresh
+        if: steps.comment_due.outputs.due == 'true'
+        run: pip install '.[live,government]'
+      - name: Dispatch only new saved transcripts after missed refresh
+        if: steps.comment_due.outputs.due == 'true'
+        run: PYTHONPATH=src python scripts/comment_refresh_backstop.py
