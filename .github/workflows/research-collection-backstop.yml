@@ -1,4 +1,4 @@
-name: Ensure weekly YouTube collection and comment refresh
+name: Ensure weekly YouTube collection
 on:
   workflow_run:
     # This audit is dispatched by the existing independent hourly clock.
