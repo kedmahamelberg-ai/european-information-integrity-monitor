@@ -131,6 +131,9 @@ def content_country_codes(title, description, cfg=None, transcript=None):
     context = normalize(title + "\n" + description[:1200])
 
     def focused_matches(text):
+        # An outlet name in a title credit or subscription footer is not
+        # evidence that the video is about its home country.
+        text = re.sub(r"\bFRANCE\s+24\b", "", text, flags=re.IGNORECASE)
         found = []
         for country in cfg["countries"]:
             terms = [country["country_name"], country["english_demonym"],
@@ -183,13 +186,19 @@ def content_country_codes(title, description, cfg=None, transcript=None):
         body = paragraph.strip()
         if not body or body.startswith(("http://", "https://", "#")):
             continue
-        if len(re.findall(r"#\w+", body)) >= 3 or len(body.split()) < 5:
+        # A substantive lead followed by hashtags is still source prose.
+        # Strip tags before deciding whether a paragraph is only promotion.
+        prose = re.sub(r"#\w+", "", body).strip()
+        if len(prose.split()) < 5:
             continue
         if re.search(r"^(?:subscribe|follow|book a|join (?:me|our)|"
                      r"check out|visit my|watch more|tags:|keywords:)",
                      normalize(body)):
             continue
-        codes = focused_matches(body)
+        # The lead sentence normally states the event's setting. Later
+        # comparisons in the same paragraph should not displace it.
+        lead = re.split(r"(?<=[.!?])\s+(?=\S)", prose, maxsplit=1)[0]
+        codes = focused_matches(lead) or focused_matches(prose)
         if codes:
             return codes if len(codes) <= 3 else []
     # Hashtag-only titles often contain several unrelated country tags.  When
