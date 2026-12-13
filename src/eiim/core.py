@@ -163,7 +163,14 @@ def content_country_codes(title, description, cfg=None, transcript=None):
 
     # Country hashtags are useful discovery cues, but a list of hashtags is
     # not evidence that the video is substantively about every listed place.
-    title_prose = title.split("#", 1)[0].strip()
+    # A trailing outlet credit identifies the publisher, not the event's
+    # location. Keep a France mention in the headline itself as a country cue.
+    title_prose = re.sub(
+        r"\s*[|•]\s*FRANCE\s*24(?:\s+English)?\s*$",
+        "",
+        title.split("#", 1)[0].strip(),
+        flags=re.IGNORECASE,
+    )
     title_codes = focused_matches(title_prose) if title_prose else []
     for flag in re.findall(r"[\U0001f1e6-\U0001f1ff]{2}", title):
         code = "".join(chr(ord(letter) - 0x1f1e6 + ord("A")) for letter in flag)
