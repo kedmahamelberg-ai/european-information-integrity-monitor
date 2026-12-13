@@ -39,3 +39,13 @@ footer{line-height:1.8}
 
 
 body>header{position:sticky;top:0;z-index:50}header nav a{display:inline-flex;align-items:center;min-height:40px}header nav{gap:4px 14px}section,tr[id],#main{scroll-margin-top:150px}@media(max-width:830px){.jump{position:static}header{gap:4px 12px}header nav{width:100%;gap:0 12px}header nav a{min-height:34px;font-size:12px}}
+
+/* Match the dashboard masthead geometry so navigation keeps its place. */
+body>header{min-height:64px;padding:12px 22px;gap:20px;justify-content:space-between}
+header .brand{display:flex;align-items:center;gap:12px;font:inherit;letter-spacing:normal;white-space:nowrap}
+header .brand-mark{font-size:34px;color:#d9be70}
+header .brand b{font:900 27px var(--mono);letter-spacing:-2px}
+header .brand>span:last-child{font:8px/1.6 var(--mono);letter-spacing:1.4px;border-left:1px solid #ffffff55;padding-left:12px}
+header nav{margin-left:auto;gap:4px 18px;font:10px var(--mono);text-transform:uppercase;letter-spacing:1px}
+header nav a{min-height:44px;font-size:10px}
+@media(max-width:700px){body>header{padding:7px 12px;gap:4px 12px}header .brand>span:last-child{display:none}header nav{width:100%;margin-left:0;gap:0 14px;letter-spacing:0}header nav a{min-height:36px;font-size:10px}}
