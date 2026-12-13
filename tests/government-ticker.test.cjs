@@ -8,7 +8,7 @@ const source = fs.readFileSync(path.join(__dirname, '../apps/dashboard/app.js'),
 const speed = source.match(/^function updateGovernmentTickerSpeed\(\)\{[\s\S]*?^\}/m)?.[0];
 const route = source.match(/^function route\(\)\{[^\n]*\}/m)?.[0];
 
-test('returning from Government Narratives measures the visible ticker before setting speed', () => {
+test('returning from Government Narratives restores map stars and visible ticker speed', () => {
   assert.ok(speed && route);
   const sections = Object.fromEntries(['monitor', 'government', 'evidence', 'methodology'].map(id => [id, {hidden: id !== 'monitor'}]));
   const track = {
@@ -17,8 +17,9 @@ test('returning from Government Narratives measures the visible ticker before se
   };
   const location = {hash: '#government'};
   const nav = [{hash: '#monitor', setAttribute() {}}, {hash: '#government', setAttribute() {}}];
+  let mapRedraws = 0;
   const context = {
-    location, window: {},
+    location, window: {monitorDataReady: false}, renderMap: () => {mapRedraws++;},
     document: {querySelectorAll: () => nav},
     $: selector => selector === '#government-ticker .ticker-track' ? track : sections[selector.slice(1)],
   };
@@ -28,9 +29,11 @@ test('returning from Government Narratives measures the visible ticker before se
   context.updateSpeed(); // Government data refresh while Situation Room is hidden.
   assert.equal(track.style.animationDuration, '120s');
   location.hash = '#monitor';
+  context.window.monitorDataReady = true;
   context.navigate();
   assert.equal(sections.monitor.hidden, false);
   assert.equal(track.style.animationDuration, '300s'); // 8400px at 28px/s.
+  assert.equal(mapRedraws, 1);
 });
 
 const collectionDate = source.match(/^function collectionDate\(value\)\{[\s\S]*?^\}/m)?.[0];
