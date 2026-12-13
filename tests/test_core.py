@@ -125,6 +125,28 @@ class MeasuresTests(unittest.TestCase):
         ), ["ME"])
 
     def test_country_facets_preserve_cross_border_and_transcript_context(self):
+        # A country mention later in a substantive paragraph is still part
+        # of the story. Do not truncate every description to its first line.
+        self.assertEqual(content_country_codes(
+            "Why the Balkans cannot agree on this country",
+            "The dispute centres on North Macedonia. Greece and Bulgaria "
+            "also dispute parts of the naming and history.",
+        ), ["BG", "GR", "MK"])
+        self.assertEqual(content_country_codes(
+            "Dronas perskrido Lietuvą #shorts #news #NATO",
+            "The defence ministry said the drone crossed Lithuania.",
+        ), ["LT"])
+        self.assertEqual(content_country_codes(
+            "The Richest Country Without an Airport! #liechtenstein",
+            "About this video: The richest country without an airport is "
+            "Liechtenstein. #liechtenstein\n\nEnglish disclaimer about sources.",
+        ), ["LI"])
+        self.assertEqual(content_country_codes(
+            "The Country With No Airport, No Currency and No Army",
+            "Liechtenstein uses the Swiss franc, speaks German and has no "
+            "army. The British king has less wealth than its prince. "
+            "#geography #liechtenstein #europe #facts #shorts",
+        ), ["LI"])
         self.assertEqual(content_country_codes(
             "Why Does This Border Zigzag?! 🇸🇪🇫🇮", ""
         ), ["SE", "FI"])
