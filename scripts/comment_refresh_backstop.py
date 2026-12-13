@@ -129,6 +129,10 @@ def main() -> int:
     batch = max(row["id"] for row in batches)
     batch_row = next(row for row in batches if row["id"] == batch)
     collected = datetime.fromisoformat(batch_row["payload"]["collection_timestamp"].replace("Z", "+00:00"))
+    age_seconds = (datetime.now(timezone.utc) - collected).total_seconds()
+    if age_seconds < 0 or age_seconds > 72 * 60 * 60:
+        print(f"{batch}: newest retained batch is outside this week’s due window")
+        return 0
     if failed_latest_refresh(runs, collected):
         print("Latest refresh failed; hold for source-reviewed recovery")
         return 0
