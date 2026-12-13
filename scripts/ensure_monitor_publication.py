@@ -29,9 +29,10 @@ def decide_publication(branch, runs, now):
     main_runs = [row for row in runs if row.get("head_branch") == "main"]
     if any(row.get("status") != "completed" for row in main_runs):
         return "wait", "A Monitor site publication is already queued or running"
-    if not main_runs:
-        return "hold", "No prior Monitor site publication to compare"
-    latest = max(main_runs, key=lambda row: row.get("created_at") or "")
+    decisive_runs = [row for row in main_runs if row.get("conclusion") != "skipped"]
+    if not decisive_runs:
+        return "hold", "No completed Monitor site publication to compare"
+    latest = max(decisive_runs, key=lambda row: row.get("created_at") or "")
     if latest.get("conclusion") != "success":
         return "hold", f"Latest Monitor site run {latest.get('id')} needs failure review"
     if latest.get("head_sha") == sha:

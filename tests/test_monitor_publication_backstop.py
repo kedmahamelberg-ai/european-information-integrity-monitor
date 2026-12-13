@@ -40,6 +40,22 @@ class MonitorPublicationBackstopTests(unittest.TestCase):
         self.assertEqual(backstop.decide_publication(
             BRANCH, [failed, PUBLISHED], NOW)[0], "hold")
 
+    def test_skipped_site_trigger_does_not_mask_last_real_result(self):
+        skipped = {**PUBLISHED, "id": 14, "conclusion": "skipped",
+                   "created_at": "2026-12-12T18:10:00Z"}
+        self.assertEqual(backstop.decide_publication(
+            BRANCH, [skipped, PUBLISHED], NOW)[0], "dispatch")
+        failed = {**PUBLISHED, "id": 13, "conclusion": "failure",
+                  "created_at": "2026-12-12T18:00:00Z"}
+        self.assertEqual(backstop.decide_publication(
+            BRANCH, [skipped, failed, PUBLISHED], NOW)[0], "hold")
+
+    def test_refresh_installs_declared_dependencies_before_full_tests(self):
+        workflow = (ROOT / ".github/workflows/comment-refresh.yml").read_text()
+        self.assertIn("pip install '.[live,government]'", workflow)
+        self.assertLess(workflow.index("pip install '.[live,government]'"),
+                        workflow.index("python -m unittest discover -s tests -q"))
+
     def test_recent_merge_and_missing_history_wait_or_hold(self):
         recent = {"commit": {"sha": "new-main", "commit": {
             "committer": {"date": "2026-12-12T18:25:00Z"}}}}
