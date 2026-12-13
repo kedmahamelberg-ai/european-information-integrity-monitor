@@ -3,11 +3,8 @@ on:
   push:
     branches: [main]
     paths: [".github/research-refresh.trigger"]
-  schedule:
-    - cron: "17 15,19 * * 0"
-      timezone: "Europe/Amsterdam"
-    - cron: "17 19 * * 1"
-      timezone: "Europe/Amsterdam"
+  # The independent hourly source-audit clock dispatches due saved-text refreshes.
+  # See scripts/comment_refresh_backstop.py; keep manual exact-ID recovery available.
   workflow_dispatch:
     inputs:
       batch:
