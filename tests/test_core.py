@@ -90,6 +90,17 @@ class MeasuresTests(unittest.TestCase):
             "French restaurants are closing • FRANCE 24 English", ""
         ), ["FR"])
         self.assertEqual(content_country_codes(
+            "AfD victory latest sign of Europe’s shift to the right • FRANCE 24 English",
+            "Alternative for Germany’s (AfD) victory in state elections reflects "
+            "a trend. In Italy, Spain and France, the far right is also rising."
+            "\n#AfD #Europe #FarRight"
+            "\n\n🔔 Subscribe to France 24 now.\n\n🔴 LIVE - Watch FRANCE 24 English",
+        ), ["DE"])
+        self.assertEqual(content_country_codes(
+            "Latest analysis • FRANCE 24 English",
+            "🔔 Subscribe to France 24 now.\n\n🔴 LIVE - Watch FRANCE 24 English",
+        ), [])
+        self.assertEqual(content_country_codes(
             "Poland in the 90s was a different world 🇵🇱",
             "In the UK you see many cultures. My parents travelled to Sweden. "
             "In Poland it was different.",
