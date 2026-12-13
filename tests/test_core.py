@@ -81,6 +81,15 @@ class MeasuresTests(unittest.TestCase):
 
     def test_country_facets_follow_subject_not_incidental_mentions(self):
         self.assertEqual(content_country_codes(
+            "Belgian government collapses • FRANCE 24", "Belgian coalition talks failed."
+        ), ["BE"])
+        self.assertEqual(content_country_codes(
+            "Several killed in Serbia explosions • FRANCE 24 English", ""
+        ), ["RS"])
+        self.assertEqual(content_country_codes(
+            "French restaurants are closing • FRANCE 24 English", ""
+        ), ["FR"])
+        self.assertEqual(content_country_codes(
             "Poland in the 90s was a different world 🇵🇱",
             "In the UK you see many cultures. My parents travelled to Sweden. "
             "In Poland it was different.",
