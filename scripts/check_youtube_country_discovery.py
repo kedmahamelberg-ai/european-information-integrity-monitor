@@ -7,20 +7,20 @@ from eiim.services import country_search_queries
 from eiim.storage import Store
 
 
-def missing_queries(rows, expected=None):
+def missing_queries(recorded_queries, expected=None):
     expected = expected or country_search_queries()
-    seen = {
-        row["payload"]["parameters"].get("q")
-        for row in rows
-        if row.get("payload", {}).get("resource") == "search"
-    }
+    seen = set(recorded_queries)
     return sorted(code for code, query in expected.items() if query not in seen)
 
 
 def main():
     batch = weekly_window()["id"]
-    rows = Store().read("search_requests", batch)
-    missing = missing_queries(rows)
+    # The full response envelopes can exceed PostgREST's statement timeout.
+    # Read only the saved query strings from a service-role-only projection.
+    recorded = Store().rpc("eiim_recorded_youtube_queries", {"p_batch": batch})
+    if not isinstance(recorded, list) or not all(isinstance(q, str) for q in recorded):
+        raise SystemExit(f"{batch}: invalid saved YouTube search projection")
+    missing = missing_queries(recorded)
     if missing:
         raise SystemExit(f"{batch}: missing recorded YouTube searches for: {', '.join(missing)}")
     print(f"{batch}: recorded all {len(country_search_queries())} country/EU discovery searches, including FR")
