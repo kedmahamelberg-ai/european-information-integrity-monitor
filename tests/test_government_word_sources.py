@@ -20,6 +20,9 @@ from government_reviews import apply_confirmed_corrections
 
 TITLE = "Full text: Statement on Joint Outcomes of the China-Australia Annual Leaders' Meeting"
 IDENT = "33523e11f9723918c0c2"
+WUZHEN_IDENT = "a0be603252daeef4b7b1"
+WUZHEN_TITLE = ("Full text: Keynote speech by Chinese Premier Li Qiang at opening "
+                "ceremony of 2026 World Internet Conference Wuzhen Summit")
 
 
 class OfficialWordTests(unittest.TestCase):
@@ -27,6 +30,56 @@ class OfficialWordTests(unittest.TestCase):
         fixtures = ROOT / "tests/fixtures"
         self.document = zlib.decompress(base64.b64decode((fixtures / "china-australia-2026-11-20.doc.zlib.base64").read_text()))
         self.text = (fixtures / "china-australia-2026-11-20.txt").read_text()
+
+    def test_keynote_identity_accepts_office_wording_but_not_wrong_speaker_event_or_year(self):
+        heading = ("(Translation) Keynote Speech by H.E. Li Qiang Premier of the State Council "
+                   "of The People’s Republic of China At the Opening Ceremony of The 2026 "
+                   "World Internet Conference Wuzhen Summit November 3, 2026")
+        self.assertTrue(word.attachment_title_matches(heading, WUZHEN_TITLE))
+        for wrong in (
+            WUZHEN_TITLE.replace("Li Qiang", "Xi Jinping"),
+            WUZHEN_TITLE.replace("2026", "2025"),
+            WUZHEN_TITLE.replace("World Internet Conference Wuzhen Summit", "World AI Conference"),
+            WUZHEN_TITLE.replace("Keynote speech", "Joint statement"),
+        ):
+            with self.subTest(wrong=wrong):
+                self.assertFalse(word.attachment_title_matches(heading, wrong))
+
+    @unittest.skipUnless(shutil.which("antiword"), "free legacy Word reader is installed in all CI/source jobs")
+    def test_real_wuzhen_word_source_and_reviewed_repair(self):
+        fixtures = ROOT / "tests/fixtures"
+        document = zlib.decompress(base64.b64decode(
+            (fixtures / "china-wuzhen-2026-11-04.doc.zlib.base64").read_text()))
+        self.assertEqual(hashlib.sha256(document).hexdigest(),
+                         "c241353fd643a6e4c8bf08d4f64e6902582601e745a759308fc1ba9321b5dd48")
+        source = collector.china_attachment_text(document, WUZHEN_TITLE)
+        self.assertEqual(source, (fixtures / "china-wuzhen-2026-11-04.txt").read_text().strip())
+        self.assertIn("deepfakes and disinformation corrode public trust", source)
+        self.assertIn("digital and AI dividends could better benefit the world", source)
+        for wrong in (WUZHEN_TITLE.replace("Li Qiang", "Xi Jinping"),
+                      WUZHEN_TITLE.replace("2026", "2025")):
+            with self.assertRaisesRegex(RuntimeError, "title does not match"):
+                collector.china_attachment_text(document, wrong)
+
+        fix = json.loads((ROOT / "data/government_corrections.d/2026-12-13-china-wuzhen-speech.json").read_text())[0]
+        self.assertEqual(fix["id"], WUZHEN_IDENT)
+        self.assertEqual(fix["translation_evidence"]["english_translation"], source)
+        self.assertTrue(collector.source_contains_quotes(source, fix))
+        original = copy.deepcopy(fix["original_notice_record"])
+        with patch.object(collector, "ask_openai") as provider:
+            self.assertEqual(apply_confirmed_corrections([original], [fix]), ([WUZHEN_IDENT], []))
+        provider.assert_not_called()
+        self.assertEqual(original["topics"], ["artificial_intelligence", "cyber", "information_influence"])
+        self.assertEqual(original["ai_announcement"]["status"], "included")
+        self.assertFalse(original["human_reviewed"])
+        after = copy.deepcopy(original)
+        self.assertEqual(apply_confirmed_corrections([original], [fix]), ([WUZHEN_IDENT], []))
+        self.assertEqual(original, after)
+        public = copy.deepcopy(fix["original_notice_record"])
+        self.assertEqual(apply_confirmed_corrections([public], [fix], public=True),
+                         ([WUZHEN_IDENT], []))
+        self.assertEqual(public["ai_announcement"], original["ai_announcement"])
+        self.assertNotIn("english_translation", public)
 
     @unittest.skipUnless(shutil.which("antiword"), "free legacy Word reader is installed in all CI/source jobs")
     def test_real_official_binary_retains_all_eleven_paragraphs_and_AI_agreement(self):

@@ -3124,9 +3124,8 @@ def extract_china_docx_attachment(document, title):
     ns = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
     text = "\n".join("".join(t.text or "" for t in p.findall(".//w:t", ns))
                      for p in root.findall(".//w:p", ns)).strip()
-    normalize = lambda value: re.sub(r"[^a-z0-9]+", " ", value.casefold()).strip()
-    expected = normalize(re.sub(r"^Full text:\s*", "", title, flags=re.I))
-    if len(text) < 300 or not expected or expected not in normalize(text[:600]):
+    from government_word_sources import attachment_title_matches
+    if len(text) < 300 or not attachment_title_matches(text, title):
         raise RuntimeError("Official attachment title does not match the archive record")
     return text
 

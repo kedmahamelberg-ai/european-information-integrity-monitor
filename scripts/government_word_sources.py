@@ -9,6 +9,30 @@ OLE_WORD_MAGIC = bytes.fromhex("d0cf11e0a1b11ae1")
 MAX_WORD_BYTES = 2_000_000
 
 
+def attachment_title_matches(text, title):
+    """Bind an official full-text attachment to its archive speaker and event."""
+    normalize = lambda value: re.sub(r"[^a-z0-9]+", " ", value.casefold()).strip()
+    expected = normalize(re.sub(r"^Full text:\s*", "", title, flags=re.I))
+    heading = normalize(text[:800])
+    if expected and expected in heading:
+        return True
+    # Publisher headlines often call a premier "Chinese Premier" while the
+    # document uses "Premier of the State Council". Accept that variation only
+    # for a keynote speech with the same named speaker and dated event.
+    match = re.fullmatch(
+        r"Full text:\s*Keynote speech by (.+?) at (?:the )?opening ceremony of (.+)",
+        title, flags=re.I)
+    if not match:
+        return False
+    speaker = normalize(match.group(1)).split()
+    event = normalize(match.group(2))
+    compact = lambda value: " ".join(token for token in value.split() if token != "the")
+    return (len(speaker) >= 2 and len(event.split()) >= 4
+            and "keynote speech" in heading[:250]
+            and " ".join(speaker[-2:]) in heading[:250]
+            and compact(event) in compact(heading[:500]))
+
+
 def extract_legacy_word(document, title):
     """Reject unreadable/encrypted/mismatched sources rather than return a notice."""
     if not document.startswith(OLE_WORD_MAGIC) or len(document) > MAX_WORD_BYTES:
@@ -33,8 +57,6 @@ def extract_legacy_word(document, title):
         text = " ".join(raw.decode("utf-8").split())
     except UnicodeDecodeError as error:
         raise RuntimeError("Official legacy Word attachment has invalid text encoding") from error
-    normalize = lambda value: re.sub(r"[^a-z0-9]+", " ", value.casefold()).strip()
-    expected = normalize(re.sub(r"^Full text:\s*", "", title, flags=re.I))
-    if len(text) < 300 or not expected or expected not in normalize(text[:600]):
+    if len(text) < 300 or not attachment_title_matches(text, title):
         raise RuntimeError("Official attachment title does not match the archive record")
     return text
