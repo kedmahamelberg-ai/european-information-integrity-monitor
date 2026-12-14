@@ -2,6 +2,7 @@
 import html
 import json
 import os
+import time
 from pathlib import Path
 import urllib.error
 import urllib.request
@@ -20,8 +21,14 @@ def github(method, path, payload=None):
                  "Accept": "application/vnd.github+json",
                  "X-GitHub-Api-Version": "2022-11-28",
                  "Content-Type": "application/json"})
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return json.load(response)
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as error:
+            if method != "GET" or error.code not in {502, 503, 504} or attempt == 2:
+                raise
+            time.sleep(2 ** attempt)
 
 
 def find_existing_issue(repo):
