@@ -145,7 +145,11 @@ def candidates(inventory, rows, now):
             if now - attempted < timedelta(days=7 if quality else 1):
                 continue
         pending.append((bool(previous), source))
-    return [s for _, s in sorted(pending, key=lambda x: x[0])]
+    # Recover the newest retained week first, while keeping untouched sources
+    # ahead of due retries within that week. Never bypass cooldowns.
+    return [s for _, s in sorted(pending,
+                                 key=lambda x: (x[1]['batch'], not x[0]),
+                                 reverse=True)]
 
 def main():
     parser = argparse.ArgumentParser()

@@ -95,6 +95,20 @@ class LocalRecoveryTests(unittest.TestCase):
         self.assertEqual(recovery.candidates([old,fresh],[row(2,'AudioAccessUnavailable')],now),[fresh,old])
         self.assertEqual(recovery.candidates([old],[row(2,'AudioNoUsableSpeech')],now),[])
 
+    def test_newest_week_precedes_older_untouched_sources(self):
+        now = datetime(2026, 12, 14, tzinfo=timezone.utc)
+        older = {'id': 'abcdefghijk', 'batch': '2026-W49'}
+        current = {'id': '12345678901', 'batch': '2026-W50'}
+        due_retry = {'record': {
+            'batch_id': current['batch'], 'video_id': current['id'],
+            'payload': {
+                'audio_attempted_at': (now - timedelta(days=2)).isoformat(),
+                'failure_reason': 'AudioAccessUnavailable',
+            },
+        }}
+        self.assertEqual(recovery.candidates([older, current], [due_retry], now),
+                         [current, older])
+
 class ContinuationTests(unittest.TestCase):
     def run_queue(self, size, *, seconds_per_video=1, budget=14400, blocked=False):
         clock = [0]
