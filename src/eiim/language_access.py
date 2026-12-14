@@ -2,6 +2,7 @@
 
 import math
 import re
+from collections import Counter
 
 from .core import now
 
@@ -25,6 +26,68 @@ def lexical_transcript(segments):
     words = re.findall(r"[a-z]+", text.casefold())
     return any(not re.fullmatch(r"h+m+|m+|u+h+|u+m+|a+h+|o+h+", word)
                for word in words)
+
+
+def apparent_caption_language_mismatch(segments):
+    """Withhold a track marked English when its words are clearly not English.
+
+    This deliberately requires long, strong evidence. Short captions and a few
+    quoted foreign words remain eligible for ordinary source review.
+    """
+    words = Counter(re.findall(
+        r"[a-z]+", " ".join(s.get("text", "") for s in segments).casefold()
+    ))
+    if sum(words.values()) < 80:
+        return False
+    english = sum(words[w] for w in (
+        "the", "and", "to", "of", "in", "is", "it", "for", "with", "that",
+        "this", "you", "we", "they", "was", "are", "on", "as", "from",
+    ))
+    foreign_markers = (
+        ("de", "het", "een", "en", "van", "dat", "niet", "ik", "wij",
+         "voor", "zijn", "maar", "ook", "op", "met", "die", "dit", "aan", "als"),
+        ("le", "la", "les", "des", "que", "qui", "pas", "avec", "pour",
+         "dans", "est", "une", "aux", "nous", "vous", "ils", "elles"),
+        ("el", "la", "los", "las", "que", "por", "para", "con", "del",
+         "una", "es", "son", "pero", "estamos", "nosotros", "ellos"),
+        ("und", "der", "die", "das", "nicht", "ich", "wir", "mit", "auf",
+         "zu", "den", "von", "ein", "eine", "ist", "sich", "sie"),
+    )
+    return any(
+        (score := sum(words[w] for w in markers)) >= 20
+        and score >= 2 * max(english, 1)
+        for markers in foreign_markers
+    )
+
+
+def video_duration_seconds(video):
+    raw = video.get("raw_api_response", {}).get("contentDetails", {}).get("duration")
+    match = re.fullmatch(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+(?:\.\d+)?)S)?", raw or "")
+    if not match:
+        return None
+    hours, minutes, seconds = match.groups()
+    duration = 3600 * int(hours or 0) + 60 * int(minutes or 0) + float(seconds or 0)
+    return duration if duration > 0 else None
+
+
+def caption_span_matches_video(segments, duration):
+    """Reject a visibly clipped or mismatched public caption track."""
+    if not segments or duration is None:
+        return False
+    try:
+        spans = [(float(s["start"]), float(s["start"]) + float(s["duration"]))
+                 for s in segments]
+    except (KeyError, TypeError, ValueError):
+        return False
+    if any(not (math.isfinite(start) and math.isfinite(end))
+           or start < 0 or end < start for start, end in spans):
+        return False
+    tolerance = max(3.0, duration * 0.03)
+    return (
+        min(start for start, _ in spans) <= tolerance
+        and max(end for _, end in spans) >= duration - tolerance
+        and max(end for _, end in spans) <= duration + max(3.0, duration * 0.05)
+    )
 
 
 def credible_whisper_speech(access):
@@ -51,6 +114,7 @@ def usable_english_transcript(access):
         and access.get("_payload_hash") not in QUARANTINED_TRANSCRIPT_HASHES
         and credible_whisper_speech(access)
         and lexical_transcript(access.get("transcript_english", []))
+        and not apparent_caption_language_mismatch(access.get("transcript_english", []))
     )
 
 
@@ -201,6 +265,13 @@ class EnglishCaptionAccess:
                     continue
                 segments = fetched.to_raw_data()
                 if not segments or not any(s.get("text", "").strip() for s in segments):
+                    continue
+                if apparent_caption_language_mismatch(segments):
+                    failures.append("CaptionLanguageMismatch")
+                    continue
+                duration = video_duration_seconds(video)
+                if duration is not None and not caption_span_matches_video(segments, duration):
+                    failures.append("CaptionSpanIncomplete")
                     continue
                 return dict(
                     result,
