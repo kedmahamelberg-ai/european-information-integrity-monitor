@@ -44,6 +44,20 @@ class ResearchHealthTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "1 of 2 saved-English"):
             check(data, AT)
 
+    def test_selected_video_without_verified_transcript_fails(self):
+        data = {
+            "batches": [{"id": "2026-W45"}],
+            "inventory": [
+                {"batch": "2026-W45", "id": "coded", "caption_state": "saved"},
+                {"batch": "2026-W45", "id": "blocked", "caption_state": "blocked"},
+            ],
+            "videos": [
+                {"batch": "2026-W45", "id": "coded", "label": {"topics": []}}
+            ],
+        }
+        with self.assertRaisesRegex(ValueError, "1 of 2 selected videos lack"):
+            check(data, AT)
+
     def test_missing_week_fails(self):
         with self.assertRaisesRegex(ValueError, "missing"):
             check({"batches": [], "inventory": [], "videos": []}, AT)
