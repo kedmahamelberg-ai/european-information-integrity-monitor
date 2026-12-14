@@ -136,6 +136,20 @@ class ContinuationTests(unittest.TestCase):
             reader_factory=Reader, clock=lambda:clock[0], max_seconds=budget)
         return result, readers, written, states
 
+    def test_source_duration_reaches_audio_worker(self):
+        seen = []
+        class Reader:
+            def __init__(self, max_videos, max_seconds):
+                self.stopped = None
+            def check(self, source):
+                seen.append(source)
+                return {"eligible": False, "failure_reason": "AudioTimedOut"}
+        source = {"id": "abcdefghijk", "batch": "2026-W50",
+                  "engagement": {"duration": "PT1H17M27S"}}
+        recovery.recover_queue([source], lambda *_: None, lambda *_: None,
+                               reader_factory=Reader)
+        self.assertEqual(seen[0]["engagement"]["duration"], "PT1H17M27S")
+
     def test_157_sources_continue_across_80_source_boundary_without_duplicates(self):
         final, readers, written, states = self.run_queue(157)
         self.assertEqual([r.attempted for r in readers], [80,77])
