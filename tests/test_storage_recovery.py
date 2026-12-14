@@ -134,17 +134,25 @@ class StorageRecoveryTests(unittest.TestCase):
             self.assertEqual([r['id'] for r in cached], ['old', 'new'])
             self.assertEqual(request.call_count, 2)
 
-    def test_public_export_uses_bounded_pipeline_projection(self):
+    def test_public_export_uses_validated_projection_pages(self):
         store = Store(
             'https://example.supabase.co',
             'private-test-key',
             public_pipeline_only=True,
         )
-        with patch.object(store, 'rpc', return_value=[]) as rpc:
-            store.read('pipeline_runs', '2026-W41')
-        rpc.assert_called_once_with(
-            'eiim_read_pipeline_public', {'p_batch': '2026-W41'}
-        )
+        first = [{'id': f'{i:04d}', 'batch_id': '2026-W41'} for i in range(200)]
+        last = [{'id': '0200', 'batch_id': '2026-W41'}]
+        with patch.object(store, 'rpc', side_effect=[first, last]) as rpc:
+            self.assertEqual(len(store.read('pipeline_runs', '2026-W41')), 201)
+            self.assertEqual(len(store.read('pipeline_runs', '2026-W41')), 201)
+        self.assertEqual(rpc.call_count, 2)
+        self.assertEqual(rpc.call_args_list[0].args, (
+            'eiim_read_pipeline_public_page',
+            {'p_batch': '2026-W41', 'p_after': '', 'p_limit': 200},
+        ))
+        self.assertEqual(rpc.call_args_list[1].args[1]['p_after'], '0199')
+        with self.assertRaises(ValueError):
+            store.read('pipeline_runs')
 
     def test_stage_write_invalidates_cached_batch_status(self):
         batch = [{
