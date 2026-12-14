@@ -5,6 +5,7 @@ select jsonb_build_object(
     'id', s.video_id,
     'batch', s.batch_id,
     'original_language', coalesce(c.payload->>'original_audio_language', 'und'),
+    'engagement', jsonb_build_object('duration', c.payload#>>'{raw_api_response,contentDetails,duration}'),
     'caption_state', case when exists (
       select 1 from eiim.pipeline_runs r
       where r.batch_id=s.batch_id and r.video_id=s.video_id and r.purged_at is null
