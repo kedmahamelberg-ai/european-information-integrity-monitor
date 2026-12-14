@@ -1,4 +1,4 @@
-"""One bounded scheduled comment refresh from the independent hourly clock.
+"""Drain saved complete-transcript sources in bounded scheduled refreshes.
 
 The independent hourly government audit wakes this gate. A failed refresh is
 held for review; the gate never retries it or reuses already classified IDs.
@@ -21,6 +21,9 @@ RESEARCH = {
     ".github/workflows/weekly.yml",
     ".github/workflows/classification-review.yml",
     ".github/workflows/site.yml",
+    ".github/workflows/government-news.yml",
+    ".github/workflows/government-backlog.yml",
+    ".github/workflows/government-source-audit.yml",
 }
 ACTIVE = {"queued", "pending", "in_progress", "waiting", "requested"}
 
@@ -31,12 +34,14 @@ def due_time(now: datetime) -> datetime | None:
         slot = time(19, 17) if local.time() >= time(19, 17) else time(15, 17)
         if local.time() < slot:
             return None
-    elif local.weekday() == 0 and local.time() >= time(19, 17):
-        slot = time(19, 17)
+    elif local.weekday() in {0, 1} and local.time() >= time(5, 17):
+        # Each completed hourly audit can drain one more bounded set of saved
+        # complete transcripts, including Monday's local recovery checkpoint.
+        hour = local.hour if local.minute >= 17 else local.hour - 1
+        slot = time(hour, 17)
     else:
         return None
     return datetime.combine(local.date(), slot, AMSTERDAM).astimezone(timezone.utc)
-
 
 def recent_run(runs: list[dict], path: str, since: datetime) -> bool:
     return any(
