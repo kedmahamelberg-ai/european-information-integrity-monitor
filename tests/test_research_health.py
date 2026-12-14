@@ -24,7 +24,7 @@ class ResearchHealthTests(unittest.TestCase):
     def test_new_week_with_coded_source_passes(self):
         data = {
             "batches": [{"id": "2026-W45"}],
-            "inventory": [{"batch": "2026-W45", "id": "new"}],
+            "inventory": [{"batch": "2026-W45", "id": "new", "caption_state": "saved"}],
             "videos": [{"batch": "2026-W45", "id": "new", "label": {"topics": []}}],
         }
         self.assertIn("1 classified of 1", check(data, AT))
