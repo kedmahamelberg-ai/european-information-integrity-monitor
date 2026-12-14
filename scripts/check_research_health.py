@@ -20,7 +20,11 @@ def check(data, at):
     batch = expected_batch(at)
     if not any(row.get("id") == batch for row in data.get("batches", [])):
         raise ValueError(f"{batch}: completed weekly sample is missing from the public site")
-    sampled = sum(row.get("batch") == batch for row in data.get("inventory", []))
+    sampled_ids = {
+        row.get("id") for row in data.get("inventory", [])
+        if row.get("batch") == batch and row.get("id")
+    }
+    sampled = len(sampled_ids)
     if sampled == 0:
         raise ValueError(f"{batch}: no sampled videos reached the public site")
     classified = sum(
@@ -45,6 +49,12 @@ def check(data, at):
         raise ValueError(
             f"{batch}: {len(missing)} of {len(saved_ids)} saved-English sources "
             "still lack a published classification"
+        )
+    without_transcripts = sampled_ids - saved_ids
+    if without_transcripts:
+        raise ValueError(
+            f"{batch}: {len(without_transcripts)} of {sampled} selected videos lack "
+            "a verified complete English transcript; weekly analysis remains incomplete"
         )
     return f"{batch}: {classified} classified of {sampled} sampled sources"
 
