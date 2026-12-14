@@ -97,7 +97,7 @@ jobs:
       - name: Request full publication after saved classifications
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python scripts/dispatch_research_publication.py --video-ids="$REVIEW_VIDEO_IDS"
+        run: python scripts/dispatch_research_publication.py
       - name: Publish hybrid summary even after a partial run
         if: always()
         run: |

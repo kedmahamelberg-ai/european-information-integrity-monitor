@@ -7,7 +7,6 @@ refresh camera data. The refresh job fails if this request fails.
 
 from __future__ import annotations
 
-import argparse
 import json
 import os
 from urllib.request import Request, urlopen
@@ -38,11 +37,8 @@ def dispatch(repository: str, token: str, video_ids: str, opener=urlopen) -> boo
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--video-ids", default="")
-    args = parser.parse_args()
     if dispatch(os.environ.get("GITHUB_REPOSITORY", ""),
-                os.environ.get("GH_TOKEN", ""), args.video_ids):
+                os.environ.get("GH_TOKEN", ""), os.environ.get("REVIEW_VIDEO_IDS", "")):
         print("Requested one full site build for saved research classifications")
     else:
         print("No transcript-eligible IDs changed; site dispatch skipped")
