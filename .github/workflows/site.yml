@@ -17,7 +17,6 @@ on:
     workflows:
       [
         "Sunday research collection",
-        "Refresh comments under corrected minimum",
         "Classify saved Monitor evidence",
       ]
     types: [completed]

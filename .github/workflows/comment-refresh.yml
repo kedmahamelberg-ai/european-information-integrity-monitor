@@ -1,8 +1,5 @@
 name: Refresh comments under corrected minimum
 on:
-  push:
-    branches: [main]
-    paths: [".github/research-refresh.trigger"]
   # The independent hourly source-audit clock dispatches due saved-text refreshes.
   # See scripts/comment_refresh_backstop.py; keep manual exact-ID recovery available.
   workflow_dispatch:
@@ -17,6 +14,7 @@ on:
         type: string
 permissions:
   contents: read
+  actions: write
 concurrency:
   group: eiim-research
   cancel-in-progress: false
@@ -96,6 +94,10 @@ jobs:
           fi
           echo '::warning::Retrying only unfinished saved-text classifications once.'
           run_hybrid
+      - name: Request full publication after saved classifications
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/dispatch_research_publication.py --video-ids="$REVIEW_VIDEO_IDS"
       - name: Publish hybrid summary even after a partial run
         if: always()
         run: |
