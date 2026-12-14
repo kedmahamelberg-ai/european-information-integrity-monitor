@@ -9,7 +9,27 @@ class CommentRefreshBackstopTest(unittest.TestCase):
         self.assertEqual(due_time(datetime(2026, 12, 13, 19, 17, tzinfo=timezone.utc)), datetime(2026, 12, 13, 18, 17, tzinfo=timezone.utc))
         self.assertIsNone(due_time(datetime(2026, 12, 13, 14, 16, tzinfo=timezone.utc)))
         self.assertEqual(due_time(datetime(2026, 7, 12, 18, 17, tzinfo=timezone.utc)), datetime(2026, 7, 12, 17, 17, tzinfo=timezone.utc))
-        self.assertIsNone(due_time(datetime(2026, 12, 15, 20, 0, tzinfo=timezone.utc)))
+        self.assertEqual(due_time(datetime(2026, 12, 15, 20, 0, tzinfo=timezone.utc)), datetime(2026, 12, 15, 19, 17, tzinfo=timezone.utc))
+
+    def test_monday_hourly_slots_drain_more_than_one_bounded_chunk(self):
+        first = datetime(2026, 12, 14, 4, 17, tzinfo=timezone.utc)
+        second = datetime(2026, 12, 14, 5, 17, tzinfo=timezone.utc)
+        self.assertIsNone(due_time(datetime(2026, 12, 14, 4, 16, tzinfo=timezone.utc)))
+        self.assertEqual(due_time(datetime(2026, 12, 14, 4, 36, tzinfo=timezone.utc)), first)
+        self.assertEqual(due_time(datetime(2026, 12, 14, 5, 5, tzinfo=timezone.utc)), first)
+        self.assertEqual(due_time(datetime(2026, 12, 14, 5, 36, tzinfo=timezone.utc)), second)
+        self.assertEqual(due_time(datetime(2026, 7, 13, 3, 36, tzinfo=timezone.utc)),
+                         datetime(2026, 7, 13, 3, 17, tzinfo=timezone.utc))
+        prior = {'path': REFRESH, 'created_at': '2026-12-14T04:40:00Z',
+                 'status': 'completed', 'conclusion': 'success'}
+        self.assertTrue(recent_run([prior], REFRESH, first))
+        self.assertFalse(recent_run([prior], REFRESH, second))
+
+    def test_government_jobs_hold_refresh(self):
+        for path in ('.github/workflows/government-news.yml',
+                     '.github/workflows/government-backlog.yml',
+                     '.github/workflows/government-source-audit.yml'):
+            self.assertTrue(research_busy([{'path': path, 'status': 'in_progress'}]))
 
     def test_due_run_and_busy_pipeline_block_dispatch(self):
         due = datetime(2026, 12, 13, 18, 17, tzinfo=timezone.utc)
