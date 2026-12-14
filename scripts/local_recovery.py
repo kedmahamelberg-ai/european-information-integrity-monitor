@@ -84,7 +84,8 @@ def recover_queue(queue, save, progress, *, reader_factory=AudioTranscripts,
         progress(status('running'))
         source = queue[completed]
         result = reader.check({'video_id': source['id'],
-                               'original_audio_language': source.get('original_language', 'und')})
+                               'original_audio_language': source.get('original_language', 'und'),
+                               'engagement': source.get('engagement', {})})
         if result is None:
             if reader.stopped == 'audio_run_limit' and reader.attempted:
                 reader = None

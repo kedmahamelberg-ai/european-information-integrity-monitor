@@ -61,7 +61,8 @@ def apparent_caption_language_mismatch(segments):
 
 
 def video_duration_seconds(video):
-    raw = video.get("raw_api_response", {}).get("contentDetails", {}).get("duration")
+    raw = (video.get("raw_api_response", {}).get("contentDetails", {}).get("duration")
+           or video.get("engagement", {}).get("duration"))
     match = re.fullmatch(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+(?:\.\d+)?)S)?", raw or "")
     if not match:
         return None

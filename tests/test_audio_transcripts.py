@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 from eiim.audio_transcripts import AudioTranscripts, assess_segments, english_result, speech_coverage, transcribe_audio_file
 from eiim.hybrid import retrieve_retained_captions
-from eiim.language_access import caption_state, EnglishCaptionAccess, access_records, usable_english_transcript
+from eiim.language_access import caption_state, EnglishCaptionAccess, access_records, usable_english_transcript, video_duration_seconds
 from eiim.reclassification import evidence_input
 from eiim.storage import MemoryStore, record
 
@@ -224,6 +224,22 @@ class AudioTests(unittest.TestCase):
         self.assertEqual(audio.stopped, "audio_access_unavailable")
         self.assertIsNone(audio.check(VIDEO))
         self.assertTrue(all(not p.exists() for p in folders))
+
+    def test_duration_aware_worker_timeout_preserves_failure_evidence(self):
+        for duration, expected in [("PT16M14S", 1948), ("PT1H17M27S", 3600)]:
+            with self.subTest(duration=duration):
+                video = dict(VIDEO, engagement={"duration": duration})
+                self.assertIsNotNone(video_duration_seconds(video))
+                def timed_out(command, **kwargs):
+                    self.assertEqual(kwargs["timeout"], expected)
+                    Path(command[-1], "phase.json").write_text(
+                        json.dumps({"phase": "transcription"}))
+                    raise subprocess.TimeoutExpired("worker", expected)
+                result = AudioTranscripts(runner=timed_out).check(video)
+                self.assertEqual(result["failure_reason"], "AudioTimedOut")
+                self.assertEqual(result["audio_timeout_phase"], "transcription")
+                self.assertEqual(result["audio_worker_timeout_seconds"], expected)
+                self.assertFalse(result["eligible"])
 
     def test_unavailable_video_does_not_block_following_sources(self):
         def unavailable(command, **kwargs):
