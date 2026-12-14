@@ -41,6 +41,7 @@ class Store:
         attempts = 3 if name in {
             "eiim_read",
             "eiim_read_pipeline_public",
+            "eiim_read_pipeline_public_page",
             "eiim_read_pipeline_page",
             "eiim_read_candidate_page",
             "eiim_recorded_youtube_queries",
@@ -81,16 +82,18 @@ class Store:
     def read(self, table, batch=None):
         key = (table, batch)
         if key not in self._read_cache:
-            if table == "pipeline_runs" and self.public_pipeline_only:
-                self._read_cache[key] = self.rpc(
-                    "eiim_read_pipeline_public", {"p_batch": batch}
-                )
-            elif table in {"pipeline_runs", "candidate_videos"} and batch is not None:
+            if table == "pipeline_runs" and self.public_pipeline_only and batch is None:
+                raise ValueError("Public pipeline reads require a retained batch")
+            if table in {"pipeline_runs", "candidate_videos"} and batch is not None:
                 # Large retained evidence tables exceed the PostgREST statement
                 # timeout when aggregated into one JSON response. Cache only a
                 # complete, validated keyset walk.
-                page_rpc = ("eiim_read_pipeline_page" if table == "pipeline_runs"
-                            else "eiim_read_candidate_page")
+                page_rpc = (
+                    "eiim_read_pipeline_public_page"
+                    if table == "pipeline_runs" and self.public_pipeline_only
+                    else "eiim_read_pipeline_page" if table == "pipeline_runs"
+                    else "eiim_read_candidate_page"
+                )
                 rows, after = [], ""
                 while True:
                     page = self.rpc(page_rpc, {
