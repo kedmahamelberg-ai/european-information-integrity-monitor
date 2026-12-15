@@ -2022,12 +2022,22 @@ def discover_monaco(country,start,end):
     """Use the principality's own dated news search, following every result page."""
     first,last=start.astimezone(MONACO).date(),end.astimezone(MONACO).date()
     query=urllib.parse.urlencode({"query":"","date_from":first.isoformat(),"date_end":last.isoformat(),
-                                  "content_type[]":"news_post","view":"news_post","sort_by":"date_desc","subtree":""})
+                                  "content_type[]":"news_post","view":"news_post","sort_by":"date_desc","subtree":"","limit":"60"})
     url="https://www.gouv.mc/search/results-data?"+query
     entries=[]; seen=set()
     for page_number in range(1,101):
         _,body=fetch(url,timeout=20)
         page=body.decode("utf-8","replace")
+        # Date ordering is unstable within a day. Avoid offset pagination: split
+        # any multi-page window into disjoint calendar dates before consuming it.
+        if re.search(r'<a href="[^"]+" rel="next"', page):
+            if first == last:
+                raise RuntimeError("Monaco archive exceeds 60 results in one day; coverage unverified")
+            middle = first + dt.timedelta(days=(last-first).days // 2)
+            boundary = dt.datetime.combine(middle + dt.timedelta(days=1), dt.time.min, MONACO)
+            left, _ = discover_monaco(country, start, boundary - dt.timedelta(microseconds=1))
+            right, _ = discover_monaco(country, boundary, end)
+            return left + right, country["url"]
         cards=re.findall(r'<a href="(/actualites/[^"?#]+)"[^>]*>(.*?)</a>',page,re.S)
         if not cards and "Aucun résultat ne correspond" not in page:
             raise RuntimeError("Monaco government news search has no readable result cards")
