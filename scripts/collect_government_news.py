@@ -3838,7 +3838,8 @@ def held_ai_signal(item):
             or item.get('classification_error') != 'unsupported_generated_copy_artifact'
             or item.get('human_reviewed') or item.get('source_reviewed')
             or item.get('source_revision_pending') or item.get('withhold_reason')
-            or item.get('model_evaluation_hold') or item.get('ai_announcement_attempt')
+            or item.get('model_evaluation_hold')
+            or (item.get('ai_announcement_attempt') or {}).get('status') not in (None, 'source_unverified')
             or ai_model_review_held(item)):
         return False
     return ai_reference(item.get('text')) or ai_reference(item.get('english_translation'))
@@ -3865,7 +3866,7 @@ def ai_model_review_held(item):
             or (item.get('model_evaluation_hold') or {}).get('reason')=='provider_policy_denial'):
         return True
     attempt=item.get("ai_announcement_attempt") or {}
-    if attempt.get("status") in {"started", "failed"}:
+    if attempt.get("status") in {"started", "failed", "source_changed"}:
         return True
     if attempt.get("status")=="source_unverified":
         # This marker proves the previous failure preceded the model boundary.
@@ -3921,14 +3922,17 @@ def review_saved_ai_announcement(item, cached_source=None, *, on_checkpoint=None
         return {"status":"excluded", "reason":"no_ai_in_saved_monitor_record"}, False
     try:
         source=article_text(item)
-        if held_ai_signal(item) and item.get("text") and source != item["text"]:
-            raise ValueError("retained_source_changed")
         if not source:
             raise ValueError("empty_official_source")
     except Exception:
         item["ai_announcement_attempt"]={"status":"source_unverified"}
         checkpoint()
         raise
+    if held_ai_signal(item) and item.get("text") and source != item["text"]:
+        item["ai_announcement_attempt"]={"status":"source_changed",
+            "source_sha256":hashlib.sha256(source.encode()).hexdigest()}
+        checkpoint()
+        raise ValueError("retained_source_changed")
     return review(source), True
 
 
