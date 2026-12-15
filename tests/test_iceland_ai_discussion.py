@@ -32,3 +32,17 @@ class IcelandDiscussion(unittest.TestCase):
             self.assertEqual(apply_confirmed_corrections([item],[review]),([item['id']],[]))
             self.assertEqual(item['ai_announcement']['status'],'excluded')
             self.assertEqual(item['topics'],['cyber','civil_protection'])
+
+    def test_generic_industrial_wave_is_not_an_ai_measure(self):
+        review=json.loads((ROOT/'data/government_corrections.d/2026-12-15-china-industry-list.json').read_text())[0]
+        before=dict(review['ai_announcement_before'])
+        del before['status']
+        with self.assertRaisesRegex(ModelOutputError,'evidence_only_broad_list'):
+            validate_ai_announcement_output(review['reviewed_source_text'],dict(substantive=True,**before))
+
+    def test_document_dependencies_use_the_same_distribution_sources(self):
+        action=(ROOT/'.github/actions/setup-word-reader/action.yml').read_text()
+        self.assertIn('ubuntu.sources',action)
+        self.assertIn('Dir::Etc::sourceparts=-',action)
+        for op in ('update','install'):
+            self.assertIn('sudo apt-get "${apt_opts[@]}" '+op,action)

@@ -4201,6 +4201,8 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
             "substantive artificial-intelligence development, use, policy, investment, research, "
             "cooperation or risk. This is an AI-news label, independent of the security taxonomy. "
             "A concrete government AI action or position qualifies even without a security claim. "
+            "A generic call to grasp technological advances such as AI plus a list of growth "
+            "industries is insufficient without an AI-specific action or position. "
             "A meeting recap that only says AI developments were discussed is incidental. "
             "Do not attach adjacent cybersecurity measures to AI without an explicit connection. "
             "If the source gives a concrete AI action, position or risk, quote that detail. "

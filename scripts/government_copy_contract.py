@@ -90,6 +90,11 @@ def ai_quote_only_middle_of_list(quote):
     with a concrete AI project should supply that project's own evidence.
     """
     value = str(quote or '')
+    # A technological wave with AI as an example gives no specific AI measure.
+    if re.search(r'\btechnological revolution,? such as (?:AI|artificial intelligence),? '
+                 r'deepen informatization and digitization\b', value, re.I) and len(
+            re.findall(r'\b(?:AI|artificial intelligence)\b', value, re.I)) == 1:
+        return True
     # A generic fund's first listed sector is still a sector-list mention.
     # An amount for the overall fund does not identify a funded AI project.
     if re.search(r'\b(?:areas|sectors|industries|fields)\s+(?:like|including)\s+'
