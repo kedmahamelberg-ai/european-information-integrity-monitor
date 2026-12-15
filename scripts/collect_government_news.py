@@ -3795,6 +3795,9 @@ def validate_ai_announcement_output(source, result):
         raise ModelOutputError("ai_announcement_quote_lacks_ai")
     if ai_quote_only_middle_of_list(quote) and not ai_quote_names_funded_project(quote):
         raise ModelOutputError('ai_announcement_evidence_only_broad_list')
+    from government_copy_contract import ai_context_only
+    if ai_context_only(quote):
+        raise ModelOutputError("ai_announcement_only_context")
     if ai_quote_only_discussion(quote):
         raise ModelOutputError('ai_announcement_evidence_only_discussion')
     if ai_quote_only_generic_future_trend(quote):
@@ -3835,7 +3838,8 @@ def held_ai_signal(item):
             or item.get('classification_error') != 'unsupported_generated_copy_artifact'
             or item.get('human_reviewed') or item.get('source_reviewed')
             or item.get('source_revision_pending') or item.get('withhold_reason')
-            or item.get('model_evaluation_hold') or item.get('ai_announcement_attempt')
+            or item.get('model_evaluation_hold')
+            or (item.get('ai_announcement_attempt') or {}).get('status') not in (None, 'source_unverified')
             or ai_model_review_held(item)):
         return False
     return ai_reference(item.get('text')) or ai_reference(item.get('english_translation'))
@@ -3862,7 +3866,7 @@ def ai_model_review_held(item):
             or (item.get('model_evaluation_hold') or {}).get('reason')=='provider_policy_denial'):
         return True
     attempt=item.get("ai_announcement_attempt") or {}
-    if attempt.get("status") in {"started", "failed"}:
+    if attempt.get("status") in {"started", "failed", "source_changed"}:
         return True
     if attempt.get("status")=="source_unverified":
         # This marker proves the previous failure preceded the model boundary.
@@ -3918,14 +3922,17 @@ def review_saved_ai_announcement(item, cached_source=None, *, on_checkpoint=None
         return {"status":"excluded", "reason":"no_ai_in_saved_monitor_record"}, False
     try:
         source=article_text(item)
-        if held_ai_signal(item) and item.get("text") and source != item["text"]:
-            raise ValueError("retained_source_changed")
         if not source:
             raise ValueError("empty_official_source")
     except Exception:
         item["ai_announcement_attempt"]={"status":"source_unverified"}
         checkpoint()
         raise
+    if held_ai_signal(item) and item.get("text") and source != item["text"]:
+        item["ai_announcement_attempt"]={"status":"source_changed",
+            "source_sha256":hashlib.sha256(source.encode()).hexdigest()}
+        checkpoint()
+        raise ValueError("retained_source_changed")
     return review(source), True
 
 
@@ -4220,6 +4227,9 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
             "A generic call to grasp technological advances such as AI plus a list of growth "
             "industries is insufficient without an AI-specific action or position. "
             "A meeting recap that only says AI developments were discussed is incidental. "
+            "An AI ministry assigned a digital project does not establish AI use. A rhetorical "
+            "comparison with human intelligence or background claim that AI changes learning "
+            "cannot establish an AI measure. Require a specific AI function, policy, risk or commitment. "
             "Do not attach adjacent cybersecurity measures to AI without an explicit connection. "
             "If the source gives a concrete AI action, position or risk, quote that detail. "
             "A passing reference, event attendance, future speaking advisory, institution name, "

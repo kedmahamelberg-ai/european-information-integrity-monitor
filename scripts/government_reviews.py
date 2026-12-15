@@ -1122,6 +1122,7 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             continue
         if (correction.get('ai_broad_list_exclusion') is True
                 or correction.get('ai_credential_only_exclusion') is True
+                or correction.get('ai_context_exclusion') is True
                 or correction.get('ai_discussion_only_exclusion') is True):
             # An independently read original can reject an already published
             # list-only AI verdict without changing the security classification.
@@ -1130,7 +1131,7 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             allowed = {'id','review_origin','reviewed_at','source_url',
                        'reviewed_source_sha256','reviewed_source_text',
                        'source_evidence_fingerprint','source_identity_fingerprint',
-                       'review_note','ai_broad_list_exclusion',
+                       'review_note','ai_broad_list_exclusion','ai_context_exclusion',
                        'ai_credential_only_exclusion','ai_discussion_only_exclusion','native_discussion_quote',
                        'reviewed_classification_status',
                        'ai_announcement_before','ai_announcement_after'}
@@ -1139,6 +1140,7 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             after = correction.get('ai_announcement_after')
             reviewed_status = correction.get('reviewed_classification_status','needs_review')
             credential_only = correction.get('ai_credential_only_exclusion') is True
+            context_only = correction.get('ai_context_exclusion') is True
             discussion = correction.get('ai_discussion_only_exclusion') is True
             # A held security review may lack length metadata. A native heading
             # can only be excluded against the exact saved body or public projection.
@@ -1150,7 +1152,7 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                 and (public or bool(item.get('text') and item['text'] == source))
                 and retained_ai_attempt.get('source_sha256') in (None, reviewed_hash))
             valid = (sum((correction.get('ai_broad_list_exclusion') is True,
-                          credential_only, discussion)) == 1
+                          credential_only, discussion, context_only)) == 1
                      and ('native_discussion_quote' not in correction or discussion)
                      and not set(correction)-allowed
                      and correction.get('review_origin')=='source_reviewed_agent'
@@ -1175,10 +1177,23 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                           hashlib.sha256(item['text'].encode()).hexdigest()==reviewed_hash)
                      and isinstance(before,dict) and before.get('status')=='included'
                      and after=={'status':'excluded','reason':(
+                         'incidental_ai_reference' if context_only else
                          'discussion_only' if discussion else 'personnel_expertise_only' if credential_only
                          else 'passing_sector_or_agenda_list')}
                      and item.get('ai_announcement') in (before,after))
-            if valid and discussion:
+            if valid and context_only:
+                from government_copy_contract import ai_context_only
+                quote = before.get('evidence_quote')
+                valid = (reviewed_status == 'needs_review'
+                         and item.get('classification_error') == 'unsupported_generated_copy_artifact'
+                         and not item.get('source_reviewed') and not item.get('model_evaluation_hold')
+                         and not item.get('withhold_reason') and not diagnostics_before_projection.get('policy_denial')
+                         and retained_body in (None,source)
+                         and ((public and not retained_ai_attempt) or (
+                            retained_ai_attempt.get('status') == 'completed'
+                            and retained_ai_attempt.get('source_sha256') == reviewed_hash))
+                         and isinstance(quote,str) and quote in source and ai_context_only(quote))
+            elif valid and discussion:
                 from government_copy_contract import ai_quote_only_discussion
                 native = correction.get('native_discussion_quote')
                 valid = (isinstance(native,str) and 25 <= len(native) <= 500
