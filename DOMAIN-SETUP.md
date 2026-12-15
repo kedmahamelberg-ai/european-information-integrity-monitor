@@ -1,4 +1,4 @@
-# European Monitor address
+# European AI Security Monitor address
 
 Requested address: **https://european-monitor.hamelberg-ai.com/**
 

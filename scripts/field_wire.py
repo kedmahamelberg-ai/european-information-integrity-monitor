@@ -110,7 +110,7 @@ def dispatch_row(row):
 BASE = "https://monitor.hamelberg-ai.com/field-wire/"
 TEMPLATE = Template(Path(__file__).with_name("field_wire.html").read_text())
 BRAND_HTML = ('<a class="brand" href="/"><span class="brand-mark">⌖</span>'
-              '<b>ESM</b><span>EUROPEAN SECURITY<br>MONITOR</span></a>')
+              '<b>EAISM</b><span>EUROPEAN AI SECURITY<br>MONITOR</span></a>')
 
 
 def render_page(path, rows, stamp, dated, chart, dates, earlier=()):
@@ -159,6 +159,7 @@ def render_page(path, rows, stamp, dated, chart, dates, earlier=()):
 
 def edition_search_headline(html, stamp):
     """Apply a source-led headline to the public copy of a dated edition."""
+    html = html.replace("European Security Monitor", "European AI Security Monitor")
     desk = html.partition('<h2>Dispatch log</h2>')[2].split('</section>', 1)[0]
     lead = re.search(r'<h3>([^<]+)</h3>', desk)
     if not lead:
@@ -168,7 +169,7 @@ def edition_search_headline(html, stamp):
     if not lead_title:
         return html
     title = f'{lead_title} | Field Wire · {stamp}'
-    old = f'Field Wire · {stamp} | European Security Monitor'
+    old = f'Field Wire · {stamp} | European AI Security Monitor'
     html = html.replace(f'<title>{old}</title>', f'<title>{title}</title>', 1)
     html = html.replace(f'<meta property="og:title" content="{old}">',
                         f'<meta property="og:title" content="{title}">', 1)
@@ -179,7 +180,8 @@ def edition_search_headline(html, stamp):
 
 def search_metadata(html, stamp=None):
     """Describe the visible collection and restore branding on saved editions."""
-    html = html.replace('<a class="brand" href="/">⌖ ESM</a>', BRAND_HTML, 1)
+    html = html.replace("European Security Monitor", "European AI Security Monitor")
+    html = re.sub(r'<a class="brand" href="/">.*?</a>', BRAND_HTML, html, count=1, flags=re.S)
     if not re.search(r'<link\b[^>]*rel="(?:shortcut )?icon"', html, re.I):
         html = html.replace("</head>", '<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png"></head>', 1)
     def meta(pattern):
@@ -190,7 +192,7 @@ def search_metadata(html, stamp=None):
     description = meta(r'<meta name="description" content="([^"]*)"')
     image = meta(r'<meta property="og:image" content="([^"]+)"')
     if canonical == BASE:
-        headline = "Field Wire: European security dispatches | European Security Monitor"
+        headline = "Field Wire: European security dispatches | European AI Security Monitor"
         html = html.replace("<title>" + title + "</title>", "<title>" + headline + "</title>", 1)
         html = html.replace('property="og:title" content="' + text(title) + '"',
                             'property="og:title" content="' + text(headline) + '"', 1)
@@ -200,10 +202,10 @@ def search_metadata(html, stamp=None):
         "@id": canonical + "#page", "url": canonical, "name": title,
         "description": description,
         "author": {"@type": "Person", "name": "Kedma Hamelberg", "url": "https://kedmahamelberg.com/"},
-        "publisher": {"@type": "Organization", "name": "European Security Monitor",
+        "publisher": {"@type": "Organization", "name": "European AI Security Monitor",
                       "url": "https://monitor.hamelberg-ai.com/"},
         "isPartOf": {"@type": "WebSite", "@id": "https://monitor.hamelberg-ai.com/#website",
-                     "name": "European Security Monitor", "url": "https://monitor.hamelberg-ai.com/"},
+                     "name": "European AI Security Monitor", "url": "https://monitor.hamelberg-ai.com/"},
     }
     if image:
         schema["image"] = image
