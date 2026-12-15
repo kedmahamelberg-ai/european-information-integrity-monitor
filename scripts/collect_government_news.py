@@ -3829,13 +3829,25 @@ def ai_announcement_unattempted(item):
              and decision.get("reason")=="classification_incomplete")))
 
 
+def held_ai_signal(item):
+    """Only flag previously unscreened copy failures for independent AI review."""
+    if (item.get('classification_status') != 'needs_review'
+            or item.get('classification_error') != 'unsupported_generated_copy_artifact'
+            or item.get('human_reviewed') or item.get('source_reviewed')
+            or item.get('source_revision_pending') or item.get('withhold_reason')
+            or item.get('model_evaluation_hold') or item.get('ai_announcement_attempt')
+            or ai_model_review_held(item)):
+        return False
+    return ai_reference(item.get('text')) or ai_reference(item.get('english_translation'))
+
+
 def reopen_unscreened_ai_evidence(item):
     """Migrate the old field-only screen once; retain completed source decisions."""
     decision=item.get("ai_announcement") or {}
     if (item.get("ai_announcement_review_version")==1
             and decision.get("status")=="excluded"
             and decision.get("reason")=="no_ai_in_saved_monitor_record"
-            and ai_reference(item.get("evidence_quote"))
+            and (ai_reference(item.get("evidence_quote")) or held_ai_signal(item))
             and not ai_reference(" ".join(str(item.get(key) or "") for key in
                 ("title", "english_summary", "ticker_message", "short_rationale")))):
         item.pop("ai_announcement",None)
@@ -3902,10 +3914,12 @@ def review_saved_ai_announcement(item, cached_source=None, *, on_checkpoint=None
     saved_copy=" ".join(str(item.get(key) or "") for key in
                         ("title", "english_summary", "ticker_message", "short_rationale",
                          "evidence_quote", "ai_topic_evidence_quote"))
-    if not ai_reference(saved_copy):
+    if not ai_reference(saved_copy) and not held_ai_signal(item):
         return {"status":"excluded", "reason":"no_ai_in_saved_monitor_record"}, False
     try:
         source=article_text(item)
+        if held_ai_signal(item) and item.get("text") and source != item["text"]:
+            raise ValueError("retained_source_changed")
         if not source:
             raise ValueError("empty_official_source")
     except Exception:
