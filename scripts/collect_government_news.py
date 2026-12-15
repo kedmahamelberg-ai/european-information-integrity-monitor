@@ -2724,7 +2724,7 @@ def discover_norway(country,start,end):
 
 WHITE_HOUSE_ARTICLE = re.compile(r"https://www\.whitehouse\.gov/(?:briefings-statements|releases|fact-sheets|presidential-actions|remarks|research)/20\d{2}/(?:0?[1-9]|1[0-2])/[a-z0-9-]+/\Z")
 WHITE_HOUSE_ARCHIVE = re.compile(r"https://www\.whitehouse\.gov/(?:news|briefings-statements)/(?:page/[1-9]\d*/)?\Z")
-US_BENCHMARK_START = dt.datetime(2026,10,4,tzinfo=SOURCE_TIMEZONES["US"]).astimezone(dt.timezone.utc)
+
 CANADA_ARTICLE = re.compile(r"https://www\.canada\.ca/(?:en|fr)/[^?#]+/(?:news|nouvelles)/20\d{2}/\d{2}/[^/?#]+\.html\Z")
 CHINA_ARTICLE = re.compile(r"https://english\.www\.gov\.cn/(?:news|policies/latestreleases|archive/statistics)/20\d{4}/\d{2}/content_WS[0-9a-f]+\.html\Z")
 CHINA_BOTSWANA_STATEMENT_URL = "https://english.www.gov.cn/news/202610/13/content_WS6ace33cac6d00ca5f9a0da83.html"
@@ -3029,7 +3029,8 @@ def discover_china(country,start,end):
 
 def discover_united_states(country,start,end):
     """Traverse every dated announcement type in the official White House News archive."""
-    start=max(start,US_BENCHMARK_START)
+    from government_coverage import history_start
+    start=max(start,history_start("US", SOURCE_TIMEZONES))
     first_day=start.astimezone(SOURCE_TIMEZONES["US"]).date()
     last_day=end.astimezone(SOURCE_TIMEZONES["US"]).date()
     url=country["url"]; entries=[]; seen=set()
@@ -3145,6 +3146,43 @@ def extract_china_docx_attachment(document, title):
 CN_EMBASSY_AI = "https://us.china-embassy.gov.cn/eng/dshd/202610/t20261002_12035233.htm"
 CN_EMBASSY_ZH = "https://us.china-embassy.gov.cn/dshd/202610/t20261002_12035204.htm"
 CN_EMBASSY_SHA = "a3c086e94ebfea1df4de818d80f07e9f34b8b0852d844f902539b4bdab145723"
+
+
+def apply_opening_archive_reviews(records):
+    """Merge dated source reviews without moving cursors or retrying failed models."""
+    from government_reviews import source_evidence_fingerprint
+    path = ROOT / "data/october_opening_reviews.json"
+    codes = {row.get("country_code") for row in records.values()}
+    urls = {row.get("url") for row in records.values()}
+    for review in json.loads(path.read_text()):
+        ident = review["id"]
+        row = records.get(ident)
+        if row is None and "new_record" in review and "US" in codes and review["url"] not in urls:
+            row = review["new_record"]
+            if row["country_code"] != "US" or not WHITE_HOUSE_ARTICLE.fullmatch(row["url"]) or source_record_id(row["url"]) != ident:
+                raise ValueError("Invalid reviewed White House identity")
+        if not row or row.get("human_reviewed") or row.get("source_revision_pending"):
+            continue
+        if (row.get("classification_status") != "provisional" or row.get("url") != review["url"]
+                or source_evidence_fingerprint(row) != review["source_fingerprint"]
+                or (row.get("source_text_sha256") and row["source_text_sha256"] != review["source_sha256"])
+                or (row.get("classification_diagnostics") or {}).get("policy_denial")
+                or row.get("model_evaluation_hold") or row.get("withhold_reason")
+                or (row.get("ai_announcement_attempt") or {}).get("status") == "started"
+                or row.get("ai_announcement") != review["before"]):
+            continue
+        if "topics_before" in review:
+            if row.get("topics") != review["topics_before"] or row.get("related") is not True:
+                continue
+            row["topics"] = [*row["topics"], "artificial_intelligence"]
+            row["secondary_narratives"] = row["topics"][1:]
+            row["short_rationale"] = review["rationale"]
+            row["ticker_message"] = review["ticker"]
+        # Keep the original failed model attempt alongside the independent verdict.
+        row.update(ai_announcement=review["decision"], ai_announcement_review_version=1,
+                   ai_announcement_source_reviewed_sha256=review["source_sha256"])
+        records[ident] = row
+        urls.add(row["url"])
 
 
 def include_china_embassy_release(items):
@@ -4155,6 +4193,8 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
     if ai_announcement:
         task = (
             "Keep evidence quotations within their source proposition; never append the next numbered list item's marker or prose. "
+            "Choose a continuous verbatim passage in the supplied language that contains the AI term and its action. "
+            "Never translate the evidence quote or replace Super Intelligence with AI inside a quotation. "
             "Independently label whether this complete official government communication reports a "
             "substantive artificial-intelligence development, use, policy, investment, research, "
             "cooperation or risk. This is an AI-news label, independent of the security taxonomy. "
@@ -4834,6 +4874,8 @@ def main():
     existing=canonical_government_items(state.get("items",[])); sources_status=[]; candidates=[]; discovered_links={}; article_failures=[]; model_failures=[]
     if "CN" in starts_by_code and end.date() >= dt.date(2026, 10, 1):
         include_china_embassy_release(existing)
+    if not selected_codes and not args.discovery_only and end.date() >= dt.date(2026, 10, 4):
+        apply_opening_archive_reviews(existing)
     ai_source_cache={}
     identity_index=index_records(existing.values())
     corrections=load_confirmed_corrections(CORRECTIONS)

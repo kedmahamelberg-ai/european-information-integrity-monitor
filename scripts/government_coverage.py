@@ -12,7 +12,7 @@ HISTORY_DAY = dt.date(2026, 10, 1)
 
 
 def history_start(code, timezones):
-    day = dt.date(2026, 10, 4) if code == 'US' else HISTORY_DAY
+    day = HISTORY_DAY
     return dt.datetime.combine(day, dt.time.min, timezones.get(code, ZoneInfo('Europe/Amsterdam'))).astimezone(dt.timezone.utc)
 
 

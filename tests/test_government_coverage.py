@@ -23,7 +23,7 @@ class GovernmentCoverageTests(unittest.TestCase):
         self.assertEqual(start.isoformat(),'2026-10-01T04:00:00+00:00')
         self.assertTrue(full)
         self.assertEqual(coverage.discovery_window({},'US',self.end,self.zones)[0].isoformat(),
-                         '2026-10-04T04:00:00+00:00')
+                         '2026-10-01T04:00:00+00:00')
 
     def test_next_day_rescans_history_and_same_day_revisits_backdated_posts(self):
         state={'source_cursors':{'US':self.end.isoformat()},'source_reconciliations':{
