@@ -168,6 +168,12 @@ def ai_quote_names_funded_project(quote):
 
 def ai_quote_only_discussion(quote):
     """A topic of conversation alone establishes no government AI action."""
+    # Forum segment headings identify a theme, without attributing a position.
+    if re.fullmatch(
+            r"(?:décider|comprendre|agir|transmettre)\s*,?\s*(?:ensuite,? )?face à "
+            r"l[’']intelligence artificielle(?: et à l[’']accélération technologique)?[.!]?",
+            " ".join(quote.split()), re.I):
+        return True
     return bool(re.fullmatch(
         r"(?:(?:finally|also|in addition|lastly),? )?"
         r"(?:there was (?:a )?(?:discussion|exchange of views) (?:of|on|about)|"

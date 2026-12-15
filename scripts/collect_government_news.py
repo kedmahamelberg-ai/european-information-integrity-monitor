@@ -4229,6 +4229,9 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                  "announcement because a speaker names future advances in AI as a general "
                  "reality. Require an actual AI measure, use, investment, or specific policy "
                  "position in this communication; a future-trends sentence alone is false.")
+        task += (" A forum heading or a question about delegating decisions to AI is not "
+                 "an announcement. Require a concrete action or attributed policy position "
+                 "in the evidence. A meeting can qualify when it announces such an action.")
         task += (" An approved invitation to negotiate or enter grant agreements is not "
                  "an awarded grant. Keep that invitation/negotiation stage explicit in the "
                  "headline and summary; do not turn approval of the invitation into approval "
