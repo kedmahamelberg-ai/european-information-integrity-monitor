@@ -25,3 +25,16 @@ class GovernmentDisplayTests(unittest.TestCase):
 
     def test_duplicate_ids_fail_instead_of_silently_disappearing(self):
         with self.assertRaises(ValueError):display_snapshot({'items':[{'id':'same'},{'id':'same'}]})
+
+    def test_ai_decision_and_security_fallback_project_once(self):
+        security=dict(topics=['artificial_intelligence'],translation_complete=True,
+                      classification_status='provisional',english_summary='AI programme')
+        included=dict(status='included',headline='Programme',summary='AI programme',evidence_quote='AI')
+        rows=[dict(id='civilian',ai_announcement=included),
+              dict(security,id='both',ai_announcement=included),
+              dict(security,id='legacy'),
+              dict(security,id='incidental',ai_announcement={'status':'excluded'}),
+              dict(security,id='held',source_revision_pending=True)]
+        result=display_snapshot({'items':rows})
+        self.assertEqual([x['is_ai_announcement'] for x in result['items']], [True,True,True,False,False])
+        self.assertNotIn('ai_announcement',result['items'][0])
