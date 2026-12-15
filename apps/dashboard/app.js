@@ -268,8 +268,17 @@ function updateTrendTopics(){
 }
 function firstPublishedDate(items,code){
  const dates=(items||[]).filter(item=>item.country_code===code)
-  .map(item=>(item.published_date||item.published_at||'').slice(0,10)).filter(date=>/^\d{4}-\d{2}-\d{2}$/.test(date)&&date>=governmentCoverageStart(code)).sort();
+  .map(governmentPublicationDay).filter(date=>/^\d{4}-\d{2}-\d{2}$/.test(date)&&date>=governmentCoverageStart(code)).sort();
  return dates[0]||null;
+}
+function governmentPublicationDay(item){
+ if(item.published_date)return item.published_date.slice(0,10);
+ // Older signed Austrian rows retain local midnight as a UTC instant.
+ const stamp=item.published_at||'';
+ if(item.country_code==='AT'&&Number.isFinite(Date.parse(stamp))){
+  return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Vienna',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(stamp));
+ }
+ return stamp.slice(0,10);
 }
 function governmentCoverageStart(){return '2026-10-01';}
 function trendCountrySeries(code,topics,items,days){
@@ -287,7 +296,7 @@ function trendSelectedCountries(chosen){
 }
 function renderGovernmentTrends(){
  const coded=(governmentData.items||[]).filter(x=>x.related===true&&['provisional','human_reviewed'].includes(x.classification_status)&&governmentTopicCodes(x).length);
- const dated=coded.map(x=>({...x,chartDate:(x.published_date||x.published_at||'').slice(0,10)})).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x.chartDate)&&x.chartDate>=governmentCoverageStart(x.country_code));
+ const dated=coded.map(x=>({...x,chartDate:governmentPublicationDay(x)})).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x.chartDate)&&x.chartDate>=governmentCoverageStart(x.country_code));
  const chartHost=$('#government-trend-charts'),legend=$('#government-trend-legend');
  if(!dated.length){chartHost.innerHTML='<p class="empty">Narrative dynamics will appear when related government communications are classified.</p>';legend.innerHTML='';return;}
  const selectedCountries=trendSelectedCountries(['trend-country-1','trend-country-2','trend-country-3'].map(id=>$('#'+id).value));
@@ -425,11 +434,11 @@ function renderGovernment(){
  const requested=new URLSearchParams(location.search).get('record');
  if(requested&&location.hash==='#government'&&!governmentRecordLocated){const index=filtered.findIndex(x=>x.id===requested);if(index>=0){governmentPage=Math.floor(index/GOVERNMENT_PAGE_SIZE);governmentRecordLocated=true;}}
  const page=pageWindow(filtered,governmentPage,GOVERNMENT_PAGE_SIZE);governmentPage=page.index;
- const dates=filtered.map(x=>x.published_date||collectionDate(x.published_at)).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)).sort();
+ const dates=filtered.map(governmentPublicationDay).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)).sort();
  const publishedRange=dates.length?dates[0]+' to '+dates.at(-1):'no dated records';
  const latestSourceCutoff=governmentData.latest_source_collection_cutoff;
  const collectionNote=latestSourceCutoff?' · latest successful source check: '+new Date(latestSourceCutoff).toLocaleString('en-GB',{timeZone:'Europe/Amsterdam'})+' Amsterdam (source cutoffs vary)':'';
- if($('#government-source-list'))$('#government-source-list').innerHTML='<p class="panel-note">'+filtered.length+' official communications · '+filtered.filter(x=>x.related===true).length+' marked related · published '+esc(publishedRange)+esc(collectionNote)+' · routine human audit sample: 3%.</p>'+page.items.map(x=>'<article class="government-item" id="release-'+esc(x.id)+'" tabindex="-1"><div class="government-item-head"><span>'+esc(governmentCountryLabel(x))+' · '+esc(x.published_date||x.published_at?.slice(0,10)||'date unavailable')+(x.publication_precision==='day'?' · date only':'')+'</span><span class="source-state '+(x.classification_status==='human_reviewed'?'':'pending')+'">'+esc(human(x.classification_status||'unclassified'))+'</span></div><h2><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.ticker_message||x.english_summary||x.title)+' ↗</a></h2><p>'+esc(x.english_summary||x.ticker_message||(x.source_revision_pending?'Source review pending.':'Awaiting English translation and classification.'))+'</p>'+(x.primary_narrative?'<div class="government-label"><b>'+esc(human(x.primary_narrative))+'</b>'+(x.secondary_narratives||[]).map(n=>'<span>'+esc(human(n))+'</span>').join('')+'<small>'+(x.source_reviewed?'Source checked':Number.isFinite(x.confidence)?Math.round(x.confidence*100)+'% confidence':'Provisional')+' · '+esc(x.short_rationale||'')+'</small></div>':'')+'<details><summary>Classification rationale and source</summary><p>'+esc(x.short_rationale||'Translation is applied before classification; the source translation is not republished.')+'</p><p class="small">Original title: '+esc(x.title)+'<br>Official source: <a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.url)+'</a>'+(x.full_source_url&&/^https:\/\//.test(x.full_source_url)?'<br>Full official document: <a href="'+esc(x.full_source_url)+'" target="_blank" rel="noopener">'+esc(x.full_source_url)+'</a>':'')+'</p></details></article>').join('')+pageControls('government',governmentPage,filtered.length,GOVERNMENT_PAGE_SIZE);
+ if($('#government-source-list'))$('#government-source-list').innerHTML='<p class="panel-note">'+filtered.length+' official communications · '+filtered.filter(x=>x.related===true).length+' marked related · published '+esc(publishedRange)+esc(collectionNote)+' · routine human audit sample: 3%.</p>'+page.items.map(x=>'<article class="government-item" id="release-'+esc(x.id)+'" tabindex="-1"><div class="government-item-head"><span>'+esc(governmentCountryLabel(x))+' · '+esc(governmentPublicationDay(x)||'date unavailable')+(x.publication_precision==='day'?' · date only':'')+'</span><span class="source-state '+(x.classification_status==='human_reviewed'?'':'pending')+'">'+esc(human(x.classification_status||'unclassified'))+'</span></div><h2><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.ticker_message||x.english_summary||x.title)+' ↗</a></h2><p>'+esc(x.english_summary||x.ticker_message||(x.source_revision_pending?'Source review pending.':'Awaiting English translation and classification.'))+'</p>'+(x.primary_narrative?'<div class="government-label"><b>'+esc(human(x.primary_narrative))+'</b>'+(x.secondary_narratives||[]).map(n=>'<span>'+esc(human(n))+'</span>').join('')+'<small>'+(x.source_reviewed?'Source checked':Number.isFinite(x.confidence)?Math.round(x.confidence*100)+'% confidence':'Provisional')+' · '+esc(x.short_rationale||'')+'</small></div>':'')+'<details><summary>Classification rationale and source</summary><p>'+esc(x.short_rationale||'Translation is applied before classification; the source translation is not republished.')+'</p><p class="small">Original title: '+esc(x.title)+'<br>Official source: <a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.url)+'</a>'+(x.full_source_url&&/^https:\/\//.test(x.full_source_url)?'<br>Full official document: <a href="'+esc(x.full_source_url)+'" target="_blank" rel="noopener">'+esc(x.full_source_url)+'</a>':'')+'</p></details></article>').join('')+pageControls('government',governmentPage,filtered.length,GOVERNMENT_PAGE_SIZE);
  renderSceneCarousel();
 }
 function renderRanking(){
