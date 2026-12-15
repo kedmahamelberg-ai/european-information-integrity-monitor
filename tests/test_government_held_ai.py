@@ -50,3 +50,16 @@ class HeldAI(unittest.TestCase):
             self.assertEqual(i['classification_status'],'needs_review')
             self.assertEqual(i['ai_announcement']['status'],'included')
             self.assertEqual('classification_diagnostics' in i,not public)
+
+    def test_action_must_be_about_ai(self):
+        from government_copy_contract import ai_context_only
+        rows=json.loads((ROOT/'data/government_corrections.d/2026-12-15-ai-context.json').read_text())
+        self.assertEqual(len(rows),3)
+        for row in rows:
+            before=row['ai_announcement_before']
+            self.assertTrue(ai_context_only(before['evidence_quote']))
+            with self.assertRaisesRegex(gov.ModelOutputError,'only_context'):
+                gov.validate_ai_announcement_output(row['reviewed_source_text'],dict(before,substantive=True))
+        self.assertFalse(ai_context_only('The AI ministry will deploy AI to forecast water levels.'))
+        self.assertFalse(ai_context_only('Жасанды интеллект министрлігі жасанды интеллект жүйесін іске қосты.'))
+        self.assertFalse(ai_context_only(self.fix['reviewed_ai_announcement']['evidence_quote']))

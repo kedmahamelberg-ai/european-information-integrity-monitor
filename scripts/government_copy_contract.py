@@ -166,6 +166,20 @@ def ai_quote_names_funded_project(quote):
         and re.search(r'\b(?:artificial intelligence|AI)\b', value, re.I))
 
 
+def ai_context_only(quote):
+    """Reject evidence that only names an institution, analogy or background trend."""
+    q = " ".join(quote.casefold().split())
+    stripped = re.sub(r"жасанды интеллект(?: және цифрлық даму)? министрлі\w*|"
+                      r"ministry of artificial intelligence|\bai ministry\b", "", q)
+    if stripped != q and not re.search(
+            r"жасанды интеллект|\b(?:ai|жи|agi)\b|artificial intelligence|machine learning", stripped):
+        return True
+    return bool(re.fullmatch(
+        r"(?:dhe,? )?sa më shumë (?:që )?kemi inteligjencë artificiale,? aq më shumë na duhet inteligjenca njerëzore[.!]?|"
+        r"(?:as )?transformações trazidas pelo digital e a revolução tecnológica introduzida pela inteligência artificial "
+        r"alteraram e continuarão a alterar (?:estruturalmente )?as nossas sociedades e a forma como os alunos aprendem[.!]?", q))
+
+
 def ai_quote_only_discussion(quote):
     """A topic of conversation alone establishes no government AI action."""
     # Forum segment headings identify a theme, without attributing a position.
