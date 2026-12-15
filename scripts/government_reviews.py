@@ -1024,7 +1024,16 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             valid = (correction["ai_copy_only"] is True
                      and correction.get("review_origin") == "source_reviewed_agent"
                      and (item.get("classification_status") == "provisional"
-                          or ((summary_only or quote_only) and item.get('classification_status')=='needs_review'
+                          or ((summary_only or quote_only or (headline_only
+                              and item.get('source_text_sha256') == reviewed_hash
+                              and retained_body in (None, source)
+                              and not diagnostics_before_projection.get('policy_denial')
+                              and not item.get('model_evaluation_hold') and not item.get('withhold_reason')
+                              and not item.get('source_reviewed')
+                              and ((public and not retained_ai_attempt) or (
+                                  retained_ai_attempt.get('status') == 'completed'
+                                  and retained_ai_attempt.get('source_sha256') == reviewed_hash))))
+                              and item.get('classification_status')=='needs_review'
                               and item.get('classification_error')=='unsupported_generated_copy_artifact'))
                      and not item.get("source_revision_pending")
                      and retained_ai_attempt.get("status") not in {"started", "failed"}

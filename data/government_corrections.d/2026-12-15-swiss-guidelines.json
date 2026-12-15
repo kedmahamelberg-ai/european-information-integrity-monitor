@@ -1,0 +1,37 @@
+[
+  {
+    "id": "de67925d201dad6092d3",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-15T22:02:03.509368+00:00",
+    "source_url": "https://www.admin.ch/de/newnsb/Ro3Y7a1pGi5q",
+    "reviewed_source_sha256": "7c5af603a84c4a59e2884dedd2557ec5ddb4364080e90e806e888138535a0e0f",
+    "reviewed_source_text": "Der Bundesrat hatte die Konferenz der Informationsdienste (KID) im Sommer 2026 beauftragt, die strategische Ausrichtung der Öffentlichkeitsarbeit vor dem Hintergrund des Sparauftrags des Parlaments so weit wie möglich zu vereinheitlichen und das Leitbild zur «Kommunikation von Bundesrat und Bundesverwaltung» zu aktualisieren. Der Bundesrat ist an seiner Sitzung vom 11. Dezember 2026 über das Ergebnis der Arbeiten informiert worden. Das Leitbild der KID richtet sich an die Mitarbeitenden der Kommunikationsdienste der Bundesverwaltung und wurde von der KID integral überarbeitet. Es erläutert den in Verfassung und Gesetzen festgehaltenen Informationsauftrag – die Öffentlichkeit rechtzeitig und umfassend über die Tätigkeiten des Bundesrates, der Departemente und der Ämter zu informieren. Es erklärt zudem, mit welchen Mitteln und nach welchen Grundsätzen die Kommunikationsdienste diesen wahrnehmen. Während der gesetzliche Informationsauftrag seit der ersten Fassung des Leitbilds unverändert geblieben ist, haben sich die Rahmenbedingungen für die Informationstätigkeit des Bundes stark gewandelt: Veränderte Informationsbedürfnisse, die fortschreitende Digitalisierung und die zunehmende Zahl von Krisen und Herausforderungen beeinflussen die Umsetzung des Informationsauftrags. Diesem Wandel trägt das Leitbild Rechnung. Neue technologische Möglichkeiten sollen genutzt und geeignete Innovationen, darunter die Künstliche Intelligenz (KI), verantwortungsvoll eingesetzt werden. Sparauftrag des Parlaments Hintergrund der Überarbeitung des Leitbilds war der Entscheid des Parlaments vom Dezember 2025, die Ausgaben von Bundesrat und Bundesverwaltung im Bereich der Öffentlichkeitsarbeit bis im Jahr 2029 um 25 Millionen Franken zu kürzen. Der Bundesrat legte im Sommer eine Reihe von Massnahmen fest, um diesen Auftrag umzusetzen, darunter organisatorische Anpassungen sowie eine Reduktion des Leistungsangebots. Die Departemente und die Bundeskanzlei sind daran, die Sparmassnahmen schrittweise umzusetzen. Im Rahmen der Staatsrechnung werden sie jährlich über die erfolgten Einsparungen Bericht erstatten. Das Leitbild dient als Orientierung, wie der Informationsauftrag von Bundesrat und Bundesverwaltung auch in Zukunft in hoher Qualität und gemäss den Bedürfnissen von Bevölkerung und Medien erfüllt werden kann. Kommunikation von Bundesrat und Bundesverwaltung - Leitbild der KID",
+    "source_evidence_fingerprint": "07ac19bb203c696989244e416aaa65f43161387d5e5fb2853388a909a366dacc",
+    "reviewed_identity": {
+      "url": "https://www.admin.ch/de/newnsb/Ro3Y7a1pGi5q",
+      "title": "Aktualisiertes Leitbild «Kommunikation von Bundesrat und Bundesverwaltung»",
+      "published_at": "2026-12-11T10:42:13.383000+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "review_note": "The Federal Council commissioned the work and received the result. KID revised the guidelines. Preserve the separate security review hold.",
+    "review_scope": [
+      "ai_announcement.headline"
+    ],
+    "ai_copy_only": true,
+    "ai_announcement_before": {
+      "status": "included",
+      "evidence_quote": "Neue technologische Möglichkeiten sollen genutzt und geeignete Innovationen, darunter die Künstliche Intelligenz (KI), verantwortungsvoll eingesetzt werden.",
+      "headline": "Swiss Federal Council Updates Communications Guidelines, Calling for Responsible AI Use",
+      "summary": "The Federal Council was informed of the revised communications guidelines, which call for using new technologies and responsibly deploying suitable innovations, including AI. The guidelines orient federal communications services as they carry out the public information mandate."
+    },
+    "ai_announcement": {
+      "status": "included",
+      "evidence_quote": "Neue technologische Möglichkeiten sollen genutzt und geeignete Innovationen, darunter die Künstliche Intelligenz (KI), verantwortungsvoll eingesetzt werden.",
+      "headline": "Swiss federal communications guidelines call for responsible AI use",
+      "summary": "The Federal Council was informed of the revised communications guidelines, which call for using new technologies and responsibly deploying suitable innovations, including AI. The guidelines orient federal communications services as they carry out the public information mandate."
+    },
+    "native_decision_quote": "Das Leitbild der KID richtet sich an die Mitarbeitenden der Kommunikationsdienste der Bundesverwaltung und wurde von der KID integral überarbeitet.",
+    "native_ai_quote": "Neue technologische Möglichkeiten sollen genutzt und geeignete Innovationen, darunter die Künstliche Intelligenz (KI), verantwortungsvoll eingesetzt werden."
+  }
+]

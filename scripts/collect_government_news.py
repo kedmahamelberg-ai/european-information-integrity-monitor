@@ -3812,6 +3812,16 @@ def validate_ai_announcement_output(source, result):
         raise ModelOutputError("ai_announcement_headline_lacks_ai")
     if not has_explicit_ai_copy(summary):
         raise ModelOutputError("ai_announcement_summary_lacks_ai")
+    # In a short headline the recipient of a briefing can be mistaken for
+    # the author. Hold that conflicting attribution for evidence review.
+    recipient = re.match(
+        r"^(?:the )?([\w -]{3,65}?) was (?:informed of|briefed on) (?:the )?"
+        r"(?:revised|updated) (?:[\w-]+ ){0,3}(?:guidelines|guidance|rules|policy)\b",
+        summary, re.I)
+    if recipient and re.search(
+            r"\b" + re.escape(recipient.group(1)) + r" (?:updates|revises|rewrites|redrafts)\b",
+            headline, re.I):
+        raise ModelOutputError("ai_announcement_briefing_recipient_as_author")
     if summary_reports_source_access(summary):
         raise ModelOutputError("ai_announcement_source_access_copy")
     if grant_invitation_overstatement(source, headline):
@@ -4218,6 +4228,8 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
     if ai_announcement:
         task = (
             "Keep evidence quotations within their source proposition; never append the next numbered list item's marker or prose. "
+            "Separate the body commissioning a revision or receiving a briefing from the author. "
+            "If authorship is unclear, lead with the revised policy itself. "
             "Choose a continuous verbatim passage in the supplied language that contains the AI term and its action. "
             "Never translate the evidence quote or replace Super Intelligence with AI inside a quotation. "
             "Independently label whether this complete official government communication reports a "
