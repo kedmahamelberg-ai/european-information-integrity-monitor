@@ -1098,6 +1098,15 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             reviewed_status = correction.get('reviewed_classification_status','needs_review')
             credential_only = correction.get('ai_credential_only_exclusion') is True
             discussion = correction.get('ai_discussion_only_exclusion') is True
+            # A held security review may lack length metadata. A native heading
+            # can only be excluded against the exact saved body or public projection.
+            held_heading = (discussion and reviewed_status == 'needs_review'
+                and item.get('classification_error') == 'topic_review_ai_evidence_not_explicit'
+                and item.get('source_text_chars') is None
+                and isinstance(before, dict)
+                and correction.get('native_discussion_quote') == before.get('evidence_quote')
+                and (public or bool(item.get('text') and item['text'] == source))
+                and retained_ai_attempt.get('source_sha256') in (None, reviewed_hash))
             valid = (sum((correction.get('ai_broad_list_exclusion') is True,
                           credential_only, discussion)) == 1
                      and ('native_discussion_quote' not in correction or discussion)
@@ -1108,7 +1117,7 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                      and evidence_fingerprint==source_evidence_fingerprint(item)
                      and reviewed_status in {'needs_review','provisional'}
                      and item.get('classification_status')==reviewed_status
-                     and (item.get('classification_error') in {
+                     and (held_heading or item.get('classification_error') in {
                          'topic_review_invalid_rationale_or_ticker',
                          'invalid_focused_ai_evidence_or_copy',
                          'unsupported_generated_copy_artifact'}
@@ -1132,7 +1141,7 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                 native = correction.get('native_discussion_quote')
                 valid = (isinstance(native,str) and 25 <= len(native) <= 500
                          and native in source and source.count(native)==1
-                         and len(source)==item.get('source_text_chars')
+                         and (held_heading or len(source)==item.get('source_text_chars'))
                          and not item.get('model_evaluation_hold')
                          and not item.get('withhold_reason')
                          and isinstance(before.get('evidence_quote'),str)
