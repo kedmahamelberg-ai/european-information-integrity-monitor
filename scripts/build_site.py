@@ -76,12 +76,14 @@ from government_display import display_snapshot
 full=json.loads(gov_public.read_text())
 # Collection and classification runs may already have written gov_public.
 # Apply the same source supplement to both build paths, before projection.
-from collect_government_news import include_china_embassy_release
-if any(row.get("country_code") == "CN" for row in full["items"]):
+from collect_government_news import include_china_embassy_release, apply_opening_archive_reviews
+if full["items"]:
     additions = {row["id"]: row for row in full["items"]}
     if len(additions) != len(full["items"]):
         raise ValueError("Government feed has duplicate IDs before publication")
-    include_china_embassy_release(additions)
+    if any(row.get("country_code") == "CN" for row in full["items"]):
+        include_china_embassy_release(additions)
+    apply_opening_archive_reviews(additions)
     if len(additions) > len(full["items"]):
         full["items"] = sorted(additions.values(), key=lambda row: row.get("published_at", ""), reverse=True)
 full['items']=[public_government_item(item) for item in full['items']]
