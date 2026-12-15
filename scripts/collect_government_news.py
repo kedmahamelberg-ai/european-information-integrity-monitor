@@ -3140,6 +3140,43 @@ def extract_china_docx_attachment(document, title):
     return text
 
 
+# One separately attributed national diplomatic release outside the State Council
+# News list. Do not treat the whole embassy archive as daily benchmark coverage.
+CN_EMBASSY_AI = "https://us.china-embassy.gov.cn/eng/dshd/202610/t20261002_12035233.htm"
+CN_EMBASSY_ZH = "https://us.china-embassy.gov.cn/dshd/202610/t20261002_12035204.htm"
+CN_EMBASSY_SHA = "a3c086e94ebfea1df4de818d80f07e9f34b8b0852d844f902539b4bdab145723"
+
+
+def include_china_embassy_release(items):
+    ident = source_record_id(CN_EMBASSY_AI)
+    if any(row.get("id") == ident or row.get("url") in (CN_EMBASSY_AI, CN_EMBASSY_ZH)
+           for row in items.values()):
+        return
+    quote = "The two sides have also agreed to establish a bilateral communication channel for AI incidents."
+    summary = ("Chinese Ambassador Xie Feng said China and the United States had agreed to set up a channel "
+               "to communicate about AI incidents. He said the two sides planned to meet again in November "
+               "to discuss AI risks and prevent misuse.")
+    items[ident] = dict(
+        id=ident, country="China", country_code="CN", url=CN_EMBASSY_AI,
+        source_aliases=[CN_EMBASSY_ZH], source_name="Chinese Embassy in the United States",
+        title="Ambassador Xie Feng: China and the U.S. should jointly ensure that rather than heralding the dusk of humanity, new technologies such as AI will usher in the dawn of a new era",
+        # Publisher shows 1 Oct in both editions. Do not infer a day from the URL.
+        published_date="2026-10-01", published_at="2026-10-01T00:00:00-04:00", publication_precision="day",
+        english_summary=summary, evidence_status="reported", evidence_quote=quote,
+        short_rationale="Xie described a bilateral communication channel for AI incidents and talks to prevent AI misuse.",
+        ticker_message="China and the US agreed to set up a channel for AI incidents, Ambassador Xie Feng said.",
+        related=True, relevance="related", topics=["artificial_intelligence", "diplomacy_alliances"],
+        primary_narrative="artificial_intelligence", secondary_narratives=["diplomacy_alliances"],
+        roles=[], viewpoint_structure="single_viewpoint",
+        viewpoints=[dict(speaker="Xie Feng", summary=summary, target="US-China AI cooperation",
+                         speaker_sentiment="positive", evidence_quote=quote)],
+        classification_status="provisional", source_reviewed=True, human_reviewed=False,
+        translation_complete=True, source_text_chars=2886, translated_text_chars=2886,
+        topic_contract_version=TOPIC_CONTRACT_VERSION, topic_review_version=TOPIC_REVIEW_VERSION,
+        ai_announcement_review_version=1, ai_announcement=dict(status="included", evidence_quote=quote,
+            headline="Chinese ambassador says China and US agreed to a channel for AI incidents", summary=summary))
+
+
 def article_text(item):
     if item.get('country_code')=='BY' and item.get('source_revision_pending'):
         from government_source_revisions import staged_native
@@ -3199,6 +3236,14 @@ def article_text(item):
         if len(article)<80: raise RuntimeError("Canada release has no usable full article body")
         return article
     if item["country_code"]=="CN":
+        if item["url"] == CN_EMBASSY_AI:
+            _, body = fetch(item["url"], timeout=20)
+            parser = ClassText("TRS_UEDITOR")
+            parser.feed(body.decode("utf-8"))
+            article = " ".join(" ".join(parser.parts).split())
+            if hashlib.sha256(article.encode()).hexdigest() != CN_EMBASSY_SHA:
+                raise RuntimeError("Chinese embassy AI statement changed; review source before reuse")
+            return article
         if not CHINA_ARTICLE.fullmatch(item["url"]): raise RuntimeError("China news URL is outside the official archive")
         _,body=fetch(item["url"],timeout=20)
         parser=ClassText("Artical_Content");parser.feed(body.decode("utf-8","replace"))
@@ -4787,6 +4832,8 @@ def main():
     coverage_sources=[]; archive_entries={}
     start=min(starts_by_code.values(),default=requested_start or initial_start)
     existing=canonical_government_items(state.get("items",[])); sources_status=[]; candidates=[]; discovered_links={}; article_failures=[]; model_failures=[]
+    if "CN" in starts_by_code and end.date() >= dt.date(2026, 10, 1):
+        include_china_embassy_release(existing)
     ai_source_cache={}
     identity_index=index_records(existing.values())
     corrections=load_confirmed_corrections(CORRECTIONS)
