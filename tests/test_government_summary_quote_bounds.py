@@ -28,12 +28,43 @@ class GovernmentSummaryQuoteBounds(unittest.TestCase):
                               ({'ai_review': True}, 'short_english_summary'),
                               ({'ai_announcement': True}, 'summary')]:
             payload = self.request_schema('The agency uses artificial intelligence for public services.', **kwargs)
-            pattern = payload['text']['format']['schema']['properties'][field]['pattern']
-            self.assertIsNotNone(re.fullmatch(pattern, ' '.join(['word'] * 45)))
-            self.assertIsNone(re.fullmatch(pattern, ' '.join(['word'] * 46)))
-            # Empty exclusion copy is permitted by the schema; existing local
-            # summary and translation validators still reject an empty result.
-            self.assertIsNotNone(re.fullmatch(pattern, ''))
+            self.assertEqual(payload['text']['format']['schema']['properties'][field], {'type':'string'})
+            import io
+            for n in (45, 46):
+                output = {name:'A complete passage.' for name in payload['text']['format']['schema']['properties']}
+                output[field] = ' '.join(['word'] * n) + '.'
+                result = {'status':'completed','output_text':json.dumps(output)}
+                with patch.dict(os.environ, OPENAI_API_KEY='test'), patch.object(
+                        c.urllib.request, 'urlopen', return_value=io.BytesIO(json.dumps(result).encode())) as call:
+                    if n == 45:
+                        self.assertEqual(c.ask_openai('Source', False, **kwargs)[field], output[field])
+                    else:
+                        with self.assertRaises(c.ModelOutputError) as caught:
+                            c.ask_openai('Source', False, **kwargs)
+                        self.assertEqual(caught.exception.diagnostics['rejected_output'],output)
+                        self.assertEqual(caught.exception.diagnostics['copy_issues'][0]['artifact'],'summary_exceeds_45_words')
+                    self.assertEqual(call.call_count,1)
+
+    def test_fused_summary_repairs_and_cached_audit(self):
+        from government_copy_contract import fused_copy_artifacts, unsupported_copy_artifacts
+        from government_reviews import load_confirmed_corrections
+        load_confirmed_corrections(ROOT / 'data/government_corrections.json')
+        rows=json.loads((ROOT / 'data/government_corrections.d/2026-12-15-summary-boundary.json').read_text())
+        self.assertEqual(len(rows),11)
+        for row in rows:
+            before=row['copy_before']
+            self.assertTrue(fused_copy_artifacts('',before))
+            self.assertTrue(unsupported_copy_artifacts('',{'short_english_summary':before['english_summary']}))
+            self.assertFalse(fused_copy_artifacts(before['english_summary'],before))
+            item=dict(row['reviewed_identity'], **before, id=row['id'], classification_status='provisional',
+                      source_text_sha256=row['saved_source_text_sha256'],topics=['unchanged'])
+            for _ in range(2):
+                self.assertEqual(apply_confirmed_corrections([item],[row]),([row['id']],[]))
+            self.assertEqual(item['topics'],['unchanged'])
+            self.assertEqual(item['english_summary'],row['english_summary'])
+            item['english_summary']='Edited separately.'
+            self.assertEqual(apply_confirmed_corrections([item],[row]),([],[row['id']]))
+        self.assertFalse(fused_copy_artifacts('',{'english_summary':'word '*44+'deinstitutionalisation.'}))
 
     def test_collector_copy_instructions_preserve_the_historical_audit_policy(self):
         import government_audit_backfill as backfill

@@ -1,0 +1,299 @@
+[
+  {
+    "id": "ddeff876db80dc67ba36",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-15T16:09:06.000480+00:00",
+    "source_url": "https://gouvernement.lu/fr/actualites/toutes_actualites/communiques/2026/12-decembre/15-reunion-cerc.html",
+    "source_evidence_fingerprint": "fc58f201fecc4ad53f42a9fd7a8d8a3c0375bc8538fc08125e772a307a86a430",
+    "reviewed_identity": {
+      "url": "https://gouvernement.lu/fr/actualites/toutes_actualites/communiques/2026/12-decembre/15-reunion-cerc.html",
+      "title": "Réunion de la Cellule d'évaluation du risque cyber",
+      "published_at": "2026-12-15T13:54:28+00:00",
+      "source_text_chars": 2296,
+      "translated_text_chars": 1999
+    },
+    "saved_source_text_sha256": null,
+    "saved_source_text_chars": 2296,
+    "reviewed_current_source_sha256": "29c458b75095d82f16f3a9dc62335e2632f14fee9bc745feed036f1038792202",
+    "reviewed_current_source_text_chars": 3097,
+    "review_note": "Reviewed official release against the saved 45-word summary. Replace fused closing words with shorter source-supported prose. No classification or AI decision change.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "After an intrusion on 9 December 2026, an attacker used the NemesIIS vulnerability to reach servers at Luxembourg’s General Inspectorate of Social Security and a technical server on the state network. GOVCERT, CTIE and IGSS took containment measures. The CERC met on 15 December toassessrepercussions;technicalanalysescontinue."
+    },
+    "source_drift_copy_only": true,
+    "english_summary": "Luxembourg’s cyber risk assessment group met on 15 December to assess a 9 December intrusion affecting social security servers and a server on the state network. Officials isolated affected systems and continued their investigation."
+  },
+  {
+    "id": "f536beb5bf4e24d0f185",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-15T16:09:06.000735+00:00",
+    "source_url": "https://portugal.gov.pt/pt/gc25/comunicacao/comunicados/mais-de-mil-empresas-aderem-diariamente-ao-novo-modelo-de-declaracao-de-remuneracoes-a-seguranca-social",
+    "source_evidence_fingerprint": "f7846eb4109d1dc17357bb84162d9c57a383c15d00bacc34e0c04e897287d8e2",
+    "reviewed_identity": {
+      "url": "https://portugal.gov.pt/pt/gc25/comunicacao/comunicados/mais-de-mil-empresas-aderem-diariamente-ao-novo-modelo-de-declaracao-de-remuneracoes-a-seguranca-social",
+      "title": "Mais de mil empresas aderem diariamente ao novo modelo de declaração de remunerações à Segurança Social",
+      "published_at": "2026-12-15T12:09:00+00:00",
+      "source_text_chars": 1424,
+      "translated_text_chars": 1390
+    },
+    "saved_source_text_sha256": null,
+    "saved_source_text_chars": 1424,
+    "reviewed_current_source_sha256": "7cca2fb9533ed566a1b3bd4bff37b027bb53d342c151e63a136e47613626d61a",
+    "reviewed_current_source_text_chars": 1751,
+    "review_note": "Reviewed official release against the saved 45-word summary. Replace fused closing words with shorter source-supported prose. No classification or AI decision change.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "The Government says all technological development for the Simplification of the Contributions Cycle is complete. The new model is being adopted voluntarily during 2026; previous-model solutions will be phased out from late December 2026 through 30 January 2027. It will automate contribution calculations and removecompanies’needtofiletheRemunerationDeclarationmanually."
+    },
+    "source_drift_copy_only": true,
+    "english_summary": "Portugal says more than 1,000 companies a day have switched to its new social security system since November. The system will calculate contributions automatically, ending manual pay declarations. The old system will be phased out by 30 January 2027."
+  },
+  {
+    "id": "3371c6bce8412b561511",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-15T16:09:06.001023+00:00",
+    "source_url": "https://www.govern.ad/ca/w/els-primers-plans-nacionals-de-proteccio-civil-permetran-reforcar-la-prevencio-i-la-resposta-davant-les-emergencies",
+    "source_evidence_fingerprint": "e62d6868f0e09f5a8aa699fc6e4a4478e39aa905e1014a1a9d1cb8e2b4c87f76",
+    "reviewed_identity": {
+      "url": "https://www.govern.ad/ca/w/els-primers-plans-nacionals-de-proteccio-civil-permetran-reforcar-la-prevencio-i-la-resposta-davant-les-emergencies",
+      "title": "Els primers plans nacionals de protecció civil permetran reforçar la prevenció i la resposta davant les emergències",
+      "published_at": "2026-12-14T23:00:00+00:00",
+      "source_text_chars": 4545,
+      "translated_text_chars": 4207
+    },
+    "saved_source_text_sha256": null,
+    "saved_source_text_chars": 4545,
+    "reviewed_current_source_sha256": "e066ba57a2226a833f10c42d2e036834eedcf4750e076ba022f2891166da6f5f",
+    "reviewed_current_source_text_chars": 6370,
+    "review_note": "Reviewed official release against the saved 45-word summary. Replace fused closing words with shorter source-supported prose. No classification or AI decision change.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "Andorra presented its first national civil protection plans and associated risk maps, covering earthquakes, heavy snowfall and floods. The plans received favorable agreement from the National Civil Protection Commission but still require Government approval. Further plans will address forest fires, geological hazards, avalanches and communal-levelterritorialplanning."
+    },
+    "source_drift_copy_only": true,
+    "english_summary": "Andorra presented its first national civil protection plans and risk maps. The national commission endorsed a general plan and measures for earthquakes, heavy snow and floods. Government approval is still required."
+  },
+  {
+    "id": "5214ce1d2a7fc8f9724c",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-15T16:09:06.001202+00:00",
+    "source_url": "https://portugal.gov.pt/pt/gc25/comunicacao/comunicados/governo-anuncia-conclusao-e-musealizacao-da-casa-memoria-de-camoes-em-constancia",
+    "source_evidence_fingerprint": "fe3b795a4ce36d0926c0512f273c3263e173888da78db7d9703659ad22e58770",
+    "reviewed_identity": {
+      "url": "https://portugal.gov.pt/pt/gc25/comunicacao/comunicados/governo-anuncia-conclusao-e-musealizacao-da-casa-memoria-de-camoes-em-constancia",
+      "title": "Governo anuncia conclusão e musealização da Casa-Memória de Camões em Constância",
+      "published_at": "2026-12-14T16:26:00+00:00",
+      "source_text_chars": 2529,
+      "translated_text_chars": 2647
+    },
+    "saved_source_text_sha256": null,
+    "saved_source_text_chars": 2529,
+    "reviewed_current_source_sha256": "160ffb4300f32a32d34b5f3f48970f0f3674d8c00ece0d117572c41dc1156a1b",
+    "reviewed_current_source_text_chars": 2847,
+    "review_note": "Reviewed official release against the saved 45-word summary. Replace fused closing words with shorter source-supported prose. No classification or AI decision change.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "Portugal’s Culture Minister announced a €1.5 million commitment to complete and turn Constância’s Camões Memorial House into a museum, with work involving the Cultural Development Fund, Turismo de Portugal and the municipality. She also discussed a 2026 inventory of 89 local cultural initiatives and anInterpretiveCentreof25April."
+    },
+    "source_drift_copy_only": true,
+    "english_summary": "Portugal announced €1.5 million to finish the Camões memorial house in Constância and turn it into a museum. The project began in 1991. The culture minister also discussed local cultural initiatives and a planned centre about the 25 April revolution."
+  },
+  {
+    "id": "0e76d978670266ddeffe",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-15T16:09:06.001358+00:00",
+    "source_url": "https://gouvernement.lu/fr/actualites/toutes_actualites/communiques/2026/12-decembre/14-bettel-conseil.html",
+    "source_evidence_fingerprint": "96a80cf749c62ff97c4aa37ae041a572890a478480e43566ed614039479022ed",
+    "reviewed_identity": {
+      "url": "https://gouvernement.lu/fr/actualites/toutes_actualites/communiques/2026/12-decembre/14-bettel-conseil.html",
+      "title": "Xavier Bettel a participé au Conseil des affaires étrangères de l'UE à Bruxelles",
+      "published_at": "2026-12-14T15:22:47+00:00",
+      "source_text_chars": 2418,
+      "translated_text_chars": 2212
+    },
+    "saved_source_text_sha256": null,
+    "saved_source_text_chars": 2418,
+    "reviewed_current_source_sha256": "61d0237145f11ca4308c01ae6157da6c7b2395a3dec9b585384d34bbae315ee2",
+    "reviewed_current_source_text_chars": 3021,
+    "review_note": "Reviewed official release against the saved 45-word summary. Replace fused closing words with shorter source-supported prose. No classification or AI decision change.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "Luxembourg Foreign Minister Xavier Bettel attended the EU Foreign Affairs Council on 14 December 2026. He reaffirmed support for Ukraine, opposed normalizing Russia’s presence, and favored minimizing tourist visas for Russian nationals. Ministers also discussed Israel and Palestine; Bettel backed the two-state solution and supportforholdingPalestinianElections."
+    },
+    "source_drift_copy_only": true,
+    "english_summary": "At EU talks in Brussels, Luxembourg’s Xavier Bettel reaffirmed support for Ukraine and called for tighter limits on tourist visas for Russian citizens. He also backed a two-state solution and support for Palestinian elections."
+  },
+  {
+    "id": "66000ab60277fd0b66c2",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-15T16:09:06.001544+00:00",
+    "source_url": "https://valitsus.ee/uudised/noukoda-tutvustab-valitsusele-soovitusi-kuidas-vahendada-sotsiaalmeedia-kahjulikku-moju",
+    "source_evidence_fingerprint": "2eaf6fdb02ca70e859e0b29b096695f4b7f4a55c2e453497d90175ec845e9b3f",
+    "reviewed_identity": {
+      "url": "https://valitsus.ee/uudised/noukoda-tutvustab-valitsusele-soovitusi-kuidas-vahendada-sotsiaalmeedia-kahjulikku-moju",
+      "title": "Nõukoda tutvustab valitsusele soovitusi, kuidas vähendada sotsiaalmeedia kahjulikku mõju noorte vaimsele tervisele",
+      "published_at": "2026-12-10T08:55:40+00:00",
+      "source_text_chars": 9221,
+      "translated_text_chars": 10517
+    },
+    "saved_source_text_sha256": null,
+    "saved_source_text_chars": 9221,
+    "reviewed_current_source_sha256": "37b74f90a9006c91ab1e53b620922e02afdfc8ead2ac4015e0a855b158a2b2ad",
+    "reviewed_current_source_text_chars": 10703,
+    "review_note": "Reviewed official release against the saved 45-word summary. Replace fused closing words with shorter source-supported prose. No classification or AI decision change.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "An Estonian advisory council convened by Prime Minister Kristen Michal presented recommendations on young people’s digital well-being, including safer platform design, algorithm audits, EU oversight, mental-health support and research. It urges applying the EU Kids Act to AI and gaming platforms and checking AI responses;finalreportisduebyDecember."
+    },
+    "source_drift_copy_only": true,
+    "english_summary": "Estonia’s youth mental health advisory council recommended extending the proposed EU Kids Act to AI and gaming platforms. It urged schools to teach pupils how to check AI answers. The council expects its final report by the end of December."
+  },
+  {
+    "id": "9da6d8063e9b49fb1d52",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-15T16:09:06.001724+00:00",
+    "source_url": "https://www.canada.ca/en/border-services-agency/news/2026/12/travelling-to-canada-during-the-holidays-the-cbsa-gives-tips-to-plan-your-trip.html",
+    "source_evidence_fingerprint": "66299ff51a9459e8fde6f802ab905a4fd254bbfa587e35f171593bb3971010f5",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/border-services-agency/news/2026/12/travelling-to-canada-during-the-holidays-the-cbsa-gives-tips-to-plan-your-trip.html",
+      "title": "Travelling to Canada during the holidays? The CBSA gives tips to plan your trip",
+      "published_at": "2026-12-10T05:00:00+00:00",
+      "source_text_chars": 5344,
+      "translated_text_chars": 5344
+    },
+    "saved_source_text_sha256": "9c2a898eed4c0a8f49d23e20b7f73155d4a934bd2df9e64f337ce6cb8d1ddab3",
+    "saved_source_text_chars": 5344,
+    "reviewed_current_source_sha256": "1920617311ba5688d2791f21131fcb762fe8766f7fde8590b16f456e50b6241b",
+    "reviewed_current_source_text_chars": 5786,
+    "review_note": "Reviewed official release against the saved 45-word summary. Replace fused closing words with shorter source-supported prose. No classification or AI decision change.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "Canada’s Border Services Agency issued holiday travel guidance on December 10, 2026, covering documents, declarations, food restrictions, wait times and prohibited goods. It reported that from January 1 to October 31, officers processed 71 million travellers, intercepted over 66 tonnes of drugs and kept morethan12,200weaponsandfirearmsoffstreets."
+    },
+    "source_drift_copy_only": true,
+    "english_summary": "Canada’s border agency advised holiday travellers to prepare documents and declare goods. From January through October 2026, it welcomed 71 million travellers, intercepted over 66 tonnes of drugs and kept more than 12,200 weapons and firearms off the streets."
+  },
+  {
+    "id": "f89d1814391c4032634c",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-15T16:09:06.001876+00:00",
+    "source_url": "https://portugal.gov.pt/pt/gc25/comunicacao/comunicados/incidente-de-ciberseguranca",
+    "source_evidence_fingerprint": "8ed52287cfeba517b0a6e6a0c6f87eeb199960e9737240341909fb16f9e29ccc",
+    "reviewed_identity": {
+      "url": "https://portugal.gov.pt/pt/gc25/comunicacao/comunicados/incidente-de-ciberseguranca",
+      "title": "Incidente de Cibersegurança",
+      "published_at": "2026-12-08T09:23:00+00:00",
+      "source_text_chars": 1334,
+      "translated_text_chars": 1276
+    },
+    "saved_source_text_sha256": null,
+    "saved_source_text_chars": 1334,
+    "reviewed_current_source_sha256": "ecfd5c35a6a6cf340f2db217977d98bd5fe3ea7f56aa56ca4948319b0777f64f",
+    "reviewed_current_source_text_chars": 1547,
+    "review_note": "Reviewed official release against the saved 45-word summary. Replace fused closing words with shorter source-supported prose. No classification or AI decision change.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "On 8 December 2026, Portugal’s Ministry of Justice reported unauthorized content changes to one website, clarifying that CITIUS was not affected. IGFEJ is addressing the probable vulnerability; the National Cybersecurity Centre and Judicial Police are monitoring the incident. Restoration is expected within hours, after technicalandsecuritychecks."
+    },
+    "source_drift_copy_only": true,
+    "english_summary": "Portugal’s Justice Ministry reported unauthorised changes to one website. The courts’ CITIUS system was unaffected. The ministry expected to restore services within hours once technical work and security checks were complete."
+  },
+  {
+    "id": "feb6918a2e16a38a6a9e",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-15T16:09:06.002040+00:00",
+    "source_url": "https://www.canada.ca/en/fisheries-oceans/news/2026/12/canada-strengthens-protections-for-southern-resident-killer-whales-1000-metre-approach-distance-in-effect-permanently.html",
+    "source_evidence_fingerprint": "7023fb063a83bc052137ea93a8dddce3467d6c7abb37f6388891421dbef9ef04",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/fisheries-oceans/news/2026/12/canada-strengthens-protections-for-southern-resident-killer-whales-1000-metre-approach-distance-in-effect-permanently.html",
+      "title": "Canada strengthens protections for Southern Resident Killer Whales: 1,000-metre approach distance in effect permanently",
+      "published_at": "2026-12-07T05:00:00+00:00",
+      "source_text_chars": 3911,
+      "translated_text_chars": 3911
+    },
+    "saved_source_text_sha256": "68dbf24dad883f64d699d3f0cf30107bfada35cc3ff491e874227cfe392c64d4",
+    "saved_source_text_chars": 3911,
+    "reviewed_current_source_sha256": "7d02b3b89c9879df426abdc61578c20712d7f543ad3e062884c40d3f14d2e4b2",
+    "reviewed_current_source_text_chars": 4698,
+    "review_note": "Reviewed official release against the saved 45-word summary. Replace fused closing words with shorter source-supported prose. No classification or AI decision change.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "Fisheries Minister Joanne Thompson announced December 7, 2026, that a permanent 1,000-metre minimum approach distance for Southern Resident killer whales is in effect following Marine Mammal Regulations amendments. Separately, Canada invested $258.1 million over 2026–2031 to protect whales and habitats, including $95 million over fiveyearsand$16.5millionongoingforthispopulation."
+    },
+    "source_drift_copy_only": true,
+    "english_summary": "Canada made the 1,000-metre minimum approach distance for Southern Resident killer whales permanent. Funding for this population includes $95 million over five years and $16.5 million in ongoing support."
+  },
+  {
+    "id": "f183e8d5b4a09875ecba",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-15T16:09:06.002224+00:00",
+    "source_url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/12/investing-in-modern-and-reliable-infrastructure-for-the-yukon.html",
+    "source_evidence_fingerprint": "de2812881d15f1406216ab4a66e24e8cd30abdc901c789c3bc3b43879ae376ca",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/12/investing-in-modern-and-reliable-infrastructure-for-the-yukon.html",
+      "title": "Investing in modern and reliable infrastructure for the Yukon",
+      "published_at": "2026-12-10T05:00:00+00:00",
+      "source_text_chars": 4406,
+      "translated_text_chars": 4406
+    },
+    "saved_source_text_sha256": "23597953710b6200de44589bf4bddbb1dd900b2744ee53622cddda7d16971c9e",
+    "saved_source_text_chars": 4406,
+    "reviewed_current_source_sha256": "0e47601300a14f9f72c87cde52e7b7875e518a6b51de84237e66d73c7c585621",
+    "reviewed_current_source_text_chars": 5654,
+    "review_note": "Reviewed official release against the saved 45-word summary. Replace fused closing words with shorter source-supported prose. No classification or AI decision change.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "Canada is providing Yukon $18.75 million in 2026–27 through the Community stream of the Build Communities Strong Fund, administered by Yukon, for local infrastructure. Projects will upgrade heating and ventilation at Haines Junction’s St. Elias Centre and replace roof panels and insulation at Whitehorse’s CanadaGamesCentre."
+    },
+    "source_drift_copy_only": true,
+    "english_summary": "Canada is providing Yukon with $18.75 million for local infrastructure in 2026–27. Projects include heating and ventilation upgrades at the St. Elias Centre in Haines Junction and roof repairs at the Canada Games Centre in Whitehorse."
+  },
+  {
+    "id": "dba68cbe50a02e47ea15",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-15T16:09:06.002396+00:00",
+    "source_url": "https://www.regeringen.se/pressmeddelanden/2026/12/utredning-foreslar-forandrat-genomforande-av-eu-krav-pa-vattenmiljo-i-natura-2000-omraden/",
+    "source_evidence_fingerprint": "ea33c978ae4f728874c23333f6bcdf08cef3d72cec405d2968406094e570a987",
+    "reviewed_identity": {
+      "url": "https://www.regeringen.se/pressmeddelanden/2026/12/utredning-foreslar-forandrat-genomforande-av-eu-krav-pa-vattenmiljo-i-natura-2000-omraden/",
+      "title": "Utredning föreslår förändrat genomförande av EU-krav på vattenmiljö i Natura 2000-områden",
+      "published_at": "2026-12-07T23:00:00+00:00",
+      "source_text_chars": 2402,
+      "translated_text_chars": 2631
+    },
+    "saved_source_text_sha256": null,
+    "saved_source_text_chars": 2402,
+    "reviewed_current_source_sha256": "cfa52dfd97a95917d5cbe48a6b0292e855ea81f645a34a640a1d4466a8b7a46a",
+    "reviewed_current_source_text_chars": 3959,
+    "review_note": "Reviewed official release against the saved 45-word summary. Replace fused closing words with shorter source-supported prose. No classification or AI decision change.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "The Government received an inquiry report proposing that Natura 2000 surface-water requirements, when conservation objectives are unmet by environmental quality standards, be described in site conservation plans instead. The report also proposes related measures, including precedence for stricter requirements; the Government Offices will analyse andpreparethereport."
+    },
+    "source_drift_copy_only": true,
+    "english_summary": "A Swedish inquiry proposed describing additional surface water requirements in Natura 2000 conservation plans when environmental quality standards fall short of ecological needs. It also proposed giving stricter requirements priority. Government officials will review the proposals."
+  }
+]

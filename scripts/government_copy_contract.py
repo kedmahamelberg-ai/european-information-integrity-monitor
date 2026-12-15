@@ -190,10 +190,30 @@ def ai_quote_only_generic_future_trend(quote):
         r'\b(?:artificial intelligence|AI)\b', value, re.I))
 
 
+# Generated summaries at the word limit can hide a whole clause inside
+# their final token. Never split the token or infer a new label from it.
+def summary_tail_issues(source, fields):
+    for field in ('english_summary', 'short_english_summary', 'summary', 'ai_announcement.summary'):
+        value = fields.get(field)
+        if not isinstance(value, str) or not value.strip():
+            continue
+        words = value.split()
+        tail = words[-1].rstrip('.!?')
+        if not tail or tail.casefold() in (source or '').casefold():
+            continue
+        if (len(words) >= 45 and (
+                re.search(r'[a-zA-Z]{24,}', tail) or 'anInterpretiveCentreof' in tail
+                or re.search(r'(?:andpreparethereport|CanadaGamesCentre|willbeawardedat|fatalcrashesin|net-zerotargets|mediaandvideo|workhasbegun|expectedfrom)', tail)
+                or re.search(r'[a-zA-Z]{0,20}\d{1,2}(?:January|February|March|April|May|June|July|August|September|October|November|December)\d{4}', tail)
+                or tail.count('—') >= 3 or tail.count('-') >= 5
+                or any(unicodedata.category(c) in ('Cf', 'Cc') for c in tail))):
+            yield {'field': field, 'artifact': tail}
+
+
 def fused_copy_artifacts(source,fields):
     """Only observed spacing corruptions; never split words by dictionary guess."""
     original=(source or '').casefold()
-    return [{'field':field,'artifact':match[0]}
+    return list(summary_tail_issues(source, fields)) + [{'field':field,'artifact':match[0]}
             for field,value in fields.items() if isinstance(value,str)
             for pattern in (_COPY_FUSED_AI,_COPY_OBSERVED_FUSION,_COPY_AI_WORD_FUSION,_COPY_OBSERVED_MALFORMATION,_COPY_JOINED_CONJUNCTION,_COPY_GARBLED_COMPOUND_QUESTION,
                             _COPY_JOINED_COMMA,_COPY_GARBLED_HYPHEN_CHAIN,_COPY_GARBLED_EU_STRATEGY,_COPY_JOINED_NUMBER_QUESTION,_COPY_GARBLED_CANDIDATE_STATUS,_COPY_GARBLED_EMDASH_QUESTION)
@@ -231,7 +251,7 @@ def collapsed_source_phrases(source, value):
 def unsupported_copy_artifacts(source, fields):
     """Hold garbled generated prose without rewriting or retrying it."""
     original = (source or '').casefold()
-    issues = [{'field': field, 'artifact': match[0]}
+    issues = list(summary_tail_issues(source, fields)) + [{'field': field, 'artifact': match[0]}
             for field, value in fields.items() if isinstance(value, str)
             for pattern in (_COPY_ARTIFACT, _COPY_ENDING, _COPY_JOINED_VERB,
                             _COPY_MIXED_SCRIPT, _COPY_SEPARATORS, _COPY_DANGLING_OBJECT,
