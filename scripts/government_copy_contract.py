@@ -90,6 +90,11 @@ def ai_quote_only_middle_of_list(quote):
     with a concrete AI project should supply that project's own evidence.
     """
     value = str(quote or '')
+    # A technological wave with AI as an example gives no specific AI measure.
+    if re.search(r'\btechnological revolution,? such as (?:AI|artificial intelligence),? '
+                 r'deepen informatization and digitization\b', value, re.I) and len(
+            re.findall(r'\b(?:AI|artificial intelligence)\b', value, re.I)) == 1:
+        return True
     # A generic fund's first listed sector is still a sector-list mention.
     # An amount for the overall fund does not identify a funded AI project.
     if re.search(r'\b(?:areas|sectors|industries|fields)\s+(?:like|including)\s+'
@@ -159,6 +164,17 @@ def ai_quote_names_funded_project(quote):
         r'\b[A-Z][A-Za-z0-9 .&-]{2,80}\s+is receiving:\s*\$[\d,]+'
         r'(?:\s*\([^)]{1,40}\))?\s+to invest in\b', value)
         and re.search(r'\b(?:artificial intelligence|AI)\b', value, re.I))
+
+
+def ai_quote_only_discussion(quote):
+    """A topic of conversation alone establishes no government AI action."""
+    return bool(re.fullmatch(
+        r"(?:(?:finally|also|in addition|lastly),? )?"
+        r"(?:there was (?:a )?(?:discussion|exchange of views) (?:of|on|about)|"
+        r"(?:they|the participants|participants|the ministers|the two sides|the leaders) "
+        r"(?:also )?discussed) (?:the )?(?:(?:recent |latest )?developments in )?"
+        r"(?:artificial intelligence|AI)(?: and (?:hybrid threats|cybersecurity|digitalisation|digitalization))?[.!]?",
+        " ".join(quote.split()), re.I))
 
 
 def ai_quote_only_generic_future_trend(quote):

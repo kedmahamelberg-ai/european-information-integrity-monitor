@@ -1,0 +1,26 @@
+[
+  {
+    "id": "963306a6bbcde9cd99ee",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-15T14:27:00+00:00",
+    "source_url": "https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-15-samradsfundur-med-samtokum-idnadarins",
+    "reviewed_source_sha256": "1ecff9a9628c5ac83f2620053bab4972cc7384f860372111859a1f09f1a8907d",
+    "reviewed_source_text": "15. desember 2026 / Utanríkisráðuneytið Samráðsfundur með Samtökum iðnaðarins Fulltrúar Samtaka iðnaðarins komu til samráðsfundar með starfsfólki utanríkisþjónustunnar í húsakynnum utanríkisráðuneytisins í Austurhöfn í gær. Tilgangur fundarins var að stilla saman strengi um hvernig megi best sinna hagsmunagæslu í utanríkisviðskiptum og fara yfir þróun mála á alþjóðavettvangi. „Við fórum meðal annars yfir það á þessum samráðsfundi hvernig alþjóðaviðskiptakerfið hefur tekið örum breytingum, með aukinni tollasetningu og fjölgun viðskiptahindrana af ýmsu tagi. Við ræddum um tækifæri og áskoranir fyrir Ísland í ljósi þróunarinnar og vinnu spretthóps sem ég skipaði um málefnið í haust en það liggur fyrir að hópurinn mun skila af sér tillögum að aðgerðum snemma á nýju ári,“ sagði Þorgerður Katrín Gunnarsdóttir utanríkisráðherra sem þátt tók í samráðinu. Þá var farið yfir samstarf Íslands og Evrópusambandsins á grundvelli samningsins um Evrópska efnahagssvæðið (EES) og hvernig stjórnvöld og haghafar hafa háttað hagsmunagæslu gagnvart ESB undanfarin misseri. Evrópusamstarfið hefur þróast og tekið breytingum í takt við breytta stöðu heimsmála. Þetta breytta landslag og vaxandi spenna í alþjóðaviðskiptum hefur einnig haft áhrif á EES-samstarfið og eðli þess. Í því sambandi var enn fremur farið yfir þróunina í stefnumótun ESB, forgangsmál íslenskra stjórnvalda í EES-samstarfinu og hugsanlegar umbætur sem ráðast mætti í til að tryggja öflugri framkvæmd samningsins, íslenskum neytendum og atvinnulífi til hagsbóta. Sömuleiðis var farið yfir samskiptin við Bandaríkin og þá vinnu sem hefur átt sér stað í kjölfar heimsóknar Marco Rubio, utanríkisráðherra Bandaríkjanna, til Íslands í október síðastliðnum. Einnig var rætt um viðskiptasamband Íslands og Kína og aðra mikilvæga og vaxandi markaði. Loks fór fram umræða um þróunina á sviði gervigreindar og fjölþáttaógna. Fulltrúar CERT-IS gerðu grein fyrir stöðu netöryggismála í kjölfar netárása hér á landi og víðar á undanförnum vikum, fóru yfir helstu ógnir og þróun þeirra og fóru yfir mikilvægi öflugra varna og viðbúnaðar. Var í því samhengi rætt um hvert hlutverk ólíkra aðila, stjórnvalda annars vegar og atvinnulífs hins vegar, í þessu sambandi og hvernig mætti efla viðnámsþrótt samfélagsins samhliða örum tæknibreytingum sem hafa skapað tækifæri en um leið gjörbreytt landslaginu, til að mynda þegar kemur að öryggishliðinni. Til baka Var efnið hjálplegt? Nei Já",
+    "source_evidence_fingerprint": "b01400ff4712dbc14b3cc604f2d19a7efd3c6a42343444f52924aed29c037c2e",
+    "source_identity_fingerprint": "7fdd6ce27cb953e39f24fca89a0e205849faec59e4e20624c2447a4a52a4b1db",
+    "review_note": "The only AI reference reports discussion of AI developments and hybrid threats. CERT-IS discussed cybersecurity without identifying any AI role. Preserve cyber and civil protection.",
+    "ai_discussion_only_exclusion": true,
+    "reviewed_classification_status": "provisional",
+    "ai_announcement_before": {
+      "status": "included",
+      "evidence_quote": "Finally, there was discussion of developments in artificial intelligence and hybrid threats.",
+      "headline": "Iceland Foreign Ministry Consultation Discusses AI Developments and Hybrid Threats",
+      "summary": "At a consultation with the Federation of Icelandic Industries, Iceland’s foreign minister and participants discussed developments in artificial intelligence alongside hybrid threats. CERT-IS representatives also reported on cybersecurity threats and preparedness."
+    },
+    "ai_announcement_after": {
+      "status": "excluded",
+      "reason": "discussion_only"
+    },
+    "native_discussion_quote": "Loks fór fram umræða um þróunina á sviði gervigreindar og fjölþáttaógna."
+  }
+]

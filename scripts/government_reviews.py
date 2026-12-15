@@ -1079,7 +1079,8 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             applied.append(item['id'])
             continue
         if (correction.get('ai_broad_list_exclusion') is True
-                or correction.get('ai_credential_only_exclusion') is True):
+                or correction.get('ai_credential_only_exclusion') is True
+                or correction.get('ai_discussion_only_exclusion') is True):
             # An independently read original can reject an already published
             # list-only AI verdict without changing the security classification.
             # The exact old verdict, archive identity and source body are pinned;
@@ -1088,7 +1089,7 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                        'reviewed_source_sha256','reviewed_source_text',
                        'source_evidence_fingerprint','source_identity_fingerprint',
                        'review_note','ai_broad_list_exclusion',
-                       'ai_credential_only_exclusion',
+                       'ai_credential_only_exclusion','ai_discussion_only_exclusion','native_discussion_quote',
                        'reviewed_classification_status',
                        'ai_announcement_before','ai_announcement_after'}
             source = correction.get('reviewed_source_text')
@@ -1096,8 +1097,10 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             after = correction.get('ai_announcement_after')
             reviewed_status = correction.get('reviewed_classification_status','needs_review')
             credential_only = correction.get('ai_credential_only_exclusion') is True
-            valid = (not (correction.get('ai_broad_list_exclusion') is True
-                              and credential_only)
+            discussion = correction.get('ai_discussion_only_exclusion') is True
+            valid = (sum((correction.get('ai_broad_list_exclusion') is True,
+                          credential_only, discussion)) == 1
+                     and ('native_discussion_quote' not in correction or discussion)
                      and not set(correction)-allowed
                      and correction.get('review_origin')=='source_reviewed_agent'
                      and correction.get('source_url')==item.get('url')
@@ -1121,10 +1124,20 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                           hashlib.sha256(item['text'].encode()).hexdigest()==reviewed_hash)
                      and isinstance(before,dict) and before.get('status')=='included'
                      and after=={'status':'excluded','reason':(
-                         'personnel_expertise_only' if credential_only
+                         'discussion_only' if discussion else 'personnel_expertise_only' if credential_only
                          else 'passing_sector_or_agenda_list')}
                      and item.get('ai_announcement') in (before,after))
-            if valid:
+            if valid and discussion:
+                from government_copy_contract import ai_quote_only_discussion
+                native = correction.get('native_discussion_quote')
+                valid = (isinstance(native,str) and 25 <= len(native) <= 500
+                         and native in source and source.count(native)==1
+                         and len(source)==item.get('source_text_chars')
+                         and not item.get('model_evaluation_hold')
+                         and not item.get('withhold_reason')
+                         and isinstance(before.get('evidence_quote'),str)
+                         and ai_quote_only_discussion(before['evidence_quote']))
+            elif valid:
                 from government_copy_contract import (ai_quote_only_middle_of_list,
                                                       ai_quote_only_credential)
                 valid=(isinstance(before.get('evidence_quote'),str)

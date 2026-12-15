@@ -7,8 +7,14 @@ runs:
       shell: bash
       run: |
         if ! command -v antiword >/dev/null 2>&1 || ! command -v pdftoppm >/dev/null 2>&1 || ! command -v tesseract >/dev/null 2>&1 || ! tesseract --list-langs 2>/dev/null | grep -qx ita; then
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends antiword poppler-utils tesseract-ocr tesseract-ocr-ita
+          # Restrict both operations to the signed Ubuntu archive on hosted runners.
+          # Unrelated vendor feeds can return 403 and abort an otherwise valid update.
+          ubuntu_sources=/etc/apt/sources.list.d/ubuntu.sources
+          if [[ ! -s "$ubuntu_sources" ]]; then ubuntu_sources=/etc/apt/sources.list; fi
+          test -s "$ubuntu_sources"
+          apt_opts=(-o "Dir::Etc::sourcelist=$ubuntu_sources" -o "Dir::Etc::sourceparts=-")
+          sudo apt-get "${apt_opts[@]}" update
+          sudo apt-get "${apt_opts[@]}" install -y --no-install-recommends antiword poppler-utils tesseract-ocr tesseract-ocr-ita
         fi
         antiword -h >/dev/null 2>&1 || test "$?" -eq 1
     - name: Install the pinned PDF text reader
