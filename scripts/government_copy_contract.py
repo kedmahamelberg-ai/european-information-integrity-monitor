@@ -161,6 +161,17 @@ def ai_quote_names_funded_project(quote):
         and re.search(r'\b(?:artificial intelligence|AI)\b', value, re.I))
 
 
+def ai_quote_only_discussion(quote):
+    """A topic of conversation alone establishes no government AI action."""
+    return bool(re.fullmatch(
+        r"(?:(?:finally|also|in addition|lastly),? )?"
+        r"(?:there was (?:a )?(?:discussion|exchange of views) (?:of|on|about)|"
+        r"(?:they|the participants|participants|the ministers|the two sides|the leaders) "
+        r"(?:also )?discussed) (?:the )?(?:(?:recent |latest )?developments in )?"
+        r"(?:artificial intelligence|AI)(?: and (?:hybrid threats|cybersecurity|digitalisation|digitalization))?[.!]?",
+        " ".join(quote.split()), re.I))
+
+
 def ai_quote_only_generic_future_trend(quote):
     """A forecast of AI advances alone is not evidence of an AI action.
 

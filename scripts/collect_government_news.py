@@ -3785,7 +3785,7 @@ def validate_ai_announcement_output(source, result):
         raise ModelOutputError("ai_announcement_quote_not_in_source")
     from government_copy_contract import (numbered_quote_prefix,
         numbered_quote_crosses_ordinal_item,
-        ai_quote_only_middle_of_list,ai_quote_only_credential,
+        ai_quote_only_middle_of_list,ai_quote_only_credential,ai_quote_only_discussion,
         ai_quote_names_funded_project,ai_quote_only_generic_future_trend)
     if numbered_quote_prefix(source,quote) is not None:
         raise ModelOutputError('ai_announcement_quote_crosses_numbered_item_boundary')
@@ -3795,6 +3795,8 @@ def validate_ai_announcement_output(source, result):
         raise ModelOutputError("ai_announcement_quote_lacks_ai")
     if ai_quote_only_middle_of_list(quote) and not ai_quote_names_funded_project(quote):
         raise ModelOutputError('ai_announcement_evidence_only_broad_list')
+    if ai_quote_only_discussion(quote):
+        raise ModelOutputError('ai_announcement_evidence_only_discussion')
     if ai_quote_only_generic_future_trend(quote):
         raise ModelOutputError('ai_announcement_evidence_only_future_trend')
     if ai_quote_only_credential(source, quote):
@@ -4199,6 +4201,9 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
             "substantive artificial-intelligence development, use, policy, investment, research, "
             "cooperation or risk. This is an AI-news label, independent of the security taxonomy. "
             "A concrete government AI action or position qualifies even without a security claim. "
+            "A meeting recap that only says AI developments were discussed is incidental. "
+            "Do not attach adjacent cybersecurity measures to AI without an explicit connection. "
+            "If the source gives a concrete AI action, position or risk, quote that detail. "
             "A passing reference, event attendance, future speaking advisory, institution name, "
             "AI in a list of unrelated industries, or an appointee's prior AI degree, patents, "
             "or expertise in a personnel biography does not. An appointment qualifies only "
