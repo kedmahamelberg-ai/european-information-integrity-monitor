@@ -138,11 +138,53 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
     applied, stale = [], []
     for item in items:
         retained_ai_attempt = item.get("ai_announcement_attempt") or {}
+        diagnostics_before_projection = item.get('classification_diagnostics') or {}
+        retained_body = item.get('text')
         if public:
             for field in PRIVATE_CHECKPOINT_FIELDS:
                 item.pop(field, None)
         correction = by_id.get(item.get("id"))
         if not correction:
+            continue
+        if correction.get('held_summary_ai_only') is True:
+            # A rejected summary supplies no evidence against AI relevance.
+            # Bind the independent decision to the exact original and keep
+            # every security field and private rejection unchanged.
+            from collect_government_news import validate_ai_announcement_output
+            body = correction.get('reviewed_source_text')
+            sha = correction.get('reviewed_source_sha256')
+            diag = diagnostics_before_projection
+            ai = correction.get('reviewed_ai_announcement') or {}
+            try:
+                verdict = validate_ai_announcement_output(body, ai)
+            except (KeyError, TypeError, ValueError, RuntimeError, AttributeError):
+                verdict = None
+            if (not verdict or verdict.get('status') != 'included'
+                    or correction.get('review_origin') != 'source_reviewed_agent'
+                    or correction.get('source_url') != item.get('url')
+                    or correction.get('source_evidence_fingerprint') != source_evidence_fingerprint(item)
+                    or not isinstance(body, str) or not 300 <= len(body) <= 75000
+                    or hashlib.sha256(body.encode()).hexdigest() != sha
+                    or item.get('source_text_sha256') not in (None, sha)
+                    or item.get('ai_announcement_source_reviewed_sha256') not in (None, sha)
+                    or item.get('classification_status') != 'needs_review'
+                    or item.get('classification_error') != 'unsupported_generated_copy_artifact'
+                    or item.get('ai_announcement_review_version') != 1
+                    or item.get('ai_announcement') not in (verdict, {
+                        'status':'excluded','reason':'no_ai_in_saved_monitor_record'})
+                    or item.get('human_reviewed') or item.get('source_reviewed')
+                    or item.get('source_revision_pending') or retained_ai_attempt
+                    or item.get('model_evaluation_hold') or item.get('withhold_reason')
+                    or diag.get('policy_denial') or retained_body not in (None, body)
+                    or not ((public and not diag and retained_body is None) or (
+                        diag.get('stage') == 'summary' and diag.get('source_sha256') == sha
+                        and diag.get('source_text') == retained_body == body
+                        and diag.get('request_sha256')
+                        and diag['request_sha256'] == correction.get('rejected_request_sha256')))):
+                stale.append(item['id'])
+                continue
+            item.update(ai_announcement=verdict, ai_announcement_source_reviewed_sha256=sha)
+            applied.append(item['id'])
             continue
         if 'ai_copy_followup' in correction:
             # One source review can repair a government summary and the
