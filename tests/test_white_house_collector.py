@@ -84,7 +84,7 @@ class OpeningWindowTests(unittest.TestCase):
     def test_chart_does_not_apply_the_video_cutoff_to_government_records(self):
         code=(Path(__file__).resolve().parents[1]/'apps/dashboard/app.js').read_text()
         self.assertIn("function governmentCoverageStart(){return '2026-10-01';}",code)
-        self.assertIn('${count} / ${cohort.total} labels',code)
+        self.assertIn('${c.counts.get(choice)||0} / ${c.items}',code)
 
 if __name__ == "__main__":
     unittest.main()
