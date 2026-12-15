@@ -55,7 +55,11 @@ if not gov_public.exists() and ("--live" in sys.argv or "--camera-only" in sys.a
         if error.code!=404 or "--camera-only" in sys.argv: raise
 if not gov_public.exists():
     snapshot = snapshot or {"items": []}
-    snapshot["items"] = list(canonical_government_items(snapshot["items"]).values())
+    from collect_government_news import include_china_embassy_release
+    records = canonical_government_items(snapshot["items"])
+    if any(row.get("country_code") == "CN" for row in records.values()):
+        include_china_embassy_release(records)
+    snapshot["items"] = list(records.values())
     corrections_file = ROOT / "data" / "government_corrections.json"
     corrections = load_confirmed_corrections(corrections_file)
     for item in snapshot["items"]:

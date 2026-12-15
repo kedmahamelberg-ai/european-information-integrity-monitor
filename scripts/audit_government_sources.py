@@ -11,7 +11,7 @@ import re
 import urllib.request
 import urllib.error
 
-from collect_government_news import (ClassText, HYBRID, article_text, ask_openai,
+from collect_government_news import (CN_EMBASSY_AI, ClassText, HYBRID, article_text, ask_openai,
                                      canada_release_date, fetch, literal_publisher_english,
                                      role_rationale_conflicts, source_contains_quotes, ai_reference,
                                      AI_ANNOUNCEMENT_TERMS, grant_invitation_overstatement,
@@ -55,6 +55,12 @@ def china_page_metadata(item):
     """Read the portal heading and local publication day alongside the article body."""
     _, body = fetch(item["url"], timeout=20)
     markup = body.decode("utf-8", "replace")
+    if item["url"] == CN_EMBASSY_AI:
+        title, day = ClassText("doctitle"), ClassText("date")
+        for field in (title, day):
+            field.feed(markup)
+        stamp = re.search(r"20\d\d/\d\d/\d\d", " ".join(day.parts))
+        return " ".join(title.parts), stamp[0].replace("/", "-") if stamp else None
     parser = ClassText("Artical_Title")
     parser.feed(markup)
     title = " ".join(html.unescape(" ".join(parser.parts)).split())
