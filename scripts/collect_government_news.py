@@ -3719,7 +3719,7 @@ AI_ANNOUNCEMENT_TERMS = re.compile(
     r"mākslīgais intelekts|dirbtinis intelektas|"
     r"sztuczn(?:a|ej|ą|e|ych|ego|emu|ym|ymi) inteligencj(?:a|i|ę|ą|e|om|ami|ach)|"
     r"umělá inteligence|umelá inteligencia|umjetna inteligencija|"
-    r"umetna inteligenca|veštačka inteligencija|"
+    r"umetna inteligenca|umetne inteligence|umetni inteligenci|umetno inteligenco|veštačka inteligencija|"
     r"mesterséges intelligencia|inteligența artificială|yapay zek[aâ]|"
     r"gervigreind\w*|intelliġenza artifiċjali|inteligjenc[ëa](?:s|n)? artificiale|"
     r"intel[·.]ligència artificial|вештачк[а-я]* интелигенциј[а-я]*|"
