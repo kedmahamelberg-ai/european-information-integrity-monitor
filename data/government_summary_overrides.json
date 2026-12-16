@@ -90,5 +90,17 @@
       "fault_type": "editorial_summary_validation",
       "evidence": "The complete exact English original and retained pending summary seed were inspected. The first summary exceeded 45 words before any classifier call; its overlong returned text was not retained. Use the exact-source-hash-bound reviewed summary without another summary model call, preserve the original pending checkpoint, and allow the ordinary first classification. This is not a classification approval or a human review. No AI claim is present; Nvidia/chip names alone do not establish AI."
     }
+  },
+  {
+    "id": "7e84b2b51742becefd0c",
+    "url": "https://english.www.gov.cn/news/202612/10/content_WS6b1a7e99c6d00ca5f9a0ed3c.html",
+    "source_sha256": "202930def21f33d798c8c13af11c8dd4017d1d038174e26f5ec437d729a9d610",
+    "rejected_summary_recovery": true,
+    "rejected_request_sha256": "1a11b31f56d5554ce51d100051be702741188a6d041af7ab6719ca15c541d222",
+    "short_english_summary": "China reported that since joining the WTO 25 years ago, its economy and goods trade expanded more than elevenfold and services trade more than thirteenfold. Its economy and services trade rank second globally; goods trade ranks first.",
+    "review_notes": {
+      "fault_type": "rejected_publisher_english_summary",
+      "evidence": "The complete 10 December English original and the private rejected summary, request, exact source text and hashes from run 48562557737 were inspected. The rejected output ended with malformed ',among' and an unfinished sentence. This 37-word summary follows the original's WTO growth and rankings. It replaces only the rejected summary without replay; classification and AI qualification remain unreviewed and must run under existing guards."
+    }
   }
 ]
