@@ -1,0 +1,29 @@
+[
+  {
+    "id": "5305466bc43bb13b1121",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-11T12:20:00Z",
+    "source_url": "https://primeminister.kz/kz/news/maskeude-olzhas-bektenovtin-toragalygymen-euraziyalyk-ukimetaralyk-kenestin-otyrysy-otti-32216",
+    "source_evidence_fingerprint": "c5ef6a6b2c79755ce3d69232241da13c87b739d2d53ccf6b4e207956d7129d8e",
+    "reviewed_identity": {
+      "url": "https://primeminister.kz/kz/news/maskeude-olzhas-bektenovtin-toragalygymen-euraziyalyk-ukimetaralyk-kenestin-otyrysy-otti-32216",
+      "title": "Мәскеуде Олжас Бектеновтің төрағалығымен Еуразиялық үкіметаралық кеңестің отырысы өтті",
+      "published_at": "2026-12-10T15:52:00+00:00",
+      "source_text_chars": 4975,
+      "translated_text_chars": 5136
+    },
+    "saved_source_text_sha256": null,
+    "saved_source_text_chars": 4975,
+    "reviewed_current_source_sha256": "4319149cdde829a4259fc0dd54bf3a283400fbf98b0e25403d44e97ed570fa54",
+    "reviewed_current_source_text_chars": 5062,
+    "review_note": "The complete official Kazakhstan article says Kyrgyzstan will chair the EAEU bodies in 2027. The existing summary states the correct entity and year but joins 'in2027'. The official page was independently read; the saved text hash is absent, so preserve the saved source and classification. The audit's separate factual allegations about the May AI statement and EAEU bodies are contradicted by the current saved/live copy and are not applied.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "Kazakhstan’s Prime Minister Olzhas Bektenov attended the Eurasian Intergovernmental Council meeting in Moscow on December 10, 2026. He highlighted the EAEU’s responsible-development statement on artificial intelligence and progress on digital projects, transport, industrial cooperation, trade barriers and external agreements. Kyrgyzstan will chair EAEU bodies in2027."
+    },
+    "source_drift_copy_only": true,
+    "english_summary": "Kazakhstan’s Prime Minister Olzhas Bektenov attended the Eurasian Intergovernmental Council meeting in Moscow on December 10. He highlighted the EAEU’s responsible-development statement on artificial intelligence and progress on digital projects, transport, industrial cooperation, trade barriers and external agreements. Kyrgyzstan will chair EAEU bodies in 2027."
+  }
+]

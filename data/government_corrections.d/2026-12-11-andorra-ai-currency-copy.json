@@ -1,0 +1,36 @@
+[
+  {
+    "id": "6179c59c14128465f793",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-11T10:20:03.825614+00:00",
+    "source_url": "https://www.govern.ad/ca/w/andorra-business-atrau-una-inversio-de-10-milions-d-euros-en-intel-ligencia-artificial-aplicada-a-la-lluita-contra-el-cancer",
+    "reviewed_source_sha256": "4ea44c66f3a71e7309dfcd4e40aa21054f1d552dabe25e62b17b18810893aae0",
+    "reviewed_source_text": "Andorra acollirà un projecte empresarial especialitzat en l’anàlisi de dades i l’aplicació de la intel·ligència artificial a la lluita contra el càncer. Es tracta de Valyria Biomedical Intelligence, una empresa tecnològica sorgida de Pangaea Oncology, que preveu invertir 10 milions d’euros al país durant els pròxims cinc anys i generar més de 12 llocs de treball qualificats. El projecte ha estat seleccionat en el marc del programa d’incentius d’Andorra Business per a l’atracció d’empreses d’alt valor afegit i rebrà un ajut de 800.000 euros, un cop portat a terme el projecte. La ministra de Presidència, Economia, Treball i Habitatge, i presidenta d’Andorra Business, Conxita Marsol i la directora d’Andorra Business, Judit Hidalgo, han donat a conèixer els detalls del projecte, que suposa una oportunitat per diversificar l’economia andorrana i obrir noves vies de creixement en sectors com la biotecnologia, la intel·ligència artificial i la medicina de precisió. En aquest sentit Marsol, ha explicat que “fa temps que treballem per atraure empreses que aportin valor al país i generin noves oportunitats professionals. Amb aquest projecte no només aconseguim una inversió important, sinó que obrim la porta a un sector amb molt de recorregut i en el qual Andorra té l’oportunitat de fer-se un lloc”. I ha afegit que “volem que Andorra continuï creixent, però també que ho faci en nous sectors. Hem de preparar l’economia del país per als pròxims anys i projectes com aquest ens ajuden a avançar en aquesta direcció”. Un dels aspectes més rellevants del projecte és la creació de llocs de treball especialitzats en àmbits com l’enginyeria, la ciència de dades, la recerca biomèdica i la intel·ligència artificial. “Ens interessa especialment que projectes que poden crear un efecte multiplicador de sector i que com aquest ofereixin noves sortides professionals als joves del país i que els andorrans que s’han format o que treballen a l’estranger trobin motius per tornar. Tenim talent i hem de ser capaços de generar les oportunitats perquè aquest talent es pugui desenvolupar aquí”, ha assenyalat Judit Hidalgo. Intel·ligència artificial per avançar en la lluita contra el càncer Pangaea Oncology és una companyia cotitzada en borsa especialitzada en oncologia de precisió i medicina personalitzada que treballa en el diagnòstic, la recerca i el tractament del càncer. A través de Valyria Biomedical Intelligence, la companyia desenvoluparà des d’Andorra una plataforma tecnològica que permetrà analitzar grans volums d’informació clínica, genètica i molecular de pacients oncològics mitjançant la intel·ligència artificial. L’objectiu és posar aquest coneixement a disposició dels professionals sanitaris, els investigadors i les empreses farmacèutiques per facilitar la identificació dels tractaments més adequats per a cada pacient, millorar l’eficiència dels assajos clínics i accelerar el desenvolupament de nous medicaments. Les dades s’anonimitzaran en origen i es tractaran de manera agregada, respectant la normativa en matèria de protecció de dades. L’activitat de l’empresa se centrarà en el coneixement que es pugui generar a partir de l’anàlisi de la informació, i no en la comercialització de les dades dels pacients. Una aposta per la diversificació econòmica El programa d’incentius d’Andorra Business per a l’atracció d’empreses d’alt valor afegit té com a objectiu diversificar l’economia, millorar la competitivitat del país, impulsar la innovació empresarial i generar ocupació qualificada, complementant el teixit empresarial tradicional. En el procés de selecció es va valorar l’impacte dels 21 projectes presentats sobre l’economia andorrana, la inversió prevista, la viabilitat econòmica i financera, la solidesa de les propostes i el retorn per al país.",
+    "source_evidence_fingerprint": "2e8ccb3e3d73cf7ca5f812612dffd9b5be10361e02fda4a745596fb1ff62f7ac",
+    "reviewed_identity": {
+      "url": "https://www.govern.ad/ca/w/andorra-business-atrau-una-inversio-de-10-milions-d-euros-en-intel-ligencia-artificial-aplicada-a-la-lluita-contra-el-cancer",
+      "title": "Andorra Business atrau una inversió de 10 milions d'euros en intel·ligència artificial aplicada a la lluita contra el càncer",
+      "published_at": "2026-12-09T23:00:00+00:00",
+      "source_text_chars": 3790
+    },
+    "review_note": "The complete official Andorran release states the planned AI cancer-data platform, five-year €10 million investment, and €800,000 incentive payable after the project is carried out. Replace only the malformed announcement summary. The held translation/model rejection, labels, date and source identity remain unchanged.",
+    "review_scope": [
+      "ai_announcement.summary"
+    ],
+    "ai_copy_only": true,
+    "ai_announcement_before": {
+      "status": "included",
+      "evidence_quote": "A través de Valyria Biomedical Intelligence, la companyia desenvoluparà des d’Andorra una plataforma tecnològica que permetrà analitzar grans volums d’informació clínica, genètica i molecular de pacients oncològics mitjançant la intel·ligència artificial.",
+      "headline": "Valyria plans an Andorran AI platform to analyze cancer patient data and support precision treatment",
+      "summary": "Pangaea Oncology plans to develop an AI platform in Andorra through Valyria Biomedical Intelligence, analyzing clinical, genetic and molecular cancer data to help identify suitable treatments, improve clinical trials and accelerate drug development. The project is expected to invest €10 million over five years; an€800,000incentiveisconditionaloncompletion."
+    },
+    "ai_announcement": {
+      "status": "included",
+      "evidence_quote": "A través de Valyria Biomedical Intelligence, la companyia desenvoluparà des d’Andorra una plataforma tecnològica que permetrà analitzar grans volums d’informació clínica, genètica i molecular de pacients oncològics mitjançant la intel·ligència artificial.",
+      "headline": "Valyria plans an Andorran AI platform to analyze cancer patient data and support precision treatment",
+      "summary": "Pangaea Oncology’s Valyria Biomedical Intelligence plans an Andorran AI platform to analyze cancer data for treatment choices, trials and drug development. It expects to invest €10 million over five years and receive an €800,000 incentive after completing the project."
+    },
+    "native_decision_quote": "El projecte ha estat seleccionat en el marc del programa d’incentius d’Andorra Business per a l’atracció d’empreses d’alt valor afegit i rebrà un ajut de 800.000 euros, un cop portat a terme el projecte.",
+    "native_ai_quote": "A través de Valyria Biomedical Intelligence, la companyia desenvoluparà des d’Andorra una plataforma tecnològica que permetrà analitzar grans volums d’informació clínica, genètica i molecular de pacients oncològics mitjançant la intel·ligència artificial."
+  }
+]
