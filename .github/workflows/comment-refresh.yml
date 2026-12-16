@@ -1,13 +1,7 @@
 name: Refresh comments under corrected minimum
 on:
-  push:
-    branches: [main]
-    paths: [".github/research-refresh.trigger"]
-  schedule:
-    - cron: "17 15,19 * * 0"
-      timezone: "Europe/Amsterdam"
-    - cron: "17 19 * * 1"
-      timezone: "Europe/Amsterdam"
+  # The independent hourly source-audit clock dispatches due saved-text refreshes.
+  # See scripts/comment_refresh_backstop.py; keep manual exact-ID recovery available.
   workflow_dispatch:
     inputs:
       batch:
@@ -20,6 +14,7 @@ on:
         type: string
 permissions:
   contents: read
+  actions: write
 concurrency:
   group: eiim-research
   cancel-in-progress: false
@@ -39,10 +34,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install test and inference dependencies
+        run: pip install '.[live,government]'
       - name: Test threshold and restart behavior
         run: PYTHONPATH=src python -m unittest discover -s tests -q
-      - name: Install local inference dependencies
-        run: pip install '.[live]'
       - name: Resolve newest retained batch for the weekly schedule
         shell: bash
         run: |
@@ -99,6 +94,10 @@ jobs:
           fi
           echo '::warning::Retrying only unfinished saved-text classifications once.'
           run_hybrid
+      - name: Request full publication after saved classifications
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/dispatch_research_publication.py
       - name: Publish hybrid summary even after a partial run
         if: always()
         run: |

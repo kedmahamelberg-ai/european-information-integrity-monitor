@@ -1,0 +1,48 @@
+{
+  "evidence_status": "reported",
+  "evidence_quote": "PR262146 The Government welcomes with satisfaction the judgment delivered this morning by the First Hall of the Civil Court in the case brought by BirdLife Malta against the Government and several other entities concerning the decision to open the spring hunting season for turtle doves in 2022.",
+  "roles": [],
+  "viewpoint_structure": "single_viewpoint",
+  "viewpoints": [
+    {
+      "speaker": "The Government of Malta",
+      "summary": "Welcomes the court judgment and says it will examine it while remaining committed to safeguarding traditions and acting in the best interests of Maltese and Gozitans.",
+      "target": "The judgment and the Government’s stated commitments",
+      "speaker_sentiment": "positive",
+      "evidence_quote": "The Government will carefully examine the judgment and the Court’s considerations, while remaining committed to safeguarding traditions and acting in the best interests of the Maltese and Gozitans."
+    }
+  ],
+  "confidence": 0.97,
+  "short_rationale": "The release reports a court judgment concerning the 2022 spring hunting season and the Government’s response. It does not state a concrete security risk, protection measure, essential-system dependency, territorial claim, or collective resilience action.",
+  "ticker_message": "Malta’s government welcomes a judgment on the 2022 spring hunting season and says it will examine the court’sconsiderations.",
+  "topics": [],
+  "relevance": "not_related",
+  "topic_evidence": {
+    "water": "",
+    "energy": "",
+    "food_security": "",
+    "critical_minerals_resources": "",
+    "climate_environment": "",
+    "critical_infrastructure": "",
+    "health_biosecurity": "",
+    "economic_financial_security": "",
+    "technology_supply_chains": "",
+    "cyber": "",
+    "information_influence": "",
+    "political_institutions": "",
+    "sovereignty_borders": "",
+    "military_defence": "",
+    "armed_conflict": "",
+    "nuclear_cbrn": "",
+    "terrorism_organised_crime": "",
+    "migration_displacement": "",
+    "diplomacy_alliances": "",
+    "maritime_security": "",
+    "space_security": "",
+    "civil_protection": "",
+    "other_security": "",
+    "artificial_intelligence": "",
+    "bioweapons": ""
+  },
+  "topic_contract_version": "government-topics-2"
+}

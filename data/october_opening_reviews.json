@@ -1,0 +1,517 @@
+[
+  {
+    "id": "b65b3347e190a0404ed0",
+    "url": "https://www.whitehouse.gov/briefings-statements/2026/10/presidential-message-on-national-cybersecurity-awareness-month/",
+    "source_sha256": "704dc3bf1ced01f3097fe2e6e3576ea20ec31100e2633fd42c104362cb6b100d",
+    "source_fingerprint": "7ae6ee2f244c2ea42900b8d7a8a1ae49e1bed785142d3ebfb13a140818d91854",
+    "before": null,
+    "decision": {
+      "status": "included",
+      "evidence_quote": "harness the power of American Super Intelligence to identify cybersecurity vulnerabilities at rapid speed",
+      "headline": "White House describes using AI to protect critical infrastructure",
+      "summary": "President Trump said the GOLD EAGLE partnership between the federal government and US companies uses AI to find cybersecurity vulnerabilities and protect critical infrastructure. The White House called the technology “Super Intelligence.”"
+    },
+    "native_evidence": "harness the power of American Super Intelligence to identify cybersecurity vulnerabilities at rapid speed",
+    "new_record": {
+      "country": "United States",
+      "country_code": "US",
+      "url": "https://www.whitehouse.gov/briefings-statements/2026/10/presidential-message-on-national-cybersecurity-awareness-month/",
+      "title": "Presidential Message on National Cybersecurity Awareness Month",
+      "published_at": "2026-10-02T18:28:12+00:00",
+      "published_date": "2026-10-02",
+      "publication_precision": "instant",
+      "id": "b65b3347e190a0404ed0",
+      "english_summary": "President Trump said the GOLD EAGLE partnership between the federal government and US companies uses AI to find cybersecurity vulnerabilities and protect critical infrastructure. The White House called the technology “Super Intelligence.”",
+      "ticker_message": "White House describes using AI to find cyber vulnerabilities and protect critical infrastructure.",
+      "topics": [
+        "cyber",
+        "artificial_intelligence",
+        "critical_infrastructure"
+      ],
+      "primary_narrative": "cyber",
+      "secondary_narratives": [
+        "artificial_intelligence",
+        "critical_infrastructure"
+      ],
+      "classification_status": "provisional",
+      "source_reviewed": true,
+      "human_reviewed": false,
+      "related": true,
+      "relevance": "related",
+      "evidence_status": "reported",
+      "evidence_quote": "harness the power of American Super Intelligence to identify cybersecurity vulnerabilities at rapid speed",
+      "roles": [],
+      "viewpoint_structure": "single_viewpoint",
+      "viewpoints": [
+        {
+          "speaker": "Donald Trump",
+          "summary": "President Trump said the GOLD EAGLE partnership between the federal government and US companies uses AI to find cybersecurity vulnerabilities and protect critical infrastructure. The White House called the technology “Super Intelligence.”",
+          "target": "US cybersecurity",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "harness the power of American Super Intelligence to identify cybersecurity vulnerabilities at rapid speed"
+        }
+      ],
+      "short_rationale": "The White House describes a public-private partnership using AI to detect cyber vulnerabilities and protect critical infrastructure.",
+      "source_text_chars": 2768,
+      "translated_text_chars": 2768,
+      "translation_complete": true,
+      "review_sample": false,
+      "calibration_item": false
+    }
+  },
+  {
+    "id": "3d39ac0a9b4304bf7997",
+    "url": "https://www.whitehouse.gov/releases/2026/10/us-leads-international-coalition-to-endorse-kyoto-vision-for-a-golden-age-of-science/",
+    "source_sha256": "13d30820c6aaa3844cded29b263ea697e675d49f75dbfafb9204fc2c412134d6",
+    "source_fingerprint": "22534ca53f3d474f38a1d860b91c05286e6db5b9fba4318149fa71f4eddec22c",
+    "before": {
+      "status": "unverified",
+      "reason": "ModelOutputError:ai_announcement_quote_not_in_source"
+    },
+    "decision": {
+      "status": "included",
+      "evidence_quote": "Harnessing super intelligence for science: Ministers recognized that SI is both accelerating existing research tasks and enabling entirely new forms of inquiry.",
+      "headline": "US and 16 other countries endorse wider access to AI for scientific research",
+      "summary": "At the Kyoto forum, ministers pledged to expand researchers’ access to AI tools, scientific data, computing infrastructure and experimental facilities. The White House described the technology as “super intelligence.”"
+    },
+    "native_evidence": "Harnessing super intelligence for science: Ministers recognized that SI is both accelerating existing research tasks and enabling entirely new forms of inquiry."
+  },
+  {
+    "id": "f4a9ad0d2501cfbd3450",
+    "url": "https://www.admin.ch/de/newnsb/NJ04UgpFFUoA",
+    "source_sha256": "f3345135df6b388266f45caabd7970e78ad897fe50517f7204ee18db8ee7132c",
+    "source_fingerprint": "1040ee4fd3ecec4b67f68ac771bc3b19a536db5b0891d5c8eb561a48805f69d0",
+    "before": {
+      "status": "unverified",
+      "reason": "ModelOutputError:ai_announcement_quote_lacks_ai"
+    },
+    "decision": {
+      "status": "included",
+      "evidence_quote": "Gemäss der vom Bundesrat festgelegten Vision nutzt die Bundesverwaltung die Automatisierung und die künstliche Intelligenz als strategische digitale Fähigkeiten zur wirkungsvollen, effizienten und resilienten Erfüllung ihres gesetzlichen Auftrags.",
+      "headline": "Swiss Federal Council adopts guidelines for AI and automation in federal services",
+      "summary": "Switzerland’s Federal Council adopted a report on using AI and automation to maintain public services as workloads rise and staffing tightens. Priorities include translation, processing applications and checking financial transactions."
+    },
+    "native_evidence": "Gemäss der vom Bundesrat festgelegten Vision nutzt die Bundesverwaltung die Automatisierung und die künstliche Intelligenz als strategische digitale Fähigkeiten zur wirkungsvollen, effizienten und resilienten Erfüllung ihres gesetzlichen Auftrags.",
+    "topics_before": [
+      "technology_supply_chains",
+      "economic_financial_security"
+    ],
+    "rationale": "The Federal Council explicitly links AI and automation to maintaining federal services despite rising data volumes and fewer staff.",
+    "ticker": "Switzerland plans AI and automation to maintain federal services with fewer staff."
+  },
+  {
+    "id": "0fe138e23ddc38eeb320",
+    "url": "https://primeminister.kz/kz/news/ai-digital-bridge-2026-halykaralyk-forumy-oz-zhumysyn-korytyndylady-31951",
+    "source_sha256": "5b14da30c8294085119394a8897a2502f2a1713be5cfaa22dd3b98184d909c40",
+    "source_fingerprint": "3d5351162de4a4ae0e9c86f369f3b81c885a25b3ef15b948848cfd86af35e4b3",
+    "before": {
+      "status": "unverified",
+      "reason": "ModelOutputError:ai_announcement_quote_lacks_ai"
+    },
+    "decision": {
+      "status": "included",
+      "evidence_quote": "GovTech Project of the Year – egov.GPT, табиғи тілдегі сұраныстар арқылы мемлекеттік қызметтер алуға мүмкіндік беретін жасанды интеллект платформасы",
+      "headline": "Kazakhstan recognises AI platform for accessing public services",
+      "summary": "At AI & Digital Bridge 2026, Kazakhstan awarded egov.GPT its government technology prize. The AI platform lets people request public services in everyday language. The prime minister also reviewed AI tools for education and finance."
+    },
+    "native_evidence": "GovTech Project of the Year – egov.GPT, табиғи тілдегі сұраныстар арқылы мемлекеттік қызметтер алуға мүмкіндік беретін жасанды интеллект платформасы"
+  },
+  {
+    "id": "fb1b908345c517c232a0",
+    "url": "https://gouvernement.lu/fr/actualites/toutes_actualites/communiques/2026/01-janvier/01-secteur-audiovisuel.html",
+    "source_sha256": "f5d26feebdacd3abd9521bfdd8c025cb22914dda6276d75a988b40b5bba08184",
+    "source_fingerprint": "12f30fb4cfe7258b459ca2a3b27690a7fb8e5392510bd2610b7af823a00fee03",
+    "before": {
+      "status": "included",
+      "evidence_quote": "Dans un contexte de profondes transformations liées notamment aux nouveaux usages, aux plateformes, aux opportunités de l'intelligence artificielle et aux évolutions du financement, la stratégie portera entre autres sur le développement des acteurs du secteur",
+      "headline": "Luxembourg Launches Audiovisual Strategy Process Addressing AI Opportunities",
+      "summary": "Luxembourg’s Ministry of Culture and Ministry of State announced work on a national audiovisual strategy, to be developed with sector participants. The strategy will address opportunities from artificial intelligence alongside other changes; a launch day is planned for autumn."
+    },
+    "decision": {
+      "status": "excluded",
+      "reason": "incidental_ai_reference"
+    },
+    "native_evidence": "aux plateformes, aux opportunités de l'intelligence artificielle et aux évolutions du financement"
+  },
+  {
+    "id": "7beefa4b6860dedefcde",
+    "url": "https://www.whitehouse.gov/fact-sheets/2026/10/fact-sheet-president-donald-j-trump-announces-medicare-improvement-fund-payments-for-seniors/",
+    "source_sha256": "f9d1636cc143cb03a0eab3d33488736556454d860a291d1f8ab04632e340a030",
+    "source_fingerprint": "7e34c30909eb92e71775445a8408e32befdfe4406c777ab8ef5a1a1753be376a",
+    "before": null,
+    "decision": {
+      "status": "excluded",
+      "reason": "no_explicit_ai_reference"
+    },
+    "native_evidence": "one-time payments of $90 per person",
+    "new_record": {
+      "country": "United States",
+      "country_code": "US",
+      "url": "https://www.whitehouse.gov/fact-sheets/2026/10/fact-sheet-president-donald-j-trump-announces-medicare-improvement-fund-payments-for-seniors/",
+      "title": "Fact Sheet: President Donald J. Trump Announces Medicare Improvement Fund Payments for Seniors",
+      "published_at": "2026-10-03T03:01:43+00:00",
+      "published_date": "2026-10-02",
+      "publication_precision": "instant",
+      "id": "7beefa4b6860dedefcde",
+      "english_summary": "The White House announced a one-time $90 payment for eligible Medicare Part B enrollees. It said more than 20 million people would receive help with premiums.",
+      "ticker_message": "The White House announced a one-time $90 payment for eligible Medicare Part B enrollees.",
+      "topics": [],
+      "primary_narrative": "none_unclear",
+      "secondary_narratives": [],
+      "classification_status": "provisional",
+      "source_reviewed": true,
+      "human_reviewed": false,
+      "related": false,
+      "relevance": "not_related",
+      "evidence_status": "reported",
+      "evidence_quote": "one-time payments of $90 per person",
+      "roles": [],
+      "viewpoint_structure": "single_viewpoint",
+      "viewpoints": [
+        {
+          "speaker": "White House",
+          "summary": "The White House announced a one-time $90 payment for eligible Medicare Part B enrollees. It said more than 20 million people would receive help with premiums.",
+          "target": "Fact Sheet: President Donald J. Trump Announces Medicare Improvement Fund Payments for Seniors",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "one-time payments of $90 per person"
+        }
+      ],
+      "short_rationale": "Premium assistance concerns benefit payments rather than a collective health threat.",
+      "source_text_chars": 4289,
+      "translated_text_chars": 4289,
+      "translation_complete": true,
+      "review_sample": false,
+      "calibration_item": false
+    }
+  },
+  {
+    "id": "0f98cd7fa5900b45150b",
+    "url": "https://www.whitehouse.gov/presidential-actions/2026/10/national-manufacturing-day-2026/",
+    "source_sha256": "ee48ec98b980643cda8eece53382e5d344104a4b1e07296e476c90c5761ae7d4",
+    "source_fingerprint": "04a780bac8c2985c8e20379491c9a7422d6b4e88bd4596c0b543605b72c34d59",
+    "before": null,
+    "decision": {
+      "status": "excluded",
+      "reason": "no_explicit_ai_reference"
+    },
+    "native_evidence": "I have imposed powerful tariffs to protect American workers and businesses from unfair trade practices",
+    "new_record": {
+      "country": "United States",
+      "country_code": "US",
+      "url": "https://www.whitehouse.gov/presidential-actions/2026/10/national-manufacturing-day-2026/",
+      "title": "National Manufacturing Day, 2026",
+      "published_at": "2026-10-02T19:29:58+00:00",
+      "published_date": "2026-10-02",
+      "publication_precision": "instant",
+      "id": "0f98cd7fa5900b45150b",
+      "english_summary": "President Trump promoted tariffs and tax incentives to bring manufacturing back to the United States. His National Manufacturing Day proclamation described investment in factories and protection from unfair trade practices.",
+      "ticker_message": "President Trump promoted tariffs and tax incentives to bring manufacturing back to the United States.",
+      "topics": [
+        "economic_financial_security"
+      ],
+      "primary_narrative": "economic_financial_security",
+      "secondary_narratives": [],
+      "classification_status": "provisional",
+      "source_reviewed": true,
+      "human_reviewed": false,
+      "related": true,
+      "relevance": "related",
+      "evidence_status": "reported",
+      "evidence_quote": "I have imposed powerful tariffs to protect American workers and businesses from unfair trade practices",
+      "roles": [],
+      "viewpoint_structure": "single_viewpoint",
+      "viewpoints": [
+        {
+          "speaker": "White House",
+          "summary": "President Trump promoted tariffs and tax incentives to bring manufacturing back to the United States. His National Manufacturing Day proclamation described investment in factories and protection from unfair trade practices.",
+          "target": "National Manufacturing Day, 2026",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "I have imposed powerful tariffs to protect American workers and businesses from unfair trade practices"
+        }
+      ],
+      "short_rationale": "The proclamation presents tariffs as protection against unfair trade practices and a way to restore domestic production.",
+      "source_text_chars": 3503,
+      "translated_text_chars": 3503,
+      "translation_complete": true,
+      "review_sample": false,
+      "calibration_item": false
+    }
+  },
+  {
+    "id": "f5f26f388aef20bcd46f",
+    "url": "https://www.whitehouse.gov/briefings-statements/2026/10/presidential-message-on-down-syndrome-awareness-month-6778/",
+    "source_sha256": "b18721b3e60735bc0a9952fe1a94a6e8336b9506713c57c3784890126a361804",
+    "source_fingerprint": "bd434d0b24d1e2475658b33b0accf6d30806e2c2dda4a39abe319beb1847176c",
+    "before": null,
+    "decision": {
+      "status": "excluded",
+      "reason": "no_explicit_ai_reference"
+    },
+    "native_evidence": "advancing the research that delivers new treatments",
+    "new_record": {
+      "country": "United States",
+      "country_code": "US",
+      "url": "https://www.whitehouse.gov/briefings-statements/2026/10/presidential-message-on-down-syndrome-awareness-month-6778/",
+      "title": "Presidential Message on Down Syndrome Awareness Month",
+      "published_at": "2026-10-02T18:30:00+00:00",
+      "published_date": "2026-10-02",
+      "publication_precision": "instant",
+      "id": "f5f26f388aef20bcd46f",
+      "english_summary": "President Trump pledged support for Down syndrome research and greater opportunities for people with Down syndrome.",
+      "ticker_message": "President Trump pledged support for Down syndrome research and greater opportunities for people with Down syndrome.",
+      "topics": [],
+      "primary_narrative": "none_unclear",
+      "secondary_narratives": [],
+      "classification_status": "provisional",
+      "source_reviewed": true,
+      "human_reviewed": false,
+      "related": false,
+      "relevance": "not_related",
+      "evidence_status": "reported",
+      "evidence_quote": "advancing the research that delivers new treatments",
+      "roles": [],
+      "viewpoint_structure": "single_viewpoint",
+      "viewpoints": [
+        {
+          "speaker": "White House",
+          "summary": "President Trump pledged support for Down syndrome research and greater opportunities for people with Down syndrome.",
+          "target": "Presidential Message on Down Syndrome Awareness Month",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "advancing the research that delivers new treatments"
+        }
+      ],
+      "short_rationale": "The message focuses on individual care and inclusion.",
+      "source_text_chars": 2230,
+      "translated_text_chars": 2230,
+      "translation_complete": true,
+      "review_sample": false,
+      "calibration_item": false
+    }
+  },
+  {
+    "id": "859b076e6381de858289",
+    "url": "https://www.whitehouse.gov/briefings-statements/2026/10/presidential-message-on-national-domestic-violence-awareness-month/",
+    "source_sha256": "10855240d202302c40f55afdfcec32fb58e92db4c2acbd6eaab599abf32e28c3",
+    "source_fingerprint": "a066fee885602203d4102dfab1935e9b6034ec76429bf7d08be4ab2f35884da5",
+    "before": null,
+    "decision": {
+      "status": "excluded",
+      "reason": "no_explicit_ai_reference"
+    },
+    "native_evidence": "giving law enforcement the tools and resources they need to prevent domestic violence",
+    "new_record": {
+      "country": "United States",
+      "country_code": "US",
+      "url": "https://www.whitehouse.gov/briefings-statements/2026/10/presidential-message-on-national-domestic-violence-awareness-month/",
+      "title": "Presidential Message on National Domestic Violence Awareness Month",
+      "published_at": "2026-10-02T18:25:08+00:00",
+      "published_date": "2026-10-02",
+      "publication_precision": "instant",
+      "id": "859b076e6381de858289",
+      "english_summary": "President Trump pledged support for law enforcement to prevent domestic violence and hold perpetrators accountable.",
+      "ticker_message": "President Trump pledged support for law enforcement to prevent domestic violence and hold perpetrators accountable.",
+      "topics": [],
+      "primary_narrative": "none_unclear",
+      "secondary_narratives": [],
+      "classification_status": "provisional",
+      "source_reviewed": true,
+      "human_reviewed": false,
+      "related": false,
+      "relevance": "not_related",
+      "evidence_status": "reported",
+      "evidence_quote": "giving law enforcement the tools and resources they need to prevent domestic violence",
+      "roles": [],
+      "viewpoint_structure": "single_viewpoint",
+      "viewpoints": [
+        {
+          "speaker": "White House",
+          "summary": "President Trump pledged support for law enforcement to prevent domestic violence and hold perpetrators accountable.",
+          "target": "Presidential Message on National Domestic Violence Awareness Month",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "giving law enforcement the tools and resources they need to prevent domestic violence"
+        }
+      ],
+      "short_rationale": "The message addresses household safety and individual criminal accountability without a distinct national security measure.",
+      "source_text_chars": 1861,
+      "translated_text_chars": 1861,
+      "translation_complete": true,
+      "review_sample": false,
+      "calibration_item": false
+    }
+  },
+  {
+    "id": "be3d44c79ef0add57e53",
+    "url": "https://www.whitehouse.gov/briefings-statements/2026/10/presidential-message-on-national-breast-cancer-awareness-month-a680/",
+    "source_sha256": "d78c850f63738a95432e3cf2c5e182a82e5776596c9d60b8da4cb4bb11247b4e",
+    "source_fingerprint": "9039c50c93cceb9cb1943ab3f9ecf7ec2ae5d0e6e2d4243d904997d3b04b3a85",
+    "before": null,
+    "decision": {
+      "status": "excluded",
+      "reason": "no_explicit_ai_reference"
+    },
+    "native_evidence": "advancing cutting-edge research, treatment options, and innovative therapies",
+    "new_record": {
+      "country": "United States",
+      "country_code": "US",
+      "url": "https://www.whitehouse.gov/briefings-statements/2026/10/presidential-message-on-national-breast-cancer-awareness-month-a680/",
+      "title": "Presidential Message on National Breast Cancer Awareness Month",
+      "published_at": "2026-10-02T18:20:21+00:00",
+      "published_date": "2026-10-02",
+      "publication_precision": "instant",
+      "id": "be3d44c79ef0add57e53",
+      "english_summary": "President Trump called for better breast cancer research and treatment and recognised survivors and caregivers.",
+      "ticker_message": "President Trump called for better breast cancer research and treatment and recognised survivors and caregivers.",
+      "topics": [],
+      "primary_narrative": "none_unclear",
+      "secondary_narratives": [],
+      "classification_status": "provisional",
+      "source_reviewed": true,
+      "human_reviewed": false,
+      "related": false,
+      "relevance": "not_related",
+      "evidence_status": "reported",
+      "evidence_quote": "advancing cutting-edge research, treatment options, and innovative therapies",
+      "roles": [],
+      "viewpoint_structure": "single_viewpoint",
+      "viewpoints": [
+        {
+          "speaker": "White House",
+          "summary": "President Trump called for better breast cancer research and treatment and recognised survivors and caregivers.",
+          "target": "Presidential Message on National Breast Cancer Awareness Month",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "advancing cutting-edge research, treatment options, and innovative therapies"
+        }
+      ],
+      "short_rationale": "The awareness message focuses on research and patient care.",
+      "source_text_chars": 1879,
+      "translated_text_chars": 1879,
+      "translation_complete": true,
+      "review_sample": false,
+      "calibration_item": false
+    }
+  },
+  {
+    "id": "96db4cc26bf8ad3be824",
+    "url": "https://www.whitehouse.gov/releases/2026/10/new-report-dsa-policies-would-cost-americans-trillions/",
+    "source_sha256": "8bfc8d82c29de54e3adc205376a6a273a906910147b1353ebfd80c7a7a3dc6c0",
+    "source_fingerprint": "084b3cf8f51c7484785631b9234b39d2285b24b215a211f0cdbdcd1b450aa9fa",
+    "before": null,
+    "decision": {
+      "status": "excluded",
+      "reason": "no_explicit_ai_reference"
+    },
+    "native_evidence": "securing the border and deporting over three million illegal immigrants",
+    "new_record": {
+      "country": "United States",
+      "country_code": "US",
+      "url": "https://www.whitehouse.gov/releases/2026/10/new-report-dsa-policies-would-cost-americans-trillions/",
+      "title": "New Report: DSA Policies Would Cost Americans Trillions",
+      "published_at": "2026-10-01T22:22:29+00:00",
+      "published_date": "2026-10-01",
+      "publication_precision": "instant",
+      "id": "96db4cc26bf8ad3be824",
+      "english_summary": "The White House criticised proposed spending and immigration policies. It cited border enforcement and claimed the administration had deported more than three million people.",
+      "ticker_message": "The White House criticised proposed spending and immigration policies.",
+      "topics": [
+        "migration_displacement",
+        "sovereignty_borders"
+      ],
+      "primary_narrative": "migration_displacement",
+      "secondary_narratives": [
+        "sovereignty_borders"
+      ],
+      "classification_status": "provisional",
+      "source_reviewed": true,
+      "human_reviewed": false,
+      "related": true,
+      "relevance": "related",
+      "evidence_status": "reported",
+      "evidence_quote": "securing the border and deporting over three million illegal immigrants",
+      "roles": [],
+      "viewpoint_structure": "single_viewpoint",
+      "viewpoints": [
+        {
+          "speaker": "White House",
+          "summary": "The White House criticised proposed spending and immigration policies. It cited border enforcement and claimed the administration had deported more than three million people.",
+          "target": "New Report: DSA Policies Would Cost Americans Trillions",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "securing the border and deporting over three million illegal immigrants"
+        }
+      ],
+      "short_rationale": "The White House describes enforcement at the border and deportations.",
+      "source_text_chars": 3682,
+      "translated_text_chars": 3682,
+      "translation_complete": true,
+      "review_sample": false,
+      "calibration_item": false
+    }
+  },
+  {
+    "id": "154ee1d68be3e036383b",
+    "url": "https://www.whitehouse.gov/releases/2026/10/nearly-two-years-in-president-trump-is-still-stacking-historic-wins-at-record-speed/",
+    "source_sha256": "003e972dce3a937d29fa7ece1c8f7b0afb3229937106ff6ab76f067e4e33a2a0",
+    "source_fingerprint": "773627d12f2989076ad72da5fa9a036983e2d4bd35f74fbfd3dabd651dc601dc",
+    "before": null,
+    "decision": {
+      "status": "excluded",
+      "reason": "no_explicit_ai_reference"
+    },
+    "native_evidence": "The Department of War unveiled a plan to protect the 2026 midterm elections from foreign interference.",
+    "new_record": {
+      "country": "United States",
+      "country_code": "US",
+      "url": "https://www.whitehouse.gov/releases/2026/10/nearly-two-years-in-president-trump-is-still-stacking-historic-wins-at-record-speed/",
+      "title": "Nearly Two Years In, President Trump Is Still Stacking Historic Wins at Record Speed",
+      "published_at": "2026-10-01T17:43:08+00:00",
+      "published_date": "2026-10-01",
+      "publication_precision": "instant",
+      "id": "154ee1d68be3e036383b",
+      "english_summary": "The White House listed actions on visa restrictions, strategic minerals, electricity grids and election security. It also reported new measures against drug trafficking and drone threats.",
+      "ticker_message": "The White House listed actions on visa restrictions, strategic minerals, electricity grids and election security.",
+      "topics": [
+        "political_institutions",
+        "migration_displacement",
+        "critical_minerals_resources",
+        "energy",
+        "critical_infrastructure",
+        "terrorism_organised_crime",
+        "military_defence",
+        "technology_supply_chains"
+      ],
+      "primary_narrative": "political_institutions",
+      "secondary_narratives": [
+        "migration_displacement",
+        "critical_minerals_resources",
+        "energy",
+        "critical_infrastructure",
+        "terrorism_organised_crime",
+        "military_defence",
+        "technology_supply_chains"
+      ],
+      "classification_status": "provisional",
+      "source_reviewed": true,
+      "human_reviewed": false,
+      "related": true,
+      "relevance": "related",
+      "evidence_status": "reported",
+      "evidence_quote": "The Department of War unveiled a plan to protect the 2026 midterm elections from foreign interference.",
+      "roles": [],
+      "viewpoint_structure": "single_viewpoint",
+      "viewpoints": [
+        {
+          "speaker": "White House",
+          "summary": "The White House listed actions on visa restrictions, strategic minerals, electricity grids and election security. It also reported new measures against drug trafficking and drone threats.",
+          "target": "Nearly Two Years In, President Trump Is Still Stacking Historic Wins at Record Speed",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "The Department of War unveiled a plan to protect the 2026 midterm elections from foreign interference."
+        }
+      ],
+      "short_rationale": "The statement cites election protection, visa controls, a strategic minerals reserve, grid upgrades, domestic production of essential medicines, cartel sanctions and drone defence.",
+      "source_text_chars": 4893,
+      "translated_text_chars": 4893,
+      "translation_complete": true,
+      "review_sample": false,
+      "calibration_item": false
+    }
+  }
+]

@@ -11,7 +11,7 @@
   }
   function pageTitle() {
     const section = location.pathname === '/' ? location.hash?.slice(1) || 'monitor' : '';
-    return titles[section] ? titles[section] + ' | European Security Monitor' : document.title;
+    return titles[section] ? titles[section] + ' | European AI Security Monitor' : document.title;
   }
   function clearAnalyticsCookies() {
     try {

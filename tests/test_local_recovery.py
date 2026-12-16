@@ -95,6 +95,20 @@ class LocalRecoveryTests(unittest.TestCase):
         self.assertEqual(recovery.candidates([old,fresh],[row(2,'AudioAccessUnavailable')],now),[fresh,old])
         self.assertEqual(recovery.candidates([old],[row(2,'AudioNoUsableSpeech')],now),[])
 
+    def test_newest_week_precedes_older_untouched_sources(self):
+        now = datetime(2026, 12, 14, tzinfo=timezone.utc)
+        older = {'id': 'abcdefghijk', 'batch': '2026-W49'}
+        current = {'id': '12345678901', 'batch': '2026-W50'}
+        due_retry = {'record': {
+            'batch_id': current['batch'], 'video_id': current['id'],
+            'payload': {
+                'audio_attempted_at': (now - timedelta(days=2)).isoformat(),
+                'failure_reason': 'AudioAccessUnavailable',
+            },
+        }}
+        self.assertEqual(recovery.candidates([older, current], [due_retry], now),
+                         [current, older])
+
 class ContinuationTests(unittest.TestCase):
     def run_queue(self, size, *, seconds_per_video=1, budget=14400, blocked=False):
         clock = [0]
@@ -121,6 +135,20 @@ class ContinuationTests(unittest.TestCase):
             lambda source, result: written.append(source['id']), states.append,
             reader_factory=Reader, clock=lambda:clock[0], max_seconds=budget)
         return result, readers, written, states
+
+    def test_source_duration_reaches_audio_worker(self):
+        seen = []
+        class Reader:
+            def __init__(self, max_videos, max_seconds):
+                self.stopped = None
+            def check(self, source):
+                seen.append(source)
+                return {"eligible": False, "failure_reason": "AudioTimedOut"}
+        source = {"id": "abcdefghijk", "batch": "2026-W50",
+                  "engagement": {"duration": "PT1H17M27S"}}
+        recovery.recover_queue([source], lambda *_: None, lambda *_: None,
+                               reader_factory=Reader)
+        self.assertEqual(seen[0]["engagement"]["duration"], "PT1H17M27S")
 
     def test_157_sources_continue_across_80_source_boundary_without_duplicates(self):
         final, readers, written, states = self.run_queue(157)

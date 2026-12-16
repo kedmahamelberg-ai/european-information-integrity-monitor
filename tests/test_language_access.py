@@ -60,6 +60,26 @@ class LanguageAccessTests(unittest.TestCase):
         self.assertEqual(result["status"], "english_access_unverified")
         self.assertEqual(result["failure_reason"], "IpBlocked")
 
+    def test_wrong_language_english_track_is_withheld(self):
+        dutch = ("De minister zegt dat wij niet weten wat er met de plannen is "
+                 "en het blijft een zaak van de regering. ") * 8
+        result = self.check("nl", [Track("en", text=dutch)])
+        self.assertEqual(result["failure_reason"], "CaptionLanguageMismatch")
+        self.assertFalse(result["eligible"])
+
+    def test_clipped_english_track_is_withheld(self):
+        video = {
+            "video_id": "fixture",
+            "original_audio_language": "nl",
+            "raw_api_response": {"contentDetails": {"duration": "PT1M"}},
+        }
+        provider = EnglishCaptionAccess(SimpleNamespace(
+            list=lambda _: [Track("en", text="The English source is short.")]
+        ))
+        result = provider.check(video)
+        self.assertEqual(result["failure_reason"], "CaptionSpanIncomplete")
+        self.assertFalse(result["eligible"])
+
     def test_emoji_only_comment_keeps_sentiment_without_model_translation(self):
         source = {"comment_id": "emoji", "text_original": "😂🤣",
                   "original_language": "und"}

@@ -38,12 +38,21 @@ _COPY_JOINED_NUMBER_QUESTION = re.compile(r'\b(?:and|or|but)\d{1,2}\?\s*$', re.I
 _COPY_GARBLED_CANDIDATE_STATUS = re.compile(r'\bfor candidate-country-status[.!?]?\s*$', re.I)
 _COPY_GARBLED_EMDASH_QUESTION = re.compile(
     r'\b[A-Za-z]+(?:-[A-Za-z]+){2,}[—–][A-Za-z]+\?\s*$')
-
-
 _COPY_JOINED_YEAR = re.compile(r'\b(?:in|by|for|from|since)\d{4}\b', re.I)
 
 _COPY_CURRENCY_FUSION = re.compile(
     r'(?<![A-Za-z])(?:a|an|the)?€\d{1,3}(?:[.,]\d{3})+[a-z]{8,}', re.I)
+
+
+_COPY_COMMA_FRAGMENT_QUESTION = re.compile(r'[,;][—–-]?[A-Za-z]+\?\s*$')
+_COPY_UNFINISHED_POSSESSIVE = re.compile(
+    r'\b(?:including|completion of)\b[^.!?]{0,100}[\wÀ-ÿ][’\']s[.!?]\s*$', re.I)
+_COPY_JOINED_ARTICLE_YEAR = re.compile(
+    r'\b(?:by|of|for|in|to|from|with)?the(?:19|20)\d{2}[A-Z]{2,}[a-z]*\b')
+_COPY_BROKEN_SENTENCE_END = re.compile(r'(?:,\s*\.|\?\.)\s*$')
+_COPY_JOINED_FOR_CHAIN = re.compile(r'\b[a-z]{4,}for-[a-z]+(?:-[a-z]+)+\b', re.I)
+_COPY_OBSERVED_COPY_FUSION = re.compile(
+    r'\b(?:safeguardingtraditions|digital-transition-area)\b', re.I)
 
 
 def numbered_quote_prefix(source,quote):
@@ -65,17 +74,88 @@ def numbered_quote_prefix(source,quote):
     return None
 
 
+def numbered_quote_crosses_ordinal_item(source, quote):
+    """Return the supported prefix when a quote spills into the next item.
+
+    Portuguese government priorities use ordinal markers such as ``6.ª``.
+    The next item's prose is a separate proposition, even when the quote is
+    continuous and passes the literal-source check.
+    """
+    value = ' '.join(str(quote or '').split())
+    original = ' '.join(str(source or '').split())
+    if value not in original:
+        return None
+    marker = re.search(r'(?<=\.)\s+[2-9]\d?\.[ªº]\s+(?=[A-ZÀ-Ý])', value)
+    return value[:marker.start()].strip() if marker else None
+
+
 def ai_quote_only_middle_of_list(quote):
-    """Hold an AI mention offered only as one middle entry of a broad list.
+    """Hold an AI mention offered only as an entry of a broad list.
 
     This is a review gate, never an automatic negative AI decision. A source
     with a concrete AI project should supply that project's own evidence.
     """
     value = str(quote or '')
+    # A technological wave with AI as an example gives no specific AI measure.
+    if re.search(r'\btechnological revolution,? such as (?:AI|artificial intelligence),? '
+                 r'deepen informatization and digitization\b', value, re.I) and len(
+            re.findall(r'\b(?:AI|artificial intelligence)\b', value, re.I)) == 1:
+        return True
+    # A generic fund's first listed sector is still a sector-list mention.
+    # An amount for the overall fund does not identify a funded AI project.
+    if re.search(r'\b(?:areas|sectors|industries|fields)\s+(?:like|including)\s+'
+                 r'(?:artificial intelligence|AI)\s*,\s*[^,.;]{2,90}\s*,\s*[^.;]{2,220}',
+                 value, re.I):
+        return True
     for match in re.finditer(r'\b(?:artificial intelligence|AI)\b', value, re.I):
         if value[:match.start()].rstrip().endswith(',') and value[match.end():].lstrip().startswith(','):
             return True
+        # A final "and addressing AI challenges" entry is still an agenda
+        # mention. The old middle-entry check missed it because no comma
+        # follows the AI term before the speaker attribution.
+        before = value[:match.start()]
+        if (re.search(r'\b(?:such as|including)\b[^.!?]{0,400},[^.!?]{0,250},\s*'
+                      r'(?:and|or)\s+[^.!?]{0,120}$', before, re.I)
+                and re.match(r'\s*(?:[,.;]|$)', value[match.end():])):
+            return True
     return False
+
+
+def ai_quote_only_credential(source, quote):
+    """Hold AI evidence that only describes a person's prior credentials.
+
+    This is a review gate, never an automatic negative decision. A separate
+    source statement about an AI project or policy remains eligible for review.
+    """
+    source = str(source or '')
+    quote = str(quote or '')
+    ai = r'\b(?:artificial intelligence|AI)\b'
+    mentions = list(re.finditer(ai, source, re.I))
+    if quote not in source or not re.search(ai, quote, re.I) or not mentions:
+        return False
+    # This gate applies only when every AI reference in the article belongs to
+    # a personnel biography. An independent AI measure elsewhere may qualify.
+    credential_context = re.compile(
+        r'\b(?:recognized leader|recognised leader|expertise|expert|experience|'
+        r'background|skills|specialist|holds? patents?|degree|M\.?S\.?|Ph\.?D\.?)\b',
+        re.I)
+    if any(not credential_context.search(source[max(0, match.start()-110):match.start()])
+           for match in mentions):
+        return False
+    credential = bool(re.search(
+        r'\b(?:recognized leader|recognised leader|expertise|expert|experience|'
+        r'background|skills|specialist)\b\s+(?:in|with|on)\b[^.!?]{0,160}' + ai,
+        quote, re.I)
+        or re.search(r'\bholds? patents?\s+for\s+AI[- ]driven\b', quote, re.I)
+        or re.search(r'\b(?:earned|holds?|completing)\b[^.!?]{0,80}'
+                     r'\b(?:degree|M\.?S\.?|Ph\.?D\.?)\s+in\s+artificial intelligence\b',
+                     quote, re.I))
+    return (credential
+        and not re.search(r'\b(?:will|plans?|announces?|launches?|deploys?|'
+                          r'develops?|funds?|invests?|regulates?|uses?|pilots?)\b'
+                          r'[^.!?]{0,80}' + ai, quote, re.I)
+        and not re.search(ai + r'[^.!?]{0,80}\b(?:project|system|programme|program|'
+                          r'policy|strategy|model|platform|service)\b', quote, re.I))
 
 
 def ai_quote_names_funded_project(quote):
@@ -92,13 +172,77 @@ def ai_quote_names_funded_project(quote):
         and re.search(r'\b(?:artificial intelligence|AI)\b', value, re.I))
 
 
+def ai_context_only(quote):
+    """Reject evidence that only names an institution, analogy or background trend."""
+    q = " ".join(quote.casefold().split())
+    stripped = re.sub(r"жасанды интеллект(?: және цифрлық даму)? министрлі\w*|"
+                      r"ministry of artificial intelligence|\bai ministry\b", "", q)
+    if stripped != q and not re.search(
+            r"жасанды интеллект|\b(?:ai|жи|agi)\b|artificial intelligence|machine learning", stripped):
+        return True
+    return bool(re.fullmatch(
+        r"(?:dhe,? )?sa më shumë (?:që )?kemi inteligjencë artificiale,? aq më shumë na duhet inteligjenca njerëzore[.!]?|"
+        r"(?:as )?transformações trazidas pelo digital e a revolução tecnológica introduzida pela inteligência artificial "
+        r"alteraram e continuarão a alterar (?:estruturalmente )?as nossas sociedades e a forma como os alunos aprendem[.!]?", q))
+
+
+def ai_quote_only_discussion(quote):
+    """A topic of conversation alone establishes no government AI action."""
+    # Forum segment headings identify a theme, without attributing a position.
+    if re.fullmatch(
+            r"(?:décider|comprendre|agir|transmettre)\s*,?\s*(?:ensuite,? )?face à "
+            r"l[’']intelligence artificielle(?: et à l[’']accélération technologique)?[.!]?",
+            " ".join(quote.split()), re.I):
+        return True
+    return bool(re.fullmatch(
+        r"(?:(?:finally|also|in addition|lastly),? )?"
+        r"(?:there was (?:a )?(?:discussion|exchange of views) (?:of|on|about)|"
+        r"(?:they|the participants|participants|the ministers|the two sides|the leaders) "
+        r"(?:also )?discussed) (?:the )?(?:(?:recent |latest )?developments in )?"
+        r"(?:artificial intelligence|AI)(?: and (?:hybrid threats|cybersecurity|digitalisation|digitalization))?[.!]?",
+        " ".join(quote.split()), re.I))
+
+
+def ai_quote_only_generic_future_trend(quote):
+    """A forecast of AI advances alone is not evidence of an AI action.
+
+    This rejects an insufficient quoted proposition, not the whole source. A
+    substantive source can still qualify with a different concrete quotation.
+    """
+    value = ' '.join(str(quote or '').split())
+    return bool(re.search(
+        r'\b(?:reality|realities|future)\b[^.!?]{0,100}'
+        r'\b(?:advance|advances|advancement|developments?)\b[^.!?]{0,100}'
+        r'\b(?:artificial intelligence|AI)\b', value, re.I))
+
+
+# Generated summaries at the word limit can hide a whole clause inside
+# their final token. Never split the token or infer a new label from it.
+def summary_tail_issues(source, fields):
+    for field in ('english_summary', 'short_english_summary', 'summary', 'ai_announcement.summary'):
+        value = fields.get(field)
+        if not isinstance(value, str) or not value.strip():
+            continue
+        words = value.split()
+        tail = words[-1].rstrip('.!?')
+        if not tail or tail.casefold() in (source or '').casefold():
+            continue
+        if (len(words) >= 45 and (
+                re.search(r'[a-zA-Z]{24,}', tail) or 'anInterpretiveCentreof' in tail
+                or re.search(r'(?:andpreparethereport|CanadaGamesCentre|willbeawardedat|fatalcrashesin|net-zerotargets|mediaandvideo|workhasbegun|expectedfrom)', tail)
+                or re.search(r'[a-zA-Z]{0,20}\d{1,2}(?:January|February|March|April|May|June|July|August|September|October|November|December)\d{4}', tail)
+                or tail.count('—') >= 3 or tail.count('-') >= 5
+                or any(unicodedata.category(c) in ('Cf', 'Cc') for c in tail))):
+            yield {'field': field, 'artifact': tail}
+
+
 def fused_copy_artifacts(source,fields):
     """Only observed spacing corruptions; never split words by dictionary guess."""
     original=(source or '').casefold()
-    return [{'field':field,'artifact':match[0]}
+    return list(summary_tail_issues(source, fields)) + [{'field':field,'artifact':match[0]}
             for field,value in fields.items() if isinstance(value,str)
             for pattern in (_COPY_FUSED_AI,_COPY_OBSERVED_FUSION,_COPY_AI_WORD_FUSION,_COPY_OBSERVED_MALFORMATION,_COPY_JOINED_CONJUNCTION,_COPY_GARBLED_COMPOUND_QUESTION,
-                            _COPY_JOINED_COMMA,_COPY_GARBLED_HYPHEN_CHAIN,_COPY_GARBLED_EU_STRATEGY,_COPY_JOINED_NUMBER_QUESTION,_COPY_GARBLED_CANDIDATE_STATUS,_COPY_GARBLED_EMDASH_QUESTION,_COPY_CURRENCY_FUSION,_COPY_JOINED_YEAR)
+                            _COPY_CURRENCY_FUSION,_COPY_JOINED_YEAR,_COPY_JOINED_COMMA,_COPY_GARBLED_HYPHEN_CHAIN,_COPY_GARBLED_EU_STRATEGY,_COPY_JOINED_NUMBER_QUESTION,_COPY_GARBLED_CANDIDATE_STATUS,_COPY_GARBLED_EMDASH_QUESTION)
             for match in pattern.finditer(value) if match[0].casefold() not in original]
 
 
@@ -133,14 +277,17 @@ def collapsed_source_phrases(source, value):
 def unsupported_copy_artifacts(source, fields):
     """Hold garbled generated prose without rewriting or retrying it."""
     original = (source or '').casefold()
-    issues = [{'field': field, 'artifact': match[0]}
+    issues = list(summary_tail_issues(source, fields)) + [{'field': field, 'artifact': match[0]}
             for field, value in fields.items() if isinstance(value, str)
             for pattern in (_COPY_ARTIFACT, _COPY_ENDING, _COPY_JOINED_VERB,
                             _COPY_MIXED_SCRIPT, _COPY_SEPARATORS, _COPY_DANGLING_OBJECT,
                             _COPY_CYRILLIC_TOKEN, _COPY_JOINED_NEGATION,
                             _COPY_DANGLING_POSSESSIVE,
                             _COPY_INCOMPLETE_REPORT,_COPY_FUSED_AI,_COPY_OBSERVED_FUSION,_COPY_AI_WORD_FUSION,_COPY_OBSERVED_MALFORMATION,_COPY_JOINED_CONJUNCTION,_COPY_GARBLED_COMPOUND_QUESTION,
-                            _COPY_JOINED_COMMA,_COPY_GARBLED_HYPHEN_CHAIN,_COPY_GARBLED_EU_STRATEGY,_COPY_JOINED_NUMBER_QUESTION,_COPY_GARBLED_CANDIDATE_STATUS,_COPY_GARBLED_EMDASH_QUESTION,_COPY_CURRENCY_FUSION,_COPY_JOINED_YEAR)
+                            _COPY_CURRENCY_FUSION,_COPY_JOINED_YEAR,_COPY_JOINED_COMMA,_COPY_GARBLED_HYPHEN_CHAIN,_COPY_GARBLED_EU_STRATEGY,_COPY_JOINED_NUMBER_QUESTION,_COPY_GARBLED_CANDIDATE_STATUS,_COPY_GARBLED_EMDASH_QUESTION,
+                            _COPY_COMMA_FRAGMENT_QUESTION,_COPY_UNFINISHED_POSSESSIVE,
+                            _COPY_JOINED_ARTICLE_YEAR,_COPY_BROKEN_SENTENCE_END,
+                            _COPY_JOINED_FOR_CHAIN,_COPY_OBSERVED_COPY_FUSION)
             for match in pattern.finditer(value)
             if match[0].casefold() not in original]
     for field, value in fields.items():

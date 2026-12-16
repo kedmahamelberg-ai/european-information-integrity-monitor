@@ -3,6 +3,13 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      publication_mode:
+        description: Site-only publication mode used by the stale-revision backstop
+        required: false
+        default: full
+        type: choice
+        options: [full, government-only]
   workflow_call:
   schedule:
     - cron: "17 */2 * * *"
@@ -10,7 +17,6 @@ on:
     workflows:
       [
         "Sunday research collection",
-        "Refresh comments under corrected minimum",
         "Classify saved Monitor evidence",
       ]
     types: [completed]
@@ -72,6 +78,7 @@ jobs:
           import os, subprocess
           allowed = {
               '.github/workflows/site.yml',
+              '.github/workflows/site-publication-backstop.yml',
               '.github/actions/setup-word-reader/action.yml',
               '.github/workflows/workflow-validation.yml',
               'scripts/government_word_sources.py',
@@ -127,6 +134,7 @@ jobs:
               'tests/test_government_topic_contract.py',
               'tests/test_government_freshness.py',
               'scripts/government_reviews.py',
+              'scripts/ensure_monitor_publication.py',
               'scripts/government_source_identities.py',
               'scripts/government_coverage.py',
               'scripts/verify_government_source_coverage.py',
@@ -193,6 +201,8 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "schedule" ]; then
             python scripts/build_site.py --camera-only
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.publication_mode }}" = "government-only" ]; then
+            python scripts/build_site.py --government-only
           elif [ "${{ steps.publication-source.outputs.government_only }}" = "true" ]; then
             python scripts/build_site.py --government-only
           elif [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_SECRET_KEY" ]; then

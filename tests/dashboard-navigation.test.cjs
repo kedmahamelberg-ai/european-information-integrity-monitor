@@ -4,6 +4,17 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 const source=fs.readFileSync('apps/dashboard/app.js','utf8');
 
+test('sample engagement counters remain visible while topic coding waits for transcripts',()=>{
+ const start=source.indexOf('function sum('),end=source.indexOf('function dateLabel(',start);
+ const scope={};vm.runInNewContext(source.slice(start,end)+';this.headline=headlineEngagement;',scope);
+ const sampled=[{engagement:{views:100,likes:10}},{engagement:{views:200,likes:null}}];
+ const pending=scope.headline(sampled,[],true);
+ assert.equal(pending.name,'sampled');assert.equal(pending.views.value,300);
+ assert.equal(pending.likes.value,10);assert.equal(pending.likes.n,1);
+ const coded=scope.headline(sampled,[sampled[0]],false);
+ assert.equal(coded.name,'security-related');assert.equal(coded.views.value,100);
+});
+
 test('pagination reaches every saved record exactly once without an unbounded page',()=>{
  const start=source.indexOf('function pageWindow('),end=source.indexOf('function pageControls(',start);
  const scope={};vm.runInNewContext(source.slice(start,end)+';this.pageWindow=pageWindow;',scope);
@@ -23,6 +34,7 @@ test('government renderer limits actual article cards while retaining the comple
  const scope={$,governmentDataLoaded:true,governmentData:{items},governmentSourceDirectory:{sources:[]},getGovernmentHighlights:()=>[],governmentCountryLabel:()=> 'USA',
   updateTrendCountries:noop,updateTrendTopics:noop,renderGovernmentTrends:noop,updateGovernmentTickerSpeed:noop,renderSceneCarousel:noop,
   location:{search:'',hash:'#government'},URLSearchParams,esc:String,human:String,num:String};
+ vm.runInNewContext(source.slice(source.indexOf('function governmentPublicationDay('),source.indexOf('function governmentCoverageStart(')),scope);
  const start=source.indexOf('const GOVERNMENT_PAGE_SIZE='),end=source.indexOf('function renderRanking()',start);
  vm.runInNewContext(source.slice(start,end)+';this.render=renderGovernment;this.next=()=>governmentPage++;',scope);
  scope.render();
@@ -83,7 +95,10 @@ test('hidden government panels do not build trends or article cards',()=>{
 test('benchmark chart dates include October 1 without inventing a first record',()=>{
  const start=source.indexOf('function firstPublishedDate('),end=source.indexOf('function trendCountrySeries(',start),scope={MONITOR_START_DATE:'2026-10-04'};
  vm.runInNewContext(source.slice(start,end)+';this.first=firstPublishedDate;this.start=governmentCoverageStart;',scope);
- assert.equal(scope.start('CN'),'2026-10-01');assert.equal(scope.start('CA'),'2026-10-01');assert.equal(scope.start('all'),'2026-10-04');
+ assert.equal(scope.start('CN'),'2026-10-01');assert.equal(scope.start('CA'),'2026-10-01');for(const code of ['all','US','AT','CH'])assert.equal(scope.start(code),'2026-10-01');
+ assert.equal(scope.first([{country_code:'AT',published_at:'2026-09-30T22:00:00+00:00',human_reviewed:true}],'AT'),'2026-10-01');
+ assert.equal(scope.first([{country_code:'AT',published_at:'2026-09-30T22:00:00+00:00',published_date:'2026-10-03'}],'AT'),'2026-10-03');
+ assert.equal(scope.first([{country_code:'US',published_date:'2026-10-01'}],'US'),'2026-10-01');
  assert.equal(scope.first([{country_code:'CN',published_date:'2026-10-05'}],'CN'),'2026-10-05');
  assert.equal(scope.first([],'CN'),null);
 });

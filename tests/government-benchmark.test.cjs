@@ -30,11 +30,11 @@ test('Europe totals exclude all benchmarks while each benchmark keeps its own de
   const europe = scope.series('all', topics, items, days);
   const usa = scope.series('US', topics, items, days);
   assert.equal(europe.items, 1);
-  assert.equal(europe.total, 1);
-  assert.equal(europe.series.get('cyber')[0], 100);
+  assert.equal(europe.series.get('cyber')[0], 1);
+  assert.equal(scope.series('all',topics,items,days,'share').series.get('cyber')[0], 100);
   assert.equal(usa.items, 1);
-  assert.equal(usa.total, 2);
-  assert.equal(usa.series.get('cyber')[0], 50);
+  assert.equal(usa.series.get('cyber')[0], 1);
+  assert.equal(scope.series('US',topics,items,days,'share').series.get('cyber')[0], 100);
   assert.equal(scope.series('CA',topics,items,days).items,1);
   assert.equal(scope.series('CN',topics,items,days).items,1);
 });
@@ -55,7 +55,7 @@ test('the shared launch date does not invent a USA share before its first offici
   assert.equal(scope.firstPublished(items,'NL'),'2026-10-04');
   const usa=scope.series('US',['cyber'],items,['2026-10-04','2026-10-05']);
   assert.equal(usa.series.get('cyber')[0],null);
-  assert.equal(usa.series.get('cyber')[1],100);
+  assert.equal(usa.series.get('cyber')[1],1);
 });
 
 test('government source and ticker labels identify the USA benchmark', () => {
@@ -63,4 +63,20 @@ test('government source and ticker labels identify the USA benchmark', () => {
   assert.equal(scope.countryLabel({country_code: 'NL', country: 'Netherlands'}), 'Netherlands');
   assert.equal(scope.countryLabel({country_code: 'CA', country: 'Canada'}), 'Canada · BENCHMARK (federal releases)');
   assert.equal(scope.countryLabel({country_code: 'CN', country: 'China'}), 'China · BENCHMARK (government news)');
+});
+
+test('one AI series combines civilian and security evidence without double counting or filling gaps',()=>{
+ const ai='artificial_intelligence',days=['a','b','c','d'];
+ const rows=[
+  {chartDate:'a',related:false,topics:[],is_ai_announcement:true},
+  {chartDate:'a',related:true,topics:[ai,'cyber'],is_ai_announcement:true},
+  {chartDate:'b',related:true,topics:[ai],is_ai_announcement:false},
+  {chartDate:'d',related:true,topics:[ai]}
+ ].map(x=>({...x,country_code:'GB',classification_status:'provisional'}));
+ const items=rows.map(x=>({...x,chartTopics:scope.announcementTopics(x)}));
+ const values=m=>Array.from(scope.series('GB',[ai],items,days,m).series.get(ai));
+ assert.deepEqual(values(),[2,0,null,1]);
+ assert.deepEqual(values('cumulative'),[2,2,null,3]);
+ assert.deepEqual(values('share'),[100,200/3,null,75]);
+ assert.deepEqual(rows[1].topics,[ai,'cyber']);
 });

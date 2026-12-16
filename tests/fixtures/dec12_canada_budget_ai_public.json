@@ -1,0 +1,87 @@
+[
+  {
+    "id": "1ddd3f507e59b42547e5",
+    "url": "https://www.canada.ca/en/department-finance/news/2026/11/parliamentary-secretary-turnbull-highlights-government-of-canada-investments-from-budget-2026-to-support-ontario-industries.html",
+    "title": "Parliamentary Secretary Turnbull highlights Government of Canada investments from Budget 2026 to support Ontario industries",
+    "published_at": "2026-11-13T05:00:00+00:00",
+    "source_text_chars": 6284,
+    "translated_text_chars": 6337,
+    "classification_status": "provisional",
+    "topics": [
+      "economic_financial_security",
+      "technology_supply_chains",
+      "energy",
+      "critical_minerals_resources",
+      "food_security"
+    ],
+    "ai_announcement": {
+      "status": "included",
+      "evidence_quote": "expanding the Strategic Response Fund, including $1 billion over six years, to support innovation, capital investment and R&D in areas like AI, agri-food, defence and aerospace, biomanufacturing and clean technologies",
+      "headline": "Budget 2026 Expands Strategic Response Fund Support for AI-Related R&D and Investment",
+      "summary": "The Department of Finance Canada says Budget 2026 expands the Strategic Response Fund, including $1 billion over six years, to support innovation, capital investment and R&D in areas including AI. The release describes the budget measure, not completed spending."
+    }
+  },
+  {
+    "id": "71dbc5de9f701e3ffff5",
+    "url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/11/minister-joly-highlights-government-of-canada-investments-from-budget-2026-masters-of-our-destiny-to-support-industries.html",
+    "title": "Minister Joly highlights Government of Canada investments from Budget 2026: Masters of our destiny to support industries",
+    "published_at": "2026-11-13T05:00:00+00:00",
+    "source_text_chars": 6239,
+    "translated_text_chars": 6278,
+    "classification_status": "provisional",
+    "topics": [
+      "economic_financial_security",
+      "energy",
+      "critical_minerals_resources",
+      "technology_supply_chains"
+    ],
+    "ai_announcement": {
+      "status": "included",
+      "evidence_quote": "$1 billion over six years, to support innovation, capital investment and R&D in areas like AI, agri-food, defence and aerospace, biomanufacturing and clean technologies",
+      "headline": "Budget 2026 Expands Strategic Response Fund, Including Support for AI R&D",
+      "summary": "Innovation, Science and Economic Development Canada says Budget 2026 expands the Strategic Response Fund, including $1 billion over six years for innovation, capital investment and R&D in areas including AI. The release highlights the budget’s announced support; it does not describe completed investments."
+    }
+  },
+  {
+    "id": "5f7374ae47822a78e2fd",
+    "url": "https://www.canada.ca/en/public-safety-canada/news/2026/11/secretary-of-state-sahota-highlights-government-of-canadas-investments-from-budget-2026-masters-of-our-destiny1.html",
+    "title": "Secretary of State Sahota highlights Government of Canada’s investments from Budget 2026: Masters of our destiny",
+    "published_at": "2026-11-13T05:00:00+00:00",
+    "source_text_chars": 6080,
+    "translated_text_chars": 6149,
+    "classification_status": "provisional",
+    "topics": [
+      "energy",
+      "critical_minerals_resources",
+      "economic_financial_security",
+      "technology_supply_chains"
+    ],
+    "ai_announcement": {
+      "status": "included",
+      "evidence_quote": "$1 billion over six years, to support innovation, capital investment and R&D in areas like AI, agri-food, defence and aerospace, biomanufacturing and clean technologies",
+      "headline": "Budget 2026 Expands Strategic Response Fund Support for AI-Related Innovation",
+      "summary": "Public Safety Canada says Budget 2026 expands the Strategic Response Fund, including $1 billion over six years for innovation, capital investment and R&D in areas including AI. The release presents this as budget support for Canadian businesses; it does not specify an AI-only allocation."
+    }
+  },
+  {
+    "id": "ced955e27417bbfd04c4",
+    "url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/11/parliamentary-secretary-bardeesy-highlights-government-of-canada-investments-from-budget2026-masters-of-our-destiny-to-support-industries.html",
+    "title": "Parliamentary Secretary Bardeesy to highlight Budget 2026 federal support for industry in Oshawa",
+    "published_at": "2026-11-13T05:00:00+00:00",
+    "source_text_chars": 6158,
+    "translated_text_chars": 6178,
+    "classification_status": "provisional",
+    "topics": [
+      "economic_financial_security",
+      "energy",
+      "critical_minerals_resources",
+      "technology_supply_chains"
+    ],
+    "ai_announcement": {
+      "status": "included",
+      "evidence_quote": "including $1 billion over six years, to support innovation, capital investment and R&D in areas like AI, agri-food, defence and aerospace, biomanufacturing and clean technologies",
+      "headline": "Budget 2026 Proposes $1 Billion for Industry Support, Including AI Research and Investment",
+      "summary": "At a November 13, 2026, Oshawa meeting, Parliamentary Secretary Karim Bardeesy highlighted Budget 2026’s proposed expansion of the Strategic Response Fund, including $1 billion over six years for innovation, capital investment and R&D in areas such as AI."
+    }
+  }
+]

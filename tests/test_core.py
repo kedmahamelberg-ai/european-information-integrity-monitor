@@ -81,6 +81,26 @@ class MeasuresTests(unittest.TestCase):
 
     def test_country_facets_follow_subject_not_incidental_mentions(self):
         self.assertEqual(content_country_codes(
+            "Belgian government collapses • FRANCE 24", "Belgian coalition talks failed."
+        ), ["BE"])
+        self.assertEqual(content_country_codes(
+            "Several killed in Serbia explosions • FRANCE 24 English", ""
+        ), ["RS"])
+        self.assertEqual(content_country_codes(
+            "French restaurants are closing • FRANCE 24 English", ""
+        ), ["FR"])
+        self.assertEqual(content_country_codes(
+            "AfD victory latest sign of Europe’s shift to the right • FRANCE 24 English",
+            "Alternative for Germany’s (AfD) victory in state elections reflects "
+            "a trend. In Italy, Spain and France, the far right is also rising."
+            "\n#AfD #Europe #FarRight"
+            "\n\n🔔 Subscribe to France 24 now.\n\n🔴 LIVE - Watch FRANCE 24 English",
+        ), ["DE"])
+        self.assertEqual(content_country_codes(
+            "Latest analysis • FRANCE 24 English",
+            "🔔 Subscribe to France 24 now.\n\n🔴 LIVE - Watch FRANCE 24 English",
+        ), [])
+        self.assertEqual(content_country_codes(
             "Poland in the 90s was a different world 🇵🇱",
             "In the UK you see many cultures. My parents travelled to Sweden. "
             "In Poland it was different.",
@@ -105,6 +125,28 @@ class MeasuresTests(unittest.TestCase):
         ), ["ME"])
 
     def test_country_facets_preserve_cross_border_and_transcript_context(self):
+        # A country mention later in a substantive paragraph is still part
+        # of the story. Do not truncate every description to its first line.
+        self.assertEqual(content_country_codes(
+            "Why the Balkans cannot agree on this country",
+            "The dispute centres on North Macedonia. Greece and Bulgaria "
+            "also dispute parts of the naming and history.",
+        ), ["BG", "GR", "MK"])
+        self.assertEqual(content_country_codes(
+            "Dronas perskrido Lietuvą #shorts #news #NATO",
+            "The defence ministry said the drone crossed Lithuania.",
+        ), ["LT"])
+        self.assertEqual(content_country_codes(
+            "The Richest Country Without an Airport! #liechtenstein",
+            "About this video: The richest country without an airport is "
+            "Liechtenstein. #liechtenstein\n\nEnglish disclaimer about sources.",
+        ), ["LI"])
+        self.assertEqual(content_country_codes(
+            "The Country With No Airport, No Currency and No Army",
+            "Liechtenstein uses the Swiss franc, speaks German and has no "
+            "army. The British king has less wealth than its prince. "
+            "#geography #liechtenstein #europe #facts #shorts",
+        ), ["LI"])
         self.assertEqual(content_country_codes(
             "Why Does This Border Zigzag?! 🇸🇪🇫🇮", ""
         ), ["SE", "FI"])

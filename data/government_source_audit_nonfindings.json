@@ -12,5 +12,21 @@
     "review_evidence": "Official ACOA page heading exactly matches the saved $3 million headline. Visible dateline and page details both show 2026-10-27; the body describes more than $3 million. The three stored audit allegations contradict those visible source fields.",
     "reviewed_at": "2026-12-09",
     "correction_reference": "data/government_corrections.json"
+  },
+  "8fd4cf4b6fc6871aeda6": {
+    "source_url": "https://www.gov.uk/government/news/prime-minister-andy-burnham-thanks-armed-forces-personnel-and-families-for-their-sacrifices-to-protect-the-nation-ahead-of-christmas",
+    "record_fingerprint": "e53b778f049e995e97f9f6f366a2eb9be73fa379b50d9308cbe8ed9cdac2b625",
+    "issue_sha256": [
+      "4c94f410bea7913e4a3e034d66584289f7980b883fa792e9c5b1e46068102096",
+      "c9a675d5592b893e5829bc76fb45d2f17df098af2841a1f15ff16fd7247dd6cd",
+      "030b3ee39e3e124d360e26d95d43b3860b928a206998e4bc719de13b48695c44",
+      "6f60d9de5b46cda235e124f01433907274d74204ae47941e066d5a1fff648d72",
+      "55e92a38ed4cb956f8c53fe064c653f8bd21e329efa67f7ebfeb45a92f0b2da6"
+    ],
+    "official_title": "Prime Minister Andy Burnham thanks Armed Forces personnel and families for their sacrifices to protect the nation ahead of Christmas",
+    "official_local_date": "2026-12-11",
+    "review_evidence": "The complete 11 December GOV.UK press release was read. The saved title exactly matches the h1; the audit quoted the distinct image caption as if it were the heading. The source distinguishes 1,403 on duty at Brize Norton and a further 303 on operations; the concise summary keeps both groups. The ticker accurately condenses home emergency support and both named speakers thanking personnel. The article reports a Hantavirus response with medics, oxygen and supplies, and military training of Ukrainian personnel; the saved rationale explicitly mentions the outbreak and support for allies. These five allegations do not establish a factual or topic mismatch.",
+    "reviewed_at": "2026-12-11",
+    "correction_reference": "data/government_corrections.json"
   }
 }

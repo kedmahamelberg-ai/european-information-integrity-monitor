@@ -1,0 +1,245 @@
+[
+  {
+    "id": "888be743ab30e694aca1",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-15T17:05:36.847996+00:00",
+    "source_url": "https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-15-kynningarfundur-fyrsta-sameinada-adgerdaraaetlun-stjornvalda-i-gervigreind-og-maltaekni",
+    "source_evidence_fingerprint": "ecf2a34fd246142dbd7d4d159c5643a50648feb919df447f205ba8505175b1f5",
+    "reviewed_identity": {
+      "url": "https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-15-kynningarfundur-fyrsta-sameinada-adgerdaraaetlun-stjornvalda-i-gervigreind-og-maltaekni",
+      "title": "Kynningarfundur: Drög að aðgerðaráætlun í gervigreind og máltækni",
+      "published_at": "2026-12-15T00:00:00+00:00",
+      "source_text_chars": 1022,
+      "translated_text_chars": 1268
+    },
+    "saved_source_text_sha256": null,
+    "saved_source_text_chars": 1022,
+    "reviewed_current_source_sha256": "bce480c748a445839d2c1914e2a3fd83c720092a629394f45c7ce24617437e34",
+    "reviewed_current_source_text_chars": 1030,
+    "review_note": "Reviewed official release against the saved 45-word summary. Replace fused closing words with shorter source-supported prose. No classification or AI decision change.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "The ministry will present a draft government action plan on artificial intelligence and language technology through 2029 at a 17 December briefing, as part of consultation with the public and stakeholders. The draft will later undergo open public consultation. Skerfi Language Technology Fund grants willbeawardedat10:00."
+    },
+    "source_drift_copy_only": true,
+    "english_summary": "Iceland’s government will present its first combined draft plan for AI and language technology through 2029 on 17 December at 9 am. Language technology grants will be awarded at 10 am. Public consultation on the draft will follow."
+  },
+  {
+    "id": "99deb03251ace8dfc61e",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-15T17:05:36.849064+00:00",
+    "source_url": "https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-15-469-milljonir-til-ad-efla-farsaeld-barna-og-sporna-gegn-ofbeldi",
+    "source_evidence_fingerprint": "9e59230f26c5f835e04064c41dcecd681a99d94df74fdb8f826cb652cefdf7dd",
+    "reviewed_identity": {
+      "url": "https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-15-469-milljonir-til-ad-efla-farsaeld-barna-og-sporna-gegn-ofbeldi",
+      "title": "469 milljónir til að efla farsæld barna og sporna gegn ofbeldi",
+      "published_at": "2026-12-15T00:00:00+00:00",
+      "source_text_chars": 5793,
+      "translated_text_chars": 6692
+    },
+    "saved_source_text_sha256": null,
+    "saved_source_text_chars": 5793,
+    "reviewed_current_source_sha256": "2798434561f23c4c90d50fe7d08795e8f49380cf21c273478e871c20eb81a2b9",
+    "reviewed_current_source_text_chars": 5801,
+    "review_note": "Reviewed official release against the saved 45-word summary. Replace fused closing words with shorter source-supported prose. No classification or AI decision change.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "The Ministry of Education and Children awarded ISK 469 million for 2027–2028 to 16 municipal and partner projects promoting children’s well-being and preventing violence. The grants support prevention, safer school and leisure settings, early intervention, and coordinated services. The ministry also reviewed progress on 25-government-launched-measures-from-autumn-2024."
+    },
+    "source_drift_copy_only": true,
+    "english_summary": "Iceland awarded ISK 469 million to 16 municipal projects for 2027 and 2028 to support children and prevent violence. A conference also reviewed progress on 25 government measures launched in autumn 2024."
+  },
+  {
+    "id": "5fe4624025f04a515afd",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-15T17:05:36.849523+00:00",
+    "source_url": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/interior/Paginas/2026/141226-campana-control-alcohol-drogas.aspx",
+    "source_evidence_fingerprint": "901a568090db1581037e70dc8434188a95ef4b9d67e23d4c2385b25d130f6917",
+    "reviewed_identity": {
+      "url": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/interior/Paginas/2026/141226-campana-control-alcohol-drogas.aspx",
+      "title": "Tráfico realizará más de 30.000 controles diarios de alcohol y drogas ante la proximidad de las fiestas navideñas",
+      "published_at": "2026-12-13T23:00:00+00:00",
+      "source_text_chars": 5100,
+      "translated_text_chars": 4716
+    },
+    "saved_source_text_sha256": null,
+    "saved_source_text_chars": 5100,
+    "reviewed_current_source_sha256": "2407e49a1a3ed8708800599b0e1c300f94cdfcbee4472456153d6ed83aafde25",
+    "reviewed_current_source_text_chars": 5827,
+    "review_note": "Reviewed official release against the saved 45-word summary. Replace fused closing words with shorter source-supported prose. No classification or AI decision change.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "Spain’s DGT launched a roadside campaign against alcohol and drug-impaired driving, running until Sunday the 20th, with more than 30,000 daily tests by the Civil Guard’s Traffic Group. The DGT urges drivers and passengers to prevent impaired driving and reports that alcohol was present in244fatalcrashesin2025."
+    },
+    "source_drift_copy_only": true,
+    "english_summary": "Spain’s traffic authority announced more than 30,000 daily alcohol and drug tests through 20 December. It reported that alcohol was present in 244 fatal crashes in its jurisdiction in 2025."
+  },
+  {
+    "id": "05e76cc6825f75c094de",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-15T17:05:36.849801+00:00",
+    "source_url": "https://www.admin.ch/de/newnsb/loIFfh24hYZf",
+    "source_evidence_fingerprint": "563bd440b14d316d7b0c21dbe4b9ce0e2d3dca8b7583c8f804cd7efee25e225a",
+    "reviewed_identity": {
+      "url": "https://www.admin.ch/de/newnsb/loIFfh24hYZf",
+      "title": "Umwelt Schweiz 2026: Fortschritte, aber auch grosse Herausforderungen",
+      "published_at": "2026-12-11T09:53:43.930000+00:00",
+      "source_text_chars": 3287,
+      "translated_text_chars": 3121
+    },
+    "saved_source_text_sha256": "039e08e27e82ce4f8a6b2051243829cd32f0cc3aa652cd2f5118e7f8148faec2",
+    "saved_source_text_chars": 3287,
+    "reviewed_current_source_sha256": "dd62d8d396316376d9b553ccdc0211ff85716adc23e2e056d46a2b338c71e505",
+    "reviewed_current_source_text_chars": 3429,
+    "review_note": "Reviewed official release against the saved 45-word summary. Replace fused closing words with shorter source-supported prose. No classification or AI decision change.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "The Federal Council approved its four-yearly “Environment Switzerland” report on 11 December 2026. It finds improvements in air quality, per-capita raw material use and domestic emissions, but flags climate, biodiversity, PFAS and consumption impacts. Emissions are falling too slowly to meet the 2030 halving and2050-net-zerotargets."
+    },
+    "source_drift_copy_only": true,
+    "english_summary": "Switzerland’s latest environment report reports improved air quality and domestic greenhouse gas emissions below 1990 levels. Emissions are falling too slowly to meet the targets of halving them by 2030 and reaching net zero by 2050."
+  },
+  {
+    "id": "2850a73b475f6a03d505",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-15T17:05:36.849987+00:00",
+    "source_url": "https://www.admin.ch/de/newnsb/JkuS4NMRCCdJ",
+    "source_evidence_fingerprint": "a01e39a5c98b3e4c0aa9cb84c5c963fd4cfeb5148b5b7036ea57702bb4650d5e",
+    "reviewed_identity": {
+      "url": "https://www.admin.ch/de/newnsb/JkuS4NMRCCdJ",
+      "title": "Bundesrat eröffnet die Vernehmlassung zum Vertrag über das Designrecht",
+      "published_at": "2026-12-11T09:29:14.686000+00:00",
+      "source_text_chars": 1308,
+      "translated_text_chars": 1120
+    },
+    "saved_source_text_sha256": "48eb74108371012625812080d45632e4e5de73d22cae95d5c1467c82b7e603c8",
+    "saved_source_text_chars": 1308,
+    "reviewed_current_source_sha256": "06e958f5a81bdd6e2288dd5b1bbfc3f31ce32d5e1352d6490059bb0dd7f15421",
+    "reviewed_current_source_text_chars": 1979,
+    "review_note": "Reviewed official release against the saved 45-word summary. Replace fused closing words with shorter source-supported prose. No classification or AI decision change.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "On 11 December 2026, the Federal Council opened consultation on approving the Design Law Treaty and Switzerland’s accession. The treaty harmonizes design-registration formalities, facilitating protection abroad, especially for SMEs. Swiss law largely complies; only a targeted amendment to the Designs Ordinance is envisaged. Consultation ends:25March2027."
+    },
+    "source_drift_copy_only": true,
+    "english_summary": "Switzerland opened consultation on joining the Design Law Treaty, which standardises registration procedures without changing substantive design law. The Federal Council envisages a minor ordinance change. Consultation closes on 25 March 2027."
+  },
+  {
+    "id": "d3e04f2df9de459216df",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-15T17:05:36.850323+00:00",
+    "source_url": "https://primeminister.kz/kz/news/ukimet-memlekettik-apparatty-byurokratiyadan-aukymdy-turde-aryltu-zhonindegi-zhuyeli-zhumysty-kusheytude-32212",
+    "source_evidence_fingerprint": "156e2e42dc83c8b6de8736138b534bf088100e756d73dca3a7945dc2133634c6",
+    "reviewed_identity": {
+      "url": "https://primeminister.kz/kz/news/ukimet-memlekettik-apparatty-byurokratiyadan-aukymdy-turde-aryltu-zhonindegi-zhuyeli-zhumysty-kusheytude-32212",
+      "title": "Үкімет мемлекеттік аппаратты бюрократиядан ауқымды түрде арылту жөніндегі жүйелі жұмысты күшейтуде",
+      "published_at": "2026-12-10T05:37:00+00:00",
+      "source_text_chars": 1778,
+      "translated_text_chars": 1957
+    },
+    "saved_source_text_sha256": null,
+    "saved_source_text_chars": 1778,
+    "reviewed_current_source_sha256": "3e45fdcc45bec2269930b6e33cba57fac8bb11edbf4bd016e139da1b78ba6f74",
+    "reviewed_current_source_text_chars": 3967,
+    "review_note": "Reviewed official release against the saved 45-word summary. Replace fused closing words with shorter source-supported prose. No classification or AI decision change.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "At a meeting on December 10, 2026, chaired by Deputy Prime Minister Galymzhan Koishybayev, central and local government bodies were instructed to work with Atameken on proposals to remove administrative barriers and simplify procedures. Proposals will be reviewed to develop comprehensive solutions; no measures were​​stated."
+    },
+    "source_drift_copy_only": true,
+    "english_summary": "Kazakhstan instructed central and local authorities to work with the Atameken business chamber on proposals to cut red tape. Officials highlighted repeated reporting requirements and multiple approval stages that slow decisions."
+  },
+  {
+    "id": "7d819f23155bb89f71eb",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-15T17:05:36.850603+00:00",
+    "source_url": "https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-09-baendur-styrktir-til-kaupa-a-bunadi-sem-baetir-aburdarnytingu",
+    "source_evidence_fingerprint": "e387f9ecf9f07a5c9f795e5256d549bebc3e9d7b6b7bb0f50f601d6c9bf04189",
+    "reviewed_identity": {
+      "url": "https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-09-baendur-styrktir-til-kaupa-a-bunadi-sem-baetir-aburdarnytingu",
+      "title": "Bændur styrktir til kaupa á búnaði sem bætir áburðarnýtingu",
+      "published_at": "2026-12-09T00:00:00+00:00",
+      "source_text_chars": 2081,
+      "translated_text_chars": 2321
+    },
+    "saved_source_text_sha256": null,
+    "saved_source_text_chars": 2081,
+    "reviewed_current_source_sha256": "534f51837e6a2a3a58f1cd32b931daa28f6bf186f9cd5e6919784bb458cc173d",
+    "reviewed_current_source_text_chars": 2102,
+    "review_note": "Reviewed official release against the saved 45-word summary. Replace fused closing words with shorter source-supported prose. No classification or AI decision change.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "The Climate and Energy Fund has opened applications for grants supporting farmers’ equipment investments to improve fertilizer use and manure storage. Up to ISK 100 million is available; each grant is capped at 40% of project costs or ISK 10 million per recipient. Applications close24February2027at3p.m."
+    },
+    "source_drift_copy_only": true,
+    "english_summary": "Iceland is offering farmers up to ISK 100 million in total for equipment and manure storage improvements to reduce emissions and nutrient losses. Grants cover up to 40% of costs, capped at ISK 10 million per recipient. Applications close on 24 February 2027."
+  },
+  {
+    "id": "c08837366f0300b0c398",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-15T17:05:36.850900+00:00",
+    "source_url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/12/08/vogelgriep-vastgesteld-in-grensgebied-duitsland",
+    "source_evidence_fingerprint": "0603dcce2b262a833d31c3fa28fdc224778b74f23ed859c25d061ed38049acc3",
+    "reviewed_identity": {
+      "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/12/08/vogelgriep-vastgesteld-in-grensgebied-duitsland",
+      "title": "Vogelgriep vastgesteld in grensgebied Duitsland",
+      "published_at": "2026-12-08T15:34:00+00:00",
+      "source_text_chars": 2492,
+      "translated_text_chars": 2530
+    },
+    "saved_source_text_sha256": null,
+    "saved_source_text_chars": 2492,
+    "reviewed_current_source_sha256": "20023fc077b65cf3dac01be09e4d766a523eed0d998cd6bc91378198a8a4c150",
+    "reviewed_current_source_text_chars": 2492,
+    "review_note": "Reviewed official release against the saved 45-word summary. Replace fused closing words with shorter source-supported prose. No classification or AI decision change.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "Avian influenza was confirmed at a laying-hen farm in Ringe, Germany. The Netherlands’ Ministry of Agriculture, Fisheries, Food Security and Nature is establishing a restricted zone in Emmen and Coevorden; an immediate transport ban applies within its 10-kilometre zone. National housing, shielding and visitor restrictions,‌in‌force‌since‌28‌October,‌also‌apply."
+    },
+    "source_drift_copy_only": true,
+    "english_summary": "After a bird flu outbreak in Ringe, Germany, the Netherlands imposed transport restrictions in parts of Emmen and Coevorden. National housing, shielding and visitor rules introduced on 28 October also apply."
+  },
+  {
+    "id": "733ef790b9923e8d27a4",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-15T17:05:36.851640+00:00",
+    "source_url": "https://primeminister.kz/kz/news/gidrologiyalyk-bolzhau-uakyty-birneshe-kunnen-birneshe-sagatka-deyin-kyskardy-32202",
+    "source_evidence_fingerprint": "932ecc63d1fe69ca46c148b7378ee000cdf154c0fcbff62289abca9e1ba7da6b",
+    "reviewed_identity": {
+      "url": "https://primeminister.kz/kz/news/gidrologiyalyk-bolzhau-uakyty-birneshe-kunnen-birneshe-sagatka-deyin-kyskardy-32202",
+      "title": "Гидрологиялық болжау уақыты бірнеше күннен бірнеше сағатқа дейін қысқарды",
+      "published_at": "2026-12-08T06:53:00+00:00",
+      "source_text_chars": 3261,
+      "translated_text_chars": 3768
+    },
+    "saved_source_text_sha256": null,
+    "saved_source_text_chars": 3261,
+    "reviewed_current_source_sha256": "3b075adb529d8462414a16543e1a56783a03bbe99242e957e9a7b36388e05f8e",
+    "reviewed_current_source_text_chars": 5401,
+    "review_note": "Reviewed official release against the saved 45-word summary. Replace fused closing words with shorter source-supported prose. No classification or AI decision change.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "At a government meeting on December 8, 2026, First Vice Minister Rostislav Konyashkin described water-sector digitization with the Ministry of Water Resources and Irrigation, including an AI assistant that analyzes data and supports decisions. A glacier-monitoring project was proposed with a domestic AgriTech company; it—noted—would—help—forecast—water—availability."
+    },
+    "source_drift_copy_only": true,
+    "english_summary": "Kazakhstan says hydrological forecasts now take hours instead of days. Its Tamshy assistant uses AI to analyse water data and support decisions. Officials and a domestic agricultural technology company also proposed monitoring glaciers to forecast river flows."
+  }
+]

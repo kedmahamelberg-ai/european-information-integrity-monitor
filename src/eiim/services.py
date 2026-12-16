@@ -127,6 +127,21 @@ class Ledger:
         )
 
 
+def country_search_queries(geog=None):
+    """The complete, recorded discovery frame: one query per country plus EU."""
+    geog = geog or config("countries")
+    queries = {}
+    for country in geog["countries"]:
+        terms = list(dict.fromkeys([
+            country["country_name"], country["english_demonym"],
+            *country["local_names"], *country["variants"],
+            *country.get("major_city_cues", []),
+        ]))
+        queries[country["iso2"]] = "|".join('"' + term + '"' for term in terms)
+    queries["EU"] = '"Europe"|"European Union"|"European"'
+    return queries
+
+
 class YouTube:
     def __init__(self, store, batch, ledger):
         self.store = store
@@ -203,23 +218,8 @@ class YouTube:
 
     def discover(self, window):
         candidates = {}
-        geog = config("countries")
-        queries = []
-        for c in geog["countries"]:
-            terms = list(
-                dict.fromkeys(
-                    [
-                        c["country_name"],
-                        c["english_demonym"],
-                        *c["local_names"],
-                        *c["variants"],
-                        *c.get("major_city_cues", []),
-                    ]
-                )
-            )
-            # OR-query terms are a recorded bounded discovery frame, not a census.
-            queries.append("|".join('"' + x + '"' for x in terms))
-        queries.append('"Europe"|"European Union"|"European"')
+        # OR-query terms are a recorded bounded discovery frame, not a census.
+        queries = country_search_queries().values()
         utc = (
             lambda s: datetime.fromisoformat(s)
             .astimezone(timezone.utc)

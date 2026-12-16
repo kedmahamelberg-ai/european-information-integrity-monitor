@@ -35,14 +35,14 @@ def public_link(source):
 
 ARTICLE = Template("""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>$title | European Security Monitor</title>
+<title>$title | European AI Security Monitor</title>
 <meta name="description" content="$description">
 <link rel="canonical" href="$canonical">
 <meta property="og:type" content="article"><meta property="og:title" content="$title">
 <meta property="og:description" content="$description"><meta property="og:url" content="$canonical">
 <link rel="stylesheet" href="/style.css"><link rel="icon" href="/assets/favicon.png">
 <script type="application/ld+json">$schema</script></head>
-<body><main class="methodology"><nav aria-label="Monitor"><a href="/">European Security Monitor</a> ·
+<body><main class="methodology"><nav aria-label="Monitor"><a href="/">European AI Security Monitor</a> ·
 <a href="/field-wire/">Field Wire</a> · <a href="/research.html">Research methods</a></nav>
 <article><p class="eyebrow">$section</p><h1>$title</h1><p><time datetime="$source_date">$date_label</time></p>
 <p data-finding-views hidden></p><p>$description</p>$body<h2>Sources</h2>$links</article></main></body></html>
@@ -65,7 +65,7 @@ def build_findings(out: Path, data_file: Path):
             "headline": story["title"], "description": story["description"],
             "mainEntityOfPage": canonical,
             "about": story["section"], "citation": source_urls, "datePublished": story["published"],
-            "publisher": {"@type": "Organization", "name": "European Security Monitor", "url": BASE},
+            "publisher": {"@type": "Organization", "name": "European AI Security Monitor", "url": BASE},
         }
         target = out / path.strip("/") / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)

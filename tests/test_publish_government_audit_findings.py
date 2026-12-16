@@ -12,6 +12,21 @@ import publish_government_audit_findings as publish
 
 
 class PublishAuditFindingsTests(unittest.TestCase):
+    def test_transient_issue_lookup_retries_but_writes_do_not(self):
+        error = publish.urllib.error.HTTPError("https://api.github.com", 503, "unavailable", {}, None)
+        with patch.dict(os.environ, {"GITHUB_TOKEN": "test"}), \
+             patch.object(publish.time, "sleep") as sleep, \
+             patch.object(publish.urllib.request, "urlopen", side_effect=[error, error, error]) as get:
+            with self.assertRaises(publish.urllib.error.HTTPError):
+                publish.github("GET", "/repos/test/issues")
+            self.assertEqual(get.call_count, 3)
+            self.assertEqual(sleep.call_count, 2)
+        with patch.dict(os.environ, {"GITHUB_TOKEN": "test"}), \
+             patch.object(publish.urllib.request, "urlopen", side_effect=error) as post:
+            with self.assertRaises(publish.urllib.error.HTTPError):
+                publish.github("POST", "/repos/test/issues", {"title": "test"})
+            self.assertEqual(post.call_count, 1)
+
     def test_issue_body_contains_exact_field_source_and_evidence(self):
         body = publish.issue_body({"item-1": {"country_code": "CN",
             "source_url": "https://english.www.gov.cn/example.html",

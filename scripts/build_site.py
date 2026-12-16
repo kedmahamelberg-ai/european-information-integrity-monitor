@@ -74,6 +74,18 @@ if not gov_public.exists():
 # Keep all IDs, labels, dates, source links and page copy; Brief keeps the full feed.
 from government_display import display_snapshot
 full=json.loads(gov_public.read_text())
+# Collection and classification runs may already have written gov_public.
+# Apply the same source supplement to both build paths, before projection.
+from collect_government_news import include_china_embassy_release, apply_opening_archive_reviews
+if full["items"]:
+    additions = {row["id"]: row for row in full["items"]}
+    if len(additions) != len(full["items"]):
+        raise ValueError("Government feed has duplicate IDs before publication")
+    if any(row.get("country_code") == "CN" for row in full["items"]):
+        include_china_embassy_release(additions)
+    apply_opening_archive_reviews(additions)
+    if len(additions) > len(full["items"]):
+        full["items"] = sorted(additions.values(), key=lambda row: row.get("published_at", ""), reverse=True)
 full['items']=[public_government_item(item) for item in full['items']]
 gov_public.write_text(json.dumps(full,ensure_ascii=False,indent=2)+'\n')
 (out / "government-display.json").write_text(json.dumps(
@@ -152,16 +164,16 @@ research_page.write_text(research_page.read_text().replace('src="ads.js"', f'src
 # A stable, server-rendered authorship page is readable without JavaScript.
 about = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>About the European Security Monitor | Kedma Hamelberg</title>
-<meta name="description" content="The European Security Monitor is an independent research project created and developed by Kedma Hamelberg, PhD.">
+<title>About the European AI Security Monitor | Kedma Hamelberg</title>
+<meta name="description" content="The European AI Security Monitor is an independent research project created and developed by Kedma Hamelberg, PhD.">
 <meta name="author" content="Kedma Hamelberg">
 <link rel="canonical" href="https://monitor.hamelberg-ai.com/about.html">
-<meta property="og:title" content="About the European Security Monitor | Kedma Hamelberg">
-<meta property="og:description" content="Meet the creator and learn how the European Security Monitor studies security narratives and audience responses.">
-<meta property="og:image" content="https://monitor.hamelberg-ai.com/assets/esm-preview.png">
+<meta property="og:title" content="About the European AI Security Monitor | Kedma Hamelberg">
+<meta property="og:description" content="Meet the creator and learn how the European AI Security Monitor studies security narratives and audience responses.">
+<meta property="og:image" content="https://monitor.hamelberg-ai.com/assets/eaism-preview.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
 <link rel="stylesheet" href="style.css?v=REV"></head><body>
-<main class="methodology"><p><a href="./">Open the European Security Monitor</a></p><figure><img src="assets/esm-preview.png" width="1200" height="630" alt="European Security Monitor: research on European security narratives by Kedma Hamelberg" style="display:block;max-width:100%;height:auto"><figcaption>European Security Monitor, created and developed by Kedma Hamelberg, PhD.</figcaption></figure>BODY</main>
+<main class="methodology"><p><a href="./">Open the European AI Security Monitor</a></p><figure><img src="assets/eaism-preview.png" width="1200" height="630" alt="European AI Security Monitor: research on European security narratives by Kedma Hamelberg" style="display:block;max-width:100%;height:auto"><figcaption>European AI Security Monitor, created and developed by Kedma Hamelberg, PhD.</figcaption></figure>BODY</main>
 </body></html>""".replace("REV", revision).replace("BODY", (out / "methodology.html").read_text())
 (out / "about.html").write_text(about)
 (out / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://monitor.hamelberg-ai.com/sitemap.xml\n")

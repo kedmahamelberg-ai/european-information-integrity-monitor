@@ -76,6 +76,21 @@ class FieldWireEditions(unittest.TestCase):
                '<link rel="canonical" href="https://monitor.hamelberg-ai.com/field-wire/">'
                '<meta name="description" content="European security dispatches."></head><body></body></html>')
         updated = search_metadata(old)
-        self.assertIn("<title>Field Wire: European security dispatches | European Security Monitor</title>", updated)
+        self.assertIn("<title>Field Wire: European security dispatches | European AI Security Monitor</title>", updated)
         self.assertNotIn('"datePublished"', updated)
         self.assertEqual(updated.count('id="field-wire-schema"'), 1)
+
+    def test_saved_edition_receives_the_same_masthead_as_current_field_wire(self):
+        old = ('<html><head><title>Field Wire · 2026-11-21 | European Security Monitor</title>'
+               '<meta name="description" content="Dispatches.">'
+               '<link rel="canonical" href="https://monitor.hamelberg-ai.com/field-wire/2026-11-21/">'
+               '</head><body><header><a class="brand" href="/">⌖ ESM</a>'
+               '<nav><a href="/#monitor">Situation room</a></nav></header></body></html>')
+        updated = search_metadata(old, "2026-11-21")
+        self.assertIn('<span class="brand-mark">⌖</span><b>EAISM</b>', updated)
+        self.assertNotIn('>⌖ ESM</a>', updated)
+        self.assertNotIn('European Security Monitor', updated)
+        previous = old.replace('⌖ ESM', '<span class="brand-mark">⌖</span><b>ESM</b>'
+                               '<span>EUROPEAN SECURITY<br>MONITOR</span>')
+        self.assertEqual(search_metadata(previous, "2026-11-21"), updated)
+        self.assertEqual(search_metadata(updated, "2026-11-21"), updated)

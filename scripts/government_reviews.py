@@ -26,18 +26,33 @@ def load_confirmed_corrections(path):
     corrections = json.loads(path.read_text()) if path.exists() else []
     if not isinstance(corrections, list):
         raise ValueError(f'Invalid government corrections: {path}')
-    legacy_ids = {row.get('id') for row in corrections if isinstance(row, dict)}
+    legacy_by_id = {row.get('id'): row for row in corrections if isinstance(row, dict)}
     added_ids = set()
     for addition in sorted((path.parent / 'government_corrections.d').glob('*.json')):
         rows = json.loads(addition.read_text())
         if (not isinstance(rows, list) or not rows
                 or any(not isinstance(row, dict) or not row.get('id')
-                       or row['id'] in legacy_ids or row['id'] in added_ids
+                       or row['id'] in added_ids
                        for row in rows)
                 or len({row['id'] for row in rows}) != len(rows)):
             raise ValueError(f'Invalid or duplicate government correction: {addition}')
-        corrections.extend(rows)
-        added_ids.update(row['id'] for row in rows)
+        for row in rows:
+            old = legacy_by_id.get(row['id'])
+            if old:
+                # An independently reviewed AI verdict can follow a prior
+                # source/topic repair for the same stable item. Keep both
+                # checks atomic rather than replacing the older correction.
+                if (row.get('ai_broad_list_exclusion') is not True
+                        or old.get('ai_broad_list_followup') is not None
+                        or old.get('review_origin') != 'source_reviewed_agent'
+                        or any(old.get(key) != row.get(key) for key in (
+                            'id', 'review_origin', 'source_url',
+                            'source_evidence_fingerprint'))):
+                    raise ValueError(f'Invalid or duplicate government correction: {addition}')
+                old['ai_broad_list_followup'] = row
+            else:
+                corrections.append(row)
+            added_ids.add(row['id'])
     return corrections
 REVIEW_FIELDS = (
     "confidence", "topic_contract_version", "topic_review_version",
@@ -123,11 +138,53 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
     applied, stale = [], []
     for item in items:
         retained_ai_attempt = item.get("ai_announcement_attempt") or {}
+        diagnostics_before_projection = item.get('classification_diagnostics') or {}
+        retained_body = item.get('text')
         if public:
             for field in PRIVATE_CHECKPOINT_FIELDS:
                 item.pop(field, None)
         correction = by_id.get(item.get("id"))
         if not correction:
+            continue
+        if correction.get('held_summary_ai_only') is True:
+            # A rejected summary supplies no evidence against AI relevance.
+            # Bind the independent decision to the exact original and keep
+            # every security field and private rejection unchanged.
+            from collect_government_news import validate_ai_announcement_output
+            body = correction.get('reviewed_source_text')
+            sha = correction.get('reviewed_source_sha256')
+            diag = diagnostics_before_projection
+            ai = correction.get('reviewed_ai_announcement') or {}
+            try:
+                verdict = validate_ai_announcement_output(body, ai)
+            except (KeyError, TypeError, ValueError, RuntimeError, AttributeError):
+                verdict = None
+            if (not verdict or verdict.get('status') != 'included'
+                    or correction.get('review_origin') != 'source_reviewed_agent'
+                    or correction.get('source_url') != item.get('url')
+                    or correction.get('source_evidence_fingerprint') != source_evidence_fingerprint(item)
+                    or not isinstance(body, str) or not 300 <= len(body) <= 75000
+                    or hashlib.sha256(body.encode()).hexdigest() != sha
+                    or item.get('source_text_sha256') not in (None, sha)
+                    or item.get('ai_announcement_source_reviewed_sha256') not in (None, sha)
+                    or item.get('classification_status') != 'needs_review'
+                    or item.get('classification_error') != 'unsupported_generated_copy_artifact'
+                    or item.get('ai_announcement_review_version') != 1
+                    or item.get('ai_announcement') not in (verdict, {
+                        'status':'excluded','reason':'no_ai_in_saved_monitor_record'})
+                    or item.get('human_reviewed') or item.get('source_reviewed')
+                    or item.get('source_revision_pending') or retained_ai_attempt
+                    or item.get('model_evaluation_hold') or item.get('withhold_reason')
+                    or diag.get('policy_denial') or retained_body not in (None, body)
+                    or not ((public and not diag and retained_body is None) or (
+                        diag.get('stage') == 'summary' and diag.get('source_sha256') == sha
+                        and diag.get('source_text') == retained_body == body
+                        and diag.get('request_sha256')
+                        and diag['request_sha256'] == correction.get('rejected_request_sha256')))):
+                stale.append(item['id'])
+                continue
+            item.update(ai_announcement=verdict, ai_announcement_source_reviewed_sha256=sha)
+            applied.append(item['id'])
             continue
         if 'ai_copy_followup' in correction:
             # One source review can repair a government summary and the
@@ -856,14 +913,38 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                        'source_evidence_fingerprint', 'reviewed_identity',
                        'saved_source_text_sha256', 'saved_source_text_chars',
                        'reviewed_current_source_sha256', 'reviewed_current_source_text_chars',
+                       'saved_native_sha256', 'saved_translation_sha256',
+                       'rejected_stage', 'rejected_request_sha256',
+                       'rejected_response_sha256',
                        'review_note', 'review_scope', 'copy_before',
                        'source_drift_copy_only', 'english_summary', 'ticker_message'}
             before = correction.get('copy_before') or {}
             fields = set(before)
             current_hash = correction.get('reviewed_current_source_sha256')
+            rejected_copy = item.get('classification_status') == 'needs_review'
+            diagnostics = item.get('classification_diagnostics') or {}
+            rejected = diagnostics.get('rejected_output')
+            rejected_sha = (hashlib.sha256(json.dumps(rejected, ensure_ascii=False,
+                sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+                if isinstance(rejected, dict) else None)
             if (correction['source_drift_copy_only'] is not True
                     or correction.get('review_origin') != 'source_reviewed_agent'
-                    or item.get('classification_status') != 'provisional'
+                    or item.get('classification_status') not in {'provisional', 'needs_review'}
+                    or (rejected_copy and (
+                        item.get('classification_error') != 'unsupported_generated_copy_artifact'
+                        or not all(isinstance(correction.get(key), str) and
+                                   len(correction[key]) == 64 for key in (
+                                       'saved_native_sha256', 'saved_translation_sha256',
+                                       'rejected_request_sha256', 'rejected_response_sha256'))
+                        or not isinstance(correction.get('rejected_stage'), str)
+                        or (not public and (
+                            hashlib.sha256((item.get('text') or '').encode()).hexdigest()
+                                != correction.get('saved_native_sha256')
+                            or hashlib.sha256((item.get('english_translation') or '').encode()).hexdigest()
+                                != correction.get('saved_translation_sha256')
+                            or diagnostics.get('stage') != correction.get('rejected_stage')
+                            or diagnostics.get('request_sha256') != correction.get('rejected_request_sha256')
+                            or rejected_sha != correction.get('rejected_response_sha256')))))
                     or item.get('source_revision_pending') or item.get('human_reviewed')
                     or set(correction) - allowed or not evidence_fingerprint
                     or correction.get('reviewed_identity') != {
@@ -943,7 +1024,16 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             valid = (correction["ai_copy_only"] is True
                      and correction.get("review_origin") == "source_reviewed_agent"
                      and (item.get("classification_status") == "provisional"
-                          or (summary_only and item.get('classification_status')=='needs_review'
+                          or ((summary_only or quote_only or (headline_only
+                              and item.get('source_text_sha256') == reviewed_hash
+                              and retained_body in (None, source)
+                              and not diagnostics_before_projection.get('policy_denial')
+                              and not item.get('model_evaluation_hold') and not item.get('withhold_reason')
+                              and not item.get('source_reviewed')
+                              and ((public and not retained_ai_attempt) or (
+                                  retained_ai_attempt.get('status') == 'completed'
+                                  and retained_ai_attempt.get('source_sha256') == reviewed_hash))))
+                              and item.get('classification_status')=='needs_review'
                               and item.get('classification_error')=='unsupported_generated_copy_artifact'))
                      and not item.get("source_revision_pending")
                      and retained_ai_attempt.get("status") not in {"started", "failed"}
@@ -969,8 +1059,10 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                 from collect_government_news import ai_reference, has_explicit_ai_copy
                 from government_copy_contract import unsupported_copy_artifacts,copy_fact_issues
                 if quote_only:
-                    from government_copy_contract import numbered_quote_prefix
-                    valid=(numbered_quote_prefix(source,before['evidence_quote'])==after['evidence_quote']
+                    from government_copy_contract import (numbered_quote_prefix,
+                        numbered_quote_crosses_ordinal_item)
+                    valid=((numbered_quote_prefix(source,before['evidence_quote'])==after['evidence_quote']
+                            or numbered_quote_crosses_ordinal_item(source,before['evidence_quote'])==after['evidence_quote'])
                            and after['evidence_quote'] in source
                            and ai_reference(after['evidence_quote'])
                            and not (item.get('classification_diagnostics') or {}).get('policy_denial'))
@@ -990,7 +1082,61 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             item["ai_announcement"] = dict(after)
             applied.append(item["id"])
             continue
-        if correction.get('ai_broad_list_exclusion') is True:
+        if correction.get('ai_incidental_future_exclusion') is True:
+            # A source-reviewed false positive may also have an unfinished
+            # summary. Pin both original fields and change them atomically;
+            # never reopen a signed, revised, or failed model decision.
+            allowed = {'id','review_origin','reviewed_at','source_url',
+                       'reviewed_source_sha256','reviewed_source_text',
+                       'source_evidence_fingerprint','source_identity_fingerprint',
+                       'reviewed_identity',
+                       'ai_announcement_attempt_source_sha256','native_ai_quote',
+                       'review_note','review_scope','ai_incidental_future_exclusion',
+                       'copy_before','english_summary','ai_announcement_before',
+                       'ai_announcement_after'}
+            native = correction.get('reviewed_source_text')
+            old_summary = (correction.get('copy_before') or {}).get('english_summary')
+            new_summary = correction.get('english_summary')
+            before, after = (correction.get('ai_announcement_before'),
+                             correction.get('ai_announcement_after'))
+            from government_copy_contract import (
+                ai_quote_only_generic_future_trend, unsupported_copy_artifacts)
+            valid = (not set(correction)-allowed
+                     and correction.get('review_origin')=='source_reviewed_agent'
+                     and correction.get('source_url')==item.get('url')
+                     and correction.get('source_identity_fingerprint')==source_identity_fingerprint(item)
+                     and evidence_fingerprint==source_evidence_fingerprint(item)
+                     and correction.get('reviewed_identity')=={
+                         key:item.get(key) for key in SOURCE_EVIDENCE_FIELDS}
+                     and correction.get('review_scope')==['english_summary','ai_announcement']
+                     and item.get('classification_status')=='provisional'
+                     and not item.get('human_reviewed')
+                     and not item.get('source_revision_pending')
+                     and not item.get('source_text_sha256')
+                     and (public or (retained_ai_attempt.get('status')=='completed'
+                          and retained_ai_attempt.get('source_sha256')==correction.get('ai_announcement_attempt_source_sha256')))
+                     and isinstance(native,str) and 1000<=len(native)<=75_000
+                     and hashlib.sha256(native.encode()).hexdigest()==reviewed_hash
+                     and isinstance(correction.get('native_ai_quote'),str)
+                     and correction['native_ai_quote'] in native
+                     and isinstance(before,dict) and before.get('status')=='included'
+                     and ai_quote_only_generic_future_trend(before.get('evidence_quote'))
+                     and after=={'status':'excluded','reason':'incidental_future_ai_reference'}
+                     and isinstance(old_summary,str) and isinstance(new_summary,str)
+                     and 1<=len(new_summary.split())<=45
+                     and not unsupported_copy_artifacts(native,{'english_summary':new_summary})
+                     and ((item.get('english_summary')==old_summary and item.get('ai_announcement')==before)
+                          or (item.get('english_summary')==new_summary and item.get('ai_announcement')==after)))
+            if not valid:
+                stale.append(item['id']);continue
+            item['english_summary']=new_summary
+            item['ai_announcement']=dict(after)
+            applied.append(item['id'])
+            continue
+        if (correction.get('ai_broad_list_exclusion') is True
+                or correction.get('ai_credential_only_exclusion') is True
+                or correction.get('ai_context_exclusion') is True
+                or correction.get('ai_discussion_only_exclusion') is True):
             # An independently read original can reject an already published
             # list-only AI verdict without changing the security classification.
             # The exact old verdict, archive identity and source body are pinned;
@@ -998,23 +1144,40 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             allowed = {'id','review_origin','reviewed_at','source_url',
                        'reviewed_source_sha256','reviewed_source_text',
                        'source_evidence_fingerprint','source_identity_fingerprint',
-                       'review_note','ai_broad_list_exclusion',
+                       'review_note','ai_broad_list_exclusion','ai_context_exclusion',
+                       'ai_credential_only_exclusion','ai_discussion_only_exclusion','native_discussion_quote',
                        'reviewed_classification_status',
                        'ai_announcement_before','ai_announcement_after'}
             source = correction.get('reviewed_source_text')
             before = correction.get('ai_announcement_before')
             after = correction.get('ai_announcement_after')
             reviewed_status = correction.get('reviewed_classification_status','needs_review')
-            valid = (not set(correction)-allowed
+            credential_only = correction.get('ai_credential_only_exclusion') is True
+            context_only = correction.get('ai_context_exclusion') is True
+            discussion = correction.get('ai_discussion_only_exclusion') is True
+            # A held security review may lack length metadata. A native heading
+            # can only be excluded against the exact saved body or public projection.
+            held_heading = (discussion and reviewed_status == 'needs_review'
+                and item.get('classification_error') == 'topic_review_ai_evidence_not_explicit'
+                and item.get('source_text_chars') is None
+                and isinstance(before, dict)
+                and correction.get('native_discussion_quote') == before.get('evidence_quote')
+                and (public or bool(item.get('text') and item['text'] == source))
+                and retained_ai_attempt.get('source_sha256') in (None, reviewed_hash))
+            valid = (sum((correction.get('ai_broad_list_exclusion') is True,
+                          credential_only, discussion, context_only)) == 1
+                     and ('native_discussion_quote' not in correction or discussion)
+                     and not set(correction)-allowed
                      and correction.get('review_origin')=='source_reviewed_agent'
                      and correction.get('source_url')==item.get('url')
                      and correction.get('source_identity_fingerprint')==source_identity_fingerprint(item)
                      and evidence_fingerprint==source_evidence_fingerprint(item)
                      and reviewed_status in {'needs_review','provisional'}
                      and item.get('classification_status')==reviewed_status
-                     and (item.get('classification_error') in {
+                     and (held_heading or item.get('classification_error') in {
                          'topic_review_invalid_rationale_or_ticker',
-                         'invalid_focused_ai_evidence_or_copy'}
+                         'invalid_focused_ai_evidence_or_copy',
+                         'unsupported_generated_copy_artifact'}
                           if reviewed_status=='needs_review'
                           else not item.get('classification_error'))
                      and not item.get('source_revision_pending')
@@ -1023,14 +1186,44 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                      and isinstance(source,str) and 300<=len(source)<=75_000
                      and reviewed_hash==hashlib.sha256(source.encode()).hexdigest()
                      and item.get('source_text_sha256') in (None,reviewed_hash)
+                     and (not item.get('text') or
+                          hashlib.sha256(item['text'].encode()).hexdigest()==reviewed_hash)
                      and isinstance(before,dict) and before.get('status')=='included'
-                     and after=={'status':'excluded','reason':'passing_sector_or_agenda_list'}
+                     and after=={'status':'excluded','reason':(
+                         'incidental_ai_reference' if context_only else
+                         'discussion_only' if discussion else 'personnel_expertise_only' if credential_only
+                         else 'passing_sector_or_agenda_list')}
                      and item.get('ai_announcement') in (before,after))
-            if valid:
-                from government_copy_contract import ai_quote_only_middle_of_list
+            if valid and context_only:
+                from government_copy_contract import ai_context_only
+                quote = before.get('evidence_quote')
+                valid = (reviewed_status == 'needs_review'
+                         and item.get('classification_error') == 'unsupported_generated_copy_artifact'
+                         and not item.get('source_reviewed') and not item.get('model_evaluation_hold')
+                         and not item.get('withhold_reason') and not diagnostics_before_projection.get('policy_denial')
+                         and retained_body in (None,source)
+                         and ((public and not retained_ai_attempt) or (
+                            retained_ai_attempt.get('status') == 'completed'
+                            and retained_ai_attempt.get('source_sha256') == reviewed_hash))
+                         and isinstance(quote,str) and quote in source and ai_context_only(quote))
+            elif valid and discussion:
+                from government_copy_contract import ai_quote_only_discussion
+                native = correction.get('native_discussion_quote')
+                valid = (isinstance(native,str) and 25 <= len(native) <= 500
+                         and native in source and source.count(native)==1
+                         and (held_heading or len(source)==item.get('source_text_chars'))
+                         and not item.get('model_evaluation_hold')
+                         and not item.get('withhold_reason')
+                         and isinstance(before.get('evidence_quote'),str)
+                         and ai_quote_only_discussion(before['evidence_quote']))
+            elif valid:
+                from government_copy_contract import (ai_quote_only_middle_of_list,
+                                                      ai_quote_only_credential)
                 valid=(isinstance(before.get('evidence_quote'),str)
                        and before['evidence_quote'] in source
-                       and ai_quote_only_middle_of_list(before['evidence_quote']))
+                       and (ai_quote_only_credential(source,before['evidence_quote'])
+                            if credential_only else
+                            ai_quote_only_middle_of_list(before['evidence_quote'])))
             if not valid:
                 stale.append(item['id']);continue
             item['ai_announcement']=dict(after)

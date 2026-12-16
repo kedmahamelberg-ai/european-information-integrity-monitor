@@ -1,0 +1,142 @@
+[
+  {
+    "id": "95e98d03b186a7e2fe85",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-12T13:21:07.165516+00:00",
+    "source_url": "https://departmentofinformation.gov.mt/press-release/2026/pr262147",
+    "source_evidence_fingerprint": "1ee37a5786befbdf6a02b1e02d4d260affe7f20315a96cd4a115ca668f41dc86",
+    "reviewed_identity": {
+      "url": "https://departmentofinformation.gov.mt/press-release/2026/pr262147",
+      "title": "PRESS RELEASE BY THE MINISTRY FOR EUROPEAN FUNDS, SOCIAL DIALOGUE AND CONSUMER PROTECTION Malta puts island priorities on the table in Rome during talks on the EU Single Market and cohesion",
+      "published_at": "2026-12-10T23:00:00+00:00",
+      "source_text_chars": 2221,
+      "translated_text_chars": 2219
+    },
+    "saved_source_text_sha256": null,
+    "saved_source_text_chars": 2221,
+    "reviewed_current_source_sha256": "32dd77fb7a4287ea1ddae46e39789366adba13811b6c36ef7611483fffbf7a59",
+    "reviewed_current_source_text_chars": 2212,
+    "review_note": "Complete official source reviewed for this item. Published English summary contains malformed generated copy. Correct summary only, preserving source identity, classification, AI exclusion, topics and review status. The reviewed source body is pinned in tests/fixtures/dec12-malta-single-market-source.txt. No source drift has been established; the current-source path is used because public checkpoint omits the retained body.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "Minister Keith Azzopardi Tanti met Enrico Letta in Rome and joined a Luiss University discussion with students on the right to stay. He called for more flexible EU cohesion policy after 2027 and simpler Single Market rules. The roadmap includes artificial intelligence in its digital-transition-area."
+    },
+    "source_drift_copy_only": true,
+    "english_summary": "Malta’s European funds minister Keith Azzopardi Tanti met Enrico Letta in Rome on the EU Single Market and cohesion policy. He called for simpler rules for small island businesses and more flexible cohesion policy after 2027, then discussed the right to stay with Luiss students."
+  },
+  {
+    "id": "b59bbf6ddff9614c26b2",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-12T13:21:07.166235+00:00",
+    "source_url": "https://departmentofinformation.gov.mt/press-release/2026/pr262146",
+    "source_evidence_fingerprint": "d153109f998ca2e0b95c30e1c6791257670eeb1237cd7a1a7673df7479a752c1",
+    "reviewed_identity": {
+      "url": "https://departmentofinformation.gov.mt/press-release/2026/pr262146",
+      "title": "STQARRIJA MILL-MINISTERU GĦAL GĦAWDEX",
+      "published_at": "2026-12-10T23:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "saved_source_text_sha256": null,
+    "saved_source_text_chars": null,
+    "reviewed_current_source_sha256": "64400732c4fe97bb72259f3bd90a8682ce784a873db28ef5e442b218099fa59e",
+    "reviewed_current_source_text_chars": 824,
+    "review_note": "Complete official source reviewed for this item. Published English summary contains malformed generated copy. Correct summary only, preserving source identity, classification, AI exclusion, topics and review status. The reviewed source body is pinned in tests/fixtures/dec12-malta-hunting-judgment-source.txt. No source drift has been established; the current-source path is used because public checkpoint omits the retained body. The saved native article, translation, exact rejected classifier output, request and failure stage were also inspected and hashed; rejected content remains held.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "The Government welcomed a court judgment concerning Malta’s 2022 spring hunting season for turtle doves. The Court said the ORNIS Committee’s recommendation relied on WBRU calculations and the scientific information then available. The Government said it would examine the judgment while remaining committed to safeguardingtraditions."
+    },
+    "source_drift_copy_only": true,
+    "english_summary": "Malta’s Government welcomed a civil court judgment about the 2022 spring turtle dove hunting season. The court found that the ORNIS recommendation relied on Wild Birds Regulation Unit calculations and the scientific information then available. The Government will review the judgment.",
+    "saved_native_sha256": "08c4acc011b69e2a562b5b0c8cf864b92321c23627dce1b57bfc631c7376ac46",
+    "saved_translation_sha256": "08072f3d34c8c6a37dde37b63364f63c8e8b8d215ab381f07a4735475e72b30d",
+    "rejected_stage": "classification",
+    "rejected_request_sha256": "7d4a4a5875ceaa282ee77acbacc833dedfaf372c653551e5f53b12b5c11d5349",
+    "rejected_response_sha256": "d7dc1a4db0a764e2be53899b1d150f68d911829736c2cad8eedf3ad43124fa1a"
+  },
+  {
+    "id": "c13bbb759637d94c4cca",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-12T13:21:07.166483+00:00",
+    "source_url": "https://vlada.gov.hr/dodijeljeni-ugovori-za-kupnju-vozila-za-obitelji-s-cetvero-i-vise-djece/47743",
+    "source_evidence_fingerprint": "18301f29a7db365ca1cd70a2e0a8f358eab891bedf6831ea9497dd90604468c1",
+    "reviewed_identity": {
+      "url": "https://vlada.gov.hr/dodijeljeni-ugovori-za-kupnju-vozila-za-obitelji-s-cetvero-i-vise-djece/47743",
+      "title": "Dodijeljeni ugovori za kupnju vozila za obitelji s četvero i više djece",
+      "published_at": "2026-12-10T23:00:00+00:00",
+      "source_text_chars": 5314,
+      "translated_text_chars": 5830
+    },
+    "saved_source_text_sha256": null,
+    "saved_source_text_chars": 5314,
+    "reviewed_current_source_sha256": "1b20107628371747c3890f5f2fcd082fa307cf3ea88a2de13742a7df0305223a",
+    "reviewed_current_source_text_chars": 5668,
+    "review_note": "Complete official source reviewed for this item. Published English summary contains malformed generated copy. Correct summary only, preserving source identity, classification, AI exclusion, topics and review status. The reviewed source body is pinned in tests/fixtures/dec12-croatia-family-vehicles-source.txt. No source drift has been established; the current-source path is used because public checkpoint omits the retained body.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "Prime Minister Andrej Plenković announced support for 308 families under a pilot program covering 50% of vehicle costs for families with four or more children. He said the Government intends to make the program permanent and cited further demographic and family-support measures, including proposed changes—not-yet-approved—to-newborn-benefit?."
+    },
+    "source_drift_copy_only": true,
+    "english_summary": "Croatia awarded pilot-program vehicle purchase support to 308 families with at least four children, covering half of the vehicle’s cost. Prime Minister Andrej Plenković said the programme would become permanent and noted a proposed rise in the one-time newborn benefit, subject to parliamentary approval."
+  },
+  {
+    "id": "cbb647b8aed72358f1b2",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-12T13:21:07.166670+00:00",
+    "source_url": "https://www.govern.ad/ca/w/el-consell-economic-i-social-analitza-les-noves-quotes-d-immigracio-els-increments-salarials-per-al-2027-i-la-regulacio-de-les-empreses-de-treball-temporal",
+    "source_evidence_fingerprint": "40cdc9dead5e5a6db4e47a1ca9ec93f93c05306e7267ce414ca3fb0735810ede",
+    "reviewed_identity": {
+      "url": "https://www.govern.ad/ca/w/el-consell-economic-i-social-analitza-les-noves-quotes-d-immigracio-els-increments-salarials-per-al-2027-i-la-regulacio-de-les-empreses-de-treball-temporal",
+      "title": "El Consell Econòmic i Social analitza les noves quotes d’immigració, els increments salarials per al 2027 i la regulació de les empreses de treball temporal",
+      "published_at": "2026-12-10T23:00:00+00:00",
+      "source_text_chars": 4506,
+      "translated_text_chars": 4035
+    },
+    "saved_source_text_sha256": null,
+    "saved_source_text_chars": 4506,
+    "reviewed_current_source_sha256": "e6d2036c96d537014a19b240525267dc8f9e788dea42795966c9f58ec07a1d0a",
+    "reviewed_current_source_text_chars": 4507,
+    "review_note": "Complete official source reviewed for this item. Published English summary contains malformed generated copy. Correct summary only, preserving source identity, classification, AI exclusion, topics and review status. The reviewed source body is pinned in tests/fixtures/dec12-andorra-ces-quotas-source.txt. No source drift has been established; the current-source path is used because public checkpoint omits the retained body.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "Andorra’s CES reviewed proposed immigration quotas, including 150 permits brought forward from the next general quota for essential or strategic jobs; employers’ representatives approved the proposals. The Government heard differing wage proposals for 2027. A temporary-employment-agency bill was submitted for CES review, with time allowedfor-member-comments."
+    },
+    "source_drift_copy_only": true,
+    "english_summary": "Andorra’s Economic and Social Council reviewed new immigration quotas, including 150 permits brought forward for essential or strategic jobs. Employer representatives endorsed the proposals. The Council also discussed 2027 wage increases and a temporary employment agency bill, allowing members time to comment."
+  },
+  {
+    "id": "cd36ebc6f9bdc6322dd5",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-12T13:21:07.166831+00:00",
+    "source_url": "https://www.admin.ch/de/newnsb/t3b1AJLGojuQ",
+    "source_evidence_fingerprint": "e76baa1c043741bbf31c218212a83bcb557a929fd0f76919edc59d9062888ddf",
+    "reviewed_identity": {
+      "url": "https://www.admin.ch/de/newnsb/t3b1AJLGojuQ",
+      "title": "Schweiz weitet Sanktionsmassnahmen gegenüber Libyen aus",
+      "published_at": "2026-12-11T15:41:31.798000+00:00",
+      "source_text_chars": 1587,
+      "translated_text_chars": 1464
+    },
+    "saved_source_text_sha256": "a412e89b2a3a5267a3c9313be128e9e401eab0e2e1848931accda2651640b502",
+    "saved_source_text_chars": 1587,
+    "reviewed_current_source_sha256": "489763213e54eb911f6d5a3ea2c9c190545139e1c5f8a4228b74cb0298d10c00",
+    "reviewed_current_source_text_chars": 1717,
+    "review_note": "Complete official source reviewed for this item. Published English summary contains malformed generated copy. Correct summary only, preserving source identity, classification, AI exclusion, topics and review status. The reviewed source body is pinned in tests/fixtures/dec12-switzerland-libya-sanctions-source.txt. No source drift has been established; the current-source path is used because public checkpoint omits the retained body.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "On 11 December 2026, the Federal Council amended Switzerland’s Libya measures ordinance, with changes taking effect on 12 December. It implemented UN resolutions by prohibiting specified vessels and related services linked to unauthorised oil exports, allowing authorised low-risk investment of blocked LIA cash reserves, and,."
+    },
+    "source_drift_copy_only": true,
+    "english_summary": "Switzerland amended its Libya sanctions ordinance on 11 December, effective the next day. It barred specified vessels and related services linked to unauthorised oil exports and allowed licensed low-risk investment of blocked Libyan Investment Authority cash reserves while keeping the assets and returns frozen."
+  }
+]

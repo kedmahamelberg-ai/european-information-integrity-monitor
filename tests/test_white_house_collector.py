@@ -56,5 +56,35 @@ class WhiteHouseCollectorTest(unittest.TestCase):
         self.assertEqual(self.source['url'],'https://www.whitehouse.gov/news/')
 
 
+
+class OpeningWindowTests(unittest.TestCase):
+    def test_white_house_includes_october_first(self):
+        country = next(x for x in collector.SOURCES if x["iso2"] == "US")
+        start = dt.datetime(2026, 9, 30, tzinfo=dt.timezone.utc)
+        end = dt.datetime(2026, 10, 5, tzinfo=dt.timezone.utc)
+        page = ''.join(card(n, f'item-{n}') for n in range(1,5)).encode()
+        with patch.object(collector, 'fetch', return_value=(country['url'],page)), patch.object(collector,'article_text'):
+            items, _ = collector.discover_united_states(country,start,end)
+        self.assertEqual(len(items),4)
+
+    def test_opening_evidence_is_idempotent_and_preserves_owner_reviews(self):
+        import copy
+        records = {'placeholder': {'country_code':'US'}}
+        collector.apply_opening_archive_reviews(records)
+        self.assertEqual(len(records), 9)
+        self.assertEqual(len({r['url'] for r in records.values() if 'url' in r}),8)
+        row = records['b65b3347e190a0404ed0']
+        self.assertIn('artificial_intelligence',row['topics'])
+        self.assertEqual(row['ai_announcement']['status'],'included')
+        row.update(human_reviewed=True,topics=[])
+        saved=copy.deepcopy(records)
+        collector.apply_opening_archive_reviews(records)
+        self.assertEqual(records,saved)
+
+    def test_chart_does_not_apply_the_video_cutoff_to_government_records(self):
+        code=(Path(__file__).resolve().parents[1]/'apps/dashboard/app.js').read_text()
+        self.assertIn("function governmentCoverageStart(){return '2026-10-01';}",code)
+        self.assertIn('${c.counts.get(choice)||0} / ${c.items}',code)
+
 if __name__ == "__main__":
     unittest.main()

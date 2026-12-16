@@ -107,6 +107,10 @@ function renderArchivedWeek(week){
  renderGovernment();
 }
 function sum(v,k){const ns=v.map(x=>x.engagement?.[k]).filter(x=>x!=null);return {value:ns.length?ns.reduce((a,b)=>a+b,0):null,n:ns.length};}
+function headlineEngagement(sampled,related,pending){
+ const scope=pending?sampled:related;
+ return {name:pending?'sampled':'security-related',count:scope.length,views:sum(scope,'views'),likes:sum(scope,'likes')};
+}
 function dateLabel(){
  const mode=$('#date-range').value;
  if(mode!=='custom')return $('#date-range').selectedOptions[0].textContent;
@@ -139,8 +143,8 @@ function render(){
  $("#snapshot").textContent=`SNAPSHOT ${new Date(data.as_of).toLocaleString()}`;
  // Repeated weekly observations of one video must not inflate cumulative views.
  const uniqueRelated=[...related.reduce((m,x)=>{const old=m.get(x.id);if(!old||(x.engagement?.captured_at||'')>(old.engagement?.captured_at||''))m.set(x.id,x);return m;},new Map()).values()];
- const relevantViews=sum(uniqueRelated,"views"), relevantLikes=sum(uniqueRelated,"likes");
- $("#stats").innerHTML=`<div class="stat"><span>Sampled YouTube videos in selection</span><b>${num(selectedCoverage.sampled)}</b><small><a href="#evidence">Browse sampled videos ↗</a> · ${pendingSelection?"classification pending":`${num(selectedCoverage.classified)} classified · ${num(uniqueRelated.length)} security-related`}</small></div><div class="stat stat-hero"><span>Views on security-related videos</span><b>${pendingSelection?"Pending":num(relevantViews.value)}</b><small>${pendingSelection?"English evidence and classification are still in progress":`Lifetime views · ${relevantViews.n}/${uniqueRelated.length} counters available · not unique viewers`}</small></div><div class="stat"><span>Likes on related videos</span><b>${pendingSelection?"Pending":num(relevantLikes.value)}</b><small>${pendingSelection?"No coded video totals are available yet":`${relevantLikes.n}/${uniqueRelated.length} counters available`}</small></div>`;
+ const headline=headlineEngagement(selectedInventory,uniqueRelated,pendingSelection);
+ $("#stats").innerHTML=`<div class="stat"><span>Sampled YouTube videos in selection</span><b>${num(selectedCoverage.sampled)}</b><small><a href="#evidence">Browse sampled videos ↗</a> · ${pendingSelection?"classification pending":`${num(selectedCoverage.classified)} classified · ${num(uniqueRelated.length)} security-related`}</small></div><div class="stat stat-hero"><span>Views on ${headline.name} videos</span><b>${num(headline.views.value)}</b><small>Lifetime views · ${headline.views.n}/${headline.count} counters available · ${pendingSelection?'security-related total awaits classification':'not unique viewers'}</small></div><div class="stat"><span>Likes on ${headline.name} videos</span><b>${num(headline.likes.value)}</b><small>${headline.likes.n}/${headline.count} counters available${pendingSelection?' · security-related total awaits classification':''}</small></div>`;
  const missingText=Math.max(0,selectedCoverage.sampled-selectedCoverage.saved), pendingCoding=Math.max(0,selectedCoverage.saved-selectedCoverage.classified);
  const reviewedAllWeeks=data.review_history?.reviewed_videos_since_launch;
  const reviewHistoryNote=Number.isInteger(reviewedAllWeeks)?` Across all monitoring weeks, ${reviewedAllWeeks} videos have been human reviewed, including archived weeks.`:'';
@@ -247,7 +251,7 @@ function governmentTopicCodes(item){
  return [...new Set((item.topics?.length?item.topics:[item.primary_narrative,...(item.secondary_narratives||[])]).filter(Boolean))];
 }
 function updateTrendCountries(){
- const available=new Set((governmentData.items||[]).filter(x=>x.related===true&&['provisional','human_reviewed'].includes(x.classification_status)).map(x=>x.country_code));
+ const available=new Set((governmentData.items||[]).map(x=>x.country_code));
  const options=countries.filter(c=>available.has(c.iso2)).sort((a,b)=>a.country_name.localeCompare(b.country_name));
  options.unshift({iso2:'US',country_name:'USA · benchmark (White House)'},{iso2:'CA',country_name:'Canada · benchmark (federal releases)'},{iso2:'CN',country_name:'China · benchmark (government news)'});
  for(const id of ['trend-country-1','trend-country-2','trend-country-3']){
@@ -256,34 +260,69 @@ function updateTrendCountries(){
   if([...select.options].some(o=>o.value===previous))select.value=previous;
  }
 }
+function trendTopicName(t){
+ return t==='artificial_intelligence'?'Artificial intelligence':data.topic_labels?.[t]||human(t);
+}
 function updateTrendTopics(){
  const select=$('#trend-topic'),previous=select.value;
- const codes=[...new Set((governmentData.items||[]).filter(x=>x.related===true).flatMap(governmentTopicCodes))].sort((a,b)=>(data.topic_labels?.[a]||human(a)).localeCompare(data.topic_labels?.[b]||human(b)));
- select.innerHTML='<option value="top">Main narratives</option><option value="all">All active narratives</option>'+codes.map(code=>`<option value="${esc(code)}">${esc(data.topic_labels?.[code]||human(code))}</option>`).join('');
+ const codes=[...new Set(['artificial_intelligence',...(governmentData.items||[]).filter(x=>x.related===true).flatMap(governmentTopicCodes)])].sort((a,b)=>trendTopicName(a).localeCompare(trendTopicName(b)));
+ select.innerHTML='<option value="top">Main narratives</option><option value="all">All active narratives</option>'+codes.map(code=>`<option value="${esc(code)}">${esc(trendTopicName(code))}</option>`).join('');
  if([...select.options].some(o=>o.value===previous))select.value=previous;
 }
 function firstPublishedDate(items,code){
  const dates=(items||[]).filter(item=>item.country_code===code)
-  .map(item=>(item.published_date||item.published_at||'').slice(0,10)).filter(date=>/^\d{4}-\d{2}-\d{2}$/.test(date)&&date>=governmentCoverageStart(code)).sort();
+  .map(governmentPublicationDay).filter(date=>/^\d{4}-\d{2}-\d{2}$/.test(date)&&date>=governmentCoverageStart(code)).sort();
  return dates[0]||null;
 }
-function governmentCoverageStart(code){return ['CA','CN'].includes(code)?'2026-10-01':MONITOR_START_DATE;}
-function trendCountrySeries(code,topics,items,days){
- const matching=items.filter(x=>code==='all'?!['US','CA','CN'].includes(x.country_code):x.country_code===code),daily=new Map(days.map(day=>[day,[]]));
- for(const item of matching)daily.get(item.chartDate).push(...governmentTopicCodes(item));
- const counts=new Map(),series=new Map(topics.map(t=>[t,[]]));let total=0;
- for(const day of days){
-  for(const topic of daily.get(day)){counts.set(topic,(counts.get(topic)||0)+1);total++;}
-  for(const topic of topics)series.get(topic).push(total?100*(counts.get(topic)||0)/total:null);
+function governmentPublicationDay(item){
+ if(item.published_date)return item.published_date.slice(0,10);
+ // Older signed Austrian rows retain local midnight as a UTC instant.
+ const stamp=item.published_at||'';
+ if(item.country_code==='AT'&&Number.isFinite(Date.parse(stamp))){
+  return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Vienna',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(stamp));
  }
- return {code,items:matching.length,total,counts,series};
+ return stamp.slice(0,10);
+}
+function governmentCoverageStart(){return '2026-10-01';}
+function trendCountrySeries(code,topics,items,days,measure='daily'){
+ const daily=new Map(days.map(day=>[day,{records:0,counts:new Map()}]));
+ let records=0;
+ const counts=new Map(),series=new Map(topics.map(t=>[t,[]]));
+ for(const item of items){
+  if(code==='all'?['US','CA','CN'].includes(item.country_code):item.country_code!==code)continue;
+  const bucket=daily.get(item.chartDate);
+  if(!bucket)continue;
+  bucket.records++;
+  const codes=item.chartTopics??governmentTopicCodes(item);
+  for(const topic of codes)bucket.counts.set(topic,(bucket.counts.get(topic)||0)+1);
+ }
+ for(const day of days){
+  const bucket=daily.get(day);
+  records+=bucket.records;
+  for(const topic of topics){
+   const n=bucket.counts.get(topic)||0,sum=(counts.get(topic)||0)+n;
+   counts.set(topic,sum);
+   const v=measure==='daily'?n:measure==='cumulative'?sum:records?100*sum/records:null;
+   series.get(topic).push(bucket.records?v:null);
+  }
+ }
+ return {code,items:records,counts,series,daily};
 }
 function trendSelectedCountries(chosen){
  return [...new Set(chosen.filter(code=>code&&code!=='none'))];
 }
+function announcementTopics(x){
+ const topics=x.related===true&&['provisional','human_reviewed'].includes(x.classification_status)?governmentTopicCodes(x):[];
+ // An explicit civilian or security AI decision overrides the legacy topic.
+ // Only the chart changes. The research labels remain untouched.
+ if(x.is_ai_announcement===false)return topics.filter(t=>t!=='artificial_intelligence');
+ if(x.is_ai_announcement===true&&!topics.includes('artificial_intelligence'))topics.push('artificial_intelligence');
+ return topics;
+}
 function renderGovernmentTrends(){
- const coded=(governmentData.items||[]).filter(x=>x.related===true&&['provisional','human_reviewed'].includes(x.classification_status)&&governmentTopicCodes(x).length);
- const dated=coded.map(x=>({...x,chartDate:(x.published_date||x.published_at||'').slice(0,10)})).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x.chartDate)&&x.chartDate>=governmentCoverageStart(x.country_code));
+ const measure=$('#trend-measure').value,percent=measure==='share';
+ const dated=(governmentData.items||[]).map(x=>({country_code:x.country_code,chartDate:governmentPublicationDay(x),chartTopics:announcementTopics(x)}))
+  .filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x.chartDate)&&x.chartDate>=governmentCoverageStart(x.country_code));
  const chartHost=$('#government-trend-charts'),legend=$('#government-trend-legend');
  if(!dated.length){chartHost.innerHTML='<p class="empty">Narrative dynamics will appear when related government communications are classified.</p>';legend.innerHTML='';return;}
  const selectedCountries=trendSelectedCountries(['trend-country-1','trend-country-2','trend-country-3'].map(id=>$('#'+id).value));
@@ -294,42 +333,50 @@ function renderGovernmentTrends(){
  from=from<first?first:from;to=to>last?last:to;
  if(from>to){chartHost.innerHTML='<p class="empty">Choose a start date on or before the end date.</p>';legend.innerHTML='';return;}
  const days=[];for(let d=Date.parse(from+'T00:00:00Z'),end=Date.parse(to+'T00:00:00Z');d<=end;d+=86400000)days.push(new Date(d).toISOString().slice(0,10));
- const selected=dated.filter(x=>x.chartDate>=from&&x.chartDate<=to),topics=[...new Set(selected.flatMap(governmentTopicCodes))].sort();
+ const selected=dated.filter(x=>x.chartDate>=from&&x.chartDate<=to),topics=[...new Set(dated.flatMap(x=>x.chartTopics))].sort();
+ if(!topics.includes('artificial_intelligence'))topics.push('artificial_intelligence');
  const colorFor=(topic)=>{const index=Object.keys(data.topic_labels||{}).sort().indexOf(topic);return `hsl(${Math.round(((index<0?topic.split('').reduce((n,c)=>n+c.charCodeAt(0),0):index)*137.508)%360)} 78% 68%)`;};
  const countryName=code=>code==='all'?'Europe · all collected countries':({US:'USA · BENCHMARK (White House)',CA:'Canada · BENCHMARK (federal releases)',CN:'China · BENCHMARK (government news)'})[code]||countries.find(c=>c.iso2===code)?.country_name||code;
- const comparison=selectedCountries.length>1,cohorts=selectedCountries.map(code=>trendCountrySeries(code,topics,selected,days));
+ const comparison=selectedCountries.length>1,cohorts=selectedCountries.map(code=>trendCountrySeries(code,topics,selected,days,measure));
  const cohortItems=selected.filter(item=>selectedCountries.some(code=>code==='all'?!['US','CA','CN'].includes(item.country_code):item.country_code===code));
- const frequency=new Map(topics.map(t=>[t,cohortItems.reduce((n,item)=>n+Number(governmentTopicCodes(item).includes(t)),0)]));
+ const frequency=new Map(topics.map(t=>[t,cohortItems.reduce((n,item)=>n+Number(item.chartTopics.includes(t)),0)]));
  const ranked=topics.filter(t=>frequency.get(t)>0).sort((a,b)=>frequency.get(b)-frequency.get(a)||(data.topic_labels?.[a]||a).localeCompare(data.topic_labels?.[b]||b));
- const comparedRanked=topics.filter(t=>cohorts.some(c=>(c.counts.get(t)||0)>0)).sort((a,b)=>cohorts.filter(c=>(c.counts.get(b)||0)>0).length-cohorts.filter(c=>(c.counts.get(a)||0)>0).length||cohorts.reduce((n,c)=>n+(c.counts.get(b)||0)-(c.counts.get(a)||0),0));
+ const comparedRanked=ranked.filter(t=>cohorts.some(c=>(c.counts.get(t)||0)>0)).sort((a,b)=>cohorts.filter(c=>(c.counts.get(b)||0)>0).length-cohorts.filter(c=>(c.counts.get(a)||0)>0).length||cohorts.reduce((n,c)=>n+(c.counts.get(b)||0)-(c.counts.get(a)||0),0));
  let choice=$('#trend-topic').value;
  if(comparison&&(choice==='top'||choice==='all')&&comparedRanked.length){trendAutoChoice=choice;choice=comparedRanked[0];$('#trend-topic').value=choice;activeTrendLine=null;}
- $('#government-trends-description').textContent=comparison?'Compare one narrative across the selected countries. Each line uses its own related topic labels as the denominator.':'Each line shows a narrative’s cumulative share of related topic labels for the selected country or Europe.';
+ const measureName={daily:'Daily volume',cumulative:'Cumulative volume',share:'Relative share'}[measure];
+ const unit='announcements';
+ $('#government-trends-description').textContent=({daily:'Each point counts matching announcements published that day.',cumulative:'Each point totals matching announcements since the selected start date.',share:'Matching announcements as a percentage of all collected communications since the selected start date.'})[measure]+(choice==='artificial_intelligence'?' Includes civilian and security uses of AI.':'')+' Gaps mean no records collected. Zero means no identified matches.';
  const visibleTopics=choice==='top'?ranked.slice(0,8):choice==='all'?ranked:topics.includes(choice)?[choice]:[];
  const countryColors=['#86dafa','#cc9df3','#80b9db'];
- const cohortColor=(cohort,i)=>({US:'#ffce62',CA:'#86dafa',CN:'#eea6a1'})[cohort.code]||countryColors[i%countryColors.length];
- const seriesDefs=comparison?cohorts.map((cohort,i)=>({key:`${choice}|${cohort.code}`,topic:choice,code:cohort.code,label:countryName(cohort.code),color:cohortColor(cohort,i),dash:({US:'',CA:'8 5',CN:'2 5'})[cohort.code]??['8 5','2 5','12 4'][i%3],benchmark:['US','CA','CN'].includes(cohort.code),count:cohort.counts.get(choice)||0,values:cohort.series.get(choice)||[]})).filter(s=>s.count>0):visibleTopics.map(topic=>({key:`${topic}|${cohorts[0].code}`,topic,code:cohorts[0].code,label:data.topic_labels?.[topic]||human(topic),color:colorFor(topic),dash:'',count:cohorts[0].counts.get(topic)||0,values:cohorts[0].series.get(topic)||[]})).filter(s=>s.count>0);
- const maxValue=Math.max(0,...seriesDefs.flatMap(s=>s.values.filter(v=>v!==null))),axisMax=[2,5,10,15,20,25,30,40,50,75,100].find(v=>v>=maxValue*1.07)||100;
+ const cohortColor=(cohort,i)=>({US:'#ffce62',CA:'#bd9cff',CN:'#eea6a1'})[cohort.code]||countryColors[i%countryColors.length];
+ const seriesDefs=comparison?cohorts.map((cohort,i)=>({key:`${choice}|${cohort.code}`,topic:choice,code:cohort.code,label:countryName(cohort.code),color:cohortColor(cohort,i),dash:({US:'',CA:'8 5',CN:'2 5'})[cohort.code]??['8 5','2 5','12 4'][i%3],benchmark:['US','CA','CN'].includes(cohort.code),cohort,count:cohort.counts.get(choice)||0,values:cohort.series.get(choice)||[]})).filter(s=>s.values.some(v=>v!==null)):visibleTopics.map(topic=>({key:`${topic}|${cohorts[0].code}`,topic,code:cohorts[0].code,label:trendTopicName(topic),color:colorFor(topic),dash:'',cohort:cohorts[0],count:cohorts[0].counts.get(topic)||0,values:cohorts[0].series.get(topic)||[]})).filter(s=>s.values.some(v=>v!==null));
+ const maxValue=Math.max(0,...seriesDefs.flatMap(s=>s.values.filter(v=>v!==null)));
+ const stepBase=10**Math.floor(Math.log10(Math.max(1,maxValue/5)));
+ const tickStep=percent&&maxValue<=2?0.5:stepBase*[1,2,5,10].find(n=>n*stepBase>=maxValue/5);
+ const axisMax=Math.max(2*tickStep,Math.ceil(maxValue/tickStep)*tickStep);
  const w=1000,h=300,left=55,right=25,top=26,bottom=48,plotW=w-left-right,plotH=h-top-bottom;
  const x=i=>left+(days.length===1?plotW/2:i*plotW/(days.length-1)),y=value=>top+plotH*(1-value/axisMax);
- const formatPercent=v=>v.toFixed(1)+'%';
- const tickStep=axisMax<=2?0.5:axisMax<=5?1:axisMax<=10?2:axisMax<=25?5:axisMax<=50?10:25;
- const grid=Array.from({length:Math.floor(axisMax/tickStep)+1},(_,i)=>i*tickStep).map(v=>`<line x1="${left}" y1="${y(v)}" x2="${w-right}" y2="${y(v)}" class="trend-grid"/><text x="${left-10}" y="${y(v)+4}" text-anchor="end" class="trend-axis">${formatPercent(v)}</text>`).join('');
+ const fmt=v=>v==null?'—':percent?v.toFixed(1)+'%':num(v);
+ const period=s=>percent?100*s.count/(s.cohort.items):s.count;
+ const grid=Array.from({length:Math.floor(axisMax/tickStep)+1},(_,i)=>i*tickStep).map(v=>`<line x1="${left}" y1="${y(v)}" x2="${w-right}" y2="${y(v)}" class="trend-grid"/><text x="${left-10}" y="${y(v)+4}" text-anchor="end" class="trend-axis">${fmt(v)}</text>`).join('');
  const intervals=Math.min(5,days.length-1),tickIndexes=intervals?[...new Set(Array.from({length:intervals+1},(_,i)=>Math.round(i*(days.length-1)/intervals)))]:[0];
  const ticks=tickIndexes.map(i=>`<text x="${x(i)}" y="${h-14}" text-anchor="${i===0?'start':i===days.length-1?'end':'middle'}" class="trend-axis">${esc(new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',timeZone:'UTC'}).format(new Date(days[i]+'T12:00:00Z')))}</text>`).join('');
  const paths=seriesDefs.map(s=>{
-  const points=s.values.map((v,i)=>v===null?null:[i,v]).filter(Boolean),path=points.map(([i,v],j)=>`${j?'L':'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' '),final=s.values.at(-1),active=activeTrendLine===s.key;
-  return `<path d="${path}" fill="none" stroke="${s.color}" stroke-width="${active?5:s.benchmark?4:2.5}" stroke-dasharray="${s.dash}" stroke-linecap="round" stroke-linejoin="round" opacity="${active||!activeTrendLine?'1':'.3'}"/><path d="${path}" class="trend-hit" data-trend-key="${esc(s.key)}" tabindex="0" role="button" aria-label="${esc(s.label)}: ${formatPercent(final)}"><title>${esc(s.label)} · ${formatPercent(final)} · ${s.count} labels</title></path><circle cx="${x(days.length-1)}" cy="${y(final)}" r="${active?6:s.benchmark?5:3.5}" fill="${s.color}"/>`;
+  const active=activeTrendLine===s.key,points=s.values.map((v,i)=>v===null?null:[i,v]).filter(Boolean);
+  const path=points.map(([i,v])=>`${s.values[i-1]==null?'M':'L'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  const dots=points.map(([i,v])=>`<circle cx="${x(i)}" cy="${y(v)}" r="${active?4:3}" fill="${s.color}" data-trend-key="${esc(s.key)}"><title>${days[i]} · ${esc(s.label)} · ${fmt(v)} · ${s.cohort.daily.get(days[i]).records} collected that day</title></circle>`).join('');
+  return `<g opacity="${active||!activeTrendLine?'1':'.25'}"><path d="${path}" fill="none" stroke="${s.color}" stroke-width="${active?4:2.5}" stroke-dasharray="${s.dash}" stroke-linecap="round" stroke-linejoin="round"/><path d="${path}" class="trend-hit" data-trend-key="${esc(s.key)}" tabindex="0" role="button" aria-label="${esc(s.label)} · period ${fmt(period(s))}"/>${dots}</g>`;
  }).join('');
  const active=seriesDefs.find(s=>s.key===activeTrendLine);
- const focus=active?`<div class="trend-focus" role="status"><strong>${esc(active.label)}</strong><b>${formatPercent(active.values.at(-1))}</b><span>${active.count} related topic labels · cumulative through ${esc(to)}</span></div>`:'<p class="trend-hint">Select a line or a label below to see its name, share and count.</p>';
- const barMax=Math.max(1,...cohorts.map(c=>c.series.get(choice)?.at(-1)||0));
- const bars=comparison?`<div class="trend-compare-bars"><h3>Share at period end · ${esc(data.topic_labels?.[choice]||human(choice))}</h3>${cohorts.map((cohort,i)=>{const share=cohort.series.get(choice)?.at(-1),count=cohort.counts.get(choice)||0;return `<div class="trend-bar-row ${['US','CA','CN'].includes(cohort.code)?'trend-benchmark':''}"><span>${esc(countryName(cohort.code))}</span><div class="trend-bar-track"><i style="width:${100*(share||0)/barMax}%;background:${cohortColor(cohort,i)}"></i></div><b>${share==null?'—':formatPercent(share)}</b><small>${count} labels</small></div>`;}).join('')}<p>Bar lengths are scaled to the highest country share; printed percentages use each country's full set of related labels. A dash means no related labels in this period.</p></div>`:'';
- const title=comparison?`Country comparison · ${esc(data.topic_labels?.[choice]||human(choice))}`:countryName(cohorts[0].code);
- const benchmarkStartNote=selectedCountries.filter(code=>['US','CA','CN'].includes(code)).map(code=>{const first=firstPublishedDate(governmentData.items,code),format=day=>new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(day+'T12:00:00Z'));return ` · ${code} archive window from ${format(governmentCoverageStart(code))}`+(first&&from<first?`; first saved post ${format(first)}`:'');}).join('');
- const meta=(comparison?'Same topic · one shared time axis · each country has its own denominator':`${num(cohorts[0].items)} related communications · ${num(cohorts[0].total)} topic labels`)+benchmarkStartNote;
- chartHost.innerHTML=`<div class="trend-panel"><div class="trend-panel-title"><strong>${title}</strong><span>${esc(meta)}</span></div>${seriesDefs.length?`<svg viewBox="0 0 ${w} ${h}" role="group" aria-label="Daily cumulative narrative shares, ${esc(from)} to ${esc(to)}">${grid}${ticks}${paths}</svg>${focus}${bars}`:'<p class="empty">No related narrative labels match this selection.</p>'}</div>`;
- legend.innerHTML=seriesDefs.map(s=>`<button type="button" class="${s.benchmark?'trend-benchmark':''}" data-trend-key="${esc(s.key)}" aria-pressed="${activeTrendLine===s.key}"><i style="background:${s.color}"></i><span>${esc(s.label)}</span><b>${formatPercent(s.values.at(-1))}</b></button>`).join('')+selectedCountries.filter(code=>['US','CA','CN'].includes(code)&&!seriesDefs.some(s=>s.code===code)).map(code=>`<span class="trend-benchmark-pending">${esc(countryName(code))} · No related labels for this narrative and period</span>`).join('');
+ const focus=active?`<div class="trend-focus" role="status"><strong>${esc(active.label)}</strong><b>${fmt(period(active))}</b><span>${active.count} of ${active.cohort.items} ${unit} in this period</span></div>`:'<p class="trend-hint">Select a series to highlight it. Legend values cover the full selected period.</p>';
+ const valueFor=c=>{const n=c.items;return n?(c.counts.get(choice)||0)*(percent?100/n:1):null;};
+ const barMax=Math.max(1,...cohorts.map(c=>valueFor(c)||0));
+ const bars=comparison?`<div class="trend-compare-bars"><h3>${percent?'Period share':'Period total'} · ${esc(trendTopicName(choice))}</h3>${cohorts.map((c,i)=>{const v=valueFor(c);return `<div class="trend-bar-row"><span>${esc(countryName(c.code))}</span><div class="trend-bar-track"><i style="width:${100*(v||0)/barMax}%;background:${cohortColor(c,i)}"></i></div><b>${fmt(v)}</b><small>${c.counts.get(choice)||0} / ${c.items}</small></div>`;}).join('')}<p>Matching / total ${unit} · Bars scale to the highest value.</p></div>`:'';
+ const title=comparison?trendTopicName(choice):countryName(cohorts[0].code);
+ const table=seriesDefs.length?`<details><summary>Daily data · ${esc(measureName)}</summary><div style="overflow:auto;max-height:22rem"><table><thead><tr><th>Date</th>${seriesDefs.map(s=>`<th scope="col">${esc(s.label)}</th>`).join('')}</tr></thead><tbody>${days.map((day,i)=>`<tr><th scope="row">${day}</th>${seriesDefs.map(s=>`<td>${fmt(s.values[i])}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`:'';
+ chartHost.innerHTML=`<div class="trend-panel"><div class="trend-panel-title"><strong>${esc(title)} · ${measureName}</strong></div>${seriesDefs.length?`<svg viewBox="0 0 ${w} ${h}" role="group" aria-label="${measureName}, ${esc(from)} to ${esc(to)}">${grid}${ticks}${paths}</svg>${focus}${bars}${table}`:'<p class="empty">No usable observations for this selection.</p>'}</div>`;
+ legend.innerHTML=seriesDefs.map(s=>`<button type="button" class="${s.benchmark?'trend-benchmark':''}" data-trend-key="${esc(s.key)}" aria-pressed="${activeTrendLine===s.key}"><i style="background:${s.color}"></i><span>${esc(s.label)}</span><b>${fmt(period(s))}</b></button>`).join('')+cohorts.filter(c=>!(c.items)).map(c=>`<span class="trend-benchmark-pending">${esc(countryName(c.code))} · No ${unit} collected</span>`).join('');
 }
 // Pick each country's newest related story from today or yesterday in Amsterdam.
 // Recency, citizen-facing security topics and explicit European scope guide placement;
@@ -421,11 +468,11 @@ function renderGovernment(){
  const requested=new URLSearchParams(location.search).get('record');
  if(requested&&location.hash==='#government'&&!governmentRecordLocated){const index=filtered.findIndex(x=>x.id===requested);if(index>=0){governmentPage=Math.floor(index/GOVERNMENT_PAGE_SIZE);governmentRecordLocated=true;}}
  const page=pageWindow(filtered,governmentPage,GOVERNMENT_PAGE_SIZE);governmentPage=page.index;
- const dates=filtered.map(x=>x.published_date||collectionDate(x.published_at)).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)).sort();
+ const dates=filtered.map(governmentPublicationDay).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)).sort();
  const publishedRange=dates.length?dates[0]+' to '+dates.at(-1):'no dated records';
  const latestSourceCutoff=governmentData.latest_source_collection_cutoff;
  const collectionNote=latestSourceCutoff?' · latest successful source check: '+new Date(latestSourceCutoff).toLocaleString('en-GB',{timeZone:'Europe/Amsterdam'})+' Amsterdam (source cutoffs vary)':'';
- if($('#government-source-list'))$('#government-source-list').innerHTML='<p class="panel-note">'+filtered.length+' official communications · '+filtered.filter(x=>x.related===true).length+' marked related · published '+esc(publishedRange)+esc(collectionNote)+' · routine human audit sample: 3%.</p>'+page.items.map(x=>'<article class="government-item" id="release-'+esc(x.id)+'" tabindex="-1"><div class="government-item-head"><span>'+esc(governmentCountryLabel(x))+' · '+esc(x.published_date||x.published_at?.slice(0,10)||'date unavailable')+(x.publication_precision==='day'?' · date only':'')+'</span><span class="source-state '+(x.classification_status==='human_reviewed'?'':'pending')+'">'+esc(human(x.classification_status||'unclassified'))+'</span></div><h2><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.ticker_message||x.english_summary||x.title)+' ↗</a></h2><p>'+esc(x.english_summary||x.ticker_message||(x.source_revision_pending?'Source review pending.':'Awaiting English translation and classification.'))+'</p>'+(x.primary_narrative?'<div class="government-label"><b>'+esc(human(x.primary_narrative))+'</b>'+(x.secondary_narratives||[]).map(n=>'<span>'+esc(human(n))+'</span>').join('')+'<small>'+(x.source_reviewed?'Source checked':Number.isFinite(x.confidence)?Math.round(x.confidence*100)+'% confidence':'Provisional')+' · '+esc(x.short_rationale||'')+'</small></div>':'')+'<details><summary>Classification rationale and source</summary><p>'+esc(x.short_rationale||'Translation is applied before classification; the source translation is not republished.')+'</p><p class="small">Original title: '+esc(x.title)+'<br>Official source: <a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.url)+'</a>'+(x.full_source_url&&/^https:\/\//.test(x.full_source_url)?'<br>Full official document: <a href="'+esc(x.full_source_url)+'" target="_blank" rel="noopener">'+esc(x.full_source_url)+'</a>':'')+'</p></details></article>').join('')+pageControls('government',governmentPage,filtered.length,GOVERNMENT_PAGE_SIZE);
+ if($('#government-source-list'))$('#government-source-list').innerHTML='<p class="panel-note">'+filtered.length+' official communications · '+filtered.filter(x=>x.related===true).length+' marked related · published '+esc(publishedRange)+esc(collectionNote)+' · routine human audit sample: 3%.</p>'+page.items.map(x=>'<article class="government-item" id="release-'+esc(x.id)+'" tabindex="-1"><div class="government-item-head"><span>'+esc(governmentCountryLabel(x))+' · '+esc(governmentPublicationDay(x)||'date unavailable')+(x.publication_precision==='day'?' · date only':'')+'</span><span class="source-state '+(x.classification_status==='human_reviewed'?'':'pending')+'">'+esc(human(x.classification_status||'unclassified'))+'</span></div><h2><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.ticker_message||x.english_summary||x.title)+' ↗</a></h2><p>'+esc(x.english_summary||x.ticker_message||(x.source_revision_pending?'Source review pending.':'Awaiting English translation and classification.'))+'</p>'+(x.primary_narrative?'<div class="government-label"><b>'+esc(human(x.primary_narrative))+'</b>'+(x.secondary_narratives||[]).map(n=>'<span>'+esc(human(n))+'</span>').join('')+'<small>'+(x.source_reviewed?'Source checked':Number.isFinite(x.confidence)?Math.round(x.confidence*100)+'% confidence':'Provisional')+' · '+esc(x.short_rationale||'')+'</small></div>':'')+'<details><summary>Classification rationale and source</summary><p>'+esc(x.short_rationale||'Translation is applied before classification; the source translation is not republished.')+'</p><p class="small">Original title: '+esc(x.title)+'<br>Official source: <a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.url)+'</a>'+(x.full_source_url&&/^https:\/\//.test(x.full_source_url)?'<br>Full official document: <a href="'+esc(x.full_source_url)+'" target="_blank" rel="noopener">'+esc(x.full_source_url)+'</a>':'')+'</p></details></article>').join('')+pageControls('government',governmentPage,filtered.length,GOVERNMENT_PAGE_SIZE);
  renderSceneCarousel();
 }
 function renderRanking(){
@@ -480,7 +527,7 @@ function showSource(key){const v=inventory.find(x=>x.batch+'|'+x.id===key);if(!v
  }
  $("#source-dialog").showModal();
 }
-function route(){const r=['evidence','government','methodology'].includes(location.hash.slice(1))?location.hash.slice(1):'monitor';for(const id of ['monitor','evidence','government','methodology'])$('#'+id).hidden=id!==r;document.querySelectorAll('header nav a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+r?'page':'false'));if(r==='monitor')updateGovernmentTickerSpeed();if(window.monitorDataReady===true){if(r==='government')requestAnimationFrame(()=>{if(!$('#government').hidden)renderGovernment();});if(r==='evidence')renderEvidence();}}
+function route(){const r=['evidence','government','methodology'].includes(location.hash.slice(1))?location.hash.slice(1):'monitor',returningToMap=r==='monitor'&&$('#monitor').hidden;for(const id of ['monitor','evidence','government','methodology'])$('#'+id).hidden=id!==r;document.querySelectorAll('header nav a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+r?'page':'false'));if(r==='monitor')updateGovernmentTickerSpeed();if(window.monitorDataReady===true){if(returningToMap)renderMap();if(r==='government')requestAnimationFrame(()=>{if(!$('#government').hidden)renderGovernment();});if(r==='evidence')renderEvidence();}}
 let snapshotReady=false, refreshInFlight=false, lastRefreshAt=0;
 let governmentLoadPromise=null,governmentDataLoaded=false;
 async function snapshotResponse(path){
@@ -530,6 +577,7 @@ for(const id of ['country','topic','metric','response-metric'])$('#'+id).onchang
 $('#batch').onchange=()=>{$('#archive-batch').value=data.batches.some(b=>b.id===$('#batch').value)?$('#batch').value:'all';render();};
  for(const id of ['government-country','government-narrative','government-review'])$('#'+id).onchange=renderGovernment;
  $('#trend-range').onchange=()=>{document.querySelectorAll('.trend-custom-date').forEach(el=>el.hidden=$('#trend-range').value!=='custom');activeTrendLine=null;renderGovernmentTrends();};
+ $('#trend-measure').onchange=()=>{activeTrendLine=null;renderGovernmentTrends();};
  $('#trend-topic').onchange=()=>{trendAutoChoice=null;activeTrendLine=null;renderGovernmentTrends();};
  for(const id of ['trend-from','trend-to'])$('#'+id).onchange=()=>{activeTrendLine=null;renderGovernmentTrends();};
  for(const id of ['trend-country-1','trend-country-2','trend-country-3'])$('#'+id).onchange=()=>{
@@ -600,4 +648,3 @@ window.addEventListener('focus',refreshSnapshot);
 // Animate a focus reticle between actual country markers, never invented events.
 let scanIndex=0;
 setInterval(()=>{if(document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches||$('#monitor').hidden)return;const markers=[...document.querySelectorAll('#markers .marker')];if(!markers.length)return;markers.forEach(m=>m.classList.remove('scan-focus'));markers[scanIndex++%markers.length].classList.add('scan-focus');},2200);
-

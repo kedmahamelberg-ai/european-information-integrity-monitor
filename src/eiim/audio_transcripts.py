@@ -12,7 +12,7 @@ import time
 from pathlib import Path
 
 from .core import now
-from .language_access import credible_whisper_speech, declared_access, lexical_transcript, primary_language
+from .language_access import credible_whisper_speech, declared_access, lexical_transcript, primary_language, video_duration_seconds
 from .youtube_session import cookie_file
 
 VERSION = "whisper-audio-1.1"
@@ -188,9 +188,13 @@ class AudioTranscripts:
         if not re.fullmatch(r"[A-Za-z0-9_-]{11}", video.get("video_id", "")):
             return None
         self.attempted += 1
+        duration = video_duration_seconds(video)
+        worker_timeout = (900 if duration is None else
+                          min(3600, max(900, math.ceil(2 * duration))))
         result = dict(declared_access(video), eligible=False, transcript_checked=True,
                       audio_recovery_version=VERSION, audio_attempted_at=now(),
-                      audio_authenticated=bool(cookie_file()))
+                      audio_authenticated=bool(cookie_file()),
+                      audio_worker_timeout_seconds=worker_timeout)
         # A process timeout bounds downloads, model loading and CPU transcription.
         # The parent owns this directory so a killed worker cannot leave raw audio.
         with tempfile.TemporaryDirectory(prefix="eiim-audio-") as folder:
@@ -198,7 +202,7 @@ class AudioTranscripts:
             try:
                 completed = self.runner(
                     [sys.executable, "-m", "eiim.audio_transcripts", video["video_id"], folder],
-                    capture_output=True, text=True, timeout=900, check=False,
+                    capture_output=True, text=True, timeout=worker_timeout, check=False,
                 )
                 if completed.returncode or not Path(target).exists():
                     result["failure_reason"] = "AudioWorkerFailed"
@@ -213,6 +217,13 @@ class AudioTranscripts:
                         result.update(english_result(video, speech))
             except subprocess.TimeoutExpired:
                 result["failure_reason"] = "AudioTimedOut"
+                phase_path = Path(folder) / "phase.json"
+                try:
+                    phase = json.loads(phase_path.read_text())
+                except (OSError, ValueError):
+                    phase = {}
+                if phase.get("phase") in {"download", "transcription"}:
+                    result["audio_timeout_phase"] = phase["phase"]
             except (OSError, ValueError, TypeError):
                 result["failure_reason"] = "AudioWorkerFailed"
         category = result.get("audio_download_error")
@@ -329,9 +340,12 @@ def transcribe_audio_file(path, expected_duration, *, model_name=MODEL):
 
 
 def transcribe_public_audio(video_id, folder):
+    phase_path = Path(folder) / "phase.json"
+    phase_path.write_text(json.dumps({"phase": "download"}))
     audio = download_public_audio(video_id, folder)
     if audio.get("failure_reason"):
         return audio
+    phase_path.write_text(json.dumps({"phase": "transcription"}))
     return transcribe_audio_file(audio["path"], audio["duration"])
 
 

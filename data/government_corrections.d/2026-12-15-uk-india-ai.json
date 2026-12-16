@@ -1,0 +1,20 @@
+[
+  {
+    "id": "ae8ae6466eef7fb2afdf",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-15T21:04:00Z",
+    "source_url": "https://www.gov.uk/government/news/pm-meeting-with-prime-minister-modi-of-india-13-december-2026",
+    "source_evidence_fingerprint": "8ef6c4f9c08040297630c4e076b5d5e48b8130c89275af461afe163684abcfeb",
+    "reviewed_source_sha256": "937bf606a336823d77b2c858d628b48f38fc176d5e4ab5cec3a6e86edcb93ee6",
+    "rejected_request_sha256": "a56389c4cb56e4823bb1a8944eb6b2e5865427abf581f6a7c0baa8ead35ab30d",
+    "review_note": "Full GOV.UK statement matches the retained input. The rejected summary ended in a fused fragment. Independently verified the agreement on AI safeguards and the 2027 priority. Preserve the security hold.",
+    "held_summary_ai_only": true,
+    "reviewed_ai_announcement": {
+      "substantive": true,
+      "headline": "UK and India back common AI safeguards and human control",
+      "summary": "Ahead of the Miami G20 summit, the UK and Indian prime ministers agreed to seek common AI safeguards that keep people in control. The UK said AI would be a top priority for its 2027 G20 presidency.",
+      "evidence_quote": "On AI, it was important the global community worked together to strike a balance and reach consensus on a common set of guardrails with humans always in control, they agreed."
+    },
+    "reviewed_source_text": "The Prime Minister met the Prime Minister of India, Narendra Modi, on the eve of the G20 in Miami. The leaders began by noting their experience in regional leadership and the value of place to communities. They then discussed the increasing cooperation between India and the UK, across sectors including technology, AI, financial services, defence and civil nuclear. The UK-India Comprehensive Economic and Trade Agreement (CETA) was testament to the relationship and had already led to new opportunities they said. The Prime Minister pressed for a resolution on Scotch whisky. On AI, it was important the global community worked together to strike a balance and reach consensus on a common set of guardrails with humans always in control, they agreed. The leaders noted the UK’s Presidency of the G20 in 2027 and welcomed the opportunity to work together to build consensus around AI. The Prime Minister said AI would be at the top of the UK’s agenda for its Presidency and outlined the importance of his upcoming 10-Year Plan. The Prime Minister also accepted an invitation to visit India in the future. The leaders agreed to stay in close touch."
+  }
+]

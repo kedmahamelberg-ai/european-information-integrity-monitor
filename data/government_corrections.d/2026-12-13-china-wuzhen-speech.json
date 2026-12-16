@@ -1,0 +1,115 @@
+[
+  {
+    "id": "a0be603252daeef4b7b1",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-13",
+    "source_url": "https://english.www.gov.cn/news/202611/04/content_WS6aea7957c6d00ca5f9a0e148.html",
+    "source_identity_fingerprint": "99b7ee89b4081105a32fa55837fe0a642eb56c44407b44c270678ead4655ce2a",
+    "source_evidence_fingerprint": "88f647de383c7319c0b6b79191c2ebe0c74cfdf77546a5f2dbb78213aea4b788",
+    "source_evidence_fingerprint_after": "1c3aeb14ec6f9096aa7ee57d19267cf30e7e889d069c53fd2968f1b33580bab1",
+    "reviewed_source_sha256": "e5ce90c6314b2bd7240c06e120b46a8fb766babfffdaf58ffc3cf81492108d41",
+    "source_text_sha256": "e5ce90c6314b2bd7240c06e120b46a8fb766babfffdaf58ffc3cf81492108d41",
+    "full_source_url": "https://english.www.gov.cn/atts/stream/files/6aea7711c6d0c7880990018e",
+    "source_text_chars": 14981,
+    "translated_text_chars": 14981,
+    "source_language": "en",
+    "source_extraction_version": "china-official-legacy-word-v2",
+    "translation_complete": true,
+    "translation_evidence": {
+      "source_text_sha256": "e5ce90c6314b2bd7240c06e120b46a8fb766babfffdaf58ffc3cf81492108d41",
+      "translation_sha256": "e5ce90c6314b2bd7240c06e120b46a8fb766babfffdaf58ffc3cf81492108d41",
+      "english_translation": "(Translation) Keynote Speech by H.E. Li Qiang Premier of the State Council of The People’s Republic of China At the Opening Ceremony of The 2026 World Internet Conference Wuzhen Summit November 3, 2026 Distinguished Guests, Ladies and Gentlemen, Friends, It is a pleasure to gather here with all of you—friends old and new—in this beautiful water town in southern China for the opening of the 2026 World Internet Conference Wuzhen Summit. On behalf of the Chinese government, I wish to extend a warm welcome to all participants and express our heartfelt thanks to all of you who have cared about and supported China’s Internet and information development over the years. This year marks the 13th edition of the World Internet Conference. More than a decade ago, 4G was just rolled out, cloud computing was waiting for its moment, and AI had yet to leave the laboratory. Today, new technologies are emerging one after another, and the Internet has undergone dramatic changes. The Internet of Things and intelligent connectivity are reaching countless households and empowering all industries. But more importantly, despite rapid technological advances, one major question of common concern remains unchanged: how can the Internet better benefit humanity? At the 2015 World Internet Conference, President Xi Jinping put forward the vision of building a community with a shared future in cyberspace, offering a Chinese approach to Internet development and governance. Over the years, China has worked closely with the international community to promote the innovation-driven development and effective governance of the Internet. Now, the Internet is deeply integrated into people’s daily life and production. What was once a “technological increment” has become a “constant of our times.” As technology continues to make breakthroughs and the world becomes increasingly interconnected, this constant is also becoming a “historical variable” that shapes the development of human society. This requires us to understand and grasp it from a future-oriented and broader perspective. In this connection, I would like to take this opportunity to share three observations with you. I. Internet development is undergoing an intelligent transformation and a systemic leap. We meet at a time when the Internet is converging at an accelerating pace with technologies such as AI, cloud computing and blockchain, and moving toward an intelligent Internet that will have an even broader and more profound impact on economic and social development. First, the Internet is not merely infrastructure; it is shaping an entirely new way of life. After years of development, the Internet is now ubiquitous and ever-present, reaching into every corner of our lives, and being used every day and taken for granted. Here in this thousand-year-old town, Internet elements are integrated in every dimension: cloud connectivity, cyber habitation, and smart living have become commonplace. A growing array of new terminals—intelligent connected vehicles, service robots, smart glasses, and more—are becoming new touchpoints for the Internet and will shape a new way of living and unlock boundless possibilities for a better future. Second, the Internet is not merely a technological means; it is a driving force for industrial transformation. Over the years, by bridging the online and offline, production and consumption, and urban and rural areas, the Internet has driven remarkable efficiency gains and profound changes across all sectors of the economy. Empowered by the Internet, R&D cycles have been significantly shortened, customized and flexible production is flourishing, and trade has broken free from the constraints of time and space, and has been greatly expanded. As the Internet converges and combines with new technologies, computing, electricity, data, and networks are becoming deeply integrated and mutually reinforcing. This will drive new leaps in industrial organization and production methods, unlocking new potential for economic growth. Third, the Internet is not merely an information carrier; it is a force for intelligent generation. Over the years, from web portals to search engines, from online social networking to mobile network, the Internet has always served as a vehicle for carrying and disseminating knowledge and information. With the integration of an increasing number of large models and intelligent agents, the Internet is evolving toward intelligent connectivity and human-machine collaboration, and is beginning to acquire capabilities for self-learning, decision-making, execution and autonomous evolution. This will broaden the horizon of the mind, accelerate the emergence of collective intelligence, and provide powerful energy and momentum for the progress of human civilization. II. In today’s world, Internet development needs to place greater emphasis on a people-centered value orientation. Driven by AI and other new technologies, the Internet is evolving at a pace one could never have imagined, and its development now stands at a crossroads: should it go for technological supremacy or take a people-centered approach? Many worry that if we fall into the trap of believing that technology is omnipotent and allow technological logic to overwhelm the humanistic spirit, innovation will spin out of control and lose its way, individuals may be swept along, and civilization may be trimmed to fit. We believe the ultimate purpose of Internet development must be to promote people’s all-round development. Our initiative to build a community with a shared future in cyberspace is intended to ensure that Internet-related technologies enhance people’s capabilities, expand their choices, affirm human worth, and improve their well-being—rather than make people subordinate to technology, still less allow technology to exacerbate divisions in human development. With this in mind, several issues deserve particular attention. First, the entangled relationship between humans and machines. In an era of intelligent connectivity, the Internet is connecting people and machines ever more deeply, and the traditional relationship of “using and being used” between them is becoming increasingly blurred. Activities that once only humans could perform are gradually being taken over by machines. Many now say, “Machines are becoming more and more like humans, while humans are becoming more and more like machines.” This has fueled fears that humans will be controlled by machines and created a sense of crisis about where humanity is headed. In this age of technological explosion, how do humans coexist with machines, how to ensure that technology remains under human control, and how to preserve the spirit and qualities that make us human? These have become urgent new challenges. The Internet and AI should extend human capabilities and serve as means of liberation, not as wholesale replacements for people. However powerful the Internet becomes, and however “human-like” AI may be, human agency must remain paramount. Machines must remain trustworthy tools that help people achieve higher-quality employment and develop themselves more fully. Second, the ethical implications of algorithms and models. Algorithms and models are the signature of AI, yet they have seeped into every corner of the Internet. The Internet employs them to serve us and also to quietly shape us. They bring efficiency, but also unsettle traditional humanistic spirit and human ethics. People often lament, “The algorithm knows you better than you know yourself.” When algorithms put efficiency above all else, ordinary workers may get trapped in the system. When big-data price discrimination tramples on rights and interests, the principles of fairness and honesty may be undermined. When algorithmic bias widens differences, social division may intensify. When information cocoons harden our views, knowledge diversity and cultural exchange may get impeded. As human development has shown, instrumental rationality and value rationality must go hand in hand; technology should not chase efficiency alone; more importantly, it must carry a humanistic core and stay positive. We must underpin new technologies with the common values of humanity so that they can better serve human will, meet human needs, and observe the moral code of human society. Third, the security risks of digital-physical integration. The Internet links everything and connects the real and virtual worlds. While bringing unprecedented convenience and opportunities to the human society, it also causes unprecedented security risks. New security risks, once materialized, would have wider impacts in more covert ways, with real-world consequences ever harder to predict. Cyberattacks and data theft undermine social stability; model hallucinations and data poisoning distort public perception of reality; deepfakes and disinformation corrode public trust. As digital-physical integration speeds up, smart grids, smart homes, and smart factories have become part of our daily work and life. It is therefore imperative for us to have more controllable technology innovation, more robust security safeguards, and more comprehensive cooperation, so as to better balance development with security and jointly maintain peace and security of the human society. Fourth, the quest for fairness in addressing the digital and AI divide. The advance of technology brings new development dividends, but it can also breed new inequalities and development gaps. Areas without Internet access may turn into isolated “digital islands”; people short on digital literacy may fall into “digital predicaments.” Most notably, with higher capability and faster iteration, the development of AI and other new technologies would magnify the Matthew Effect. Today, more than two billion people worldwide are still offline. In large AI models, high-quality datasets, high-performance computing power, and high-speed communication networks, a huge gap exists between countries. Without effective measures, the North-South development imbalance and the wealth divide could grow wider and ultimately evolve into a rift of our times. How can we ensure that the fruits of technological progress reach everyone in society and that new technologies become public goods benefiting the whole world? That is the defining question of our times, one that bears on the well-being of all humanity.﻿ III. We need to jointly build a community with a shared future in cyberspace. When our world becomes an interconnected whole and the machine begins to have a mind of its own, humanity’s future is more closely intertwined than ever before. Living in an era where the old gives way to the new, risks coexist with opportunities, and changes unfold alongside constancy, no country can prosper on its own. Members of the international community must forge stronger consensus and move in the same direction to jointly build a community with a shared future in cyberspace that is more substantive in content. First, we should harness the power of technology to open new grounds for development. The rapid advance of the Internet and AI brings significant opportunities. We should bolster scientific and technological innovation, encourage open source and openness, strengthen collaborative research and support large-scale application of new technologies and products. China will continue to pursue open innovation, promote technology transfer and knowledge sharing, and work with all to build an open, inclusive and dynamic global ecosystem for digital innovation, push for innovative development of the Internet and cultivate new drivers for global growth. Second, we should ensure credibility and controllability to strengthen the shields of digital security. The faster technology innovates, the more we need to keep a tight rein on security. We should stay committed to promoting common, comprehensive, cooperative and sustainable security, and step up practical cooperation to ensure security across the digital domain and prevent the loss of control and abuse of technology. Meanwhile, we need to oppose overstretching the concept of national security and erecting digital iron curtains. China will respect the legitimate cybersecurity concerns of all countries and work with all in the world to confront security challenges and strengthen the safeguards for digital security. Third, we should pursue universally beneficial and balanced development to promote the sharing of digital dividends. Bridging the digital and AI divide is vital for the equitable and long-term development of the world. We should pay full attention to the demands of various countries, particularly those from the Global South, and redouble our efforts to promote universally beneficial development and prevent new forms of injustice. China will actively implement the Global Development Initiative, and support the Global South countries in building digital infrastructure, cultivating digital talents and enhancing digital capacity, so that digital and AI dividends could better benefit the world. Fourth, we should advance open dialogue to improve the multilateral governance system. Given the different approaches and pathways adopted by countries to conduct cyberspace governance, it is only natural for them to disagree on certain issues. The important thing is to strengthen coordination and cooperation rather than deliberately escalate friction. We should practice true multilateralism, maximize common interests and promote more just and equitable global Internet governance. China will actively build dialogue platforms based on the principle of extensive consultation and joint contribution for shared benefit, and contribute more Chinese wisdom to improving cyberspace governance. Ladies and Gentlemen, Friends, The leapfrog development of the Internet and the changes that come with it are truly mind-blowing, and Wuzhen is living proof of such great transformation. This millennium-old water town, which was known for its whitewashed walls, dark-tiled roofs and serene waterside setting, has developed into a global pacesetter of Internet development. Here in Wuzhen, historical traditions meet contemporary transformations, humanistic values inspire advanced science and technology, and shared visions translate into concerted actions. Here in Wuzhen, we feel the beating pulse of cutting-edge industries, witness the immense power of digital and intelligent technologies, and harvest the bumper fruits of global cooperation. It is the same Wuzhen, but a brand new town. We hope the light of Internet will shine ever brighter in Wuzhen. Riding the digital and intelligent tide, China will work with the international community to ensure that digital and intelligent technologies better serve global development and the well-being of all humanity. I wish the 2026 World Internet Conference Wuzhen Summit a full success. Thank you! ----------------------- 9"
+    },
+    "restores_full_source": true,
+    "review_preconditions": {
+      "classification_status": [
+        "provisional"
+      ],
+      "relevance": [
+        "not_related",
+        "related"
+      ],
+      "topics": [
+        [],
+        [
+          "artificial_intelligence",
+          "cyber",
+          "information_influence"
+        ]
+      ]
+    },
+    "review_note": "The official 4 November 2026 notice links to a complete 3 November keynote in a 115,712-byte Word attachment. The independent textutil and Antiword readings agree except for their page-number footer; Antiword source text is pinned here. The old 360-character notice alone was classified and excluded from AI. The attachment substantively addresses AI governance and human control, cyberattacks, data poisoning, deepfakes and digital-security safeguards, and commits China to support Global South digital infrastructure and skills. The previous exact-headline matcher rejected the same speech because the attachment says “Premier of the State Council” where the archive says “Chinese Premier.” The collector now requires the same named speaker, keynote type, year and event. Publication is 4 November; the speech is dated 3 November. This is a source-reviewed provisional correction, not a human sign-off or model replay.",
+    "original_notice_record": {
+      "country": "China",
+      "country_code": "CN",
+      "url": "https://english.www.gov.cn/news/202611/04/content_WS6aea7957c6d00ca5f9a0e148.html",
+      "title": "Full text: Keynote speech by Chinese Premier Li Qiang at opening ceremony of 2026 World Internet Conference Wuzhen Summit",
+      "published_at": "2026-11-03T16:00:00+00:00",
+      "published_date": "2026-11-04",
+      "publication_precision": "day",
+      "id": "a0be603252daeef4b7b1",
+      "classification_status": "provisional",
+      "english_summary": "The report says Premier Li Qiang delivered a keynote address at the opening ceremony of the 2026 World Internet Conference Wuzhen Summit and refers readers to an attached full-text translation.",
+      "relevance": "not_related",
+      "topics": [],
+      "evidence_status": "reported",
+      "evidence_quote": "Chinese Premier Li Qiang delivered a keynote speech on Tuesday at the opening ceremony of the 2026 World Internet Conference Wuzhen Summit.",
+      "roles": [],
+      "viewpoint_structure": "unclear",
+      "viewpoints": [],
+      "confidence": 0.99,
+      "short_rationale": "The provided text only announces a speech and refers to an unattached translation. It states no substantive security proposition or measure.",
+      "ticker_message": "China announces Premier Li Qiang’s keynote at the 2026 World Internet Conference.",
+      "related": false,
+      "primary_narrative": "none_unclear",
+      "secondary_narratives": [],
+      "classifier_prompt_version": "government-hybrid-4",
+      "review_sample": false,
+      "calibration_item": false,
+      "source_text_chars": 360,
+      "translated_text_chars": 361,
+      "translation_complete": true,
+      "ai_announcement": {
+        "status": "excluded",
+        "reason": "no_ai_in_saved_monitor_record"
+      },
+      "ai_announcement_review_version": 1
+    },
+    "document_sha256": "c241353fd643a6e4c8bf08d4f64e6902582601e745a759308fc1ba9321b5dd48",
+    "independent_body_sha256": "74796076b198740641f3a99e4f139895aa2963e0de46500002638e416d50e2b6",
+    "relevance": "related",
+    "topics": [
+      "artificial_intelligence",
+      "cyber",
+      "information_influence"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "Cyberattacks and data theft undermine social stability; model hallucinations and data poisoning distort public perception of reality; deepfakes and disinformation corrode public trust.",
+    "topic_evidence": {
+      "artificial_intelligence": "The Internet and AI should extend human capabilities and serve as means of liberation, not as wholesale replacements for people.",
+      "cyber": "Cyberattacks and data theft undermine social stability; model hallucinations and data poisoning distort public perception of reality; deepfakes and disinformation corrode public trust.",
+      "information_influence": "Cyberattacks and data theft undermine social stability; model hallucinations and data poisoning distort public perception of reality; deepfakes and disinformation corrode public trust."
+    },
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Chinese Premier Li Qiang",
+        "summary": "He urged stronger AI and digital-security safeguards and support for Global South digital capacity.",
+        "target": "AI governance and digital security",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "China will actively implement the Global Development Initiative, and support the Global South countries in building digital infrastructure, cultivating digital talents and enhancing digital capacity, so that digital and AI dividends could better benefit the world."
+      }
+    ],
+    "confidence": 0.99,
+    "english_summary": "Premier Li Qiang’s Wuzhen speech urges stronger AI and Internet safeguards, citing cyberattacks, data poisoning and deepfakes. China says it will support Global South digital infrastructure and skills to widen access to AI benefits.",
+    "ticker_message": "Li Qiang calls for AI safeguards and support for Global South digital capacity.",
+    "short_rationale": "Artificial intelligence: the speech sets out a substantive policy position on human control, digital access and international capacity support. Cyber: it identifies cyberattacks, data theft and data poisoning as security risks and calls for stronger digital safeguards. Information influence: it says deepfakes and disinformation corrode public trust. The publication date is 4 November and the speech date is 3 November.",
+    "reviewed_ai_announcement": {
+      "substantive": true,
+      "evidence_quote": "China will actively implement the Global Development Initiative, and support the Global South countries in building digital infrastructure, cultivating digital talents and enhancing digital capacity, so that digital and AI dividends could better benefit the world.",
+      "headline": "China calls for AI safeguards and Global South digital capacity",
+      "summary": "Premier Li Qiang called for stronger safeguards against cyberattacks, data poisoning and deepfakes, and said China will support Global South digital infrastructure and skills so countries can share in AI benefits."
+    }
+  }
+]

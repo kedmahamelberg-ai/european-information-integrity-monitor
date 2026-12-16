@@ -131,6 +131,9 @@ def content_country_codes(title, description, cfg=None, transcript=None):
     context = normalize(title + "\n" + description[:1200])
 
     def focused_matches(text):
+        # An outlet name in a title credit or subscription footer is not
+        # evidence that the video is about its home country.
+        text = re.sub(r"\bFRANCE\s+24\b", "", text, flags=re.IGNORECASE)
         found = []
         for country in cfg["countries"]:
             terms = [country["country_name"], country["english_demonym"],
@@ -163,7 +166,15 @@ def content_country_codes(title, description, cfg=None, transcript=None):
 
     # Country hashtags are useful discovery cues, but a list of hashtags is
     # not evidence that the video is substantively about every listed place.
-    title_prose = title.split("#", 1)[0].strip()
+    # A trailing outlet credit identifies the publisher, not the event's
+    # location. Keep a France mention in the headline itself as a country cue.
+    title_prose = re.sub(
+        r"\s*[|•]\s*FRANCE\s*24(?:\s+English)?\s*$",
+        "",
+        title.split("#", 1)[0].strip(),
+        flags=re.IGNORECASE,
+    )
+    has_france24_credit = title_prose != title.split("#", 1)[0].strip()
     title_codes = focused_matches(title_prose) if title_prose else []
     for flag in re.findall(r"[\U0001f1e6-\U0001f1ff]{2}", title):
         code = "".join(chr(ord(letter) - 0x1f1e6 + ord("A")) for letter in flag)
@@ -176,7 +187,29 @@ def content_country_codes(title, description, cfg=None, transcript=None):
         body = paragraph.strip()
         if not body or body.startswith(("http://", "https://", "#")):
             continue
-        if len(re.findall(r"#\w+", body)) >= 3 or len(body.split()) < 5:
+        tags = re.findall(r"#\w+", body)
+        if len(tags) >= 3:
+            # Some publishers append tags to real source prose. Judge the
+            # prose first; tags alone cannot add countries to that evidence.
+            prose = re.sub(r"#\w+", "", body).strip()
+            if len(prose.split()) < 5:
+                continue
+            codes = focused_matches(prose)
+            if 0 < len(codes) <= 3:
+                return codes
+            # When a long paragraph mentions many countries, one explicit
+            # country tag can identify its subject only if prose also names
+            # that country. It must not add an unsupported tag-only country.
+            tagged_codes = focused_matches(" ".join(tags))
+            if len(tagged_codes) == 1 and tagged_codes[0] in codes:
+                return tagged_codes
+            if has_france24_credit:
+                lead = re.split(r"(?<=[.!?])\s+(?=\S)", prose, maxsplit=1)[0]
+                lead_codes = focused_matches(lead)
+                if 0 < len(lead_codes) <= 3:
+                    return lead_codes
+            continue
+        if len(body.split()) < 5:
             continue
         if re.search(r"^(?:subscribe|follow|book a|join (?:me|our)|"
                      r"check out|visit my|watch more|tags:|keywords:)",

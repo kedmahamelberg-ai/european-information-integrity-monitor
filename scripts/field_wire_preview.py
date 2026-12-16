@@ -36,7 +36,7 @@ def draw_preview(path, stamp, chart):
         draw.text((x, y), value, fill=color, font=font)
 
     draw.rectangle((0, 0, 1280, 86), fill=green)
-    label(64, 22, "EUROPEAN SECURITY MONITOR  /  FIELD WIRE", 29, "white", True)
+    label(64, 22, "EUROPEAN AI SECURITY MONITOR  /  FIELD WIRE", 29, "white", True)
     label(991, 22, stamp, 29, "white")
     label(64, 125, title, 54, bold=True)
     label(66, 207, sample, 34, muted)
