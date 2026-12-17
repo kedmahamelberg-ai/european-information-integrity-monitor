@@ -1,0 +1,36 @@
+[
+  {
+    "id": "8d5e983d63dc594c1286",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-17T02:32:00Z",
+    "source_url": "https://www.gov.me/clanak/saopstenje-o-odluci-vlade-crne-gore-donijetoj-na-telefonskoj-sjednici-odrzanoj-5-oktobra-2026-godine",
+    "reviewed_source_sha256": "2df897b7d112b987d72e734332b7f5e8f1cdb8753e81750b1c98ea095fc4fe66",
+    "source_text_sha256": "2df897b7d112b987d72e734332b7f5e8f1cdb8753e81750b1c98ea095fc4fe66",
+    "source_evidence_fingerprint": "9d0f64905800cfde4752a6ff7c13be0dd8a5bfea892b5afb3dbd122e07ffa5a9",
+    "reviewed_identity": {
+      "url": "https://www.gov.me/clanak/saopstenje-o-odluci-vlade-crne-gore-donijetoj-na-telefonskoj-sjednici-odrzanoj-5-oktobra-2026-godine",
+      "title": "Saopštenje o odluci Vlade Crne Gore donijetoj na telefonskoj sjednici održanoj 5. oktobra 2026. godine",
+      "published_at": "2026-10-04T22:00:00+00:00",
+      "source_text_chars": 238,
+      "translated_text_chars": 293
+    },
+    "review_note": "The complete 5 October notice reports one decision by the government with majority consent. It gives no individual position or energy security rationale.",
+    "review_scope": [
+      "viewpoints"
+    ],
+    "reviewed_quote_sha256": "022d67bba8ceb178710be78b3e23ad115c5f303545ece5a77759285cda797660",
+    "viewpoints_only": true,
+    "viewpoints_before": [],
+    "viewpoint_structure_before": "single_viewpoint",
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Government of Montenegro",
+        "summary": "The government reported its decision to reduce excise duty on sales of unleaded petrol and gas oils.",
+        "target": "Excise duty on unleaded petrol and gas oils",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "donijela Odluku o umanjenju iznosa akcize za promet bezolovnog benzina i gasnih ulja."
+      }
+    ]
+  }
+]
