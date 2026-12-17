@@ -1,0 +1,56 @@
+[
+  {
+    "id": "564fe1ce6c0acf41d092",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-17T01:52:00Z",
+    "source_url": "https://nk.gov.az/az/xeberler/matbuat-xidmatinin-malumati/bas-nazir-eli-esedov-moskvada-mdb-hokumet-bascilar-3593",
+    "source_evidence_fingerprint": "58adbaa126a49e0c17c4ff9916e5eb1cd960c3d145be1b159d111f52ccae79b9",
+    "reviewed_identity": {
+      "url": "https://nk.gov.az/az/xeberler/matbuat-xidmatinin-malumati/bas-nazir-eli-esedov-moskvada-mdb-hokumet-bascilar-3593",
+      "title": "Baş nazir Əli Əsədov Moskvada MDB Hökumət Başçıları Şurasının iclasında iştirak edib",
+      "published_at": "2026-12-11T10:42:00+00:00",
+      "source_text_chars": 3545,
+      "translated_text_chars": 3608
+    },
+    "saved_source_text_sha256": null,
+    "saved_source_text_chars": 3545,
+    "reviewed_current_source_sha256": "d7958dbfbbc4899864f9abe5ced0ad9945fb90dabdcc04c778866d2f31f68268",
+    "reviewed_current_source_text_chars": 3545,
+    "review_note": "Full official text reports 17 percent growth in transit freight in 2026. Preserve the existing unhashed extraction. Repair the joined year within the summary word limit.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "Azerbaijan’s Prime Minister Ali Asadov attended the December 11 CIS Council of Heads of Government meeting in Moscow. He discussed Azerbaijan’s planned 2027 co-chairmanship and readiness to chair in 2028, humanitarian cooperation priorities for 2027–2028, and transport links; transit freight through Azerbaijan rose 17% in2026."
+    },
+    "source_drift_copy_only": true,
+    "english_summary": "Azerbaijan’s Prime Minister Ali Asadov attended the December 11 meeting of CIS heads of government in Moscow. He discussed Azerbaijan’s 2027 co-chairmanship, readiness to chair in 2028, humanitarian priorities for 2027–2028 and transport links. Transit freight through Azerbaijan rose 17% in 2026."
+  },
+  {
+    "id": "21b5225332c9ddb8ba95",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-17T01:52:00Z",
+    "source_url": "https://www.admin.ch/de/newnsb/3xOLtjWtUOB0",
+    "source_evidence_fingerprint": "4cbbc63e8195ed460fb102f0fbd634cf87537a4f1ca959ebe7546c1e9c4d4372",
+    "reviewed_identity": {
+      "url": "https://www.admin.ch/de/newnsb/3xOLtjWtUOB0",
+      "title": "Bundesrat passt Sachplan Militär an",
+      "published_at": "2026-12-11T10:06:39.603000+00:00",
+      "source_text_chars": 3028,
+      "translated_text_chars": 2933
+    },
+    "saved_source_text_sha256": "1eb5d418cb6f0645db4c81aa75cc2b71ee8d9de4fbe1cac63e1e596c264957dc",
+    "saved_source_text_chars": 3028,
+    "reviewed_current_source_sha256": "1eb5d418cb6f0645db4c81aa75cc2b71ee8d9de4fbe1cac63e1e596c264957dc",
+    "reviewed_current_source_text_chars": 3028,
+    "review_note": "The full Federal Council release distinguishes the December decision from expected consideration of basing changes in 2027/2028. Repair the joined year within the summary word limit.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "On 11 December 2026, the Federal Council approved Military Sectoral Plan amendments establishing planning rules for regular military helicopter landing sites and military use of civilian infrastructure. It was informed about the Army basing-plan review; resulting amendments are expected to be submitted for approval in2027/2028."
+    },
+    "source_drift_copy_only": true,
+    "english_summary": "On December 11, 2026, the Swiss Federal Council approved planning rules for regularly used military helicopter landing sites and military use of civilian infrastructure. It expects to consider further changes arising from the army’s basing review in 2027 or 2028."
+  }
+]
