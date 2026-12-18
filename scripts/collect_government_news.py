@@ -4304,6 +4304,8 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
              "shipwreck or trafficking without evidence of migration or displacement. Shorten "
              "tickers by removing detail, never by joining words. Aim for 12 to 14 words, one action, "
              "and a complete sentence. Omit secondary facts instead of packing them into punctuation. "
+             "Keep planned actions in the future. A launch speech promising a later presentation is not "
+             "evidence that the presentation already happened. "
              "Do not use the release date as a vote or event date unless the text explicitly links them. "
              "Credit to a Data/AI Division as collaborator alone does not establish AI use. "
              "Keep dates with what happened, including the endpoint of historical counts. "
