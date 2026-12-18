@@ -114,15 +114,18 @@
       "source_text_chars": 2755,
       "translated_text_chars": 2755
     },
-    "review_note": "Full official release checked. Replace only the malformed final-word ticker with one source-supported action.",
+    "review_note": "Full release checked. December 16 dates the release. No Senate vote date is given. Preserve the organisation responsible for the ceremony and the previously corrected ticker.",
     "review_scope": [
-      "ticker_message"
+      "ticker_message",
+      "english_summary"
     ],
     "copy_only": true,
     "copy_before": {
-      "ticker_message": "The Fostering the Future Act becomes federal law, expanding support and opportunities for young people with foster care—informed?"
+      "ticker_message": "The Fostering the Future Act becomes federal law, expanding support and opportunities for young people with foster care—informed?",
+      "english_summary": "The Senate passed the Fostering the Future Act on December 16, 2026, following First Lady Melania Trump’s advocacy and unanimous House approval. The measure modernizes the Chafee foster care program; the White House said a presidential signing ceremony would be organized."
     },
-    "ticker_message": "The US Senate passed the Fostering the Future Act to support young people leaving foster care."
+    "ticker_message": "The US Senate passed the Fostering the Future Act to support young people leaving foster care.",
+    "english_summary": "The US Senate passed the Fostering the Future Act after unanimous House approval. It marks the first comprehensive update to the Chafee foster care programme since 1999. First Lady Melania Trump’s office will organise a signing ceremony with the president."
   },
   {
     "id": "130d6d0623485127b3d7",
