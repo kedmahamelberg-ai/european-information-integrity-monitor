@@ -146,7 +146,8 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
         correction = by_id.get(item.get("id"))
         if not correction:
             continue
-        if correction.get('held_summary_ai_only') is True:
+        topic_hold = correction.get('held_topic_ai_only') is True
+        if correction.get('held_summary_ai_only') is True or topic_hold:
             # A rejected summary supplies no evidence against AI relevance.
             # Bind the independent decision to the exact original and keep
             # every security field and private rejection unchanged.
@@ -159,6 +160,25 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                 verdict = validate_ai_announcement_output(body, ai)
             except (KeyError, TypeError, ValueError, RuntimeError, AttributeError):
                 verdict = None
+            # Invalid topic checks retain the input and accepted summary but
+            # have no rejected summary request. Bind both independently.
+            if topic_hold:
+                evidence_ok = (
+                    item.get('classification_error') == 'topic_checks_invalid_topic'
+                    and not correction.get('held_summary_ai_only')
+                    and not diag
+                    and correction.get('source_identity_fingerprint') == source_identity_fingerprint(item)
+                    and bool(item.get('english_summary'))
+                    and item['english_summary'] == correction.get('reviewed_summary')
+                    and ((public and retained_body is None) or retained_body == body))
+            else:
+                evidence_ok = (
+                    item.get('classification_error') == 'unsupported_generated_copy_artifact'
+                    and ((public and not diag and retained_body is None) or (
+                        diag.get('stage') == 'summary' and diag.get('source_sha256') == sha
+                        and diag.get('source_text') == retained_body == body
+                        and diag.get('request_sha256')
+                        and diag['request_sha256'] == correction.get('rejected_request_sha256'))))
             if (not verdict or verdict.get('status') != 'included'
                     or correction.get('review_origin') != 'source_reviewed_agent'
                     or correction.get('source_url') != item.get('url')
@@ -168,19 +188,14 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                     or item.get('source_text_sha256') not in (None, sha)
                     or item.get('ai_announcement_source_reviewed_sha256') not in (None, sha)
                     or item.get('classification_status') != 'needs_review'
-                    or item.get('classification_error') != 'unsupported_generated_copy_artifact'
+                    or not evidence_ok
                     or item.get('ai_announcement_review_version') != 1
                     or item.get('ai_announcement') not in (verdict, {
                         'status':'excluded','reason':'no_ai_in_saved_monitor_record'})
                     or item.get('human_reviewed') or item.get('source_reviewed')
                     or item.get('source_revision_pending') or retained_ai_attempt
                     or item.get('model_evaluation_hold') or item.get('withhold_reason')
-                    or diag.get('policy_denial') or retained_body not in (None, body)
-                    or not ((public and not diag and retained_body is None) or (
-                        diag.get('stage') == 'summary' and diag.get('source_sha256') == sha
-                        and diag.get('source_text') == retained_body == body
-                        and diag.get('request_sha256')
-                        and diag['request_sha256'] == correction.get('rejected_request_sha256')))):
+                    or diag.get('policy_denial') or retained_body not in (None, body)):
                 stale.append(item['id'])
                 continue
             item.update(ai_announcement=verdict, ai_announcement_source_reviewed_sha256=sha)

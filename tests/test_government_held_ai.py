@@ -88,3 +88,40 @@ class HeldAI(unittest.TestCase):
                 gov.review_saved_ai_announcement(i)
             model.assert_not_called()
             self.assertTrue(gov.ai_model_review_held(i))
+
+
+class HeldTopicAI(unittest.TestCase):
+    def setUp(self):
+        self.fix = json.loads((ROOT / 'data/government_corrections.d/2026-12-18-us-chatbot.json').read_text())[0]
+        self.item = dict(id=self.fix['id'], url=self.fix['source_url'],
+            title='At Historic Pace, the Trump Administration Is Racking Up Big Wins on Security, Trade, Energy, and More',
+            published_at='2026-12-17T21:17:16+00:00', classification_status='needs_review',
+            classification_error='topic_checks_invalid_topic', text=self.fix['reviewed_source_text'],
+            english_summary=self.fix['reviewed_summary'], ai_announcement_review_version=1,
+            ai_announcement={'status':'excluded','reason':'no_ai_in_saved_monitor_record'})
+
+    def test_retained_signal_is_independent_of_topic_hold(self):
+        self.assertTrue(gov.ai_reference('Gemini SI chatbot'))
+        self.assertFalse(gov.ai_reference('SI'))
+        self.assertFalse(gov.ai_reference('the Gemini constellation'))
+        self.assertTrue(gov.reopen_unscreened_ai_evidence(dict(self.item, text='Gemini chatbot')))
+        for change in (dict(human_reviewed=True), dict(source_revision_pending=True),
+                       dict(ai_announcement_attempt={'status':'failed'}),
+                       dict(classification_diagnostics={'policy_denial':True})):
+            self.assertFalse(gov.reopen_unscreened_ai_evidence({**self.item, **change}))
+
+    def test_review_bound_to_held_source_preserves_security_decision(self):
+        for public in (False, True):
+            item = dict(self.item)
+            if public:
+                item.pop('text')
+            for _ in range(2):
+                self.assertEqual(apply_confirmed_corrections([item], [self.fix], public=public),
+                                 ([item['id']], []))
+                self.assertEqual(item['ai_announcement']['status'], 'included')
+                self.assertEqual(item['classification_error'], 'topic_checks_invalid_topic')
+                self.assertNotIn('topics', item)
+        for change in (dict(text='changed'), dict(english_summary='changed'), dict(human_reviewed=True),
+                       dict(classification_error='other'), dict(ai_announcement_attempt={'status':'failed'})):
+            item = {**self.item, **change}
+            self.assertEqual(apply_confirmed_corrections([item], [self.fix]), ([], [item['id']]))
