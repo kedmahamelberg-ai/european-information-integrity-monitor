@@ -456,6 +456,23 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
         if evidence_fingerprint and not citation_fingerprints(item,source_evidence_fingerprint)&allowed_evidence and not repaired_full_source:
             stale.append(item["id"])
             continue
+        if "rejected_single_topic" in correction:
+            before = correction["rejected_single_topic"]
+            after = correction.get("short_rationale")
+            replay = (item.get("source_reviewed") and item.get("topics") == []
+                      and item.get("short_rationale") == after)
+            if (not replay and (item.get("source_reviewed")
+                    or item.get("topics") != [before["topic"]]
+                    or item.get("short_rationale") != before["rationale"])
+                    or item.get("roles") or item.get("source_revision_pending")
+                    or item.get("classification_status") != "provisional"
+                    or item.get("url") != correction.get("source_url")
+                    or not evidence_fingerprint or not reviewed_hash
+                    or correction.get("review_origin") != "source_reviewed_agent"
+                    or correction.get("topics") != [] or correction.get("relevance") != "not_related"
+                    or item.get("evidence_quote") != before["quote"]):
+                stale.append(item["id"])
+                continue
         if correction.get('source_drift_quote_repair') is True:
             # A publisher may revise an English page after an older checkpoint
             # discarded its text. Correct literal quotations from the current

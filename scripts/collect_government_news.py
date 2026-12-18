@@ -4456,7 +4456,8 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                  "original order. Return each topic code exactly once in topic_checks. Put supported "
                  "topics first, strongest first. Each supported topic must cite one supplied passage "
                  "ID that establishes its substantive security connection. Leave passage_id empty for "
-                 "an unsupported topic, including incidental mentions. Use only a listed passage ID "
+                 "an unsupported topic, including incidental mentions. If no security topic qualifies, "
+                 "leave all topic passage IDs empty. Use only a listed passage ID "
                  "in that field. Set source_sufficient to false only when the source gives too little "
                  "information to decide relevance, and explain what is missing.")
     if classification:

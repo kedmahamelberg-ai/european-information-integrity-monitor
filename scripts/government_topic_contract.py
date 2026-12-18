@@ -136,6 +136,10 @@ def topic_rationale_conflicts(rationale, selected):
     The absence of one kind of risk is not a rejection of a valid governance
     measure. Match qualification/selection denials, not every 'no risk' phrase.
     """
+    if selected and re.search(
+            r'(?:^|[.!?:,;]\s*)(?:(?:so|therefore)\s+)?no (?:security )?topic qualifies'
+            r'(?: as a security narrative)?(?=\s*(?:[,.;!]|$))', rationale.strip(), re.I):
+        return True
     # A model cannot justify economic security from generic opportunities
     # after explicitly acknowledging that the source states no threat or
     # resilience measure. Hold the contradiction for source review.
