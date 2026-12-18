@@ -32,6 +32,8 @@ class CopyCohortGuardTests(unittest.TestCase):
                 'classification_status': 'needs_review' if row['id'] == 'b59bbf6ddff9614c26b2' else 'provisional',
                 'english_summary': row['copy_before']['english_summary'],
                 'topics': [], 'ai_announcement': {'status': 'excluded', 'reason': 'no_explicit_ai_reference'}}
+        if 'ticker_message' in row['copy_before']:
+            item['ticker_message'] = row['copy_before']['ticker_message']
         if item['classification_status'] == 'needs_review':
             item['classification_error'] = 'unsupported_generated_copy_artifact'
             native = (ROOT / 'tests/fixtures/dec12-malta-hunting-saved-native.txt').read_text()

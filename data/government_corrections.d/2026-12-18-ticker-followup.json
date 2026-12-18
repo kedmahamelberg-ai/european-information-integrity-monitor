@@ -1,0 +1,307 @@
+[
+  {
+    "id": "ae5f1ae1595c2c7ca938",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-18T22:35:53.110279+00:00",
+    "source_url": "https://www.whitehouse.gov/fact-sheets/2026/12/president-trump-calls-on-congress-to-pass-the-epstein-victims-bill-of-rights/",
+    "source_evidence_fingerprint": "6577f746cfe337389c23a322e6e188389985a41b5fb618a79abe17d3d4e520c3",
+    "reviewed_identity": {
+      "url": "https://www.whitehouse.gov/fact-sheets/2026/12/president-trump-calls-on-congress-to-pass-the-epstein-victims-bill-of-rights/",
+      "title": "President Trump Calls on Congress to Pass The Epstein Victims Bill of Rights",
+      "published_at": "2026-12-17T16:02:05+00:00",
+      "source_text_chars": 6780,
+      "translated_text_chars": 6780
+    },
+    "review_note": "Full official release reviewed. Replace broken ticker ending with one complete action.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_before": {
+      "ticker_message": "Trump urges Congress to pass a victims’ rights bill that would strengthen penalties for organized human smuggling and,,;"
+    },
+    "ticker_message": "President Trump urged Congress to pass the Epstein Victims Bill of Rights.",
+    "copy_only": true,
+    "reviewed_source_sha256": "2c55feb46aa68fa3457f892465db78e9b0f6fb1c3917fcb5449ac1d3d30b3428",
+    "source_text_sha256": "2c55feb46aa68fa3457f892465db78e9b0f6fb1c3917fcb5449ac1d3d30b3428"
+  },
+  {
+    "id": "5f9868ec4aab7b9338f1",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-18T22:35:53.110574+00:00",
+    "source_url": "https://www.gov.uk/government/news/pm-statement-to-the-house-of-commons-17-december-2026",
+    "source_evidence_fingerprint": "34ea824a532228c9de9b35019921d130c8f6aa5e58011b5783c77bbfa929e934",
+    "reviewed_identity": {
+      "url": "https://www.gov.uk/government/news/pm-statement-to-the-house-of-commons-17-december-2026",
+      "title": "PM statement to the House of Commons: 17 December 2026",
+      "published_at": "2026-12-17T13:24:25+00:00",
+      "source_text_chars": 12913,
+      "translated_text_chars": 12913
+    },
+    "review_note": "Full official release reviewed. Replace broken ticker ending with one complete action.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_before": {
+      "ticker_message": "The plan proposes migration removals, trusted AI with human control, increased NATO defence investment, action against violence towards."
+    },
+    "ticker_message": "The UK government pledged to develop domestic AI capabilities and keep people in control of AI.",
+    "copy_only": true,
+    "reviewed_source_sha256": "b01a7be7342152129ff45000266ade3d3e0e7ff6314b6b21a2e94777d38159b8",
+    "source_text_sha256": "b01a7be7342152129ff45000266ade3d3e0e7ff6314b6b21a2e94777d38159b8"
+  },
+  {
+    "id": "085b85b2ffba7a85c96b",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-18T22:35:53.111085+00:00",
+    "source_url": "https://www.gov.uk/government/speeches/pm-speech-at-hope-for-britain-launch-17-december-2026",
+    "source_evidence_fingerprint": "f7632cf1ed9a1850e18ff848060166cf1983230d0f0f340981105423fa3f12e7",
+    "reviewed_identity": {
+      "url": "https://www.gov.uk/government/speeches/pm-speech-at-hope-for-britain-launch-17-december-2026",
+      "title": "PM speech at Hope for Britain launch: 17 December 2026",
+      "published_at": "2026-12-17T11:12:53+00:00",
+      "source_text_chars": 14849,
+      "translated_text_chars": 14849
+    },
+    "review_note": "Full official release reviewed. Replace broken ticker ending with one complete action. This speech precedes the separate parliamentary statement.",
+    "review_scope": [
+      "ticker_message",
+      "english_summary"
+    ],
+    "copy_before": {
+      "ticker_message": "The plan proposes water-sector reforms and stronger public control of essential services, citing sewage pollution and inadequate water-rail?",
+      "english_summary": "The Prime Minister presented Hope for Britain to Parliament, proposing a £60 billion council housing fund, rail and bus fare caps, public control reforms and free bus travel for 16- and 17-year-olds in England."
+    },
+    "ticker_message": "The UK prime minister proposed moving failed water companies into public or nonprofit ownership.",
+    "copy_only": true,
+    "reviewed_source_sha256": "5eba32b5f67f712883bccd01e8e1798d752460455c26e73ec30979b42d5b8ba2",
+    "source_text_sha256": "5eba32b5f67f712883bccd01e8e1798d752460455c26e73ec30979b42d5b8ba2",
+    "english_summary": "At the launch of Hope for Britain, the prime minister outlined a £60 billion council housing fund, caps on rail and bus fares, and free bus travel for 16- and 17-year-olds in England. He said he would next present the plan to Parliament."
+  },
+  {
+    "id": "b47da7d43ca3d876bba4",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-18T22:35:53.111234+00:00",
+    "source_url": "https://www.govern.ad/ca/w/salut-retira-un-lot-de-pate-d-anec-de-la-marca-mitjans-per-la-possible-presencia-de-llavors-toxiques",
+    "source_evidence_fingerprint": "aba2ab2e1b4c41874c788e86b704d2592eb0660d1f870304d07dc7c1fc8ba176",
+    "reviewed_identity": {
+      "url": "https://www.govern.ad/ca/w/salut-retira-un-lot-de-pate-d-anec-de-la-marca-mitjans-per-la-possible-presencia-de-llavors-toxiques",
+      "title": "Salut retira un lot de paté d’ànec de la marca Mitjans per la possible presència de llavors tòxiques",
+      "published_at": "2026-12-16T23:00:00+00:00",
+      "source_text_chars": 1434,
+      "translated_text_chars": 1272
+    },
+    "review_note": "Current Andorra notice names lot 450726113 and confirms withdrawal started. Current text differs in length. Keep archived evidence and classification unchanged.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_before": {
+      "ticker_message": "Andorra’s Health Ministry reports possible toxic seeds in a pâté and says control measures and product withdrawal areunderway."
+    },
+    "ticker_message": "Andorra reports a recall of Mitjans duck pâté lot 450726113 over possible toxic seeds.",
+    "source_drift_copy_only": true,
+    "saved_source_text_sha256": null,
+    "saved_source_text_chars": 1434,
+    "reviewed_current_source_sha256": "d6aa8d8364abf9b112cc4f5350a909484ef6e936b7429524dec09578fbc9a7f3",
+    "reviewed_current_source_text_chars": 1590
+  },
+  {
+    "id": "85a4c98e2e452922c77b",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-18T22:35:53.111414+00:00",
+    "source_url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/12/16/akkoord-vangstmogelijkheden-visserij-in-2027",
+    "source_evidence_fingerprint": "b28278c52cbed1ccfe4c0a1e41b503459a4860da9aeab2ed2676f414a46a7c07",
+    "reviewed_identity": {
+      "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/12/16/akkoord-vangstmogelijkheden-visserij-in-2027",
+      "title": "Akkoord vangstmogelijkheden visserij in 2027",
+      "published_at": "2026-12-16T08:00:00+00:00",
+      "source_text_chars": 4936,
+      "translated_text_chars": 4642
+    },
+    "review_note": "Full official release reviewed. Replace broken ticker ending with one complete action.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_before": {
+      "ticker_message": "EU fishing agreement sets 2027 opportunities; coastal states agree to follow scientific advice, with measures adopted to protect.cod."
+    },
+    "ticker_message": "The EU, UK and Norway agreed to cut the 2027 cod catch limit to 9,467 tonnes.",
+    "copy_only": true,
+    "reviewed_source_sha256": "0adb1063c136594ccda22cb09e772098b6ecf3e9d9d216b51b149ae13f267644",
+    "source_text_sha256": "0adb1063c136594ccda22cb09e772098b6ecf3e9d9d216b51b149ae13f267644"
+  },
+  {
+    "id": "2b8f1d1b89e58c3cae90",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-18T22:35:53.111685+00:00",
+    "source_url": "https://www.canada.ca/en/one-canadian-economy/news/2026/12/implementation-of-bill-c-39-building-canada-strong-act.html",
+    "source_evidence_fingerprint": "05731b357ed73352e6a41625e72bd4fa1f1c41a8b498c89e6dfaefedd72d7191",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/one-canadian-economy/news/2026/12/implementation-of-bill-c-39-building-canada-strong-act.html",
+      "title": "Implementation of Bill C-39: Building Canada Strong Act",
+      "published_at": "2026-12-16T05:00:00+00:00",
+      "source_text_chars": 47554,
+      "translated_text_chars": 47554
+    },
+    "review_note": "Full official release reviewed. Replace broken ticker ending with one complete action.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_before": {
+      "ticker_message": "Canada’s new law strengthens transport-system continuity and supply-chain resilience, provides emergency vessel access, and updates port, bridge and..."
+    },
+    "ticker_message": "Canada lowered the threshold for reviewing transport investments from $93 million to $10 million.",
+    "copy_only": true,
+    "reviewed_source_sha256": "ae65f178492044901a29a372d79db81433428bf23c1cc28740dd6b24ff91166e",
+    "source_text_sha256": "ae65f178492044901a29a372d79db81433428bf23c1cc28740dd6b24ff91166e"
+  },
+  {
+    "id": "ba262cd1b7a503397207",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-18T22:35:53.111850+00:00",
+    "source_url": "https://www.canada.ca/en/natural-resources-canada/news/2026/12/canada-invests-in-critical-minerals-recovery-from-historic-mine-sites-in-new-brunswick.html",
+    "source_evidence_fingerprint": "001f9d463544411f3f852adb1138a6adbad5196b7f4c4403adec325762c3ac11",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/natural-resources-canada/news/2026/12/canada-invests-in-critical-minerals-recovery-from-historic-mine-sites-in-new-brunswick.html",
+      "title": "Canada invests in critical minerals recovery from historic mine sites in New Brunswick",
+      "published_at": "2026-12-15T05:00:00+00:00",
+      "source_text_chars": 8847,
+      "translated_text_chars": 8847
+    },
+    "review_note": "Full official release reviewed. Replace broken ticker ending with one complete action.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_before": {
+      "ticker_message": "Canada invests up to $10.5 million to recover critical minerals from New Brunswick mine waste and strengthen secure,,;"
+    },
+    "ticker_message": "Canada announced up to $10.5 million to study mineral recovery from New Brunswick mine waste.",
+    "copy_only": true,
+    "reviewed_source_sha256": "ee0863d6cbf5b3d90f0e821b6191dee8a0ad24ae671d11bc53616bc685265c74",
+    "source_text_sha256": "ee0863d6cbf5b3d90f0e821b6191dee8a0ad24ae671d11bc53616bc685265c74"
+  },
+  {
+    "id": "b9a7c42f739dfd91fa6d",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-18T22:35:53.112015+00:00",
+    "source_url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/government-of-canada-invests-in-algoma-steel-to-advance-major-domestic-expansion.html",
+    "source_evidence_fingerprint": "5f4c8a065be28a3bc60937ad391550b6b85d4b36c92060f47e7d7e366e6e9188",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/government-of-canada-invests-in-algoma-steel-to-advance-major-domestic-expansion.html",
+      "title": "Government of Canada announces transformational investment in Algoma Steel to advance major domestic expansion",
+      "published_at": "2026-12-15T05:00:00+00:00",
+      "source_text_chars": 7357,
+      "translated_text_chars": 7357
+    },
+    "review_note": "Full official release reviewed. Replace broken ticker ending with one complete action.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_before": {
+      "ticker_message": "Canada is funding design work for proposed Algoma projects to reduce foreign steel reliance and strengthen domestic defence-related,"
+    },
+    "ticker_message": "Canada announced up to $31.5 million for engineering studies on two proposed Algoma Steel projects.",
+    "copy_only": true,
+    "reviewed_source_sha256": "2ad3c50057565058a67aec6ef6c4f25c6ee7481fed7be18269a37cf5ce967309",
+    "source_text_sha256": "2ad3c50057565058a67aec6ef6c4f25c6ee7481fed7be18269a37cf5ce967309"
+  },
+  {
+    "id": "409e758630784dc4f857",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-18T22:35:53.112189+00:00",
+    "source_url": "https://www.bundeskanzleramt.gv.at/bundeskanzleramt/nachrichten-der-bundesregierung/2026/12/proell-beim-un-internet-governance-forum-in-nairobi-partner-fuer-ki-zentrum-in-wien-gewinnen.html",
+    "source_evidence_fingerprint": "6f55436f176f34bdb5e6e2174168dc8f3a005007930eaee4705eefdddf01c689",
+    "reviewed_identity": {
+      "url": "https://www.bundeskanzleramt.gv.at/bundeskanzleramt/nachrichten-der-bundesregierung/2026/12/proell-beim-un-internet-governance-forum-in-nairobi-partner-fuer-ki-zentrum-in-wien-gewinnen.html",
+      "title": "Pröll beim UN-Internet Governance Forum in Nairobi: Partner für KI-Zentrum in Wien gewinnen",
+      "published_at": "2026-12-14T23:00:00+00:00",
+      "source_text_chars": 4482,
+      "translated_text_chars": 4224
+    },
+    "review_note": "Full official release reviewed. Replace broken ticker ending with one complete action.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_before": {
+      "ticker_message": "Austria seeks partners for a proposed Vienna AI centre to develop international rules and broaden countries’ capacity toUse."
+    },
+    "ticker_message": "Austria sought African support in Nairobi for a proposed UN centre on AI cooperation in Vienna.",
+    "copy_only": true,
+    "reviewed_source_sha256": "d8eb63d2b5bcf5bf4b2c197c9c0e165bb3d95e59a80e4c5e66414753b6217520",
+    "source_text_sha256": "d8eb63d2b5bcf5bf4b2c197c9c0e165bb3d95e59a80e4c5e66414753b6217520"
+  },
+  {
+    "id": "08bbeca81168bfd5b8d9",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-18T22:35:53.112331+00:00",
+    "source_url": "https://www.primeminister.am/en/press-release/item/2026/12/15/Nikol-Pashinyan-Donald-Trump-Awarding/",
+    "source_evidence_fingerprint": "ba55428813ff0477dd6990908e652b72799a8f15ebf43dc278734bba3935610f",
+    "reviewed_identity": {
+      "url": "https://www.primeminister.am/en/press-release/item/2026/12/15/Nikol-Pashinyan-Donald-Trump-Awarding/",
+      "title": "TRIPP evolves from a regional to a global initiative; Donald Trump awarded Armenia’s highest state honor—the Order of Glory",
+      "published_at": "2026-12-14T20:00:00+00:00",
+      "source_text_chars": 3866,
+      "translated_text_chars": 3866
+    },
+    "review_note": "Full official release reviewed. Replace broken ticker ending with one complete action.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_before": {
+      "ticker_message": "Armenia, the United States and partner states signed the TRIPP declaration, which Pashinyan linked to regional peace and###"
+    },
+    "ticker_message": "Armenia and five other countries signed the Trump Route for International Peace and Prosperity declaration.",
+    "copy_only": true,
+    "reviewed_source_sha256": "2c34351d5b07ea712a08c846383222f113b2974d028620155119e30f95d4bc01",
+    "source_text_sha256": "2c34351d5b07ea712a08c846383222f113b2974d028620155119e30f95d4bc01"
+  },
+  {
+    "id": "deee6ef7b3ac8174c1a9",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-18T22:35:53.113943+00:00",
+    "source_url": "https://gouvernement.lu/fr/actualites/toutes_actualites/communiques/2026/12-decembre/09-frieden-jordanie-bahrein.html",
+    "source_evidence_fingerprint": "cfcbdcecda7f11097f85273c4724d67d3379f450f671db70a00bc0b9dfa6e06f",
+    "reviewed_identity": {
+      "url": "https://gouvernement.lu/fr/actualites/toutes_actualites/communiques/2026/12-decembre/09-frieden-jordanie-bahrein.html",
+      "title": "Luc Frieden à la conférence \"Humanity in War\" en Jordanie, et en visite officielle au Bahreïn",
+      "published_at": "2026-12-09T09:47:49+00:00",
+      "source_text_chars": 3435,
+      "translated_text_chars": 3052
+    },
+    "review_note": "Full official release reviewed. Replace broken ticker ending with one complete action.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_before": {
+      "ticker_message": "Luxembourg’s prime minister called for civilian protection in armed conflicts, reaffirmed support for Palestinian refugees and held regional-policy,"
+    },
+    "ticker_message": "Luxembourg’s prime minister called for stronger protection of civilians at a humanitarian law conference in Jordan.",
+    "copy_only": true,
+    "reviewed_source_sha256": "16c1b16c57f852f1d21eaa040b72a7184a804466504eef983f970b14f07bc008",
+    "source_text_sha256": "16c1b16c57f852f1d21eaa040b72a7184a804466504eef983f970b14f07bc008"
+  },
+  {
+    "id": "7142626702a15654b28c",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-18T22:35:53.114102+00:00",
+    "source_url": "https://www.canada.ca/en/global-affairs/news/2026/12/minister-anand-launches-north-star-canadas-foreign-policy-to-strengthen-canadian-strategic-autonomy-and-national-resilience.html",
+    "source_evidence_fingerprint": "d545e0c50c9ed4b6feeb72e9ce9e2f5e9c80cb00dbb46841a186bffa3347acdd",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/global-affairs/news/2026/12/minister-anand-launches-north-star-canadas-foreign-policy-to-strengthen-canadian-strategic-autonomy-and-national-resilience.html",
+      "title": "Minister Anand launches North Star: Canada’s Foreign Policy to strengthen Canadian strategic autonomy and national resilience",
+      "published_at": "2026-12-09T05:00:00+00:00",
+      "source_text_chars": 5024,
+      "translated_text_chars": 5024
+    },
+    "review_note": "Full official release reviewed. Replace broken ticker ending with one complete action.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_before": {
+      "ticker_message": "Canada’s new foreign policy proposes trusted-partner cooperation on defence, critical minerals and food security, and collective action onClimate"
+    },
+    "ticker_message": "Canada launched its North Star foreign policy to diversify partnerships and strengthen national resilience.",
+    "copy_only": true,
+    "reviewed_source_sha256": "c49509f6c26a4a65aead65ff26c890908b4eb363960713f2d10689021eafeedd",
+    "source_text_sha256": "c49509f6c26a4a65aead65ff26c890908b4eb363960713f2d10689021eafeedd"
+  }
+]

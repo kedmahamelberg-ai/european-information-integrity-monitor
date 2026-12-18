@@ -129,14 +129,17 @@
     "saved_source_text_chars": 1587,
     "reviewed_current_source_sha256": "489763213e54eb911f6d5a3ea2c9c190545139e1c5f8a4228b74cb0298d10c00",
     "reviewed_current_source_text_chars": 1717,
-    "review_note": "Complete official source reviewed for this item. Published English summary contains malformed generated copy. Correct summary only, preserving source identity, classification, AI exclusion, topics and review status. The reviewed source body is pinned in tests/fixtures/dec12-switzerland-libya-sanctions-source.txt. No source drift has been established; the current-source path is used because public checkpoint omits the retained body.",
+    "review_note": "Complete official source reviewed for this item. Published English summary contains malformed generated copy. Correct summary only, preserving source identity, classification, AI exclusion, topics and review status. The reviewed source body is pinned in tests/fixtures/dec12-switzerland-libya-sanctions-source.txt. No source drift has been established; the current-source path is used because public checkpoint omits the retained body. December 18 follow-up: the current release matches the pinned text after its heading. Repair the fused ticker ending while retaining the earlier summary.",
     "review_scope": [
-      "english_summary"
+      "english_summary",
+      "ticker_message"
     ],
     "copy_before": {
-      "english_summary": "On 11 December 2026, the Federal Council amended Switzerland’s Libya measures ordinance, with changes taking effect on 12 December. It implemented UN resolutions by prohibiting specified vessels and related services linked to unauthorised oil exports, allowing authorised low-risk investment of blocked LIA cash reserves, and,."
+      "english_summary": "On 11 December 2026, the Federal Council amended Switzerland’s Libya measures ordinance, with changes taking effect on 12 December. It implemented UN resolutions by prohibiting specified vessels and related services linked to unauthorised oil exports, allowing authorised low-risk investment of blocked LIA cash reserves, and,.",
+      "ticker_message": "Switzerland implements UN resolutions, restricts vessels to prevent unauthorised Libyan oil exports, and permits authorised low-risk investment ofblocked"
     },
     "source_drift_copy_only": true,
-    "english_summary": "Switzerland amended its Libya sanctions ordinance on 11 December, effective the next day. It barred specified vessels and related services linked to unauthorised oil exports and allowed licensed low-risk investment of blocked Libyan Investment Authority cash reserves while keeping the assets and returns frozen."
+    "english_summary": "Switzerland amended its Libya sanctions ordinance on 11 December, effective the next day. It barred specified vessels and related services linked to unauthorised oil exports and allowed licensed low-risk investment of blocked Libyan Investment Authority cash reserves while keeping the assets and returns frozen.",
+    "ticker_message": "Switzerland barred two sanctioned ships from loading, transporting or unloading Libyan oil."
   }
 ]

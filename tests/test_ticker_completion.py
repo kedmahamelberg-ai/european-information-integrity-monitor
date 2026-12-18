@@ -13,6 +13,24 @@ ROWS = json.loads((ROOT / 'data/government_corrections.d/2026-12-18-short-tails.
 
 
 class TestTickerCompletion(unittest.TestCase):
+    def test_followup_tickers_are_complete_and_source_bound(self):
+        directory = ROOT / 'data/government_corrections.d'
+        rows = json.loads((directory / '2026-12-18-ticker-followup.json').read_text())
+        rows += [row for row in json.loads((directory / '2026-12-12-copy-cohort-summary.json').read_text())
+                 if row['id'] == 'cd36ebc6f9bdc6322dd5']
+        self.assertEqual(len(rows), 13)
+        for row in rows:
+            with self.subTest(item=row['id']):
+                original = row['copy_before']['ticker_message']
+                for check in (fused_copy_artifacts, unsupported_copy_artifacts):
+                    self.assertTrue(check('', {'ticker_message': original}))
+                    self.assertFalse(check('', {field: row[field] for field in row['review_scope']}))
+                self.assertLessEqual(len(row['ticker_message'].split()), 18)
+                self.assertTrue(row['ticker_message'].endswith('.'))
+                if row['id'] == '085b85b2ffba7a85c96b':
+                    self.assertIn('would next present', row['english_summary'])
+                    self.assertLessEqual(len(row['english_summary'].split()), 45)
+
     def test_fragment_at_limit(self):
         for check in (fused_copy_artifacts, unsupported_copy_artifacts):
             for row in ROWS:
