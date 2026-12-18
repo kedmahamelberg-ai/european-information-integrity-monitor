@@ -86,7 +86,7 @@ TOPIC_GUIDANCE = (
     "A matching technology word is evidence of a mention, not evidence that the topic qualifies. "
     "Apply the exclusions before choosing a passage ID. The final rationale must positively explain "
     "the accepted topics and must never reject a topic that remains selected. If the rationale says "
-    "a topic does not qualify, leave its passage ID empty. Check this in both directions. "
+    "a topic does not qualify, leave its passage ID empty. If no security topic qualifies, leave every passage ID empty and select no topics. Check this in both directions. "
     "For example, adapting ordinary vocational training to rapid AI development, while retaining "
     "practical craft skills, is ordinary AI education and does not qualify. Teaching how to identify "
     "AI-generated election misinformation as a concrete response to manipulation can qualify. "
@@ -136,6 +136,10 @@ def topic_rationale_conflicts(rationale, selected):
     The absence of one kind of risk is not a rejection of a valid governance
     measure. Match qualification/selection denials, not every 'no risk' phrase.
     """
+    if selected and re.search(
+            r'(?:^|[.!?:,;]\s*)(?:(?:so|therefore)\s+)?no (?:security )?topic qualifies'
+            r'(?: as a security narrative)?(?=\s*(?:[,.;!]|$))', rationale.strip(), re.I):
+        return True
     # A model cannot justify economic security from generic opportunities
     # after explicitly acknowledging that the source states no threat or
     # resilience measure. Hold the contradiction for source review.

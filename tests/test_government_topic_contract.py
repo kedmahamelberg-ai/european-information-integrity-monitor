@@ -527,3 +527,14 @@ class TopicContractTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class ExplicitRejectionTests(unittest.TestCase):
+    def test_denial_applies_to_every_topic_but_allows_exceptions(self):
+        from government_topic_contract import topic_rationale_conflicts as conflicts
+        for text in ('Correction: no topic qualifies, since the measure is general.',
+                     'General goals, so no security topic qualifies.',
+                     'Dialogue, so no topic qualifies as a security narrative.'):
+            self.assertTrue(conflicts(text, ['climate_environment']))
+            self.assertFalse(conflicts(text, []))
+        for text in ('No other topic qualifies.', 'No topic qualifies except cyber.'):
+            self.assertFalse(conflicts(text, ['cyber']))
