@@ -96,6 +96,11 @@ def ai_quote_only_middle_of_list(quote):
     with a concrete AI project should supply that project's own evidence.
     """
     value = str(quote or '')
+    # Praise for cooperation across sectors in Croatian can end with
+    # "... AI and industrial development" without an AI-specific action.
+    if re.search(r'\bsuradnju\b[^.!?]{0,160}\bna području\b(?:[^,.!?]{2,100},){3,8}'
+                 r'\s*umjetne inteligencije i razvoja hrvatske industrije[.]?\s*$', value, re.I):
+        return True
     # A technological wave with AI as an example gives no specific AI measure.
     if re.search(r'\btechnological revolution,? such as (?:AI|artificial intelligence),? '
                  r'deepen informatization and digitization\b', value, re.I) and len(
