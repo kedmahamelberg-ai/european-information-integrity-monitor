@@ -29,7 +29,7 @@ _COPY_AI_WORD_FUSION = re.compile(r'\b[A-Za-z]*artificialintelligence[A-Za-z]*\b
 _COPY_OBSERVED_MALFORMATION = re.compile(
     r'\breport\s*,\s*-informed\s*,\s*by-|\bantibiotic-resistantance-related\?'
     r'|\bwater-sectoral\?',re.I)
-_COPY_JOINED_CONJUNCTION = re.compile(r'\b(?:and|but|or)[A-Z][a-z]+')
+_COPY_JOINED_CONJUNCTION = re.compile(r'\b(?:(?:and|but|or)[A-Z][a-z]+|andassist\b)')
 _COPY_GARBLED_COMPOUND_QUESTION = re.compile(r'\b[A-Za-z]+(?:-[A-Za-z]+){2,}\?\s*$')
 _COPY_JOINED_COMMA = re.compile(r',[A-Za-z-][A-Za-z-]*|,\d{1,2}\?\s*$')
 _COPY_GARBLED_HYPHEN_CHAIN = re.compile(r'\b[A-Za-z]+(?:-[A-Za-z]+){3,}[.!?]?\s*$')

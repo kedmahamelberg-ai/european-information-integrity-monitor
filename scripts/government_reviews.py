@@ -146,6 +146,50 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
         correction = by_id.get(item.get("id"))
         if not correction:
             continue
+        if correction.get('missing_native_quote_only') is True:
+            # Resolve only the independent AI field. Preserve both failed
+            # requests and leave the security classification on hold.
+            from collect_government_news import validate_ai_announcement_output
+            body = retained_body or ''
+            sha = correction.get('reviewed_source_sha256')
+            failed = 'ai_announcement_missing_quote'
+            prior = {'status':'unverified', 'reason':'ModelOutputError:' + failed}
+            ai = correction.get('reviewed_ai_announcement') or {}
+            try:
+                verdict = validate_ai_announcement_output(body or ai['evidence_quote'], ai)
+            except (KeyError, TypeError, ValueError, RuntimeError, AttributeError):
+                verdict = None
+            replay = (item.get('ai_announcement_source_reviewed_sha256') == sha
+                      and item.get('ai_announcement') == verdict)
+            pin = (body and hashlib.sha256(body.encode()).hexdigest() == sha
+                   and retained_ai_attempt.get('source') == body
+                   and retained_ai_attempt.get('source_sha256') == sha
+                   and retained_ai_attempt.get('status') == 'failed'
+                   and retained_ai_attempt.get('error_type') == 'ModelOutputError'
+                   and retained_ai_attempt.get('error') == failed
+                   and retained_ai_attempt.get('validation_note') == failed
+                   and retained_ai_attempt.get('request_number') == 2)
+            if (not verdict or verdict.get('status') != 'included'
+                    or not re.fullmatch('[a-f0-9]{64}', sha or '')
+                    or correction.get('review_origin') != 'source_reviewed_agent'
+                    or correction.get('source_url') != item.get('url')
+                    or correction.get('source_evidence_fingerprint') != source_evidence_fingerprint(item)
+                    or correction.get('reviewed_summary') != item.get('english_summary')
+                    or correction.get('classification_error') != item.get('classification_error')
+                    or item.get('classification_status') != 'needs_review'
+                    or item.get('source_text_sha256') not in (None, sha)
+                    or item.get('ai_announcement_source_reviewed_sha256') not in (None, sha)
+                    or item.get('human_reviewed') or item.get('source_reviewed')
+                    or item.get('model_evaluation_hold') or item.get('source_revision_pending')
+                    or item.get('withhold_reason') or diagnostics_before_projection.get('policy_denial')
+                    or not ((pin and (replay or item.get('ai_announcement') == prior))
+                            or (public and replay and not retained_ai_attempt and not body))):
+                stale.append(item['id'])
+                continue
+            item.update(ai_announcement=verdict, ai_announcement_review_version=1,
+                        ai_announcement_source_reviewed_sha256=sha)
+            applied.append(item['id'])
+            continue
         topic_hold = correction.get('held_topic_ai_only') is True
         if correction.get('held_summary_ai_only') is True or topic_hold:
             # A rejected summary supplies no evidence against AI relevance.
@@ -374,6 +418,20 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
         if correction.get("review_origin") == "source_reviewed_agent" and item.get("human_reviewed"):
             stale.append(item["id"])
             continue
+        if "reviewed_fields_before" in correction:
+            before = correction["reviewed_fields_before"]
+            if (not isinstance(before, dict) or not before
+                    or set(before) - {"ticker_message", "short_rationale", "english_summary", "topics"}
+                    or not set(before).issubset(correction)
+                    or item.get("source_revision_pending") or item.get("human_reviewed")
+                    or item.get("classification_status") != "provisional"
+                    or correction.get("source_url") != item.get("url")
+                    or not ((not item.get("source_reviewed") and
+                             all(item.get(k) == v for k, v in before.items()))
+                            or (item.get("source_reviewed") and
+                                all(item.get(k) == correction[k] for k in before)))):
+                stale.append(item["id"])
+                continue
         if "review_preconditions" in correction:
             required = correction["review_preconditions"]
             if (not isinstance(required, dict) or not required

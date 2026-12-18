@@ -1,0 +1,50 @@
+[
+  {
+    "id": "0f3482c0a71dd374db99",
+    "missing_native_quote_only": true,
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.vlada.gov.sk/tlacove-spravy/r-fico-po-samite-eu-tri-odkazy-pre-slovensko-z-paluby-lietadla-po-samite-v-bruseli/",
+    "reviewed_source_sha256": "11db2418283801c1c4774c233dc8d8f56e731976ab57b1bc2d94b502e49b7d37",
+    "source_evidence_fingerprint": "0715d03140c21bde3c48fbb629b0f352cb583f1266e74f76db2a9f7e7e7bba5b",
+    "reviewed_summary": "Robert Fico said the European Commission was ready to meet Slovakia’s recovery-plan obligations after approval of revised wording for a criminal offence. He said an EU–India trade agreement was signed, highlighting bilateral AI cooperation, and reiterated Slovakia would not join proposed loans for Ukraine.",
+    "classification_error": "unsupported_generated_copy_artifact",
+    "reviewed_ai_announcement": {
+      "substantive": true,
+      "evidence_quote": "Veľmi sa teším na spoluprácu v oblasti umelej inteligencie, pretože India patrí medzi svetovú špičku. Včera som mal možnosť vypočuť si prejav pána premiéra, ktorý hovoril s veľkou znalosťou veci, kde sa India dostala. A musí to byť takisto jedna z oblastí, kde budem ako predseda vlády klásť dôraz na bilaterálnu spoluprácu.",
+      "headline": "Slovakia’s Fico makes AI cooperation a priority for talks with India",
+      "summary": "Slovak Prime Minister Robert Fico said he would prioritise cooperation with India on AI and planned to discuss it with India’s prime minister during a January visit."
+    }
+  },
+  {
+    "id": "618c652524fdfead2c08",
+    "missing_native_quote_only": true,
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://vlada.gov.hr/donesen-nacionalni-plan-za-razvoj-umjetne-inteligencije-do-2032-godine/47771",
+    "reviewed_source_sha256": "35448a3f74b869944027a59ae68e8179f32859d772233d1408b98731593e1912",
+    "source_evidence_fingerprint": "4fd6c942d3b1dac6e14144093f2c55e2068f91a5e687ce66b02ddb3e63db307a",
+    "reviewed_summary": "Croatia’s Government adopted an AI development plan through 2032, with 34 measures and a €936.1 million framework, including €386.1 million for 2026–2028. It also approved local funding and land decisions and accepted a report on demographic strategy implementation.",
+    "classification_error": "unsupported_generated_copy_artifact",
+    "reviewed_ai_announcement": {
+      "substantive": true,
+      "evidence_quote": "Na sjednici je donesen i Nacionalni plan za razvoj umjetne inteligencije do 2032., s pripadajućim Akcijskim planom do 2028., kojim su predviđene 34 mjere za razvoj digitalnih vještina, računalne infrastrukture, odgovornu primjenu umjetne inteligencije te poticanje istraživanja i inovacija, a ukupni financijski okvir iznosi 936 milijuna eura.",
+      "headline": "Croatia adopts a national AI plan through 2032",
+      "summary": "Croatia’s government adopted a national AI plan and a 34-measure action plan through 2028. The measures cover digital skills, computing infrastructure, responsible AI use and research. Justice Minister Damir Habijan put the national plan’s financial framework at €936.1 million."
+    }
+  },
+  {
+    "id": "5f3993f4305b3e93dde5",
+    "missing_native_quote_only": true,
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://valitsus.ee/uudised/valitsuse-171226-istungi-kommenteeritud-paevakord",
+    "reviewed_source_sha256": "cfe66ffdceb00b6a1b89c264ee8987ffae2ffa5f870ca27a41fa4dd918642b95",
+    "source_evidence_fingerprint": "14afec27aec50b8c6f76ed9017db3041755bf8dadbfdbb78b9d8f71edf8ba798",
+    "reviewed_summary": "The Government agenda includes draft laws, regulations and proposals on public administration, security, energy, services and funding. It also proposes €9.2 million for adult AI training and unmanned-systems education, and seeks approval of Estonia’s updated position supporting the final TEN-E text.",
+    "classification_error": "incomplete_max_output_tokens",
+    "reviewed_ai_announcement": {
+      "substantive": true,
+      "evidence_quote": "Haridus- ja teadusministeeriumi ning sotsiaalministeeriumi meetmete arvelt eraldatakse riigikantselei uuele meetmele 9,2 miljonit eurot täiskasvanute tehisintellektiõppeks ning üld- ja kutsehariduse õpilastele mehitamata süsteemide valikaine pakkumiseks.",
+      "headline": "Estonia proposes €9.2 million for adult AI training and a course on unmanned systems",
+      "summary": "A draft on Estonia’s cabinet agenda would redirect €9.2 million to cover both AI training for adults and an elective on unmanned systems for general and vocational students. The proposal gives no separate amount for AI training."
+    }
+  }
+]
