@@ -792,4 +792,20 @@ class CopyContractTests(unittest.TestCase):
         with patch.object(audit,'COPY_FACT_GUIDANCE',audit.COPY_FACT_GUIDANCE+' Changed numeric rule.'):
             self.assertNotEqual(before,audit.audit_fingerprint(item))
 
+class TickerLimitTests(unittest.TestCase):
+    def test_limit_in_generation_and_cache(self):
+        from government_copy_contract import fused_copy_artifacts, unsupported_copy_artifacts
+        path = Path(__file__).resolve().parents[1] / 'data/government_corrections.d/2026-12-18-ticker-endings.json'
+        rows = json.loads(path.read_text())
+        self.assertEqual(len(rows), 13)
+        for check in (fused_copy_artifacts, unsupported_copy_artifacts):
+            for row in rows:
+                with self.subTest(check=check.__name__, item=row['id']):
+                    self.assertTrue(check('', row['copy_before']))
+                    self.assertFalse(check('', {'ticker_message': row['ticker_message']}))
+            term = 'electroencephalography'
+            self.assertFalse(check(term, {'ticker_message': 'word ' * 17 + term + '.'}))
+            self.assertFalse(check('', {'ticker_message': 'word ' * 16 + term + '.'}))
+
+
 if __name__=='__main__':unittest.main()

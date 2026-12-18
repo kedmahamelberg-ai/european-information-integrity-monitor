@@ -1,0 +1,327 @@
+[
+  {
+    "id": "c99227d72daae2ea9700",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-18T19:35:50.268257+00:00",
+    "source_url": "https://www.admin.ch/de/newnsb/XqUCgMlxokb3",
+    "reviewed_source_sha256": "367b832dad4b55ea3fd90696d7646e6be611cef9d2cc81c1459cdda785273c10",
+    "source_text_sha256": "367b832dad4b55ea3fd90696d7646e6be611cef9d2cc81c1459cdda785273c10",
+    "source_evidence_fingerprint": "d937906a624b16f0023b04bdeb45f3035152d748dc24c15c373794471a813035",
+    "reviewed_identity": {
+      "url": "https://www.admin.ch/de/newnsb/XqUCgMlxokb3",
+      "title": "Atomwaffenverbots-Initiative: Bundesrat empfiehlt Ablehnung",
+      "published_at": "2026-12-18T13:25:19.701000+00:00",
+      "source_text_chars": 4205,
+      "translated_text_chars": 4224
+    },
+    "review_note": "Full official release checked. Replace only the malformed final-word ticker with one source-supported action.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "ticker_message": "Swiss Federal Council recommends rejecting the Nuclear Weapons Ban Initiative, citing nuclear risks, strained security cooperation and reducedroom-for-manoeuvre."
+    },
+    "ticker_message": "Switzerland’s Federal Council opposes joining the nuclear weapons ban treaty, citing risks to security cooperation."
+  },
+  {
+    "id": "e5ce4364d801d2b7d9b6",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-18T19:35:50.268632+00:00",
+    "source_url": "https://www.regeringen.se/pressmeddelanden/2026/12/utredning-foreslar-atgarder-mot-att-foretag-anvands-for-brott/",
+    "reviewed_source_sha256": "b0b28da66bde6d0caea37c2eec9c6f4359e6d545eff3fbd1c6432b95fafa9811",
+    "source_text_sha256": "b0b28da66bde6d0caea37c2eec9c6f4359e6d545eff3fbd1c6432b95fafa9811",
+    "source_evidence_fingerprint": "4c7dabad784f8699376b675b1469d5aec78a248626081c55beda2a974286bae5",
+    "reviewed_identity": {
+      "url": "https://www.regeringen.se/pressmeddelanden/2026/12/utredning-foreslar-atgarder-mot-att-foretag-anvands-for-brott/",
+      "title": "Utredning föreslår åtgärder mot att företag används för brott",
+      "published_at": "2026-12-17T23:00:00+00:00",
+      "source_text_chars": 1559,
+      "translated_text_chars": 1587
+    },
+    "review_note": "Full official release checked. Replace only the malformed final-word ticker with one source-supported action.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "ticker_message": "A Swedish inquiry proposes measures to help prevent businesses being used for financial and organized crime; the report’sposalsawaitGovernmentconsideration."
+    },
+    "ticker_message": "A Swedish inquiry proposes public warnings about unreliable company records to deter financial crime."
+  },
+  {
+    "id": "c208a86d9f9ff8123e7a",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-18T19:35:50.268836+00:00",
+    "source_url": "https://www.gouv.mc/actualites/le-gouvernement-princier-salue-l-adoption-du-projet-de-loi-portant-reglementation-des-activites-des-prestataires-de-services-sur-crypto-actifs",
+    "reviewed_source_sha256": "540aa2243984ce3d3fa74bec07ae8ee06af68dd73b6efc3cc831338e44d170df",
+    "source_text_sha256": "540aa2243984ce3d3fa74bec07ae8ee06af68dd73b6efc3cc831338e44d170df",
+    "source_evidence_fingerprint": "a29706a0c4a7968caba483efa1f56469e88ab4f86ef6f777d8cfb306d6436e49",
+    "reviewed_identity": {
+      "url": "https://www.gouv.mc/actualites/le-gouvernement-princier-salue-l-adoption-du-projet-de-loi-portant-reglementation-des-activites-des-prestataires-de-services-sur-crypto-actifs",
+      "title": "Le Gouvernement Princier salue l’adoption du projet de loi portant réglementation des activités des prestataires de services sur crypto-actifs",
+      "published_at": "2026-12-17T23:00:00+00:00",
+      "source_text_chars": 2030,
+      "translated_text_chars": 1737
+    },
+    "review_note": "Full official release checked. Replace only the malformed final-word ticker with one source-supported action.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "ticker_message": "Monaco adopts a crypto-asset services law, with the Government citing controls against money laundering and terrorist-financing risks; implementingrulesarepending."
+    },
+    "ticker_message": "Monaco’s National Council approved rules requiring prior authorisation for three crypto services."
+  },
+  {
+    "id": "60a86e15819b5867e2f0",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-18T19:35:50.269112+00:00",
+    "source_url": "https://www.regeringen.se/pressmeddelanden/2026/12/regeringen-starker-stodet-till-apotek-i-glesbygd/",
+    "reviewed_source_sha256": "d366f9c38a2bffef356cf364891b903bcf408585ecc401529f2d850889f59fae",
+    "source_text_sha256": "d366f9c38a2bffef356cf364891b903bcf408585ecc401529f2d850889f59fae",
+    "source_evidence_fingerprint": "af8282555187e7da08d364a929b9cbac9909e024f727b7b1f8bdff9ab19865e3",
+    "reviewed_identity": {
+      "url": "https://www.regeringen.se/pressmeddelanden/2026/12/regeringen-starker-stodet-till-apotek-i-glesbygd/",
+      "title": "Regeringen stärker stödet till apotek i glesbygd",
+      "published_at": "2026-12-16T23:00:00+00:00",
+      "source_text_chars": 974,
+      "translated_text_chars": 1150
+    },
+    "review_note": "Full official release checked. Replace only the malformed final-word ticker with one source-supported action.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "ticker_message": "Sweden changes pharmacy grant rules to extend support in sparsely populated areas; the new provisions take effect on»20»January»2027."
+    },
+    "ticker_message": "Sweden will widen eligibility for rural pharmacy grants on 20 January 2027."
+  },
+  {
+    "id": "09df3c56e6a628bdee04",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-18T19:35:50.269343+00:00",
+    "source_url": "https://www.whitehouse.gov/briefings-statements/2026/12/first-lady-melania-trump-secures-historic-legislative-victory-as-fostering-the-future-act-becomes-federal-law/",
+    "reviewed_source_sha256": "3e029211cb087accba752becc032397edd0780ec38ac0b750dc3da17bab0d92a",
+    "source_text_sha256": "3e029211cb087accba752becc032397edd0780ec38ac0b750dc3da17bab0d92a",
+    "source_evidence_fingerprint": "cb5e87a56060fb7f8cda36f77215c53c66c6a8b337c05c98f28561aa65411563",
+    "reviewed_identity": {
+      "url": "https://www.whitehouse.gov/briefings-statements/2026/12/first-lady-melania-trump-secures-historic-legislative-victory-as-fostering-the-future-act-becomes-federal-law/",
+      "title": "First Lady Melania Trump Secures Historic Legislative Victory as Fostering the Future Act Becomes Federal Law",
+      "published_at": "2026-12-16T12:12:03+00:00",
+      "source_text_chars": 2755,
+      "translated_text_chars": 2755
+    },
+    "review_note": "Full official release checked. Replace only the malformed final-word ticker with one source-supported action.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "ticker_message": "The Fostering the Future Act becomes federal law, expanding support and opportunities for young people with foster care—informed?"
+    },
+    "ticker_message": "The US Senate passed the Fostering the Future Act to support young people leaving foster care."
+  },
+  {
+    "id": "130d6d0623485127b3d7",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-18T19:35:50.269590+00:00",
+    "source_url": "https://www.canada.ca/en/public-safety-canada/news/2026/12/lawful-access-legislation-to-keep-canadians-safe-receives-royal-assent.html",
+    "reviewed_source_sha256": "97dad2dd9f025a89c959ff83ce17addee1ddb1b6c6130a7c011cc62dd579ea4d",
+    "source_text_sha256": "97dad2dd9f025a89c959ff83ce17addee1ddb1b6c6130a7c011cc62dd579ea4d",
+    "source_evidence_fingerprint": "36f36f538b36c1b99f2f478bf73514c70cffacd8e1f425b4e80f346f4149c1d5",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/public-safety-canada/news/2026/12/lawful-access-legislation-to-keep-canadians-safe-receives-royal-assent.html",
+      "title": "Lawful access legislation to keep Canadians safe receives Royal Assent",
+      "published_at": "2026-12-16T05:00:00+00:00",
+      "source_text_chars": 6901,
+      "translated_text_chars": 6901
+    },
+    "review_note": "Full official release checked. Replace only the malformed final-word ticker with one source-supported action.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "ticker_message": "Canada’s Lawful Access Act receives Royal Assent, giving law enforcement and CSIS investigative tools with privacy and cybersecurity-related-systemity."
+    },
+    "ticker_message": "Canada’s new law allows police to obtain limited subscriber information with judicial approval."
+  },
+  {
+    "id": "2ce768a64744027a4fb8",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-18T19:35:50.269804+00:00",
+    "source_url": "https://www.canada.ca/en/canadian-heritage/news/2026/12/minister-miller-announces-appointments-of-directors-to-the-office-of-the-commissioner-of-indigenous-languages.html",
+    "reviewed_source_sha256": "1f8b69a642d9e806270b893d82c69ff113a4fc0b901146296c782bad5c95e1bc",
+    "source_text_sha256": "1f8b69a642d9e806270b893d82c69ff113a4fc0b901146296c782bad5c95e1bc",
+    "source_evidence_fingerprint": "e912dd6a670d824401e7dcd06cc5289a51dd388aa1fd61f0f34b82d240f41390",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/canadian-heritage/news/2026/12/minister-miller-announces-appointments-of-directors-to-the-office-of-the-commissioner-of-indigenous-languages.html",
+      "title": "Minister Miller announces appointments of directors to the Office of the Commissioner of Indigenous Languages",
+      "published_at": "2026-12-16T05:00:00+00:00",
+      "source_text_chars": 4022,
+      "translated_text_chars": 4022
+    },
+    "review_note": "Full official release checked. Replace only the malformed final-word ticker with one source-supported action.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "ticker_message": "Canada appoints two directors to the Office of the Commissioner of Indigenous Languages as work to revitalize Indigenous-languageS️"
+    },
+    "ticker_message": "Canada appointed two directors to the Office of the Commissioner of Indigenous Languages."
+  },
+  {
+    "id": "080096eaa311c93bb9bf",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-18T19:35:50.270041+00:00",
+    "source_url": "https://www.canada.ca/en/pacific-economic-development/news/2026/12/government-of-canada-invests-86-million-to-strengthen-british-columbias-aerospace-defence-and-critical-minerals-sectors.html",
+    "reviewed_source_sha256": "92aa8aaf08fd460b4f07c1a338f6a5e6710f87490aebf9cf8d6370aaa45970bd",
+    "source_text_sha256": "92aa8aaf08fd460b4f07c1a338f6a5e6710f87490aebf9cf8d6370aaa45970bd",
+    "source_evidence_fingerprint": "91c9bd2eb7dccc484b6ca71b955147e43956925b1ebe1ff7904b744ee6039bfe",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/pacific-economic-development/news/2026/12/government-of-canada-invests-86-million-to-strengthen-british-columbias-aerospace-defence-and-critical-minerals-sectors.html",
+      "title": "Government of Canada invests $8.6 million to strengthen British Columbia’s aerospace, defence and critical minerals sectors",
+      "published_at": "2026-12-16T05:00:00+00:00",
+      "source_text_chars": 6256,
+      "translated_text_chars": 6256
+    },
+    "review_note": "Full official release checked. Replace only the malformed final-word ticker with one source-supported action.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "ticker_message": "Canada invests $8.6 million in three Kelowna organizations, including an AI surveillance platform for defence teams and support,;for;defence;and;dual-use;supply-chain;readiness."
+    },
+    "ticker_message": "Canada awarded TerraSense $1.2 million to develop and market AI that tracks objects during surveillance missions."
+  },
+  {
+    "id": "4639fb39b42e8f4cb3ab",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-18T19:35:50.270288+00:00",
+    "source_url": "https://www.whitehouse.gov/releases/2026/12/newsoms-gutless-mercy-for-killers-scheme-rebuked-by-california-supreme-court/",
+    "reviewed_source_sha256": "efaf99a98d44370e27639eecccad4576c41ce78eb6fcc697bc67c12f87d67b9e",
+    "source_text_sha256": "efaf99a98d44370e27639eecccad4576c41ce78eb6fcc697bc67c12f87d67b9e",
+    "source_evidence_fingerprint": "944c1105b178f29ad2de8ceeb6ad577b30bca326cc1e1e09522389a2c70787b1",
+    "reviewed_identity": {
+      "url": "https://www.whitehouse.gov/releases/2026/12/newsoms-gutless-mercy-for-killers-scheme-rebuked-by-california-supreme-court/",
+      "title": "Newsom’s Gutless Mercy-for-Killers Scheme Rebuked by California Supreme Court",
+      "published_at": "2026-12-15T19:01:01+00:00",
+      "source_text_chars": 3287,
+      "translated_text_chars": 3287
+    },
+    "review_note": "Full official release checked. Replace only the malformed final-word ticker with one source-supported action.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "ticker_message": "California’s Supreme Court declined to provide votes for Newsom’s proposed commutations; the White House and victims’ advocates praised/rebuked?"
+    },
+    "ticker_message": "The White House welcomed the California Supreme Court’s refusal to back Governor Newsom’s proposed commutations."
+  },
+  {
+    "id": "c6118a2fced399a32113",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-18T19:35:50.270651+00:00",
+    "source_url": "https://www.gov.pl/web/premier/mieszkania-komunalne-trafia-do-najbardziej-potrzebujacych-a-kupujacy-nieruchomosci-zyskaja-wieksza-ochrone",
+    "reviewed_source_sha256": "f17217ae3ac85952cf1ff612815a322afb98a5df4ed24ecec6d7847fe1b4c58b",
+    "source_text_sha256": "f17217ae3ac85952cf1ff612815a322afb98a5df4ed24ecec6d7847fe1b4c58b",
+    "source_evidence_fingerprint": "4e51992c529d3c7e80dd010b1fc811e0d27273859e539f18ad4903644bdab048",
+    "reviewed_identity": {
+      "url": "https://www.gov.pl/web/premier/mieszkania-komunalne-trafia-do-najbardziej-potrzebujacych-a-kupujacy-nieruchomosci-zyskaja-wieksza-ochrone",
+      "title": "Mieszkania komunalne dla najbardziej potrzebujących oraz większa ochrona kupujących nieruchomości - kolejne decyzje rządu",
+      "published_at": "2026-12-14T23:00:00+00:00",
+      "source_text_chars": 8729,
+      "translated_text_chars": 9111
+    },
+    "review_note": "Full official release checked. Replace only the malformed final-word ticker with one source-supported action.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "ticker_message": "Poland cites defence measures, launches a government disinformation portal, tightens controls on illegal tobacco trade and adopts a10-yearhealthprogrammeincludinginfectiousdiseaseactions."
+    },
+    "ticker_message": "Poland launched StopDezinfo.pl to help people spot manipulation and check false claims."
+  },
+  {
+    "id": "f3506e8615a04232b95e",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-18T19:35:50.270996+00:00",
+    "source_url": "https://www.whitehouse.gov/releases/2026/12/president-trump-scores-major-wins-for-the-american-people-in-a-week-of-bold-action/",
+    "reviewed_source_sha256": "90fd43d59bd58ea6b2b38501e7f753249fd7bc0872cb573344138d49caf5e777",
+    "source_text_sha256": "90fd43d59bd58ea6b2b38501e7f753249fd7bc0872cb573344138d49caf5e777",
+    "source_evidence_fingerprint": "f016d8d5bb76b4b6c210ad44adca91d55612e1ffa2128cc9c2559477ab8612a9",
+    "reviewed_identity": {
+      "url": "https://www.whitehouse.gov/releases/2026/12/president-trump-scores-major-wins-for-the-american-people-in-a-week-of-bold-action/",
+      "title": "President Trump Scores Major Wins for the American People in a Week of Bold Action",
+      "published_at": "2026-12-11T19:42:26+00:00",
+      "source_text_chars": 2675,
+      "translated_text_chars": 2675
+    },
+    "review_note": "Full official release checked. Replace only the malformed final-word ticker with one source-supported action.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "ticker_message": "The administration established an interstate compact to combat violent crime, ended chain-migration loopholes, and opened a probe intomeatpacking-companycartelpractices."
+    },
+    "ticker_message": "The White House announced a federal investigation into two meatpacking companies."
+  },
+  {
+    "id": "56153d2be08d2897ec41",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-18T19:35:50.271307+00:00",
+    "source_url": "https://www.primeminister.am/en/press-release/item/2026/12/10/Nikol-Pashinyan-has-arrived-in-the-Russian-Federation/",
+    "reviewed_source_sha256": "1730cd83b1f1452377a27a24f6c77490da1fcc45d7b7e47fcbc9c14f6cbb72b0",
+    "source_text_sha256": "1730cd83b1f1452377a27a24f6c77490da1fcc45d7b7e47fcbc9c14f6cbb72b0",
+    "source_evidence_fingerprint": "824671795037fc04ec8d353015495aa4b8b8977afec572abe3953443a9e0ce20",
+    "reviewed_identity": {
+      "url": "https://www.primeminister.am/en/press-release/item/2026/12/10/Nikol-Pashinyan-has-arrived-in-the-Russian-Federation/",
+      "title": "The Prime Minister arrives in the Russian Federation",
+      "published_at": "2026-12-09T20:00:00+00:00",
+      "source_text_chars": 362,
+      "translated_text_chars": 362
+    },
+    "review_note": "Full official release checked. Replace only the malformed final-word ticker with one source-supported action.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "ticker_message": "Armenian Prime Minister Nikol Pashinyan arrived in Russia for a two-day visit and is due to attend aurasianEurasianIntergovernmentalCouncil"
+    },
+    "ticker_message": "Armenian Prime Minister Nikol Pashinyan arrived in Russia for a Eurasian Intergovernmental Council meeting."
+  },
+  {
+    "id": "79498207da0a2e310ac6",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-18T19:35:50.271699+00:00",
+    "source_url": "https://www.canada.ca/en/border-services-agency/news/2026/12/cbsa-in-ontario-delivering-results-for-canadas-border-plan-in-2026.html",
+    "reviewed_source_sha256": "789bc5c1469f8306120ca5bd1e342ad01ed679382e18643ab0b936a71f7cd82a",
+    "source_text_sha256": "789bc5c1469f8306120ca5bd1e342ad01ed679382e18643ab0b936a71f7cd82a",
+    "source_evidence_fingerprint": "67143498b4867de2f819a65d5aa810372375b6cb8a351549403210db93826a20",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/border-services-agency/news/2026/12/cbsa-in-ontario-delivering-results-for-canadas-border-plan-in-2026.html",
+      "title": "CBSA in Ontario: Delivering more results for Canada’s Border Plan in 2026",
+      "published_at": "2026-12-07T05:00:00+00:00",
+      "source_text_chars": 21809,
+      "translated_text_chars": 21809
+    },
+    "review_note": "Full official release checked. Replace only the malformed final-word ticker with one source-supported action.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "ticker_message": "CBSA reports Ontario seizures and enforcement against organized crime, human smuggling, money laundering and terrorist financing, and border-securityY."
+    },
+    "ticker_message": "Canadian border officers seized 431 firearms in Ontario from January through October 2026."
+  }
+]
