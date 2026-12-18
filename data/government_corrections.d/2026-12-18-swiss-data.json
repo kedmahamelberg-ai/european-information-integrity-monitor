@@ -1,0 +1,25 @@
+[
+  {
+    "id": "bfd622b0bb55260f5fbe",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-18T15:37:41.455077+00:00",
+    "source_url": "https://www.admin.ch/de/newnsb/3OvmZI0ptnz9",
+    "reviewed_source_sha256": "01fb21c049a812944983f7ad69dac24125fe87283f81d59cb7d2fb9066b18305",
+    "reviewed_source_text": "An seiner Sitzung vom 18. Dezember 2026 wurde der Bundesrat über die Strategie Daten der Bundesverwaltung informiert. Sie definiert den Rahmen für eine effiziente, sichere und gemeinwohlorientierte Nutzung der Daten in der Verantwortung der Bundesverwaltung. Daten sind gemäss dem «Once-Only»-Prinzip mehrfach nutzbar und werden nach gemeinsamen Regeln sowie einheitlichen Qualitätsstandards bewirtschaftet. Datenschutz und Informationssicherheit haben hohe Priorität. Ziel der Strategie Daten der Bundesverwaltung ist es unter anderem, gemeinsame Regeln und Standards für den Umgang mit Daten in der Bundesverwaltung einzuführen. Daten sollen damit bundesintern einfacher auffindbar sein und dank einheitlichen Datenformaten und Schnittstellen über verschiedene IT-Systeme hinweg mit anderen Behörden geteilt werden können, sofern dies rechtlich vorgesehen ist. Beispiel Landwirtschaftsdaten: einmal erfasst und mehrfach geteilt Wie das konkret abläuft, kann anhand des Landwirtschaftssektors aufgezeigt werden. Bäuerinnen und Bauern erfassen jährlich Daten zu ihren Betrieben, namentlich für die Berechnung der Direktzahlungen. Diese Daten werden von Bund und Kantonen genutzt. Durch die in schrittweisem Aufbau befindliche Datenaustauschplattform agridata.ch können die Daten nun, unter Einhaltung der Datenschutzbestimmungen und mit Zustimmung durch die Landwirte, etwa für die Zertifizierung als Bio-Suisse-Betrieb erneut genutzt werden. So wird die wiederholte Eingabe identischer Angaben vermieden, der administrative Aufwand für die Landwirte reduziert und dem «Once Only»-Prinzip Rechnung getragen, gemäss dem Daten nur einmal erhoben und anschliessend für mehrere zulässige Zwecke weiterverwendet werden sollen. Wichtig ist dabei zu betonen: Die Bearbeitung und der Austausch der Daten erfolgen geschützt und im Einklang mit geltendem Recht. Die Bundesverwaltung schützt die Daten zudem vor unbefugter Kenntnisnahme, Manipulation und Verlust. Die Bäuerinnen und Bauern haben die volle digitale Selbstbestimmung und können ihre Zustimmung zur Datenteilung jederzeit zurückziehen. Weitere ähnliche Anwendungen sind beispielsweise vorgesehen im Bereich Gesundheitswesen mit dem Gesundheitsdatenraum oder im Bereich Verkehr und Transport über die Mobilitätsdateninfrastruktur . Zusammenspiel mit anderen Bundesstrategien Die Strategie Daten der Bundesverwaltung ergänzt die bestehenden Strategien des Bundes, beispielsweise die Strategie zum Einsatz von KI-Systemen in der Bundesverwaltung, die eine kompetente, vertrauenswürdige und effiziente Verwendung von künstlicher Intelligenz (KI) in der Bundesverwaltung fördert. Als nächsten Schritt erarbeitet die Bundeskanzlei nun einen Umsetzungsplan. In Zusammenarbeit mit den Departementen werden über mehrere Handlungsfelder hinweg die Massnahmen abgestimmt und priorisiert. Weiterführende Informationen: Strategie Daten der Bundesverwaltung agridata.ch – der Datenraum für den Schweizer Agrar- und Ernährungssektor",
+    "source_evidence_fingerprint": "3d032310ad6e86811f4d12b9ed2aa98d5ac0a5f0d273a88d36f9f54b7ab7bcb9",
+    "source_identity_fingerprint": "2314fc5d5c0401895c70f4c42b3041d1d714682a2d03602b0432f5a0fe915a84",
+    "review_note": "The Swiss data strategy covers data reuse and secure sharing. Its only AI reference describes an existing complementary strategy. The implementation plan concerns data management. No AI measure is announced.",
+    "ai_context_exclusion": true,
+    "reviewed_classification_status": "needs_review",
+    "ai_announcement_before": {
+      "status": "included",
+      "evidence_quote": "Zusammenspiel mit anderen Bundesstrategien Die Strategie Daten der Bundesverwaltung ergänzt die bestehenden Strategien des Bundes, beispielsweise die Strategie zum Einsatz von KI-Systemen in der Bundesverwaltung, die eine kompetente, vertrauenswürdige und effiziente Verwendung von künstlicher Intelligenz (KI) in der Bundesverwaltung fördert.",
+      "headline": "Swiss federal strategy promotes competent, trustworthy and efficient use of AI",
+      "summary": "Switzerland’s Federal Council was briefed on the federal data strategy, which complements the existing strategy promoting competent, trustworthy and efficient use of AI systems in the federal administration."
+    },
+    "ai_announcement_after": {
+      "status": "excluded",
+      "reason": "incidental_ai_reference"
+    }
+  }
+]

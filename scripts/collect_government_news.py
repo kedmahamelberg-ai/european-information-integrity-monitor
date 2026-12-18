@@ -3798,7 +3798,11 @@ def validate_ai_announcement_output(source, result):
     if ai_quote_only_middle_of_list(quote) and not ai_quote_names_funded_project(quote):
         raise ModelOutputError('ai_announcement_evidence_only_broad_list')
     from government_copy_contract import ai_context_only
-    if ai_context_only(quote):
+    # A shorter extract can omit the phrase establishing that the quoted
+    # strategy is only background. Check its complete sentence as well.
+    if ai_context_only(quote) or any(
+            quote in sentence and ai_context_only(sentence)
+            for sentence in re.split(r"(?<=[.!?])\s+", source)):
         raise ModelOutputError("ai_announcement_only_context")
     if ai_quote_only_discussion(quote):
         raise ModelOutputError('ai_announcement_evidence_only_discussion')
@@ -4240,6 +4244,10 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
             "A concrete government AI action or position qualifies even without a security claim. "
             "A generic call to grasp technological advances such as AI plus a list of growth "
             "industries is insufficient without an AI-specific action or position. "
+            "An existing AI strategy cited only as background or as complementary to a "
+            "different policy does not qualify. Check the surrounding section even if the quote "
+            "describes the older strategy in detail. An actual AI policy change, implementation "
+            "step, funding decision or ongoing AI cooperation described here can qualify. "
             "A meeting recap that only says AI developments were discussed is incidental. "
             "An AI ministry assigned a digital project does not establish AI use. A rhetorical "
             "comparison with human intelligence or background claim that AI changes learning "

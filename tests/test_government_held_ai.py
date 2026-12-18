@@ -51,6 +51,20 @@ class HeldAI(unittest.TestCase):
             self.assertEqual(i['ai_announcement']['status'],'included')
             self.assertEqual('classification_diagnostics' in i,not public)
 
+    def test_complementary_strategy_is_background_even_when_quote_is_cropped(self):
+        from government_copy_contract import ai_context_only
+        fix = json.loads((ROOT/'data/government_corrections.d/2026-12-18-swiss-data.json').read_text())[0]
+        before = fix['ai_announcement_before']
+        quote = before['evidence_quote']
+        for fragment in (quote, quote[quote.index("Strategie zum Einsatz"):]):
+            with self.assertRaisesRegex(gov.ModelOutputError, "only_context"):
+                gov.validate_ai_announcement_output(fix['reviewed_source_text'],
+                    dict(before, substantive=True, evidence_quote=fragment))
+        for action in (quote + " Der Bund finanziert jetzt ein KI-Projekt.",
+                       "Das EDA setzt die Zusammenarbeit für den KI-Gipfel fort.",
+                       "Her doctoral research focuses on digital platforms incorporating artificial intelligence tools."):
+            self.assertFalse(ai_context_only(action))
+
     def test_action_must_be_about_ai(self):
         from government_copy_contract import ai_context_only
         rows=json.loads((ROOT/'data/government_corrections.d/2026-12-15-ai-context.json').read_text())

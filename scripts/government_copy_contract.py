@@ -175,6 +175,15 @@ def ai_quote_names_funded_project(quote):
 def ai_context_only(quote):
     """Reject evidence that only names an institution, analogy or background trend."""
     q = " ".join(quote.casefold().split())
+    # A cross-reference to an existing strategy only describes its purpose.
+    # Require the entire quote to match so additional measures remain eligible.
+    if re.fullmatch(
+            r"(?:zusammenspiel mit anderen bundesstrategien )?"
+            r"(?:die strategie daten der bundesverwaltung |sie )?ergänzt die bestehenden strategien "
+            r"des bundes, beispielsweise die strategie zum einsatz von ki-systemen in der "
+            r"bundesverwaltung, die eine kompetente, vertrauenswürdige und effiziente verwendung "
+            r"von künstlicher intelligenz \(ki\) in der bundesverwaltung fördert[.]?", q):
+        return True
     stripped = re.sub(r"жасанды интеллект(?: және цифрлық даму)? министрлі\w*|"
                       r"ministry of artificial intelligence|\bai ministry\b", "", q)
     if stripped != q and not re.search(
