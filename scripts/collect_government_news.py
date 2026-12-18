@@ -41,7 +41,7 @@ from government_topic_contract import (AI_TERMS, AI_COPY_GUIDANCE, TOPIC_CONTRAC
 from government_coverage import (POLICY as COVERAGE_POLICY, discovery_window,
     index_records, match_record, register_aliases, coverage_row, reconcile_coverage_ids, validate_archive_window,
     publisher_identity)
-from government_source_identities import resolved_source_url, STABLE_IDS
+from government_source_identities import resolved_source_url, STABLE_IDS, ES_OBSERVER_CURRENT
 SOURCES = json.loads((ROOT / "config/government_sources.json").read_text())["sources"]
 HYBRID = json.loads((ROOT / "config/hybrid.json").read_text())
 TOPICS = HYBRID["topics"]
@@ -241,6 +241,8 @@ def canonical_government_items(items):
         # merge, independent of checkpoint order. Reviewed decisions still win.
         is_current_revision = (resolved_source_url(item.get('url', '')) == CANADA_CURRENT_ADVISORY_URL
                                and item.get('country_code') == 'CA')
+        if item.get('country_code') == 'ES' and item.get('url') == ES_OBSERVER_CURRENT:
+            is_current_revision = True
         if (not item.get("classification_status") and not item.get("human_reviewed")
                 and not any(key in item for key in ("relevance", "topics", "roles", "viewpoints"))):
             item["classification_status"] = "pending_classification"

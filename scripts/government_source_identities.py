@@ -38,3 +38,14 @@ def resolved_source_url(url):
     if url.startswith('https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/'):
         url = url.rstrip('/')
     return URL_ALIASES.get(url, url)
+
+# La Moncloa moved this 4 November release under its year directory.
+# The old route now serves PageNotFoundError with HTTP 200. Both saved
+# releases match on title, timestamp and the 3,699-character article length.
+ES_OBSERVER_LEGACY = (
+    "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/exteriores/"
+    "Paginas/041126-bienvenida-observadores-conferencia-iberoam.aspx"
+)
+ES_OBSERVER_CURRENT = ES_OBSERVER_LEGACY.replace("/Paginas/", "/Paginas/2026/")
+URL_ALIASES[ES_OBSERVER_LEGACY] = ES_OBSERVER_CURRENT
+STABLE_IDS[ES_OBSERVER_CURRENT] = "e37c07a9bff67dedf3fe"
