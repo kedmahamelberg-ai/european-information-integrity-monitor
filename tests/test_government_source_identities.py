@@ -65,6 +65,26 @@ class PublisherIdentityTests(unittest.TestCase):
             self.assertEqual(row['id'],reviewed['id'])
             self.assertEqual(row['english_summary'],reviewed['english_summary'])
 
+    def test_spanish_observer_release_moves_into_year_directory(self):
+        from government_source_identities import ES_OBSERVER_LEGACY as old, ES_OBSERVER_CURRENT as new
+        first = dict(country_code="ES", url=old, id="e37c07a9bff67dedf3fe",
+                     classification_status="provisional", english_summary="Old")
+        moved = dict(first, url=new, id="259a108309b7d1a099f0", english_summary="Current")
+        self.assertEqual(publisher_identity("ES", old), publisher_identity("ES", new))
+        for url in (old, new):
+            self.assertEqual(collector.source_record_id(url), first["id"])
+        for rows in ([first, moved], [moved, first]):
+            merged = collector.canonical_government_items(rows)
+            self.assertEqual(list(merged), [first["id"]])
+            row = merged[first["id"]]
+            self.assertEqual((row["url"], row["source_aliases"]), (new, [old]))
+            self.assertEqual(row["english_summary"], "Current")
+            self.assertEqual(collector.canonical_government_items([row]), merged)
+            reviewed = [dict(r, human_reviewed=True) if r is first else r for r in rows]
+            self.assertEqual(collector.canonical_government_items(reviewed)[first["id"]]["english_summary"], "Old")
+        other = old.replace("041126-", "051126-")
+        self.assertEqual(collector.canonical_source_url(other), other)
+
     def test_every_verified_rename_keeps_the_original_record_id(self):
         for row in self.rows:
             with self.subTest(id=row['id']):
