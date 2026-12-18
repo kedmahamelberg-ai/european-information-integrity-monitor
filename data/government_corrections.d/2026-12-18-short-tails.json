@@ -1,0 +1,287 @@
+[
+  {
+    "id": "ec9248600f0a1405662b",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-18T21:36:31.586469+00:00",
+    "source_url": "https://www.admin.ch/de/newnsb/znmqFQWYkPht",
+    "reviewed_source_sha256": "504abe6a1ded3d50a2c06ca3a051c7a429ac507365dffe6c6d69c230e0a9c028",
+    "source_text_sha256": "504abe6a1ded3d50a2c06ca3a051c7a429ac507365dffe6c6d69c230e0a9c028",
+    "source_evidence_fingerprint": "f4d5013249659bacbf7e810626e89aaedae6574bacf4e54b7ffce253ccf84435",
+    "reviewed_identity": {
+      "url": "https://www.admin.ch/de/newnsb/znmqFQWYkPht",
+      "title": "Publikationshinweis: «Auslandkompensation. Integrität sicherstellen und Empfehlungen für den CO2-Markt formulieren – Bericht in Erfüllung des Postulates 24.3074 Girod»",
+      "published_at": "2026-12-18T09:37:17.057000+00:00",
+      "source_text_chars": 479,
+      "translated_text_chars": 506
+    },
+    "review_note": "Full official release checked. Replace the broken 18-word ticker with one complete fact.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "ticker_message": "Swiss Federal Council approves a report finding international compensation projects effective and says it will continue monitoring theireffects."
+    },
+    "ticker_message": "An evaluation for Switzerland’s Federal Council found two overseas carbon offset projects effective."
+  },
+  {
+    "id": "87054d1770ff108aada3",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-18T21:36:31.586821+00:00",
+    "source_url": "https://www.govern.ad/ca/w/andorra-reforca-el-seu-compromis-amb-la-transparencia-financera-i-la-lluita-contra-el-blanqueig-de-capitals-amb-el-conveni-de-varsovia",
+    "reviewed_source_sha256": "0b2fecc8712065c8b1ca51d38d4309ee8bc60b7ba6191d23549b1f7ed6e2765b",
+    "source_text_sha256": "0b2fecc8712065c8b1ca51d38d4309ee8bc60b7ba6191d23549b1f7ed6e2765b",
+    "source_evidence_fingerprint": "10f74cafee06ba65bceafc70ab1efde5cf037acef0be721ba76ed11bd436f50c",
+    "reviewed_identity": {
+      "url": "https://www.govern.ad/ca/w/andorra-reforca-el-seu-compromis-amb-la-transparencia-financera-i-la-lluita-contra-el-blanqueig-de-capitals-amb-el-conveni-de-varsovia",
+      "title": "Andorra reforça el seu compromís amb la transparència financera i la lluita contra el blanqueig de capitals amb el Conveni de Varsòvia",
+      "published_at": "2026-12-17T23:00:00+00:00",
+      "source_text_chars": 2527,
+      "translated_text_chars": 2488
+    },
+    "review_note": "Full official release checked. Replace the broken 18-word ticker with one complete fact.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "ticker_message": "Andorra deposited its ratification of the Warsaw Convention, strengthening cooperation against financial crime and terrorism financing; it isdue."
+    },
+    "ticker_message": "Andorra ratified the Warsaw Convention on criminal proceeds and terrorist financing."
+  },
+  {
+    "id": "05cc8c30f18f603d292a",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-18T21:36:31.587819+00:00",
+    "source_url": "https://www.gov.uk/government/news/minister-for-the-office-for-the-prime-minister-and-cabinet",
+    "reviewed_source_sha256": "e489cd880e0ad18f44f5cce7e5bab607f186f4e5f863803b0b52affaf75baaf2",
+    "source_text_sha256": "e489cd880e0ad18f44f5cce7e5bab607f186f4e5f863803b0b52affaf75baaf2",
+    "source_evidence_fingerprint": "3e089c9222150d66329b400c9ba92e2f83b761ee630ed10fb144830114a36303",
+    "reviewed_identity": {
+      "url": "https://www.gov.uk/government/news/minister-for-the-office-for-the-prime-minister-and-cabinet",
+      "title": "Minister for the Office for the Prime Minister and Cabinet",
+      "published_at": "2026-12-17T10:26:49+00:00",
+      "source_text_chars": 373,
+      "translated_text_chars": 373
+    },
+    "review_note": "Full official release checked. Replace the broken 18-word ticker with one complete fact.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "ticker_message": "Hamish Falconer receives a new ministerial title and responsibility for Cabinet Office functions; the title change awaits a—"
+    },
+    "ticker_message": "Hamish Falconer will take over the Cabinet Office minister’s daily responsibilities."
+  },
+  {
+    "id": "f77e6ef0380d7811eead",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-18T21:36:31.588010+00:00",
+    "source_url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/12/the-federal-government-is-investing-in-the-redevelopment-of-chic-resto-pop-in-montreal.html",
+    "reviewed_source_sha256": "a5e21c40c8366e9b56f6d1e3dea51c3c79420acff13f0d4ada001d8651e73f4b",
+    "source_text_sha256": "a5e21c40c8366e9b56f6d1e3dea51c3c79420acff13f0d4ada001d8651e73f4b",
+    "source_evidence_fingerprint": "e623dc519c1467b2ecaae259b93f72dc7bf0a8107b1e455451102cc5f3af488f",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/12/the-federal-government-is-investing-in-the-redevelopment-of-chic-resto-pop-in-montreal.html",
+      "title": "The federal government is investing in the redevelopment of Chic Resto Pop in Montreal",
+      "published_at": "2026-12-17T05:00:00+00:00",
+      "source_text_chars": 3436,
+      "translated_text_chars": 3436
+    },
+    "review_note": "Full official release checked. Replace the broken 18-word ticker with one complete fact.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "ticker_message": "Canada is investing $2.385 million to renovate Chic Resto Pop, including a hall intended to serve as a."
+    },
+    "ticker_message": "Canada will invest over $2.3 million to renovate Montreal’s Chic Resto Pop community building."
+  },
+  {
+    "id": "b408bff71f8c441c0f20",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-18T21:36:31.588090+00:00",
+    "source_url": "https://www.canada.ca/en/administrative-tribunals-support-service/news/2026/12/commissioner-of-competition-files-application-regarding-proposed-acquisition-of-unifirst-corporation-by-cintas-corporation.html",
+    "reviewed_source_sha256": "2980e0da3eed2d83f0acbfca8c4c703fffd23798a137126f0e4687e5aed11f09",
+    "source_text_sha256": "2980e0da3eed2d83f0acbfca8c4c703fffd23798a137126f0e4687e5aed11f09",
+    "source_evidence_fingerprint": "9e67a31309a2332483b340318941ec2c05f5769b35e630f314c475003644322d",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/administrative-tribunals-support-service/news/2026/12/commissioner-of-competition-files-application-regarding-proposed-acquisition-of-unifirst-corporation-by-cintas-corporation.html",
+      "title": "Commissioner of Competition files application regarding proposed acquisition of UniFirst Corporation by Cintas Corporation",
+      "published_at": "2026-12-16T05:00:00+00:00",
+      "source_text_chars": 1558,
+      "translated_text_chars": 1558
+    },
+    "review_note": "Full official release checked. Replace the broken 18-word ticker with one complete fact.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "ticker_message": "Canada’s Competition Commissioner seeks an order to block or limit Cintas’s proposed acquisition of UniFirst, citing the needto"
+    },
+    "ticker_message": "Canada’s competition commissioner asked the tribunal to block Cintas’s proposed takeover of UniFirst."
+  },
+  {
+    "id": "100e634cf4f03977242b",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-18T21:36:31.588251+00:00",
+    "source_url": "https://www.canada.ca/en/department-finance/news/2026/12/canadas-trade-remedy-system.html",
+    "reviewed_source_sha256": "8446a492aeedea2038719654f14426130e7ecd0f76ab00dee5c10ff9ff012281",
+    "source_text_sha256": "8446a492aeedea2038719654f14426130e7ecd0f76ab00dee5c10ff9ff012281",
+    "source_evidence_fingerprint": "a912337478e856a0fa86a469965b79a3223201ac02404002e60e275b8cabc3e8",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/department-finance/news/2026/12/canadas-trade-remedy-system.html",
+      "title": "Canada’s Trade Remedy System",
+      "published_at": "2026-12-16T05:00:00+00:00",
+      "source_text_chars": 3495,
+      "translated_text_chars": 3495
+    },
+    "review_note": "Full official release checked. Replace the broken 18-word ticker with one complete fact.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "ticker_message": "Canada is consulting on changes to strengthen its trade remedy system against unfairly traded imports. Think of anything:"
+    },
+    "ticker_message": "Canada seeks feedback on how it calculates dumping margins and investigates attempts to evade duties."
+  },
+  {
+    "id": "ca7c6ed6d7d27cd34653",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-18T21:36:31.588398+00:00",
+    "source_url": "https://www.canada.ca/en/department-finance/news/2026/12/canada-launches-consultation-to-strengthen-canadas-trade-remedy-system.html",
+    "reviewed_source_sha256": "46d86aaa68528c67f8f9b16f1916ece14b810fff949fc8d71e1eae5712fcfdce",
+    "source_text_sha256": "46d86aaa68528c67f8f9b16f1916ece14b810fff949fc8d71e1eae5712fcfdce",
+    "source_evidence_fingerprint": "8a0e43457fdae50f71419531409106efbe6f127bf336b928695c3e9e285aa02a",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/department-finance/news/2026/12/canada-launches-consultation-to-strengthen-canadas-trade-remedy-system.html",
+      "title": "Canada launches consultation to strengthen Canada's trade remedy system",
+      "published_at": "2026-12-16T05:00:00+00:00",
+      "source_text_chars": 3200,
+      "translated_text_chars": 3200
+    },
+    "review_note": "Full official release checked. Replace the broken 18-word ticker with one complete fact.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "ticker_message": "Canada has opened a 60-day consultation on potential changes to its trade remedy system to protect producers from—noture?"
+    },
+    "ticker_message": "Canada invites comments on proposed trade remedy changes by 13 February 2027."
+  },
+  {
+    "id": "07c560aee21ff94b2fbf",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-18T21:36:31.588466+00:00",
+    "source_url": "https://www.gov.uk/government/news/pm-meeting-with-president-xi-of-china-14-dec-2026",
+    "reviewed_source_sha256": "b98a085bca74a7d26ff48d6d54d7902d85f3f53a0be93c1e6090f29db9a1ffb4",
+    "source_text_sha256": "b98a085bca74a7d26ff48d6d54d7902d85f3f53a0be93c1e6090f29db9a1ffb4",
+    "source_evidence_fingerprint": "1fc8c793f7f3c8c08e22d825b6d68533685930c1fb933a2c809c9af7c8f3f24c",
+    "reviewed_identity": {
+      "url": "https://www.gov.uk/government/news/pm-meeting-with-president-xi-of-china-14-dec-2026",
+      "title": "PM meeting with President Xi of China: 14 Dec 2026",
+      "published_at": "2026-12-15T01:01:04+00:00",
+      "source_text_chars": 1057,
+      "translated_text_chars": 1057
+    },
+    "review_note": "Full official release checked. Replace the broken 18-word ticker with one complete fact.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "ticker_message": "UK and China discussed de-escalation in Ukraine; the Prime Minister said AI would be central to the UK’s,2027"
+    },
+    "ticker_message": "The UK prime minister told President Xi that AI will be central to Britain’s 2027 G20 presidency."
+  },
+  {
+    "id": "cc65adc20678e7b60a9e",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-18T21:36:31.588535+00:00",
+    "source_url": "https://www.gouv.mc/actualites/l-imsee-presente-sa-premiere-etude-sur-les-metiers-dans-le-secteur-prive-a-monaco",
+    "reviewed_source_sha256": "da4ecb3161252311408372f5bb0b798b964107d76912d6bf4d3510d945faf669",
+    "source_text_sha256": "da4ecb3161252311408372f5bb0b798b964107d76912d6bf4d3510d945faf669",
+    "source_evidence_fingerprint": "e6fd889c4bacb76e3ef1154b96c2cd18db362060f3133e3320b7529b35e92374",
+    "reviewed_identity": {
+      "url": "https://www.gouv.mc/actualites/l-imsee-presente-sa-premiere-etude-sur-les-metiers-dans-le-secteur-prive-a-monaco",
+      "title": "L’IMSEE présente sa première étude sur les métiers dans le secteur privé à Monaco",
+      "published_at": "2026-12-14T23:00:00+00:00",
+      "source_text_chars": 2407,
+      "translated_text_chars": 2109
+    },
+    "review_note": "Full IMSEE release reviewed. Division Data / IA is a collaborator name only. The study describes occupations and salaries without attributing any AI use. Correct ticker and remove AI eligibility only.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "ticker_message": "Monaco’s IMSEE published a study of private-sector occupations and earnings, which officials say can inform labour-market analysis andtraining."
+    },
+    "ticker_message": "Monaco’s first study of private-sector occupations found nearly 3,000 people working in restaurants.",
+    "division_only": {
+      "before": {
+        "status": "included",
+        "evidence_quote": "The study is the result of collaboration between IMSEE and the Data/AI Division of the Directorate for the Development of Digital Services.",
+        "headline": "IMSEE Study on Monaco Employment Collaborated with the Directorate’s Data/AI Division",
+        "summary": "IMSEE published a study of private-sector occupations, developed in collaboration with the Data/AI Division of the Directorate for the Development of Digital Services."
+      },
+      "attempt_sha256": "3e1205167b02a806fd111b341cae65ff81a56d36a399ced4596a9d44b655acce",
+      "native_phrase": "collaboration entre l’IMSEE et la Division Data / IA"
+    }
+  },
+  {
+    "id": "3903d723f6accf0d7cd5",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-18T21:36:31.588684+00:00",
+    "source_url": "https://kryeministri.rks-gov.net/news/kryeministri-kurti-priti-ne-takim-zevendesndihmessekretarin-amerikan-te-shtetit-daniel-j-lawton/",
+    "reviewed_source_sha256": "10caaee6ec45a495873d92e8a522dc4f2d9fda6035935b8a1af0bccfeeb2c599",
+    "source_text_sha256": "10caaee6ec45a495873d92e8a522dc4f2d9fda6035935b8a1af0bccfeeb2c599",
+    "source_evidence_fingerprint": "83654ea917bd0988491f092586a31b9f762c8b33efd039562667b4523eee6f8d",
+    "reviewed_identity": {
+      "url": "https://kryeministri.rks-gov.net/news/kryeministri-kurti-priti-ne-takim-zevendesndihmessekretarin-amerikan-te-shtetit-daniel-j-lawton/",
+      "title": "Kryeministri Kurti priti në takim Zëvendësndihmëssekretarin amerikan të Shtetit, Daniel J. Lawton",
+      "published_at": "2026-12-14T23:00:00+00:00",
+      "source_text_chars": 2207,
+      "translated_text_chars": 2215
+    },
+    "review_note": "Full official release checked. Replace the broken 18-word ticker with one complete fact.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "ticker_message": "Kosovo’s prime minister reiterates the country’s NATO aspiration and highlights measures supporting minority rights and the rule of"
+    },
+    "ticker_message": "Kosovo’s Prime Minister Kurti reaffirmed his country’s NATO ambitions in talks with US diplomat Daniel Lawton."
+  },
+  {
+    "id": "970b94c5fd8d0ac3478e",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-18T21:36:31.588827+00:00",
+    "source_url": "https://vlada.gov.hr/david-vlajcic-razrijesen-duznosti-ministra/47762",
+    "reviewed_source_sha256": "a6aa11107481a1b136162287ca13bf2dc2898fa05a548ef2b12372f0a0b30319",
+    "source_text_sha256": "a6aa11107481a1b136162287ca13bf2dc2898fa05a548ef2b12372f0a0b30319",
+    "source_evidence_fingerprint": "9e0561a3fcb96dbc828ed41346cddfe626ee8199c447f191a9e1d4a3e5a1ed37",
+    "reviewed_identity": {
+      "url": "https://vlada.gov.hr/david-vlajcic-razrijesen-duznosti-ministra/47762",
+      "title": "David Vlajčić razriješen dužnosti ministra",
+      "published_at": "2026-12-14T23:00:00+00:00",
+      "source_text_chars": 3461,
+      "translated_text_chars": 3738
+    },
+    "review_note": "Full official release checked. Replace the broken 18-word ticker with one complete fact.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "ticker_message": "Croatia’s prime minister dismissed Agriculture Minister David Vlajčić and appointed a state secretary to manage the ministry until۔"
+    },
+    "ticker_message": "Ivan Matijević will lead Croatia’s agriculture ministry until a new minister takes office."
+  }
+]

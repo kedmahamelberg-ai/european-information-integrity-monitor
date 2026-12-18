@@ -177,9 +177,22 @@ def ai_quote_names_funded_project(quote):
         and re.search(r'\b(?:artificial intelligence|AI)\b', value, re.I))
 
 
+def division_name_only(quote):
+    """Distinguish credit to a named collaborator from an actual AI measure."""
+    q = ' '.join(quote.casefold().split())
+    if not re.search(r'\b(?:collaboration|collaborated|worked|partnership|coopération)\b', q):
+        return False
+    stripped = re.sub(r'\b(?:data\s*/\s*ai division|division data\s*/\s*ia)\b', '', q)
+    return stripped != q and not re.search(
+        r'\b(?:ai|ia|agi|genai|asi|llms?|models?|algorithms?|algorithmes?|modèles?)\b|'
+        r'artificial intelligence|intelligence artificielle|machine learning|deep learning', stripped)
+
+
 def ai_context_only(quote):
     """Reject evidence that only names an institution, analogy or background trend."""
     q = " ".join(quote.casefold().split())
+    if division_name_only(q):
+        return True
     # A cross-reference to an existing strategy only describes its purpose.
     # Require the entire quote to match so additional measures remain eligible.
     if re.fullmatch(
@@ -238,13 +251,21 @@ _TICKER_TAIL = re.compile(
     r'(?:;[a-z-]+){3,}|praised/rebuked\?|border-securityY')
 
 
+_INCOMPLETE_TICKER = re.compile(
+    r'(?:a|an|and|or|the|of|until|towards|with|for|to|from|by|in|on)[.!…۔—#;,]*|'
+    r'.+[,;:]|.+,,;|.+’s|theireffects\.?|areunderway\.?|andtraining\.?|'
+    r'ofblocked|onClimate|isdue\.?|needto|toUse\.?|protect\.cod\.|UK’s,2027|'
+    r'from—noture\?|water-rail\?')
+
+
 def ticker_tail_issues(source, fields):
     """Hold suspect compression at the ticker limit without guessing a repair."""
     value = fields.get('ticker_message')
     words = value.split() if isinstance(value, str) else []
     if len(words) >= 18:
         tail = words[-1].rstrip('.,!')
-        if _TICKER_TAIL.search(tail) and tail.casefold() not in (source or '').casefold():
+        if (_INCOMPLETE_TICKER.fullmatch(words[-1]) or
+                (_TICKER_TAIL.search(tail) and tail.casefold() not in (source or '').casefold())):
             yield {'field': 'ticker_message', 'artifact': tail}
 
 

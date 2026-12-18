@@ -1063,6 +1063,34 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             item.update({field: correction[field] for field in fields})
             applied.append(item['id'])
             continue
+        if "division_only" in correction:
+            # Pin the translated model input independently from the native release.
+            from government_copy_contract import division_name_only
+            proof = correction["division_only"]
+            before = proof["before"]
+            after = {"status": "excluded", "reason": "incidental_ai_reference"}
+            if (not correction.get("copy_only") or not evidence_fingerprint
+                    or correction.get("source_url") != item.get("url")
+                    or item.get("source_reviewed") or item.get("source_revision_pending")
+                    or item.get("model_evaluation_hold") or item.get("withhold_reason")
+                    or diagnostics_before_projection.get("policy_denial") or item.get("topics") != []
+                    or before.get("status") != "included" or item.get("ai_announcement") not in (before, after)
+                    or not division_name_only(before["evidence_quote"])
+                    or not division_name_only(proof["native_phrase"])
+                    or not ((public and not retained_ai_attempt) or (
+                        retained_ai_attempt.get("status") == "completed"
+                        and retained_ai_attempt.get("source_sha256") == proof["attempt_sha256"]))):
+                stale.append(item["id"])
+                continue
+            staged = dict(item)
+            change = {k: v for k, v in correction.items() if k != "division_only"}
+            accepted, held = apply_confirmed_corrections([staged], [change], public=public)
+            if held or accepted != [item["id"]]:
+                stale.append(item["id"])
+                continue
+            item.update(staged, ai_announcement=after)
+            applied.append(item["id"])
+            continue
         if "copy_only" in correction:
             # A bounded wording repair must not certify or change the remaining
             # classification, AI decision, signed history or private request pins.
