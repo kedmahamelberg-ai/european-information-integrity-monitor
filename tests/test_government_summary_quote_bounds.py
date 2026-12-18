@@ -98,6 +98,11 @@ class GovernmentSummaryQuoteBounds(unittest.TestCase):
         self.assertNotIn('enum', payload['text']['format']['schema']['properties']['evidence_quote'])
         self.assertTrue(c.unsupported_copy_artifacts('Rescue', {'ticker_message': 'Search andassist'}))
 
+    def test_croatian_sector_praise_does_not_establish_ai_action(self):
+        from government_copy_contract import ai_quote_only_middle_of_list
+        self.assertTrue(ai_quote_only_middle_of_list('Pohvalio je suradnju na području gospodarstva, energetike, ulaganja, umjetne inteligencije i razvoja hrvatske industrije.'))
+        self.assertFalse(ai_quote_only_middle_of_list('Vlada je donijela Nacionalni plan razvoja umjetne inteligencije.'))
+
     def test_long_ai_sources_keep_all_text_and_existing_literal_validation(self):
         source = ' '.join(f'Artificial intelligence is discussed in section {i}.' for i in range(250))
         payload = self.request_schema(source, ai_announcement=True)
