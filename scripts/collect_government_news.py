@@ -3715,6 +3715,7 @@ def source_contains_quotes(source, labels):
 
 
 AI_ANNOUNCEMENT_TERMS = re.compile(
+    r"\bGemini (?:SI )?chatbot\b|"
     r"\b(?:inteligencia artificial|inteligência artificial|intelligenza artificiale|"
     r"künstliche intelligenz|kunstmatige intelligentie|intelligence artificielle|"
     r"kunstig intelligens|artificiell intelligens|tekoäly|tehisintellekt|"
@@ -3849,9 +3850,10 @@ def ai_announcement_unattempted(item):
 
 
 def held_ai_signal(item):
-    """Only flag previously unscreened copy failures for independent AI review."""
+    """Screen retained evidence independently of summary and topic validation."""
     if (item.get('classification_status') != 'needs_review'
-            or item.get('classification_error') != 'unsupported_generated_copy_artifact'
+            or item.get('classification_error') not in {
+                'unsupported_generated_copy_artifact', 'topic_checks_invalid_topic'}
             or item.get('human_reviewed') or item.get('source_reviewed')
             or item.get('source_revision_pending') or item.get('withhold_reason')
             or item.get('model_evaluation_hold')
@@ -4248,6 +4250,8 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
             "different policy does not qualify. Check the surrounding section even if the quote "
             "describes the older strategy in detail. An actual AI policy change, implementation "
             "step, funding decision or ongoing AI cooperation described here can qualify. "
+            "A concrete enforcement action involving a named AI chatbot may qualify even "
+            "in a roundup. Attribute the claim and never expand SI without an explicit definition. "
             "A meeting recap that only says AI developments were discussed is incidental. "
             "An AI ministry assigned a digital project does not establish AI use. A rhetorical "
             "comparison with human intelligence or background claim that AI changes learning "
