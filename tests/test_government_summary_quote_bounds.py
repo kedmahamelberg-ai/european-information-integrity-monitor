@@ -87,6 +87,17 @@ class GovernmentSummaryQuoteBounds(unittest.TestCase):
         self.assertEqual(c.validate_ai_announcement_output(source, {
             'substantive': False, 'evidence_quote': '', 'headline': '', 'summary': ''})['status'], 'excluded')
 
+    def test_native_inflections_do_not_force_empty_quotes(self):
+        for source in ('Podpora umelej inteligencie v hospodárstve.',
+                       'Na sjednici je donesen Nacionalni plan za razvoj umjetne inteligencije.',
+                       'Täiskasvanute tehisintellektiõppeks eraldatakse raha.'):
+            payload = self.request_schema(source, ai_announcement=True)
+            opts = payload['text']['format']['schema']['properties']['evidence_quote']['enum']
+            self.assertEqual(opts, ['', source])
+        payload = self.request_schema('No recognised terms here.', ai_announcement=True)
+        self.assertNotIn('enum', payload['text']['format']['schema']['properties']['evidence_quote'])
+        self.assertTrue(c.unsupported_copy_artifacts('Rescue', {'ticker_message': 'Search andassist'}))
+
     def test_long_ai_sources_keep_all_text_and_existing_literal_validation(self):
         source = ' '.join(f'Artificial intelligence is discussed in section {i}.' for i in range(250))
         payload = self.request_schema(source, ai_announcement=True)

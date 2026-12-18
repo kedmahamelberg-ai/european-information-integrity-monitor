@@ -1,0 +1,77 @@
+[
+  {
+    "id": "38d04f4a1529f4edaafc",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.governo.it/it/articolo/naufragio-lampedusa-il-cordoglio-del-presidente-meloni/33326",
+    "reviewed_source_sha256": "42e3554de10779d8b3d4b5d0d9f52ea90c3526987d16cbf6cce616dc9ca09b28",
+    "source_evidence_fingerprint": "f421fa1adcf8f4376e30ba0012e5d69c4fdc034e76876482a819629e89acc1ad",
+    "reviewed_fields_before": {
+      "ticker_message": "After the Lampedusa shipwreck, the Government vows to combat human trafficking as rescuers search for missing people andassist",
+      "topics": [
+        "migration_displacement",
+        "terrorism_organised_crime",
+        "civil_protection"
+      ],
+      "short_rationale": "The statement calls for eliminating human trafficking to prevent further shipwreck tragedies, identifies traffickers as criminal organizations putting lives at risk, and describes search and rescue assistance for missing people after the wreck."
+    },
+    "ticker_message": "Meloni thanked Lampedusa rescuers and pledged continued action against human trafficking after the shipwreck.",
+    "topics": [
+      "terrorism_organised_crime",
+      "civil_protection"
+    ],
+    "short_rationale": "Meloni identified criminal organisations trafficking people as a threat to life. She thanked the Coast Guard and police for searching for missing people and providing assistance in severe weather.",
+    "topic_evidence": {
+      "migration_displacement": "",
+      "terrorism_organised_crime": "This latest tragedy confirms how necessary it is to stop human traffickers, criminal organizations that profit from despair and put innocent lives at risk.",
+      "civil_protection": "She thanks everyone who, despite adverse weather conditions, immediately began searching for the missing and provided assistance, especially the law enforcement agencies and the Coast Guard.",
+      "water": "",
+      "energy": "",
+      "food_security": "",
+      "critical_minerals_resources": "",
+      "climate_environment": "",
+      "critical_infrastructure": "",
+      "health_biosecurity": "",
+      "economic_financial_security": "",
+      "technology_supply_chains": "",
+      "cyber": "",
+      "information_influence": "",
+      "political_institutions": "",
+      "sovereignty_borders": "",
+      "military_defence": "",
+      "armed_conflict": "",
+      "nuclear_cbrn": "",
+      "diplomacy_alliances": "",
+      "maritime_security": "",
+      "space_security": "",
+      "other_security": "",
+      "artificial_intelligence": "",
+      "bioweapons": ""
+    }
+  },
+  {
+    "id": "3c0cd7e2649a073a1940",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://president.gov.by/ru/events/telefonnyj-razgovor-s-prezidentom-rossii-vladimirom-putinym-1797521959",
+    "reviewed_source_sha256": "3d39626a540de43f244b9fa76629d24641d4dd3c6831641af6a79e5aaf9beaa9",
+    "source_evidence_fingerprint": "e20d33b37c0b08eac93fc5826fd99ede585c68362969d619b853baf147bbacbf",
+    "reviewed_fields_before": {
+      "ticker_message": "Belarus and Russia discuss prisoner-of-war exchanges and settle outstanding energy-supply issues.",
+      "short_rationale": "The source explicitly identifies the Russia–Ukraine conflict and prisoner-of-war exchanges, supporting armed_conflict. It also reports direct Belarus–Russia presidential coordination on exchanges and energy-supply issues, a substantive bilateral diplomatic discussion. It does not state that people on Belarusian soil are displaced, so migration_displacement is unsupported."
+    },
+    "ticker_message": "Putin thanked Belarus for organising prisoner exchanges between Russia and Ukraine. He and Lukashenko settled energy supply issues.",
+    "short_rationale": "Belarus helped organise prisoner exchanges between Russia and Ukraine during the war. Putin thanked Lukashenko for that role. The two presidents settled outstanding energy supply issues."
+  },
+  {
+    "id": "4b234c57772301ecf25b",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/12/17/maximale-huurverhoging-2027-vrije-sector-41-middenhuur-52-en-sociale-sector-37",
+    "reviewed_source_sha256": "f42df0d9cfa2214d6cdf9f2c766c19e81d1b34863db66dac985faa0c313ffb21",
+    "source_evidence_fingerprint": "e8df7095c99d78172b8a88f70b8e37d58318a87235e780c540f69e88742b2933",
+    "reviewed_fields_before": {
+      "ticker_message": "The Dutch government sets maximum rent increases for 2027 and proposes a statutory calculation method for social housing.",
+      "english_summary": "From 2027, maximum rent increases are 4.1% in the private sector, 5.2% in mid-priced rentals and 3.7% in social housing. The social-housing rate remains subject to formal determination; Minister Elanor Boekholt-O’Sullivan has sent Parliament a bill to make its calculation statutory."
+    },
+    "ticker_message": "Dutch rent increases face caps of 4.1% and 5.2% from January. The social housing cap awaits confirmation.",
+    "english_summary": "From January 2027, Dutch rent increases are capped at 4.1% for private rentals and 5.2% for mid-priced homes. A proposed 3.7% cap for most social housing from July 2027 to July 2028 awaits formal confirmation."
+  }
+]

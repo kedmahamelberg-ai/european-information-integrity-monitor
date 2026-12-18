@@ -3718,10 +3718,11 @@ AI_ANNOUNCEMENT_TERMS = re.compile(
     r"\bGemini (?:SI )?chatbot\b|"
     r"\b(?:inteligencia artificial|inteligência artificial|intelligenza artificiale|"
     r"künstliche intelligenz|kunstmatige intelligentie|intelligence artificielle|"
-    r"kunstig intelligens|artificiell intelligens|tekoäly|tehisintellekt|"
+    r"kunstig intelligens|artificiell intelligens|tekoäly|tehisintellekt\w*|"
     r"mākslīgais intelekts|dirbtinis intelektas|"
     r"sztuczn(?:a|ej|ą|e|ych|ego|emu|ym|ymi) inteligencj(?:a|i|ę|ą|e|om|ami|ach)|"
-    r"umělá inteligence|umelá inteligencia|umjetna inteligencija|"
+    r"umělá inteligence|umelá inteligencia|umelej inteligencie|umelú inteligenciu|"
+    r"umjetna inteligencija|umjetne inteligencije|umjetnoj inteligenciji|umjetnu inteligenciju|"
     r"umetna inteligenca|umetne inteligence|umetni inteligenci|umetno inteligenco|veštačka inteligencija|"
     r"mesterséges intelligencia|inteligența artificială|yapay zek[aâ]|"
     r"gervigreind\w*|intelliġenza artifiċjali|inteligjenc[ëa](?:s|n)? artificiale|"
@@ -3951,6 +3952,12 @@ def review_saved_ai_announcement(item, cached_source=None, *, on_checkpoint=None
             "source_sha256":hashlib.sha256(source.encode()).hexdigest()}
         checkpoint()
         raise ValueError("retained_source_changed")
+    # A translated summary can flag AI even when the native matcher misses
+    # an inflection. Use the complete matching translation, never the summary.
+    if (not ai_reference(source) and source == item.get("text")
+            and item.get("translation_complete") is True
+            and ai_reference(item.get("english_translation"))):
+        return review(item["english_translation"]), True
     return review(source), True
 
 
@@ -4154,7 +4161,7 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
         quotes = list(dict.fromkeys(passage for passage in topic_source_passages(text).values()
                                     if ai_reference(passage)))
         quote_schema = dict(string)
-        if len(quotes) <= 200 and sum(map(len, quotes)) <= 12_000:
+        if 0 < len(quotes) <= 200 and sum(map(len, quotes)) <= 12_000:
             quote_schema["enum"] = ["", *quotes]
         schema = obj({"substantive": {"type": "boolean"}, "evidence_quote": quote_schema,
                       "headline": ticker, "summary": summary})
@@ -4271,7 +4278,7 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
             "and distinguish proposal from implementation. If not substantive, return false and "
             "empty strings for the other three fields."
         )
-        task += (" Where the quotation schema lists literal options, select an option only if "
+        task += (" A positive decision needs a nonempty verbatim evidence_quote. Where the quotation schema lists literal options, select an option only if "
                  "the complete article establishes a substantive AI action or position. The "
                  "options are evidence choices, not positive labels. A ministry name or "
                  "incidental mention still requires false and empty copy. Read the full source.")
@@ -4292,6 +4299,10 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                  "make the headline at most 18 words and summary at most 45 words. Do not invent a quote or fact.")
     task += (" Identify who proposed, approved, organized or spoke, and distinguish targets from allocations. "
              "Separate earlier announcements and background from the action taken on the release date. "
+             "Keep these distinctions in the ticker too. Thanks for earlier work does not establish "
+             "new talks. Flag a rate awaiting formal confirmation. Do not infer migration from a "
+             "shipwreck or trafficking without evidence of migration or displacement. Shorten "
+             "tickers by removing detail, never by joining words. "
              "Keep dates with what happened, including the endpoint of historical counts. "
              " Keep each amount with its named program, geography, and funding period. "
              "Distinguish national allocations from regional eligibility and separate funds from their components. "
