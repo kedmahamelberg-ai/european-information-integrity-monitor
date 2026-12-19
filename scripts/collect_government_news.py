@@ -757,6 +757,9 @@ class AustriaMonthNotFound(urllib.error.HTTPError):
     """Only a missing first index page can use the live-month fallback."""
 
 
+AUSTRIA_MONTHS = "Jänner Februar März April Mai Juni Juli August September Oktober November Dezember".split()
+
+
 def austria_archive_rows(archive, year, month=None):
     rows = {}
     for page_number in range(100):
@@ -777,11 +780,12 @@ def austria_archive_rows(archive, year, month=None):
                 continue
             cards += 1
             article_year, article_month = int(dated.group(1)), int(dated.group(2))
-            if article_year != year or (month is not None and article_month != month):
+            if article_year != year or not 1 <= article_month <= 12 or (month is not None and article_month != month):
                 raise RuntimeError("Austrian monthly archive returned the wrong month")
             card = match.group(2)
-            card_date = re.search(r"class=[\"']card-date[\"'][^>]*>\s*(\d{1,2})\.\s+\w+\s+(20\d{2})", card, re.I)
-            if not card_date:
+            card_date = re.search(r"class=[\"']card-date[\"'][^>]*>\s*(\d{1,2})\.\s+(\w+)\s+(20\d{2})", card, re.I)
+            if (not card_date or int(card_date.group(3)) != article_year
+                    or card_date.group(2).replace("Januar", "Jänner") != AUSTRIA_MONTHS[article_month - 1]):
                 raise RuntimeError(f"Austrian news card has no date: {article_url}")
             day = dt.date(article_year, article_month, int(card_date.group(1)))
             if article_url in rows:
@@ -837,26 +841,12 @@ def discover_austria(country, start, end, *, now=None):
         current = (current.replace(day=28)+dt.timedelta(days=4)).replace(day=1)
     entries = []
     for url, row in rows.items():
-        _, article = fetch(url)
-        published = publication_date(article, url)
-        if not published:
-            # One malformed successful response must not erase the archive.
-            # Only trust the dated card if this exact article still confirms
-            # its identity and visible local date in the main heading.
-            heading = re.search(rb'<h1\b[^>]*>(.*?)</h1>', article, re.I | re.S)
-            label = (re.sub(r'\s+', ' ', html.unescape(re.sub(
-                r'<[^>]+>', ' ', heading[1].decode('utf-8', 'replace')))).strip() if heading else '')
-            day = row['day']
-            month_name = ('Jänner Februar März April Mai Juni Juli August September Oktober November Dezember'
-                          .split()[day.month - 1])
-            expected = f"{day.day}. {month_name} {day.year} {row['title']}"
-            if label != expected or not official_article_text(article).startswith(expected + ' '):
-                raise RuntimeError(f"Austrian article has no publication date: {url}")
-            published = date_value(day.isoformat())
+        # Discovery needs the official dated card, never a body from a
+        # different record. New items still require a verified full article.
+        published = date_value(row["day"].isoformat())
         entries.append({"country": country["name"], "country_code": "AT", "url": url,
                         "title": row["title"], "published_at": published.isoformat(),
-                        "published_date": row["day"].isoformat(), "publication_precision": "day",
-                        "text": official_article_text(article)})
+                        "published_date": row["day"].isoformat(), "publication_precision": "day"})
     return entries, country["url"]
 
 
@@ -3229,6 +3219,30 @@ def include_china_embassy_release(items):
             headline="Chinese ambassador says China and US agreed to a channel for AI incidents", summary=summary))
 
 
+def austrian_article_text(item):
+    url = item["url"]
+    final, article = fetch(url)
+    if final != url:
+        raise RuntimeError("Austrian article identity changed")
+    day = dt.date.fromisoformat(item["published_date"])
+    published = publication_date(article, url)
+    text = official_article_text(article)
+    if published:
+        if published.astimezone(AMSTERDAM).date() != day:
+            raise RuntimeError("Austrian article and archive dates disagree")
+    else:
+        heading = re.search(rb'<h1\b[^>]*>(.*?)</h1>', article, re.I | re.S)
+        label = (re.sub(r'\s+', ' ', html.unescape(re.sub(
+            r'<[^>]+>', ' ', heading[1].decode('utf-8', 'replace')))).strip() if heading else '')
+        month_name = AUSTRIA_MONTHS[day.month - 1]
+        expected = f"{day.day}. {month_name} {day.year} {item['title']}"
+        if label != expected or not text.startswith(expected + ' '):
+            raise RuntimeError(f"Austrian article has no publication date: {url}")
+    if not text or text.endswith(item["title"]):
+        raise RuntimeError("Austrian article has no body")
+    return text
+
+
 def article_text(item):
     if item.get('country_code')=='BY' and item.get('source_revision_pending'):
         from government_source_revisions import staged_native
@@ -3252,6 +3266,8 @@ def article_text(item):
                     phrase not in text for phrase in source["required_phrases"]):
                 raise RuntimeError("Reviewed official PDF failed full-text identity checks")
             return text
+    if item["country_code"] == "AT":
+        return austrian_article_text(item)
     if item["country_code"]=="CH" and item.get("text"):
         cached=item["text"]
         if (item.get("source_extraction_version")!="swiss-official-api-v2"
