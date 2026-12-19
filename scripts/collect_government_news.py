@@ -840,7 +840,19 @@ def discover_austria(country, start, end, *, now=None):
         _, article = fetch(url)
         published = publication_date(article, url)
         if not published:
-            raise RuntimeError(f"Austrian article has no publication date: {url}")
+            # One malformed successful response must not erase the archive.
+            # Only trust the dated card if this exact article still confirms
+            # its identity and visible local date in the main heading.
+            heading = re.search(rb'<h1\b[^>]*>(.*?)</h1>', article, re.I | re.S)
+            label = (re.sub(r'\s+', ' ', html.unescape(re.sub(
+                r'<[^>]+>', ' ', heading[1].decode('utf-8', 'replace')))).strip() if heading else '')
+            day = row['day']
+            month_name = ('Jänner Februar März April Mai Juni Juli August September Oktober November Dezember'
+                          .split()[day.month - 1])
+            expected = f"{day.day}. {month_name} {day.year} {row['title']}"
+            if label != expected or not official_article_text(article).startswith(expected + ' '):
+                raise RuntimeError(f"Austrian article has no publication date: {url}")
+            published = date_value(day.isoformat())
         entries.append({"country": country["name"], "country_code": "AT", "url": url,
                         "title": row["title"], "published_at": published.isoformat(),
                         "published_date": row["day"].isoformat(), "publication_precision": "day",
@@ -4294,8 +4306,15 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                  "headline and summary; do not turn approval of the invitation into approval "
                  "or award of the grants themselves.")
     if ai_announcement and validation_note:
+        if validation_note in {"ai_announcement_headline_lacks_ai", "ai_announcement_summary_lacks_ai"}:
+            task += (" For a substantive action explicitly use the standalone term AI in BOTH the headline "
+                     "and summary. A product name alone is insufficient. Preserve the original quotation.")
+        elif validation_note == "ai_announcement_evidence_only_broad_list":
+            task += (" Recheck the entire source for a distinct AI-specific action. A general call to deepen "
+                     "cooperation across sectors is insufficient. If there is none, return substantive=false "
+                     "and empty evidence_quote, headline and summary.")
         task += (" A previous AI-review answer failed source-bound validation: " + validation_note +
-                 ". Correct it using one exact continuous quote from the supplied source that explicitly names AI; "
+                 ". For substantive results only, correct it using one exact continuous quote from the supplied source that explicitly names AI; "
                  "make the headline at most 18 words and summary at most 45 words. Do not invent a quote or fact.")
     task += (" Identify who proposed, approved, organized or spoke, and distinguish targets from allocations. "
              "Separate earlier announcements and background from the action taken on the release date. "

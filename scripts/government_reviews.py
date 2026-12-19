@@ -146,6 +146,49 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
         correction = by_id.get(item.get("id"))
         if not correction:
             continue
+        if 'reviewed_ai_rejection' in correction:
+            # Resolve only the independent AI verdict. Never erase the failed
+            # requests, modify the security taxonomy or certify unrelated copy.
+            from collect_government_news import validate_ai_announcement_output
+            failure = correction['reviewed_ai_rejection']
+            sha = correction.get('reviewed_source_sha256')
+            seed = retained_ai_attempt.get('source') or ''
+            ai = correction.get('reviewed_ai_announcement') or {}
+            expected = {'ai_announcement_headline_lacks_ai': 'included',
+                        'ai_announcement_evidence_only_broad_list': 'excluded'}.get(failure)
+            try:
+                verdict = validate_ai_announcement_output(seed or ai['evidence_quote'], ai)
+            except (KeyError, TypeError, ValueError, RuntimeError, AttributeError):
+                verdict = None
+            prior = {'status':'unverified', 'reason':'ModelOutputError:' + failure}
+            replay = (item.get('ai_announcement_source_reviewed_sha256') == sha
+                      and item.get('ai_announcement') == verdict)
+            pinned = (seed and hashlib.sha256(seed.encode()).hexdigest() == sha
+                      and retained_ai_attempt.get('source_sha256') == sha
+                      and retained_ai_attempt.get('status') == 'failed'
+                      and retained_ai_attempt.get('error_type') == 'ModelOutputError'
+                      and retained_ai_attempt.get('error') == failure
+                      and retained_ai_attempt.get('validation_note') == failure
+                      and retained_ai_attempt.get('request_number') == 2)
+            if (not expected or not verdict or verdict.get('status') != expected
+                    or not re.fullmatch('[a-f0-9]{64}', sha or '')
+                    or correction.get('review_origin') != 'source_reviewed_agent'
+                    or correction.get('source_url') != item.get('url')
+                    or correction.get('source_evidence_fingerprint') != source_evidence_fingerprint(item)
+                    or item.get('classification_status') != 'provisional'
+                    or item.get('source_text_sha256') not in (None, sha)
+                    or item.get('ai_announcement_source_reviewed_sha256') not in (None, sha)
+                    or item.get('source_reviewed') or item.get('human_reviewed')
+                    or item.get('source_revision_pending') or item.get('withhold_reason')
+                    or item.get('model_evaluation_hold') or diagnostics_before_projection.get('policy_denial')
+                    or not ((pinned and (replay or item.get('ai_announcement') == prior))
+                            or (public and replay and not retained_ai_attempt))):
+                stale.append(item['id'])
+                continue
+            item.update(ai_announcement=verdict, ai_announcement_review_version=1,
+                        ai_announcement_source_reviewed_sha256=sha)
+            applied.append(item['id'])
+            continue
         if correction.get('missing_native_quote_only') is True:
             # Resolve only the independent AI field. Preserve both failed
             # requests and leave the security classification on hold.
