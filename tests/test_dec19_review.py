@@ -53,11 +53,29 @@ class SourceReviewTests(unittest.TestCase):
         with patch.object(collector, 'austria_archive_rows', return_value=card):
             for heading in ('10. Dezember 2026 News', '11. Dezember 2026 News', '10. Dezember 2026 Other'):
                 html = f'<main><h1>{heading}</h1><p>Full official release</p></main>'.encode()
-                with patch.object(collector,'fetch',return_value=(url,html)):
+                with patch.object(collector,'fetch',return_value=(url,html)) as get:
                     args = country, collector.date_value('2026-12-01'), collector.date_value('2026-12-19')
+                    entries,_ = collector.discover_austria(*args)
+                    get.assert_not_called()
+                    self.assertNotIn('text', entries[0])
+                    self.assertEqual(entries[0]['published_date'], '2026-12-10')
                     if heading == '10. Dezember 2026 News':
-                        entries,_ = collector.discover_austria(*args)
-                        self.assertEqual(entries[0]['published_date'], '2026-12-10')
+                        self.assertIn('Full official release', collector.article_text(entries[0]))
                     else:
                         with self.assertRaises(RuntimeError):
-                            collector.discover_austria(*args)
+                            collector.article_text(entries[0])
+
+    def test_bad_article_does_not_discard_sibling_and_cannot_supply_copy(self):
+        day = dt.date(2026, 12, 10)
+        country = dict(name='Austria', iso2='AT', url='https://www.bundeskanzleramt.gv.at/2026.html')
+        urls = [country['url'].replace('2026.html', f'2026/12/{i}.html') for i in (1, 2)]
+        cards = {url: dict(day=day, title='News') for url in urls}
+        when = collector.date_value(day.isoformat())
+        with patch.object(collector,'austria_archive_rows',return_value=cards), patch.object(
+                collector,'fetch',side_effect=[(urls[0], b'<main>Undated</main>'),
+                (urls[1], b'<main><time datetime="2026-12-10">10 December</time>Full release</main>')]):
+            rows,_ = collector.discover_austria(country,when,when)
+            self.assertEqual(len(rows),2)
+            with self.assertRaises(RuntimeError):
+                collector.article_text(rows[0])
+            self.assertIn('Full release',collector.article_text(rows[1]))

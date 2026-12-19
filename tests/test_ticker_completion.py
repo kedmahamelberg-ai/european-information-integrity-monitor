@@ -61,3 +61,13 @@ class TestTickerCompletion(unittest.TestCase):
             self.assertEqual(apply_confirmed_corrections([item], [row]), ([row['id']], []))
             self.assertEqual(item['ai_announcement']['status'], 'excluded')
             self.assertEqual(item['ticker_message'], row['ticker_message'])
+
+class ShortConjunctionTests(unittest.TestCase):
+    def test_sweden_last_word_and_source_exceptions(self):
+        row = json.loads((ROOT / 'data/government_corrections.d/2026-12-19-sweden-ticker.json').read_text())[0]
+        for check in (fused_copy_artifacts, unsupported_copy_artifacts):
+            self.assertTrue(check('', row['copy_before']))
+            self.assertFalse(check('', {'ticker_message':row['ticker_message']}))
+            self.assertFalse(check('The name is andsecurity.', row['copy_before']))
+        self.assertTrue(unsupported_copy_artifacts('trade and defence', {'ticker_message':'trade anddefence'}))
+        self.assertFalse(unsupported_copy_artifacts('trade and defence', {'ticker_message':'Android devices'}))

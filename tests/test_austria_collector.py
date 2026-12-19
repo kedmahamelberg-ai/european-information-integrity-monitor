@@ -16,7 +16,7 @@ class AustriaArchiveTests(unittest.TestCase):
     end=dt.datetime.fromisoformat('2026-11-26T18:00:00+00:00')
 
     def card(self, month, day, slug):
-        return f'<a href="/bundeskanzleramt/nachrichten-der-bundesregierung/2026/{month:02}/{slug}.html"><small class="card-date">{day}. November 2026</small><h2>Official {slug}</h2></a>'
+        return f'<a href="/bundeskanzleramt/nachrichten-der-bundesregierung/2026/{month:02}/{slug}.html"><small class="card-date">{day}. {collector.AUSTRIA_MONTHS[month-1]} 2026</small><h2>Official {slug}</h2></a>'
 
     def test_monthly_pagination_includes_october_and_november_without_stale_year_page(self):
         requests=[]

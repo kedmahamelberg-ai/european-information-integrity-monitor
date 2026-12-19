@@ -1,0 +1,27 @@
+[
+  {
+    "id": "f3423a6cf7355f43dfc4",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-19T22:11:00Z",
+    "source_url": "https://www.regeringen.se/pressmeddelanden/2026/12/ukraina-och-moldavien-ar-ett-steg-narmare-eu-medlemskap/",
+    "source_evidence_fingerprint": "1a836e534d7ec7b52c5b1a0a7100739aeeb2757b8b8c486c65cda168f7f7a764",
+    "reviewed_identity": {
+      "url": "https://www.regeringen.se/pressmeddelanden/2026/12/ukraina-och-moldavien-ar-ett-steg-narmare-eu-medlemskap/",
+      "title": "Ukraina och Moldavien är ett steg närmare EU-medlemskap",
+      "published_at": "2026-12-17T23:00:00+00:00",
+      "source_text_chars": 1505,
+      "translated_text_chars": 1491
+    },
+    "review_note": "Full Swedish release confirms the final negotiating clusters. Shorten the ticker to avoid a fused conjunction at word 18.",
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_before": {
+      "ticker_message": "Sweden welcomes the opening of Ukraine and Moldova’s final EU accession negotiating clusters, citing stronger European resilience andsecurity."
+    },
+    "ticker_message": "Sweden welcomes the opening of the last EU accession negotiating clusters for Ukraine and Moldova.",
+    "copy_only": true,
+    "reviewed_source_sha256": "1cc21ad34f1a8bb5dd35d2881e23795df1d4570342d721dc67889ffbb6d73aed",
+    "source_text_sha256": "1cc21ad34f1a8bb5dd35d2881e23795df1d4570342d721dc67889ffbb6d73aed"
+  }
+]
