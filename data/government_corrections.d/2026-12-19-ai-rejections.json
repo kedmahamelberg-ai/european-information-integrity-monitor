@@ -1,0 +1,34 @@
+[
+  {
+    "id": "4eba64e9a3173af07d23",
+    "source_url": "https://www.whitehouse.gov/releases/2026/12/25-america-first-wins-this-week/",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-19T09:05:35Z",
+    "reviewed_source_sha256": "edf9042a27acc070e5e862031b9f89ddf856747c0592d9d076c9786b3c9d259b",
+    "source_evidence_fingerprint": "0d30ed8addbecfb93aa419d69c5d6266b4eaa301a3f00afd5a36df6b9cd50f10",
+    "reviewed_ai_rejection": "ai_announcement_headline_lacks_ai",
+    "review_note": "Full White House roundup and retained input agree. The Gemini settlement is a specific enforcement action. The separate Argentina sector list is insufficient.",
+    "reviewed_ai_announcement": {
+      "substantive": true,
+      "evidence_quote": "Forced Google to pay a record $1 billion FTC settlement — the largest children’s online privacy penalty in history — for turning on its Gemini AI chatbot for kids without parental consent.",
+      "headline": "White House reports $1 billion Google settlement over children’s access to Gemini AI",
+      "summary": "The White House says Google agreed to a $1 billion settlement with the Federal Trade Commission for enabling its Gemini AI chatbot for children without parental consent."
+    }
+  },
+  {
+    "id": "feb4641d81f7b67b0875",
+    "source_url": "https://english.www.gov.cn/news/202612/19/content_WS6b25de8cc6d00ca5f9a0f0de.html",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-19T09:05:35Z",
+    "reviewed_source_sha256": "29e02a1eb89706d9caf5d757aa53308569a51d3bf05bab7e0e7590ffca6d9fac",
+    "source_evidence_fingerprint": "8bfda627aa5cb25cd767236ad13ed9120bd2234c4b48cc97784f40b4245ce0da",
+    "reviewed_ai_rejection": "ai_announcement_evidence_only_broad_list",
+    "review_note": "The complete Beijing readout only lists AI alongside minerals, connectivity and security in a general cooperation appeal.",
+    "reviewed_ai_announcement": {
+      "substantive": false,
+      "evidence_quote": "",
+      "headline": "",
+      "summary": ""
+    }
+  }
+]
