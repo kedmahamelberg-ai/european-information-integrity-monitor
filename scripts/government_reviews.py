@@ -1014,11 +1014,19 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                         or item.get('withhold_reason') or before != {'english_summary': None}
                         or diagnostics.get('source_text') != native
                         or not isinstance(request, dict) or request_sha != diagnostics.get('request_sha256')
-                        or diagnostics.get('copy_issues') != [
-                            {'field':'short_english_summary', 'artifact':'summary_exceeds_45_words'}]
                         or not isinstance(rejected, dict)
-                        or not isinstance(rejected.get('short_english_summary'), str)
-                        or len(rejected['short_english_summary'].split()) <= 45):
+                        or not isinstance(rejected.get('short_english_summary'), str)):
+                    stale.append(item['id'])
+                    continue
+                from government_copy_contract import unsupported_copy_artifacts
+                issues = diagnostics.get('copy_issues')
+                over_limit = (issues == [{'field':'short_english_summary', 'artifact':'summary_exceeds_45_words'}]
+                              and len(rejected['short_english_summary'].split()) > 45)
+                unfinished = (issues == [{'field':'short_english_summary', 'artifact':'unfinished_summary_sentence'}]
+                              and set(rejected) == {'short_english_summary'}
+                              and isinstance(native, str)
+                              and unsupported_copy_artifacts(native, rejected) == issues)
+                if not (over_limit or unfinished):
                     stale.append(item['id'])
                     continue
             if (set(correction) - allowed
