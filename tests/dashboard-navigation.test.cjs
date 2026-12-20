@@ -25,6 +25,16 @@ test('comment analysis stays pending when English text exists but classification
  assert.match(nodes.get('#responses').innerHTML,/public comment counters/);
 });
 
+test('archived zero classifications are reported as pending rather than verified zero',()=>{
+ const start=source.indexOf('function renderArchivedWeek('),end=source.indexOf('function sum(',start);
+ const nodes=new Map();const $=selector=>{if(!nodes.has(selector))nodes.set(selector,{innerHTML:'',textContent:'',hidden:true});return nodes.get(selector);};
+ const scope={$,data:{history_missing:[]},MONITOR_START_WEEK:'2026-W40',renderGovernment:()=>{},esc:String,num:String};
+ vm.runInNewContext(source.slice(start,end)+';this.renderArchivedWeek=renderArchivedWeek;',scope);
+ scope.renderArchivedWeek({id:'2026-W51',sampled_videos:375,classified_videos:0,security_related_videos:0});
+ assert.match(nodes.get('#stats').innerHTML,/Classified videos<\/span><b>Pending/);
+ assert.match(nodes.get('#situation-brief').innerHTML,/Do not interpret the missing classifications as zero/);
+});
+
 test('pagination reaches every saved record exactly once without an unbounded page',()=>{
  const start=source.indexOf('function pageWindow('),end=source.indexOf('function pageControls(',start);
  const scope={};vm.runInNewContext(source.slice(start,end)+';this.pageWindow=pageWindow;',scope);
