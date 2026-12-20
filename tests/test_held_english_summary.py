@@ -120,3 +120,21 @@ class HeldSummaryTests(unittest.TestCase):
             self.assertNotIn('english_summary', project_government_rows([row], [self.item], [self.review])[0])
         self.assertEqual(project_government_rows([stripped], [], [self.review]), [stripped])
         self.assertEqual(project_government_rows([stripped], [self.item], [dict(self.review, rejected_request_sha256='wrong')]), [stripped])
+
+    def test_additional_guard_findings_require_review_and_exact_commit(self):
+        diag = self.item['classification_diagnostics']
+        diag['commit'] = 'a' * 40
+        diag['rejected_output']['short_english_summary'] = 'one ' * 35 + 'year,ᲂ'
+        self.review['rejected_response_sha256'] = digest(diag['rejected_output'])
+        issues = [dict(field='short_english_summary', artifact=a)
+                  for a in ('ᲂ', 'unfinished_summary_sentence')]
+        diag['copy_issues'] = issues[1:]
+        change = dict(commit=diag['commit'], saved=issues[1:], current=issues)
+        for proof in (None, dict(change, commit='b' * 40), dict(change, saved=[]),
+                      dict(change, current=issues[:1]), change):
+            review = dict(self.review, reviewed_diagnostic_change=proof)
+            expected = (['test'], []) if proof == change else ([], ['test'])
+            self.assertEqual(apply_confirmed_corrections([copy.deepcopy(self.item)], [review]), expected)
+        diag['copy_issues'] = [dict(field='short_english_summary', artifact='other')]
+        review = dict(self.review, reviewed_diagnostic_change=dict(change, saved=diag['copy_issues']))
+        self.assertEqual(apply_confirmed_corrections([self.item], [review]), ([], ['test']))

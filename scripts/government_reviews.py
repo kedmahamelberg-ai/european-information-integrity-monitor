@@ -131,6 +131,22 @@ def citation_fingerprints(item, fingerprint):
     return values
 
 
+def _reviewed_diagnostics_match(correction, diagnostics, current):
+    """Allow additive guard findings only after explicit review of both versions."""
+    previous = diagnostics.get('copy_issues')
+    if 'reviewed_diagnostic_change' not in correction:
+        return current == previous
+    commit = diagnostics.get('commit')
+    return (isinstance(commit, str) and re.fullmatch('[a-f0-9]{40}', commit) is not None
+            and isinstance(previous, list) and bool(previous)
+            and len(current) > len(previous)
+            and all(isinstance(issue, dict) and issue.get('field') == 'short_english_summary'
+                    and issue.get('artifact') for issue in current)
+            and all(issue in current for issue in previous)
+            and correction['reviewed_diagnostic_change'] == {
+                'commit': commit, 'saved': previous, 'current': current})
+
+
 def apply_confirmed_corrections(items, corrections, *, public=False):
     """Mutate matching items and return (applied IDs, stale IDs)."""
     by_id = {correction["id"]: correction for correction in corrections
@@ -991,7 +1007,7 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                        'rejected_request_sha256', 'rejected_response_sha256',
                        'review_note', 'review_scope', 'copy_before', 'english_summary'}
             if summary_repair:
-                allowed.add('rejected_english_summary_only')
+                allowed.update({'rejected_english_summary_only', 'reviewed_diagnostic_change'})
                 expected_fields = {'english_summary'}
             else:
                 allowed.update({'rejected_topic_copy_only', 'ticker_message'})
@@ -1032,9 +1048,11 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                                      and isinstance(msg.get('content'), str)
                                      and native in msg['content']
                                      for msg in request['input'])
-                             and (unsupported_copy_artifacts(native, rejected) == issues
-                                  or reviewed_chain_diagnostic(native, rejected, issues)))
-                if not (over_limit or malformed):
+                             and (_reviewed_diagnostics_match(correction, diagnostics,
+                                     unsupported_copy_artifacts(native, rejected))
+                                  or ('reviewed_diagnostic_change' not in correction
+                                      and reviewed_chain_diagnostic(native, rejected, issues))))
+                if not ((over_limit and 'reviewed_diagnostic_change' not in correction) or malformed):
                     stale.append(item['id'])
                     continue
             if (set(correction) - allowed
