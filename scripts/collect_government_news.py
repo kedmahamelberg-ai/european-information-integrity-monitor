@@ -3803,6 +3803,19 @@ def grant_invitation_overstatement(source, headline):
     return bool(conditional and awarded and not qualified and not separate_award)
 
 
+def unilateral_ai_offer_as_joint_pledge(source, headline):
+    """Check bilateral headlines against the whole release, including a separate agreement."""
+    pair = re.match(r"^([\w -]{2,45}?) and ([\w -]{2,45}?) (?:pledge|agree|commit)\b", headline, re.I)
+    if not pair:
+        return False
+    first, second = map(re.escape, pair.groups())
+    joint = rf"(?:{first} and {second}|{second} and {first}|both (?:countries|sides)|the two (?:countries|sides))"
+    if re.search(rf"\b{joint}\s+(?:have\s+)?(?:jointly\s+)?(?:pledge|agree|commit)\w*\b[^.!?]{{0,240}}\b(?:AI|artificial intelligence)\b", source, re.I):
+        return False
+    return any(re.search(rf"\b{actor}\b[^.!?]{{0,100}}\bis (?:willing|ready) to work with {partner}\b[^.!?]{{0,180}}\b(?:AI|artificial intelligence)\b",
+                         source, re.I) for actor, partner in ((first, second), (second, first)))
+
+
 def validate_ai_announcement_output(source, result):
     """Hold unsupported AI copy until a source-bound answer passes every check."""
     if not result["substantive"]:
@@ -3860,6 +3873,8 @@ def validate_ai_announcement_output(source, result):
         raise ModelOutputError("ai_announcement_briefing_recipient_as_author")
     if summary_reports_source_access(summary):
         raise ModelOutputError("ai_announcement_source_access_copy")
+    if unilateral_ai_offer_as_joint_pledge(source, headline):
+        raise ModelOutputError("ai_announcement_joint_pledge_not_supported")
     if grant_invitation_overstatement(source, headline):
         raise ModelOutputError("ai_announcement_grant_invitation_overstated")
     copy = {"ticker_message": headline, "short_english_summary": summary}
@@ -4293,6 +4308,8 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
             "different policy does not qualify. Check the surrounding section even if the quote "
             "describes the older strategy in detail. An actual AI policy change, implementation "
             "step, funding decision or ongoing AI cooperation described here can qualify. "
+            "Attribute an offer to the speaker. One side expressing willingness to cooperate "
+            "does not establish a joint AI pledge, even if the other supports the organization. "
             "A concrete enforcement action involving a named AI chatbot may qualify even "
             "in a roundup. Attribute the claim and never expand SI without an explicit definition. "
             "A meeting recap that only says AI developments were discussed is incidental. "
