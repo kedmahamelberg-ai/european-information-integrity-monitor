@@ -172,7 +172,7 @@ function render(){
    const pending=related.length-present-absent-notObserved-unassessable;
    return bar(n,present,related.length)+`<p class="execution-coverage small">${present} present · ${notObserved} not observed in text · ${unassessable} cannot assess${absent ? ` · ${absent} confirmed absent after viewing` : ""}${pending ? ` · ${pending} awaiting assessment` : ""}</p>`;
  }).join("")+`<p class="small">Bars show confirmed presence / ${related.length} security-related videos. Not observed in text does not mean absent from the video. Categories can overlap.</p>`;
- renderResponses(rows());
+ renderResponses(rows(),pendingSelection);
  $("#engagement").innerHTML=`<div class="metric-grid">${[["Views","views"],["Likes","likes"],["Total comments","total_comments"]].map(([name,k])=>{const s=sum(all,k);return `<div><b>${num(s.value)}</b><small>${name} · ${s.n}/${all.length} counters</small></div>`}).join("")}</div><p class="small">Latest saved counters · shares unavailable · views are not unique people.</p>`;
  $("#data-status").textContent=`${selectedCoverage.classified} of ${selectedCoverage.sampled} sampled sources have usable English text and valid classifications, including ${selectedCoverage.reviewed} human-reviewed video labels in this retained selection.${reviewHistoryNote} Of those classified sources, ${uniqueRelated.length} are security-related and appear in the security totals above. ${missingText} still need English text; ${pendingCoding} have text but await a valid classification. ${selectedResponses.total} comments are classified, including ${selectedResponses.human_reviewed} human-reviewed comment labels in this retained selection. AI results publish provisionally only after evidence and classification checks pass. Human corrections take precedence. This sample does not establish country-level public opinion or a trend.`;
  renderMap();renderRanking();renderFeed();if(!$('#evidence').hidden)renderEvidence();
@@ -186,12 +186,11 @@ const responseStyles={
 function responseLegend(r){
  return [['alignment','Alignment with main message'],['sentiment','Comment sentiment']].map(([k,title])=>`<div class="response-title">${title}</div><div class="response-legend">${Object.entries(r[k]).map(([key,n])=>{const style=responseStyles[key]||responseStyles.unclear;return `<span><span class="response-symbol" style="color:${style.color}">${style.shape}</span> ${esc(human(key))} <b>${num(n)}</b></span>`}).join('')||'No classified comments'}</div>`).join('');
 }
-function renderResponses(v){
+function renderResponses(v,pendingSelection=false){
  const r=MonitorMap.responses(v);
  const retained=MonitorMap.latest(v).reduce((n,x)=>n+(x.retained_comments||0),0);
- const pending=v.length===0 && rows(true,true).length>0;
- $('#response-count').textContent=pending?'COMMENTS PENDING':`${num(r.total)} COMMENTS`;
- $('#responses').innerHTML=pending?'<p class="small">This selection has no classified videos yet. YouTube’s public comment counters may be available below, but comments cannot be analysed for agreement or sentiment until complete English video evidence is recovered and the comment collection runs.</p>':responseLegend(r)+`<p class="small">${r.human_reviewed} human-reviewed · ${r.total-r.human_reviewed} AI-only. ${Math.max(0,retained-r.total)} retained comments in this selection await classification. Latest saved comments per unique video. Praise of presentation is separate from agreement with the main message. Counts describe retained comments, not population opinion.</p>`;
+ $('#response-count').textContent=pendingSelection?'COMMENTS PENDING':`${num(r.total)} COMMENTS`;
+ $('#responses').innerHTML=pendingSelection?'<p class="small">This selection has no classified videos yet. YouTube’s public comment counters may be available below, but comments cannot be analysed for agreement or sentiment until complete English video evidence is recovered and the comment collection runs.</p>':responseLegend(r)+`<p class="small">${r.human_reviewed} human-reviewed · ${r.total-r.human_reviewed} AI-only. ${Math.max(0,retained-r.total)} retained comments in this selection await classification. Latest saved comments per unique video. Praise of presentation is separate from agreement with the main message. Counts describe retained comments, not population opinion.</p>`;
 }
 function renderMap(){
  const all=rows(), layer=$('#metric').value, field=$('#response-metric').value;
