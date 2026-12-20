@@ -321,6 +321,10 @@ def collapsed_source_phrases(source, value):
                 break
             joined += nxt[0]
             end = nxt.end()
+            # Standard English spelling of the source phrase "cyber attacks".
+            # Keep rejecting longer accidental joins and other missing spaces.
+            if joined == 'cyberattacks' and token[0] == 'cyber' and nxt[0] == 'attacks':
+                continue
             if joined in candidates:
                 matches.add(joined)
     return sorted(matches)

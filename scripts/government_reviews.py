@@ -146,6 +146,59 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
         correction = by_id.get(item.get("id"))
         if not correction:
             continue
+        if correction.get('reviewed_dual_copy_hold') is True:
+            # Pin both failures. The AI rejection retains its input but not
+            # its generated prose, so validate a fresh editorial decision
+            # against the complete original. Never release security labels.
+            from collect_government_news import validate_ai_announcement_output
+            body = correction.get('reviewed_source_text')
+            sha = correction.get('reviewed_source_sha256')
+            diag = diagnostics_before_projection
+            attempt = retained_ai_attempt
+            failure = 'unsupported_generated_copy_artifact'
+            prior = {'status':'unverified', 'reason':'ModelOutputError:' + failure}
+            try:
+                verdict = validate_ai_announcement_output(body, correction['reviewed_ai_announcement'])
+            except (KeyError, TypeError, ValueError, RuntimeError, AttributeError):
+                verdict = None
+            def pinned_hash(value):
+                return hashlib.sha256(json.dumps(value, ensure_ascii=False,
+                    sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+            replay = (verdict and item.get('ai_announcement') == verdict
+                      and item.get('ai_announcement_review_version') == 1
+                      and item.get('ai_announcement_source_reviewed_sha256') == sha
+                      and item.get('english_summary') == verdict.get('summary'))
+            pinned = (diag.get('stage') == 'summary'
+                      and not diag.get('policy_denial')
+                      and diag.get('source_text') == retained_body == attempt.get('source') == body
+                      and diag.get('source_sha256') == attempt.get('source_sha256') == sha
+                      and attempt.get('status') == 'failed' and attempt.get('error') == failure
+                      and attempt.get('error_type') == 'ModelOutputError'
+                      and pinned_hash(diag) == correction.get('diagnostics_sha256')
+                      and pinned_hash(attempt) == correction.get('attempt_sha256'))
+            initial = (item.get('ai_announcement') == prior and not item.get('english_summary')
+                       and item.get('ai_announcement_review_version') is None
+                       and item.get('ai_announcement_source_reviewed_sha256') is None)
+            if (not verdict or verdict.get('status') != 'included'
+                    or correction.get('review_origin') != 'source_reviewed_agent'
+                    or correction.get('source_url') != item.get('url')
+                    or correction.get('source_evidence_fingerprint') != source_evidence_fingerprint(item)
+                    or not isinstance(body, str) or not 300 <= len(body) <= 75000
+                    or hashlib.sha256(body.encode()).hexdigest() != sha
+                    or item.get('source_text_sha256') != sha or item.get('source_language') != 'en'
+                    or item.get('classification_status') != 'needs_review'
+                    or item.get('classification_error') != failure
+                    or item.get('human_reviewed') or item.get('source_reviewed')
+                    or item.get('source_revision_pending') or item.get('withhold_reason')
+                    or item.get('model_evaluation_hold')
+                    or not ((pinned and (initial or replay))
+                            or (public and replay and not attempt and not diag and retained_body is None))):
+                stale.append(item['id'])
+                continue
+            item.update(english_summary=verdict['summary'], ai_announcement=verdict,
+                        ai_announcement_source_reviewed_sha256=sha, ai_announcement_review_version=1)
+            applied.append(item['id'])
+            continue
         if 'reviewed_ai_rejection' in correction:
             # Resolve only the independent AI verdict. Never erase the failed
             # requests, modify the security taxonomy or certify unrelated copy.
