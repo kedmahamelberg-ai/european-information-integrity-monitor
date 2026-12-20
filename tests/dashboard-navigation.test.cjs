@@ -4,14 +4,14 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 const source=fs.readFileSync('apps/dashboard/app.js','utf8');
 
-test('sample engagement counters remain visible while topic coding waits for transcripts',()=>{
+test('security-related headline does not switch to whole-sample views while coding waits',()=>{
  const start=source.indexOf('function sum('),end=source.indexOf('function dateLabel(',start);
  const scope={};vm.runInNewContext(source.slice(start,end)+';this.headline=headlineEngagement;',scope);
  const sampled=[{engagement:{views:100,likes:10}},{engagement:{views:200,likes:null}}];
- const pending=scope.headline(sampled,[],true);
- assert.equal(pending.name,'sampled');assert.equal(pending.views.value,300);
- assert.equal(pending.likes.value,10);assert.equal(pending.likes.n,1);
- const coded=scope.headline(sampled,[sampled[0]],false);
+ const pending=scope.headline([],true);
+ assert.equal(pending.name,'security-related');assert.equal(pending.views.value,null);
+ assert.equal(pending.likes.value,null);
+ const coded=scope.headline([sampled[0]],false);
  assert.equal(coded.name,'security-related');assert.equal(coded.views.value,100);
 });
 
