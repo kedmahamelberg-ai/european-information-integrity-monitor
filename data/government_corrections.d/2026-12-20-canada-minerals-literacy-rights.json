@@ -1,0 +1,83 @@
+[
+  {
+    "id": "b305ee28dd940f00f3ef",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-20T15:42:00Z",
+    "source_url": "https://www.canada.ca/en/department-national-defence/news/2026/12/government-of-canada-announces-first-ever-defence-critical-minerals-framework.html",
+    "source_evidence_fingerprint": "f16603a131c01f8de2103caeb36f7eea11209a27f6e60acd51a9a1b5f92e0152",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/department-national-defence/news/2026/12/government-of-canada-announces-first-ever-defence-critical-minerals-framework.html",
+      "title": "Government of Canada announces first-ever Defence Critical Minerals Framework",
+      "published_at": "2026-12-14T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "43f910e3ec7412289ea86d0d369dca2e482f706da7f7c738288a84592b0f4148",
+    "reviewed_translation_sha256": "43f910e3ec7412289ea86d0d369dca2e482f706da7f7c738288a84592b0f4148",
+    "rejected_request_sha256": "d59f77227a5d9265285957b85f4cd1c894481de5a84bfba7fd2fc0fef44efe23",
+    "rejected_response_sha256": "1b44f52c277926078f8302b92cb66f609af9374473cc6bf2393ae137366c2b2f",
+    "review_note": "National Defence names McGuinty as announcing the investment on behalf of Hajdu. Stockpiling is an option under assessment. The rejected ending fused the activities and misstated attribution.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": null
+    },
+    "rejected_english_summary_only": true,
+    "english_summary": "Canada identified 18 minerals critical to its armed forces. Its new defence framework will assess supply risks, processing capacity and options such as stockpiling. Defence Minister David McGuinty also announced $2 million for a defence innovation centre at Cambrian College."
+  },
+  {
+    "id": "f452f5b3bb6ad836530e",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-20T15:42:00Z",
+    "source_url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/government-of-canada-launches-free-course-to-help-canadians-understand-and-use-ai-with-confidence.html",
+    "source_evidence_fingerprint": "35556fa58d17b7480661d5920436dd480f0427c10b5b8e046c842737ffd9828d",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/government-of-canada-launches-free-course-to-help-canadians-understand-and-use-ai-with-confidence.html",
+      "title": "Government of Canada launches free course to help Canadians understand and use AI with confidence",
+      "published_at": "2026-12-14T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "98fea5570954ce33bc84eba77d7be87ed5f3090e73722b68e466f01072c6f63a",
+    "reviewed_translation_sha256": "98fea5570954ce33bc84eba77d7be87ed5f3090e73722b68e466f01072c6f63a",
+    "rejected_request_sha256": "8139e03563c84281abf33070463bd0512da63b2748a9e0a45fb7e7a9d6e7a798",
+    "rejected_response_sha256": "afabb32e51bf450b9bd6b98714018ab2467041b4626066c9e9aaca445fb89aa5",
+    "review_note": "The $13 million applies to the wider literacy initiative. Preserve the existing substantive AI decision and its exact Brief copy.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": null
+    },
+    "rejected_english_summary_only": true,
+    "english_summary": "Canada launched a free bilingual online course on using AI responsibly. The Alberta Machine Intelligence Institute developed six chapters covering topics such as privacy, misinformation and digital safety. No technical background is required."
+  },
+  {
+    "id": "eee5f5b4f493ebf4ce23",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-20T15:42:00Z",
+    "source_url": "https://www.canada.ca/en/canadian-heritage/news/2026/12/statement-by-minister-miller-minister-anand-minister-fraser-minister-hajdu-and-minister-valdez-on-human-rights-day.html",
+    "source_evidence_fingerprint": "26d1d1e2ceb46623701f3564dc19fd66aaa9d983143bf6fa3a7d0b52e4ebd9f1",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/canadian-heritage/news/2026/12/statement-by-minister-miller-minister-anand-minister-fraser-minister-hajdu-and-minister-valdez-on-human-rights-day.html",
+      "title": "Statement by Minister Miller, Minister Anand, Minister Fraser, Minister Hajdu and Minister Valdez on Human Rights Day",
+      "published_at": "2026-12-10T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "7d9171437f289cd84fa84c8236784d1bd5ebc865610b73a8754693751147d74f",
+    "reviewed_translation_sha256": "7d9171437f289cd84fa84c8236784d1bd5ebc865610b73a8754693751147d74f",
+    "rejected_request_sha256": "716471758905a2dcd2d80224cd355aa1318817d1a424206b015b18d5e5aa17c5",
+    "rejected_response_sha256": "831119c2b427641e72419f9be4a0f7b9ed6128776c6b8f223882b89f4eeaab64",
+    "review_note": "Canadian Heritage describes a candidacy. The statement does not announce an election result.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": null
+    },
+    "rejected_english_summary_only": true,
+    "english_summary": "Five Canadian ministers marked Human Rights Day by calling for action against discrimination and violence. They said Canada would work to prevent abuses and protect civic space if elected to the UN Human Rights Council for 2028–30."
+  }
+]
