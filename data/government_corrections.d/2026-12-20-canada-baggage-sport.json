@@ -1,0 +1,75 @@
+[
+  {
+    "id": "3cda55c4872c0e478ee1",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-20T16:34:00Z",
+    "source_url": "https://www.canada.ca/en/transport-canada/news/2026/12/joint-commitment---strengthening-the-integrity-of-checked-baggage-security-in-canada.html",
+    "source_evidence_fingerprint": "dfe29aada5346eba24c9d805e6927adffa73067f63c508b886b88ddab198c557",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/transport-canada/news/2026/12/joint-commitment---strengthening-the-integrity-of-checked-baggage-security-in-canada.html",
+      "title": "Joint Commitment - Strengthening the Integrity of Checked Baggage Security in Canada",
+      "published_at": "2026-12-14T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "d4b264ffd8cb0974756130c2db1a696ce032e76e13f35e03cf0e80294ec4b1c0",
+    "reviewed_translation_sha256": "d4b264ffd8cb0974756130c2db1a696ce032e76e13f35e03cf0e80294ec4b1c0",
+    "rejected_request_sha256": "5db3ce0259094b5caf8f915b4ed45e8f8e4d56feb6b1750eef56cca05a905188",
+    "rejected_response_sha256": "3613392be868b7c82f9985c77b5f3a3764f2e403779805f04e1fe32a7f0ba8c3",
+    "review_note": "Transport Canada sets the deadline for airport assessments and describes a test of tamper-evident tags. The newer summary-tail guard adds a malformed token to the original unfinished-sentence finding.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": null
+    },
+    "rejected_english_summary_only": true,
+    "english_summary": "Canada and its aviation industry committed to tighter security around checked baggage. Class 1 airports will assess vulnerabilities by March 15, 2027. Airlines and airports will test baggage tags that show signs of tampering.",
+    "reviewed_diagnostic_change": {
+      "commit": "abceaa0325dbd20c338c81078a13d5f4ff6227ad",
+      "saved": [
+        {
+          "field": "short_english_summary",
+          "artifact": "unfinished_summary_sentence"
+        }
+      ],
+      "current": [
+        {
+          "field": "short_english_summary",
+          "artifact": "broader—and,—for—aviation-security.“"
+        },
+        {
+          "field": "short_english_summary",
+          "artifact": "unfinished_summary_sentence"
+        }
+      ]
+    }
+  },
+  {
+    "id": "3fa63204bc716f6767bb",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-20T16:34:00Z",
+    "source_url": "https://www.canada.ca/en/canadian-heritage/news/2026/12/building-canada-strong-through-sport-government-of-canada-strengthens-support-for-national-multisport-service-organizations.html",
+    "source_evidence_fingerprint": "11458c130187781ade626f832a42aff3b91b961e09f431ca6c4eb3d716ac1b93",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/canadian-heritage/news/2026/12/building-canada-strong-through-sport-government-of-canada-strengthens-support-for-national-multisport-service-organizations.html",
+      "title": "Building Canada Strong through sport: Government of Canada strengthens support for national multisport service organizations.",
+      "published_at": "2026-12-12T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "ba17d275ebc3dd61bb02d97c102c5338c0ef552a68a71f9a82d790cc8eefdc9a",
+    "reviewed_translation_sha256": "ba17d275ebc3dd61bb02d97c102c5338c0ef552a68a71f9a82d790cc8eefdc9a",
+    "rejected_request_sha256": "7cac0e3c8fb6d808013ee078a737103d21df876fb3ab9d8ba651705275d982ed",
+    "rejected_response_sha256": "8436387efc37a0cdeab77d9d81efbb6e6dbbc2b8581926936acc469d59a93237",
+    "review_note": "Canadian Heritage includes the $27 million within the total. The funding guidelines are separate from proposed budget measures.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": null
+    },
+    "rejected_english_summary_only": true,
+    "english_summary": "Canada announced more than $69 million for 23 national multisport service organizations in 2026–27, including an additional $27 million. Future federal funding for national sport organizations will depend partly on how well they increase participation."
+  }
+]
