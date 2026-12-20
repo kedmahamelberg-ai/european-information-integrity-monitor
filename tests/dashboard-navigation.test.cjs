@@ -4,15 +4,35 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 const source=fs.readFileSync('apps/dashboard/app.js','utf8');
 
-test('sample engagement counters remain visible while topic coding waits for transcripts',()=>{
+test('security-related headline does not switch to whole-sample views while coding waits',()=>{
  const start=source.indexOf('function sum('),end=source.indexOf('function dateLabel(',start);
  const scope={};vm.runInNewContext(source.slice(start,end)+';this.headline=headlineEngagement;',scope);
  const sampled=[{engagement:{views:100,likes:10}},{engagement:{views:200,likes:null}}];
- const pending=scope.headline(sampled,[],true);
- assert.equal(pending.name,'sampled');assert.equal(pending.views.value,300);
- assert.equal(pending.likes.value,10);assert.equal(pending.likes.n,1);
- const coded=scope.headline(sampled,[sampled[0]],false);
+ const pending=scope.headline([],true);
+ assert.equal(pending.name,'security-related');assert.equal(pending.views.value,null);
+ assert.equal(pending.likes.value,null);
+ const coded=scope.headline([sampled[0]],false);
  assert.equal(coded.name,'security-related');assert.equal(coded.views.value,100);
+});
+
+test('comment analysis stays pending when English text exists but classification has not finished',()=>{
+ const start=source.indexOf('function renderResponses('),end=source.indexOf('function renderMap(',start);
+ const nodes=new Map();const $=selector=>{if(!nodes.has(selector))nodes.set(selector,{textContent:'',innerHTML:''});return nodes.get(selector);};
+ const scope={$,MonitorMap:{responses:()=>({total:0}),latest:rows=>rows},num:String};
+ vm.runInNewContext(source.slice(start,end)+';this.renderResponses=renderResponses;',scope);
+ scope.renderResponses([{retained_comments:0,label:null}],true);
+ assert.equal(nodes.get('#response-count').textContent,'COMMENTS PENDING');
+ assert.match(nodes.get('#responses').innerHTML,/public comment counters/);
+});
+
+test('archived zero classifications are reported as pending rather than verified zero',()=>{
+ const start=source.indexOf('function renderArchivedWeek('),end=source.indexOf('function sum(',start);
+ const nodes=new Map();const $=selector=>{if(!nodes.has(selector))nodes.set(selector,{innerHTML:'',textContent:'',hidden:true});return nodes.get(selector);};
+ const scope={$,data:{history_missing:[]},MONITOR_START_WEEK:'2026-W40',renderGovernment:()=>{},esc:String,num:String};
+ vm.runInNewContext(source.slice(start,end)+';this.renderArchivedWeek=renderArchivedWeek;',scope);
+ scope.renderArchivedWeek({id:'2026-W51',sampled_videos:375,classified_videos:0,security_related_videos:0});
+ assert.match(nodes.get('#stats').innerHTML,/Classified videos<\/span><b>Pending/);
+ assert.match(nodes.get('#situation-brief').innerHTML,/Do not interpret the missing classifications as zero/);
 });
 
 test('pagination reaches every saved record exactly once without an unbounded page',()=>{

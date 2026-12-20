@@ -98,18 +98,19 @@ function archivedWeek(){
  return selected!=='all'&&!data.batches.some(b=>b.id===selected)?(data.history||[]).find(b=>b.id===selected):null;
 }
 function renderArchivedWeek(week){
+ const pending=week.sampled_videos>0&&week.classified_videos===0;
  const counts=[['Sampled videos',week.sampled_videos],['Classified videos',week.classified_videos],['Security-related videos',week.security_related_videos]];
- $('#stats').innerHTML=counts.map(([label,value])=>`<div class="stat"><span>${esc(label)}</span><b>${num(value)}</b><small>Verified weekly total · ${esc(week.id)}</small></div>`).join('');
- $('#situation-brief').innerHTML=`<strong>${esc(week.id)} · ARCHIVED WEEK</strong><span>${num(week.security_related_videos)} security-related of ${num(week.classified_videos)} classified videos</span><span>Only verified weekly totals remain.</span>`;
- $('#historical-week-summary').innerHTML=`<h2>${esc(week.id)} · weekly totals</h2><p>The three counts above were preserved before the 30-day source retention period ended. Video links, engagement, comments, country and topic breakdowns are unavailable for this week. Choose a detailed week for the map and source panels.</p>${(data.history_missing||[]).includes(MONITOR_START_WEEK)?`<p>Monitoring began 4 October 2026 (${MONITOR_START_WEEK}); that launch week's totals could not be verified after retention.</p>`:''}`;
+ $('#stats').innerHTML=counts.map(([label,value],index)=>`<div class="stat"><span>${esc(label)}</span><b>${pending&&index>0?'Pending':num(value)}</b><small>${pending&&index>0?'English evidence unavailable at last retained snapshot':'Verified weekly total'} · ${esc(week.id)}</small></div>`).join('');
+ $('#situation-brief').innerHTML=`<strong>${esc(week.id)} · ARCHIVED WEEK</strong><span>${pending?'Classification pending when source detail expired':`${num(week.security_related_videos)} security-related of ${num(week.classified_videos)} classified videos`}</span><span>${pending?'Do not interpret the missing classifications as zero related videos or comments.':'Only verified weekly totals remain.'}</span>`;
+ $('#historical-week-summary').innerHTML=`<h2>${esc(week.id)} · weekly totals</h2><p>${pending?'Only the sampled-video count was verified before the 30-day source retention period ended. Classification and audience analysis remained pending.':'The three counts above were preserved before the 30-day source retention period ended.'} Video links, engagement, comments, country and topic breakdowns are unavailable for this week. Choose a detailed week for the map and source panels.</p>${(data.history_missing||[]).includes(MONITOR_START_WEEK)?`<p>Monitoring began 4 October 2026 (${MONITOR_START_WEEK}); that launch week's totals could not be verified after retention.</p>`:''}`;
  $('#historical-week-summary').hidden=false;
  $('#snapshot').textContent=`ARCHIVED WEEKLY TOTAL · ${week.id}`;
  renderGovernment();
 }
 function sum(v,k){const ns=v.map(x=>x.engagement?.[k]).filter(x=>x!=null);return {value:ns.length?ns.reduce((a,b)=>a+b,0):null,n:ns.length};}
-function headlineEngagement(sampled,related,pending){
- const scope=pending?sampled:related;
- return {name:pending?'sampled':'security-related',count:scope.length,views:sum(scope,'views'),likes:sum(scope,'likes')};
+function headlineEngagement(related,pending){
+ if(pending)return {name:'security-related',count:0,views:{value:null,n:0},likes:{value:null,n:0}};
+ return {name:'security-related',count:related.length,views:sum(related,'views'),likes:sum(related,'likes')};
 }
 function dateLabel(){
  const mode=$('#date-range').value;
@@ -143,8 +144,8 @@ function render(){
  $("#snapshot").textContent=`SNAPSHOT ${new Date(data.as_of).toLocaleString()}`;
  // Repeated weekly observations of one video must not inflate cumulative views.
  const uniqueRelated=[...related.reduce((m,x)=>{const old=m.get(x.id);if(!old||(x.engagement?.captured_at||'')>(old.engagement?.captured_at||''))m.set(x.id,x);return m;},new Map()).values()];
- const headline=headlineEngagement(selectedInventory,uniqueRelated,pendingSelection);
- $("#stats").innerHTML=`<div class="stat"><span>Sampled YouTube videos in selection</span><b>${num(selectedCoverage.sampled)}</b><small><a href="#evidence">Browse sampled videos ↗</a> · ${pendingSelection?"classification pending":`${num(selectedCoverage.classified)} classified · ${num(uniqueRelated.length)} security-related`}</small></div><div class="stat stat-hero"><span>Views on ${headline.name} videos</span><b>${num(headline.views.value)}</b><small>Lifetime views · ${headline.views.n}/${headline.count} counters available · ${pendingSelection?'security-related total awaits classification':'not unique viewers'}</small></div><div class="stat"><span>Likes on ${headline.name} videos</span><b>${num(headline.likes.value)}</b><small>${headline.likes.n}/${headline.count} counters available${pendingSelection?' · security-related total awaits classification':''}</small></div>`;
+ const headline=headlineEngagement(uniqueRelated,pendingSelection);
+ $("#stats").innerHTML=`<div class="stat"><span>Sampled YouTube videos in selection</span><b>${num(selectedCoverage.sampled)}</b><small><a href="#evidence">Browse sampled videos ↗</a> · ${pendingSelection?"classification pending":`${num(selectedCoverage.classified)} classified · ${num(uniqueRelated.length)} security-related`}</small></div><div class="stat stat-hero"><span>Views on ${headline.name} videos</span><b>${pendingSelection?'Pending':num(headline.views.value)}</b><small>${pendingSelection?'Awaiting English evidence and classification; sampled-video lifetime views appear below':`Lifetime views · ${headline.views.n}/${headline.count} counters available · not unique viewers`}</small></div><div class="stat"><span>Likes on ${headline.name} videos</span><b>${pendingSelection?'Pending':num(headline.likes.value)}</b><small>${pendingSelection?'Awaiting classification':`${headline.likes.n}/${headline.count} counters available`}</small></div>`;
  const missingText=Math.max(0,selectedCoverage.sampled-selectedCoverage.saved), pendingCoding=Math.max(0,selectedCoverage.saved-selectedCoverage.classified);
  const reviewedAllWeeks=data.review_history?.reviewed_videos_since_launch;
  const reviewHistoryNote=Number.isInteger(reviewedAllWeeks)?` Across all monitoring weeks, ${reviewedAllWeeks} videos have been human reviewed, including archived weeks.`:'';
@@ -172,7 +173,7 @@ function render(){
    const pending=related.length-present-absent-notObserved-unassessable;
    return bar(n,present,related.length)+`<p class="execution-coverage small">${present} present · ${notObserved} not observed in text · ${unassessable} cannot assess${absent ? ` · ${absent} confirmed absent after viewing` : ""}${pending ? ` · ${pending} awaiting assessment` : ""}</p>`;
  }).join("")+`<p class="small">Bars show confirmed presence / ${related.length} security-related videos. Not observed in text does not mean absent from the video. Categories can overlap.</p>`;
- renderResponses(rows());
+ renderResponses(rows(),pendingSelection);
  $("#engagement").innerHTML=`<div class="metric-grid">${[["Views","views"],["Likes","likes"],["Total comments","total_comments"]].map(([name,k])=>{const s=sum(all,k);return `<div><b>${num(s.value)}</b><small>${name} · ${s.n}/${all.length} counters</small></div>`}).join("")}</div><p class="small">Latest saved counters · shares unavailable · views are not unique people.</p>`;
  $("#data-status").textContent=`${selectedCoverage.classified} of ${selectedCoverage.sampled} sampled sources have usable English text and valid classifications, including ${selectedCoverage.reviewed} human-reviewed video labels in this retained selection.${reviewHistoryNote} Of those classified sources, ${uniqueRelated.length} are security-related and appear in the security totals above. ${missingText} still need English text; ${pendingCoding} have text but await a valid classification. ${selectedResponses.total} comments are classified, including ${selectedResponses.human_reviewed} human-reviewed comment labels in this retained selection. AI results publish provisionally only after evidence and classification checks pass. Human corrections take precedence. This sample does not establish country-level public opinion or a trend.`;
  renderMap();renderRanking();renderFeed();if(!$('#evidence').hidden)renderEvidence();
@@ -186,11 +187,11 @@ const responseStyles={
 function responseLegend(r){
  return [['alignment','Alignment with main message'],['sentiment','Comment sentiment']].map(([k,title])=>`<div class="response-title">${title}</div><div class="response-legend">${Object.entries(r[k]).map(([key,n])=>{const style=responseStyles[key]||responseStyles.unclear;return `<span><span class="response-symbol" style="color:${style.color}">${style.shape}</span> ${esc(human(key))} <b>${num(n)}</b></span>`}).join('')||'No classified comments'}</div>`).join('');
 }
-function renderResponses(v){
+function renderResponses(v,pendingSelection=false){
  const r=MonitorMap.responses(v);
  const retained=MonitorMap.latest(v).reduce((n,x)=>n+(x.retained_comments||0),0);
- $('#response-count').textContent=`${num(r.total)} COMMENTS`;
- $('#responses').innerHTML=responseLegend(r)+`<p class="small">${r.human_reviewed} human-reviewed · ${r.total-r.human_reviewed} AI-only. ${Math.max(0,retained-r.total)} retained comments in this selection await classification. Latest saved comments per unique video. Praise of presentation is separate from agreement with the main message. Counts describe retained comments, not population opinion.</p>`;
+ $('#response-count').textContent=pendingSelection?'COMMENTS PENDING':`${num(r.total)} COMMENTS`;
+ $('#responses').innerHTML=pendingSelection?'<p class="small">This selection has no classified videos yet. YouTube’s public comment counters may be available below, but comments cannot be analysed for agreement or sentiment until complete English video evidence is recovered and the comment collection runs.</p>':responseLegend(r)+`<p class="small">${r.human_reviewed} human-reviewed · ${r.total-r.human_reviewed} AI-only. ${Math.max(0,retained-r.total)} retained comments in this selection await classification. Latest saved comments per unique video. Praise of presentation is separate from agreement with the main message. Counts describe retained comments, not population opinion.</p>`;
 }
 function renderMap(){
  const all=rows(), layer=$('#metric').value, field=$('#response-metric').value;
