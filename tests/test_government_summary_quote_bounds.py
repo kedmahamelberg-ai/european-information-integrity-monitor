@@ -87,6 +87,20 @@ class GovernmentSummaryQuoteBounds(unittest.TestCase):
         self.assertEqual(c.validate_ai_announcement_output(source, {
             'substantive': False, 'evidence_quote': '', 'headline': '', 'summary': ''})['status'], 'excluded')
 
+    def test_embedded_ai_quotes_use_full_source_without_literal_enum(self):
+        passage = 'The ministry will make the "Example" learning tool available for AI training.'
+        source = 'The council met on Saturday. ' + passage + ' Other AI projects were discussed.'
+        payload = self.request_schema(source, ai_announcement=True)
+        self.assertEqual(payload['input'][1]['content'], source)
+        self.assertEqual(payload['text']['format']['schema']['properties']['evidence_quote'],
+                         {'type': 'string'})
+        answer = dict(substantive=True, evidence_quote=passage,
+                      headline='Ministry offers AI training tool',
+                      summary='The ministry will make the Example tool available for AI training.')
+        self.assertEqual(c.validate_ai_announcement_output(source, answer)['evidence_quote'], passage)
+        with self.assertRaisesRegex(c.ModelOutputError, 'quote_not_in_source'):
+            c.validate_ai_announcement_output(source, dict(answer, evidence_quote='A fabricated AI claim.'))
+
     def test_native_inflections_do_not_force_empty_quotes(self):
         for source in ('Podpora umelej inteligencie v hospodárstve.',
                        'Na sjednici je donesen Nacionalni plan za razvoj umjetne inteligencije.',

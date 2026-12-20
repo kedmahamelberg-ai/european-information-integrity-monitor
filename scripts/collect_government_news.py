@@ -4204,7 +4204,12 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
         quotes = list(dict.fromkeys(passage for passage in topic_source_passages(text).values()
                                     if ai_reference(passage)))
         quote_schema = dict(string)
-        if 0 < len(quotes) <= 200 and sum(map(len, quotes)) <= 12_000:
+        # All 13 retained invalid-schema attempts included ASCII double
+        # quotes in the literal options. Use the existing long-source path
+        # for that cohort. Never edit the original, prune individual options,
+        # or retry a rejected request. Verbatim evidence is checked locally.
+        if (0 < len(quotes) <= 200 and sum(map(len, quotes)) <= 12_000
+                and all('"' not in passage for passage in quotes)):
             quote_schema["enum"] = ["", *quotes]
         schema = obj({"substantive": {"type": "boolean"}, "evidence_quote": quote_schema,
                       "headline": ticker, "summary": summary})
