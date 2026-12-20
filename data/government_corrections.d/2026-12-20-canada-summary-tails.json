@@ -1,0 +1,83 @@
+[
+  {
+    "id": "d78f57bed57987b50f9d",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-20T13:36:00Z",
+    "source_url": "https://www.canada.ca/en/public-services-procurement/news/2026/12/major-projects-infrastructure-canada.html",
+    "source_evidence_fingerprint": "5a9d2a666eccfd209a4cbcfe2fbdfd7bb6cc796485c5d598849abbf8890d1bdd",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/public-services-procurement/news/2026/12/major-projects-infrastructure-canada.html",
+      "title": "Major Projects Infrastructure Canada",
+      "published_at": "2026-12-14T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "039c2dfd7a94723b2b2a10e84fe8886ab910783cbd3d31d27842170f95f69def",
+    "reviewed_translation_sha256": "039c2dfd7a94723b2b2a10e84fe8886ab910783cbd3d31d27842170f95f69def",
+    "rejected_request_sha256": "0c279a2f399eb4f01784f219c3e0a9618d45e2b476832f11cc3956c70eee203a",
+    "rejected_response_sha256": "cf33bc460570c89746a1afe19bfde8e71883296228736a830d01f588dc6c90c5",
+    "review_note": "PSPC backgrounder details subsidiary governance separately from the launch release.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": null
+    },
+    "rejected_english_summary_only": true,
+    "english_summary": "MPI-Canada will help deliver infrastructure projects that support Canadian defence and national security. Two subsidiaries will oversee the Mackenzie Valley Highway and the Taltson Hydro Expansion, with Indigenous and territorial representation."
+  },
+  {
+    "id": "1aeb7c3bbb55a8783554",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-20T13:36:00Z",
+    "source_url": "https://www.canada.ca/en/northern-economic-development/news/2026/12/the-government-of-canada-launches-the-regional-food-processing-innovation-fund-in-the-north.html",
+    "source_evidence_fingerprint": "7d8c753aa152f0322a4d5ac5703ae572f5bb0f2cdfe1a35bd5fe7f6781cd2fe8",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/northern-economic-development/news/2026/12/the-government-of-canada-launches-the-regional-food-processing-innovation-fund-in-the-north.html",
+      "title": "The Government of Canada launches the Regional Food Processing Innovation Fund in the North",
+      "published_at": "2026-12-14T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "e5d917b6528ec181698012ed7a57b7265da58fe8022df0ebf8fae4b42b5773e1",
+    "reviewed_translation_sha256": "e5d917b6528ec181698012ed7a57b7265da58fe8022df0ebf8fae4b42b5773e1",
+    "rejected_request_sha256": "a117b39ba78b7b2b504c92379181b47b4d9cf389cea968747eeeacc25d39235d",
+    "rejected_response_sha256": "fc68bfc274b8da6840a219af1f4689277d469b338924b2847f9b13a7037a4cf7",
+    "review_note": "CanNor release gives a national funding total and a northern intake. Automation alone does not establish AI.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": null
+    },
+    "rejected_english_summary_only": true,
+    "english_summary": "CanNor opened applications for food processing projects in Nunavut, the Northwest Territories and Yukon. The national fund provides $150 million over three years to expand and modernize food processing across Canada."
+  },
+  {
+    "id": "f7fc935104648169204a",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-20T13:36:00Z",
+    "source_url": "https://www.canada.ca/en/canadian-heritage/news/2026/12/minister-miller-announces-support-to-strengthen-canadas-music-sector.html",
+    "source_evidence_fingerprint": "73826c9954e4960cef4049cfdabf3affb1b69c5fc17f5970ed59791a446b395d",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/canadian-heritage/news/2026/12/minister-miller-announces-support-to-strengthen-canadas-music-sector.html",
+      "title": "Minister Miller announces support to strengthen Canada’s music sector",
+      "published_at": "2026-12-14T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "42a74b0bdab11f7d2e8eae78deee82a853d30dba52e4f2461f854daa8a2a0ab7",
+    "reviewed_translation_sha256": "42a74b0bdab11f7d2e8eae78deee82a853d30dba52e4f2461f854daa8a2a0ab7",
+    "rejected_request_sha256": "deeb4b47d8852b4225d966125127f19ab35247171df7a2a2370f8b0506a57073",
+    "rejected_response_sha256": "62ead43b4001750f44e04e7e49f140fd181dd2f8350e4be0a46243d189900f04",
+    "review_note": "Canadian Heritage identifies five recipients and distinguishes music funding from the wider package.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": null
+    },
+    "rejected_english_summary_only": true,
+    "english_summary": "The Canada Music Fund will distribute $67 million through five organizations to support the production and promotion of Canadian and Indigenous music. The funding is part of a $600 million package for audio and audiovisual industries."
+  }
+]

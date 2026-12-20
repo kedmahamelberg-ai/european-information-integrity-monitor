@@ -1022,11 +1022,18 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                 issues = diagnostics.get('copy_issues')
                 over_limit = (issues == [{'field':'short_english_summary', 'artifact':'summary_exceeds_45_words'}]
                               and len(rejected['short_english_summary'].split()) > 45)
-                unfinished = (issues == [{'field':'short_english_summary', 'artifact':'unfinished_summary_sentence'}]
-                              and set(rejected) == {'short_english_summary'}
-                              and isinstance(native, str)
-                              and unsupported_copy_artifacts(native, rejected) == issues)
-                if not (over_limit or unfinished):
+                # A malformed sentence can trigger several copy checks. Require
+                # every saved diagnostic to reproduce against this exact original.
+                malformed = (isinstance(issues, list) and bool(issues)
+                             and set(rejected) == {'short_english_summary'}
+                             and isinstance(native, str)
+                             and isinstance(request.get('input'), list)
+                             and any(isinstance(msg, dict) and msg.get('role') == 'user'
+                                     and isinstance(msg.get('content'), str)
+                                     and native in msg['content']
+                                     for msg in request['input'])
+                             and unsupported_copy_artifacts(native, rejected) == issues)
+                if not (over_limit or malformed):
                     stale.append(item['id'])
                     continue
             if (set(correction) - allowed
