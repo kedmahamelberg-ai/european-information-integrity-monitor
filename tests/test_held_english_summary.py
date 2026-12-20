@@ -81,3 +81,17 @@ class HeldSummaryTests(unittest.TestCase):
         diag['request']['input'][0]['content'] = 'another document'
         diag['request_sha256'] = self.review['rejected_request_sha256'] = digest(diag['request'])
         self.assertEqual(apply_confirmed_corrections([self.item], [self.review]), ([], ['test']))
+
+    def test_literal_source_chain_at_sentence_end(self):
+        from government_copy_contract import (unsupported_copy_artifacts, fused_copy_artifacts,
+                                               reviewed_chain_diagnostic)
+        source = 'Work at Dalvay-by-the-Sea National Historic Site is planned.'
+        fields = {'short_english_summary': 'Work will begin at Dalvay-by-the-Sea.'}
+        issues = [{'field':'short_english_summary', 'artifact':'Dalvay-by-the-Sea.'}]
+        for check in (unsupported_copy_artifacts, fused_copy_artifacts):
+            self.assertEqual(check(source, fields), [])
+            for wrong in ('Other park', 'Dalvay-by-the-Seaside', 'East-Dalvay-by-the-Sea'):
+                self.assertEqual(check(wrong, fields), issues)
+        self.assertTrue(reviewed_chain_diagnostic(source, fields, issues))
+        self.assertFalse(reviewed_chain_diagnostic(source, fields, issues * 2))
+        self.assertFalse(reviewed_chain_diagnostic('Other park', fields, issues))
