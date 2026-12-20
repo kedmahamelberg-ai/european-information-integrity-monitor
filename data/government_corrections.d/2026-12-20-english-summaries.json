@@ -1,0 +1,56 @@
+[
+  {
+    "id": "38d737668b9b688a6dfa",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-20T06:34:00Z",
+    "source_url": "https://www.canada.ca/en/prairies-economic-development/news/2026/12/government-of-canada-expands-the-indigenous-prairie-bison-initiative-to-strengthen-indigenous-led-herds-across-the-prairies.html",
+    "source_evidence_fingerprint": "818d503135b7232309ed3282fd20326151289c246a64146e1b6c5f74b02e49e5",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/prairies-economic-development/news/2026/12/government-of-canada-expands-the-indigenous-prairie-bison-initiative-to-strengthen-indigenous-led-herds-across-the-prairies.html",
+      "title": "Government of Canada expands the Indigenous Prairie Bison Initiative to strengthen Indigenous-led herds across the Prairies",
+      "published_at": "2026-12-18T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "3dbe524dd27085ecbd7b244ad1b7a15a7bf1fe9850c3b7a6d97da6a12d6ed6f8",
+    "reviewed_translation_sha256": "3dbe524dd27085ecbd7b244ad1b7a15a7bf1fe9850c3b7a6d97da6a12d6ed6f8",
+    "rejected_request_sha256": "bef049c2209b20287e036a08096f6836e580ef76a7eba118db196206bdf6e4c0",
+    "rejected_response_sha256": "707a1d2dd290a330ee17d7e6c4c2e91c08856aa93be883011ded6cf285af5419",
+    "review_note": "Verified the full PrairiesCan release, including funding limits, existing herds and the expression of interest deadline. Exact English input retained. Replace missing summary only and preserve the failed attempt and classification hold.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": null
+    },
+    "rejected_english_summary_only": true,
+    "english_summary": "PrairiesCan is contributing up to $4.5 million to expand the $9.5 million Indigenous Prairie Bison Initiative. Indigenous applicants with existing herds in Alberta, Saskatchewan and Manitoba can express interest by January 8, 2027, for up to $250,000 per project."
+  },
+  {
+    "id": "02d33e50fcf6185f3044",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-20T06:34:00Z",
+    "source_url": "https://www.canada.ca/en/canadian-heritage/news/2026/12/statement-by-secretary-of-state-van-koeverden-on-the-european-unions-decision-to-restrict-russian-representation-in-sport.html",
+    "source_evidence_fingerprint": "072c4eac3cf46af716d4a3b075055f17ebfb285cccc5fa53a48a6842ffc8f823",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/canadian-heritage/news/2026/12/statement-by-secretary-of-state-van-koeverden-on-the-european-unions-decision-to-restrict-russian-representation-in-sport.html",
+      "title": "Statement by Secretary of State van Koeverden on the Council of the European Union’s decision to restrict Russian representation in sport",
+      "published_at": "2026-12-17T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "f441bc37902401ddb13671edbde5ebe76e69b5490bf2cec39abe779786fd9288",
+    "reviewed_translation_sha256": "f441bc37902401ddb13671edbde5ebe76e69b5490bf2cec39abe779786fd9288",
+    "rejected_request_sha256": "8a6858308d4ec3ffcd922f7f1fc59eb3486fa9177955892968e8799b9eeedf43",
+    "rejected_response_sha256": "12e3bf225fca5a8b0f54a2e9231b6868f94abc666531ae05d54f102766a904ed",
+    "review_note": "Verified the complete Canadian Heritage statement. The EU restrictions concern Russia while the Canadian position also covers Belarus. Exact English input retained. Replace missing summary only and preserve the failed attempt and classification hold.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": null
+    },
+    "rejected_english_summary_only": true,
+    "english_summary": "Canada welcomed EU restrictions on Russian representation at sporting events across all 27 member states. Canada opposes official Russian and Belarusian representation in international sport while Russia continues its war against Ukraine."
+  }
+]
