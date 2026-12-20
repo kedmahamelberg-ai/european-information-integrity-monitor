@@ -1,0 +1,56 @@
+import copy
+import hashlib
+import json
+from pathlib import Path
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+from government_reviews import (SOURCE_EVIDENCE_FIELDS, apply_confirmed_corrections,
+                                source_evidence_fingerprint)
+
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True,
+                                     separators=(',', ':')).encode()).hexdigest()
+
+
+class HeldSummaryTests(unittest.TestCase):
+    def setUp(self):
+        text = 'The official department announced a grant for existing herds. ' * 8
+        sha = hashlib.sha256(text.encode()).hexdigest()
+        request = {'input': [{'role': 'user', 'content': text}]}
+        rejected = {'short_english_summary': 'one ' * 46}
+        self.item = dict(id='test', url='https://www.canada.ca/example', text=text,
+                         english_translation=text, source_language='en',
+                         classification_status='needs_review',
+                         classification_error='unsupported_generated_copy_artifact',
+                         classification_diagnostics=dict(stage='summary', source_text=text,
+                            source_sha256=sha, request=request, request_sha256=digest(request),
+                            rejected_output=rejected, copy_issues=[dict(field='short_english_summary',
+                            artifact='summary_exceeds_45_words')]))
+        self.review = dict(id='test', source_url=self.item['url'], review_origin='source_reviewed_agent',
+            source_evidence_fingerprint=source_evidence_fingerprint(self.item),
+            reviewed_identity={k:self.item.get(k) for k in SOURCE_EVIDENCE_FIELDS},
+            reviewed_native_sha256=sha, reviewed_translation_sha256=sha,
+            rejected_request_sha256=digest(request), rejected_response_sha256=digest(rejected),
+            rejected_english_summary_only=True, review_scope=['english_summary'],
+            copy_before={'english_summary':None}, english_summary='The department announced a grant for existing herds.')
+
+    def test_only_summary_changes(self):
+        expected = copy.deepcopy(self.item)
+        expected['english_summary'] = self.review['english_summary']
+        for _ in range(2):
+            self.assertEqual(apply_confirmed_corrections([self.item], [self.review]), (['test'], []))
+            self.assertEqual(self.item, expected)
+
+    def test_hold_on_drift(self):
+        for delta in ({'human_reviewed': True}, {'source_reviewed': True}, {'source_language':'fr'},
+                      {'english_summary':'Already reviewed.'}, {'text':'changed'}, {'withhold_reason':'hold'}):
+            item = dict(self.item, **delta)
+            self.assertEqual(apply_confirmed_corrections([item], [self.review]), ([], ['test']))
+        for delta in ({'stage':'translation'}, {'policy_denial':True}, {'request':{}},
+                      {'rejected_output':{}}, {'copy_issues':[]}):
+            item = dict(self.item, classification_diagnostics=dict(self.item['classification_diagnostics'], **delta))
+            self.assertEqual(apply_confirmed_corrections([item], [self.review]), ([], ['test']))

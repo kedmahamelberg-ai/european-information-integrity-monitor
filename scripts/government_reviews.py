@@ -929,15 +929,20 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             item['source_text_sha256'] = reviewed_hash
             applied.append(item['id'])
             continue
-        if correction.get('rejected_topic_copy_only') is True:
-            # Recover only copy after reading the exact retained source and
-            # rejected topic response. The failed classification stays held.
+        summary_repair = correction.get('rejected_english_summary_only') is True
+        if summary_repair or correction.get('rejected_topic_copy_only') is True:
+            # Only replace reviewed copy. Keep the failed classification and evidence.
             allowed = {'id', 'review_origin', 'reviewed_at', 'source_url',
                        'source_evidence_fingerprint', 'reviewed_identity',
                        'reviewed_native_sha256', 'reviewed_translation_sha256',
                        'rejected_request_sha256', 'rejected_response_sha256',
-                       'review_note', 'review_scope', 'copy_before',
-                       'rejected_topic_copy_only', 'english_summary', 'ticker_message'}
+                       'review_note', 'review_scope', 'copy_before', 'english_summary'}
+            if summary_repair:
+                allowed.add('rejected_english_summary_only')
+                expected_fields = {'english_summary'}
+            else:
+                allowed.update({'rejected_topic_copy_only', 'ticker_message'})
+                expected_fields = {'english_summary', 'ticker_message'}
             diagnostics = item.get('classification_diagnostics') or {}
             native = item.get('text')
             translation = item.get('english_translation')
@@ -947,12 +952,28 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             rejected_sha = (hashlib.sha256(json.dumps(rejected, ensure_ascii=False,
                 sort_keys=True, separators=(',', ':')).encode()).hexdigest()
                 if isinstance(rejected, dict) else None)
+            if summary_repair:
+                request = diagnostics.get('request')
+                request_sha = hashlib.sha256(json.dumps(request, ensure_ascii=False,
+                    sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+                if (item.get('source_language') != 'en' or native != translation
+                        or item.get('source_reviewed') or item.get('model_evaluation_hold')
+                        or item.get('withhold_reason') or before != {'english_summary': None}
+                        or diagnostics.get('source_text') != native
+                        or not isinstance(request, dict) or request_sha != diagnostics.get('request_sha256')
+                        or diagnostics.get('copy_issues') != [
+                            {'field':'short_english_summary', 'artifact':'summary_exceeds_45_words'}]
+                        or not isinstance(rejected, dict)
+                        or not isinstance(rejected.get('short_english_summary'), str)
+                        or len(rejected['short_english_summary'].split()) <= 45):
+                    stale.append(item['id'])
+                    continue
             if (set(correction) - allowed
                     or correction.get('review_origin') != 'source_reviewed_agent'
                     or item.get('classification_status') != 'needs_review'
                     or item.get('classification_error') != 'unsupported_generated_copy_artifact'
                     or item.get('human_reviewed') or item.get('source_revision_pending')
-                    or diagnostics.get('stage') != 'topic_review'
+                    or diagnostics.get('stage') != ('summary' if summary_repair else 'topic_review')
                     or diagnostics.get('policy_denial')
                     or not evidence_fingerprint
                     or correction.get('reviewed_identity') != {
@@ -965,10 +986,10 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                     or diagnostics.get('source_sha256') != correction.get('reviewed_translation_sha256')
                     or diagnostics.get('request_sha256') != correction.get('rejected_request_sha256')
                     or rejected_sha != correction.get('rejected_response_sha256')
-                    or fields != {'english_summary', 'ticker_message'}
+                    or fields != expected_fields
                     or set(correction.get('review_scope') or []) != fields
                     or any(not (isinstance(before[field], str)
-                                or (field == 'ticker_message' and before[field] is None))
+                                or ((summary_repair or field == 'ticker_message') and before[field] is None))
                            or not isinstance(correction.get(field), str)
                            or not 1 <= len(correction[field].split()) <= (
                                45 if field == 'english_summary' else 18)

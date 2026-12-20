@@ -1,0 +1,29 @@
+[
+  {
+    "id": "9073553c7d3782ac21be",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-20T10:34:00Z",
+    "source_url": "https://www.canada.ca/en/employment-social-development/news/2026/12/government-of-canada-provides-nearly-2-billion-in-funding-to-extend-affordable-early-learning-and-child-care-across-alberta-for-one-year.html",
+    "source_evidence_fingerprint": "2d16c7855b62a970e37b030fe017f6d2e2eb91db46a3ce3050c52299d456122d",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/employment-social-development/news/2026/12/government-of-canada-provides-nearly-2-billion-in-funding-to-extend-affordable-early-learning-and-child-care-across-alberta-for-one-year.html",
+      "title": "Government of Canada provides nearly $2 billion in funding to extend affordable early learning and child care across Alberta for one year",
+      "published_at": "2026-12-17T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "560cdaa33fe5343faf4df15686f9f80f6424f7b20f5a87afb15b83720a530bcf",
+    "reviewed_translation_sha256": "560cdaa33fe5343faf4df15686f9f80f6424f7b20f5a87afb15b83720a530bcf",
+    "rejected_request_sha256": "066ab2a9bdeb7073eb462fc9bd11a355814a7384afcd90d7194a72c68d3b3576",
+    "rejected_response_sha256": "f8c0616c6edfe0839d33d266d11b3d03e466fdcaa64dac9d305631d9e0f94d78",
+    "review_note": "Verified the complete December 17 federal release against the original request. The one-year extension and two-year additional funding have different periods. The monthly fee is equivalent to about $15 daily. Preserve the 46-word rejection and classification hold.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": null
+    },
+    "rejected_english_summary_only": true,
+    "english_summary": "Alberta will keep child care fees at about $15 a day through March 2028. Canada announced nearly $1.2 billion for a one-year extension and about $750 million more across 2026–27 and 2027–28."
+  }
+]
