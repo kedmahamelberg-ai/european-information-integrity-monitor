@@ -1,0 +1,56 @@
+[
+  {
+    "id": "0ebef3f6fd790391a0aa",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-20T23:39:00Z",
+    "source_url": "https://www.canada.ca/en/natural-resources-canada/news/2026/12/canada-secures-35-new-partnerships-to-unlock-157-billion-in-critical-minerals-projects-surpassing-more-than-100-deals-under-the-critical-minerals-r.html",
+    "source_evidence_fingerprint": "fa4bcdd9bb2e73e0db810bc5fabd5dfb8bca0896e911db7db2facb294ee573f1",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/natural-resources-canada/news/2026/12/canada-secures-35-new-partnerships-to-unlock-157-billion-in-critical-minerals-projects-surpassing-more-than-100-deals-under-the-critical-minerals-r.html",
+      "title": "Canada secures 35 new partnerships to unlock $15.7 billion in critical minerals projects, surpassing more than 100 deals under the Critical Minerals Resilience and Production Alliance",
+      "published_at": "2026-12-09T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "c435aa02488a6076bf8e5d12226b63d912c7cf3655ebac92c8e1388176b63ab2",
+    "reviewed_translation_sha256": "c435aa02488a6076bf8e5d12226b63d912c7cf3655ebac92c8e1388176b63ab2",
+    "rejected_request_sha256": "7e7230a1abe99101b4232420989e2e534e9ed20f498981ce498e121f16b943d6",
+    "rejected_response_sha256": "c41e9d64f8e7e91be6447c6979b51e63abed72a5587f9c29f8ab43d4678e1f56",
+    "review_note": "The project value is distinct from the total across all rounds. The rejected ending contains a mixed-script fragment. AI is only mentioned in an introductory sector list.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": null
+    },
+    "rejected_english_summary_only": true,
+    "english_summary": "Canada announced 35 partnerships and investments with 13 countries to support 16 Canadian critical minerals projects worth $15.7 billion. The agreements aim to help mining companies secure financing and reach new markets.",
+    "reviewed_diagnostic_change": {
+      "commit": "7bad078b92cffab96005e32443aeed51b848f309",
+      "saved": [
+        {
+          "field": "short_english_summary",
+          "artifact": "ช"
+        },
+        {
+          "field": "short_english_summary",
+          "artifact": "วยingCanadianprojectsworth"
+        }
+      ],
+      "current": [
+        {
+          "field": "short_english_summary",
+          "artifact": "partners,ช่วยingCanadianprojectsworth$27.5billion"
+        },
+        {
+          "field": "short_english_summary",
+          "artifact": "ช"
+        },
+        {
+          "field": "short_english_summary",
+          "artifact": "วยingCanadianprojectsworth"
+        }
+      ]
+    }
+  }
+]
