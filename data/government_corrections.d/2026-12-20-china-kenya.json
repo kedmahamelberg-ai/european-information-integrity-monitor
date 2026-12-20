@@ -1,0 +1,37 @@
+[
+  {
+    "id": "bf31c33eded162c1d31f",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-20T08:39:00Z",
+    "source_url": "https://english.www.gov.cn/news/202612/20/content_WS6b27343ec6d00ca5f9a0f0e0.html",
+    "reviewed_source_sha256": "df34f905b04c81cd1c3a9e29a471c3ef96b4afcd6b6a5103e901cf4a61f28bf2",
+    "reviewed_source_text": "Chinese Foreign Minister Wang Yi, also a member of the Political Bureau of the Communist Party of China Central Committee, meets with Kenyan Prime Cabinet Secretary and Cabinet Secretary for Foreign and Diaspora Affairs Musalia Mudavadi in east China's Shanghai, Dec. 19, 2026. [Photo/Xinhua] SHANGHAI, Dec. 19 -- Chinese Foreign Minister Wang Yi met with Kenyan Prime Cabinet Secretary and Cabinet Secretary for Foreign and Diaspora Affairs Musalia Mudavadi, who attended the Plenary Session of the Council of the World Artificial Intelligence Cooperation Organization (WAICO) in Shanghai on Saturday. Wang, also a member of the Political Bureau of the Communist Party of China Central Committee, said that China appreciates Kenya for taking the lead in joining WAICO, and is willing to work with Kenya to make bilateral cooperation in artificial intelligence (AI) a model of China-Africa cooperation. Noting that China-Kenya relations have developed vigorously in recent years, Wang said that both sides should take the important consensus reached by the two heads of state as the fundamental guideline, continuously deepen the alignment of development strategies, give full play to the leading role of the zero-tariff treatment in bilateral trade and investment, promote cooperation in all fields between the two countries to a new level, and jointly achieve modernization. Mudavadi said that Kenya is honored to be a founding member of WAICO and firmly supports China's visions and initiatives on global issues including AI. Kenya is ready to make good use of China's zero-tariff policy to expand its exports to China and welcomes more Chinese enterprises to invest in Kenya, Mudavadi said, adding that Kenya highly appreciates China's contributions to regional peace and development, and is willing to closely communicate and cooperate with China on international and regional affairs to safeguard the common interests of developing countries. Chinese Foreign Minister Wang Yi, also a member of the Political Bureau of the Communist Party of China Central Committee, meets with Kenyan Prime Cabinet Secretary and Cabinet Secretary for Foreign and Diaspora Affairs Musalia Mudavadi in east China's Shanghai, Dec. 19, 2026. [Photo/Xinhua]",
+    "source_evidence_fingerprint": "cdf1703b05dc0d1ab051a74aa2d68d8f004ee1caaf63becab0344b246aa04e9a",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202612/20/content_WS6b27343ec6d00ca5f9a0f0e0.html",
+      "title": "Chinese FM meets Kenyan counterpart",
+      "published_at": "2026-12-19T16:00:00+00:00",
+      "source_text_chars": 2241,
+      "translated_text_chars": 2241
+    },
+    "review_note": "Wang expressed willingness to work with Kenya. Mudavadi supported Chinese initiatives including AI but made no matching pledge about the bilateral model. Only the headline changes.",
+    "review_scope": [
+      "ai_announcement.headline"
+    ],
+    "ai_copy_only": true,
+    "ai_announcement_before": {
+      "status": "included",
+      "evidence_quote": "Wang, also a member of the Political Bureau of the Communist Party of China Central Committee, said that China appreciates Kenya for taking the lead in joining WAICO, and is willing to work with Kenya to make bilateral cooperation in artificial intelligence (AI) a model of China-Africa cooperation.",
+      "headline": "China and Kenya Pledge to Make AI Cooperation a Model of China-Africa Partnership",
+      "summary": "China’s Wang Yi said China is willing to work with Kenya, a founding member of WAICO, to make bilateral AI cooperation a model of China-Africa cooperation."
+    },
+    "ai_announcement": {
+      "status": "included",
+      "evidence_quote": "Wang, also a member of the Political Bureau of the Communist Party of China Central Committee, said that China appreciates Kenya for taking the lead in joining WAICO, and is willing to work with Kenya to make bilateral cooperation in artificial intelligence (AI) a model of China-Africa cooperation.",
+      "headline": "Wang Yi says China is willing to work with Kenya on AI cooperation",
+      "summary": "China’s Wang Yi said China is willing to work with Kenya, a founding member of WAICO, to make bilateral AI cooperation a model of China-Africa cooperation."
+    },
+    "native_decision_quote": "Mudavadi said that Kenya is honored to be a founding member of WAICO and firmly supports China's visions and initiatives on global issues including AI.",
+    "native_ai_quote": "Wang, also a member of the Political Bureau of the Communist Party of China Central Committee, said that China appreciates Kenya for taking the lead in joining WAICO, and is willing to work with Kenya to make bilateral cooperation in artificial intelligence (AI) a model of China-Africa cooperation."
+  }
+]
