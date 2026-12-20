@@ -15,6 +15,16 @@ test('security-related headline does not switch to whole-sample views while codi
  assert.equal(coded.name,'security-related');assert.equal(coded.views.value,100);
 });
 
+test('comment analysis stays pending when English text exists but classification has not finished',()=>{
+ const start=source.indexOf('function renderResponses('),end=source.indexOf('function renderMap(',start);
+ const nodes=new Map();const $=selector=>{if(!nodes.has(selector))nodes.set(selector,{textContent:'',innerHTML:''});return nodes.get(selector);};
+ const scope={$,MonitorMap:{responses:()=>({total:0}),latest:rows=>rows},num:String};
+ vm.runInNewContext(source.slice(start,end)+';this.renderResponses=renderResponses;',scope);
+ scope.renderResponses([{retained_comments:0,label:null}],true);
+ assert.equal(nodes.get('#response-count').textContent,'COMMENTS PENDING');
+ assert.match(nodes.get('#responses').innerHTML,/public comment counters/);
+});
+
 test('pagination reaches every saved record exactly once without an unbounded page',()=>{
  const start=source.indexOf('function pageWindow('),end=source.indexOf('function pageControls(',start);
  const scope={};vm.runInNewContext(source.slice(start,end)+';this.pageWindow=pageWindow;',scope);
