@@ -1,0 +1,56 @@
+[
+  {
+    "id": "65a838ca9ddc94af181a",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-20T22:41:00Z",
+    "source_url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/12/backgrounder--federal-government-builds-strong-infrastructure-across-the-yukon.html",
+    "source_evidence_fingerprint": "e902010f03412ba88c201b9c66e1c60f2c754646153b1c31a8ede7fc9ed32292",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/12/backgrounder--federal-government-builds-strong-infrastructure-across-the-yukon.html",
+      "title": "Backgrounder : Federal government builds strong infrastructure across the Yukon",
+      "published_at": "2026-12-10T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "3d6358d985b0bb864acd05907517a360c7aa9f06fd5fb3e70617a063ed31bd33",
+    "reviewed_translation_sha256": "3d6358d985b0bb864acd05907517a360c7aa9f06fd5fb3e70617a063ed31bd33",
+    "rejected_request_sha256": "f524c2065817456e3909794da91f5ed2123bf85968a4fa1d24096c744ca05e08",
+    "rejected_response_sha256": "dc8e271ab9cc80ebdefa4e3142649998617fe128bcb1aa3adda078a4de8de69c",
+    "review_note": "The federal backgrounder lists 23 recipients. The annual amount can include program costs, so the individual allocations need not total that amount. The rejected sentence ends in an invisible formatting character.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": null
+    },
+    "rejected_english_summary_only": true,
+    "english_summary": "Canada is providing $18.75 million for local infrastructure in Yukon in 2026–27. The 23 recipients include First Nations, municipalities and the territorial government on behalf of unincorporated communities.",
+    "reviewed_diagnostic_change": {
+      "commit": "83c5b222d0d0be48d9fc310dd58ea712bcaf10a9",
+      "saved": [
+        {
+          "field": "short_english_summary",
+          "artifact": "unsupported_format_character_U+200C"
+        },
+        {
+          "field": "short_english_summary",
+          "artifact": "unfinished_summary_sentence"
+        }
+      ],
+      "current": [
+        {
+          "field": "short_english_summary",
+          "artifact": "because,‌"
+        },
+        {
+          "field": "short_english_summary",
+          "artifact": "unsupported_format_character_U+200C"
+        },
+        {
+          "field": "short_english_summary",
+          "artifact": "unfinished_summary_sentence"
+        }
+      ]
+    }
+  }
+]
