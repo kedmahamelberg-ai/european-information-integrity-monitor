@@ -1,0 +1,32 @@
+[
+  {
+    "id": "5983b7bfcb2d2d08c17a",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-20T04:34:00Z",
+    "source_url": "https://www.canada.ca/en/department-national-defence/news/2026/12/canada-advances-naval-fleet-renewal-with-naming-of-future-hmcs-preserver.html",
+    "source_evidence_fingerprint": "29e89f6636ff580e1ae2a5a8d38e24b60d209cd3f8dac73c8b5b8ea2e72a1133",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/department-national-defence/news/2026/12/canada-advances-naval-fleet-renewal-with-naming-of-future-hmcs-preserver.html",
+      "title": "Canada advances naval fleet renewal with naming of future HMCS Preserver",
+      "published_at": "2026-12-18T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "1f629eb1d5e19b747770ccdd08823d501f11b7a7e0a10707e3ce80bde14364de",
+    "reviewed_translation_sha256": "1f629eb1d5e19b747770ccdd08823d501f11b7a7e0a10707e3ce80bde14364de",
+    "rejected_request_sha256": "bd55e97c39e0b5eba5c3edd2f69f64366c9f86b128dec2a0c960bbef3c08e2d2",
+    "rejected_response_sha256": "60215f41c9925221921f17a3bb4fef0967cafd886e87f0179ddf181421397634",
+    "review_note": "The full National Defence release locates the naming at Seaspan’s Vancouver Shipyards in North Vancouver. Vancouver was the dateline and the harbour for a later launch. The rejected ticker ends in “with”. Repair only the location and copy, preserving the failed topic review and all evidence.",
+    "review_scope": [
+      "english_summary",
+      "ticker_message"
+    ],
+    "copy_before": {
+      "english_summary": "Canada officially named its second Joint Support Ship, the future HMCS Preserver, in Vancouver ahead of its launch. The two ships are expected to restore naval replenishment-at-sea capability; Preserver is expected to enter service on the East Coast.",
+      "ticker_message": null
+    },
+    "rejected_topic_copy_only": true,
+    "english_summary": "Canada named its second Joint Support Ship, the future HMCS Preserver, in North Vancouver ahead of its launch. The two ships will allow the navy to resupply vessels at sea. Preserver is expected to serve on the East Coast.",
+    "ticker_message": "Canada named the future HMCS Preserver in North Vancouver ahead of its launch."
+  }
+]
