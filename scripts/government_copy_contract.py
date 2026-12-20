@@ -342,9 +342,16 @@ def unsupported_copy_artifacts(source, fields):
                             _COPY_JOINED_FOR_CHAIN,_COPY_OBSERVED_COPY_FUSION)
             for match in pattern.finditer(value)
             if match[0].casefold() not in original]
+    metal_origin = (("surtax" in original or "tariff" in original)
+                    and ("melted and poured" in original or "smelted and cast" in original))
     for field, value in fields.items():
         if not isinstance(value, str):
             continue
+        if metal_origin and field in {"summary", "short_english_summary", "english_summary", "ticker_message"}:
+            match = re.search(r"\bwhere (?:the )?(?:metal|steel|alumin(?:i)?um) (?:was |is )?"
+                              r"(?:first|originally) processed\b", value, re.I)
+            if match and match[0].casefold() not in original:
+                issues.append({"field": field, "artifact": "imprecise_metal_origin_test"})
         issues.extend({'field': field, 'artifact': f'unsupported_format_character_U+{ord(char):04X}'}
                       for char in sorted(set(value))
                       if unicodedata.category(char) == 'Cf' and char not in (source or ''))
