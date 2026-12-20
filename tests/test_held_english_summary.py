@@ -54,3 +54,14 @@ class HeldSummaryTests(unittest.TestCase):
                       {'rejected_output':{}}, {'copy_issues':[]}):
             item = dict(self.item, classification_diagnostics=dict(self.item['classification_diagnostics'], **delta))
             self.assertEqual(apply_confirmed_corrections([item], [self.review]), ([], ['test']))
+
+    def test_unfinished_requires_reproducible_rejection(self):
+        diag = self.item['classification_diagnostics']
+        diag['copy_issues'][0]['artifact'] = 'unfinished_summary_sentence'
+        for ending, accepted in (('.', False), (',;', True)):
+            diag['rejected_output']['short_english_summary'] = 'one ' * 35 + 'year' + ending
+            self.review['rejected_response_sha256'] = digest(diag['rejected_output'])
+            expected = (['test'], []) if accepted else ([], ['test'])
+            self.assertEqual(apply_confirmed_corrections([self.item], [self.review]), expected)
+            self.assertEqual(self.item['classification_status'], 'needs_review')
+            self.assertEqual(self.item.get('english_summary'), self.review['english_summary'] if accepted else None)

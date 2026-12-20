@@ -1,0 +1,29 @@
+[
+  {
+    "id": "c77eedc5e0e41e9d507f",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-20T12:34:00Z",
+    "source_url": "https://www.canada.ca/en/public-services-procurement/news/2026/12/government-launches-major-projects-infrastructure-canada-to-deliver-major-infrastructure-projects-that-support-defence-and-national-security.html",
+    "source_evidence_fingerprint": "cb8c27df08ee2d419f7411e12fd57b25af76fe5d97cabc042920a9391cecb7bd",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/public-services-procurement/news/2026/12/government-launches-major-projects-infrastructure-canada-to-deliver-major-infrastructure-projects-that-support-defence-and-national-security.html",
+      "title": "Government launches Major Projects Infrastructure Canada to deliver major infrastructure projects that support defence and national security",
+      "published_at": "2026-12-14T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "150249aa5aa32fddfd2e30d3b4a4d412568fa20a5acd0248a2cf6a1b210cd6b4",
+    "reviewed_translation_sha256": "150249aa5aa32fddfd2e30d3b4a4d412568fa20a5acd0248a2cf6a1b210cd6b4",
+    "rejected_request_sha256": "617a22866d97371b458a058e72fa76997af874251f2034124f1ed8e8c7e41597",
+    "rejected_response_sha256": "752c24964d66671eb2a988803ba22fe99b9441bb3f0f515bbd47ddc7f281b375",
+    "review_note": "Full 14 December PSPC release checked against the exact saved original. The rejected budget sentence ends in malformed punctuation. Retain the classification hold and describe the mandate and initial projects.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": null
+    },
+    "rejected_english_summary_only": true,
+    "english_summary": "Canada established Major Projects Infrastructure Canada, a Crown corporation that will provide engineering, procurement and project management expertise for defence infrastructure. Its first projects are the Mackenzie Valley Highway and the Taltson Hydro Expansion."
+  }
+]
