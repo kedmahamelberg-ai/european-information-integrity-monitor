@@ -26,12 +26,12 @@ for p in source.rglob("*"):
 gov_state = ROOT / "data" / "government_state.json"
 gov_public = out / "government-data.json"
 MAX_GOVERNMENT_SNAPSHOT_BYTES = 25_000_000
+state = json.loads(gov_state.read_text()) if gov_state.exists() else {}
 if not gov_public.exists():
     # A normal site rebuild must publish the committed government checkpoint.
     # Keep a newer live snapshot when the daily collector has advanced beyond it.
     snapshot = None
     if gov_state.exists():
-        state = json.loads(gov_state.read_text())
         snapshot = {
             "as_of": state.get("last_successful_collection_end"),
             "checkpoint_run_id": (state.get("classification_progress") or {}).get("run_id"),
@@ -86,7 +86,11 @@ if full["items"]:
     apply_opening_archive_reviews(additions)
     if len(additions) > len(full["items"]):
         full["items"] = sorted(additions.values(), key=lambda row: row.get("published_at", ""), reverse=True)
-full['items']=[public_government_item(item) for item in full['items']]
+from government_reviews import project_government_rows
+saved_reviews = load_confirmed_corrections(ROOT / 'data' / 'government_corrections.json')
+saved_rows = state.get('items', [])
+full['items'] = project_government_rows(full['items'], saved_rows, saved_reviews)
+del saved_rows
 gov_public.write_text(json.dumps(full,ensure_ascii=False,indent=2)+'\n')
 (out / "government-display.json").write_text(json.dumps(
     display_snapshot(json.loads(gov_public.read_text())), ensure_ascii=False,
