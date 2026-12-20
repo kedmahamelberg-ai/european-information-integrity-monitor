@@ -98,10 +98,11 @@ function archivedWeek(){
  return selected!=='all'&&!data.batches.some(b=>b.id===selected)?(data.history||[]).find(b=>b.id===selected):null;
 }
 function renderArchivedWeek(week){
+ const pending=week.sampled_videos>0&&week.classified_videos===0;
  const counts=[['Sampled videos',week.sampled_videos],['Classified videos',week.classified_videos],['Security-related videos',week.security_related_videos]];
- $('#stats').innerHTML=counts.map(([label,value])=>`<div class="stat"><span>${esc(label)}</span><b>${num(value)}</b><small>Verified weekly total · ${esc(week.id)}</small></div>`).join('');
- $('#situation-brief').innerHTML=`<strong>${esc(week.id)} · ARCHIVED WEEK</strong><span>${num(week.security_related_videos)} security-related of ${num(week.classified_videos)} classified videos</span><span>Only verified weekly totals remain.</span>`;
- $('#historical-week-summary').innerHTML=`<h2>${esc(week.id)} · weekly totals</h2><p>The three counts above were preserved before the 30-day source retention period ended. Video links, engagement, comments, country and topic breakdowns are unavailable for this week. Choose a detailed week for the map and source panels.</p>${(data.history_missing||[]).includes(MONITOR_START_WEEK)?`<p>Monitoring began 4 October 2026 (${MONITOR_START_WEEK}); that launch week's totals could not be verified after retention.</p>`:''}`;
+ $('#stats').innerHTML=counts.map(([label,value],index)=>`<div class="stat"><span>${esc(label)}</span><b>${pending&&index>0?'Pending':num(value)}</b><small>${pending&&index>0?'English evidence unavailable at last retained snapshot':'Verified weekly total'} · ${esc(week.id)}</small></div>`).join('');
+ $('#situation-brief').innerHTML=`<strong>${esc(week.id)} · ARCHIVED WEEK</strong><span>${pending?'Classification pending when source detail expired':`${num(week.security_related_videos)} security-related of ${num(week.classified_videos)} classified videos`}</span><span>${pending?'Do not interpret the missing classifications as zero related videos or comments.':'Only verified weekly totals remain.'}</span>`;
+ $('#historical-week-summary').innerHTML=`<h2>${esc(week.id)} · weekly totals</h2><p>${pending?'Only the sampled-video count was verified before the 30-day source retention period ended. Classification and audience analysis remained pending.':'The three counts above were preserved before the 30-day source retention period ended.'} Video links, engagement, comments, country and topic breakdowns are unavailable for this week. Choose a detailed week for the map and source panels.</p>${(data.history_missing||[]).includes(MONITOR_START_WEEK)?`<p>Monitoring began 4 October 2026 (${MONITOR_START_WEEK}); that launch week's totals could not be verified after retention.</p>`:''}`;
  $('#historical-week-summary').hidden=false;
  $('#snapshot').textContent=`ARCHIVED WEEKLY TOTAL · ${week.id}`;
  renderGovernment();
