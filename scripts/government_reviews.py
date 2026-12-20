@@ -1018,7 +1018,7 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                         or not isinstance(rejected.get('short_english_summary'), str)):
                     stale.append(item['id'])
                     continue
-                from government_copy_contract import unsupported_copy_artifacts
+                from government_copy_contract import unsupported_copy_artifacts, reviewed_chain_diagnostic
                 issues = diagnostics.get('copy_issues')
                 over_limit = (issues == [{'field':'short_english_summary', 'artifact':'summary_exceeds_45_words'}]
                               and len(rejected['short_english_summary'].split()) > 45)
@@ -1032,7 +1032,8 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                                      and isinstance(msg.get('content'), str)
                                      and native in msg['content']
                                      for msg in request['input'])
-                             and unsupported_copy_artifacts(native, rejected) == issues)
+                             and (unsupported_copy_artifacts(native, rejected) == issues
+                                  or reviewed_chain_diagnostic(native, rejected, issues)))
                 if not (over_limit or malformed):
                     stale.append(item['id'])
                     continue

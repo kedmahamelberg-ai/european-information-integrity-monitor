@@ -287,6 +287,23 @@ def summary_tail_issues(source, fields):
             yield {'field': field, 'artifact': tail}
 
 
+def _source_chain(original, match):
+    # The source may continue with a designation after a complete place name.
+    token = match[0].strip().rstrip('.!?').casefold()
+    return re.search(r'(?<![\w-])' + re.escape(token) + r'(?![\w-])', original) is not None
+
+
+def reviewed_chain_diagnostic(source, rejected, issues):
+    """Recognize the old punctuation-only hold on a verified source compound."""
+    value = rejected.get('short_english_summary', '')
+    match = _COPY_GARBLED_HYPHEN_CHAIN.search(value)
+    return bool(match and match[0].strip().endswith(('.', '!', '?'))
+                and match[0].casefold() not in source.casefold()
+                and _source_chain(source.casefold(), match)
+                and issues == [{'field': 'short_english_summary', 'artifact': match[0]}]
+                and not unsupported_copy_artifacts(source, rejected))
+
+
 def fused_copy_artifacts(source,fields):
     """Only observed spacing corruptions; never split words by dictionary guess."""
     original=(source or '').casefold()
@@ -294,7 +311,8 @@ def fused_copy_artifacts(source,fields):
             for field,value in fields.items() if isinstance(value,str)
             for pattern in (_COPY_FUSED_AI,_COPY_OBSERVED_FUSION,_COPY_AI_WORD_FUSION,_COPY_OBSERVED_MALFORMATION,_COPY_JOINED_CONJUNCTION,_COPY_GARBLED_COMPOUND_QUESTION,
                             _COPY_CURRENCY_FUSION,_COPY_JOINED_YEAR,_COPY_JOINED_COMMA,_COPY_GARBLED_HYPHEN_CHAIN,_COPY_GARBLED_EU_STRATEGY,_COPY_JOINED_NUMBER_QUESTION,_COPY_GARBLED_CANDIDATE_STATUS,_COPY_GARBLED_EMDASH_QUESTION)
-            for match in pattern.finditer(value) if match[0].casefold() not in original]
+            for match in pattern.finditer(value) if match[0].casefold() not in original
+            and not (pattern is _COPY_GARBLED_HYPHEN_CHAIN and _source_chain(original, match))]
 
 
 def collapsed_source_phrases(source, value):
@@ -345,7 +363,8 @@ def unsupported_copy_artifacts(source, fields):
                             _COPY_JOINED_ARTICLE_YEAR,_COPY_BROKEN_SENTENCE_END,
                             _COPY_JOINED_FOR_CHAIN,_COPY_OBSERVED_COPY_FUSION)
             for match in pattern.finditer(value)
-            if match[0].casefold() not in original]
+            if match[0].casefold() not in original
+            and not (pattern is _COPY_GARBLED_HYPHEN_CHAIN and _source_chain(original, match))]
     metal_origin = (("surtax" in original or "tariff" in original)
                     and ("melted and poured" in original or "smelted and cast" in original))
     for field, value in fields.items():

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "4e3d3ad6c4b33eac6a53",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-20T13:39:00Z",
+    "source_url": "https://www.canada.ca/en/parks-canada/news/2026/12/prince-edward-island-national-park-115-million-investment-in-critical-infrastructure-and-heritage-assets0.html",
+    "source_evidence_fingerprint": "7d987455a7bff748efc70c96e55616601f3713e41372e5398a247d2ee36dd322",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/parks-canada/news/2026/12/prince-edward-island-national-park-115-million-investment-in-critical-infrastructure-and-heritage-assets0.html",
+      "title": "Prince Edward Island National Park Investments in Critical Infrastructure and Heritage Assets",
+      "published_at": "2026-12-10T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "d83c6c13660ff87edb0a293134333cca4e88fb7f7c3ca66ea5b3ba0ca92fb869",
+    "reviewed_translation_sha256": "d83c6c13660ff87edb0a293134333cca4e88fb7f7c3ca66ea5b3ba0ca92fb869",
+    "rejected_request_sha256": "fcfbb1df243a4d74d2a14b187f6cbfa8bb801d5221e2d0fbd5562bbe54eccfa8",
+    "rejected_response_sha256": "a7fec92f5e19f7051d09f9958fc995b5e8984b2333dcc0ba6e93628939b246af",
+    "review_note": "Full Parks Canada backgrounder checked. The historic site name appears verbatim before National Historic Site. A sentence-ending period caused the false hold. Preserve the review status and provenance.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": null
+    },
+    "rejected_english_summary_only": true,
+    "english_summary": "Canada is investing about $11.5 million in Prince Edward Island National Park. Projects include improving campground access, restoring fish passage at Cavendish Grove and protecting the historic building at Dalvay-by-the-Sea."
+  }
+]
