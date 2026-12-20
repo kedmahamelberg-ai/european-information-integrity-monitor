@@ -1,0 +1,29 @@
+[
+  {
+    "id": "ba8cf72219e52ee8b6c2",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-20T20:41:00Z",
+    "source_url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/12/canada-and-nova-scotia-commit-more-than-1-billion-to-strengthen-communities-and-build-for-the-future.html",
+    "source_evidence_fingerprint": "feaaf0e8a8c7105215915d0bff788d8adcd900ad7834d1b83aa4994670971086",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/12/canada-and-nova-scotia-commit-more-than-1-billion-to-strengthen-communities-and-build-for-the-future.html",
+      "title": "Canada and Nova Scotia commit more than $1 Billion to strengthen communities and build for the future",
+      "published_at": "2026-12-11T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "f18f0431f354d3ae656835d17db0a8f53a87759facb8e393248eaa176c0ccab6",
+    "reviewed_translation_sha256": "f18f0431f354d3ae656835d17db0a8f53a87759facb8e393248eaa176c0ccab6",
+    "rejected_request_sha256": "4b490ff3c6435083cdd26058804d65cb1e49ca568caef7007a7a1790f609a6f1",
+    "rejected_response_sha256": "6bbe5b93c68f31e374fa6fdf69b501a3d44daadeebdcb00f79987162198f0078",
+    "review_note": "The release confirms matching contributions and specifies the federal amount in Quick facts. The separate community stream is excluded. The rejected sentence ends with a mixed-script fragment.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": null
+    },
+    "rejected_english_summary_only": true,
+    "english_summary": "Canada committed $542.95 million to infrastructure in Nova Scotia, and the province agreed to match it. The agreement covers infrastructure needed for new homes, upgrades to health care facilities and support for post-secondary institutions."
+  }
+]
