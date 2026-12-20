@@ -107,9 +107,9 @@ function renderArchivedWeek(week){
  renderGovernment();
 }
 function sum(v,k){const ns=v.map(x=>x.engagement?.[k]).filter(x=>x!=null);return {value:ns.length?ns.reduce((a,b)=>a+b,0):null,n:ns.length};}
-function headlineEngagement(sampled,related,pending){
- const scope=pending?sampled:related;
- return {name:pending?'sampled':'security-related',count:scope.length,views:sum(scope,'views'),likes:sum(scope,'likes')};
+function headlineEngagement(related,pending){
+ if(pending)return {name:'security-related',count:0,views:{value:null,n:0},likes:{value:null,n:0}};
+ return {name:'security-related',count:related.length,views:sum(related,'views'),likes:sum(related,'likes')};
 }
 function dateLabel(){
  const mode=$('#date-range').value;
@@ -143,8 +143,8 @@ function render(){
  $("#snapshot").textContent=`SNAPSHOT ${new Date(data.as_of).toLocaleString()}`;
  // Repeated weekly observations of one video must not inflate cumulative views.
  const uniqueRelated=[...related.reduce((m,x)=>{const old=m.get(x.id);if(!old||(x.engagement?.captured_at||'')>(old.engagement?.captured_at||''))m.set(x.id,x);return m;},new Map()).values()];
- const headline=headlineEngagement(selectedInventory,uniqueRelated,pendingSelection);
- $("#stats").innerHTML=`<div class="stat"><span>Sampled YouTube videos in selection</span><b>${num(selectedCoverage.sampled)}</b><small><a href="#evidence">Browse sampled videos ↗</a> · ${pendingSelection?"classification pending":`${num(selectedCoverage.classified)} classified · ${num(uniqueRelated.length)} security-related`}</small></div><div class="stat stat-hero"><span>Views on ${headline.name} videos</span><b>${num(headline.views.value)}</b><small>Lifetime views · ${headline.views.n}/${headline.count} counters available · ${pendingSelection?'security-related total awaits classification':'not unique viewers'}</small></div><div class="stat"><span>Likes on ${headline.name} videos</span><b>${num(headline.likes.value)}</b><small>${headline.likes.n}/${headline.count} counters available${pendingSelection?' · security-related total awaits classification':''}</small></div>`;
+ const headline=headlineEngagement(uniqueRelated,pendingSelection);
+ $("#stats").innerHTML=`<div class="stat"><span>Sampled YouTube videos in selection</span><b>${num(selectedCoverage.sampled)}</b><small><a href="#evidence">Browse sampled videos ↗</a> · ${pendingSelection?"classification pending":`${num(selectedCoverage.classified)} classified · ${num(uniqueRelated.length)} security-related`}</small></div><div class="stat stat-hero"><span>Views on ${headline.name} videos</span><b>${pendingSelection?'Pending':num(headline.views.value)}</b><small>${pendingSelection?'Awaiting English evidence and classification; sampled-video lifetime views appear below':`Lifetime views · ${headline.views.n}/${headline.count} counters available · not unique viewers`}</small></div><div class="stat"><span>Likes on ${headline.name} videos</span><b>${pendingSelection?'Pending':num(headline.likes.value)}</b><small>${pendingSelection?'Awaiting classification':`${headline.likes.n}/${headline.count} counters available`}</small></div>`;
  const missingText=Math.max(0,selectedCoverage.sampled-selectedCoverage.saved), pendingCoding=Math.max(0,selectedCoverage.saved-selectedCoverage.classified);
  const reviewedAllWeeks=data.review_history?.reviewed_videos_since_launch;
  const reviewHistoryNote=Number.isInteger(reviewedAllWeeks)?` Across all monitoring weeks, ${reviewedAllWeeks} videos have been human reviewed, including archived weeks.`:'';
@@ -189,8 +189,9 @@ function responseLegend(r){
 function renderResponses(v){
  const r=MonitorMap.responses(v);
  const retained=MonitorMap.latest(v).reduce((n,x)=>n+(x.retained_comments||0),0);
- $('#response-count').textContent=`${num(r.total)} COMMENTS`;
- $('#responses').innerHTML=responseLegend(r)+`<p class="small">${r.human_reviewed} human-reviewed · ${r.total-r.human_reviewed} AI-only. ${Math.max(0,retained-r.total)} retained comments in this selection await classification. Latest saved comments per unique video. Praise of presentation is separate from agreement with the main message. Counts describe retained comments, not population opinion.</p>`;
+ const pending=v.length===0 && rows(true,true).length>0;
+ $('#response-count').textContent=pending?'COMMENTS PENDING':`${num(r.total)} COMMENTS`;
+ $('#responses').innerHTML=pending?'<p class="small">This selection has no classified videos yet. YouTube’s public comment counters may be available below, but comments cannot be analysed for agreement or sentiment until complete English video evidence is recovered and the comment collection runs.</p>':responseLegend(r)+`<p class="small">${r.human_reviewed} human-reviewed · ${r.total-r.human_reviewed} AI-only. ${Math.max(0,retained-r.total)} retained comments in this selection await classification. Latest saved comments per unique video. Praise of presentation is separate from agreement with the main message. Counts describe retained comments, not population opinion.</p>`;
 }
 function renderMap(){
  const all=rows(), layer=$('#metric').value, field=$('#response-metric').value;
