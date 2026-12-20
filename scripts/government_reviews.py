@@ -1723,3 +1723,29 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             item.pop("withhold_reason", None)
         applied.append(item["id"])
     return applied, stale
+
+
+def project_government_rows(rows, saved, corrections):
+    """Revalidate held summaries with their original evidence at the final projection."""
+    reviews = {r['id']: r for r in corrections if r.get('rejected_english_summary_only') is True}
+    originals = {row['id']: row for row in saved if row.get('id') in reviews}
+    result = []
+    for row in rows:
+        ident = row.get('id')
+        projected = public_government_item(row)
+        if ident in originals and 'english_summary' not in projected:
+            original = originals[ident]
+            summary = reviews[ident].get('english_summary')
+            # Only carry forward already saved copy. Never fill from a different
+            # revision, replace an edit or expose private checkpoint fields.
+            if (summary and original.get('english_summary') == summary
+                    and row.get('english_summary') in (None, summary)):
+                check = copy.deepcopy(original)
+                applied, _ = apply_confirmed_corrections([check], [reviews[ident]])
+                if applied == [ident]:
+                    verified = public_government_item(check)
+                    if (verified.get('english_summary') == summary
+                            and verified == dict(row, english_summary=summary)):
+                        projected = verified
+        result.append(projected)
+    return result

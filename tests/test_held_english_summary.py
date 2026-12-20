@@ -95,3 +95,28 @@ class HeldSummaryTests(unittest.TestCase):
         self.assertTrue(reviewed_chain_diagnostic(source, fields, issues))
         self.assertFalse(reviewed_chain_diagnostic(source, fields, issues * 2))
         self.assertFalse(reviewed_chain_diagnostic('Other park', fields, issues))
+
+    def test_build_projection_keeps_only_exact_checkpoint_summary(self):
+        from government_reviews import public_government_item, project_government_rows
+        from government_display import display_snapshot
+        self.item['text'] += ' Work at Dalvay-by-the-Sea National Historic Site.'
+        text = self.item['english_translation'] = self.item['text']
+        diag = self.item['classification_diagnostics']
+        diag['source_text'] = diag['request']['input'][0]['content'] = text
+        diag['request_sha256'] = self.review['rejected_request_sha256'] = digest(diag['request'])
+        sha = hashlib.sha256(text.encode()).hexdigest()
+        diag['source_sha256'] = self.review['reviewed_native_sha256'] = self.review['reviewed_translation_sha256'] = sha
+        summary = self.review['english_summary'] = self.item['english_summary'] = 'Work at Dalvay-by-the-Sea.'
+        first = public_government_item(self.item)
+        stripped = public_government_item(first)
+        self.assertNotIn('english_summary', stripped)
+        for row in (first, stripped):
+            result = project_government_rows([row], [self.item], [self.review])
+            self.assertEqual(result, [first])
+            self.assertNotIn('text', result[0])
+            self.assertEqual(display_snapshot({'items': result})['items'][0]['english_summary'], summary)
+        for changes in ({'url':'changed'}, {'source_revision_pending':True}, {'human_reviewed':True}):
+            row = dict(stripped, **changes)
+            self.assertNotIn('english_summary', project_government_rows([row], [self.item], [self.review])[0])
+        self.assertEqual(project_government_rows([stripped], [], [self.review]), [stripped])
+        self.assertEqual(project_government_rows([stripped], [self.item], [dict(self.review, rejected_request_sha256='wrong')]), [stripped])
