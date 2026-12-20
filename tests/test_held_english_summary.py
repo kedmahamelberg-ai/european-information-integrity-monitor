@@ -65,3 +65,19 @@ class HeldSummaryTests(unittest.TestCase):
             self.assertEqual(apply_confirmed_corrections([self.item], [self.review]), expected)
             self.assertEqual(self.item['classification_status'], 'needs_review')
             self.assertEqual(self.item.get('english_summary'), self.review['english_summary'] if accepted else None)
+
+    def test_multiple_artifacts_require_full_match_and_source(self):
+        diag = self.item['classification_diagnostics']
+        diag['rejected_output']['short_english_summary'] = 'one ' * 35 + 'year,ᲂ'
+        self.review['rejected_response_sha256'] = digest(diag['rejected_output'])
+        issues = [dict(field='short_english_summary', artifact=a)
+                  for a in ('ᲂ', 'unfinished_summary_sentence')]
+        for saved in (issues[:1], issues[1:], [], issues):
+            diag['copy_issues'] = saved
+            item = copy.deepcopy(self.item)
+            expected = (['test'], []) if saved == issues else ([], ['test'])
+            self.assertEqual(apply_confirmed_corrections([item], [self.review]), expected)
+            self.assertEqual(item['classification_diagnostics'], diag)
+        diag['request']['input'][0]['content'] = 'another document'
+        diag['request_sha256'] = self.review['rejected_request_sha256'] = digest(diag['request'])
+        self.assertEqual(apply_confirmed_corrections([self.item], [self.review]), ([], ['test']))
