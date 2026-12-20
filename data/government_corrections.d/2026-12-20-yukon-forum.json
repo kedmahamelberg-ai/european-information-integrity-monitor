@@ -1,0 +1,72 @@
+[
+  {
+    "id": "16fb84b62667c0bca2e5",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-20T21:37:00Z",
+    "source_url": "https://www.canada.ca/en/crown-indigenous-relations-northern-affairs/news/2026/12/yukon-first-nations-government-of-yukon-and-government-of-canada-leaders-meet-for-the-intergovernmental-forum.html",
+    "source_evidence_fingerprint": "9dcc0576f052c70d3cd5b9f21d30161ba2fc9183325dcfac05a0ad4d3c086f7f",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/crown-indigenous-relations-northern-affairs/news/2026/12/yukon-first-nations-government-of-yukon-and-government-of-canada-leaders-meet-for-the-intergovernmental-forum.html",
+      "title": "Yukon First Nations, Government of Yukon, and Government of Canada leaders meet for the Intergovernmental Forum",
+      "published_at": "2026-12-11T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "99e2e7b79d669f48869ea246fba6238b409b3ca429ea4db96161e6e90a7c8e56",
+    "reviewed_translation_sha256": "99e2e7b79d669f48869ea246fba6238b409b3ca429ea4db96161e6e90a7c8e56",
+    "rejected_request_sha256": "7c89ee00167b8f103de46e7c7119c65cf0aa7280e980f4d5962a7df6a8affb0a",
+    "rejected_response_sha256": "5bee1acbf8bb15d126c35d9c81463fdbe6ad7bb059ed383d4ebf76e5a2284652",
+    "review_note": "The review starts in 2027. The letter of intent supports planning for a healing centre without confirming construction. The rejected text merged words in the final list.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": null
+    },
+    "rejected_english_summary_only": true,
+    "english_summary": "Yukon First Nations, Yukon and Canada updated their forum protocol in Ottawa. In 2027 they will begin reviewing how development projects are assessed. They renewed their commitment to work toward a Yukon First Nations-led healing centre.",
+    "reviewed_diagnostic_change": {
+      "commit": "7739d385789e0255de295f70ba879e47e80bab0a",
+      "saved": [
+        {
+          "field": "short_english_summary",
+          "artifact": ",frastructure"
+        },
+        {
+          "field": "short_english_summary",
+          "artifact": ",security"
+        },
+        {
+          "field": "short_english_summary",
+          "artifact": ",communitypreparedness"
+        },
+        {
+          "field": "short_english_summary",
+          "artifact": ",andenergy"
+        }
+      ],
+      "current": [
+        {
+          "field": "short_english_summary",
+          "artifact": ",frastructure"
+        },
+        {
+          "field": "short_english_summary",
+          "artifact": ",security"
+        },
+        {
+          "field": "short_english_summary",
+          "artifact": ",communitypreparedness"
+        },
+        {
+          "field": "short_english_summary",
+          "artifact": ",andenergy"
+        },
+        {
+          "field": "short_english_summary",
+          "artifact": "andenergy"
+        }
+      ]
+    }
+  }
+]
