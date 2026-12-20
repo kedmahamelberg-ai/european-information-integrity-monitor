@@ -1,0 +1,27 @@
+[
+  {
+    "id": "d14fccf116bbae65e0f8",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-20T00:36:13Z",
+    "source_url": "https://www.canada.ca/en/department-finance/news/2026/12/government-of-canada-announces-surtax-expansion-to-protect-canadas-steel-and-aluminum-industries.html",
+    "source_evidence_fingerprint": "68a49a481d886f6eef683e64fbef4da63d9eb3c7b96f7540b96cd0175bdfce9d",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/department-finance/news/2026/12/government-of-canada-announces-surtax-expansion-to-protect-canadas-steel-and-aluminum-industries.html",
+      "title": "Government of Canada announces surtax expansion to protect Canada’s steel and aluminum industries",
+      "published_at": "2026-12-18T05:00:00+00:00",
+      "source_text_chars": 3637,
+      "translated_text_chars": 3637
+    },
+    "review_note": "Full Finance Canada release matches the saved source hash. Preserve the separate origin tests for steel and aluminum even after processing in another country.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "Canada’s finance minister announced a 25% surtax, effective December 17, 2026, on certain non-U.S. imports containing Russian-origin steel or aluminum, based on where the metal was first processed; existing exceptions remain."
+    },
+    "english_summary": "Effective December 17, 2026, Canada extended its 25% surtax to certain non-U.S. imports containing steel melted and poured in Russia or aluminum smelted and cast there. Existing exceptions remain.",
+    "copy_only": true,
+    "reviewed_source_sha256": "46163263d0d5268aa5f33cd3e8085d515f2cba28b03577372216f497c2bc994d",
+    "source_text_sha256": "46163263d0d5268aa5f33cd3e8085d515f2cba28b03577372216f497c2bc994d"
+  }
+]
