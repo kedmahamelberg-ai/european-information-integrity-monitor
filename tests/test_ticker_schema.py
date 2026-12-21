@@ -23,6 +23,10 @@ class TickerSchemaTests(unittest.TestCase):
                 self.assertIn('explain the exclusion in short_rationale',prompt)
                 self.assertIn('aim for 12 to 14 words about one action',prompt)
                 self.assertIn('instead of joining words or cutting off a phrase',prompt)
+            if kwargs.get('topic_candidates'):
+                prompt=requests[0]['input'][0]['content']
+                self.assertIn('Aim for 12 to 14 words about one confirmed action',prompt)
+                self.assertIn('leave only the ticker empty',prompt)
             pattern=requests[0]['text']['format']['schema']['properties']['ticker_message']['pattern']
             self.assertIsNotNone(re.fullmatch(pattern,' '.join(['word']*18)))
             self.assertIsNone(re.fullmatch(pattern,' '.join(['word']*19)))
