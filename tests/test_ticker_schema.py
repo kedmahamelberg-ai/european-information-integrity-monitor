@@ -17,6 +17,12 @@ class TickerSchemaTests(unittest.TestCase):
             with self.subTest(kwargs=kwargs),patch.dict(os.environ,OPENAI_API_KEY='test'),patch.object(c.urllib.request,'urlopen',side_effect=capture):
                 with self.assertRaisesRegex(RuntimeError,'captured schema'):
                     c.ask_openai('The strategic reserve protects water supply.',**kwargs)
+            if kwargs.get('topic_review'):
+                prompt=requests[0]['input'][0]['content']
+                self.assertIn('If no topic qualifies, leave ticker_message empty',prompt)
+                self.assertIn('explain the exclusion in short_rationale',prompt)
+                self.assertIn('aim for 12 to 14 words about one action',prompt)
+                self.assertIn('instead of joining words or cutting off a phrase',prompt)
             pattern=requests[0]['text']['format']['schema']['properties']['ticker_message']['pattern']
             self.assertIsNotNone(re.fullmatch(pattern,' '.join(['word']*18)))
             self.assertIsNone(re.fullmatch(pattern,' '.join(['word']*19)))

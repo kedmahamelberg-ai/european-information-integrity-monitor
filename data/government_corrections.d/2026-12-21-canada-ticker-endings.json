@@ -1,0 +1,122 @@
+[
+  {
+    "id": "5a9eac3d061bb5cc1b6a",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-21T03:38:00Z",
+    "source_url": "https://www.canada.ca/en/border-services-agency/news/2026/12/cbsa-officers-seize-more-than-18-kg-of-ketamine-at-vancouver-international-airport.html",
+    "source_evidence_fingerprint": "185d2b78dc3cbc210e21711c70805d4db32fae90b821419fb21642d146450eda",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/border-services-agency/news/2026/12/cbsa-officers-seize-more-than-18-kg-of-ketamine-at-vancouver-international-airport.html",
+      "title": "CBSA officers seize more than 18 kg of ketamine at Vancouver International Airport",
+      "published_at": "2026-12-17T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "4911b46a2d2e06437778a41b797eca1bbbb28b7c7743a348f99865fe30a88e20",
+    "reviewed_translation_sha256": "4911b46a2d2e06437778a41b797eca1bbbb28b7c7743a348f99865fe30a88e20",
+    "rejected_request_sha256": "b7331c753f3bfe8312cced69c5a32acbdeb64c5bef8c367c48a3e7380b5cfba2",
+    "rejected_response_sha256": "22e0bfdb485dadb0d97178579d9fae753d302c29d3fc59831e33e3870c127266",
+    "review_note": "The seizure on October 28 involved suspected ketamine. Do not imply a conviction.",
+    "review_scope": [
+      "english_summary",
+      "ticker_message"
+    ],
+    "copy_before": {
+      "english_summary": "On December 17, 2026, the CBSA reported that officers arrested a foreign national seeking entry to Canada after seizing 18.44 kilograms of suspected ketamine at Vancouver International Airport on October 28; the person and drugs were transferred to the RCMP.",
+      "ticker_message": null
+    },
+    "rejected_topic_copy_only": true,
+    "english_summary": "On December 17, 2026, the CBSA reported that officers arrested a foreign national seeking entry to Canada after seizing 18.44 kilograms of suspected ketamine at Vancouver International Airport on October 28; the person and drugs were transferred to the RCMP.",
+    "ticker_message": "Canadian border officers seized 18.44 kilograms of suspected ketamine at Vancouver International Airport."
+  },
+  {
+    "id": "590a058dbe786057a861",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-21T03:38:00Z",
+    "source_url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/12/canada-invests-more-than-882-million-for-rental-homes-in-abbotsford-and-nelson.html",
+    "source_evidence_fingerprint": "d1ac9b1c141a22f1b55cedf78b1cc9e3f4adef021ee2aecbdabc20d2c58d8a52",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/12/canada-invests-more-than-882-million-for-rental-homes-in-abbotsford-and-nelson.html",
+      "title": "Canada invests more than $88.2 million for rental homes in Abbotsford and Nelson",
+      "published_at": "2026-12-16T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "1c45c9f4968e0e3f6f484a92069f240700c540a77af268aa09f93d06930d813c",
+    "reviewed_translation_sha256": "1c45c9f4968e0e3f6f484a92069f240700c540a77af268aa09f93d06930d813c",
+    "rejected_request_sha256": "bb31dc468edd2bc8ac2463798195fdd993cefb50ef1e39205c32e57bef503954",
+    "rejected_response_sha256": "123f81101184bb20b31039f205a1f0632e7c0388bb20587d4566a9dc506e6711",
+    "review_note": "The two projects cover 256 and 55 homes. Preserve the separate city names.",
+    "review_scope": [
+      "english_summary",
+      "ticker_message"
+    ],
+    "copy_before": {
+      "english_summary": "On December 16, 2026, Housing Minister Gregor Robertson announced over $88.2 million in federal loans and joint funding for 311 rental homes in Abbotsford and Nelson, including 11 affordable units in Nelson.",
+      "ticker_message": null
+    },
+    "rejected_topic_copy_only": true,
+    "english_summary": "On December 16, 2026, Housing Minister Gregor Robertson announced over $88.2 million in federal loans and joint funding for 311 rental homes in Abbotsford and Nelson, including 11 affordable units in Nelson.",
+    "ticker_message": "Canada announced financing for 311 rental homes in Abbotsford and Nelson."
+  },
+  {
+    "id": "dbe4e61f5b6ef3eebc0a",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-21T03:38:00Z",
+    "source_url": "https://www.canada.ca/en/crown-indigenous-relations-northern-affairs/news/2026/12/government-of-canada-invests-an-additional-847-million-to-improve-housing-in-indigenous-communities-in-the-northwest-territories.html",
+    "source_evidence_fingerprint": "76989c7a0b84b1d37b30c6de3b0a09628147bbf53d57ec49e0114affcd8d21c7",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/crown-indigenous-relations-northern-affairs/news/2026/12/government-of-canada-invests-an-additional-847-million-to-improve-housing-in-indigenous-communities-in-the-northwest-territories.html",
+      "title": "Government of Canada invests an additional $84.7 million to improve housing in Indigenous communities in the Northwest Territories",
+      "published_at": "2026-12-16T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "f4b88980d5d8f6d0c1db48b3574a83da12fb2c9c3e9ade9ef56ce357e350cc76",
+    "reviewed_translation_sha256": "f4b88980d5d8f6d0c1db48b3574a83da12fb2c9c3e9ade9ef56ce357e350cc76",
+    "rejected_request_sha256": "a2686e7a7421572d185b9da97a3a93517c9cb174d7f501cc995cb64ceb8efd1a",
+    "rejected_response_sha256": "28b3d2dd3ddc8238fdd7fdbec4a5338e6f4f3e374c084dc075b3f26f0213ced4",
+    "review_note": "The transfer agreements are in principle. Keep the top-up separate from cumulative funding.",
+    "review_scope": [
+      "english_summary",
+      "ticker_message"
+    ],
+    "copy_before": {
+      "english_summary": "On December 16, 2026, Minister Rebecca Alty announced an $84.7-million top-up, bringing Northwest Territories First Nation and Métis funding to $209.9 million over seven years. Public Services and Procurement Canada also reached agreements in principle to transfer 34 homes to local Indigenous communities and organizations.",
+      "ticker_message": null
+    },
+    "rejected_topic_copy_only": true,
+    "english_summary": "On December 16, 2026, Minister Rebecca Alty announced an $84.7-million top-up, bringing Northwest Territories First Nation and Métis funding to $209.9 million over seven years. Public Services and Procurement Canada also reached agreements in principle to transfer 34 homes to local Indigenous communities and organizations.",
+    "ticker_message": "Canada added $84.7 million for Indigenous housing in the Northwest Territories."
+  },
+  {
+    "id": "33517c7ab1e381101f1b",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-21T03:38:00Z",
+    "source_url": "https://www.canada.ca/en/canadian-heritage/news/2026/12/member-of-parliament-jean-yves-duclos-announces-permanent-free-admission-to-national-museums-and-the-plains-of-abraham-museum-for-children-and-yout.html",
+    "source_evidence_fingerprint": "ecc2909084390107d7d1fffeea27d07225b0d0bb10acc1ba6cdaebeb7871a186",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/canadian-heritage/news/2026/12/member-of-parliament-jean-yves-duclos-announces-permanent-free-admission-to-national-museums-and-the-plains-of-abraham-museum-for-children-and-yout.html",
+      "title": "Member of Parliament Jean-Yves Duclos announces permanent free admission to national museums and the Plains of Abraham Museum for children and youth under 25",
+      "published_at": "2026-12-16T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "0c447201c905be51600d76f89fda7487c1de0f0b99fced10f61fc23e296d3f4e",
+    "reviewed_translation_sha256": "0c447201c905be51600d76f89fda7487c1de0f0b99fced10f61fc23e296d3f4e",
+    "rejected_request_sha256": "eed748a26e70183754f5564f3c9c42272a41d221ad33467f1b865f61957be362",
+    "rejected_response_sha256": "51b47e1a76faa6320bb555d044a98af1786a3fff0016642a443dc685941cef65",
+    "review_note": "Admission is already free. The capped investment is for five years.",
+    "review_scope": [
+      "english_summary",
+      "ticker_message"
+    ],
+    "copy_before": {
+      "english_summary": "On December 16, 2026, MP Jean-Yves Duclos announced that admission to Canada’s national museums and the Plains of Abraham Museum is permanently free for under-25s from early December. The government will invest up to $46.3 million over five years from 2026–27, plus $11.5 million ongoing.",
+      "ticker_message": null
+    },
+    "rejected_topic_copy_only": true,
+    "english_summary": "On December 16, 2026, MP Jean-Yves Duclos announced that admission to Canada’s national museums and the Plains of Abraham Museum is permanently free for under-25s from early December. The government will invest up to $46.3 million over five years from 2026–27, plus $11.5 million ongoing.",
+    "ticker_message": "Canada made national museum admission permanently free for visitors under 25."
+  }
+]
