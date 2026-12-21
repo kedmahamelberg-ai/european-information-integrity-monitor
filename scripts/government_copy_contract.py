@@ -424,8 +424,6 @@ SOURCE_EVIDENCE_GUIDANCE = (
 )
 
 COPY_FACT_GUIDANCE = (
-    "Preserve the named geographic population for each species described as extinct. "
-    "Never extend a regional finding to an entire species. " +
     SOURCE_EVIDENCE_GUIDANCE + " " +
     "Before returning copy, check each number against its exact source proposition: "
     "actor, action, unit, programme, place and time period. Count a complete enumeration "
