@@ -424,6 +424,8 @@ SOURCE_EVIDENCE_GUIDANCE = (
 )
 
 COPY_FACT_GUIDANCE = (
+    "Preserve the named geographic population for each species described as extinct. "
+    "Never extend a regional finding to an entire species. " +
     SOURCE_EVIDENCE_GUIDANCE + " " +
     "Before returning copy, check each number against its exact source proposition: "
     "actor, action, unit, programme, place and time period. Count a complete enumeration "
@@ -563,8 +565,30 @@ def cabinet_agenda_count_issues(source, fields):
     return issues
 
 
+def extinction_scope_issues(source, fields):
+    """Check paired species with explicit regional population qualifiers."""
+    if 'extinct' not in (source or '').lower():
+        return []
+    issues = []
+    for match in re.finditer(
+            r'\bthe ([\w-]+(?: [\w-]+){0,4}) \(([^()]{1,60}) population\) and the '
+            r'([\w-]+(?: [\w-]+){0,4}) \(([^()]{1,60}) population\)[^.]{0,150}\bconsidered extinct\b',
+            ' '.join(source.split()), re.I):
+        for field in ('short_english_summary', 'english_summary', 'ticker_message'):
+            for sentence in re.split(r'[.!?]', fields.get(field) or ''):
+                if not re.search(r'\bextinct\b', sentence, re.I):
+                    continue
+                for name, region in ((match[1], match[2]), (match[3], match[4])):
+                    # The word Atlantic in Atlantic Walrus is not a location.
+                    if (name.casefold() in sentence.casefold()
+                            and region.casefold() not in sentence.casefold().replace(name.casefold(), '')):
+                        issues.append(dict(field=field, kind='editorial', evidence=match[0],
+                            explanation=f'Keep the {region} population qualifier for {name}.'))
+    return issues
+
+
 def copy_fact_issues(source, fields):
-    issues = (nomination_count_issues(source, fields) + foreign_minister_count_issues(source, fields)
+    issues = (extinction_scope_issues(source, fields) + nomination_count_issues(source, fields) + foreign_minister_count_issues(source, fields)
               + cabinet_agenda_count_issues(source, fields) + faroese_office_issues(source, fields))
     # A summary can repeat the right number but turn a bound into an exact
     # amount. Hold only definite mismatches, never infer an amount or label.
