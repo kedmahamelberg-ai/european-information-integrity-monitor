@@ -147,6 +147,22 @@ def _reviewed_diagnostics_match(correction, diagnostics, current):
                 'commit': commit, 'saved': previous, 'current': current})
 
 
+def administration_terms(country, native, fields):
+    """Use Liechtenstein's official English name, without changing Swiss references."""
+    if (country != "LI" or not re.search(r"\bLandesverwaltung\b", native, re.I)
+            or re.search(r"kanton|schweiz|swiss|canton", native, re.I)):
+        return fields
+    def normalize(value):
+        if isinstance(value, str):
+            return re.sub(r"\bcantonal administration\b", "National Administration", value, flags=re.I)
+        if isinstance(value, list):
+            return [normalize(v) for v in value]
+        if isinstance(value, dict):
+            return {k: normalize(v) for k,v in value.items()}
+        return value
+    return normalize(fields)
+
+
 def apply_confirmed_corrections(items, corrections, *, public=False):
     """Mutate matching items and return (applied IDs, stale IDs)."""
     by_id = {correction["id"]: correction for correction in corrections
@@ -625,6 +641,26 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             bool(item.get("source_text_sha256")))
         if evidence_fingerprint and not citation_fingerprints(item,source_evidence_fingerprint)&allowed_evidence and not repaired_full_source:
             stale.append(item["id"])
+            continue
+        if correction.get('administration_terms_only') is True:
+            native = correction.get('reviewed_source_text') or ''
+            before = correction.get('copy_before') or {}
+            after = administration_terms(item.get('country_code'), native, before)
+            if (correction.get('review_origin') != 'source_reviewed_agent'
+                    or item.get('classification_status') != 'provisional'
+                    or item.get('source_reviewed') or item.get('source_revision_pending')
+                    or item.get('classification_error') or item.get('withhold_reason')
+                    or item.get('model_evaluation_hold') or item.get('classification_diagnostics')
+                    or item.get('url') != correction.get('source_url')
+                    or not evidence_fingerprint or reviewed_hash != hashlib.sha256(native.encode()).hexdigest()
+                    or len(native) != item.get('source_text_chars') or retained_body not in (None, native)
+                    or set(before) != {'english_summary','ticker_message','viewpoints'}
+                    or after == before or {k:item.get(k) for k in before} not in (before,after)):
+                stale.append(item['id'])
+                continue
+            item.update(after)
+            item['source_text_sha256'] = reviewed_hash
+            applied.append(item['id'])
             continue
         if "rejected_single_topic" in correction:
             before = correction["rejected_single_topic"]
