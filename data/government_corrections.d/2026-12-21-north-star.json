@@ -1,0 +1,29 @@
+[
+  {
+    "id": "f1d319f90c8d94158f8f",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-21T01:39:00Z",
+    "source_url": "https://www.canada.ca/en/global-affairs/news/2026/12/remarks-by-the-honourable-anita-anand-minister-of-foreign-affairs-unveiling-north-star-canadas-foreign-policy.html",
+    "source_evidence_fingerprint": "0ef9fa83222b7fec606ca94d817326322c9aad9e1ac10e5d6e930c873c776eff",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/global-affairs/news/2026/12/remarks-by-the-honourable-anita-anand-minister-of-foreign-affairs-unveiling-north-star-canadas-foreign-policy.html",
+      "title": "Remarks by the Honourable Anita Anand, Minister of Foreign Affairs, unveiling North Star: Canada's Foreign Policy",
+      "published_at": "2026-12-09T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "a03fa59a99b2018e8af141b80dbdb26e488e44bd1fd99f715b255dbabd63aca6",
+    "reviewed_translation_sha256": "a03fa59a99b2018e8af141b80dbdb26e488e44bd1fd99f715b255dbabd63aca6",
+    "rejected_request_sha256": "4b3cf2fda366fa0340f55af037f55c8c33a125b2dbeb94ec5351a65ab232418f",
+    "rejected_response_sha256": "5f21b387fa7d4d192ed82f0d23540bb9442a295b10ac39997c89e51a40fedcea",
+    "review_note": "The saved speech and revised official transcript agree on the policy goal, ties with India and proposed coalition work. Remove the mixed-script ending from the rejected summary. Preserve the separate AI decision and review hold.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": null
+    },
+    "rejected_english_summary_only": true,
+    "english_summary": "Foreign Minister Anita Anand presented Canada’s North Star foreign policy to reduce reliance on any one partner. She said Canada is deepening ties with India on artificial intelligence and called for countries to work together on responsible AI development."
+  }
+]
