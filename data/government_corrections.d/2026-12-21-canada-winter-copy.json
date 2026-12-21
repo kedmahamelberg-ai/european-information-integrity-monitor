@@ -1,0 +1,122 @@
+[
+  {
+    "id": "6b4ab06a22056f9b07e4",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-21T04:40:00Z",
+    "source_url": "https://www.canada.ca/en/department-national-defence/news/2026/12/department-of-national-defence-and-canadian-armed-forces-release-report-from-the-independent-review-panel-on-stars-of-military-valour-for-the-afgha.html",
+    "source_evidence_fingerprint": "a96f12c86d774eeaaf06b4f63e20b4b5e6bfd5f9873e874a26d9d71726760b3c",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/department-national-defence/news/2026/12/department-of-national-defence-and-canadian-armed-forces-release-report-from-the-independent-review-panel-on-stars-of-military-valour-for-the-afgha.html",
+      "title": "Department of National Defence and Canadian Armed Forces release report from the Independent Review Panel on Stars of Military Valour for the Afghanistan Campaign",
+      "published_at": "2026-12-16T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "46dd22d2922543cd90fc966e7529cd5f2950579b3f9f7c6630095d4a9850db32",
+    "reviewed_translation_sha256": "46dd22d2922543cd90fc966e7529cd5f2950579b3f9f7c6630095d4a9850db32",
+    "rejected_request_sha256": "ccd2696aa64fd71cf923746ef9ba311e053ff6bfc906571479e0c8f739873bcb",
+    "rejected_response_sha256": "d87f231f223cfecaf883860b69bfcf2949f282dacefe9c90cf5e91cae2e7dfaf",
+    "review_note": "The panel distinguished the 20 Stars from the 89 Medals. Recommendations were accepted, not implemented.",
+    "review_scope": [
+      "english_summary",
+      "ticker_message"
+    ],
+    "copy_before": {
+      "english_summary": "On December 16, 2026, National Defence and the Canadian Armed Forces released an independent panel report finding no further review of Afghanistan’s 20 Stars of Military Valour is needed. They accepted recommendations to strengthen award processes, with implementation led by the Chief of Military Personnel.",
+      "ticker_message": null
+    },
+    "rejected_topic_copy_only": true,
+    "english_summary": "An independent panel found no need to reopen the 20 Stars of Military Valour awarded for Canadian service in Afghanistan. Canada’s defence department and armed forces accepted its recommendations to improve the awards process.",
+    "ticker_message": "An independent panel found no need to reopen the 20 Stars of Military Valour for Afghanistan."
+  },
+  {
+    "id": "4f6d37ebca40bacbc432",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-21T04:40:00Z",
+    "source_url": "https://www.canada.ca/en/health-canada/news/2026/12/modernizing-dental-services-for-children-in-the-yukon.html",
+    "source_evidence_fingerprint": "a7a05d556c2494c975ee0b14a646b1bb8f7593419296a90e37420e26ecdacc58",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/health-canada/news/2026/12/modernizing-dental-services-for-children-in-the-yukon.html",
+      "title": "Modernizing dental services for children in the Yukon",
+      "published_at": "2026-12-16T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "de2b07adca2fabdda36dd3b3918a3a7db18fca92587ea6330864ef288519c4c9",
+    "reviewed_translation_sha256": "de2b07adca2fabdda36dd3b3918a3a7db18fca92587ea6330864ef288519c4c9",
+    "rejected_request_sha256": "3cbf931705b78890a6f7a8d5c115a8eaca1de85fc40972a7777b6e24575a167e",
+    "rejected_response_sha256": "0841bbb64c576e80379f9206dcff0ac79c8ac6007a204798ad446338eaf72aad",
+    "review_note": "Digital radiography is planned. The nationwide dental plan is separate.",
+    "review_scope": [
+      "english_summary",
+      "ticker_message"
+    ],
+    "copy_before": {
+      "english_summary": "On December 16, 2026, federal and Yukon officials announced over $1.1 million for a Yukon Children’s Dental Program project to introduce digital X-rays, improve records-sharing and care coordination, and strengthen dental services for children, including in remote and rural communities.",
+      "ticker_message": null
+    },
+    "rejected_topic_copy_only": true,
+    "english_summary": "On December 16, 2026, federal and Yukon officials announced over $1.1 million for a Yukon Children’s Dental Program project to introduce digital X-rays, improve records-sharing and care coordination, and strengthen dental services for children, including in remote and rural communities.",
+    "ticker_message": "Canada is funding digital X-rays for children’s dental care in Yukon."
+  },
+  {
+    "id": "b49564095f734c09ea16",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-21T04:40:00Z",
+    "source_url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/government-of-canada-highlights-more-than-142-million-to-grow-canadas-food-processing-sector.html",
+    "source_evidence_fingerprint": "8d723065814d427da70caee38bc0bddf55ea487e01de9dc9a4eafa368f3de633",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/government-of-canada-highlights-more-than-142-million-to-grow-canadas-food-processing-sector.html",
+      "title": "Government of Canada highlights more than $142 million to grow Canada’s food processing sector",
+      "published_at": "2026-12-16T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "3c0163d652e4142658238bce6b5b365831d51df95040d4548d34a29dde6b3e49",
+    "reviewed_translation_sha256": "3c0163d652e4142658238bce6b5b365831d51df95040d4548d34a29dde6b3e49",
+    "rejected_request_sha256": "13a87ea0ae70c305e370c4c5a002ec5018df8a0803787d2e198ed730937d8a94",
+    "rejected_response_sha256": "5d4f1e522934bba3086a8a3f4d998006fd1497adf289aa62300b8ceb03027f8b",
+    "review_note": "The first intake exceeds $142 million. The $17.7 million project forms part of it.",
+    "review_scope": [
+      "english_summary",
+      "ticker_message"
+    ],
+    "copy_before": {
+      "english_summary": "On December 16, 2026, Canada highlighted a $142 million Strategic Response Fund envelope and announced three new food-processing funding opportunities. It is investing $17.7 million in Punjab Milk Foods Inc. for a commercial-scale milk-to-ghee facility.",
+      "ticker_message": null
+    },
+    "rejected_topic_copy_only": true,
+    "english_summary": "Canada highlighted more than $142 million for the first round of Strategic Response Fund projects supporting food security. That includes $17.7 million for Punjab Milk Foods to make ghee directly from milk and reduce reliance on imported butterfat.",
+    "ticker_message": "Canada is investing $17.7 million in Punjab Milk Foods to reduce butterfat imports."
+  },
+  {
+    "id": "414c3c0c6ab4630651ec",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-21T04:40:00Z",
+    "source_url": "https://www.canada.ca/en/canadian-coast-guard/news/2026/12/annual-closure-of-canadian-coast-guards-seasonal-search-and-rescue-stations-in-atlantic-canada.html",
+    "source_evidence_fingerprint": "97ac3f36adbff15e57a0ec2b36f3dfbd49d1eab880994278a3e10e7a72510187",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/canadian-coast-guard/news/2026/12/annual-closure-of-canadian-coast-guards-seasonal-search-and-rescue-stations-in-atlantic-canada.html",
+      "title": "Annual closure of Canadian Coast Guard’s seasonal Search and Rescue stations in Atlantic Canada",
+      "published_at": "2026-12-15T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "dc9d9fa22131ea83686d2f70d1377ccfbfdd8cb2ee8222505f6682fb3ace302d",
+    "reviewed_translation_sha256": "dc9d9fa22131ea83686d2f70d1377ccfbfdd8cb2ee8222505f6682fb3ace302d",
+    "rejected_request_sha256": "dbfec733feed808191e1201dd1484f2790153fa1982aa4fb72d1bb77e12cc04b",
+    "rejected_response_sha256": "baa3551dda3cc89ee5e6cb3aa5c61fc02af378250a823da060dd03e22b39580f",
+    "review_note": "The closure schedule depends on weather and ice. Winter assistance remains available.",
+    "review_scope": [
+      "english_summary",
+      "ticker_message"
+    ],
+    "copy_before": {
+      "english_summary": "The Canadian Coast Guard said seasonal search and rescue stations in New Brunswick, Prince Edward Island and Newfoundland and Labrador will close by January 1, 2027, weather permitting; some have already closed, while Old Perlican remains open.",
+      "ticker_message": null
+    },
+    "rejected_topic_copy_only": true,
+    "english_summary": "The Canadian Coast Guard said seasonal Atlantic rescue stations will close by January 1, 2027, depending on weather and ice. Winter rescues will continue using icebreakers and other available vessels.",
+    "ticker_message": "Canada’s Coast Guard will continue winter rescues as seasonal Atlantic stations close."
+  }
+]

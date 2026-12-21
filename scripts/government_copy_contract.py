@@ -564,6 +564,22 @@ def cabinet_agenda_count_issues(source, fields):
 def copy_fact_issues(source, fields):
     issues = (nomination_count_issues(source, fields) + foreign_minister_count_issues(source, fields)
               + cabinet_agenda_count_issues(source, fields) + faroese_office_issues(source, fields))
+    # A summary can repeat the right number but turn a bound into an exact
+    # amount. Hold only definite mismatches, never infer an amount or label.
+    for field in ('short_english_summary', 'english_summary'):
+        value = fields.get(field)
+        if not isinstance(value, str):
+            continue
+        for claim in re.finditer(r'\b(?:a|an|the)\s+(\$\d+(?:\.\d+)?\s+(?:million|billion))\b', value, re.I):
+            if re.match(r'[- ](?:cap|ceiling|limit|maximum|minimum|threshold|floor|upper bound|lower bound)\b',
+                        value[claim.end():], re.I):
+                continue
+            mentions = list(re.finditer(
+                r'(?:(\b(?:more than|over|up to|at least))\s+)?(?<!\w)'
+                + re.escape(claim[1]) + r'\b', source, re.I))
+            if mentions and all(m[1] for m in mentions):
+                issues.append({'field': field, 'kind': 'editorial', 'evidence': mentions[0][0],
+                               'explanation': 'The source qualifies this amount. Preserve the funding bound.'})
     # Parliamentary approval of ratification is a stage in the agreement
     # process when the same release says that procedures remain unfinished.
     if ("ha approvato la ratifica dell'Accordo di Associazione" in source
