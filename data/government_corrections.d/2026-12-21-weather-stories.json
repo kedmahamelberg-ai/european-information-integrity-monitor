@@ -1,0 +1,32 @@
+[
+  {
+    "id": "66f815936331d29923e4",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-21T02:41:00Z",
+    "source_url": "https://www.canada.ca/en/environment-climate-change/news/2026/12/canadas-top-10-weather-stories-of-2026.html",
+    "source_evidence_fingerprint": "50895ef2077e9e76ef1d2aa5a9a7a82b4d1629169467004c276474bc123678d2",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/environment-climate-change/news/2026/12/canadas-top-10-weather-stories-of-2026.html",
+      "title": "Canada’s top 10 weather stories of 2026",
+      "published_at": "2026-12-15T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "8412710710ca3b665f53d21c371fff76e2be82f0e9e8d58af89f20c256976c7d",
+    "reviewed_translation_sha256": "8412710710ca3b665f53d21c371fff76e2be82f0e9e8d58af89f20c256976c7d",
+    "rejected_request_sha256": "db3b7232c17d3f4f0dfc4e3dc1e1100031a736cbe2b86e4fcc7228ee8c5cb0b1",
+    "rejected_response_sha256": "a58870068082ddd956b6f98fbd07cc3e50d00a72ecc5edfb85155317fe34fd2a",
+    "review_note": "The full release and saved passages agree. Replace the mixed-script ticker ending with the concrete warning change. Keep the federal investment separate from weather losses and retain the review hold.",
+    "review_scope": [
+      "english_summary",
+      "ticker_message"
+    ],
+    "copy_before": {
+      "english_summary": "Environment and Climate Change Canada named 10 notable 2026 weather events, citing severe impacts amid a changing climate. It highlighted targeted storm and tornado warnings launched in summer 2026 and over $42 million supporting 231 adaptation and resilience building projects.",
+      "ticker_message": null
+    },
+    "rejected_topic_copy_only": true,
+    "english_summary": "Canadian meteorologists chose ten major weather events of 2026, including wildfires in Ontario and flooding in Ottawa. Canada launched targeted thunderstorm and tornado warnings in the summer. The federal government also reported investing over $42 million in 231 climate adaptation projects.",
+    "ticker_message": "Canada launched targeted warnings for severe thunderstorms and tornadoes in summer 2026."
+  }
+]

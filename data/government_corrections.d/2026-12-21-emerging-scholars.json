@@ -1,0 +1,32 @@
+[
+  {
+    "id": "82317ff6ec3757903f5b",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-21T02:41:00Z",
+    "source_url": "https://www.canada.ca/en/law-commission-canada/news/2026/12/law-commission-of-canada-announces-fall-winter-2026-2027-emerging-scholars.html",
+    "source_evidence_fingerprint": "b5d9014b2904332eb01c165f044f21678df61f395ba43ae0d649fc2164cd178b",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/law-commission-canada/news/2026/12/law-commission-of-canada-announces-fall-winter-2026-2027-emerging-scholars.html",
+      "title": "Law Commission of Canada announces Fall-Winter 2026-2027 Emerging Scholars",
+      "published_at": "2026-12-17T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "6004d21dc1b8aacba8162d3ff9ed5073ed265753dac66cc622491d6e1681c306",
+    "reviewed_translation_sha256": "6004d21dc1b8aacba8162d3ff9ed5073ed265753dac66cc622491d6e1681c306",
+    "rejected_request_sha256": "ff7b01a503989261c27d59668032895a1505be9ecafe6c0b197766fb40da06cb",
+    "rejected_response_sha256": "2110a4464c3e593a92678c5b3923bb15e7b1066e810e5f09dd1c91d88f1c24c2",
+    "review_note": "The full release and saved passages agree. The ticker ended in unrelated script. Preserve AI eligibility and describe the subject of the research without asserting that any platform already improved access to justice.",
+    "review_scope": [
+      "english_summary",
+      "ticker_message"
+    ],
+    "copy_before": {
+      "english_summary": "The Law Commission of Canada selected Erin Dobbelsteyn, Tanya Oberoi and Catherine Samaha as Emerging Scholars for Fall-Winter 2026-2027. The five-month program supports community engagement; Samaha researches digital platforms, including AI tools, in Quebec and France class-action settlements.",
+      "ticker_message": null
+    },
+    "rejected_topic_copy_only": true,
+    "english_summary": "The Law Commission of Canada selected Erin Dobbelsteyn, Tanya Oberoi and Catherine Samaha as Emerging Scholars. Samaha studies AI tools on platforms for settling class actions in Quebec and France, including how to ensure fair procedures.",
+    "ticker_message": "Canada’s Law Commission selected three scholars, including Catherine Samaha, who studies AI in class action settlements."
+  }
+]
