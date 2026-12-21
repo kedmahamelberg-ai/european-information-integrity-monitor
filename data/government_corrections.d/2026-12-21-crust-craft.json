@@ -1,0 +1,32 @@
+[
+  {
+    "id": "6ccc4202fd6ec0dfde1d",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-21T02:39:00Z",
+    "source_url": "https://www.canada.ca/en/agriculture-agri-food/news/2026/12/crust-craft-rises-to-new-heights-in-alberta.html",
+    "source_evidence_fingerprint": "843a875ce7a2ff3c3c3b494687b73be596f29ae0a46bd24695090d27b7dfc440",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/agriculture-agri-food/news/2026/12/crust-craft-rises-to-new-heights-in-alberta.html",
+      "title": "Crust Craft rises to new heights in Alberta",
+      "published_at": "2026-12-18T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "00c71d1bbfa760fd819103b69235a98f409cff760f5a53f07cf0d052742b10aa",
+    "reviewed_translation_sha256": "00c71d1bbfa760fd819103b69235a98f409cff760f5a53f07cf0d052742b10aa",
+    "rejected_request_sha256": "4914a29afdbfc9753e628c3f3f7aac1043f475631456e1773bb14c66544b091b",
+    "rejected_response_sha256": "8f6d17a337ef1430cd152fd6febdac553e058d7197745dbb459c7cafbe1977c0",
+    "review_note": "The original and all 29 passages distinguish the multiyear funding cap from conditional tax relief. The rejected ticker joined food and security. Retain the review hold and the separate AI exclusion.",
+    "review_scope": [
+      "english_summary",
+      "ticker_message"
+    ],
+    "copy_before": {
+      "english_summary": "On December 17, 2026, federal and Alberta governments announced up to $2 million over multiple years for Crust Craft’s Edmonton expansion, expected to create hundreds of jobs and increase demand for Alberta wheat and canola.",
+      "ticker_message": null
+    },
+    "rejected_topic_copy_only": true,
+    "english_summary": "Canada and Alberta will provide up to $2 million over several years to help Crust Craft expand its Edmonton bakery. Agriculture Minister Heath MacDonald said growing the food processing sector is essential to food security.",
+    "ticker_message": "Canada and Alberta pledge up to $2 million over several years for Crust Craft’s Edmonton bakery expansion."
+  }
+]
