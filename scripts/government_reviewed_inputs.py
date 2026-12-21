@@ -41,12 +41,13 @@ class AssignmentList(HTMLParser):
         if tag == 'h2' and self.heading is not None:
             title = ' '.join(''.join(self.heading).split())
             self.heading = None
-            if title.casefold().startswith('uppdraget avser följande '):
+            if title.casefold().startswith(('uppdraget avser följande ', 'ny lag om ')):
                 self.label = title
         if tag == 'ul':
             names = [' '.join(''.join(parts).split()) for parts in self.entries]
             if self.active and names and all(names):
-                self.blocks.append(self.label + ' ' + '; '.join(names))
+                separator = ' ' if all(n.endswith('.') for n in names) else '; '
+                self.blocks.append((self.label, separator.join(names)))
             self.active = False
             self.label = ''
 
@@ -55,9 +56,9 @@ def complete_assignment(body, article):
     parser = AssignmentList()
     parser.feed(body)
     parser.close()
-    for block in dict.fromkeys(parser.blocks):
-        if block.split(';')[0] not in article and block.partition(':')[0] not in article:
-            article += ' ' + block
+    for title, names in dict.fromkeys(parser.blocks):
+        if title not in article and names not in article:
+            article += ' ' + title + ' ' + names
     return article
 
 
@@ -67,11 +68,35 @@ def stage_inputs(items, reviews, read_source):
     for review in reviews:
         row = items.get(review['id'])
         if (review.get('review_origin') != 'source_reviewed_agent' or not row
-                or row.get('classification_status') != 'needs_review'
-                or row.get('classification_error') != 'unsupported_generated_copy_artifact'
                 or any(row.get(k) for k in ('human_reviewed','source_reviewed','withhold_reason',
                     'model_evaluation_hold','source_revision_pending','classification_failure_history'))
                 or row.get('url') != review['url'] or digest(row) != review['input_sha256']):
+            continue
+        if review.get('full_translation'):
+            # Preserve a valid published classification when an annex adds
+            # detail but does not change any decision. Never spend a model call.
+            if (row.get('classification_status') != 'provisional' or row.get('classification_error')
+                    or row.get('country_code') != 'SE' or row.get('translation_checkpoint')
+                    or (row.get('ai_announcement') or {}).get('status') != 'excluded'):
+                continue
+            try:
+                full = read_source(copy.deepcopy(row))
+            except (OSError, ValueError, RuntimeError) as error:
+                print('Deferred source check', row['id'], type(error).__name__)
+                continue
+            translated = review['full_translation']
+            if (hashlib.sha256(full.encode()).hexdigest() != review['revised_sha256']
+                    or len(full) <= row['source_text_chars'] or len(translated) < 300):
+                continue
+            proof = dict(previous_item=copy.deepcopy(row), native_source=full,
+                         english_translation=translated, review_sha256=digest(review))
+            row.update(source_text_chars=len(full), source_text_sha256=review['revised_sha256'],
+                       translated_text_chars=len(translated), translation_complete=True,
+                       translation_checkpoint={'reviewed_annex':proof})
+            staged.append(row['id'])
+            continue
+        if (row.get('classification_status') != 'needs_review'
+                or row.get('classification_error') != 'unsupported_generated_copy_artifact'):
             continue
         d = row['classification_diagnostics']
         if d.get('policy_denial') or digest(d['request']) != d['request_sha256']:

@@ -44,3 +44,21 @@ class ReviewedInputTests(unittest.TestCase):
         self.assertEqual(cp['source_bound_rejected_translation_previous']['original_checkpoint'],before['translation_checkpoint'])
         with patch.object(c,'ask_openai',side_effect=AssertionError):
             self.assertEqual(c.summarize_publisher_english(text,cp),summary)
+
+    def test_legislative_annex_preserves_published_decision(self):
+        article = 'The government announced a preparedness law.'
+        block = '<h2>Ny lag om beredskap</h2><ul class="list--compact"><li>Första.</li><li>Andra.</li></ul>'
+        full = complete_assignment(block,article)
+        self.assertEqual(full, article+' Ny lag om beredskap Första. Andra.')
+        row = dict(id='sample',country_code='SE',url='https://www.regeringen.se/test/',
+                   classification_status='provisional',topics=['civil_protection'],
+                   source_text_chars=len(article),ai_announcement={'status':'excluded'})
+        review = dict(id='sample',review_origin='source_reviewed_agent',url=row['url'],
+                      input_sha256=digest(row),full_translation='Translated text. '*24,
+                      revised_sha256=hashlib.sha256(full.encode()).hexdigest())
+        self.assertFalse(stage_inputs({'sample':row},[review],lambda _:article))
+        self.assertEqual(stage_inputs({'sample':row},[review],lambda _:full),['sample'])
+        self.assertEqual(row['source_text_chars'],len(full))
+        self.assertEqual(row['classification_status'],'provisional')
+        self.assertEqual(row['topics'],['civil_protection'])
+        self.assertFalse(stage_inputs({'sample':row},[review],lambda _:full))
