@@ -248,3 +248,47 @@ class ReviewedRejectedTranslationTests(unittest.TestCase):
 
 
 if __name__=='__main__':unittest.main()
+
+
+class ReviewedJoinTests(unittest.TestCase):
+    def test_unicode_plan_is_pinned_and_preserves_every_word(self):
+        source=('Ғылыми жобалар мақұлданды. '*170)+('Ол үшін нақты ажырату қажет '*150)
+        cp={}
+        with patch.object(collector,'ask_openai',side_effect=collector.ModelRateLimit('stop')) as model:
+            for _ in range(2):
+                with self.assertRaises(collector.ModelRateLimit):
+                    collector.translate_document(source,cp)
+            self.assertEqual(model.call_args_list[0],model.call_args_list[1])
+            self.assertTrue(model.call_args.args[0].endswith('мақұлданды.'))
+        self.assertTrue(any(k.startswith('translation-plan-unicode-v2:') for k in cp))
+        self.assertEqual(' '.join(source.split()),' '.join(' '.join(collector.translation_chunks(
+            source,sentence_boundaries=True,unicode_starts=True)).split()))
+
+    def test_exact_join_and_summary_reuse_without_model(self):
+        source=('Ғылыми жобалар мақұлданды. '*170)+('Ол үшін нақты ажырату қажет '*150)
+        chunks=collector.translation_chunks(source)
+        model='gpt-6-luna'
+        cp={hashlib.sha256((model+'\ntranslation-v2\n'+c).encode()).hexdigest():
+            dict(english_translation=t,short_english_summary='Research plans.')
+            for c,t in zip(chunks,['Research plans. Responsibilities must be clearly…',
+                                   'Ensure separation. The commission met today.'])}
+        item=dict(id='example',url='https://example.org/',text=source,translation_checkpoint=cp,
+                  classification_status='needs_review',classification_error='combined_translation_contains_invented_truncation_notice')
+        review=dict(id='example',source_url=item['url'],review_origin='source_reviewed_agent',
+            model=model,source_sha256=hashlib.sha256(source.encode()).hexdigest(),
+            source_evidence_fingerprint=source_evidence_fingerprint(item),checkpoint_sha256=repairer.digest(cp),
+            left_tail='Responsibilities must be clearly…',right_start='Ensure separation.',
+            replacement='Responsibilities must be clearly separated.',summary='The commission met today.',
+            review_kind='split_sentence')
+        for change in (dict(human_reviewed=True),dict(text=source+'!'),dict(translation_checkpoint={}),
+                       dict(source_reviewed=True),dict(classification_status='provisional')):
+            self.assertFalse(repairer.stage_reviewed_join(dict(item,**change),review))
+        with patch.object(collector,'ask_openai',side_effect=AssertionError):
+            self.assertTrue(repairer.stage_reviewed_join(item,review))
+            self.assertFalse(repairer.stage_reviewed_join(item,review))
+            fixed=item['translation_checkpoint']
+            self.assertEqual(fixed['source_bound_rejected_translation_previous']['original_checkpoint'],cp)
+            t,m=collector.translate_document(source,fixed)
+            self.assertEqual(m,review['summary'])
+            self.assertIn(review['replacement'],t)
+            self.assertNotIn('…',t)
