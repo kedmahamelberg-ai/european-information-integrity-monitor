@@ -1,0 +1,29 @@
+[
+  {
+    "id": "ec72727dc9cd97cc3265",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-21T13:34:00Z",
+    "source_url": "https://www.canada.ca/en/fisheries-oceans/news/2026/12/government-of-canada-lists-additional-aquatic-species-under-the-species-at-risk-act.html",
+    "source_evidence_fingerprint": "66777ae41861bd2814315717dc856c36ecb6928e42c031e387958e7424ea87a3",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/fisheries-oceans/news/2026/12/government-of-canada-lists-additional-aquatic-species-under-the-species-at-risk-act.html",
+      "title": "Government of Canada lists additional aquatic species under the Species at Risk Act",
+      "published_at": "2026-12-16T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "9c3c8c49a2bcb8a48bb6c163146d5a005a0173bdc3c83f7900ab741e034a8633",
+    "reviewed_translation_sha256": "9c3c8c49a2bcb8a48bb6c163146d5a005a0173bdc3c83f7900ab741e034a8633",
+    "rejected_request_sha256": "90e0a291c38a56a1b74e925075f3cbd5cf9204b76a1452c4f1e166d13f6ac9a7",
+    "rejected_response_sha256": "3f0f77de6dde9a796a00ef703adaf4d1b1b85076813f017d05669433da7e3cf2",
+    "review_note": "The original limits the extinction finding to two named populations. Restore both geographic qualifiers. Preserve the rejected ticker, review hold and AI decision.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "On December 16, 2026, Fisheries Minister Joanne Thompson announced Canada listed the Eastern Sand Darter (West Lake population) and Purple Wartyback as threatened under SARA, and removed the Atlantic Walrus and Grey Whale populations, considered extinct."
+    },
+    "reviewed_population_summary": true,
+    "english_summary": "Canada listed the West Lake population of Eastern Sand Darter and the Purple Wartyback as threatened. Canada delisted the Northwest Atlantic population of Atlantic Walrus and the Atlantic population of Grey Whale because it considers both populations extinct."
+  }
+]

@@ -1001,14 +1001,18 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
         summary_repair = correction.get('rejected_english_summary_only') is True
         checkpoint_repair = correction.get('reviewed_confirmation_copy') is True
         confirmation_repair = checkpoint_repair or correction.get('rejected_confirmation_ticker_only') is True
-        if summary_repair or confirmation_repair or correction.get('rejected_topic_copy_only') is True:
+        population_repair = correction.get('reviewed_population_summary') is True
+        if population_repair or summary_repair or confirmation_repair or correction.get('rejected_topic_copy_only') is True:
             # Only replace reviewed copy. Keep the failed classification and evidence.
             allowed = {'id', 'review_origin', 'reviewed_at', 'source_url',
                        'source_evidence_fingerprint', 'reviewed_identity',
                        'reviewed_native_sha256', 'reviewed_translation_sha256',
                        'rejected_request_sha256', 'rejected_response_sha256',
                        'review_note', 'review_scope', 'copy_before', 'english_summary'}
-            if summary_repair:
+            if population_repair:
+                allowed.add('reviewed_population_summary')
+                expected_fields = {'english_summary'}
+            elif summary_repair:
                 allowed.update({'rejected_english_summary_only', 'reviewed_diagnostic_change'})
                 expected_fields = {'english_summary'}
             else:
@@ -1028,6 +1032,29 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                 sort_keys=True, separators=(',', ':')).encode()).hexdigest()
                 if isinstance(rejected, dict) else None)
             expected_stage = 'summary' if summary_repair else 'topic_review'
+            if population_repair:
+                from government_copy_contract import extinction_scope_issues, copy_fact_issues
+                expected_stage = 'classification'
+                request = diagnostics.get('request')
+                try:
+                    msg = request['input'][-1]
+                    passages = json.loads(msg['content'])['source_passages']
+                    original = ' '.join(passages.values())
+                except (KeyError, TypeError, IndexError, AttributeError, ValueError):
+                    stale.append(item['id'])
+                    continue
+                request_sha = hashlib.sha256(json.dumps(request, ensure_ascii=False,
+                    sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+                if (msg.get('role') != 'user' or item.get('source_language') != 'en'
+                        or item.get('source_reviewed') or item.get('model_evaluation_hold')
+                        or item.get('withhold_reason') or request_sha != diagnostics.get('request_sha256')
+                        or original != native or native != translation or diagnostics.get('source_text') != native
+                        or not isinstance(before.get('english_summary'), str)
+                        or not isinstance(correction.get('english_summary'), str)
+                        or not extinction_scope_issues(native, before)
+                        or copy_fact_issues(native, {'english_summary': correction['english_summary']})):
+                    stale.append(item['id'])
+                    continue
             if confirmation_repair:
                 # The confirmation request carries the full source, not numbered passages.
                 # Never adopt the rejected topics or replace a reviewed ticker.
