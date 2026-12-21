@@ -65,3 +65,28 @@ class ConfirmationTickerTests(unittest.TestCase):
             with self.subTest(reason=reason):
                 self.assertEqual(apply_confirmed_corrections([item], [row]), ([], [item['id']]))
                 self.assertEqual(item, original)
+
+    def test_summary_repair_requires_matching_defective_checkpoint(self):
+        for reason in ('exact', 'missing', 'changed', 'valid', 'bad_fix'):
+            item, row = self.fixture()
+            del row['rejected_confirmation_ticker_only']
+            row['reviewed_confirmation_copy'] = True
+            key = hashlib.sha256(('publisher-english-summary-v1\n' + item['text']).encode()).hexdigest()
+            old = 'The inquiry aims to prevent similar.'
+            if reason == 'valid':
+                old = 'They aim to prevent similar incidents.'
+            row['copy_before']['english_summary'] = item['english_summary'] = old
+            row['english_summary'] = 'The inquiry aims to prevent similar incidents.'
+            if reason == 'bad_fix':
+                row['english_summary'] = old
+            if reason != 'missing':
+                item['translation_checkpoint'] = {key: {'short_english_summary': 'Edited.' if reason == 'changed' else old}}
+            expected = copy.deepcopy(item)
+            if reason == 'exact':
+                expected.update(english_summary=row['english_summary'], ticker_message=row['ticker_message'])
+            with self.subTest(reason=reason):
+                for _ in range(2):
+                    applied, stale = apply_confirmed_corrections([item], [row])
+                    self.assertEqual(bool(applied), reason == 'exact')
+                    self.assertEqual(bool(stale), reason != 'exact')
+                    self.assertEqual(item, expected)

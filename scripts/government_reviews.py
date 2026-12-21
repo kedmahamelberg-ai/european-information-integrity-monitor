@@ -999,7 +999,8 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             applied.append(item['id'])
             continue
         summary_repair = correction.get('rejected_english_summary_only') is True
-        confirmation_repair = correction.get('rejected_confirmation_ticker_only') is True
+        checkpoint_repair = correction.get('reviewed_confirmation_copy') is True
+        confirmation_repair = checkpoint_repair or correction.get('rejected_confirmation_ticker_only') is True
         if summary_repair or confirmation_repair or correction.get('rejected_topic_copy_only') is True:
             # Only replace reviewed copy. Keep the failed classification and evidence.
             allowed = {'id', 'review_origin', 'reviewed_at', 'source_url',
@@ -1011,7 +1012,10 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                 allowed.update({'rejected_english_summary_only', 'reviewed_diagnostic_change'})
                 expected_fields = {'english_summary'}
             else:
-                allowed.add('rejected_confirmation_ticker_only' if confirmation_repair else 'rejected_topic_copy_only')
+                if checkpoint_repair:
+                    allowed.add('reviewed_confirmation_copy')
+                else:
+                    allowed.add('rejected_confirmation_ticker_only' if confirmation_repair else 'rejected_topic_copy_only')
                 allowed.add('ticker_message')
                 expected_fields = {'english_summary', 'ticker_message'}
             diagnostics = item.get('classification_diagnostics') or {}
@@ -1045,8 +1049,9 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                         or diagnostics.get('source_text') != native or native != translation
                         or item.get('source_language') != 'en' or item.get('source_reviewed')
                         or item.get('model_evaluation_hold') or item.get('withhold_reason')
-                        or before != {'english_summary': item.get('english_summary'), 'ticker_message': None}
-                        or correction.get('english_summary') != item.get('english_summary')
+                        or before.get('ticker_message') is not None
+                        or (not checkpoint_repair and (before.get('english_summary') != item.get('english_summary')
+                            or correction.get('english_summary') != item.get('english_summary')))
                         or not isinstance(native, str) or not isinstance(rejected, dict)
                         or not isinstance(rejected.get('confirmed_topics'), list)
                         or not rejected['confirmed_topics']
@@ -1055,6 +1060,20 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                         or not unsupported_copy_artifacts(native, {'ticker_message': rejected.get('ticker_message')})):
                     stale.append(item['id'])
                     continue
+                if checkpoint_repair:
+                    # Only repair a demonstrably defective cached summary on the
+                    # same source. Keep that checkpoint and the failed review.
+                    from government_copy_contract import copy_fact_issues
+                    key = hashlib.sha256(('publisher-english-summary-v1\n' + native).encode()).hexdigest()
+                    checkpoint = (item.get('translation_checkpoint') or {}).get(key)
+                    original = {'short_english_summary': before.get('english_summary')}
+                    replacement = {'english_summary': correction.get('english_summary')}
+                    if (checkpoint != original or not isinstance(original['short_english_summary'], str)
+                            or not (unsupported_copy_artifacts(native, original)
+                                    or copy_fact_issues(native, original))
+                            or copy_fact_issues(native, replacement)):
+                        stale.append(item['id'])
+                        continue
             if summary_repair:
                 request = diagnostics.get('request')
                 request_sha = hashlib.sha256(json.dumps(request, ensure_ascii=False,
