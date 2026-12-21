@@ -4143,6 +4143,22 @@ def government_calibration_context(examples):
     return "\nExamples of reviewed topic decisions:\n" + json.dumps(selected, ensure_ascii=False)
 
 
+def majority_consent_notice(native):
+    text = " ".join(native.casefold().split())
+    return ("bez održavanja sjednice, na osnovu pribavljene saglasnosti većine članova vlade" in text
+            and not re.search(r"\b(?:pisan|pismen|napismeno|писан|писмен|written)\w*", text))
+
+
+def majority_consent_copy(native, value):
+    """Keep the stated majority without inferring how the consent was recorded."""
+    if not isinstance(value, str) or not majority_consent_notice(native):
+        return value
+    value = re.sub(r"\bapproved written[- ]consent decisions on\b",
+                   "decided by majority consent on", value, flags=re.I)
+    return re.sub(r"\b(decided(?: on [0-9]+ (?:agenda )?items)? by )written[- ]consent\b",
+                  r"\1majority consent", value, flags=re.I)
+
+
 def ask_openai(text, classification=True, examples=None, validation_note="", source_country_code="", *,
                summary_only=False, ai_review=False, topic_review=False, topic_candidates=None,
                english_source_summary=False, ai_announcement=False):
@@ -4422,6 +4438,10 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                  "not accuracy. A split passage can begin or end inside a sentence; translate "
                  "the supplied fragment without inventing ellipses, quotation marks, bracketed "
                  "connecting words or a claim that the original source ends there.")
+    if majority_consent_notice(text):
+        task += (" The government decided without a meeting with the consent of a majority "
+                 "of its members. Preserve the majority and leave the method of consent unspecified. "
+                 "Deciding on a proposal does not establish approval.")
     task += (" Preserve each named person's actual office and distinguish a prime minister "
              "from a president. A media update after a committee meeting is addressed to "
              "the media, not automatically to that committee. Preserve publication versus "
@@ -5315,6 +5335,9 @@ def main():
                 if item['country_code'] == 'LI':
                     item.update(administration_terms('LI', text, {
                         field:item[field] for field in ('english_translation','english_summary')}))
+                if item['country_code'] == 'ME':
+                    for field in ('english_translation','english_summary'):
+                        item[field] = majority_consent_copy(text,item[field])
                 if summary_reports_source_access(item['english_summary']):
                     item.pop('english_summary',None)
                     raise ModelOutputError('summary_source_access_diagnostic')
@@ -5361,6 +5384,10 @@ def main():
                     item['english_summary'] = administration_terms('LI', text, item['english_summary'])
                     if valid and not source_contains_quotes(item['english_translation'], labels):
                         raise ModelOutputError("evidence_quote_not_in_supplied_source")
+                if item['country_code'] == 'ME':
+                    item['english_summary'] = majority_consent_copy(text,item['english_summary'])
+                    if labels.get('ticker_message'):
+                        labels['ticker_message'] = majority_consent_copy(text,labels['ticker_message'])
                 if unsupported_copy_artifacts(item["english_translation"], {
                         "english_summary":item["english_summary"], "ticker_message":labels.get("ticker_message")}):
                     raise ModelOutputError("unsupported_generated_copy_artifact")

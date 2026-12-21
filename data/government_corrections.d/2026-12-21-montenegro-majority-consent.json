@@ -1,0 +1,102 @@
+[
+  {
+    "id": "1b35e5b509b4dab6639e",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-21T18:34:00Z",
+    "source_url": "https://www.gov.me/clanak/saopstenje-o-odlukama-vlade-crne-gore-donijetim-na-telefonskoj-sjednici-odrzanoj-18-decembra-2026-godine",
+    "reviewed_source_sha256": "f39647c5443dfae89a121b91baf31f4cd4a1957ba591b77d34e0eb0f237e4b44",
+    "source_text_sha256": "f39647c5443dfae89a121b91baf31f4cd4a1957ba591b77d34e0eb0f237e4b44",
+    "source_evidence_fingerprint": "3f2574eaefe7b3f185d941b1f2bf012c8dc8044bcff00fb3334484c8837f18ec",
+    "reviewed_identity": {
+      "url": "https://www.gov.me/clanak/saopstenje-o-odlukama-vlade-crne-gore-donijetim-na-telefonskoj-sjednici-odrzanoj-18-decembra-2026-godine",
+      "title": "Saopštenje o odlukama Vlade Crne Gore donijetim na telefonskoj sjednici održanoj 18. decembra 2026. godine",
+      "published_at": "2026-12-20T23:00:00+00:00",
+      "source_text_chars": 4596,
+      "translated_text_chars": 4746
+    },
+    "copy_only": true,
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "On 18 December 2026, Montenegro’s Government decided on 27 agenda items by written consent, without a session. They included draft legislation, funding and financing matters, planned ministerial travel, and personnel proposals; the notice does not state the outcomes of individual items."
+    },
+    "english_summary": "With majority consent, Montenegro’s government decided on 27 agenda items without meeting on 18 December 2026. They included draft legislation, financing, ministerial travel and appointments.",
+    "review_note": "The full notice says na osnovu pribavljene saglasnosti većine članova Vlade. It specifies consent by a majority without specifying written consent or an affirmative outcome for each proposal."
+  },
+  {
+    "id": "1e413eccda43b6529aaa",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-21T18:34:00Z",
+    "source_url": "https://www.gov.me/clanak/saopstenje-o-odlukama-vlade-crne-gore-donijetim-na-telefonskoj-sjednici-odrzanoj-16-decembra-2026-godine",
+    "reviewed_source_sha256": "d3c11473cd456baea3951c9d0497e36372f77daa1f5e83f6cf2dd67709d2f4de",
+    "source_text_sha256": "d3c11473cd456baea3951c9d0497e36372f77daa1f5e83f6cf2dd67709d2f4de",
+    "source_evidence_fingerprint": "afc41fb048007abadf8cd8b020a372e2c17228c1403fcf5eca061da4aaef54ed",
+    "reviewed_identity": {
+      "url": "https://www.gov.me/clanak/saopstenje-o-odlukama-vlade-crne-gore-donijetim-na-telefonskoj-sjednici-odrzanoj-16-decembra-2026-godine",
+      "title": "Saopštenje o odlukama Vlade Crne Gore donijetim na telefonskoj sjednici održanoj 16. decembra 2026. godine",
+      "published_at": "2026-12-15T23:00:00+00:00",
+      "source_text_chars": 1074,
+      "translated_text_chars": 1208
+    },
+    "copy_only": true,
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "On 16 December 2026, Montenegro’s Government decided by written consent on three proposed tax and local-government financing law amendments and six proposals to amend its conclusions dated 17 September 2026."
+    },
+    "english_summary": "On 16 December 2026, Montenegro’s government decided by majority consent on three proposed amendments concerning taxes and local government financing and six proposed changes to its September conclusions.",
+    "review_note": "The full notice says na osnovu pribavljene saglasnosti većine članova Vlade. It specifies consent by a majority without specifying written consent or an affirmative outcome for each proposal."
+  },
+  {
+    "id": "342200fa3ac3d2bf4278",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-21T18:34:00Z",
+    "source_url": "https://www.gov.me/clanak/saopstenje-o-odlukama-vlade-crne-gore-donijetim-na-telefonskoj-sjednici-odrzanoj-24-novembra-2026-godine",
+    "reviewed_source_sha256": "5f2f84ca7c9409fa368bebc7372b217043fc137643e11e75fca4d5188d395be0",
+    "source_text_sha256": "5f2f84ca7c9409fa368bebc7372b217043fc137643e11e75fca4d5188d395be0",
+    "source_evidence_fingerprint": "b1e23d6f2e155190717da3a3e008edda586056f6255520979f827635423dbdbe",
+    "reviewed_identity": {
+      "url": "https://www.gov.me/clanak/saopstenje-o-odlukama-vlade-crne-gore-donijetim-na-telefonskoj-sjednici-odrzanoj-24-novembra-2026-godine",
+      "title": "Saopštenje o odlukama Vlade Crne Gore donijetim na telefonskoj sjednici održanoj 24. novembra 2026. godine",
+      "published_at": "2026-11-25T23:00:00+00:00",
+      "source_text_chars": 1449,
+      "translated_text_chars": 1638
+    },
+    "copy_only": true,
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "On 24 November 2026, Montenegro’s Government approved written-consent decisions on military and aviation-service pay, amendments to the Law on Foreigners, EU cybersecurity cooperation, official travel, a voluntary contribution to the RYCO Youth Trust Fund, and revision of a 2024 Government conclusion."
+    },
+    "english_summary": "On 24 November 2026, Montenegro’s government decided by majority consent on matters including military and aviation pay, proposed changes to the Law on Foreigners and access to the EU Cybersecurity Reserve.",
+    "review_note": "The full notice says na osnovu pribavljene saglasnosti većine članova Vlade. It specifies consent by a majority without specifying written consent or an affirmative outcome for each proposal."
+  },
+  {
+    "id": "416af0916f9c7cbb3a83",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-21T18:34:00Z",
+    "source_url": "https://www.gov.me/clanak/saopstenje-o-odlukama-vlade-crne-gore-donijetim-na-telefonskoj-sjednici-odrzanoj-10-novembra-2026-godine",
+    "reviewed_source_sha256": "5aba6001570a2c1675393fa980cc561dcbd0245f219e74f1e42f7372b4cc3eba",
+    "source_text_sha256": "5aba6001570a2c1675393fa980cc561dcbd0245f219e74f1e42f7372b4cc3eba",
+    "source_evidence_fingerprint": "e0e11d38deb8da5f2f79469ecea6ea831e91da9f62b46a65e293db660790a417",
+    "reviewed_identity": {
+      "url": "https://www.gov.me/clanak/saopstenje-o-odlukama-vlade-crne-gore-donijetim-na-telefonskoj-sjednici-odrzanoj-10-novembra-2026-godine",
+      "title": "Saopštenje o odlukama Vlade Crne Gore donijetim na telefonskoj sjednici održanoj 10. novembra 2026. godine",
+      "published_at": "2026-11-10T23:00:00+00:00",
+      "source_text_chars": 3889,
+      "translated_text_chars": 4317
+    },
+    "copy_only": true,
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_before": {
+      "english_summary": "On 10 November 2026, the Government decided by written consent, without holding a session, on 19 proposals and requests concerning university admissions, restrictive measures, property and expropriation, budget reallocations, staffing approvals, and ministers’ and officials’ international visits and participation in conferences."
+    },
+    "english_summary": "On 10 November 2026, Montenegro’s government decided by majority consent on 19 items, including proposed changes to sanctions concerning Ukraine, university admissions, land transfers, budget reallocations and official travel.",
+    "review_note": "The full notice says na osnovu pribavljene saglasnosti većine članova Vlade. It specifies consent by a majority without specifying written consent or an affirmative outcome for each proposal."
+  }
+]
