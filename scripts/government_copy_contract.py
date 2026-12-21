@@ -274,6 +274,8 @@ def summary_tail_issues(source, fields):
         value = fields.get(field)
         if not isinstance(value, str) or not value.strip():
             continue
+        if re.search(r'\b(?:prevent|avoid|reduce the risk of) similar[.!?]?\s*$', value, re.I):
+            yield {'field': field, 'artifact': 'missing_object_after_similar'}
         words = value.split()
         tail = words[-1].rstrip('.!?')
         if not tail or tail.casefold() in (source or '').casefold():
@@ -570,7 +572,10 @@ def copy_fact_issues(source, fields):
         value = fields.get(field)
         if not isinstance(value, str):
             continue
-        for claim in re.finditer(r'\b(?:a|an|the)\s+(\$\d+(?:\.\d+)?\s+(?:million|billion))\b', value, re.I):
+        for claim in re.finditer(r'\b(?:a|an|the|and(?=\s+\$[\d.]+\s+(?:million|billion)\s+in\b))\s+(\$\d+(?:\.\d+)?\s+(?:million|billion))\b', value, re.I):
+            if claim[0].lower().startswith('and') and re.search(
+                    r'\bbetween\b[^.!?]{0,80}$', value[:claim.start()], re.I):
+                continue
             if re.match(r'[- ](?:cap|ceiling|limit|maximum|minimum|threshold|floor|upper bound|lower bound)\b',
                         value[claim.end():], re.I):
                 continue

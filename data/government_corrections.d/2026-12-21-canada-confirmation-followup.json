@@ -1,0 +1,122 @@
+[
+  {
+    "id": "ff3a38b186e4eb8af6c8",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-21T07:36:00Z",
+    "source_url": "https://www.canada.ca/en/environment-climate-change/news/2026/12/canadas-ninth-national-communication-and-second-biennial-transparency-report.html",
+    "source_evidence_fingerprint": "ccf5a6a0b275d3fd95304b4a1e1d87c21c6bec4cd210a00e84798dc083552f72",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/environment-climate-change/news/2026/12/canadas-ninth-national-communication-and-second-biennial-transparency-report.html",
+      "title": "Canada’s Ninth National Communication and Second Biennial Transparency Report",
+      "published_at": "2026-12-17T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "880224c759719ef71e521f61a120bc7b7502466516a569fb9794c796120188ce",
+    "reviewed_translation_sha256": "880224c759719ef71e521f61a120bc7b7502466516a569fb9794c796120188ce",
+    "rejected_request_sha256": "6e54cffd3f0147537d12fd3618e5a37370d5a8ff9c7e09d256d65816cab855ac",
+    "rejected_response_sha256": "ac7803057ba0369939980704da051d17565f7139337ccd34066fbe86e8d61f29",
+    "review_note": "Separate measured emissions from projections for 2030 and 2035.",
+    "review_scope": [
+      "english_summary",
+      "ticker_message"
+    ],
+    "copy_before": {
+      "english_summary": "Environment and Climate Change Canada submitted Canada’s Ninth National Communication and Second Biennial Transparency Report together, detailing emissions, climate measures and progress. It reports emissions 15.4% below 2005 levels in 2024 and projects reductions of about 25% by 2030 and 30% by 2035.",
+      "ticker_message": null
+    },
+    "rejected_confirmation_ticker_only": true,
+    "english_summary": "Environment and Climate Change Canada submitted Canada’s Ninth National Communication and Second Biennial Transparency Report together, detailing emissions, climate measures and progress. It reports emissions 15.4% below 2005 levels in 2024 and projects reductions of about 25% by 2030 and 30% by 2035.",
+    "ticker_message": "Canada reported greenhouse gas emissions 15.4% below 2005 levels in 2024."
+  },
+  {
+    "id": "a5e1bf7f54294f7eb4cb",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-21T07:36:00Z",
+    "source_url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/government-of-canada-invests-45-million-to-advance-innovation-in-the-mining-sector.html",
+    "source_evidence_fingerprint": "7d12e5235ae1c855cdad8ed9f0635eff138ed615c189c6532a2969c13dd5cbe8",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/government-of-canada-invests-45-million-to-advance-innovation-in-the-mining-sector.html",
+      "title": "Government of Canada invests $45 million to advance innovation in the mining sector",
+      "published_at": "2026-12-15T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "4f643090caad40f1ed41f97e16fd25424c84bb1d45e04033e79edb0752f9d350",
+    "reviewed_translation_sha256": "4f643090caad40f1ed41f97e16fd25424c84bb1d45e04033e79edb0752f9d350",
+    "rejected_request_sha256": "48edbc385eb6a73babe9f717decde0a6fdaea0a5e65cea85c75ca5416bc3fb9e",
+    "rejected_response_sha256": "36fad9ce6873ad8dba45d94d8a3c70df81eb35e2bc58c196944956120ca42a21",
+    "review_note": "More than $200 million is a private investment goal. The federal contribution is $45 million.",
+    "review_scope": [
+      "english_summary",
+      "ticker_message"
+    ],
+    "copy_before": {
+      "english_summary": "On December 15, 2026, Canada announced a $45 million Strategic Response Fund investment for CEMI’s five-year MICA-2 initiative, supporting over 40 mining technology commercialization projects and targeting at least 200 jobs and $200 million in follow-on private investment.",
+      "ticker_message": null
+    },
+    "english_summary": "Canada announced $45 million for a five-year program to bring mining technologies to market. It aims to support more than 40 projects, create or maintain at least 200 jobs and attract over $200 million in private investment.",
+    "ticker_message": "Canada announced $45 million to help bring new mining technologies to market.",
+    "reviewed_confirmation_copy": true
+  },
+  {
+    "id": "2c9f460234a704c256a3",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-21T07:36:00Z",
+    "source_url": "https://www.canada.ca/en/border-services-agency/news/2026/12/cbsa-investigation-into-immigration-fraud-leads-to-prison-sentence-for-alberta-resident.html",
+    "source_evidence_fingerprint": "8852f6ba61015120fe909f08686c3897dca6c019cddfe116a8896ff86d473ad2",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/border-services-agency/news/2026/12/cbsa-investigation-into-immigration-fraud-leads-to-prison-sentence-for-alberta-resident.html",
+      "title": "CBSA investigation into immigration fraud leads to prison sentence for Alberta resident",
+      "published_at": "2026-12-14T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "7d6c289b67b6b3ae2c910cfced45a86ce3905e7cb9e5ec08771fb9ee3d8bdd77",
+    "reviewed_translation_sha256": "7d6c289b67b6b3ae2c910cfced45a86ce3905e7cb9e5ec08771fb9ee3d8bdd77",
+    "rejected_request_sha256": "9a45eb3d84407e9bae59284d4a2c467d1ac38650a5a64f107de679edeed4c019",
+    "rejected_response_sha256": "9692f553b85ce811ffe928f590bd62adf8d655956260ca1d4898873a9f32748b",
+    "review_note": "The November sentence is separate from border investment background.",
+    "review_scope": [
+      "english_summary",
+      "ticker_message"
+    ],
+    "copy_before": {
+      "english_summary": "A CBSA investigation led to Alberta resident Mohamed Hassan Ibrahim’s November 4, 2026, sentencing to one year in prison and two years’ probation after conviction on 22 charges involving fraudulent refugee sponsorship applications, identity fraud and forged documents.",
+      "ticker_message": null
+    },
+    "rejected_confirmation_ticker_only": true,
+    "english_summary": "A CBSA investigation led to Alberta resident Mohamed Hassan Ibrahim’s November 4, 2026, sentencing to one year in prison and two years’ probation after conviction on 22 charges involving fraudulent refugee sponsorship applications, identity fraud and forged documents.",
+    "ticker_message": "An Alberta court sentenced a man to one year in prison for refugee sponsorship fraud."
+  },
+  {
+    "id": "3028f80fcc4da3d739ab",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-21T07:36:00Z",
+    "source_url": "https://www.canada.ca/en/department-national-defence/news/2026/12/minister-of-national-defence-convenes-public-board-of-inquiry-to-examine-the-fire-incident-at-canadian-forces-base-wainwright.html",
+    "source_evidence_fingerprint": "80f3ff811a8a8c001d5fff24796cd2c886e0489d6bdca7dbefc38b33c1f088c9",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/department-national-defence/news/2026/12/minister-of-national-defence-convenes-public-board-of-inquiry-to-examine-the-fire-incident-at-canadian-forces-base-wainwright.html",
+      "title": "Minister of National Defence convenes Public Board of Inquiry to examine the fire incident at Canadian Forces Base Wainwright",
+      "published_at": "2026-12-11T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "59af55649413d25e0d290a91a4a90036cf9199f92822102aac3f8600148b5376",
+    "reviewed_translation_sha256": "59af55649413d25e0d290a91a4a90036cf9199f92822102aac3f8600148b5376",
+    "rejected_request_sha256": "cf025bfca996c8c350f06446355ee5fa5addd6f568344cf89a25afac285461f6",
+    "rejected_response_sha256": "bc3550687d8620c86d7fdf49d3261d84fc6f6d6339818f85b87ad757dae4dfbc",
+    "review_note": "The October fire killed five military personnel. The inquiry will recommend ways to prevent similar incidents.",
+    "review_scope": [
+      "english_summary",
+      "ticker_message"
+    ],
+    "copy_before": {
+      "english_summary": "On December 11, 2026, Defence Minister David J. McGuinty convened a public inquiry into the October 17 fire at CFB Wainwright that killed five CAF members and injured others. It will investigate circumstances, issue public unclassified updates and reports, and recommend ways to prevent similar.",
+      "ticker_message": null
+    },
+    "english_summary": "Canada convened a public inquiry into the October 17 fire at Canadian Forces Base Wainwright that killed five military personnel and injured others. The board will examine what happened and recommend ways to prevent similar incidents.",
+    "ticker_message": "Canada convened a public inquiry into the fatal fire at Canadian Forces Base Wainwright.",
+    "reviewed_confirmation_copy": true
+  }
+]

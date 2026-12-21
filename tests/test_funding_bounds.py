@@ -26,3 +26,10 @@ class FundingBoundsTests(unittest.TestCase):
             self.assertFalse(copy_fact_issues(source, {'english_summary': 'The $5 million threshold.'}))
             self.assertFalse(copy_fact_issues(source + ' A separate $5 million grant.', exact))
             self.assertFalse(copy_fact_issues(source, {'english_summary': source}))
+
+    def test_private_investment_goal_keeps_its_own_bound(self):
+        source = 'Create at least 200 jobs and mobilize over $200 million in private investment.'
+        wrong = {'short_english_summary': 'It targets at least 200 jobs and $200 million in private investment.'}
+        self.assertTrue(copy_fact_issues(source, wrong))
+        self.assertFalse(copy_fact_issues(source, {'english_summary': 'It targets at least 200 jobs and over $200 million in private investment.'}))
+        self.assertFalse(copy_fact_issues(source, {'english_summary': 'Between $100 million and $200 million in private investment.'}))
