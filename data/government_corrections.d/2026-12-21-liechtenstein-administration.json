@@ -1,0 +1,26 @@
+[
+  {
+    "id": "b5422ea1215bd8104860",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-21T17:40:00Z",
+    "source_url": "https://www.regierung.li/medienportal-medium/16182/235193/1/medienmitteilung",
+    "reviewed_source_text": "Die Schalter und Büros der Landesverwaltung sowie des Regierungsgebäudes bleiben am Donnerstag, 24. Dezember, und Freitag, 25. Dezember 2026, geschlossen. Gleiches gilt für Donnerstag, 31. Dezember 2026, Freitag, 1. Januar 2027, und Mittwoch, 6. Januar 2027. Das Landesarchiv bleibt vom Donnerstag, 24. Dezember 2026, bis und mit Mittwoch, 6. Januar 2027, durchgehend geschlossen. Im neuen Jahr gelten ab Donnerstag, 7. Januar 2027, die normalen Schalter- und Büroöffnungszeiten.",
+    "reviewed_source_sha256": "168550c6b5e91c3e79b32a00ba879acff3f5c5154bc21d5b215ca8481f5dd0c3",
+    "source_evidence_fingerprint": "b83c451231d1f463538b10826ba1a0f04f6ac39606b03bcca53591082f640759",
+    "copy_before": {
+      "english_summary": "Cantonal administration and Government Building counters and offices will close on five specified dates over Christmas and New Year. The State Archives will close from December 24, 2026, through January 6, 2027; normal hours resume January 7.",
+      "ticker_message": "Cantonal administration offices will close for holidays and resume normal hours on January 7, 2027.",
+      "viewpoints": [
+        {
+          "speaker": "Cantonal administration and government notice",
+          "summary": "The administration announces holiday closures and the date normal opening hours resume.",
+          "target": "Public office opening hours",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "The counters and offices of the cantonal administration and the Government Building will be closed on Thursday, December 24, and Friday, December 25, 2026."
+        }
+      ]
+    },
+    "administration_terms_only": true,
+    "review_note": "The German notice refers to the Landesverwaltung. The official English name is National Administration (https://www.llv.li/en/national-administration). No canton is involved."
+  }
+]
