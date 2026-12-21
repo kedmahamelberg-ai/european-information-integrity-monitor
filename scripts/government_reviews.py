@@ -999,7 +999,8 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             applied.append(item['id'])
             continue
         summary_repair = correction.get('rejected_english_summary_only') is True
-        if summary_repair or correction.get('rejected_topic_copy_only') is True:
+        confirmation_repair = correction.get('rejected_confirmation_ticker_only') is True
+        if summary_repair or confirmation_repair or correction.get('rejected_topic_copy_only') is True:
             # Only replace reviewed copy. Keep the failed classification and evidence.
             allowed = {'id', 'review_origin', 'reviewed_at', 'source_url',
                        'source_evidence_fingerprint', 'reviewed_identity',
@@ -1010,7 +1011,8 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                 allowed.update({'rejected_english_summary_only', 'reviewed_diagnostic_change'})
                 expected_fields = {'english_summary'}
             else:
-                allowed.update({'rejected_topic_copy_only', 'ticker_message'})
+                allowed.add('rejected_confirmation_ticker_only' if confirmation_repair else 'rejected_topic_copy_only')
+                allowed.add('ticker_message')
                 expected_fields = {'english_summary', 'ticker_message'}
             diagnostics = item.get('classification_diagnostics') or {}
             native = item.get('text')
@@ -1021,6 +1023,38 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             rejected_sha = (hashlib.sha256(json.dumps(rejected, ensure_ascii=False,
                 sort_keys=True, separators=(',', ':')).encode()).hexdigest()
                 if isinstance(rejected, dict) else None)
+            expected_stage = 'summary' if summary_repair else 'topic_review'
+            if confirmation_repair:
+                # The confirmation request carries the full source, not numbered passages.
+                # Never adopt the rejected topics or replace a reviewed ticker.
+                expected_stage = 'topic_confirmation'
+                request = diagnostics.get('request')
+                try:
+                    message = request['input'][-1]
+                    payload = json.loads(message['content'])
+                except (KeyError, IndexError, TypeError, ValueError):
+                    stale.append(item['id'])
+                    continue
+                request_sha = hashlib.sha256(json.dumps(request, ensure_ascii=False,
+                    sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+                from government_copy_contract import unsupported_copy_artifacts
+                if (message.get('role') != 'user' or not isinstance(payload, dict)
+                        or payload.get('full_official_source') != native
+                        or not isinstance(payload.get('proposed_evidence'), dict)
+                        or request_sha != diagnostics.get('request_sha256')
+                        or diagnostics.get('source_text') != native or native != translation
+                        or item.get('source_language') != 'en' or item.get('source_reviewed')
+                        or item.get('model_evaluation_hold') or item.get('withhold_reason')
+                        or before != {'english_summary': item.get('english_summary'), 'ticker_message': None}
+                        or correction.get('english_summary') != item.get('english_summary')
+                        or not isinstance(native, str) or not isinstance(rejected, dict)
+                        or not isinstance(rejected.get('confirmed_topics'), list)
+                        or not rejected['confirmed_topics']
+                        or any(not isinstance(code, str) or code not in payload['proposed_evidence']
+                               for code in rejected['confirmed_topics'])
+                        or not unsupported_copy_artifacts(native, {'ticker_message': rejected.get('ticker_message')})):
+                    stale.append(item['id'])
+                    continue
             if summary_repair:
                 request = diagnostics.get('request')
                 request_sha = hashlib.sha256(json.dumps(request, ensure_ascii=False,
@@ -1060,7 +1094,7 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                     or item.get('classification_status') != 'needs_review'
                     or item.get('classification_error') != 'unsupported_generated_copy_artifact'
                     or item.get('human_reviewed') or item.get('source_revision_pending')
-                    or diagnostics.get('stage') != ('summary' if summary_repair else 'topic_review')
+                    or diagnostics.get('stage') != expected_stage
                     or diagnostics.get('policy_denial')
                     or not evidence_fingerprint
                     or correction.get('reviewed_identity') != {

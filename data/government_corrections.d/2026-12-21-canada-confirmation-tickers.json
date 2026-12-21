@@ -1,0 +1,122 @@
+[
+  {
+    "id": "eaeebbe4977f714aded0",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-21T06:37:00Z",
+    "source_url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/12/the-government-of-canada-is-investing-over-111-million-to-support-20-infrastructure-projects-across-quebec.html",
+    "source_evidence_fingerprint": "3e280a3aef493d356a7807436ec2b20277a247e7c7236a95737217b7c31d261b",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/12/the-government-of-canada-is-investing-over-111-million-to-support-20-infrastructure-projects-across-quebec.html",
+      "title": "The Government of Canada is investing over $11.1 million to support 20 infrastructure projects across Quebec",
+      "published_at": "2026-12-17T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "3b0892ac174277376c89cce44045af091f2c2df93384e9ba4b12397315dade66",
+    "reviewed_translation_sha256": "3b0892ac174277376c89cce44045af091f2c2df93384e9ba4b12397315dade66",
+    "rejected_request_sha256": "7971c93143dfb0c42bcc904a48e2fbecffc2a244cc1237cf3fcf8d812839491d",
+    "rejected_response_sha256": "2a5d8b25f25e09a87eb2751ce69418c5a143ff3de66803a9456bfd9fac4d7624",
+    "review_note": "The exact total in the release is $11,109,015. Avoid attributing programme-wide effects to individual projects.",
+    "review_scope": [
+      "english_summary",
+      "ticker_message"
+    ],
+    "copy_before": {
+      "english_summary": "On December 17, 2026, Canada announced $11,109,015 for 20 infrastructure projects across Quebec, including Montreal’s protected bike path and public transit improvements in Nicolet-Yamaska and Odanak.",
+      "ticker_message": null
+    },
+    "rejected_confirmation_ticker_only": true,
+    "english_summary": "On December 17, 2026, Canada announced $11,109,015 for 20 infrastructure projects across Quebec, including Montreal’s protected bike path and public transit improvements in Nicolet-Yamaska and Odanak.",
+    "ticker_message": "Canada is investing over $11.1 million in 20 infrastructure projects across Quebec."
+  },
+  {
+    "id": "a00eeb831efe4894b1f1",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-21T06:37:00Z",
+    "source_url": "https://www.canada.ca/en/nuclear-safety-commission/news/2026/12/commission-renews-licence-for-pickering-nuclear-generating-station-and-pickering-waste-management-facility-and-authorizes-refurbishment-of-pickerin.html",
+    "source_evidence_fingerprint": "c0250a0bbde7265dd050d14644ca2a40f21fced550a483418fcb682b852bcd91",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/nuclear-safety-commission/news/2026/12/commission-renews-licence-for-pickering-nuclear-generating-station-and-pickering-waste-management-facility-and-authorizes-refurbishment-of-pickerin.html",
+      "title": "Commission renews licence for Pickering Nuclear Generating Station and Pickering Waste Management Facility and authorizes refurbishment of Pickering Nuclear Generating Station",
+      "published_at": "2026-12-17T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "1374ae9ab2bffdb810234dd637096eacdbd55b4f629d3d101816cdb2db078e2e",
+    "reviewed_translation_sha256": "1374ae9ab2bffdb810234dd637096eacdbd55b4f629d3d101816cdb2db078e2e",
+    "rejected_request_sha256": "324e9cea706c00906cbab7709d46b0889dfd32425921642c79376ffe6624eb85",
+    "rejected_response_sha256": "3095fd13a8a0dc4ef2841a8565a6344177ff10b4afa68dc9c00f69c714093dfe",
+    "review_note": "The consolidated licence covers both facilities. The refurbishment decision concerns only units 5 to 8.",
+    "review_scope": [
+      "english_summary",
+      "ticker_message"
+    ],
+    "copy_before": {
+      "english_summary": "On December 17, 2026, Canada’s Nuclear Safety Commission renewed OPG’s Pickering station and waste facility licences as one licence through 2036, authorizing refurbishment and continued operation of Units 5–8.",
+      "ticker_message": null
+    },
+    "rejected_confirmation_ticker_only": true,
+    "english_summary": "On December 17, 2026, Canada’s Nuclear Safety Commission renewed OPG’s Pickering station and waste facility licences as one licence through 2036, authorizing refurbishment and continued operation of Units 5–8.",
+    "ticker_message": "Canada’s nuclear regulator authorized refurbishment and continued operation of Pickering units 5 to 8."
+  },
+  {
+    "id": "8eea7870312f0c618598",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-21T06:37:00Z",
+    "source_url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/minister-mcknight-to-highlight-support-for-windset-farms-and-new-funding-opportunities.html",
+    "source_evidence_fingerprint": "b3243a59e0dcae8fbc62f07f997a8599cf5e80bc37eaaa22511ff4c9ad9f2b56",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/minister-mcknight-to-highlight-support-for-windset-farms-and-new-funding-opportunities.html",
+      "title": "Minister McKnight to highlight support for Windset Farms and new funding opportunities",
+      "published_at": "2026-12-15T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "8d530d7b78df40f901c8ff1f0ac26bcf895f99f3b999d4bd1aaebcc46fa7d05a",
+    "reviewed_translation_sha256": "8d530d7b78df40f901c8ff1f0ac26bcf895f99f3b999d4bd1aaebcc46fa7d05a",
+    "rejected_request_sha256": "a90bbbb6278c313c88841d05003440cfb187da1dcd70eea6e9c3f315cb90d3a9",
+    "rejected_response_sha256": "9cb7355dc5c01a8933726250da7d1e79ebc8404c41b9600932e292680157a00b",
+    "review_note": "This is a media advisory, not a report of a completed visit.",
+    "review_scope": [
+      "english_summary",
+      "ticker_message"
+    ],
+    "copy_before": {
+      "english_summary": "On December 16, 2026, Veterans Affairs Minister Jill McKnight will highlight an investment in Windset Farms and National Food Security Strategy funding opportunities for innovation, food processing capacity and supply chain resilience across Canada.",
+      "ticker_message": null
+    },
+    "rejected_confirmation_ticker_only": true,
+    "english_summary": "On December 16, 2026, Veterans Affairs Minister Jill McKnight will highlight an investment in Windset Farms and National Food Security Strategy funding opportunities for innovation, food processing capacity and supply chain resilience across Canada.",
+    "ticker_message": "Minister Jill McKnight will highlight support for Windset Farms and food security funding."
+  },
+  {
+    "id": "a827c1d0665c2e082d49",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-21T06:37:00Z",
+    "source_url": "https://www.canada.ca/en/correctional-service/news/2026/12/seizure-of-contraband-and-unauthorized-items-at-cowansville-institution.html",
+    "source_evidence_fingerprint": "96e6e9f84c3950c7942736480b0009bbd6ed7630abf5a2b06a6911a16b89ff96",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/correctional-service/news/2026/12/seizure-of-contraband-and-unauthorized-items-at-cowansville-institution.html",
+      "title": "Seizure of contraband and unauthorized items at Cowansville Institution",
+      "published_at": "2026-12-11T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "3c320b62432392c02892a2637bebd8fa4a3139537eaa64ec315d7d24f22a3f39",
+    "reviewed_translation_sha256": "3c320b62432392c02892a2637bebd8fa4a3139537eaa64ec315d7d24f22a3f39",
+    "rejected_request_sha256": "ab7833ce04a7828f49f717e87d5a494c944f26ad4a61377c343517457a94faf4",
+    "rejected_response_sha256": "e7b082211d9ddf8762c1a338b4ae731b10c1a0d8e9e00912d1a8606dd45344c8",
+    "review_note": "The reported seizures occurred December 5 to 9. Do not infer a criminal network.",
+    "review_scope": [
+      "english_summary",
+      "ticker_message"
+    ],
+    "copy_before": {
+      "english_summary": "Correctional Service Canada said staff seized drugs, tobacco, phones and other unauthorized items at Cowansville Institution, Quebec, from December 5 to 9, 2026, with an estimated institutional value of $354,198. CSC described its contraband-prevention measures and anonymous security tip line.",
+      "ticker_message": null
+    },
+    "rejected_confirmation_ticker_only": true,
+    "english_summary": "Correctional Service Canada said staff seized drugs, tobacco, phones and other unauthorized items at Cowansville Institution, Quebec, from December 5 to 9, 2026, with an estimated institutional value of $354,198. CSC described its contraband-prevention measures and anonymous security tip line.",
+    "ticker_message": "Staff seized drugs, tobacco and mobile phones at Cowansville Institution in Quebec."
+  }
+]
