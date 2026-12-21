@@ -1,0 +1,30 @@
+[
+  {
+    "id": "15ec57b9a9d91153cd3f",
+    "url": "https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-21-uppgjori-almennra-jofnunarframlaga-lokid-fyrir-arid-2026",
+    "input_sha256": "a7ca1655f396525b101575d31c6ac9ab8aa791737829aed42732042c507edcc0",
+    "review_origin": "source_reviewed_agent",
+    "summary": "Iceland’s Municipal Equalization Fund distributed ISK 29.6 billion in general grants for 2026. Next year it will hold back 5% instead of 10% for adjustments."
+  },
+  {
+    "id": "aecb9758d44e0c8de05a",
+    "url": "https://www.regeringen.se/pressmeddelanden/2026/12/trafikverket-far-i-uppdrag-att-inga-avtal-med-beredskapsflygplatser-for-2027/",
+    "input_sha256": "2d5d29a4392686e3d98deba32b689cb217a95589fc21992f829373bc07578393",
+    "review_origin": "source_reviewed_agent",
+    "revised_sha256": "69d2dbac744c85b4757e4282c51e43e149701ed1262153bc436a6f4808cae5ad"
+  },
+  {
+    "id": "dee40efc369b150560b7",
+    "url": "https://www.regeringen.se/pressmeddelanden/2026/12/miljardsatsning-for-att-oka-tillgangligheten-till-barn--och-ungdomspsykiatrin/",
+    "input_sha256": "9450b0dc43be987752b4bee217cc0af2d62b6bb1472454d63c5c10a51d07372b",
+    "review_origin": "source_reviewed_agent",
+    "summary": "Sweden plans to spend one billion kronor in 2027 to shorten waits for child and adolescent psychiatric care. Regions will receive part of the funding based on results."
+  },
+  {
+    "id": "281c6d074e65af4fe5f3",
+    "url": "https://english.www.gov.cn/news/202612/21/content_WS6b291321c6d00ca5f9a0f0fb.html",
+    "input_sha256": "259cdc25f26e864e131905df7d113333c8946be97fdc21e897211e3ec3bc7607",
+    "review_origin": "source_reviewed_agent",
+    "summary": "China allocated 3.66 billion yuan for winter and spring disaster relief. The government expects the aid to reach 21.52 million people, prioritising the hardest-hit areas and those facing extreme cold."
+  }
+]

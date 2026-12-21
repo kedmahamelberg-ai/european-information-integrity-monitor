@@ -26,7 +26,7 @@ def staged_native(item):
     if item.get('human_reviewed') or item.get('source_reviewed'):
         return None
     native=proof.get('native_source','')
-    if (item.get('country_code')!='BY' or proof.get('source_url')!=item.get('url')
+    if (not (item.get('country_code')=='BY' or (item.get('country_code')=='SE' and proof.get('review_sha256'))) or proof.get('source_url')!=item.get('url')
             or key!=item.get('source_revision_sha256')
             or not native or hashlib.sha256(native.encode()).hexdigest()!=key
             or item.get('text')!=native):
