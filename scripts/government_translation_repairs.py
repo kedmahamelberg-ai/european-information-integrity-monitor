@@ -26,6 +26,10 @@ def stage_reviewed_rejected_translations(items, reviews):
         if previous.get('review_sha256')==review_sha:
             continue
         source=item.get('text') or ''
+        if review.get('review_kind')=='split_sentence':
+            if stage_reviewed_join(item,review):
+                changed.append(item['id'])
+            continue
         diagnostics=item.get('classification_diagnostics') or {}
         rejected=diagnostics.get('rejected_output') or {}
         source_sha=hashlib.sha256(source.encode()).hexdigest()
@@ -150,3 +154,50 @@ def stage_reviewed_chunks(items,repairs):
         # replaces exactly one rejected chunk; it does not judge any label.
         item.clear();item.update(staged);changed.append(item['id'])
     return changed
+
+
+def stage_reviewed_join(item, review):
+    """Repair one fully reviewed legacy join without requesting either chunk again."""
+    from collect_government_news import translation_chunks
+    from government_reviews import source_evidence_fingerprint
+    from government_copy_contract import invented_translation_notice, copy_fact_issues, unsupported_copy_artifacts
+    source=item.get('text') or ''
+    cp=item.get('translation_checkpoint') or {}
+    model=os.getenv('GOVERNMENT_MODEL','gpt-6-luna')
+    if (item['id']!=review['id'] or item.get('url')!=review['source_url']
+            or review.get('review_origin')!='source_reviewed_agent'
+            or item.get('classification_status')!='needs_review'
+            or item.get('classification_error')!='combined_translation_contains_invented_truncation_notice'
+            or any(item.get(k) for k in ('human_reviewed','source_reviewed','withhold_reason',
+                'classification_diagnostics','classification_failure_history','model_recovery_version',
+                'english_translation','ai_announcement_attempt','source_revision_pending'))
+            or model!=review['model'] or digest(cp)!=review['checkpoint_sha256']
+            or source_evidence_fingerprint(item)!=review['source_evidence_fingerprint']
+            or hashlib.sha256(source.encode()).hexdigest()!=review['source_sha256']):
+        return False
+    chunks=translation_chunks(source)
+    keys=[hashlib.sha256((model+'\ntranslation-v2\n'+c).encode()).hexdigest() for c in chunks]
+    if len(keys)!=2 or set(cp)!=set(keys):
+        return False
+    left,right=[cp[k]['english_translation'] for k in keys]
+    end,start=review['left_tail'],review['right_start']
+    if not (end and start and left.endswith(end) and right.startswith(start)
+            and invented_translation_notice(source,left+'\n'+right)):
+        return False
+    fixed=copy.deepcopy(cp)
+    fixed[keys[0]]['english_translation']=left[:-len(end)]+review['replacement']
+    fixed[keys[1]]['english_translation']=right[len(start):].strip()
+    combined='\n'.join(fixed[k]['english_translation'] for k in keys)
+    result={'english_translation':combined,'short_english_summary':review['summary']}
+    if (not 1<=len(review['summary'].split())<=45 or invented_translation_notice(source,combined)
+            or unsupported_copy_artifacts(source,result) or copy_fact_issues(source,result)
+            or any(copy_fact_issues(c,fixed[k]) for c,k in zip(chunks,keys))):
+        return False
+    summaries='\n'.join(cp[k]['short_english_summary'].strip() for k in keys)
+    key=hashlib.sha256((model+'\nsummary-v1\n'+summaries).encode()).hexdigest()
+    fixed[key]={'short_english_summary':review['summary']}
+    fixed['source_bound_rejected_translation_previous']={
+        'review_sha256':digest(review),'source_sha256':review['source_sha256'],
+        'classification_error':item['classification_error'],'original_checkpoint':cp}
+    item.update(translation_checkpoint=fixed,classification_status='pending_classification')
+    return True

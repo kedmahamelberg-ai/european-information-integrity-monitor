@@ -4897,7 +4897,7 @@ def finish_translation_checkpoint(item):
         item.pop("translation_checkpoint", None)
 
 
-def translation_chunks(source_text, *, sentence_boundaries=False):
+def translation_chunks(source_text, *, sentence_boundaries=False, unicode_starts=False):
     """Keep every source word; prefer complete propositions for fresh translations."""
     chunks=[]; position=0
     while position<len(source_text):
@@ -4907,6 +4907,10 @@ def translation_chunks(source_text, *, sentence_boundaries=False):
             if sentence_boundaries:
                 paragraph=list(re.finditer(r"\n\s*\n",source_text[position+3000:end]))
                 sentences=list(re.finditer(r"[.!?;·]\s+(?=[A-ZΑ-Ω«“])",source_text[position+3000:end]))
+                if unicode_starts:
+                    window=source_text[position+3000:end]
+                    sentences=[m for m in re.finditer(r"[.!?;·]\s+",window)
+                               if m.end()<len(window) and (window[m.end()].isupper() or window[m.end()] in "«“")]
                 if paragraph:
                     boundary=position+3000+paragraph[-1].end()
                 elif sentences:
@@ -4956,7 +4960,17 @@ def translate_document(source_text, checkpoint=None, on_progress=None, *, source
     # repeat completed model calls. New plans are pinned before the first request.
     fresh_plan=not checkpoint or plan_key in checkpoint
     chunks=translation_chunks(source_text,sentence_boundaries=True) if fresh_plan else legacy_chunks
-    if fresh_plan and chunks!=legacy_chunks and plan_key not in checkpoint:
+    # Prefer Unicode sentence starts for new documents only. Never change a
+    # stored v1 or unmarked legacy partition, even after an interrupted request.
+    unicode_key="translation-plan-unicode-v2:"+hashlib.sha256(source_text.encode()).hexdigest()
+    if not checkpoint or unicode_key in checkpoint:
+        unicode_chunks=translation_chunks(source_text,sentence_boundaries=True,unicode_starts=True)
+        if unicode_chunks!=chunks or unicode_key in checkpoint:
+            chunks=unicode_chunks
+            if unicode_key not in checkpoint:
+                checkpoint[unicode_key]={"boundary_policy":"unicode-v2"}
+                if on_progress: on_progress()
+    if fresh_plan and chunks!=legacy_chunks and plan_key not in checkpoint and unicode_key not in checkpoint:
         checkpoint[plan_key]={"boundary_policy":"sentence-v1"}
         if on_progress: on_progress()
     translated=[]; summaries=[]
