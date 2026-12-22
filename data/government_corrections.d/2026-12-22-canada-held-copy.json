@@ -1,0 +1,59 @@
+[
+  {
+    "id": "91a9103e45efdd65a904",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-22T09:38:00Z",
+    "source_url": "https://www.canada.ca/en/correctional-service/news/2026/12/death-of-an-inmate-from-collins-bay-institution.html",
+    "source_evidence_fingerprint": "bc02789a8fcf5343130cce42a063cfbd9b7adb527b35d7e9dd567de70c6759a0",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/correctional-service/news/2026/12/death-of-an-inmate-from-collins-bay-institution.html",
+      "title": "Death of an inmate from Collins Bay Institution",
+      "published_at": "2026-12-21T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "e96520c26e1de87ffad1f73f9db754b1ec27c879b91410aaa296330ce2361901",
+    "reviewed_translation_sha256": "e96520c26e1de87ffad1f73f9db754b1ec27c879b91410aaa296330ce2361901",
+    "rejected_request_sha256": "4a44743efa44725d61e7234eb163e804f8fc93a027905206c47cf0df3273c89c",
+    "rejected_response_sha256": "48ba49299ff3cce99ad544df0214f69e8bbabda57b9eb8880ebd1461a096a1d1",
+    "rejected_english_summary_only": true,
+    "review_scope": [
+      "english_summary"
+    ],
+    "english_summary": "Correctional Service Canada said searchers found Mason Jenkins’s remains near Collins Bay Institution. He had been missing since September 24. The coroner will determine the cause of death.",
+    "review_note": "Replace the overlong summary using the complete Kingston release. The cause of death is undetermined. Keep classification held.",
+    "copy_before": {
+      "english_summary": null
+    }
+  },
+  {
+    "id": "555570c1c08e8e4d92d2",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-22T09:38:00Z",
+    "source_url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/canada-advances-to-next-phase-of-quantum-champions-program-to-strengthen-sovereign-computing-capabilities.html",
+    "source_evidence_fingerprint": "6ebf0a7ab707fa98b848316bdd5d218700ccc7bf6e4c32ad40fb6b4809e6e911",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/12/canada-advances-to-next-phase-of-quantum-champions-program-to-strengthen-sovereign-computing-capabilities.html",
+      "title": "Canada advances to next phase of Quantum Champions Program to strengthen sovereign computing capabilities",
+      "published_at": "2026-12-21T05:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "fe8c6fd64d6c15b60748de299c247b93141959083b6e837d85c5b30bedfe136c",
+    "reviewed_translation_sha256": "fe8c6fd64d6c15b60748de299c247b93141959083b6e837d85c5b30bedfe136c",
+    "rejected_request_sha256": "766bbff114d0923340c794003e389245b0fe5f8764da7cda8d467ca9f340f82b",
+    "rejected_response_sha256": "8d17ab648b45faa6e21e0ca4c83743667426a906c806e5c7f424f21861795b35",
+    "rejected_topic_copy_only": true,
+    "review_scope": [
+      "english_summary",
+      "ticker_message"
+    ],
+    "english_summary": "Canada announced Phase 2 of its Canadian Quantum Champions Program, proposing up to $200 million in contributions to help eligible Canadian quantum companies scale fault-tolerant computing capabilities. Applications and agreement negotiations are expected to begin in early 2027.",
+    "ticker_message": "Canada proposes up to $200 million for Canadian quantum computing companies.",
+    "review_note": "Phase 2 contributions are proposed. Use a single funding clause instead of the flagged ending. AI appears in a ministerial title only. Keep the topic review held.",
+    "copy_before": {
+      "english_summary": "Canada announced Phase 2 of its Canadian Quantum Champions Program, proposing up to $200 million in contributions to help eligible Canadian quantum companies scale fault-tolerant computing capabilities. Applications and agreement negotiations are expected to begin in early 2027.",
+      "ticker_message": null
+    }
+  }
+]
