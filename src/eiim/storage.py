@@ -44,6 +44,7 @@ class Store:
             "eiim_read_pipeline_public_page",
             "eiim_read_pipeline_page",
             "eiim_read_candidate_page",
+            "eiim_read_search_page",
             "eiim_recorded_youtube_queries",
             "eiim_progress",
             "eiim_write",
@@ -84,7 +85,7 @@ class Store:
         if key not in self._read_cache:
             if table == "pipeline_runs" and self.public_pipeline_only and batch is None:
                 raise ValueError("Public pipeline reads require a retained batch")
-            if table in {"pipeline_runs", "candidate_videos"} and batch is not None:
+            if table in {"pipeline_runs", "candidate_videos", "search_requests"} and batch is not None:
                 # Large retained evidence tables exceed the PostgREST statement
                 # timeout when aggregated into one JSON response. Cache only a
                 # complete, validated keyset walk.
@@ -92,22 +93,25 @@ class Store:
                     "eiim_read_pipeline_public_page"
                     if table == "pipeline_runs" and self.public_pipeline_only
                     else "eiim_read_pipeline_page" if table == "pipeline_runs"
+                    else "eiim_read_search_page" if table == "search_requests"
                     else "eiim_read_candidate_page"
                 )
+                # YouTube response envelopes can contain entire result pages.
+                limit = 25 if table == "search_requests" else READ_PAGE_SIZE
                 rows, after = [], ""
                 while True:
                     page = self.rpc(page_rpc, {
                         "p_batch": batch, "p_after": after,
-                        "p_limit": READ_PAGE_SIZE,
+                        "p_limit": limit,
                     })
-                    if not isinstance(page, list) or len(page) > READ_PAGE_SIZE:
+                    if not isinstance(page, list) or len(page) > limit:
                         raise ValueError("Invalid pipeline read page")
                     for row in page:
                         if not isinstance(row, dict) or row.get("batch_id") != batch or not isinstance(row.get("id"), str) or row["id"] <= after:
                             raise ValueError("Invalid pipeline read cursor")
                         after = row["id"]
                     rows.extend(page)
-                    if len(page) < READ_PAGE_SIZE:
+                    if len(page) < limit:
                         self._read_cache[key] = rows
                         break
             else:
