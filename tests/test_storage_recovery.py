@@ -38,6 +38,28 @@ class StorageRecoveryTests(unittest.TestCase):
             {'p_batch': 'b', 'p_after': '', 'p_limit': 200}))
         self.assertEqual(rpc.call_args_list[1].args[1]['p_after'], '0199')
 
+    def test_youtube_cache_reads_every_page_once(self):
+        store = self.client()
+        first = [{'id': f'yt:{i:04d}', 'batch_id': 'b', 'payload': {'n': i}}
+                 for i in range(25)]
+        with patch.object(store, 'rpc', side_effect=[first, []]) as rpc:
+            rows = store.read('search_requests', 'b')
+            self.assertEqual(rows, first)
+            rows.clear()
+            self.assertEqual(store.read('search_requests', 'b'), first)
+        self.assertEqual(rpc.call_count, 2)
+        self.assertEqual(rpc.call_args.args, ('eiim_read_search_page',
+            {'p_batch': 'b', 'p_after': 'yt:0024', 'p_limit': 25}))
+
+    def test_youtube_cache_never_keeps_partial_or_duplicate_pages(self):
+        store = self.client()
+        first = [{'id': f'{i:04d}', 'batch_id': 'b'} for i in range(25)]
+        with patch.object(store, 'rpc', side_effect=[first, first, first[:1]]) as rpc:
+            with self.assertRaises(ValueError):
+                store.read('search_requests', 'b')
+            self.assertEqual(store.read('search_requests', 'b'), first[:1])
+            self.assertEqual(rpc.call_args.args[1]['p_after'], '')
+
     def test_candidate_video_read_uses_bounded_keyset_pages(self):
         store = self.client()
         first = [{'id': f'{i:04d}', 'batch_id': 'b'} for i in range(200)]
