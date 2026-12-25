@@ -163,6 +163,32 @@ def administration_terms(country, native, fields):
     return normalize(fields)
 
 
+def legacy_feed_exclusion(item, correction, attempt):
+    """Match only independently reviewed duplicate verdicts on legacy rows.
+
+    A human security-topic removal alone says nothing about civilian AI.
+    Never change that review or supersede a later AI decision.
+    """
+    if (correction.get("review_decision") != "remove_artificial_intelligence_topic_after_full_source_review"
+            or correction.get("review_origin") or "reviewed_ai_announcement" in correction
+            or "ai_announcement" in correction or attempt
+            or item.get("classification_status") != "human_reviewed"
+            or not item.get("human_reviewed") or item.get("source_revision_pending")
+            or item.get("ai_announcement_source_reviewed_sha256")
+            or item.get("ai_announcement_review_version") != 1
+            or item.get("model_evaluation_hold") or item.get("withhold_reason")
+            or "artificial_intelligence" in (item.get("topics") or [])):
+        return None
+    path = Path(__file__).resolve().parents[1] / "data/government_legacy_ai_exclusions.json"
+    pin = json.loads(path.read_text()).get(item["id"])
+    if (pin and pin["url"] == item.get("url")
+            and pin["source_evidence_fingerprint"] == source_evidence_fingerprint(item)
+            and pin["short_rationale"] == correction.get("short_rationale") == item.get("short_rationale")
+            and pin["before"] == item.get("ai_announcement")):
+        return {"status": "excluded", "reason": "incidental_ai_reference"}
+    return None
+
+
 def apply_confirmed_corrections(items, corrections, *, public=False):
     """Mutate matching items and return (applied IDs, stale IDs)."""
     by_id = {correction["id"]: correction for correction in corrections
@@ -1796,6 +1822,8 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                         withhold_reason="full_source_unavailable")
             applied.append(item["id"])
             continue
+        if ai_decision is None:
+            ai_decision = legacy_feed_exclusion(item, correction, retained_ai_attempt)
         if "relevance" in correction:
             item["relevance"] = correction["relevance"]
         elif "related" in correction:
