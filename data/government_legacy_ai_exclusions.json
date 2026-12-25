@@ -1,0 +1,38 @@
+{
+  "9b77279893d759e215ed": {
+    "url": "https://primeminister.kz/kz/news/kanat-bozymbaev-onirlerdin-kysky-mausymga-dayyndygyn-zhane-koktemgi-su-taskyny-kaupi-zhogary-kezenge-dayyndyk-barysyn-tekserdi-32121",
+    "source_evidence_fingerprint": "363a856f6f64d33fc64887a8650fc5c798752c8da2718e34086d50d52d72d1a2",
+    "short_rationale": "The source names the Ministry of Artificial Intelligence and Digital Development as an agency asked to modernise a flood information system; it does not describe AI use, policy or investment in the flood response.",
+    "before": {
+      "status": "included",
+      "evidence_quote": "Жасанды интеллект және цифрлық даму министрлігіне су тасқынын болжау дәлдігін арттыру мақсатында «Тасқын» ақпараттық жүйесін жаңғыртуды аяқтау міндеті қойылды.",
+      "headline": "Kazakhstan Orders Upgrade of Tasqyn System to Improve AI-Assisted Flood Forecasting",
+      "summary": "At a meeting on November 16, 2026, Deputy Prime Minister Kanat Bozumbayev tasked the Ministry of Artificial Intelligence and Digital Development with completing an upgrade of the Tasqyn information system to improve flood-forecast accuracy."
+    },
+    "note": "Only the name of the responsible ministry mentions AI. The Tasqyn forecasting upgrade has no specified AI component."
+  },
+  "2ef8b32ccea37b779106": {
+    "url": "https://www.regeringen.se/pressmeddelanden/2026/10/finansministern-till-imfs-och-varldsbankens-arsmoten-i-bangkok/",
+    "source_evidence_fingerprint": "55f6adab95a16b392ced99058e788adfe81d0be6d4382e177967fdd9f9b610b3",
+    "short_rationale": "AI's economic impact is one item on an upcoming meeting agenda; the source reports no AI decision or position.",
+    "before": {
+      "status": "included",
+      "evidence_quote": "IMF kommer fokusera på globala ekonomiska obalanser, stigande statsskuldsräntor och AI:s ekonomiska konsekvenser.",
+      "headline": "IMF to discuss AI’s economic consequences at annual meetings",
+      "summary": "At the IMF and World Bank annual meetings in Bangkok on October 12–17, Sweden’s Finance Minister Elisabeth Svantesson will chair her final Development Committee meeting. The IMF will focus on AI’s economic consequences, alongside global economic imbalances and rising government borrowing costs."
+    },
+    "note": "The economic consequences of AI appear only on the IMF meeting agenda. No AI measure or position is reported."
+  },
+  "6d4549f0ede5286da450": {
+    "url": "https://nk.gov.az/az/xeberler/matbuat-xidmatinin-malumati/bas-nazir-eli-esedov-reqemsal-emekdasliq-teskilati-3563",
+    "source_evidence_fingerprint": "71abeed0545d95b7bebb7624003e7b0b7ff9e66b7c2318901746bcbc0a3223c0",
+    "short_rationale": "The bilateral meeting release lists AI among digital transformation work areas but identifies no AI measure, project or cooperation commitment.",
+    "before": {
+      "status": "included",
+      "evidence_quote": "süni intellekt, kibertəhlükəsizlik və innovasiya ekosisteminin gücləndirilməsi istiqamətlərində görülən işlər barədə məlumat verilib.",
+      "headline": "Azerbaijan and Digital Cooperation Organization Discussed Cooperation, Including AI",
+      "summary": "At an October 6 meeting, Prime Minister Ali Asadov and Digital Cooperation Organization Secretary-General Dima Al Yahya discussed cooperation prospects. Azerbaijan briefed the secretary-general on work to strengthen its innovation ecosystem, including artificial intelligence, alongside digital infrastructure, online public services and cybersecurity."
+    },
+    "note": "The meeting summary names AI in a list of digital work areas. No specific AI action or joint commitment is described."
+  }
+}
