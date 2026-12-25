@@ -22,6 +22,28 @@ PUBLISHED = {"id": 12, "head_branch": "main", "head_sha": "old-main",
 
 
 class MonitorPublicationBackstopTests(unittest.TestCase):
+    def test_cancelled_push_needs_matching_successful_deploy(self):
+        site = dict(PUBLISHED, event="push", head_sha="new-main", conclusion="cancelled")
+        run = dict(site, id=34, conclusion="success", updated_at="2026-12-12T18:05:00Z")
+        deploy = dict(name="Deploy updated monitor", conclusion="success",
+                      completed_at="2026-12-12T18:04:00Z")
+        for change, step, expected in [
+            ({}, deploy, 34), ({"head_sha": "other"}, deploy, None),
+            ({"event": "schedule"}, deploy, None), ({"conclusion": "failure"}, deploy, None),
+            ({}, dict(deploy, conclusion="skipped"), None),
+            ({}, dict(deploy, completed_at="2026-12-12T16:30:00Z"), None),
+        ]:
+            jobs = {"jobs": [dict(name="collect", conclusion="success", steps=[step])]}
+            with patch.object(backstop, "github_request", side_effect=[
+                    {"workflow_runs": [dict(run, **change)]}, jobs]):
+                decision, _ = backstop.decide_publication(
+                    BRANCH, [site], NOW, lambda row: backstop.confirmed_companion("org/repo", "test", row))
+                self.assertEqual(decision, "current" if expected else "hold")
+        with patch.object(backstop, "confirmed_companion") as fetch:
+            self.assertEqual(backstop.decide_publication(
+                BRANCH, [dict(site, conclusion="failure")], NOW, fetch)[0], "hold")
+            fetch.assert_not_called()
+
     def test_only_old_successful_revision_dispatches(self):
         self.assertEqual(backstop.decide_publication(BRANCH, [PUBLISHED], NOW)[0],
                          "dispatch")

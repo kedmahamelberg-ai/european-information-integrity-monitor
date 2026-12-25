@@ -19,7 +19,7 @@ def _time(value):
     return dt.datetime.fromisoformat(str(value).replace("Z", "+00:00"))
 
 
-def decide_publication(branch, runs, now):
+def decide_publication(branch, runs, now, companion_check=None):
     """Return (decision, detail); never retry a failed or active publication."""
     sha = (branch.get("commit") or {}).get("sha")
     commit = ((branch.get("commit") or {}).get("commit") or {})
@@ -33,6 +33,11 @@ def decide_publication(branch, runs, now):
     if not decisive_runs:
         return "hold", "No completed Monitor site publication to compare"
     latest = max(decisive_runs, key=lambda row: row.get("created_at") or "")
+    if (latest.get("conclusion") == "cancelled" and latest.get("event") == "push"
+            and latest.get("head_sha") == sha and latest.get("created_at") and companion_check):
+        companion = companion_check(latest)
+        if companion:
+            return "current", f"Government run {companion} deployed the same revision"
     if latest.get("conclusion") != "success":
         return "hold", f"Latest Monitor site run {latest.get('id')} needs failure review"
     if latest.get("head_sha") == sha:
@@ -60,6 +65,29 @@ def github_request(repo, token, endpoint, payload=None):
     return json.loads(content) if content else None
 
 
+def confirmed_companion(repo, token, latest):
+    """Only a successful deployment from the same push can cover cancellation."""
+    sha = latest["head_sha"]
+    history = github_request(repo, token,
+                             "actions/workflows/government-news.yml/runs?event=push&per_page=10")
+    for run in history.get("workflow_runs", []):
+        if (run.get("head_branch") != "main" or run.get("head_sha") != sha
+                or run.get("event") != "push" or run.get("conclusion") != "success"
+                or run.get("status") != "completed" or not run.get("updated_at")
+                or _time(run["updated_at"]) < _time(latest["created_at"])):
+            continue
+        jobs = github_request(repo, token, f"actions/runs/{int(run['id'])}/jobs")
+        for job in jobs.get("jobs", []):
+            if job.get("name") != "collect" or job.get("conclusion") != "success":
+                continue
+            if any(step.get("name") == "Deploy updated monitor"
+                   and step.get("conclusion") == "success" and step.get("completed_at")
+                   and _time(step["completed_at"]) >= _time(latest["created_at"])
+                   for step in job.get("steps", [])):
+                return run["id"]
+    return None
+
+
 def main():
     repo = os.environ.get("GITHUB_REPOSITORY", "")
     token = os.environ.get("GH_TOKEN", "")
@@ -69,7 +97,8 @@ def main():
     history = github_request(repo, token,
                              "actions/workflows/site.yml/runs?per_page=30")
     decision, detail = decide_publication(
-        branch, (history or {}).get("workflow_runs"), dt.datetime.now(dt.timezone.utc))
+        branch, (history or {}).get("workflow_runs"), dt.datetime.now(dt.timezone.utc),
+        companion_check=lambda latest: confirmed_companion(repo, token, latest))
     print(json.dumps({"decision": decision, "detail": detail}))
     if decision == "hold":
         print(f"::error::{detail}")
