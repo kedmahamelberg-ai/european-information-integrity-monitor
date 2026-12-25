@@ -193,6 +193,14 @@ def ai_context_only(quote):
     q = " ".join(quote.casefold().split())
     if division_name_only(q):
         return True
+    # A generic progress statement supplies no implementation detail.
+    # Match the entire proposition so an actual project remains eligible.
+    if re.fullmatch(
+            r"(?:the country|china) has (?:also )?made (?:continuous|ongoing) efforts "
+            r"to integrate (?:ai|artificial intelligence) into education"
+            r"(?: as it accelerates endeavors to develop this technology and adapt its "
+            r"economy to an increasingly digital future)?[.]?", q):
+        return True
     # A cross-reference to an existing strategy only describes its purpose.
     # Require the entire quote to match so additional measures remain eligible.
     if re.fullmatch(
