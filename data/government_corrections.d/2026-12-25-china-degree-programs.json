@@ -1,0 +1,25 @@
+[
+  {
+    "id": "611f40ce6119571780f8",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-25T21:14:35+00:00",
+    "source_url": "https://english.www.gov.cn/news/202612/25/content_WS6b2e6fa0c6d00ca5f9a0f197.html",
+    "reviewed_source_sha256": "e532c95aab2e842d79355d5e6ed03829014aace9260dae3fbbf0ec8711c4c77a",
+    "reviewed_source_text": "BEIJING, Dec. 25 -- China has introduced measures to cultivate high-caliber talent in urgent demand through dedicated degree programs, the Ministry of Education (MOE) said Friday. The measures, unveiled by the Academic Degrees Committee of the State Council, will support universities in partnering with leading enterprises, national laboratories, and research institutes to train doctoral and master's students through project-based programs. The move breaks away from the traditional cycle of establishing academic disciplines and programs, allowing projects to be flexibly designed to meet specific needs. It aims to address the needs of China's scientific and technological development and national strategies, and promote interdisciplinary integration, according to the MOE. The new approach is designed to pool teaching and research resources across disciplines and encourage further industry-academia-research collaboration to train urgently needed high-caliber talent, the ministry said. In recent years, China has stepped up efforts to strengthen science education, making it a priority in its broader drive to build a strong education system and boost scientific and technological innovation. The outline of China's 15th Five-Year Plan (2026-2030) for economic and social development calls for an orderly expansion of enrollment in high-quality undergraduate and graduate education, with a focus on science, engineering, agriculture and medicine-related programs. The MOE has explored a fast-track mechanism for establishing strategically important and urgently needed majors, opening a dedicated channel for qualified universities to launch such programs. The country has also made continuous efforts to integrate AI into education as it accelerates endeavors to develop this technology and adapt its economy to an increasingly digital future.",
+    "source_identity_fingerprint": "574251f1d4556100676fcc222e2f292784412d90e5aef6e5a316f9a7028293a1",
+    "source_evidence_fingerprint": "487856e460bf523e8728b5ef948fde95e9a02cb49cdc0e2074ab6b0936ff6921",
+    "review_note": "The full State Council News report describes project-based graduate degrees. Only the closing background sentence mentions general efforts to integrate AI into education. It identifies no AI measure, position, use or outcome and does not tie AI to the new programs. Exclude from the AI feed only.",
+    "ai_context_exclusion": true,
+    "reviewed_classification_status": "provisional",
+    "ai_announcement_before": {
+      "status": "included",
+      "evidence_quote": "The country has also made continuous efforts to integrate AI into education as it accelerates endeavors to develop this technology and adapt its economy to an increasingly digital future.",
+      "headline": "China continues efforts to integrate AI into education",
+      "summary": "The report says China has continued efforts to integrate AI into education while developing the technology and adapting its economy to a more digital future."
+    },
+    "ai_announcement_after": {
+      "status": "excluded",
+      "reason": "incidental_ai_reference"
+    }
+  }
+]

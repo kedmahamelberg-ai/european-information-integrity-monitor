@@ -1582,8 +1582,15 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             if valid and context_only:
                 from government_copy_contract import ai_context_only
                 quote = before.get('evidence_quote')
-                valid = (reviewed_status == 'needs_review'
-                         and item.get('classification_error') == 'unsupported_generated_copy_artifact'
+                held_context = (reviewed_status == 'needs_review'
+                                and item.get('classification_error') == 'unsupported_generated_copy_artifact')
+                provisional_context = (reviewed_status == 'provisional'
+                                       and not item.get('human_reviewed')
+                                       and isinstance(quote, str) and bool(quote)
+                                       and source.endswith(quote) and source.count(quote) == 1
+                                       and not re.search(r'\b(?:AI|artificial intelligence)\b',
+                                                         source[:-len(quote)], re.I))
+                valid = ((held_context or provisional_context)
                          and not item.get('source_reviewed') and not item.get('model_evaluation_hold')
                          and not item.get('withhold_reason') and not diagnostics_before_projection.get('policy_denial')
                          and retained_body in (None,source)
