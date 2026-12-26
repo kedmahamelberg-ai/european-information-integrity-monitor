@@ -1384,6 +1384,38 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             item.update(staged, ai_announcement=after)
             applied.append(item["id"])
             continue
+        if correction.get("notification_copy_only") is True:
+            from government_copy_contract import notification_issues
+            before, after = correction.get("before"), correction.get("after")
+            quote = correction.get("policy_quote", "")
+            positions = item.get("viewpoints") or []
+            if not (item.get("country_code") == "CA" and item.get("classification_status") == "provisional"
+                    and correction.get("review_origin") == "source_reviewed_agent"
+                    and correction.get("source_url") == item.get("url")
+                    and not item.get("source_revision_pending") and not item.get("human_reviewed")
+                    and not item.get("model_evaluation_hold") and not item.get("withhold_reason")
+                    and evidence_fingerprint == source_evidence_fingerprint(item)
+                    and re.fullmatch("[a-f0-9]{64}", reviewed_hash or "")
+                    and item.get("source_text_sha256") in (None, reviewed_hash)
+                    and isinstance(before, dict) and before and isinstance(after, dict)
+                    and set(before) == set(after) <= {"english_summary", "viewpoint_summary"}
+                    and len(positions) == 1 and isinstance(positions[0], dict)
+                    and len(notification_issues(quote, before)) == len(before)
+                    and not notification_issues(quote, after)
+                    and all(isinstance(v, str) and 1 <= len(v.split()) <= 45 for v in after.values())):
+                stale.append(item["id"])
+                continue
+            current = {"english_summary": item.get("english_summary"),
+                       "viewpoint_summary": positions[0].get("summary")}
+            if any(current[k] not in (before[k], after[k]) for k in before):
+                stale.append(item["id"])
+                continue
+            if "english_summary" in after:
+                item["english_summary"] = after["english_summary"]
+            if "viewpoint_summary" in after:
+                item["viewpoints"] = [dict(positions[0], summary=after["viewpoint_summary"])]
+            applied.append(item["id"])
+            continue
         if "copy_only" in correction:
             # A bounded wording repair must not certify or change the remaining
             # classification, AI decision, signed history or private request pins.
