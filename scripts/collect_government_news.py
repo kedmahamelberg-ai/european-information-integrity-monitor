@@ -31,7 +31,7 @@ sys.path.insert(0,str(ROOT / "src"))
 from eiim.storage import Store
 from government_reviews import armenian_english_release,apply_confirmed_corrections,load_confirmed_corrections,administration_terms
 from government_tls import official_tls_context
-from government_copy_contract import (pilot_timing_issues, recurring_rank_issues, aircraft_actor_conflict, COPY_FACT_GUIDANCE, copy_fact_issues, notification_issues,
+from government_copy_contract import (data_prerequisite_only, pilot_timing_issues, recurring_rank_issues, aircraft_actor_conflict, COPY_FACT_GUIDANCE, copy_fact_issues, notification_issues,
                                       invented_translation_notice, unsupported_copy_artifacts)
 from government_freshness import (stamp_collection_cutoffs, fresh_pending, preserve_model_holds,
                                   retain_native_publication_day)
@@ -4446,6 +4446,9 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
              "Distinguish national allocations from regional eligibility and separate funds from their components. "
              "Preserve official initiative names and distinguish commitments to dialogue from commitments to action.")
     task += " " + AI_COPY_GUIDANCE + " " + COPY_FACT_GUIDANCE
+    task += (" A general observation that reliable data support responsible AI use does not "
+             "assign an AI mandate to a data council. Require an explicit AI duty, policy, action "
+             "or risk beyond the general benefit. For security labels require a security nexus.")
     task += (" In diplomatic readouts, distinguish what both parties agreed from a position "
              "reiterated by just one speaker. Never extend joint agreement to a separate unilateral statement.")
     task += (" Keep dates tied to the exact stage. An expected start for pilot preparations "
@@ -5506,9 +5509,16 @@ def main():
                 save_government_checkpoint(state,existing.values(),source_cursors,calibration_complete)
                 print(f"::warning::Withheld {item['country_code']} {item['id']}: classifier reported missing source text",flush=True)
                 continue
-            if not ai_topic_has_explicit_copy(labels, item.get("english_summary")):
+            ai_evidence = (labels.get("ai_topic_evidence_quote")
+                           or (labels.get("topic_evidence") or {}).get("artificial_intelligence")
+                           or labels.get("evidence_quote"))
+            data_context = ("artificial_intelligence" in labels["topics"]
+                            and data_prerequisite_only(ai_evidence))
+            if data_context or not ai_topic_has_explicit_copy(labels, item.get("english_summary")):
                 # A focused check did not establish publishable AI copy.
                 hold_unreviewed_ai_topic(item, labels)
+                if data_context:
+                    item["classification_error"] = "ai_topic_only_generic_data_benefit"
                 item["source_text_chars"] = len(text)
                 item["translated_text_chars"] = len(item["english_translation"])
                 item["translation_complete"] = True
@@ -5516,7 +5526,7 @@ def main():
                 item.pop("english_translation", None)
                 existing[item["id"]] = item
                 save_government_checkpoint(state,existing.values(),source_cursors,calibration_complete)
-                print(f"::warning::Held {item['country_code']} {item['id']}: AI topic absent from published copy",flush=True)
+                print(f"::warning::Held {item['country_code']} {item['id']}: AI topic lacks supporting evidence or explicit copy",flush=True)
                 continue
             # A reclassified source needs a fresh AI-news decision even if its
             # previous security topics or ID were retained.
