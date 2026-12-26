@@ -1,0 +1,55 @@
+[
+  {
+    "id": "adb426dbfeaaa9570be2",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-26T08:42:00Z",
+    "source_url": "https://primeminister.kz/kz/news/kazakstan-men-kytay-kolik-ministrleri-avtomobil-tasymalyn-damytu-turaly-kelisimge-kol-koydy-32262",
+    "reviewed_source_sha256": "ac5eba01acac309713fd96bbaa13c140068904b6f5a5ea5dd30a029aa1ecc808",
+    "source_text_sha256": "ac5eba01acac309713fd96bbaa13c140068904b6f5a5ea5dd30a029aa1ecc808",
+    "source_evidence_fingerprint": "9bd4bc29f38185785ef28c8a618b63bd2ebf4641f77f9187e76d74628a81495b",
+    "reviewed_identity": {
+      "url": "https://primeminister.kz/kz/news/kazakstan-men-kytay-kolik-ministrleri-avtomobil-tasymalyn-damytu-turaly-kelisimge-kol-koydy-32262",
+      "title": "Қазақстан мен Қытай көлік министрлері автомобиль тасымалын дамыту туралы келісімге қол қойды",
+      "published_at": "2026-12-26T04:00:00+00:00",
+      "source_text_chars": 3771,
+      "translated_text_chars": 3724
+    },
+    "review_note": "Distinguish ministerial signatures from the two road research organizations and the proposed plan from a signed agreement.",
+    "review_scope": [
+      "english_summary",
+      "ticker_message"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "english_summary": "Kazakhstan and China’s transport ministers met in Beijing on December 26, 2026, discussed cooperation and signed agreements on international road transport and a road-technology consortium.",
+      "ticker_message": "Kazakhstan and China agreed to deepen transport cooperation and develop cross-border infrastructure."
+    },
+    "english_summary": "The transport ministers of Kazakhstan and China signed an agreement in Beijing to develop international road transport. Kazakh and Chinese road research organizations signed a separate agreement to form a road technology consortium.",
+    "ticker_message": "Kazakhstan and China signed a road transport agreement. Kazakhstan proposed a joint border infrastructure plan."
+  },
+  {
+    "id": "700818ea4fa40f3bac81",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-26T08:42:00Z",
+    "source_url": "https://kormany.hu/hirek/nyilt-palyazaton-dontenek-ezentul-a-kulturalis-intezmenyek-vezetoirol",
+    "reviewed_source_sha256": "c5160cc561381593710cdc92b3251dc322d345d8621d801b8f0b54b9070bb6af",
+    "source_text_sha256": "c5160cc561381593710cdc92b3251dc322d345d8621d801b8f0b54b9070bb6af",
+    "source_evidence_fingerprint": "b34b57cc6deb954783bea3715565f78cf07b897f792a19ebb576481eb7daad30",
+    "reviewed_identity": {
+      "url": "https://kormany.hu/hirek/nyilt-palyazaton-dontenek-ezentul-a-kulturalis-intezmenyek-vezetoirol",
+      "title": "Nyílt pályázaton döntenek ezentúl a kulturális intézmények vezetőiről",
+      "published_at": "2026-12-22T23:00:00+00:00",
+      "source_text_chars": 4153,
+      "translated_text_chars": 4420
+    },
+    "review_note": "Seven institutions include a national library.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "english_summary": "Parliament adopted cultural-law amendments restoring seven museums’ independence from March 2027, requiring open leadership competitions, changing grant allocations, repealing book price controls and revising given-name approvals."
+    },
+    "english_summary": "Hungary’s parliament voted to restore the independence of seven national cultural institutions, including the National Széchényi Library, from March 2027. The amendments also require open competitions for leadership posts and end fixed book prices from January 2027."
+  }
+]
