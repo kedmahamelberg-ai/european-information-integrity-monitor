@@ -4423,6 +4423,8 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
              "Distinguish national allocations from regional eligibility and separate funds from their components. "
              "Preserve official initiative names and distinguish commitments to dialogue from commitments to action.")
     task += " " + AI_COPY_GUIDANCE + " " + COPY_FACT_GUIDANCE
+    task += (" Keep dates tied to the exact stage. An expected start for pilot preparations "
+             "does not establish when the pilot itself will run. Keep separate measures distinct.")
     task += (" Distinguish required notification from completed notification in summaries and viewpoints. "
              "A family notification does not confirm that police or the coroner were notified.")
     task += (" In agenda fragments, preserve who is participating. 'Em aeronave' describes transport. "

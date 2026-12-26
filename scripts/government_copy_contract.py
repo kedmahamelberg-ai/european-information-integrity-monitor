@@ -433,8 +433,6 @@ SOURCE_EVIDENCE_GUIDANCE = (
 
 COPY_FACT_GUIDANCE = (
     SOURCE_EVIDENCE_GUIDANCE + " " +
-    "Keep dates tied to the exact stage. An expected start for pilot preparations "
-    "does not establish when the pilot itself will run. Keep separate measures distinct. "
     "Before returning copy, check each number against its exact source proposition: "
     "actor, action, unit, programme, place and time period. Count a complete enumeration "
     "instead of guessing its length. Keep summary and ticker counts consistent. "
