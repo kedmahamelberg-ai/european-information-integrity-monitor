@@ -41,7 +41,7 @@ from government_topic_contract import (AI_TERMS, AI_COPY_GUIDANCE, TOPIC_CONTRAC
 from government_coverage import (POLICY as COVERAGE_POLICY, discovery_window,
     index_records, match_record, register_aliases, coverage_row, reconcile_coverage_ids, validate_archive_window,
     publisher_identity)
-from government_source_identities import resolved_source_url, STABLE_IDS, ES_OBSERVER_CURRENT
+from government_source_identities import resolved_source_url, STABLE_IDS, ES_OBSERVER_CURRENT, EE_RSS_IDS
 SOURCES = json.loads((ROOT / "config/government_sources.json").read_text())["sources"]
 HYBRID = json.loads((ROOT / "config/hybrid.json").read_text())
 TOPICS = HYBRID["topics"]
@@ -243,6 +243,8 @@ def canonical_government_items(items):
                                and item.get('country_code') == 'CA')
         if item.get('country_code') == 'ES' and item.get('url') == ES_OBSERVER_CURRENT:
             is_current_revision = True
+        if item.get('country_code') == 'EE' and item['url'] in EE_RSS_IDS:
+            is_current_revision = True
         if (not item.get("classification_status") and not item.get("human_reviewed")
                 and not any(key in item for key in ("relevance", "topics", "roles", "viewpoints"))):
             item["classification_status"] = "pending_classification"
@@ -284,6 +286,9 @@ def canonical_government_items(items):
             same_language=[alias for alias in current if urllib.parse.urlsplit(alias).path.rsplit('/',1)[-1].lower()==stem]
             if same_language:
                 aliases.add(item['url']);item['url']=sorted(same_language)[0]
+        if item.get('country_code') == 'EE' and item['url'] in EE_RSS_IDS:
+            if item.setdefault('estonia_rss_id', EE_RSS_IDS[item['url']]) != EE_RSS_IDS[item['url']]:
+                raise RuntimeError('Conflicting Estonian news identity')
         aliases.discard(item['url'])
         if aliases:
             item["source_aliases"] = sorted(aliases)
@@ -623,6 +628,10 @@ def parse_feed(body, base, country):
         summary=val("description") or val("summary") or val("content")
         published=val("published") or val("updated") or val("pubdate") or val("date")
         if title and link: entries.append({"country":country["name"],"country_code":country["iso2"],"url":link,"title":re.sub("<[^>]+>"," ",html.unescape(title)).strip(),"published_at":published,"text":re.sub(r"\s+"," ",html.unescape(re.sub("<[^>]+>"," ",summary))).strip()})
+        if title and link and country["iso2"] == "EE":
+            guid = re.fullmatch(r"([1-9][0-9]*) at https://www\.valitsus\.ee/", val("guid"))
+            if guid:
+                entries[-1]["estonia_rss_id"] = guid.group(1)
     return entries
 
 
