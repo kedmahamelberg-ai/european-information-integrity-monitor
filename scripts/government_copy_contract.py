@@ -677,6 +677,16 @@ def pilot_timing_issues(source, fields):
 def copy_fact_issues(source, fields):
     issues = (pilot_timing_issues(source, fields) + group_scope_issues(source, fields) + recurring_rank_issues(source, fields) + notification_issues(source, fields) + extinction_scope_issues(source, fields) + nomination_count_issues(source, fields) + foreign_minister_count_issues(source, fields)
               + cabinet_agenda_count_issues(source, fields) + faroese_office_issues(source, fields))
+    # Do not extend an adjacent bilateral agreement to a unilateral statement.
+    unilateral = re.search(r'\b(?:he|she|the prime minister) reiterated\b[^.!?]{0,180}'
+                           r'\bimportance of upholding the UK[-–]EU agreement on Gibraltar', source, re.I)
+    joint = re.compile(r'\b(?:both|they|the two|the leaders) agreed\b[^.!?]{0,100}'
+                       r'\buphold(?:ing)? the UK[-–]EU agreement on Gibraltar', re.I)
+    if unilateral and not joint.search(source):
+        for field, value in fields.items():
+            if isinstance(value, str) and joint.search(value):
+                issues.append(dict(field=field, kind='editorial', evidence=unilateral[0],
+                                   explanation='Verify who supported upholding the Gibraltar agreement.'))
     # A summary can repeat the right number but turn a bound into an exact
     # amount. Hold only definite mismatches, never infer an amount or label.
     for field in ('short_english_summary', 'english_summary'):

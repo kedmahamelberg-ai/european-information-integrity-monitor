@@ -41,7 +41,7 @@ from government_topic_contract import (AI_TERMS, AI_COPY_GUIDANCE, TOPIC_CONTRAC
 from government_coverage import (POLICY as COVERAGE_POLICY, discovery_window,
     index_records, match_record, register_aliases, coverage_row, reconcile_coverage_ids, validate_archive_window,
     publisher_identity)
-from government_source_identities import resolved_source_url, STABLE_IDS, ES_OBSERVER_CURRENT, EE_RSS_IDS
+from government_source_identities import resolved_source_url, STABLE_IDS, ES_OBSERVER_CURRENT, EE_RSS_IDS, GB_FEIJOO_CURRENT
 SOURCES = json.loads((ROOT / "config/government_sources.json").read_text())["sources"]
 HYBRID = json.loads((ROOT / "config/hybrid.json").read_text())
 TOPICS = HYBRID["topics"]
@@ -241,6 +241,8 @@ def canonical_government_items(items):
         # merge, independent of checkpoint order. Reviewed decisions still win.
         is_current_revision = (resolved_source_url(item.get('url', '')) == CANADA_CURRENT_ADVISORY_URL
                                and item.get('country_code') == 'CA')
+        if item.get('country_code') == 'GB' and item.get('url') == GB_FEIJOO_CURRENT:
+            is_current_revision = True
         if item.get('country_code') == 'ES' and item.get('url') == ES_OBSERVER_CURRENT:
             is_current_revision = True
         if item.get('country_code') == 'EE' and item['url'] in EE_RSS_IDS:
@@ -1374,6 +1376,16 @@ def discover_italy(country,start,end):
     return entries,country["url"]
 
 
+class GovUkMetadata(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids = set()
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'meta' and dict(attrs).get('name') == 'govuk:content-id':
+            self.ids.add(dict(attrs).get('content'))
+
+
 def discover_united_kingdom(country,start,end):
     """Page the PM Office's official Atom feed; verify original publication dates."""
     base=country["url"].replace("/news-and-communications?", "/news-and-communications.atom?", 1)
@@ -1389,7 +1401,18 @@ def discover_united_kingdom(country,start,end):
         def verify(card):
             if not re.fullmatch(r'https://www\.gov\.uk/government/[a-z-]+/[a-z0-9-]+',card["url"]):
                 raise RuntimeError(f"Unexpected UK government communication URL: {card['url']}")
-            _,article=fetch(card["url"])
+            final,article=fetch(card["url"])
+            if not re.fullmatch(r'https://www\.gov\.uk/government/[a-z-]+/[a-z0-9-]+', final):
+                raise RuntimeError("UK communication redirected outside the official article section")
+            metadata = GovUkMetadata()
+            metadata.feed(article.decode('utf-8', 'replace'))
+            if len(metadata.ids) > 1:
+                raise RuntimeError("Conflicting GOV.UK content identifiers")
+            if metadata.ids:
+                card['govuk_content_id'] = metadata.ids.pop()
+            if final != card['url']:
+                card['source_aliases'] = [card['url']]
+                card['url'] = final
             published=publication_date(article,card["url"])
             if not published: raise RuntimeError("UK government communication has no original publication date")
             return card,published
@@ -4423,6 +4446,8 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
              "Distinguish national allocations from regional eligibility and separate funds from their components. "
              "Preserve official initiative names and distinguish commitments to dialogue from commitments to action.")
     task += " " + AI_COPY_GUIDANCE + " " + COPY_FACT_GUIDANCE
+    task += (" In diplomatic readouts, distinguish what both parties agreed from a position "
+             "reiterated by just one speaker. Never extend joint agreement to a separate unilateral statement.")
     task += (" Keep dates tied to the exact stage. An expected start for pilot preparations "
              "does not establish when the pilot itself will run. Keep separate measures distinct.")
     task += (" Distinguish required notification from completed notification in summaries and viewpoints. "
