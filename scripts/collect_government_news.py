@@ -31,7 +31,7 @@ sys.path.insert(0,str(ROOT / "src"))
 from eiim.storage import Store
 from government_reviews import armenian_english_release,apply_confirmed_corrections,load_confirmed_corrections,administration_terms
 from government_tls import official_tls_context
-from government_copy_contract import (recurring_rank_issues, aircraft_actor_conflict, COPY_FACT_GUIDANCE, copy_fact_issues, notification_issues,
+from government_copy_contract import (pilot_timing_issues, recurring_rank_issues, aircraft_actor_conflict, COPY_FACT_GUIDANCE, copy_fact_issues, notification_issues,
                                       invented_translation_notice, unsupported_copy_artifacts)
 from government_freshness import (stamp_collection_cutoffs, fresh_pending, preserve_model_holds,
                                   retain_native_publication_day)
@@ -5054,6 +5054,8 @@ def translate_document(source_text, checkpoint=None, on_progress=None, *, source
         summary=checkpoint[summary_key]["short_english_summary"].strip()
     if invented_translation_notice(source_text,summary):
         raise ModelOutputError("invented_translation_summary_truncation_notice")
+    if pilot_timing_issues(source_text, {"english_summary": summary, "english_translation": combined_translation}):
+        raise ModelOutputError("pilot_preparation_date_conflict")
     if recurring_rank_issues(source_text, {"english_summary": summary, "english_translation": combined_translation}):
         raise ModelOutputError("repeated_recognition_rank_conflict")
     if any(aircraft_actor_conflict(source_text, value) for value in (combined_translation, summary)):
