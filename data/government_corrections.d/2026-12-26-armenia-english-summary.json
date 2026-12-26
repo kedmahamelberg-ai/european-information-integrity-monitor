@@ -1,0 +1,56 @@
+[
+  {
+    "id": "91f3c6d1a7c156d4899d",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-26T08:39:00Z",
+    "source_url": "https://www.primeminister.am/en/press-release/item/2026/12/24/Nikol-Pashinyan-meeting/",
+    "source_evidence_fingerprint": "b89fedc587c8ca2021e99cf29d213c9f9a1a776f3350697a46896f5870cbb77a",
+    "reviewed_identity": {
+      "url": "https://www.primeminister.am/en/press-release/item/2026/12/24/Nikol-Pashinyan-meeting/",
+      "title": "The government’s strategic goal is to ensure that education is accessible and of the highest possible quality — Prime Minister",
+      "published_at": "2026-12-23T20:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "5c158463bc5f19aeec0aaa44ebb7bd0eb0ded8781b6800ad1575ec3105bd7ac6",
+    "reviewed_translation_sha256": "5c158463bc5f19aeec0aaa44ebb7bd0eb0ded8781b6800ad1575ec3105bd7ac6",
+    "rejected_request_sha256": "a2e6298df4bdca0277ad93fe532c42c50e327372d4e4c6b45f1fad9bf0a80ef6",
+    "rejected_response_sha256": "f20c3b724a0efc21e538524a737eaaa6a81041abd90972f5934c659b0d5d78b7",
+    "rejected_english_summary_only": true,
+    "review_scope": [
+      "english_summary"
+    ],
+    "english_summary": "Armenia plans to consolidate universities into six Academic City clusters. Prime Minister Nikol Pashinyan called for a policy from 1 September 2027 to keep students with good or excellent grades in higher education if they cannot afford tuition.",
+    "review_note": "Full official English release matched retained request. Replace rejected summary only. Keep classification held.",
+    "copy_before": {
+      "english_summary": null
+    }
+  },
+  {
+    "id": "f45c0afd84686ecac3bd",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-26T08:39:00Z",
+    "source_url": "https://www.primeminister.am/en/press-release/item/2026/12/12/Nikol-Pashinyan-Workshop/",
+    "source_evidence_fingerprint": "3fef68b09f1369a8eab424253982a3971d2f315a1f66ba8f272df2d7948c040a",
+    "reviewed_identity": {
+      "url": "https://www.primeminister.am/en/press-release/item/2026/12/12/Nikol-Pashinyan-Workshop/",
+      "title": "\"One Government, One Team\": One-day professional training workshop held in Yerevan",
+      "published_at": "2026-12-11T20:00:00+00:00",
+      "source_text_chars": null,
+      "translated_text_chars": null
+    },
+    "reviewed_native_sha256": "7eaa4ba6e907fb52b314afffa9a5cec138f252840ed475c99e4d68af34f378bb",
+    "reviewed_translation_sha256": "7eaa4ba6e907fb52b314afffa9a5cec138f252840ed475c99e4d68af34f378bb",
+    "rejected_request_sha256": "fb9371533a175fdc30524986c19e6ab646a0c320bb7ef5c18bf1b47b6cd01c5b",
+    "rejected_response_sha256": "3ddfefdee44afe366923770134652520912d73efdae1c09797e2960143b8e097",
+    "rejected_english_summary_only": true,
+    "review_scope": [
+      "english_summary"
+    ],
+    "english_summary": "Armenian officials worked on support for domestic violence survivors, electric vehicle battery recycling and public service feedback at a workshop in Yerevan attended by Prime Minister Nikol Pashinyan.",
+    "review_note": "Full official English release matched retained request. Replace rejected summary only. Keep classification held.",
+    "copy_before": {
+      "english_summary": null
+    }
+  }
+]

@@ -104,6 +104,14 @@ def source_fingerprint(item):
     return hashlib.sha256(encoded).hexdigest()
 
 
+def armenian_english_release(item):
+    return (item.get("country_code") == "AM"
+            and item.get("source_language") in (None, "en")
+            and bool(re.fullmatch(
+                r"https://www\.primeminister\.am/en/press-release/item/20\d{2}/\d{2}/\d{2}/[^/?#]+/",
+                item.get("url") or "")))
+
+
 def source_evidence_fingerprint(item):
     """Bind a source review without depending on editable display copy."""
     source = {key: item.get(key) for key in SOURCE_EVIDENCE_FIELDS}
@@ -1167,7 +1175,13 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                 request = diagnostics.get('request')
                 request_sha = hashlib.sha256(json.dumps(request, ensure_ascii=False,
                     sort_keys=True, separators=(',', ':')).encode()).hexdigest()
-                if (item.get('source_language') != 'en' or native != translation
+                # Earlier Armenian records had an English-only publisher route
+                # but no language field. Require the exact retained user input.
+                legacy_english = (armenian_english_release(item) and isinstance(request, dict)
+                                  and isinstance(request.get("input"), list)
+                                  and any(isinstance(m, dict) and m.get("role") == "user"
+                                          and m.get("content") == native for m in request["input"]))
+                if ((item.get('source_language') != 'en' and not legacy_english) or native != translation
                         or item.get('source_reviewed') or item.get('model_evaluation_hold')
                         or item.get('withhold_reason') or before != {'english_summary': None}
                         or diagnostics.get('source_text') != native
