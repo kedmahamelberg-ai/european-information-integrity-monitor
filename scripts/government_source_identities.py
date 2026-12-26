@@ -60,3 +60,9 @@ EE_44694 = 'https://valitsus.ee/uudised/istung-labi-pressikonverentsil-ligi-tsah
 URL_ALIASES['https://valitsus.ee/uudised/istung-labi-pressikonverentsil-ligi-tsahkna-ja-leis'] = EE_44694
 STABLE_IDS[EE_44694] = '2ffbf6c592deb61c1ead'
 EE_RSS_IDS[EE_44694] = '44694'
+
+# Same GOV.UK content ID, publisher redirect, canonical URL and full body.
+GB_FEIJOO_PREVIOUS = 'https://www.gov.uk/government/news/pm-call-with-the-leader-of-spains-peoples-party-and-future-prime-minister-of-spain-alberto-nunez-feijoo-21-december-2026'
+GB_FEIJOO_CURRENT = 'https://www.gov.uk/government/news/pm-call-with-the-leader-of-spains-peoples-party-alberto-nunez-feijoo-21-december-2026'
+URL_ALIASES[GB_FEIJOO_PREVIOUS] = GB_FEIJOO_CURRENT
+STABLE_IDS[GB_FEIJOO_CURRENT] = '3027d8461b0761cb0015'

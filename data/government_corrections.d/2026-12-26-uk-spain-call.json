@@ -1,0 +1,27 @@
+[
+  {
+    "id": "3027d8461b0761cb0015",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-26T13:43:37.442578+00:00",
+    "source_url": "https://www.gov.uk/government/news/pm-call-with-the-leader-of-spains-peoples-party-alberto-nunez-feijoo-21-december-2026",
+    "reviewed_source_sha256": "2500f897de91f043dc115d4a41d2a880e94a3bafe1a6dcec1fd5bd3f43b3cd6b",
+    "source_text_sha256": "2500f897de91f043dc115d4a41d2a880e94a3bafe1a6dcec1fd5bd3f43b3cd6b",
+    "source_evidence_fingerprint": "b1d8c00c406bb50b87655bd8e9f5c313e66be22ff67d3f43bfdba5a77100547b",
+    "reviewed_identity": {
+      "url": "https://www.gov.uk/government/news/pm-call-with-the-leader-of-spains-peoples-party-alberto-nunez-feijoo-21-december-2026",
+      "title": "PM call with the leader of Spain’s Peoples Party, Alberto Núñez Feijóo: 21 December 2026",
+      "published_at": "2026-12-21T19:03:00+00:00",
+      "source_text_chars": 1178,
+      "translated_text_chars": 1178
+    },
+    "review_note": "Both agreed on pressure over Ukraine. The UK prime minister alone stressed upholding the Gibraltar agreement.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "english_summary": "The UK Prime Minister spoke with Spain’s Peoples Party leader Alberto Núñez Feijóo about closer UK-Spain economic and defence cooperation, Ukraine, UK-Europe relations and Gibraltar. They agreed to maintain pressure on Putin and uphold the UK-EU agreement on Gibraltar."
+    },
+    "english_summary": "The UK prime minister and Spain’s People’s Party leader Alberto Núñez Feijóo agreed on closer defence industry cooperation and continued pressure on Putin over Ukraine. The prime minister stressed the importance of upholding the UK–EU agreement on Gibraltar."
+  }
+]

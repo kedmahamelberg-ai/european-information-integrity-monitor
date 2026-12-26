@@ -91,12 +91,23 @@ def estonia_id(item):
         return value
 
 
+def govuk_id(item):
+    value = item.get('govuk_content_id')
+    if (item.get('country_code') == 'GB' and isinstance(value, str)
+            and re.fullmatch(r'https://www\.gov\.uk/government/[a-z-]+/[a-z0-9-]+', item['url'])
+            and re.fullmatch(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}', value)):
+        return value
+
+
 def publisher_keys(item):
     for url in [item['url'], *(item.get('source_aliases') or [])]:
         yield publisher_identity(item['country_code'], url)
     guid = estonia_id(item)
     if guid:
         yield 'EE:rss:' + guid
+    content_id = govuk_id(item)
+    if content_id:
+        yield 'GB:content:' + content_id
 
 
 def index_records(items):
@@ -125,15 +136,16 @@ def duplicate_publisher_identities(items):
 
 def match_record(entry, index):
     found = None
-    guid = estonia_id(entry)
+    identity = govuk_id if entry.get("country_code") == "GB" else estonia_id
+    guid = identity(entry)
     for key in publisher_keys(entry):
         item = index.get(key)
         if item is None:
             continue
         if not guid:
             return item
-        if estonia_id(item) not in (None, guid) or (found is not None and found is not item):
-            raise RuntimeError('Estonian news URL and RSS identity disagree')
+        if identity(item) not in (None, guid) or (found is not None and found is not item):
+            raise RuntimeError('News URL and publisher identity disagree')
         found = item
     return found
 
@@ -144,6 +156,10 @@ def register_aliases(item, entry):
     if guid and item.get('country_code') == 'EE':
         if item.setdefault('estonia_rss_id', guid) != guid:
             raise RuntimeError('Conflicting Estonian news identity')
+    content_id = govuk_id(entry)
+    if content_id and item.get('country_code') == 'GB':
+        if item.setdefault('govuk_content_id', content_id) != content_id:
+            raise RuntimeError('Conflicting GOV.UK identity')
     aliases = set(item.get('source_aliases') or [])
     aliases.update([entry['url'], *(entry.get('source_aliases') or [])])
     aliases.discard(item['url'])
