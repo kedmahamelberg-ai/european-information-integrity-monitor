@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import re
+import time
 import urllib.request
 import urllib.error
 
@@ -147,8 +148,19 @@ def fetch_snapshot():
     request = urllib.request.Request(PUBLIC + "?audit=" +
         str(int(dt.datetime.now(dt.timezone.utc).timestamp())),
         headers={"User-Agent": "EIIM-source-audit/1.0", "Cache-Control": "no-cache"})
-    with urllib.request.urlopen(request, timeout=30) as response:
-        raw = response.read(25_000_001)
+    # Only the public snapshot GET is safe to repeat here. Keep validation,
+    # publisher requests, state changes and model work outside the retry.
+    for attempt in range(2):
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                raw = response.read(25_000_001)
+            break
+        except (TimeoutError, urllib.error.URLError) as exc:
+            if (attempt or isinstance(exc, urllib.error.HTTPError)
+                    or not isinstance(getattr(exc, "reason", exc), TimeoutError)):
+                raise
+            print("Public Monitor snapshot timed out. Retrying once in 3 seconds.")
+            time.sleep(3)
     if len(raw) > 25_000_000:
         raise RuntimeError("Government snapshot exceeds the 25 MB audit limit")
     snapshot = json.loads(raw)
