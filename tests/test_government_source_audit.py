@@ -1,7 +1,9 @@
 """Verify source-audit cursor, date checks and change detection."""
 import datetime as dt
 import copy
+import io
 import json
+import urllib.error
 import sys
 import tempfile
 import unittest
@@ -13,6 +15,42 @@ import audit_government_sources as audit
 from audit_government_sources import (audit_fingerprint, audit_one,
                                       reconcile_findings, select_batch,
                                       supported_issue)
+
+
+class SnapshotReadTests(unittest.TestCase):
+    @patch("audit_government_sources.time.sleep")
+    @patch("audit_government_sources.urllib.request.urlopen")
+    def test_timeout_once_then_valid_snapshot(self, fetch, sleep):
+        for error in (TimeoutError(), urllib.error.URLError(TimeoutError())):
+            fetch.reset_mock()
+            sleep.reset_mock()
+            fetch.side_effect = [error, io.BytesIO(b'{"items":[{"id":"one"}]}')]
+            self.assertEqual(audit.fetch_snapshot()["items"], [{"id": "one"}])
+            self.assertEqual(fetch.call_count, 2)
+            sleep.assert_called_once_with(3)
+
+    @patch("audit_government_sources.time.sleep")
+    @patch("audit_government_sources.urllib.request.urlopen")
+    def test_response_body_timeout_is_bounded(self, fetch, sleep):
+        fetch.return_value.__enter__.return_value.read.side_effect = TimeoutError()
+        with self.assertRaises(TimeoutError):
+            audit.fetch_snapshot()
+        self.assertEqual(fetch.call_count, 2)
+        sleep.assert_called_once_with(3)
+
+    @patch("audit_government_sources.urllib.request.urlopen")
+    def test_denial_and_invalid_snapshots_are_never_retried(self, fetch):
+        for result, error in [
+            (urllib.error.HTTPError(audit.PUBLIC, 403, "Denied", {}, None), urllib.error.HTTPError),
+            (io.BytesIO(b'{}'), RuntimeError),
+            (io.BytesIO(b'{"items":[{"id":"a"},{"id":"a"}]}'), RuntimeError),
+            (io.BytesIO(b'{'), ValueError),
+        ]:
+            fetch.reset_mock()
+            fetch.side_effect = [result]
+            with self.assertRaises(error):
+                audit.fetch_snapshot()
+            self.assertEqual(fetch.call_count, 1)
 
 
 class SourceAuditTests(unittest.TestCase):
