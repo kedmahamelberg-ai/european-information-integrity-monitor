@@ -188,10 +188,20 @@ def division_name_only(quote):
         r'artificial intelligence|intelligence artificielle|machine learning|deep learning', stripped)
 
 
+def data_prerequisite_only(quote):
+    """General data quality benefit, without an AI assignment or project."""
+    return bool(isinstance(quote, str) and re.fullmatch(
+        r'(?:reliable|trustworthy)(?:, | and )(?:consistent|harmoni[sz]ed|standardi[sz]ed) data '
+        r'(?:also )?(?:provide|form|lay|create) (?:a |the )?(?:foundation|basis|groundwork) for '
+        r'(?:the )?responsible use of (?:artificial intelligence|ai)'
+        r'(?: in (?:the public sector|government|public administration))?[.]?',
+        ' '.join(quote.casefold().split())))
+
+
 def ai_context_only(quote):
     """Reject evidence that only names an institution, analogy or background trend."""
     q = " ".join(quote.casefold().split())
-    if division_name_only(q):
+    if division_name_only(q) or data_prerequisite_only(q):
         return True
     # A generic progress statement supplies no implementation detail.
     # Match the entire proposition so an actual project remains eligible.

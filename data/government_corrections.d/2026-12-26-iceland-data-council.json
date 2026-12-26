@@ -1,0 +1,40 @@
+[
+  {
+    "id": "92357235f7e8f59d4cc9",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-26T15:42:43.712267+00:00",
+    "source_url": "https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-22-nyju-gagnaradi-aetlad-ad-efla-samstarf-um-opinber-gogn",
+    "reviewed_source_sha256": "76b33860724f5864b4d55269be75a6d273905480eaf4c1426e9da63fdf0b6a44",
+    "source_evidence_fingerprint": "6f21ca182d1bd8c6ec70ba4cfac925892bac34eb0dd0776a0e4f552814330d24",
+    "review_note": "The only AI reference describes a general benefit of consistent data. The council coordinates public data and recommends common standards. No AI remit or security measure is assigned.",
+    "native_context_quote": "Áreiðanleg og samræmd gögn leggja einnig grunn að ábyrgri nýtingu gervigreindar hjá hinu opinbera",
+    "translation_sha256": "174e281e99f1d967e7609e1357348001db04857c68d2e30e0a5a347a037bf6db",
+    "data_context_only": true,
+    "before": {
+      "ai_announcement": {
+        "status": "included",
+        "evidence_quote": "Reliable, consistent data also provide a foundation for the responsible use of artificial intelligence in the public sector.",
+        "headline": "Iceland Appoints Data Council to Support Responsible Public-Sector AI Use",
+        "summary": "Iceland’s newly appointed Data Council will coordinate public-data work and advise on shared standards and priorities. The ministry says reliable, consistent data provide a foundation for responsible artificial intelligence use in the public sector."
+      },
+      "topics": [
+        "artificial_intelligence"
+      ],
+      "english_summary": "Iceland’s finance minister appointed a Data Council to coordinate public-sector data cooperation, advise on shared standards and priorities, and support responsible artificial intelligence use through reliable, consistent data.",
+      "ticker_message": "The new Data Council will coordinate public data work and support responsible AI use in government.",
+      "short_rationale": "The source connects reliable, consistent public data to the responsible use of artificial intelligence in the public sector. This is a substantive AI-governance position, though the council’s creation does not itself establish a specific security threat or protective measure.",
+      "evidence_quote": "Reliable, consistent data also provide a foundation for the responsible use of artificial intelligence in the public sector.",
+      "ai_topic_evidence_quote": "Reliable, consistent data also provide a foundation for the responsible use of artificial intelligence in the public sector."
+    },
+    "english_summary": "Iceland’s finance minister appointed a Data Council to coordinate how ministries and agencies share and use public data. It will advise the government on common standards, responsibilities and priorities.",
+    "ticker_message": "Iceland’s new Data Council will advise ministries and agencies on sharing and using public data.",
+    "short_rationale": "The council coordinates public data standards and sharing. The ministry describes reliable data as useful for responsible AI use without assigning the council an AI programme or identifying a security risk.",
+    "reviewed_identity": {
+      "url": "https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-22-nyju-gagnaradi-aetlad-ad-efla-samstarf-um-opinber-gogn",
+      "title": "Nýju gagnaráði ætlað að efla samstarf um opinber gögn",
+      "published_at": "2026-12-22T00:00:00+00:00",
+      "source_text_chars": 1759,
+      "translated_text_chars": 1975
+    }
+  }
+]

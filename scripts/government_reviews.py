@@ -676,6 +676,50 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
         if evidence_fingerprint and not citation_fingerprints(item,source_evidence_fingerprint)&allowed_evidence and not repaired_full_source:
             stale.append(item["id"])
             continue
+        if correction.get('data_context_only') is True:
+            # The AI attempt hashes the complete translation. Keep that pin
+            # distinct from the independently read original Icelandic article.
+            from government_copy_contract import data_prerequisite_only
+            before = correction['before']
+            quote = before['evidence_quote']
+            after = dict(english_summary=correction['english_summary'],
+                         ticker_message=correction['ticker_message'],
+                         short_rationale=correction['short_rationale'],
+                         evidence_quote=item['viewpoints'][0]['evidence_quote']
+                         if item.get('viewpoints') else None,
+                         topics=[], ai_topic_evidence_quote=None,
+                         ai_announcement={'status':'excluded','reason':'incidental_ai_reference'})
+            replay = (item.get('source_reviewed') and item.get('source_text_sha256') == reviewed_hash
+                      and all(item.get(k) == v for k, v in after.items()))
+            valid = (item['id'] == '92357235f7e8f59d4cc9'
+                     and item.get('country_code') == 'IS'
+                     and item.get('url') == correction.get('source_url')
+                     and evidence_fingerprint == source_evidence_fingerprint(item)
+                     and reviewed_hash == '76b33860724f5864b4d55269be75a6d273905480eaf4c1426e9da63fdf0b6a44'
+                     and correction.get('review_origin') == 'source_reviewed_agent'
+                     and not any(item.get(k) for k in ('human_reviewed','source_revision_pending',
+                         'classification_error','model_evaluation_hold','withhold_reason','roles'))
+                     and not diagnostics_before_projection.get('policy_denial')
+                     and item.get('classification_status') == 'provisional'
+                     and (not retained_body or hashlib.sha256(retained_body.encode()).hexdigest() == reviewed_hash)
+                     and ((public and not retained_ai_attempt) or
+                          (retained_ai_attempt.get('status') == 'completed'
+                           and retained_ai_attempt.get('source_sha256') == correction['translation_sha256']))
+                     and data_prerequisite_only(quote) and before['topics'] == ['artificial_intelligence']
+                     and before['ai_announcement'].get('evidence_quote') == quote
+                     and after['evidence_quote'] == 'The Data Council will bring ministries and agencies together to coordinate work on data.'
+                     and (replay or (not item.get('source_reviewed')
+                          and all(item.get(k) == v for k, v in before.items()))))
+            if not valid:
+                stale.append(item['id'])
+                continue
+            item.update(after, related=False, relevance='not_related', source_reviewed=True,
+                        primary_narrative='none_unclear', secondary_narratives=[],
+                        source_text_sha256=reviewed_hash)
+            item.pop('ai_topic_evidence_quote', None)
+            item.pop('recovered_topic_evidence', None)
+            applied.append(item['id'])
+            continue
         if correction.get('administration_terms_only') is True:
             native = correction.get('reviewed_source_text') or ''
             before = correction.get('copy_before') or {}
