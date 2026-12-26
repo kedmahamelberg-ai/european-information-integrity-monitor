@@ -432,8 +432,6 @@ SOURCE_EVIDENCE_GUIDANCE = (
 )
 
 COPY_FACT_GUIDANCE = (
-    "Distinguish required notification from completed notification in summaries and viewpoints. "
-    "A family notification does not confirm that police or the coroner were notified. " +
     SOURCE_EVIDENCE_GUIDANCE + " " +
     "Before returning copy, check each number against its exact source proposition: "
     "actor, action, unit, programme, place and time period. Count a complete enumeration "

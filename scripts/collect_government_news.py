@@ -4412,6 +4412,8 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
              "Distinguish national allocations from regional eligibility and separate funds from their components. "
              "Preserve official initiative names and distinguish commitments to dialogue from commitments to action.")
     task += " " + AI_COPY_GUIDANCE + " " + COPY_FACT_GUIDANCE
+    task += (" Distinguish required notification from completed notification in summaries and viewpoints. "
+             "A family notification does not confirm that police or the coroner were notified.")
     task += " Preserve the geographic population for each species described as extinct. Never extend a regional finding to an entire species."
     # Collector presentation instructions are separate from the historical
     # source auditor's pinned comparison policy and input fingerprints.
