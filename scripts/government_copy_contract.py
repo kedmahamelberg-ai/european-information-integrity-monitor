@@ -625,8 +625,28 @@ def recurring_rank_issues(source, fields):
             if isinstance(value, str) and (match := claim.search(value)) and match[0] not in source]
 
 
+def group_scope_issues(source, fields):
+    """Keep mixed collections and separate signatories distinct in short copy."""
+    issues = []
+    for evidence, claim, explanation in (
+        (r"\bhét országos közgyűjtemény\b.{0,900}\bOrszágos Széchényi Könyvtár\b",
+         r"\b(?:seven|7) (?:national )?museums\b",
+         "The seven public collections include a library."),
+        (r"\bминистрлер\b[^.]{0,250}қол қойды\. Бұдан бөлек,[^.]{0,400}консорциум[^.]{0,90}қол қойды",
+         r"\bministers\b[^.]{0,140}\bsigned agreements\b[^.]{0,100}\bconsortium\b",
+         "The consortium has separate signatories from the ministerial agreement."),
+    ):
+        match = re.search(evidence, source, re.I | re.S)
+        if match:
+            for field, value in fields.items():
+                if isinstance(value, str) and re.search(claim, value, re.I):
+                    issues.append(dict(field=field, kind="editorial", evidence=match[0],
+                                       explanation=explanation))
+    return issues
+
+
 def copy_fact_issues(source, fields):
-    issues = (recurring_rank_issues(source, fields) + notification_issues(source, fields) + extinction_scope_issues(source, fields) + nomination_count_issues(source, fields) + foreign_minister_count_issues(source, fields)
+    issues = (group_scope_issues(source, fields) + recurring_rank_issues(source, fields) + notification_issues(source, fields) + extinction_scope_issues(source, fields) + nomination_count_issues(source, fields) + foreign_minister_count_issues(source, fields)
               + cabinet_agenda_count_issues(source, fields) + faroese_office_issues(source, fields))
     # A summary can repeat the right number but turn a bound into an exact
     # amount. Hold only definite mismatches, never infer an amount or label.

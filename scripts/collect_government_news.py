@@ -4418,6 +4418,8 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
              "A family notification does not confirm that police or the coroner were notified.")
     task += (" In agenda fragments, preserve who is participating. 'Em aeronave' describes transport. "
              "If the actor is implicit, describe the scheduled activity without inventing a subject.")
+    task += (" Use an umbrella term that covers every member of a counted group. "
+             "Keep each agreement with its actual signatories and distinguish proposals from signed deals.")
     task += (" Keep each ranking tied to its year. Consecutive recognition does not imply "
              "the same placing in consecutive years. Check the prior result before summarizing.")
     task += " Preserve the geographic population for each species described as extinct. Never extend a regional finding to an entire species."
