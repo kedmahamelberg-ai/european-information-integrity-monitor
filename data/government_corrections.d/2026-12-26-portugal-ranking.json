@@ -1,0 +1,30 @@
+[
+  {
+    "id": "f6cfcc17db84a5d949b6",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-26T05:37:00Z",
+    "source_url": "https://portugal.gov.pt/pt/gc25/comunicacao/comunicados/economia-portuguesa-volta-a-ser-destacada-pela-the-economist-como-das-melhores-do-mundo",
+    "reviewed_source_sha256": "e63942b456de73c509de611ea60026925ef8bed482501641c1a37a94ce4190d3",
+    "source_text_sha256": "e63942b456de73c509de611ea60026925ef8bed482501641c1a37a94ce4190d3",
+    "source_evidence_fingerprint": "bd3613f4fcdee638c727d94754d249a2f756a1172e13189d5be40a8c54368e3b",
+    "reviewed_identity": {
+      "url": "https://portugal.gov.pt/pt/gc25/comunicacao/comunicados/economia-portuguesa-volta-a-ser-destacada-pela-the-economist-como-das-melhores-do-mundo",
+      "title": "Economia portuguesa volta a ser destacada pela The Economist como das melhores do mundo",
+      "published_at": "2026-12-21T14:35:00+00:00",
+      "source_text_chars": 2015,
+      "translated_text_chars": 1875
+    },
+    "review_note": "Second consecutive recognition, not second consecutive third place. The closing paragraph says Portugal led in 2025.",
+    "review_scope": [
+      "english_summary",
+      "ticker_message"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "english_summary": "The Economist ranked Portugal the world’s third-best-performing economy for a second consecutive year, citing robust growth and a balanced budget; the government highlighted the country’s economic recovery.",
+      "ticker_message": "The Economist ranked Portugal third-best-performing economy, while the finance minister urged continued debt reduction and balanced accounts."
+    },
+    "english_summary": "Portugal ranked third behind Slovenia and South Korea in The Economist’s 2026 economic performance ranking after leading it in 2025. Portugal’s finance ministry highlighted strong growth and a balanced budget.",
+    "ticker_message": "Portugal ranked third in The Economist’s 2026 economic assessment after taking first place in 2025."
+  }
+]

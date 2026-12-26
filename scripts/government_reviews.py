@@ -1444,6 +1444,7 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             before = correction.get("copy_before") or {}
             fields = set(before)
             if (correction["copy_only"] is not True
+                    or item.get("source_revision_pending")
                     or correction.get("review_origin") != "source_reviewed_agent"
                     or item.get("classification_status") != "provisional"
                     or not reviewed_hash or len(reviewed_hash) != 64

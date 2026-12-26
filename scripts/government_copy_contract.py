@@ -606,8 +606,27 @@ def notification_issues(source, fields):
             for field, value in fields.items() if isinstance(value, str) and completed.search(value)]
 
 
+def recurring_rank_issues(source, fields):
+    """Distinguish repeated recognition from repeated placement."""
+    recognition = re.search(
+        r"\b(?:segundo ano consecutivo de destaque|second consecutive year "
+        r"(?:of recognition|(?:it (?:has been|was)|being) (?:highlighted|recognized|recognised)))\b",
+        source, re.I)
+    if not recognition or not re.search(
+            r"\b(?:liderado o ranking|(?:led|topped) the (?:annual )?ranking)\b", source, re.I):
+        return []
+    claim = re.compile(
+        r"\b(?:second|third|fourth|fifth|[2-5](?:nd|rd|th))"
+        r"(?:[- ]best[- ]performing economy| place)? for (?:a |the )?second (?:straight|consecutive) year\b",
+        re.I)
+    return [dict(field=field, kind="editorial", evidence=recognition[0],
+                 explanation="Repeated recognition does not establish a repeated ranking.")
+            for field, value in fields.items()
+            if isinstance(value, str) and (match := claim.search(value)) and match[0] not in source]
+
+
 def copy_fact_issues(source, fields):
-    issues = (notification_issues(source, fields) + extinction_scope_issues(source, fields) + nomination_count_issues(source, fields) + foreign_minister_count_issues(source, fields)
+    issues = (recurring_rank_issues(source, fields) + notification_issues(source, fields) + extinction_scope_issues(source, fields) + nomination_count_issues(source, fields) + foreign_minister_count_issues(source, fields)
               + cabinet_agenda_count_issues(source, fields) + faroese_office_issues(source, fields))
     # A summary can repeat the right number but turn a bound into an exact
     # amount. Hold only definite mismatches, never infer an amount or label.
