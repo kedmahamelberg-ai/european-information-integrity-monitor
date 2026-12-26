@@ -1,0 +1,30 @@
+[
+  {
+    "id": "a900a531da8c62fb9b6f",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-26T03:44:00Z",
+    "source_url": "https://portugal.gov.pt/pt/gc25/comunicacao/comunicados/agenda-do-primeiro-ministro-para-o-dia-22-de-dezembro-de-2026",
+    "reviewed_source_sha256": "d63c36d3955a574bdcaf018bbc8b2fb3354d2038c4c33ebcef1ec566a5fa45d1",
+    "source_text_sha256": "d63c36d3955a574bdcaf018bbc8b2fb3354d2038c4c33ebcef1ec566a5fa45d1",
+    "source_evidence_fingerprint": "c94f1102b2f098c5d458981f6bf371f3b6d342ffc5a51a0ce775eb31db08ff54",
+    "reviewed_identity": {
+      "url": "https://portugal.gov.pt/pt/gc25/comunicacao/comunicados/agenda-do-primeiro-ministro-para-o-dia-22-de-dezembro-de-2026",
+      "title": "Agenda do Primeiro-Ministro para o dia 22 de dezembro de 2026",
+      "published_at": "2026-12-21T15:24:00+00:00",
+      "source_text_chars": 375,
+      "translated_text_chars": 342
+    },
+    "review_note": "The agenda identifies the prime minister. Em aeronave describes transport, not the actor. Preserve prospective status.",
+    "review_scope": [
+      "english_summary",
+      "ticker_message"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "english_summary": "A Portuguese Air Force aircraft will accompany a patrol mission along Portugal’s coast to Porto, with a briefing at Air Base No. 6.",
+      "ticker_message": "A notice schedules accompaniment of a Portuguese coast patrol mission aboard an Air Force aircraft."
+    },
+    "english_summary": "Portugal’s prime minister is scheduled to join a coastal patrol aboard a Portuguese Air Force aircraft to Porto on 22 December, with a briefing at Air Base No. 6 in Montijo.",
+    "ticker_message": "Portugal’s prime minister is scheduled to join a coastal patrol aboard an Air Force aircraft to Porto."
+  }
+]
