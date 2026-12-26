@@ -14,7 +14,8 @@
     },
     "after": {
       "english_summary": "Correctional Service Canada said Braydon Lawson, 25, of Stony Mountain Institution died in custody on December 21 from injuries sustained in an altercation with another inmate. CSC will review the death. Its policy requires notification of police and the coroner."
-    }
+    },
+    "reviewed_source_text": "Death of an inmate from Stony Mountain Institution From: Correctional Service Canada News release December 22, 2026 – Stony Mountain, Manitoba – Correctional Service Canada On December 21, Braydon Lawson, an inmate from Stony Mountain Institution, died while in our custody as a result of injuries sustained during an altercation involving another inmate. At the time of death, the inmate was 25 years old and had been serving a life sentence since January 3, 2025. The inmate’s next of kin have been notified. As in all cases involving the death of an inmate, the Correctional Service of Canada (CSC) will review the circumstances. CSC policy requires that the police and the coroner be notified. Associated links CSC Website Commissioner’s Directive: Death of an Inmate Deaths in custody Stony Mountain Institution"
   },
   {
     "id": "ba9418d2c46710e888e2",
@@ -31,7 +32,8 @@
     },
     "after": {
       "english_summary": "René Guy, 85, died of apparent natural causes in custody at Archambault Institution on December 10, 2026. His next of kin were notified. Correctional Service Canada will review the death. Its policy requires notification of police and the coroner."
-    }
+    },
+    "reviewed_source_text": "Death of an inmate from Archambault Institution From: Correctional Service Canada News release Decembre 11, 2026 – Sainte-Anne des Plaines, Québec – Correctional Service Canada On Decembre 10, 2026, René Guy, an inmate from Archambault Institution, died while in our custody of apparent natural causes. At the time of death, the inmate was 85 years old and had been serving a life sentence, which commenced on November 22, 1995. The inmate’s next of kin have been notified. As in all cases involving the death of an inmate, the Correctional Service of Canada (CSC) will review the circumstances. CSC policy requires that the police and the coroner be notified. Associated links CSC Website Commissioner’s Directive: Death of an Inmate Deaths in custody Archambault Institution"
   },
   {
     "id": "7170e403a7ad9f6c0d33",
@@ -48,7 +50,8 @@
     },
     "after": {
       "viewpoint_summary": "Correctional Service Canada reported Jeffery MacDonald’s death in custody and said its policy requires notifying the coroner."
-    }
+    },
+    "reviewed_source_text": "Death of an inmate from Bath Institution’s Regional Treatment Centre From: Correctional Service Canada News release November 24, 2026 – Bath, Ontario – Correctional Service Canada On November 24, 2026, Jeffery MacDonald, an inmate from Bath Institution’s Regional Treatment Centre, died while in our custody. At the time of death, the inmate was 64 years old and had been serving a life sentence, which began on February 9, 1988. The inmate’s next of kin have been notified. As in all cases involving the death of an inmate, Correctional Service of Canada (CSC) policy requires that the coroner be notified. Associated links CSC Website Commissioner’s Directive: Death of an Inmate Deaths in custody Bath Institution"
   },
   {
     "id": "a103d853e24f3b999b75",
@@ -59,13 +62,22 @@
     "source_evidence_fingerprint": "4db5bf1e72d66cd161f2cf235813ca9b99598482cbe1dae37e2601484283c59b",
     "notification_copy_only": true,
     "policy_quote": "policy requires that the police and the coroner be notified.",
-    "review_note": "Full CSC release confirms next of kin were notified. The policy sets an obligation and does not establish completion.",
+    "review_note": "Full CSC release confirms next of kin were notified. The policy sets an obligation and does not establish completion. Restore continuous source wording in legacy evidence.",
     "before": {
       "viewpoint_summary": "Reports an inmate’s death in custody and says CSC will review the circumstances, with police and coroner notified under policy."
     },
     "after": {
       "viewpoint_summary": "Correctional Service Canada will review the death in custody. Its policy requires notifying police and the coroner."
-    }
+    },
+    "reviewed_source_text": "Death of an inmate from Collins Bay Institution From: Correctional Service Canada News release October 23, 2026 – Kingston, Ontario – Correctional Service Canada On October 22, 2026, Eric Young, an inmate from Collins Bay Institution, died while in our custody of apparent natural causes. At the time of death, the inmate was 85 years old and had been serving an indeterminate sentence since February 16, 1977. The inmate’s next of kin have been notified. As in all cases involving the death of an inmate, the Correctional Service of Canada (CSC) will review the circumstances. CSC policy requires that the police and the coroner be notified. Associated links CSC Website Commissioner’s Directive: Death of an Inmate Deaths in custody Collins Bay Institution",
+    "quote_before": [
+      "Eric Young, an inmate at Collins Bay Institution, died in our custody of apparent natural causes.",
+      "CSC will review the circumstances."
+    ],
+    "quote_after": [
+      "On October 22, 2026, Eric Young, an inmate from Collins Bay Institution, died while in our custody of apparent natural causes.",
+      "As in all cases involving the death of an inmate, the Correctional Service of Canada (CSC) will review the circumstances."
+    ]
   },
   {
     "id": "eea97c4913f1d0c1bd3d",
@@ -76,7 +88,7 @@
     "source_evidence_fingerprint": "b1e04fd2d32fe53cf8e29c76b0dabce5e1734bd8f24b326f11bce6fb8cddbb2f",
     "notification_copy_only": true,
     "policy_quote": "policy requires that the police and the coroner be notified.",
-    "review_note": "Full CSC release confirms next of kin were notified. The policy sets an obligation and does not establish completion.",
+    "review_note": "Full CSC release confirms next of kin were notified. The policy sets an obligation and does not establish completion. Restore continuous source wording in legacy evidence.",
     "before": {
       "english_summary": "Correctional Service Canada reported that Joyceville Institution inmate Gojko Spanovic, 62, died in custody on October 11, 2026, of apparent natural causes. His next of kin were notified, and CSC will review the circumstances; police and the coroner were notified as required by policy.",
       "viewpoint_summary": "Reports an inmate’s death in custody and says the circumstances will be reviewed, with police and the coroner notified as required by policy."
@@ -84,7 +96,16 @@
     "after": {
       "english_summary": "Gojko Spanovic, 62, died of apparent natural causes in custody at Joyceville Institution on October 11, 2026. His next of kin were notified. Correctional Service Canada will review the death. Its policy requires notification of police and the coroner.",
       "viewpoint_summary": "Correctional Service Canada will review the death. Its policy requires notifying police and the coroner."
-    }
+    },
+    "reviewed_source_text": "Death of an inmate from Joyceville Institution From: Correctional Service Canada News release October 14, 2026 – Kingston, Ontario – Correctional Service Canada On October 11, 2026, Gojko Spanovic, an inmate from Joyceville Institution, died while in our custody of apparent natural causes. At the time of death, the inmate was 62 years old and had been serving a sentence of nine years and eight months since August 19, 2026. The inmate’s next of kin have been notified. As in all cases involving the death of an inmate, the Correctional Service of Canada (CSC) will review the circumstances. CSC policy requires that the police and the coroner be notified. Associated links CSC Website Commissioner’s Directive: Death of an Inmate Deaths in custody Joyceville Institution",
+    "quote_before": [
+      "Gojko Spanovic, an inmate from Joyceville Institution, died in our custody of apparent natural causes.",
+      "CSC will review the circumstances."
+    ],
+    "quote_after": [
+      "On October 11, 2026, Gojko Spanovic, an inmate from Joyceville Institution, died while in our custody of apparent natural causes.",
+      "As in all cases involving the death of an inmate, the Correctional Service of Canada (CSC) will review the circumstances."
+    ]
   },
   {
     "id": "1661b4cf56c3ecece343",
@@ -95,12 +116,21 @@
     "source_evidence_fingerprint": "99e5a6e0796a1596ef8231440b11e718009f91be29eef216ec0841e3e7ff353d",
     "notification_copy_only": true,
     "policy_quote": "policy requires that the police and the coroner be notified.",
-    "review_note": "Full CSC release confirms next of kin were notified. The policy sets an obligation and does not establish completion.",
+    "review_note": "Full CSC release confirms next of kin were notified. The policy sets an obligation and does not establish completion. Restore continuous source wording in legacy evidence.",
     "before": {
       "viewpoint_summary": "Reports an inmate’s death in custody and says CSC will review the circumstances, with police and the coroner notified under policy."
     },
     "after": {
       "viewpoint_summary": "Correctional Service Canada will review the death in custody. Its policy requires notifying police and the coroner."
-    }
+    },
+    "reviewed_source_text": "Death of an inmate from Archambault Institution From: Correctional Service Canada News release October 9, 2026 – Sainte-Anne des Plaines, Québec – Correctional Service Canada On October 9, 2026, Normand Forest, an inmate from Archambault Institution, died while in our custody of apparent natural causes. At the time of death, the inmate was 68 years old and had been serving a sentence of three years, three months and 10 days which commenced on March 19, 2026. The inmate’s next of kin have been notified. As in all cases involving the death of an inmate, the Correctional Service of Canada (CSC) will review the circumstances. CSC policy requires that the police and the coroner be notified. Associated links CSC Website Commissioner’s Directive: Death of an Inmate Deaths in custody Archambault Institution",
+    "quote_before": [
+      "Normand Forest, an inmate at Archambault Institution, died in our custody of apparent natural causes.",
+      "As in all cases involving the death of an inmate, the Correctional Service of Canada (CSC) will review the circumstances."
+    ],
+    "quote_after": [
+      "On October 9, 2026, Normand Forest, an inmate from Archambault Institution, died while in our custody of apparent natural causes.",
+      "As in all cases involving the death of an inmate, the Correctional Service of Canada (CSC) will review the circumstances."
+    ]
   }
 ]

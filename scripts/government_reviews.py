@@ -1410,6 +1410,23 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             if any(current[k] not in (before[k], after[k]) for k in before):
                 stale.append(item["id"])
                 continue
+            # A legacy summary repair must also check retained evidence, even
+            # when the classifier will never see this record again.
+            source = correction.get("reviewed_source_text", "")
+            current_quotes = [item.get("evidence_quote"), positions[0].get("evidence_quote")]
+            prior = correction.get("quote_before", current_quotes)
+            target = correction.get("quote_after", current_quotes)
+            if not (isinstance(source, str) and hashlib.sha256(source.encode()).hexdigest() == reviewed_hash
+                    and quote in source and current_quotes in (prior, target)
+                    and isinstance(target, list) and len(target) == 2
+                    and all(isinstance(q, str) and q in source for q in target)
+                    and (target == current_quotes or all(q.strip() for q in target))):
+                stale.append(item["id"])
+                continue
+            if target != current_quotes:
+                item["evidence_quote"] = target[0]
+                positions = [dict(positions[0], evidence_quote=target[1])]
+                item["viewpoints"] = positions
             if "english_summary" in after:
                 item["english_summary"] = after["english_summary"]
             if "viewpoint_summary" in after:
