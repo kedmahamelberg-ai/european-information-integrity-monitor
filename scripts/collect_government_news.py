@@ -31,7 +31,7 @@ sys.path.insert(0,str(ROOT / "src"))
 from eiim.storage import Store
 from government_reviews import apply_confirmed_corrections,load_confirmed_corrections,administration_terms
 from government_tls import official_tls_context
-from government_copy_contract import (COPY_FACT_GUIDANCE, copy_fact_issues, notification_issues,
+from government_copy_contract import (aircraft_actor_conflict, COPY_FACT_GUIDANCE, copy_fact_issues, notification_issues,
                                       invented_translation_notice, unsupported_copy_artifacts)
 from government_freshness import (stamp_collection_cutoffs, fresh_pending, preserve_model_holds,
                                   retain_native_publication_day)
@@ -4414,6 +4414,8 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
     task += " " + AI_COPY_GUIDANCE + " " + COPY_FACT_GUIDANCE
     task += (" Distinguish required notification from completed notification in summaries and viewpoints. "
              "A family notification does not confirm that police or the coroner were notified.")
+    task += (" In agenda fragments, preserve who is participating. 'Em aeronave' describes transport. "
+             "If the actor is implicit, describe the scheduled activity without inventing a subject.")
     task += " Preserve the geographic population for each species described as extinct. Never extend a regional finding to an entire species."
     # Collector presentation instructions are separate from the historical
     # source auditor's pinned comparison policy and input fingerprints.
@@ -5037,6 +5039,8 @@ def translate_document(source_text, checkpoint=None, on_progress=None, *, source
         summary=checkpoint[summary_key]["short_english_summary"].strip()
     if invented_translation_notice(source_text,summary):
         raise ModelOutputError("invented_translation_summary_truncation_notice")
+    if any(aircraft_actor_conflict(source_text, value) for value in (combined_translation, summary)):
+        raise ModelOutputError("translation_aircraft_actor_conflict")
     return combined_translation, verified_hornet_name(source_text, summary)
 
 

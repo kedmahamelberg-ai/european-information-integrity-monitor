@@ -766,3 +766,11 @@ def invented_translation_notice(source, translated):
             translated or ''):
         return True
     return False
+
+
+def aircraft_actor_conflict(source, text):
+    """In a Portuguese agenda, 'em aeronave' describes the means of travel."""
+    return bool(re.search(r"\bacompanha(?:rá)?\s+(?:a\s+)?missão\b[^.!?]{0,150}\bem aeronave\b", source, re.I)
+                and re.search(r"\b(?:aircraft|airplane|plane)\s+(?:(?:will|would|is scheduled to)\s+)?"
+                              r"(?:accompan(?:y|ies)|join[s]?)\s+(?:an? |the )?(?:coastal |patrol )*"
+                              r"(?:mission|patrol)\b", text, re.I))
