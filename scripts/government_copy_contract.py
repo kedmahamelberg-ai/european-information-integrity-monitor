@@ -593,8 +593,21 @@ def extinction_scope_issues(source, fields):
     return issues
 
 
+def notification_issues(source, fields):
+    policy = re.search(r"\bpolicy requires that (?:the police and )?the coroner be notified\b",
+                       source, re.I)
+    completed = re.compile(
+        r"\b(?:coroner (?:was |were |has been |have been )?notified|"
+        r"notified (?:the )?(?:police and (?:the )?)?coroner)\b", re.I)
+    if not policy or completed.search(source):
+        return []
+    return [dict(field=field, kind="editorial", evidence=policy[0],
+                 explanation="Required coroner notification is not confirmation it occurred.")
+            for field, value in fields.items() if isinstance(value, str) and completed.search(value)]
+
+
 def copy_fact_issues(source, fields):
-    issues = (extinction_scope_issues(source, fields) + nomination_count_issues(source, fields) + foreign_minister_count_issues(source, fields)
+    issues = (notification_issues(source, fields) + extinction_scope_issues(source, fields) + nomination_count_issues(source, fields) + foreign_minister_count_issues(source, fields)
               + cabinet_agenda_count_issues(source, fields) + faroese_office_issues(source, fields))
     # A summary can repeat the right number but turn a bound into an exact
     # amount. Hold only definite mismatches, never infer an amount or label.

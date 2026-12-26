@@ -1,0 +1,106 @@
+[
+  {
+    "id": "abf332485b5564d45be0",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-26T02:43:00Z",
+    "source_url": "https://www.canada.ca/en/correctional-service/news/2026/12/death-of-an-inmate-from-stony-mountain-institution.html",
+    "reviewed_source_sha256": "b3c2bdb248e014c9d4df4c27d10ba850cbfc940e69382c7169ce10f948e533b4",
+    "source_evidence_fingerprint": "30fd60601121ce678811bd2f89ba9937d76c6c9fc983a3278eafef2bbe87e77d",
+    "notification_copy_only": true,
+    "policy_quote": "policy requires that the police and the coroner be notified.",
+    "review_note": "Full CSC release confirms next of kin were notified. The policy sets an obligation and does not establish completion.",
+    "before": {
+      "english_summary": "Correctional Service Canada reported that inmate Braydon Lawson, 25, died in custody on December 21 from injuries sustained in an altercation with another inmate. Police and the coroner were notified, and CSC will review the circumstances."
+    },
+    "after": {
+      "english_summary": "Correctional Service Canada said Braydon Lawson, 25, of Stony Mountain Institution died in custody on December 21 from injuries sustained in an altercation with another inmate. CSC will review the death. Its policy requires notification of police and the coroner."
+    }
+  },
+  {
+    "id": "ba9418d2c46710e888e2",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-26T02:43:00Z",
+    "source_url": "https://www.canada.ca/en/correctional-service/news/2026/12/death-of-an-inmate-from-archambault-institution.html",
+    "reviewed_source_sha256": "c3f6d81cad44f804ddbb428cd78225a9a4905c8f2d602c97f0840a47acf941bb",
+    "source_evidence_fingerprint": "e9b111e94850aff07dbe836572b09181c24877866073184fb184093995c4f5ac",
+    "notification_copy_only": true,
+    "policy_quote": "policy requires that the police and the coroner be notified.",
+    "review_note": "Full CSC release confirms next of kin were notified. The policy sets an obligation and does not establish completion.",
+    "before": {
+      "english_summary": "Correctional Service Canada said inmate René Guy, 85, died of apparent natural causes in its custody at Archambault Institution on December 10, 2026. His next of kin were notified; CSC will review the circumstances and notified police and the coroner as required by policy."
+    },
+    "after": {
+      "english_summary": "René Guy, 85, died of apparent natural causes in custody at Archambault Institution on December 10, 2026. His next of kin were notified. Correctional Service Canada will review the death. Its policy requires notification of police and the coroner."
+    }
+  },
+  {
+    "id": "7170e403a7ad9f6c0d33",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-26T02:43:00Z",
+    "source_url": "https://www.canada.ca/en/correctional-service/news/2026/11/death-of-an-inmate-from-bath-institutions-regional-treatment-centre.html",
+    "reviewed_source_sha256": "2712c14367416865b3c5050aef6864fbf80b8a42237e5d09fe9ff6b0f61324ef",
+    "source_evidence_fingerprint": "95ec42b1fce98aef9c6ef168ffc70f99cfc6ab65837fa3af2391d26e21dacda7",
+    "notification_copy_only": true,
+    "policy_quote": "policy requires that the coroner be notified.",
+    "review_note": "Full CSC release confirms next of kin were notified. The policy sets an obligation and does not establish completion.",
+    "before": {
+      "viewpoint_summary": "Correctional Service Canada reports that inmate Jeffery MacDonald died in custody and that the coroner was notified under CSC policy."
+    },
+    "after": {
+      "viewpoint_summary": "Correctional Service Canada reported Jeffery MacDonald’s death in custody and said its policy requires notifying the coroner."
+    }
+  },
+  {
+    "id": "a103d853e24f3b999b75",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-26T02:43:00Z",
+    "source_url": "https://www.canada.ca/en/correctional-service/news/2026/10/death-of-an-inmate-from-collins-bay-institution.html",
+    "reviewed_source_sha256": "b4822bec6536423afaded95ee3201675457b5e1340d8f6d77fd01d784dee46de",
+    "source_evidence_fingerprint": "4db5bf1e72d66cd161f2cf235813ca9b99598482cbe1dae37e2601484283c59b",
+    "notification_copy_only": true,
+    "policy_quote": "policy requires that the police and the coroner be notified.",
+    "review_note": "Full CSC release confirms next of kin were notified. The policy sets an obligation and does not establish completion.",
+    "before": {
+      "viewpoint_summary": "Reports an inmate’s death in custody and says CSC will review the circumstances, with police and coroner notified under policy."
+    },
+    "after": {
+      "viewpoint_summary": "Correctional Service Canada will review the death in custody. Its policy requires notifying police and the coroner."
+    }
+  },
+  {
+    "id": "eea97c4913f1d0c1bd3d",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-26T02:43:00Z",
+    "source_url": "https://www.canada.ca/en/correctional-service/news/2026/10/death-of-an-inmate-from-joyceville-institution0.html",
+    "reviewed_source_sha256": "9a9564bd467ddc5bb6ed02eb4ef4f89fe4ce1319fb81ed252fc86833fe90c091",
+    "source_evidence_fingerprint": "b1e04fd2d32fe53cf8e29c76b0dabce5e1734bd8f24b326f11bce6fb8cddbb2f",
+    "notification_copy_only": true,
+    "policy_quote": "policy requires that the police and the coroner be notified.",
+    "review_note": "Full CSC release confirms next of kin were notified. The policy sets an obligation and does not establish completion.",
+    "before": {
+      "english_summary": "Correctional Service Canada reported that Joyceville Institution inmate Gojko Spanovic, 62, died in custody on October 11, 2026, of apparent natural causes. His next of kin were notified, and CSC will review the circumstances; police and the coroner were notified as required by policy.",
+      "viewpoint_summary": "Reports an inmate’s death in custody and says the circumstances will be reviewed, with police and the coroner notified as required by policy."
+    },
+    "after": {
+      "english_summary": "Gojko Spanovic, 62, died of apparent natural causes in custody at Joyceville Institution on October 11, 2026. His next of kin were notified. Correctional Service Canada will review the death. Its policy requires notification of police and the coroner.",
+      "viewpoint_summary": "Correctional Service Canada will review the death. Its policy requires notifying police and the coroner."
+    }
+  },
+  {
+    "id": "1661b4cf56c3ecece343",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-26T02:43:00Z",
+    "source_url": "https://www.canada.ca/en/correctional-service/news/2026/10/death-of-an-inmate-from-archambault-institution.html",
+    "reviewed_source_sha256": "0688837434cad2b1a49d9350fe89cf419ce092719f589c647dcceb9166454210",
+    "source_evidence_fingerprint": "99e5a6e0796a1596ef8231440b11e718009f91be29eef216ec0841e3e7ff353d",
+    "notification_copy_only": true,
+    "policy_quote": "policy requires that the police and the coroner be notified.",
+    "review_note": "Full CSC release confirms next of kin were notified. The policy sets an obligation and does not establish completion.",
+    "before": {
+      "viewpoint_summary": "Reports an inmate’s death in custody and says CSC will review the circumstances, with police and the coroner notified under policy."
+    },
+    "after": {
+      "viewpoint_summary": "Correctional Service Canada will review the death in custody. Its policy requires notifying police and the coroner."
+    }
+  }
+]

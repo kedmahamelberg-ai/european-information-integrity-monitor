@@ -31,7 +31,7 @@ sys.path.insert(0,str(ROOT / "src"))
 from eiim.storage import Store
 from government_reviews import apply_confirmed_corrections,load_confirmed_corrections,administration_terms
 from government_tls import official_tls_context
-from government_copy_contract import (COPY_FACT_GUIDANCE, copy_fact_issues,
+from government_copy_contract import (COPY_FACT_GUIDANCE, copy_fact_issues, notification_issues,
                                       invented_translation_notice, unsupported_copy_artifacts)
 from government_freshness import (stamp_collection_cutoffs, fresh_pending, preserve_model_holds,
                                   retain_native_publication_day)
@@ -4412,6 +4412,8 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
              "Distinguish national allocations from regional eligibility and separate funds from their components. "
              "Preserve official initiative names and distinguish commitments to dialogue from commitments to action.")
     task += " " + AI_COPY_GUIDANCE + " " + COPY_FACT_GUIDANCE
+    task += (" Distinguish required notification from completed notification in summaries and viewpoints. "
+             "A family notification does not confirm that police or the coroner were notified.")
     task += " Preserve the geographic population for each species described as extinct. Never extend a regional finding to an entire species."
     # Collector presentation instructions are separate from the historical
     # source auditor's pinned comparison policy and input fingerprints.
@@ -5397,6 +5399,10 @@ def main():
                 if unsupported_copy_artifacts(item["english_translation"], {
                         "english_summary":item["english_summary"], "ticker_message":labels.get("ticker_message")}):
                     raise ModelOutputError("unsupported_generated_copy_artifact")
+                if notification_issues(item["english_translation"], {
+                        f"viewpoints.{i}.summary": vp.get("summary")
+                        for i, vp in enumerate(labels.get("viewpoints") or []) if isinstance(vp, dict)}):
+                    raise ModelOutputError("notification_status_not_supported")
                 if copy_fact_issues(item["english_translation"], {
                         "english_summary":item["english_summary"], "ticker_message":labels.get("ticker_message")}):
                     raise ModelOutputError("copy_count_contradicts_complete_source_list")
