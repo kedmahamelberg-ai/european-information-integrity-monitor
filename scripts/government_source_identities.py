@@ -49,3 +49,14 @@ ES_OBSERVER_LEGACY = (
 ES_OBSERVER_CURRENT = ES_OBSERVER_LEGACY.replace("/Paginas/", "/Paginas/2026/")
 URL_ALIASES[ES_OBSERVER_LEGACY] = ES_OBSERVER_CURRENT
 STABLE_IDS[ES_OBSERVER_CURRENT] = "e37c07a9bff67dedf3fe"
+
+# Verified redirects, canonical links and identical full articles, 26 Dec 2026.
+EE_RSS_IDS = {}
+EE_45048 = 'https://valitsus.ee/uudised/valitsuse-viimane-korraline-istung-ja-aastalopu-pressikonverents-29-detsembril'
+URL_ALIASES['https://valitsus.ee/uudised/aasta-viimane-valitsuse-korraline-istung-ja-pressikonverents-29-detsembril'] = EE_45048
+STABLE_IDS[EE_45048] = '2c94e88d13f5f680efea'
+EE_RSS_IDS[EE_45048] = '45048'
+EE_44694 = 'https://valitsus.ee/uudised/istung-labi-pressikonverentsil-ligi-tsahkna-leis-ja-terras'
+URL_ALIASES['https://valitsus.ee/uudised/istung-labi-pressikonverentsil-ligi-tsahkna-ja-leis'] = EE_44694
+STABLE_IDS[EE_44694] = '2ffbf6c592deb61c1ead'
+EE_RSS_IDS[EE_44694] = '44694'

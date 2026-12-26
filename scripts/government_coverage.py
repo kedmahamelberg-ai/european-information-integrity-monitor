@@ -80,13 +80,31 @@ def publisher_identity(code, url):
     return code + ':url:' + normalized_url(url)
 
 
+def estonia_id(item):
+    if item.get('country_code') != 'EE':
+        return None
+    parts = urlsplit(item['url'])
+    value = item.get('estonia_rss_id')
+    if (parts.scheme == 'https' and parts.netloc in {'valitsus.ee', 'www.valitsus.ee'}
+            and parts.path.startswith('/uudised/') and isinstance(value, str)
+            and re.fullmatch('[1-9][0-9]*', value)):
+        return value
+
+
+def publisher_keys(item):
+    for url in [item['url'], *(item.get('source_aliases') or [])]:
+        yield publisher_identity(item['country_code'], url)
+    guid = estonia_id(item)
+    if guid:
+        yield 'EE:rss:' + guid
+
+
 def index_records(items):
     result = {}
     priority = lambda item: (bool(item.get('human_reviewed')), bool(item.get('source_reviewed')),
                              item.get('classification_status') in {'provisional', 'human_reviewed'})
     for item in items:
-        for url in [item['url'], *(item.get('source_aliases') or [])]:
-            key = publisher_identity(item['country_code'], url)
+        for key in publisher_keys(item):
             if key not in result or priority(item) > priority(result[key]):
                 result[key] = item
     return result
@@ -98,8 +116,7 @@ def duplicate_publisher_identities(items):
     for item in items:
         if not item.get('url') or not item.get('country_code') or not item.get('id'):
             continue
-        for url in [item['url'], *(item.get('source_aliases') or [])]:
-            key = publisher_identity(item['country_code'], url)
+        for key in publisher_keys(item):
             if key in owners and owners[key] != item['id']:
                 duplicates.add(key)
             owners.setdefault(key, item['id'])
@@ -107,15 +124,26 @@ def duplicate_publisher_identities(items):
 
 
 def match_record(entry, index):
-    for url in [entry['url'], *(entry.get('source_aliases') or [])]:
-        item = index.get(publisher_identity(entry['country_code'], url))
-        if item is not None:
+    found = None
+    guid = estonia_id(entry)
+    for key in publisher_keys(entry):
+        item = index.get(key)
+        if item is None:
+            continue
+        if not guid:
             return item
-    return None
+        if estonia_id(item) not in (None, guid) or (found is not None and found is not item):
+            raise RuntimeError('Estonian news URL and RSS identity disagree')
+        found = item
+    return found
 
 
 def register_aliases(item, entry):
     """Keep the existing ID, citation and reviewed fields; add identity evidence."""
+    guid = estonia_id(entry)
+    if guid and item.get('country_code') == 'EE':
+        if item.setdefault('estonia_rss_id', guid) != guid:
+            raise RuntimeError('Conflicting Estonian news identity')
     aliases = set(item.get('source_aliases') or [])
     aliases.update([entry['url'], *(entry.get('source_aliases') or [])])
     aliases.discard(item['url'])
