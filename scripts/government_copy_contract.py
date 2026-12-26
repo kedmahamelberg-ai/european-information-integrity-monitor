@@ -645,8 +645,37 @@ def group_scope_issues(source, fields):
     return issues
 
 
+def pilot_timing_issues(source, fields):
+    """Check explicit preparation dates against claims about pilot operations."""
+    evidence = re.search(
+        r'\b(?:voorbereidingen voor (?:die|de|deze) pilots\b[^.!?]{0,80}\bbegin'
+        r'|preparations for (?:(?:these|those|the) )?pilots\b[^.!?]{0,80}\bearly)'
+        r'\s+(20[0-9]{2})\b', source, re.I)
+    if not evidence:
+        return []
+    claim = re.compile(
+        r'\bpilots?\b(?:\s+to\s+[^.!?;]{1,60}?)?\s+'
+        r'(?:(?:are|is)\s+(?:planned|scheduled|set)\s+for|'
+        r'(?:will\s+|are expected to\s+)?(?:begin|start|launch|run)\s+in)'
+        r'\s+early\s+' + evidence[1] + r'\b', re.I)
+    if claim.search(source):
+        return []
+    issues = []
+    for field, value in fields.items():
+        if not isinstance(value, str):
+            continue
+        for match in claim.finditer(value):
+            if re.search(r'\bpreparations?\s+for\s+(?:\w+\s+){0,4}$',
+                         value[:match.start()], re.I):
+                continue
+            issues.append(dict(field=field, kind='editorial', evidence=evidence[0],
+                               explanation='Check the pilot date against the date for preparations.'))
+            break
+    return issues
+
+
 def copy_fact_issues(source, fields):
-    issues = (group_scope_issues(source, fields) + recurring_rank_issues(source, fields) + notification_issues(source, fields) + extinction_scope_issues(source, fields) + nomination_count_issues(source, fields) + foreign_minister_count_issues(source, fields)
+    issues = (pilot_timing_issues(source, fields) + group_scope_issues(source, fields) + recurring_rank_issues(source, fields) + notification_issues(source, fields) + extinction_scope_issues(source, fields) + nomination_count_issues(source, fields) + foreign_minister_count_issues(source, fields)
               + cabinet_agenda_count_issues(source, fields) + faroese_office_issues(source, fields))
     # A summary can repeat the right number but turn a bound into an exact
     # amount. Hold only definite mismatches, never infer an amount or label.

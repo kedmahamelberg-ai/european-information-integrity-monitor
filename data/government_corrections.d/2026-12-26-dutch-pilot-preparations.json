@@ -1,0 +1,27 @@
+[
+  {
+    "id": "1b6d3e031e9e21822946",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-26T10:37:37.633625+00:00",
+    "source_url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/12/21/samen-werken-aan-het-verbeteren-van-de-sociale-veiligheid-in-het-ov",
+    "reviewed_source_sha256": "80e768c1cd77e611cc6106d398be064777ea498e60d4ed3f7d63dc481bfc161c",
+    "source_text_sha256": "80e768c1cd77e611cc6106d398be064777ea498e60d4ed3f7d63dc481bfc161c",
+    "source_evidence_fingerprint": "876dd9fbddec1ad48257ceeac5dc9925781f0bc129efe39e709c465028ea7cc5",
+    "reviewed_identity": {
+      "url": "https://www.rijksoverheid.nl/actueel/nieuws/2026/12/21/samen-werken-aan-het-verbeteren-van-de-sociale-veiligheid-in-het-ov",
+      "title": "Samen werken aan verbeteren van sociale veiligheid in het ov",
+      "published_at": "2026-12-21T08:15:00+00:00",
+      "source_text_chars": 4926,
+      "translated_text_chars": 5093
+    },
+    "review_note": "De voorbereidingen voor die pilots can start in early 2027. Separate preparations from pilot operations and police identification from AI camera surveillance.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "copy_only": true,
+    "copy_before": {
+      "english_summary": "The government and public transport parties agreed a 2026–2031 safety covenant, including smarter AI use in camera surveillance; police pilots to identify disruptive individuals are planned for early 2027."
+    },
+    "english_summary": "The Dutch government and transport partners agreed to improve camera surveillance with AI under a 2026–2031 safety pact. Separately, preparations for police pilots to help transport officers identify disruptive passengers could begin in early 2027."
+  }
+]
