@@ -1533,8 +1533,14 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             scope = correction.get("review_scope")
             positions = None
             paired = scope == ["evidence_quote", "viewpoints[0].evidence_quote",
-                               "viewpoints[1].evidence_quote", "ticker_message"]
+                               "viewpoints[1].evidence_quote", "ticker_message",
+                               "roles[0].evidence_quote"]
             if paired:
+                role = correction.get("prior_role")
+                if not (isinstance(role, dict) and role.get("evidence_quote") == prior
+                        and item.get("roles") in ([role], [dict(role, evidence_quote=replacement)])):
+                    stale.append(item["id"])
+                    continue
                 before = correction.get("prior_viewpoints")
                 passages = correction.get("viewpoint_quotes")
                 ticker = correction.get("ticker_message")
@@ -1585,6 +1591,7 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                 continue
             if paired:
                 item["ticker_message"] = ticker
+                item["roles"] = [dict(role, evidence_quote=replacement)]
             if positions is not None:
                 item["viewpoints"] = positions
             item["evidence_quote"] = replacement
