@@ -453,8 +453,6 @@ COPY_FACT_GUIDANCE = (
     "years is a total for that period, not an annual payment. Each donor does not mean "
     "each year. Never annualise or multiply a multi-year total unless the source "
     "explicitly states a yearly rate; preserve genuine annual payments as annual. "
-    "Keep each agreement tied to its specific subject in summaries and tickers. "
-    "A separate discussion or one leader's ambition is not a joint commitment. "
     "Do not invent completion, signed agreements, or irrelevant claims about their absence. "
     "Translate every supplied passage, including its ending. Never insert an invented "
     "source-ending, truncation or omitted-text notice. A literal source quotation may "
