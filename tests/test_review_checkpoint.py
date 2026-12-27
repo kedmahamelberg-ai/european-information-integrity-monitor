@@ -78,3 +78,13 @@ class ReviewCheckpointTests(unittest.TestCase):
         newer={**common,'id':'newer','created_at':'2026-10-11T12:05:00Z'}
         self.assertEqual(latest_labels([newer,older])[0]['id'],'newer')
         self.assertEqual(latest_labels([older,newer])[0]['id'],'newer')
+
+    def test_review_sql_keeps_current_and_retained_classification_versions(self):
+        import re
+        from eiim.hybrid import SUPPORTED_VERSIONS
+        root = Path(__file__).resolve().parents[1]
+        for name in ['review-population.sql', 'review-selected-snapshot.sql', 'review-snapshot.sql']:
+            with self.subTest(query=name):
+                sql = (root / 'scripts' / name).read_text()
+                versions = set(re.findall(r"'hybrid-framing-[0-9. ]+'", sql))
+                self.assertTrue(SUPPORTED_VERSIONS <= {v.strip("'") for v in versions})
