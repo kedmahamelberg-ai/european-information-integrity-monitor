@@ -131,6 +131,44 @@ def primary_language(code):
     return (code or "und").lower().replace("_", "-").split("-")[0]
 
 
+def confident_whisper_language(access):
+    """Return a measured source language only for complete accepted speech."""
+    language = access.get("caption_source_language")
+    confidence = access.get("transcription_language_probability")
+    if (access.get("caption_provider") != "faster-whisper"
+            or not usable_english_transcript(access)
+            or not isinstance(language, str)
+            or not re.fullmatch(r"[a-z]{2,3}", language) or language == "und"
+            or type(confidence) not in (int, float)
+            or not math.isfinite(confidence) or not .6 <= confidence <= 1):
+        return None
+    return language
+
+
+def whisper_detected_access(access):
+    """Use measured speech language without mutating retained source evidence."""
+    language = confident_whisper_language(access)
+    if language is None:
+        return access
+    declared = access.get("publisher_declared_language", access.get("original_language", "und"))
+    return dict(access, original_language=language,
+                publisher_declared_language=declared,
+                publisher_language_basis=access.get("publisher_language_basis", access.get("language_basis")),
+                language_basis="whisper_language_detection",
+                source_language_disagreement=primary_language(declared) not in {"und", language})
+
+
+def classification_access(batch, access):
+    """New cohorts require Whisper; preserve the immutable retained envelope."""
+    from .speech_policy import whisper_required
+    if not whisper_required(batch):
+        return access
+    if confident_whisper_language(access) is None:
+        return dict(access, eligible=False, status="awaiting_verified_whisper",
+                    whisper_verification_required=True)
+    return dict(whisper_detected_access(access), whisper_verification_required=False)
+
+
 def audio_language(video):
     return (
         video.get("original_audio_language")
