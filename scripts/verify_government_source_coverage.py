@@ -14,6 +14,16 @@ ROOT=Path(__file__).resolve().parents[1]
 REPORT=ROOT/'build/government-source-coverage.json'
 
 
+MAX_SNAPSHOT_BYTES = 64_000_000
+
+
+def read_bounded_snapshot(response):
+    payload = response.read(MAX_SNAPSHOT_BYTES + 1)
+    if len(payload) > MAX_SNAPSHOT_BYTES:
+        raise ValueError(f'Live government snapshot exceeds {MAX_SNAPSHOT_BYTES} bytes')
+    return json.loads(payload)
+
+
 class PublicationNotReady(ValueError):
     """The edge still serves a different publication; never accept its fields."""
 
@@ -104,10 +114,7 @@ def main():
         request=urllib.request.Request('https://monitor.hamelberg-ai.com/government-data.json?coverage='+str(time.time_ns()),
             headers={'Cache-Control':'no-cache','User-Agent':'EIIM-source-coverage/1.0'})
         with urllib.request.urlopen(request,timeout=20) as response:
-            payload=response.read(25_000_001)
-        if len(payload)>25_000_000:
-            raise ValueError('Live government snapshot exceeds the bounded 25 MB limit')
-        return json.loads(payload)
+            return read_bounded_snapshot(response)
     result_path=ROOT/'government-source-coverage-check.json'
     try:
         expected=json.loads((ROOT/'government-expected-data.json').read_text())
