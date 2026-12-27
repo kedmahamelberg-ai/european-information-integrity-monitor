@@ -3,6 +3,7 @@
 import hashlib, json, shutil, sys, os, urllib.error, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+from government_snapshot import read_bounded_snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
 source = ROOT / "apps/dashboard"
@@ -25,7 +26,6 @@ for p in source.rglob("*"):
 (out / ".nojekyll").write_text("")
 gov_state = ROOT / "data" / "government_state.json"
 gov_public = out / "government-data.json"
-MAX_GOVERNMENT_SNAPSHOT_BYTES = 25_000_000
 state = json.loads(gov_state.read_text()) if gov_state.exists() else {}
 if not gov_public.exists():
     # A normal site rebuild must publish the committed government checkpoint.
@@ -44,10 +44,7 @@ if not gov_public.exists() and ("--live" in sys.argv or "--camera-only" in sys.a
     )
     try:
         with urllib.request.urlopen(request, timeout=20) as response:
-            payload=response.read(MAX_GOVERNMENT_SNAPSHOT_BYTES + 1)
-        if len(payload)>MAX_GOVERNMENT_SNAPSHOT_BYTES:
-            raise RuntimeError("Published government snapshot exceeds the 25 MB safety limit")
-        published=json.loads(payload)
+            published = read_bounded_snapshot(response)
         if not isinstance(published,dict) or not isinstance(published.get("items"),list):
             raise RuntimeError("Published government snapshot is invalid")
         snapshot = choose_public_government_snapshot(snapshot, published)

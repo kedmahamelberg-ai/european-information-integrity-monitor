@@ -9,19 +9,10 @@ import urllib.request
 
 from government_coverage import index_records, publisher_identity, known_window_records
 import datetime as dt
+from government_snapshot import read_bounded_snapshot
 
 ROOT=Path(__file__).resolve().parents[1]
 REPORT=ROOT/'build/government-source-coverage.json'
-
-
-MAX_SNAPSHOT_BYTES = 64_000_000
-
-
-def read_bounded_snapshot(response):
-    payload = response.read(MAX_SNAPSHOT_BYTES + 1)
-    if len(payload) > MAX_SNAPSHOT_BYTES:
-        raise ValueError(f'Live government snapshot exceeds {MAX_SNAPSHOT_BYTES} bytes')
-    return json.loads(payload)
 
 
 class PublicationNotReady(ValueError):
