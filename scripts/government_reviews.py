@@ -48,6 +48,11 @@ def load_confirmed_corrections(path):
                     and all(old.get(key) and old[key] == row.get(key) for key in
                             ('id','review_origin','source_url','source_evidence_fingerprint'))):
                 old['literal_quote_followup'] = row
+            elif (old and row.get('legacy_issue_day') is True
+                  and old.get('review_origin') == 'source_reviewed_agent'
+                  and all(old.get(k) and old[k] == row.get(k) for k in
+                          ('id','review_origin','source_url','source_evidence_fingerprint'))):
+                old['issue_day_followup'] = row
             elif old:
                 # An independently reviewed AI verdict can follow a prior
                 # source/topic repair for the same stable item. Keep both
@@ -449,6 +454,52 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                 applied.append(item['id'])
             else:
                 stale.append(item['id'])
+            continue
+        if 'issue_day_followup' in correction:
+            # The prior review binds its original timestamp. Validate it on
+            # that identity on every replay, then change only publication.
+            prior = dict(correction)
+            pin = prior.pop('issue_day_followup')
+            body = pin.get('reviewed_source_text')
+            sha = pin.get('reviewed_source_sha256')
+            try:
+                issued = dt.date.fromisoformat(pin['issued'])
+            except (TypeError, ValueError, KeyError):
+                stale.append(item['id'])
+                continue
+
+            def local_day(day):
+                instant = dt.datetime.combine(day, dt.time(), ZoneInfo('America/Toronto'))
+                return dict(published_date=day.isoformat(),
+                            published_at=instant.astimezone(dt.timezone.utc).isoformat())
+
+            before = local_day(issued + dt.timedelta(days=1))
+            after = local_day(issued)
+            staged = {**copy.deepcopy(item), **before}
+            stamp = f'{issued:%B} {issued.day}, {issued.year}'
+            heading = str(item.get('title')) + ' From: '
+            if not (item.get('country_code') == 'CA' and item.get('publication_precision') == 'day'
+                    and item.get('classification_status') == 'provisional'
+                    and not any(item.get(k) for k in ('human_reviewed','source_revision_pending',
+                                                      'model_evaluation_hold','withhold_reason'))
+                    and not diagnostics_before_projection.get('policy_denial')
+                    and {k:item.get(k) for k in before} in (before, after)
+                    and pin.get('review_scope') == ['published_date','published_at']
+                    and pin.get('source_url') == item.get('url')
+                    and str(item.get('url')).startswith('https://www.canada.ca/en/')
+                    and source_evidence_fingerprint(staged) == pin.get('source_evidence_fingerprint')
+                    and source_evidence_fingerprint({**item, **after}) == pin.get('source_evidence_fingerprint_after')
+                    and isinstance(body, str) and len(body) == item.get('source_text_chars')
+                    and hashlib.sha256(body.encode()).hexdigest() == sha
+                    and item.get('source_text_sha256') in (None,sha)
+                    and body.startswith((heading + 'Health Canada Media advisory ' + stamp + ', ',
+                                         heading + 'Correctional Service Canada News release ' + stamp + ' – '))
+                    and apply_confirmed_corrections([staged], [prior], public=public) == ([item['id']], [])):
+                stale.append(item['id'])
+                continue
+            staged.update(after, source_text_sha256=sha)
+            item.update(staged)
+            applied.append(item['id'])
             continue
         if 'literal_quote_followup' in correction:
             original = dict(correction)
