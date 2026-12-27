@@ -1491,6 +1491,34 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                 item["viewpoints"] = [dict(positions[0], summary=after["viewpoint_summary"])]
             applied.append(item["id"])
             continue
+        if "literal_evidence_only" in correction:
+            # Legacy evidence can paraphrase a passage even when the prose is
+            # accurate. Bind only the quotation to a complete reviewed source.
+            body = correction.get("reviewed_source_text")
+            replacement = correction.get("evidence_quote")
+            prior = correction.get("quote_before")
+            if not (correction["literal_evidence_only"] is True
+                    and correction.get("review_origin") == "source_reviewed_agent"
+                    and correction.get("review_scope") == ["evidence_quote"]
+                    and correction.get("source_url") == item.get("url")
+                    and evidence_fingerprint == source_evidence_fingerprint(item)
+                    and item.get("classification_status") == "provisional"
+                    and not any(item.get(k) for k in ("human_reviewed", "source_revision_pending",
+                                                     "model_evaluation_hold", "withhold_reason"))
+                    and isinstance(body, str) and len(body) == item.get("source_text_chars")
+                    and hashlib.sha256(body.encode()).hexdigest() == reviewed_hash
+                    and reviewed_hash == correction.get("source_text_sha256")
+                    and item.get("source_text_sha256") in (None, reviewed_hash)
+                    and isinstance(prior, str) and prior.strip()
+                    and item.get("evidence_quote") in (prior, replacement)
+                    and isinstance(replacement, str) and 12 <= len(replacement.strip()) <= 500
+                    and replacement in body):
+                stale.append(item["id"])
+                continue
+            item["evidence_quote"] = replacement
+            item["source_text_sha256"] = reviewed_hash
+            applied.append(item["id"])
+            continue
         if "copy_only" in correction:
             # A bounded wording repair must not certify or change the remaining
             # classification, AI decision, signed history or private request pins.

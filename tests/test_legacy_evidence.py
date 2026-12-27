@@ -1,0 +1,31 @@
+import json
+from pathlib import Path
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+from government_reviews import apply_confirmed_corrections
+
+
+class LegacyEvidence(unittest.TestCase):
+    def test_exact_quote_only(self):
+        pins = json.loads((ROOT / 'data/government_corrections.d/2026-12-27-legacy-evidence.json').read_text())
+        self.assertEqual(len(pins), 3)
+        for pin in pins:
+            row = dict(pin['reviewed_identity'], id=pin['id'], classification_status='provisional',
+                       evidence_quote=pin['quote_before'], topics=['unchanged'])
+            for changes, edits in [({'human_reviewed': True}, {}), ({'source_revision_pending':True}, {}),
+                                    ({'evidence_quote':'different'}, {}), ({'title':'other'}, {}),
+                                    ({}, {'evidence_quote':'a fabricated replacement'}),
+                                    ({}, {'reviewed_source_text':'truncated'})]:
+                item = dict(row, **changes)
+                before = item.copy()
+                self.assertEqual(apply_confirmed_corrections([item], [dict(pin, **edits)])[0], [])
+                self.assertEqual(item, before)
+            item = row.copy()
+            for _ in range(2):
+                self.assertEqual(apply_confirmed_corrections([item], [pin]), ([row['id']], []))
+                self.assertIn(item['evidence_quote'], pin['reviewed_source_text'])
+                self.assertEqual(item, dict(row, evidence_quote=pin['evidence_quote'],
+                                            source_text_sha256=pin['source_text_sha256']))

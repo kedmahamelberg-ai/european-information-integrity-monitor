@@ -1,0 +1,74 @@
+[
+  {
+    "id": "051f09b3b1375baf5fe3",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T11:23:13.088623+00:00",
+    "source_url": "https://www.whitehouse.gov/releases/2026/11/national-rural-health-day-president-trump-delivers-largest-rural-health-investment-in-history/",
+    "reviewed_source_sha256": "243a7b14b6704e24bb5e15b0f54120adf6f6cb1cb021ffb8b18019f7e3aac470",
+    "source_text_sha256": "243a7b14b6704e24bb5e15b0f54120adf6f6cb1cb021ffb8b18019f7e3aac470",
+    "source_evidence_fingerprint": "cf6e632b14bd76163a5bdce487113e2d2dc999749c6440c8f280163e244beb2c",
+    "reviewed_identity": {
+      "url": "https://www.whitehouse.gov/releases/2026/11/national-rural-health-day-president-trump-delivers-largest-rural-health-investment-in-history/",
+      "title": "NATIONAL RURAL HEALTH DAY: President Trump Delivers Largest Rural Health Investment in History",
+      "published_at": "2026-11-20T02:12:39+00:00",
+      "source_text_chars": 1619,
+      "translated_text_chars": 1647
+    },
+    "review_note": "Use a continuous passage of the official English release. Preserve the original classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "These funds are expanding workforce programs in rural America, promoting access to telemedicine, and helping upgrade rural hospitals",
+    "evidence_quote": "These funds are expanding workforce programs in rural America, promoting access to telemedicine",
+    "reviewed_source_text": "Releases NATIONAL RURAL HEALTH DAY: President Trump Delivers Largest Rural Health Investment in History The White House November 19, 2026 National Rural Health Day honors the people who keep rural America strong. As our nation celebrates Rural Health Day , Americans across the country are benefiting from President Trump’s leadership, which has delivered the single largest investment in rural health in American history. The landmark $50 billion Rural Health Transformation Fund—which every single Democrat voted AGAINST—is already working to improve healthcare across all 50 states. These funds are expanding workforce programs in rural America, promoting access to telemedicine , and helping upgrade rural hospitals, among numerous other initiatives . The Trump Administration is also relentlessly working to lower costs and strengthen the healthcare system for all Americans. President Trump’s efforts to ensure Americans get the same low prices available in other countries for prescription drugs have delivered the largest drop in drug prices in OVER 60 years ; made weight loss medicines available to seniors for just $50 per month ; and has secured more than $500 billion in investments to reshore innovative pharmaceutical development, creating jobs and opportunity for hardworking Americans. In today’s RealClearHealth , Health and Human Services Secretary Robert F. Kennedy Jr., CMS Administrator Dr. Mehmet Oz, and HRSA Administrator Thomas Engels highlighted how President Donald J. Trump is delivering on his promise to put rural America first by transforming rural healthcare. Read the full op-ed here ."
+  },
+  {
+    "id": "014727b31a1adc5d7708",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T11:23:13.089338+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/19/content_WS6afe5addc6d00ca5f9a0e6fb.html",
+    "reviewed_source_sha256": "2b3a52a2c12b483c2747b7fa2f0a442d1a057bc70081fef926f8a8f623e53187",
+    "source_text_sha256": "2b3a52a2c12b483c2747b7fa2f0a442d1a057bc70081fef926f8a8f623e53187",
+    "source_evidence_fingerprint": "d031baa05cd81fa61ec02d5a0df7a28218380cbcd299cfd6916cbca5930e94bf",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/19/content_WS6afe5addc6d00ca5f9a0e6fb.html",
+      "title": "Xi addresses 33rd APEC Economic Leaders' Meeting",
+      "published_at": "2026-11-18T16:00:00+00:00",
+      "source_text_chars": 194,
+      "translated_text_chars": 196
+    },
+    "review_note": "Use a continuous passage of the official English release. Preserve the original classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "Chinese President Xi Jinping addressed the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders’ Meeting in Shenzhen, Guangdong Province, southern China, on Thursday.",
+    "evidence_quote": "Chinese President Xi Jinping on Thursday addressed the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting in Shenzhen, south China's Guangdong Province.",
+    "reviewed_source_text": "SHENZHEN, Nov. 19 -- Chinese President Xi Jinping on Thursday addressed the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting in Shenzhen, south China's Guangdong Province."
+  },
+  {
+    "id": "01651612f0603b2cf35f",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T11:23:13.092257+00:00",
+    "source_url": "https://www.whitehouse.gov/briefings-statements/2026/10/congressional-bills-s-240-s-283-and-s-2403-signed-into-law/",
+    "reviewed_source_sha256": "dc4f67f0961abe940002933d6d1cc8155d63426d2007eb205a5fbe7935cc1532",
+    "source_text_sha256": "dc4f67f0961abe940002933d6d1cc8155d63426d2007eb205a5fbe7935cc1532",
+    "source_evidence_fingerprint": "6f3f319da12d8857ecae6d78cab9ca380b49ee677adaaf50191f851dcfabf3e4",
+    "reviewed_identity": {
+      "url": "https://www.whitehouse.gov/briefings-statements/2026/10/congressional-bills-s-240-s-283-and-s-2403-signed-into-law/",
+      "title": "Congressional Bills S. 240, S. 283, and S. 2403 Signed into Law",
+      "published_at": "2026-10-15T23:48:26+00:00",
+      "source_text_chars": 844,
+      "translated_text_chars": 850
+    },
+    "review_note": "Use a continuous passage of the official English release. Preserve the original classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "S. 240 ... provides more flexibility to complete certain water projects on the Crow Tribe’s reservation in Montana",
+    "evidence_quote": "S. 240, the “Crow Tribe Water Rights Settlement Amendments Act of 2025,” which amends the Crow Tribe Water Rights Settlement Act of 2010 to provide more flexibility to complete certain water projects on the Crow Tribe’s reservation in Montana",
+    "reviewed_source_text": "Briefings & Statements Congressional Bills S. 240, S. 283, and S. 2403 Signed into Law The White House October 15, 2026 On Thursday, October 15, 2026, the President signed into law: S. 240, the “Crow Tribe Water Rights Settlement Amendments Act of 2025,” which amends the Crow Tribe Water Rights Settlement Act of 2010 to provide more flexibility to complete certain water projects on the Crow Tribe’s reservation in Montana; S. 283, the “Illegal Red Snapper and Tuna Enforcement Act,” which requires the Department of Commerce to develop a standard methodology, based on chemical analysis, for identifying the country of origin of seafood; and S. 2403, the “Retire through Ownership Act,” which amends the Employee Retirement Income Security Act of 1974 (ERISA) to provide a definition of adequate consideration for certain closely held stock."
+  }
+]
