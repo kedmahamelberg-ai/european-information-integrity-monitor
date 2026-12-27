@@ -116,6 +116,16 @@ def supported_issue(item, issue, *, official_title=None, official_date=None):
                ("kind", "evidence", "explanation"))
 
 
+def literal_audit_match(source, quote):
+    # Inline markup can leave a space between the last word and its period.
+    # Preserve digits, punctuation, and the original source for hashing.
+    labels = {"evidence_quote": quote}
+    if source_contains_quotes(source, labels):
+        return True
+    joined = re.sub(r"(?<=[A-Za-z])[ \t]+\.(?=\s|$)", ".", source)
+    return joined != source and source_contains_quotes(joined, labels)
+
+
 def source_reviewed_nonfinding(item, issue):
     """Dismiss only an exact, source-reviewed allegation against an unchanged record."""
     review = SOURCE_REVIEWED_NONFINDINGS.get(item.get("id"))
@@ -452,7 +462,7 @@ def audit_one(item):
                                ("viewpoints", item.get("viewpoints") or [])):
             for index, record in enumerate(records):
                 quote = record.get("evidence_quote", "")
-                if quote and not source_contains_quotes(literal_source, {"evidence_quote": quote}):
+                if quote and not literal_audit_match(literal_source, quote):
                     name = field if field == "evidence_quote" else f"{field}[{index}].evidence_quote"
                     issues.append({"field": field, "kind": "editorial", "evidence": quote,
                                    "explanation": name + " is not a continuous quotation in the retrieved original."})

@@ -42,5 +42,29 @@
     "reviewed_at": "2026-12-27",
     "source_sha256": "48af7b5a98278aab6fd16e8dcea6dde8582a60a2c5b476bc4e0af95de34888fa",
     "correction_reference": "data/government_corrections.d/2026-12-27-legacy-evidence-d.json"
+  },
+  "19122e4d94db265543f2": {
+    "source_url": "https://www.whitehouse.gov/releases/2026/10/its-not-a-socialist-revolution-its-misery-starvation-and-death/",
+    "record_fingerprint": "d50e7479398c089e0a9470b111086fa997ead86224d2fdc91c3668de7c2d1593",
+    "issue_sha256": [
+      "d311405e65b113a94054f28fd4e6d9043337ccf5263a01f1bbc68c9bb1de5147"
+    ],
+    "official_title": "It’s Not a “Socialist Revolution.” It’s Misery, Starvation, and Death.",
+    "official_local_date": "2026-10-15",
+    "review_evidence": "The complete White House release contains the uninterrupted quotation exactly as saved. The following household estimate does not change the aggregate ten-year estimate. This confirms attribution only, not the forecast.",
+    "reviewed_at": "2026-12-27",
+    "source_sha256": "7fe2684a3a87d326c6d263a3016be2851f609aa47661180977cf68362911fcd0"
+  },
+  "8e799246d7bcacb3aaff": {
+    "source_url": "https://www.canada.ca/en/fisheries-oceans/news/2026/10/two-individuals-from-pei-fined-a-total-of-7000-in-the-commercial-lobster-fishery.html",
+    "record_fingerprint": "47a87880a4465ca7f8ed87686de3e8ca0915e904694673a89d83fc6a4e0aa84b",
+    "issue_sha256": [
+      "4bb608b4adb2f6c6b8857cf5ded39fd6317ea8c6b0389d2eaaff1c2cf37bf536"
+    ],
+    "official_title": "Two individuals from P.E.I. fined a total of $7,000 in the commercial lobster fishery",
+    "official_local_date": "2026-10-30",
+    "review_evidence": "The original HTML ends the italicized Fisheries Act with a period immediately after the closing em tag. Removing the markup restores the exact quotation. The extraction inserted a space before the period.",
+    "reviewed_at": "2026-12-27",
+    "source_sha256": "9670ab8936af455166d88e03d488d29f59fddeac69c3ed4fc9147794a97c2d47"
   }
 }
