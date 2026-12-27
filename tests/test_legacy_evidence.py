@@ -13,7 +13,7 @@ class LegacyEvidence(unittest.TestCase):
         folder = ROOT / 'data/government_corrections.d'
         pins = [pin for path in sorted(folder.glob('*-legacy-evidence*.json'))
                 for pin in json.loads(path.read_text())]
-        self.assertGreaterEqual(len(pins), 17)
+        self.assertGreaterEqual(len(pins), 27)
         self.assertEqual(len(pins), len({pin['id'] for pin in pins}))
         for pin in pins:
             self.assertNotIn(pin['quote_before'], pin['reviewed_source_text'])
@@ -21,6 +21,7 @@ class LegacyEvidence(unittest.TestCase):
                        evidence_quote=pin['quote_before'], topics=['unchanged'])
             for changes, edits in [({'human_reviewed': True}, {}), ({'source_revision_pending':True}, {}),
                                     ({'evidence_quote':'different'}, {}), ({'title':'other'}, {}),
+                                    ({'source_text_sha256': '0' * 64}, {}),
                                     ({}, {'evidence_quote':'a fabricated replacement'}),
                                     ({}, {'reviewed_source_text':'truncated'})]:
                 item = dict(row, **changes)
