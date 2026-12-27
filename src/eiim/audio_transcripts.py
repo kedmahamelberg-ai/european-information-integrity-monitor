@@ -15,7 +15,7 @@ from .core import now
 from .language_access import credible_whisper_speech, declared_access, lexical_transcript, primary_language, video_duration_seconds
 from .youtube_session import cookie_file
 
-VERSION = "whisper-audio-1.1"
+VERSION = "whisper-audio-1.2"
 MODEL = "medium"
 MAX_DURATION = 7200
 MAX_BYTES = 256 * 1024 * 1024
@@ -119,8 +119,14 @@ def english_result(video, speech):
     words = re.findall(r"\w+", " ".join(s["text"] for s in clean).casefold())
     if not lexical_transcript(clean) or (len(words) >= 20 and len(set(words)) < 10):
         return dict(result, failure_reason="AudioNoUsableSpeech")
-    if result["original_language"] == "und":
-        result.update(original_language=language, language_basis="whisper_language_detection")
+    declared = result["original_language"]
+    result.update(
+        publisher_declared_language=declared,
+        publisher_language_basis=result["language_basis"],
+        original_language=language,
+        language_basis="whisper_language_detection",
+        source_language_disagreement=(primary_language(declared) not in {"und", language}),
+    )
     coverage = speech.get("speech_coverage", {})
     # Removing the fixed word minimum must not admit a few words standing in
     # for a long speech interval. This is a low-density safety gate, not a
