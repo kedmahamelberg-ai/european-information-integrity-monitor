@@ -1,0 +1,122 @@
+[
+  {
+    "id": "3e226f6671c063f4f414",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T12:40:03.878533+00:00",
+    "source_url": "https://www.whitehouse.gov/briefings-statements/2026/11/h-r-10167-common-cents-act/",
+    "reviewed_source_sha256": "2349134ed70df7684d146d2f275d0fb82ac50c31c1b9e05e70add2f50c3a17cb",
+    "source_text_sha256": "2349134ed70df7684d146d2f275d0fb82ac50c31c1b9e05e70add2f50c3a17cb",
+    "source_evidence_fingerprint": "6b1cd32bc832d757c0052f5404e4793c479597ce7b1c6433b9c04efe01511f98",
+    "reviewed_identity": {
+      "url": "https://www.whitehouse.gov/briefings-statements/2026/11/h-r-10167-common-cents-act/",
+      "title": "H.R. 10167 – Common Cents Act",
+      "published_at": "2026-11-20T19:41:38+00:00",
+      "source_text_chars": 532,
+      "translated_text_chars": 536
+    },
+    "review_note": "Use a continuous passage of the official English release. Preserve the original classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "H.R. 10167, the “Common Cents Act,” which directs the Department of the Treasury to stop producing pennies except to meet collectors’ needs",
+    "evidence_quote": "H.R. 10167, the “Common Cents Act,” which directs the Department of the Treasury to stop production of the penny except for collector needs",
+    "reviewed_source_text": "Briefings & Statements H.R. 10167 – Common Cents Act The White House November 20, 2026 On Friday, November 20, 2026, the President signed into law: H.R. 10167, the “Common Cents Act,” which directs the Department of the Treasury to stop production of the penny except for collector needs; provides rounding guidance for cash transactions; allows the nickel to be composed of cost-saving materials; and provides procedures for the Secretary of the Treasury to follow to discontinue the production of any coin for general circulation."
+  },
+  {
+    "id": "41dfb78fd6fbe5b41f2e",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T12:40:03.879049+00:00",
+    "source_url": "https://www.canada.ca/en/department-national-defence/news/2026/11/minister-mcguinty-participates-in-the-coalition-of-the-willing.html",
+    "reviewed_source_sha256": "eadac78aa2e2a5966afa5ac61b88be5276cc41d1ddbb3d68ea53da8782edd2e0",
+    "source_text_sha256": "eadac78aa2e2a5966afa5ac61b88be5276cc41d1ddbb3d68ea53da8782edd2e0",
+    "source_evidence_fingerprint": "49e067be6d08be81330b7964e4f6cc410eb248afd10a3c16a13dfb906999fdb7",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/department-national-defence/news/2026/11/minister-mcguinty-participates-in-the-coalition-of-the-willing.html",
+      "title": "Minister McGuinty participates in the Coalition of the Willing",
+      "published_at": "2026-11-19T05:00:00+00:00",
+      "source_text_chars": 1047,
+      "translated_text_chars": 1035
+    },
+    "review_note": "Use a continuous passage of the official English release. Preserve the original classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "any peace agreement must preserve Ukraine’s sovereignty, independence, and territorial integrity, while strengthening—not weakening—Euro-Atlantic security.",
+    "evidence_quote": "any peace agreement must preserve Ukraine’s sovereignty, independence, and territorial integrity, while strengthening rather than weakening Euro-Atlantic security.",
+    "reviewed_source_text": "Minister McGuinty participates in the Coalition of the Willing From: National Defence Readout November 19, 2026 – Brussels, Belgium – National Defence / Canadian Armed Forces Today, on behalf of Prime Minister Mark Carney, the Honourable David J. McGuinty, Minister of National Defence, participated in the meeting of the Coalition of the Willing, where leaders discussed ongoing efforts to support Ukraine and advance conditions for a just and lasting peace. Minister McGuinty reaffirmed Canada’s unwavering support for international efforts and emphasized that any peace agreement must preserve Ukraine’s sovereignty, independence, and territorial integrity, while strengthening rather than weakening Euro-Atlantic security. The Minister underscored that Ukraine must be fully involved in decisions regarding its own future, and reiterated Canada’s commitment to working with Allies and partners to support Ukraine’s long-term security and stability. Associated Links Prime Minister Carney participates in a virtual meeting in support of Ukraine"
+  },
+  {
+    "id": "223f6d3bc92020194d10",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T12:40:03.879557+00:00",
+    "source_url": "https://www.canada.ca/en/employment-social-development/news/2026/11/secretary-of-state-mclean-to-highlight-federal-budget-investments-in-community-recreational-facilities-and-ice-rinks.html",
+    "reviewed_source_sha256": "e207f4e28932a124d9c7555e1fb684f9386640024e7536d8c04ac4a387308111",
+    "source_text_sha256": "e207f4e28932a124d9c7555e1fb684f9386640024e7536d8c04ac4a387308111",
+    "source_evidence_fingerprint": "c81828ca127c32fd11c372709ef72be826f75ba52a9cc6158fae4d92a109a00e",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/employment-social-development/news/2026/11/secretary-of-state-mclean-to-highlight-federal-budget-investments-in-community-recreational-facilities-and-ice-rinks.html",
+      "title": "Secretary of State McLean to highlight federal budget investments in community recreational facilities and ice rinks",
+      "published_at": "2026-11-13T05:00:00+00:00",
+      "source_text_chars": 841,
+      "translated_text_chars": 864
+    },
+    "review_note": "Use a continuous passage of the official English release. Preserve the original classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "federal budget investments aimed at building a stronger, more independent and resilient economy",
+    "evidence_quote": "federal budget investments to build a stronger, more independent and resilient economy and make life more affordable for Canadians.",
+    "reviewed_source_text": "Secretary of State McLean to highlight federal budget investments in community recreational facilities and ice rinks From: Employment and Social Development Canada Media advisory The Honourable Stephanie McLean, Secretary of State (Seniors), will be at the Juan de Fuca Recreation Centre arena to speak with young hockey players and highlight federal budget investments to build a stronger, more independent and resilient economy and make life more affordable for Canadians. A photo opportunity and media availability will follow the announcement. Please note that all details are subject to change. Date Saturday, November 14, 2026 Local time 9:00 a.m. PT Place Juan de Fuca Recreation Centre Arena 1767 Island Highway Victoria, British Columbia Notes for media: To register, contact media@hrsdc-rhdcc.gc.ca with your name and media outlet."
+  },
+  {
+    "id": "3063cd145ae1f1acd4e1",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T12:40:03.880538+00:00",
+    "source_url": "https://english.www.gov.cn/news/202610/28/content_WS6ae1f613c6d00ca5f9a0df51.html",
+    "reviewed_source_sha256": "bce245e2e3875ffcf90cf764d4890806135b3081d2082286c5f2e4866a6db148",
+    "source_text_sha256": "bce245e2e3875ffcf90cf764d4890806135b3081d2082286c5f2e4866a6db148",
+    "source_evidence_fingerprint": "64895058f38341deae33b919ba75e46700240cc275558130950979b709f5d074",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/28/content_WS6ae1f613c6d00ca5f9a0df51.html",
+      "title": "Former Chinese vice premier Liu Yandong passes away at 81",
+      "published_at": "2026-10-27T16:00:00+00:00",
+      "source_text_chars": 669,
+      "translated_text_chars": 672
+    },
+    "review_note": "Use a continuous passage of the official English release. Preserve the original classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "Liu Yandong, former vice premier of China and state councilor, died of illness in Beijing",
+    "evidence_quote": "Former Chinese vice premier and state councilor Liu Yandong passed away due to illness at the age of 81 in Beijing at 2:53 p.m. Wednesday.",
+    "reviewed_source_text": "BEIJING, Oct. 28 -- Former Chinese vice premier and state councilor Liu Yandong passed away due to illness at the age of 81 in Beijing at 2:53 p.m. Wednesday. Liu also served as a member of the Political Bureau of the 17th and 18th Central Committees of the Communist Party of China (CPC), and a vice chairperson of the 10th National Committee of the Chinese People's Political Consultative Conference. Liu was \"an excellent Party member, a time-tested and loyal communist fighter, and an outstanding leader in the CPC's united front work and in the fields of education, science and technology, health, and children and women work in China,\" said an official statement."
+  },
+  {
+    "id": "2892400d13ef02cbfbf7",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T12:40:03.881660+00:00",
+    "source_url": "https://www.canada.ca/en/correctional-service/news/2026/10/death-of-an-inmate-from-mountain-institution.html",
+    "reviewed_source_sha256": "c9f5095201d5a97996f6e4ee4c01cf43deddb53692c22992db21466a81ecd9f4",
+    "source_text_sha256": "c9f5095201d5a97996f6e4ee4c01cf43deddb53692c22992db21466a81ecd9f4",
+    "source_evidence_fingerprint": "4eca0daecd1c9daec6b8ac24bfbd97a179507565c59ef68f2a04678f567ee5fa",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/correctional-service/news/2026/10/death-of-an-inmate-from-mountain-institution.html",
+      "title": "Death of an inmate from Mountain Institution",
+      "published_at": "2026-10-06T04:00:00+00:00",
+      "source_text_chars": 770,
+      "translated_text_chars": 767
+    },
+    "review_note": "Use a continuous passage of the official English release. Preserve the original classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "Regis Patrick Palmer, an inmate at Mountain Institution, died in our custody of apparent natural causes.",
+    "evidence_quote": "On October 2, 2026, Regis Patrick Palmer, an inmate from Mountain Institution, died while in our custody of apparent natural causes.",
+    "reviewed_source_text": "Death of an inmate from Mountain Institution From: Correctional Service Canada News release October 6, 2026 – Agassiz, British Columbia – Correctional Service Canada On October 2, 2026, Regis Patrick Palmer, an inmate from Mountain Institution, died while in our custody of apparent natural causes. At the time of death, the inmate was 70 years old and had been serving a sentence of 9 years and 11 months since July 6, 2023. The inmate’s next of kin have been notified. As in all cases involving the death of an inmate, the Correctional Service of Canada (CSC) will review the circumstances. CSC policy requires that the police and the coroner be notified. Associated links CSC Website Commissioner’s Directive: Death of an Inmate Deaths in custody Mountain Institution"
+  }
+]
