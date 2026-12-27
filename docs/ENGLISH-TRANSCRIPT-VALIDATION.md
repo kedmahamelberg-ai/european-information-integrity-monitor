@@ -49,6 +49,24 @@ The evidence includes validation diagnostics and the actual model used.
 `transcript_complete=false` still blocks classification and publication. Existing
 human corrections and already stored evidence are not rewritten by this change.
 
+## Prospective Monitor policy from 2026-W52
+
+New video cohorts require complete local multilingual Whisper evidence before
+narrative classification. Publisher language tags and caption-only text cannot
+substitute for measured speech-language detection. Detection confidence remains
+at least 0.6 and every existing duration, coverage, quarantine and English-output
+gate remains. The detected language is authoritative; the publisher's declaration
+is retained separately and disagreement is explicit. Whisper supplies speech and
+translation, not narrative labels, speaker identity, music or visual judgments.
+
+The new framing 1.8 policy requires transcript evidence for relevance, entity
+roles, viewpoints and the content reference. Metadata remains available for
+context and country identification. Earlier retained cohorts keep framing 1.7
+request identities and human decisions. No prompt upgrade replays their failures.
+Complete older-worker Whisper envelopes can be validated for the new cohort
+without changing their immutable stored text or interrupting an active worker.
+Public video records expose their individual classification version and policy.
+
 ## Operational bounds
 
 The 900-second per-worker limit, four-hour recovery session, access cooldowns,
