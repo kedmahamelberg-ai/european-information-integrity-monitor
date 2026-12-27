@@ -38,7 +38,17 @@ def load_confirmed_corrections(path):
             raise ValueError(f'Invalid or duplicate government correction: {addition}')
         for row in rows:
             old = legacy_by_id.get(row['id'])
-            if old:
+            # A quote-only repair can coexist with a summary-only legacy review.
+            # No labels, human edits or alternative source revisions can be merged.
+            if (old and set(old) == {'id','review_origin','source_url',
+                                     'source_evidence_fingerprint','english_summary'}
+                    and old['review_origin'] == 'source_reviewed_agent'
+                    and row.get('literal_evidence_only') is True
+                    and row.get('review_scope') == ['evidence_quote']
+                    and all(old[key] and old[key] == row.get(key) for key in
+                            ('id','review_origin','source_url','source_evidence_fingerprint'))):
+                old['literal_quote_followup'] = row
+            elif old:
                 # An independently reviewed AI verdict can follow a prior
                 # source/topic repair for the same stable item. Keep both
                 # checks atomic rather than replacing the older correction.
@@ -431,6 +441,29 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                     accepted, held = apply_confirmed_corrections(
                         [staged], [step], public=public)
                     if held or accepted != [item['id']]:
+                        valid = False
+                        break
+            if valid:
+                item.clear()
+                item.update(staged)
+                applied.append(item['id'])
+            else:
+                stale.append(item['id'])
+            continue
+        if 'literal_quote_followup' in correction:
+            original = dict(correction)
+            quote = original.pop('literal_quote_followup')
+            staged = copy.deepcopy(item)
+            valid = (isinstance(quote, dict) and quote.get('literal_evidence_only') is True
+                     and 'literal_quote_followup' not in quote
+                     and item.get('classification_status') == 'provisional'
+                     and not item.get('human_reviewed') and not item.get('source_revision_pending')
+                     and not diagnostics_before_projection.get('policy_denial')
+                     and all(quote.get(k) == original.get(k) for k in
+                             ('id','review_origin','source_url','source_evidence_fingerprint')))
+            if valid:
+                for step in (original, quote):
+                    if apply_confirmed_corrections([staged], [step], public=public) != ([item['id']], []):
                         valid = False
                         break
             if valid:

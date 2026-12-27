@@ -35,3 +35,20 @@ class LegacyEvidence(unittest.TestCase):
                 self.assertIn(item['evidence_quote'], pin['reviewed_source_text'])
                 self.assertEqual(item, dict(row, evidence_quote=pin['evidence_quote'],
                                             source_text_sha256=pin['source_text_sha256']))
+
+    def test_summary_then_literal_quote_is_atomic(self):
+        from government_reviews import load_confirmed_corrections
+        reviews = load_confirmed_corrections(ROOT / 'data/government_corrections.json')
+        review = next(r for r in reviews if r['id'] == '9a49ee3d80907fa308de')
+        pin = review['literal_quote_followup']
+        row = dict(pin['reviewed_identity'], id=pin['id'], classification_status='provisional',
+                   english_summary='previous wording', evidence_quote=pin['quote_before'])
+        for changes in ({'human_reviewed': True}, {'evidence_quote':'different'},
+                        {'source_text_sha256':'0'*64}):
+            item = dict(row, **changes)
+            self.assertEqual(apply_confirmed_corrections([item], reviews), ([], [row['id']]))
+            self.assertEqual(item, dict(row, **changes))
+        for _ in range(2):
+            self.assertEqual(apply_confirmed_corrections([row], reviews), ([row['id']], []))
+            self.assertEqual(row['english_summary'], review['english_summary'])
+            self.assertEqual(row['evidence_quote'], pin['evidence_quote'])
