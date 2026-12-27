@@ -1532,7 +1532,28 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             prior = correction.get("quote_before")
             scope = correction.get("review_scope")
             positions = None
-            if scope == ["evidence_quote", "viewpoints[0].evidence_quote"]:
+            paired = scope == ["evidence_quote", "viewpoints[0].evidence_quote",
+                               "viewpoints[1].evidence_quote", "ticker_message"]
+            if paired:
+                before = correction.get("prior_viewpoints")
+                passages = correction.get("viewpoint_quotes")
+                ticker = correction.get("ticker_message")
+                if not (isinstance(before, list) and len(before) == 2
+                        and all(isinstance(v, dict) and v.get("evidence_quote") for v in before)
+                        and isinstance(passages, list) and len(passages) == 2
+                        and isinstance(body, str)
+                        and all(isinstance(q, str) and 12 <= len(q.strip()) <= 500
+                                and q in body for q in passages)
+                        and isinstance(ticker, str) and 1 <= len(ticker.split()) <= 18
+                        and correction.get("ticker_before")
+                        and item.get("ticker_message") in (correction["ticker_before"], ticker)):
+                    stale.append(item["id"])
+                    continue
+                positions = [dict(v, evidence_quote=q) for v, q in zip(before, passages)]
+                if item.get("viewpoints") not in (before, positions):
+                    stale.append(item["id"])
+                    continue
+            elif scope == ["evidence_quote", "viewpoints[0].evidence_quote"]:
                 before = correction.get("prior_viewpoint")
                 passage = correction.get("viewpoint_quote")
                 if not (isinstance(before, dict) and isinstance(passage, str)
@@ -1562,6 +1583,8 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                     and replacement in body):
                 stale.append(item["id"])
                 continue
+            if paired:
+                item["ticker_message"] = ticker
             if positions is not None:
                 item["viewpoints"] = positions
             item["evidence_quote"] = replacement

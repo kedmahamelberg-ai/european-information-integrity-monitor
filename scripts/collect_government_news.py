@@ -4446,6 +4446,8 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
              "Distinguish national allocations from regional eligibility and separate funds from their components. "
              "Preserve official initiative names and distinguish commitments to dialogue from commitments to action.")
     task += " " + AI_COPY_GUIDANCE + " " + COPY_FACT_GUIDANCE
+    task += (" Keep each agreement tied to its specific subject in summaries and tickers. "
+             "A separate discussion or one leader's ambition is not a joint commitment.")
     task += (" A general observation that reliable data support responsible AI use does not "
              "assign an AI mandate to a data council. Require an explicit AI duty, policy, action "
              "or risk beyond the general benefit. For security labels require a security nexus.")

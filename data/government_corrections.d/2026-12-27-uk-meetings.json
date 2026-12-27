@@ -1,0 +1,84 @@
+[
+  {
+    "id": "232f7a0a57c291246f76",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T19:33:55.122380+00:00",
+    "source_url": "https://www.gov.uk/government/news/pm-meeting-with-prime-minister-mottley-of-barbados-2-november-2026",
+    "reviewed_source_sha256": "d6b2a9a7138e5db46a60d08f32f24f381e51e19d92ebc70ca14b7dbbbcc70c8a",
+    "source_text_sha256": "d6b2a9a7138e5db46a60d08f32f24f381e51e19d92ebc70ca14b7dbbbcc70c8a",
+    "source_evidence_fingerprint": "76db036fe6be5855da34d11a3aceb7be9e8216b5fc3ff9415794fbd33a803e1e",
+    "reviewed_identity": {
+      "url": "https://www.gov.uk/government/news/pm-meeting-with-prime-minister-mottley-of-barbados-2-november-2026",
+      "title": "PM meeting with Prime Minister Mottley of Barbados: 2 November 2026",
+      "published_at": "2026-11-03T07:47:43+00:00",
+      "source_text_chars": 1158,
+      "translated_text_chars": 1134
+    },
+    "review_note": "Restore the original English evidence. Preserve publication time and classification.",
+    "review_scope": [
+      "evidence_quote",
+      "viewpoints[0].evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "These included climate change, which has left countries such as Barbados on the front line of rising sea levels, extreme temperatures and significant environmental changes.",
+    "reviewed_source_text": "The Prime Minister met the Prime Minister of Barbados Mia Mottley ahead of the Commonwealth Heads of Government Meeting in Antigua. Setting out his vision for the UK, the Prime Minister said he was focused on building strong friendships abroad with partners to navigate major global challenges. That included on climate, where countries like Barbados were on the front line of rising sea levels, extreme temperatures and significant environmental changes, the Prime Minister. It was vital that Commonwealth partners continued to shine a light on the major impacts climate change was causing, the leaders agreed, paying tribute to Prime Minister Mottley’s leadership in this space. The Prime Minister then set out how the UK wanted to reset international financial frameworks for debt through the UK-hosted G20 next year. Turning to the Prime Minister’s announcement outlining how the UK was offering a structured dialogue for communities impacted by the transatlantic slave trade, the leaders discussed next steps and the Prime Minister thanked Prime Minister Mottley for her ongoing support. The leaders looked forward to speaking further during the summit.",
+    "evidence_quote": "It was vital that Commonwealth partners continued to shine a light on the major impacts climate change was causing, the leaders agreed, paying tribute to Prime Minister Mottley’s leadership in this space.",
+    "prior_viewpoint": {
+      "speaker": "The UK Prime Minister and Barbados Prime Minister Mia Mottley",
+      "summary": "The leaders emphasized the severe impacts of climate change on countries such as Barbados and the importance of Commonwealth partners continuing to highlight those impacts.",
+      "target": "Climate change impacts and Commonwealth cooperation",
+      "speaker_sentiment": "positive",
+      "evidence_quote": "The leaders agreed that it was vital for Commonwealth partners to continue highlighting the major impacts of climate change"
+    },
+    "viewpoint_quote": "It was vital that Commonwealth partners continued to shine a light on the major impacts climate change was causing, the leaders agreed, paying tribute to Prime Minister Mottley’s leadership in this space."
+  },
+  {
+    "id": "479c648a20b3d8b3eaa7",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T19:33:55.133032+00:00",
+    "source_url": "https://www.gov.uk/government/news/pm-call-with-prime-minister-tusk-of-poland-21-october-2026",
+    "reviewed_source_sha256": "caaac186baf2419de05c8f81235df98779f2b53f41abd76dd05b13ce9c23951c",
+    "source_text_sha256": "caaac186baf2419de05c8f81235df98779f2b53f41abd76dd05b13ce9c23951c",
+    "source_evidence_fingerprint": "a9ad72f90adf53ac4532f5fff6dfaca3c786865cb5c5f5bb87d14770e7f73902",
+    "reviewed_identity": {
+      "url": "https://www.gov.uk/government/news/pm-call-with-prime-minister-tusk-of-poland-21-october-2026",
+      "title": "PM call with Prime Minister Tusk of Poland: 21 October 2026",
+      "published_at": "2026-10-21T12:17:09+00:00",
+      "source_text_chars": 688,
+      "translated_text_chars": 506
+    },
+    "review_note": "The UK prime minister alone outlined trade ambitions. Both leaders agreed on NATO pressure and Ukraine support.",
+    "review_scope": [
+      "evidence_quote",
+      "viewpoints[0].evidence_quote",
+      "viewpoints[1].evidence_quote",
+      "ticker_message"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "Both agreed NATO Allies must maintain pressure on Russia and increase support for Ukraine through winter.",
+    "reviewed_source_text": "The Prime Minister spoke to the Prime Minister of Poland Donald Tusk this morning. The two leaders began by condemning the continuation of aggressive Russian attacks on Ukraine. NATO Allies needed to continue to apply pressure on Russia and step up support for Ukraine through the winter, the leaders agreed. The two leaders discussed the value of a stronger UK-EU relationship to both sides, as the Prime Minister looked ahead to the upcoming UK-EU summit. The Prime Minister outlined the challenges posed by Made in Europe and set out his ambitions for a closer trading partnership with the EU to deliver growth in every postcode. The two leaders looking forward to speaking again soon.",
+    "evidence_quote": "NATO Allies needed to continue to apply pressure on Russia and step up support for Ukraine through the winter, the leaders agreed.",
+    "prior_viewpoints": [
+      {
+        "speaker": "UK Prime Minister",
+        "summary": "Condemned Russian aggression and called for continued NATO pressure on Russia with increased support to Ukraine during winter.",
+        "target": "NATO Allies and Russia",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "They condemned ongoing Russian aggression against Ukraine. Both agreed NATO Allies must maintain pressure on Russia and increase support for Ukraine through winter."
+      },
+      {
+        "speaker": "UK Prime Minister",
+        "summary": "Expressed the need to strengthen UK-EU relations with a focus on trade to boost UK growth ahead of summit.",
+        "target": "UK-EU relations and trade partnership",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "The UK Prime Minister highlighted challenges posed by Made in Europe and ambitions for closer trade partnership to boost growth across the UK."
+      }
+    ],
+    "viewpoint_quotes": [
+      "The two leaders began by condemning the continuation of aggressive Russian attacks on Ukraine. NATO Allies needed to continue to apply pressure on Russia and step up support for Ukraine through the winter, the leaders agreed.",
+      "The Prime Minister outlined the challenges posed by Made in Europe and set out his ambitions for a closer trading partnership with the EU to deliver growth in every postcode."
+    ],
+    "ticker_before": "UK and Poland PMs agree to sustain NATO pressure on Russia and boost UK-EU trade partnership ahead of summit.",
+    "ticker_message": "UK and Polish leaders agreed NATO allies should maintain pressure on Russia and increase winter support for Ukraine."
+  }
+]
