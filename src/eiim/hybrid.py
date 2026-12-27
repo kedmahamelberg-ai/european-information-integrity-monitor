@@ -16,17 +16,25 @@ from .language_access import (
     publishable_label,
     translated_comment,
     TRANSLATION_VERSION,
+    classification_access,
 )
 from .model_policy import selected_policy
 from .reclassification import evidence_input
 from .review_sampling import plans_for_store, assignment
 from .services import Classifier, Ledger, BudgetExhausted, ClassificationUnavailable
 from .storage import Store, ReadSnapshot, record
+from .speech_policy import POLICY as SPEECH_EVIDENCE_POLICY, whisper_required
 
-VERSION = "hybrid-framing-1.7"
+VERSION = "hybrid-framing-1.8"
+LEGACY_VERSION = "hybrid-framing-1.7"
 COMMENT_VERSION = "hybrid-comments-1.8"
-SUPPORTED_VERSIONS = {VERSION, "hybrid-framing-1.6", "hybrid-framing-1.5", "hybrid-framing-1.4"}
+SUPPORTED_VERSIONS = {VERSION, LEGACY_VERSION, "hybrid-framing-1.6", "hybrid-framing-1.5", "hybrid-framing-1.4"}
 VIDEO_TRANSCRIPT_CHAR_LIMIT = 12000
+
+
+def classification_version(batch):
+    # Prospective change: a prompt update must not re-key older failed requests.
+    return VERSION if whisper_required(batch) else LEGACY_VERSION
 
 
 def obj(properties):
@@ -153,7 +161,7 @@ def validate_label(value, document):
     errors = []
     sections = {s["id"]: s["text"] for s in document["sections"]}
 
-    def evidence(e, required=False, field="evidence"):
+    def evidence(e, required=False, field="evidence", spoken=False):
         if required and not e["quote"].strip():
             errors.append(field + ": a short exact evidence quotation is required")
         if e["quote"] and e["quote"] not in sections.get(e["source_id"], ""):
@@ -183,15 +191,18 @@ def validate_label(value, document):
                     field
                     + ": quotation not found. Replace this field with a SHORT verbatim substring copied from a supplied transcript section and its correct source_id. Do not paraphrase or add/remove words."
                 )
+        if (spoken and document.get("narrative_evidence_policy") == SPEECH_EVIDENCE_POLICY
+                and e["quote"] and not e["source_id"].startswith("transcript")):
+            errors.append(field + ": narrative decisions require English transcript evidence, not title or description")
 
-    evidence(value["evidence"], value["relevance"] == "related")
+    evidence(value["evidence"], value["relevance"] == "related", spoken=True)
     if value["relevance"] == "related" and not value["topics"]:
         errors.append("Relevant videos require at least one topic")
     if len(value["topics"]) != len(set(value["topics"])):
         errors.append("Return unique topics")
     seen = set()
     for role in value["roles"]:
-        evidence(role["evidence"], True, "roles[" + str(len(seen)) + "].evidence")
+        evidence(role["evidence"], True, "roles[" + str(len(seen)) + "].evidence", spoken=True)
         key = (role["entity"].casefold(), role["role"])
         if key in seen or not role["entity"].strip() or not role["rationale"].strip():
             errors.append(
@@ -220,7 +231,7 @@ def validate_label(value, document):
             errors.append(
                 f"viewpoints[{index}] requires a stable lowercase ID, speaker, proposition and target"
             )
-        evidence(viewpoint["evidence"], True, f"viewpoints[{index}].evidence")
+        evidence(viewpoint["evidence"], True, f"viewpoints[{index}].evidence", spoken=True)
     reference = value["content_reference"]
     reference_requirements = {
         "summary": "a concise proposition grounded in the supplied transcript",
@@ -234,7 +245,7 @@ def validate_label(value, document):
                 "This field is required even for not_related or unclear videos. "
                 "For single_viewpoint, copy the corresponding field from viewpoints[0]."
             )
-    evidence(reference["evidence"], True, "content_reference.evidence")
+    evidence(reference["evidence"], True, "content_reference.evidence", spoken=True)
     ids = [c["comment_id"] for c in value["comments"]]
     expected = [c["comment_id"] for c in document["comments"]]
     if len(ids) != len(set(ids)) or set(ids) != set(expected):
@@ -303,6 +314,8 @@ def video_schema(document=None):
     shape["properties"]["comments"].update(minItems=0, maxItems=0)
     if document is not None:
         source_ids = [s["id"] for s in document.get("sections", []) if s.get("text", "").strip()
+                      and (document.get("narrative_evidence_policy") != SPEECH_EVIDENCE_POLICY
+                           or s["id"].startswith("transcript"))
                       and (s["id"] != "transcript" or not any(
                           x["id"].startswith("transcript:") for x in document.get("sections", [])))]
         if len(source_ids) != len(set(source_ids)):
@@ -539,7 +552,7 @@ def retained_inputs(store, batch):
             source["engagement_snapshot"] = max(
                 snapshots, key=lambda p: p["captured_at"]
             )
-        language = video_access(source, batch, access)
+        language = classification_access(batch, video_access(source, batch, access))
         source["countries"] = content_country_codes(
             source.get("title", ""), source.get("description", ""),
             transcript=language.get("transcript_english", []),
@@ -590,12 +603,13 @@ def reclassify(store, batch, classifier=None, video_ids=None):
         if missing:
             raise ValueError("Targeted videos lack retained usable English text: " + ", ".join(sorted(missing)))
     classifier = classifier or Classifier(store, batch, Ledger(store, batch))
+    version = classification_version(batch)
     classifier.cfg = {
         **classifier.cfg,
-        "classifier_version": VERSION + "-" + selected_policy()["model"],
-        "prompt_version": VERSION,
+        "classifier_version": version + "-" + selected_policy()["model"],
+        "prompt_version": version,
     }
-    prompt = (ROOT / "prompts" / (VERSION + ".txt")).read_text()
+    prompt = (ROOT / "prompts" / (version + ".txt")).read_text()
     done = {r["id"] for r in runs}
     errors = []
     status = "complete"
@@ -653,6 +667,8 @@ def reclassify(store, batch, classifier=None, video_ids=None):
                     )
                     translations[cid] = translated
             document = evidence_input(source, language)
+            if version == VERSION:
+                document["narrative_evidence_policy"] = SPEECH_EVIDENCE_POLICY
             # Explicit reviewer observations remain attributed source evidence,
             # separate from AI suggestions and from complete human label reviews.
             feedback = sorted(
@@ -688,7 +704,7 @@ def reclassify(store, batch, classifier=None, video_ids=None):
             ident = (
                 batch
                 + ":hybrid:"
-                + VERSION
+                + version
                 + ":"
                 + vid
                 + ":"
@@ -737,7 +753,8 @@ def reclassify(store, batch, classifier=None, video_ids=None):
             label["comments"] = all_comments
             label = validate_label(label, document)
             payload = {
-                "hybrid_version": VERSION,
+                "hybrid_version": version,
+                "narrative_evidence_policy": document.get("narrative_evidence_policy"),
                 "video_id": vid,
                 "label": label,
                 "evidence_scope": document["scope"],
@@ -880,7 +897,7 @@ def caption_coverage(store, batch):
     sources = {r["video_id"]: r["payload"] for r in store.read("candidate_videos", batch)
                if not r.get("purged_at")}
     accesses = access_records(store.read("pipeline_runs", batch))
-    counts = Counter(caption_state(video_access(dict(sources.get(vid, {}), video_id=vid), batch, accesses))
+    counts = Counter(caption_state(classification_access(batch, video_access(dict(sources.get(vid, {}), video_id=vid), batch, accesses)))
                      for vid in sampled)
     return {"sampled_videos": len(sampled), "saved_transcripts": counts["saved"],
             "awaiting_transcripts": len(sampled) - counts["saved"],
@@ -902,7 +919,7 @@ def retrieve_retained_captions(store, batch, audio=None):
     from .audio_transcripts import AudioTranscripts
 
     reader = EnglishCaptionAccess()
-    fallback = SupadataCaptions.from_environment(store, batch)
+    fallback = None if whisper_required(batch) else SupadataCaptions.from_environment(store, batch)
     audio = audio or AudioTranscripts.from_environment()
     retrieved = 0
     attempted = 0
@@ -958,7 +975,7 @@ def retrieve_retained_captions(store, batch, audio=None):
                 )
             ],
         )
-        retrieved += usable_english_transcript(result)
+        retrieved += usable_english_transcript(classification_access(batch, result))
         if reader.blocked and (not fallback or fallback.stopped) and (not audio or audio.stopped):
             break
     report = {"new_saved_transcripts": retrieved, "attempted_videos": attempted,
