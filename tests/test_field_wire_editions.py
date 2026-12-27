@@ -8,10 +8,21 @@ import unittest
 from importlib.util import find_spec
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from field_wire import render, search_metadata
+from field_wire import archived_video_links, render, search_metadata
 
 
 class FieldWireEditions(unittest.TestCase):
+    def test_expired_video_links_use_original_source_only_for_missing_week(self):
+        active = '<a href="/?record=PWY1W7uT6nY&amp;week=2026-W48#evidence">Source</a>'
+        expired = active.replace("W48", "W47")
+        gov = '<a href="/?record=abc#government">Source</a>'
+        available = {("2026-W48", "PWY1W7uT6nY")}
+        expected = '<a href="https://www.youtube.com/watch?v=PWY1W7uT6nY">Source</a>'
+        for link in (expired, expired.replace("&amp;", "&")):
+            result = archived_video_links(active + link + gov, available)
+            self.assertEqual(result, active + expected + gov)
+            self.assertEqual(archived_video_links(result, available), result)
+
     @unittest.skipUnless(find_spec("PIL"), "edition image tests require the publish extra")
     def test_rotation_and_intraday_revision(self):
         with tempfile.TemporaryDirectory() as directory:
