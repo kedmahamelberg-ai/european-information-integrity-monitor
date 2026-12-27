@@ -10,8 +10,11 @@ from government_reviews import apply_confirmed_corrections
 
 class LegacyEvidence(unittest.TestCase):
     def test_exact_quote_only(self):
-        pins = json.loads((ROOT / 'data/government_corrections.d/2026-12-27-legacy-evidence.json').read_text())
-        self.assertEqual(len(pins), 3)
+        folder = ROOT / 'data/government_corrections.d'
+        pins = [pin for path in sorted(folder.glob('*-legacy-evidence*.json'))
+                for pin in json.loads(path.read_text())]
+        self.assertGreaterEqual(len(pins), 8)
+        self.assertEqual(len(pins), len({pin['id'] for pin in pins}))
         for pin in pins:
             row = dict(pin['reviewed_identity'], id=pin['id'], classification_status='provisional',
                        evidence_quote=pin['quote_before'], topics=['unchanged'])
@@ -26,6 +29,7 @@ class LegacyEvidence(unittest.TestCase):
             item = row.copy()
             for _ in range(2):
                 self.assertEqual(apply_confirmed_corrections([item], [pin]), ([row['id']], []))
+                self.assertNotIn(' Media advisory ', item['evidence_quote'])
                 self.assertIn(item['evidence_quote'], pin['reviewed_source_text'])
                 self.assertEqual(item, dict(row, evidence_quote=pin['evidence_quote'],
                                             source_text_sha256=pin['source_text_sha256']))
