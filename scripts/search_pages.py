@@ -44,7 +44,9 @@ ARTICLE = Template("""<!doctype html>
 <script type="application/ld+json">$schema</script></head>
 <body><main class="methodology"><nav aria-label="Monitor"><a href="/">European AI Security Monitor</a> ·
 <a href="/field-wire/">Field Wire</a> · <a href="/research.html">Research methods</a></nav>
-<article><p class="eyebrow">$section</p><h1>$title</h1><p><time datetime="$source_date">$date_label</time></p>
+<article><p class="eyebrow">$section</p><h1>$title</h1>
+<p>Published by the European AI Security Monitor on <time datetime="$published">$published_label</time>.
+The source is dated <time datetime="$source_date">$date_label</time>.</p>
 <p data-finding-views hidden></p><p>$description</p>$body<h2>Sources</h2>$links</article></main></body></html>
 """)
 
@@ -65,6 +67,7 @@ def build_findings(out: Path, data_file: Path):
             "headline": story["title"], "description": story["description"],
             "mainEntityOfPage": canonical,
             "about": story["section"], "citation": source_urls, "datePublished": story["published"],
+            "author": {"@type": "Organization", "name": "European AI Security Monitor", "url": BASE + "/about.html"},
             "publisher": {"@type": "Organization", "name": "European AI Security Monitor", "url": BASE},
         }
         target = out / path.strip("/") / "index.html"
@@ -74,6 +77,7 @@ def build_findings(out: Path, data_file: Path):
             schema=json.dumps(schema, ensure_ascii=False).replace("<", r"\u003c"),
             section=escape(story["section"]), source_date=story["source_date"],
             date_label=display_date(story["source_date"]),
+            published=story["published"], published_label=display_date(story["published"]),
             body="".join(f"<p>{escape(p)}</p>" for p in story["paragraphs"]), links=f"<ul>{links}</ul>"))
         story["path"] = path
     return entries
@@ -96,7 +100,7 @@ def coverage_summary(research, government, editions, findings):
     list_html = "".join(f"<li>{link}</li>" for link in links)
     return (
         '<section class="panel monitor-coverage" aria-labelledby="monitor-coverage-heading">'
-        '<div class="panel-heading"><h2 id="monitor-coverage-heading">Research and recent findings</h2></div>'
+        '<div class="panel-heading"><h2 id="monitor-coverage-heading">Findings and source records</h2></div>'
         '<div class="panel-body"><p>The Monitor compares how official government statements and public '
         'YouTube videos describe European security, and how sampled comments respond to those videos. '
         'Read the dated findings, follow the original sources, and '
