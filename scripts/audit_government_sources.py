@@ -12,6 +12,7 @@ import time
 import urllib.request
 import urllib.error
 
+from government_snapshot import read_bounded_snapshot
 from collect_government_news import (CN_EMBASSY_AI, ClassText, HYBRID, article_text, ask_openai,
                                      canada_release_date, fetch, literal_publisher_english,
                                      role_rationale_conflicts, source_contains_quotes, ai_reference,
@@ -153,7 +154,7 @@ def fetch_snapshot():
     for attempt in range(2):
         try:
             with urllib.request.urlopen(request, timeout=30) as response:
-                raw = response.read(25_000_001)
+                snapshot = read_bounded_snapshot(response)
             break
         except (TimeoutError, urllib.error.URLError) as exc:
             if (attempt or isinstance(exc, urllib.error.HTTPError)
@@ -161,9 +162,6 @@ def fetch_snapshot():
                 raise
             print("Public Monitor snapshot timed out. Retrying once in 3 seconds.")
             time.sleep(3)
-    if len(raw) > 25_000_000:
-        raise RuntimeError("Government snapshot exceeds the 25 MB audit limit")
-    snapshot = json.loads(raw)
     if not isinstance(snapshot, dict) or not isinstance(snapshot.get("items"), list):
         raise RuntimeError("Published government snapshot has no item list")
     ids = [item.get("id") for item in snapshot["items"]]

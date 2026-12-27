@@ -6,6 +6,7 @@ import sys
 import tarfile
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -93,6 +94,15 @@ class GovernmentPagesRecovery(unittest.TestCase):
             self.archive(path, link)
             with self.assertRaisesRegex(ValueError, 'Links and special files'):
                 validate_archive(path)
+
+    def test_recovery_applies_shared_government_limit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'pages.tar'
+            self.archive(path)
+            with patch('recover_government_pages.MAX_SNAPSHOT_BYTES', 40):
+                with self.assertRaisesRegex(ValueError, 'oversized'):
+                    validate_archive(path)
+            self.assertEqual(validate_archive(path)['government_items'], 2)
 
     def test_deployment_retry_has_no_collection_or_model_step(self):
         workflow = (ROOT / '.github/workflows/government-news.yml').read_text()

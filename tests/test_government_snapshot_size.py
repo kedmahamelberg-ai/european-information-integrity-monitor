@@ -18,8 +18,8 @@ class SnapshotSizeTest(unittest.TestCase):
                 coverage.read_bounded_snapshot(stream)
             self.assertEqual(stream.tell(), 3)
 
-    def test_build_and_verifier_use_same_reader(self):
-        for name in ('build_site.py', 'verify_government_source_coverage.py'):
+    def test_build_audit_and_verifier_use_same_reader(self):
+        for name in ('audit_government_sources.py', 'build_site.py', 'verify_government_source_coverage.py'):
             source = (Path(__file__).resolve().parents[1] / 'scripts' / name).read_text()
             self.assertIn('from government_snapshot import read_bounded_snapshot', source)
             self.assertIn('read_bounded_snapshot(response)', source)
