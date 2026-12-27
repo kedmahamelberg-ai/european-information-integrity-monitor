@@ -453,6 +453,8 @@ COPY_FACT_GUIDANCE = (
     "years is a total for that period, not an annual payment. Each donor does not mean "
     "each year. Never annualise or multiply a multi-year total unless the source "
     "explicitly states a yearly rate; preserve genuine annual payments as annual. "
+    "Keep each agreement tied to its specific subject in summaries and tickers. "
+    "A separate discussion or one leader's ambition is not a joint commitment. "
     "Do not invent completion, signed agreements, or irrelevant claims about their absence. "
     "Translate every supplied passage, including its ending. Never insert an invented "
     "source-ending, truncation or omitted-text notice. A literal source quotation may "
@@ -687,6 +689,15 @@ def pilot_timing_issues(source, fields):
 def copy_fact_issues(source, fields):
     issues = (pilot_timing_issues(source, fields) + group_scope_issues(source, fields) + recurring_rank_issues(source, fields) + notification_issues(source, fields) + extinction_scope_issues(source, fields) + nomination_count_issues(source, fields) + foreign_minister_count_issues(source, fields)
               + cabinet_agenda_count_issues(source, fields) + faroese_office_issues(source, fields))
+    ambition = re.search(r'\b(?:his|her) ambitions? for a closer trad(?:ing|e) partnership\b', source, re.I)
+    pledge = re.compile(r'\b(?:PMs|leaders|both|they|prime ministers) agree(?:d)? to\b'
+                        r'[^.!?]{0,105}\b(?:boost|strengthen|deepen|expand|pursue)\b'
+                        r'[^.!?]{0,32}\btrad(?:ing|e) partnership\b', re.I)
+    if ambition and not pledge.search(source):
+        for field in ('ticker_message', 'english_summary', 'short_english_summary'):
+            if pledge.search(fields.get(field) or ''):
+                issues.append(dict(field=field, kind='editorial', evidence=ambition[0],
+                                   explanation='Check whether the trade ambition was shared.'))
     # Do not extend an adjacent bilateral agreement to a unilateral statement.
     unilateral = re.search(r'\b(?:he|she|the prime minister) reiterated\b[^.!?]{0,180}'
                            r'\bimportance of upholding the UK[-–]EU agreement on Gibraltar', source, re.I)
