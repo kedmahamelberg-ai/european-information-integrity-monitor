@@ -1,0 +1,218 @@
+[
+  {
+    "id": "abdd1e231660c3392a60",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T13:43:40.690412+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/18/content_WS6afd0a47c6d00ca5f9a0e60d.html",
+    "reviewed_source_sha256": "13d2c201e180970acb4f1e15021d9b19d6a4db2a20e67c7be435825947d1c83a",
+    "source_text_sha256": "13d2c201e180970acb4f1e15021d9b19d6a4db2a20e67c7be435825947d1c83a",
+    "source_evidence_fingerprint": "e87157299cc5455a3428c9887b49978a6667ac0fd25930a90535628b380a0f94",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/18/content_WS6afd0a47c6d00ca5f9a0e60d.html",
+      "title": "Xi addresses APEC CEO Summit 2026 opening ceremony",
+      "published_at": "2026-11-17T16:00:00+00:00",
+      "source_text_chars": 224,
+      "translated_text_chars": 228
+    },
+    "review_note": "Restore a continuous passage from the complete State Council English release. Preserve classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "Chinese President Xi Jinping delivered a keynote speech on Wednesday at the opening ceremony of the 2026 Asia-Pacific Economic Cooperation (APEC) CEO Summit in Shenzhen",
+    "evidence_quote": "delivered a keynote speech at the opening ceremony of the Asia-Pacific Economic Cooperation (APEC) CEO Summit 2026 in Shenzhen",
+    "reviewed_source_text": "SHENZHEN, Nov. 18 -- Chinese President Xi Jinping on Wednesday delivered a keynote speech at the opening ceremony of the Asia-Pacific Economic Cooperation (APEC) CEO Summit 2026 in Shenzhen, south China's Guangdong Province."
+  },
+  {
+    "id": "c8de692babfb278c9243",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T13:43:40.691170+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/18/content_WS6afd2bebc6d00ca5f9a0e61d.html",
+    "reviewed_source_sha256": "b7871a33b6b8e7d15eff03bcda8ce2ffb1d6c1c80411f10d0c2fa33927f2cd66",
+    "source_text_sha256": "b7871a33b6b8e7d15eff03bcda8ce2ffb1d6c1c80411f10d0c2fa33927f2cd66",
+    "source_evidence_fingerprint": "bb80432ca0ab67d66fde48c64b75cea75c71383c0fdd22ffe40ca1fdfcc2c0e5",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/18/content_WS6afd2bebc6d00ca5f9a0e61d.html",
+      "title": "Xi meets Putin in Shenzhen",
+      "published_at": "2026-11-17T16:00:00+00:00",
+      "source_text_chars": 239,
+      "translated_text_chars": 257
+    },
+    "review_note": "Restore a continuous passage from the complete State Council English release. Preserve classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "Chinese President Xi Jinping met with Russian President Vladimir Putin in Shenzhen on Wednesday.",
+    "evidence_quote": "Chinese President Xi Jinping on Wednesday met with Russian President Vladimir Putin in Shenzhen.",
+    "reviewed_source_text": "SHENZHEN, Nov. 18 -- Chinese President Xi Jinping on Wednesday met with Russian President Vladimir Putin in Shenzhen. Putin is in the city to attend the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting on Nov. 18-19."
+  },
+  {
+    "id": "effb00ae37bb751c0f87",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T13:43:40.691588+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/20/content_WS6affc05ec6d00ca5f9a0e7e5.html",
+    "reviewed_source_sha256": "d65ce398946692ee106aeaf069c6f594afab93506b9d290e17596fdfb54f66db",
+    "source_text_sha256": "d65ce398946692ee106aeaf069c6f594afab93506b9d290e17596fdfb54f66db",
+    "source_evidence_fingerprint": "f84a359669aff8a3634b807f89a15bf15dc5be349a4fd8369de44b878e64f4c7",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/20/content_WS6affc05ec6d00ca5f9a0e7e5.html",
+      "title": "Xi meets Thai PM in Shenzhen",
+      "published_at": "2026-11-19T16:00:00+00:00",
+      "source_text_chars": 277,
+      "translated_text_chars": 278
+    },
+    "review_note": "Restore a continuous passage from the complete State Council English release. Preserve classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "Chinese President Xi Jinping met with Thai Prime Minister Anutin Charnvirakul in Shenzhen on Friday.",
+    "evidence_quote": "Chinese President Xi Jinping on Friday met with Thai Prime Minister Anutin Charnvirakul in Shenzhen.",
+    "reviewed_source_text": "SHENZHEN, Nov. 20 -- Chinese President Xi Jinping on Friday met with Thai Prime Minister Anutin Charnvirakul in Shenzhen. The city in south China's Guangdong Province hosted the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting from Wednesday to Thursday."
+  },
+  {
+    "id": "f477f28ef7eb407d5265",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T13:43:40.691783+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/20/content_WS6affbc6dc6d00ca5f9a0e7e3.html",
+    "reviewed_source_sha256": "32bb2ed63b77907ceec5926d947154025e78f60e5cd170cef94bdb6b7afcca2d",
+    "source_text_sha256": "32bb2ed63b77907ceec5926d947154025e78f60e5cd170cef94bdb6b7afcca2d",
+    "source_evidence_fingerprint": "2492b124038df0f660e421b72f7c24843b8e976be7d05a77c57b6ebfeea0ac02",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/20/content_WS6affbc6dc6d00ca5f9a0e7e3.html",
+      "title": "Xi meets Singaporean PM in Shenzhen",
+      "published_at": "2026-11-19T16:00:00+00:00",
+      "source_text_chars": 278,
+      "translated_text_chars": 279
+    },
+    "review_note": "Restore a continuous passage from the complete State Council English release. Preserve classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "Chinese President Xi Jinping met with Singaporean Prime Minister Lawrence Wong in Shenzhen on Friday.",
+    "evidence_quote": "Chinese President Xi Jinping on Friday met with Singaporean Prime Minister Lawrence Wong in Shenzhen.",
+    "reviewed_source_text": "SHENZHEN, Nov. 20 -- Chinese President Xi Jinping on Friday met with Singaporean Prime Minister Lawrence Wong in Shenzhen. The city in south China's Guangdong Province hosted the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting from Wednesday to Thursday."
+  },
+  {
+    "id": "65ab6c115e93aeddf106",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T13:43:40.691943+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/19/content_WS6afeb551c6d00ca5f9a0e76b.html",
+    "reviewed_source_sha256": "c1bf7775ca36377825cc6d92bea801fdd62a7cb45a60462b4f328c2b41b289bd",
+    "source_text_sha256": "c1bf7775ca36377825cc6d92bea801fdd62a7cb45a60462b4f328c2b41b289bd",
+    "source_evidence_fingerprint": "b77a7c9ffbb3e56043d69fc769223561df64b5e1c16b67da6fe8113eb8261e9e",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/19/content_WS6afeb551c6d00ca5f9a0e76b.html",
+      "title": "Xi says China-U.S. relations generally stable, positive",
+      "published_at": "2026-11-18T16:00:00+00:00",
+      "source_text_chars": 281,
+      "translated_text_chars": 281
+    },
+    "review_note": "Restore a continuous passage from the complete State Council English release. Preserve classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "Xi Jinping said on Thursday that China-U.S. relations have generally maintained a stable and positive trajectory",
+    "evidence_quote": "Xi Jinping on Thursday said that China-U.S. relations have generally maintained a stable and positive trajectory",
+    "reviewed_source_text": "SHENZHEN, Nov. 19 -- Chinese President Xi Jinping on Thursday said that China-U.S. relations have generally maintained a stable and positive trajectory, injecting stability and certainty into the world. Xi made the remarks when meeting with U.S. President Donald Trump in Shenzhen."
+  },
+  {
+    "id": "45949c55facb20e1e2c9",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T13:43:40.692103+00:00",
+    "source_url": "https://english.www.gov.cn/news/202610/22/content_WS6ad959f7c6d00ca5f9a0de46.html",
+    "reviewed_source_sha256": "5e2040facaa972e33968b121155db5511a85f4a8e11e5e9828cc9348e6b8c4f2",
+    "source_text_sha256": "5e2040facaa972e33968b121155db5511a85f4a8e11e5e9828cc9348e6b8c4f2",
+    "source_evidence_fingerprint": "74db53e6247ced368d4991f8c6d223fdd48739b16fe6dd7e19db9eda069903fc",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/22/content_WS6ad959f7c6d00ca5f9a0de46.html",
+      "title": "Chinese FM to attend opening ceremony of 2026 Global Governance Forum (Xiongan)",
+      "published_at": "2026-10-21T16:00:00+00:00",
+      "source_text_chars": 327,
+      "translated_text_chars": 333
+    },
+    "review_note": "Restore a continuous passage from the complete State Council English release. Preserve classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "Wang Yi ... will attend the opening ceremony of the 2026 Global Governance Forum (Xiongan) on October 23 and deliver a keynote speech",
+    "evidence_quote": "Wang Yi will attend the opening ceremony of the 2026 Global Governance Forum (Xiongan)",
+    "reviewed_source_text": "BEIJING, Oct. 21 -- Member of the Political Bureau of the Communist Party of China Central Committee and Minister of Foreign Affairs Wang Yi will attend the opening ceremony of the 2026 Global Governance Forum (Xiongan) on October 23 and deliver a keynote speech, a Chinese foreign ministry spokesperson announced on Wednesday."
+  },
+  {
+    "id": "5325d6606906844f9655",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T13:43:40.692275+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/04/content_WS6aeafd24c6d00ca5f9a0e18b.html",
+    "reviewed_source_sha256": "f2bed82c6a704cb163c0beb4bf5c8db843466c66baf2729ee8a9def29eb3d0c5",
+    "source_text_sha256": "f2bed82c6a704cb163c0beb4bf5c8db843466c66baf2729ee8a9def29eb3d0c5",
+    "source_evidence_fingerprint": "c2f1dfacc2c84751aa5e75f93b7897dd9be09c392a8b8f1e7e2dce901650bacb",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/04/content_WS6aeafd24c6d00ca5f9a0e18b.html",
+      "title": "Chinese VP to attend COP31 summit in Türkiye, visit Georgia",
+      "published_at": "2026-11-03T16:00:00+00:00",
+      "source_text_chars": 372,
+      "translated_text_chars": 384
+    },
+    "review_note": "Restore a continuous passage from the complete State Council English release. Preserve classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "Chinese Vice President Han Zheng will travel to Türkiye ... to attend the Antalya Leaders’ Summit ... and will visit Georgia",
+    "evidence_quote": "Han Zheng, as President Xi Jinping's special representative, will travel to Türkiye to attend the Antalya Leaders' Summit",
+    "reviewed_source_text": "BEIJING, Nov. 4 -- Between Nov. 6 and 12, Chinese Vice President Han Zheng, as President Xi Jinping's special representative, will travel to Türkiye to attend the Antalya Leaders' Summit at the 31st meeting of the Conference of the Parties to the UN Framework Convention on Climate Change, and visit Georgia, a Chinese Foreign Ministry spokesperson announced on Wednesday."
+  },
+  {
+    "id": "4d3a5addb32088a42fdd",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T13:43:40.692429+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/23/content_WS6b040f7cc6d00ca5f9a0e919.html",
+    "reviewed_source_sha256": "c9ccfed0049782458499eafd047ada2f25ed387eadab3759249e7d368524e6be",
+    "source_text_sha256": "c9ccfed0049782458499eafd047ada2f25ed387eadab3759249e7d368524e6be",
+    "source_evidence_fingerprint": "a24691e9e20f09c117bd9dd85b36557170da0eec798a0b4fd2b153dbc48e7443",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/23/content_WS6b040f7cc6d00ca5f9a0e919.html",
+      "title": "Xi's speech marking 160th anniversary of Sun Yat-sen's birth published",
+      "published_at": "2026-11-22T16:00:00+00:00",
+      "source_text_chars": 449,
+      "translated_text_chars": 459
+    },
+    "review_note": "Restore a continuous passage from the complete State Council English release. Preserve classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "Xi, who is also general secretary of the Communist Party of China Central Committee and chairman of the Central Military Commission, delivered the speech in Beijing on Nov. 12.",
+    "evidence_quote": "A speech delivered by Chinese President Xi Jinping at a ceremony marking the 160th anniversary of Sun Yat-sen's birth",
+    "reviewed_source_text": "BEIJING, Nov. 23 -- A speech delivered by Chinese President Xi Jinping at a ceremony marking the 160th anniversary of Sun Yat-sen's birth has been published as a booklet. Xi, also general secretary of the Communist Party of China Central Committee and chairman of the Central Military Commission, made the speech in Beijing on Nov. 12. The booklet, published by the People's Publishing House, is now available at Xinhua Bookstore outlets nationwide."
+  },
+  {
+    "id": "efecdb09244de66d335a",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T13:43:40.692551+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/19/content_WS6afe5e2fc6d00ca5f9a0e707.html",
+    "reviewed_source_sha256": "9a6b04f32ddd9e2a5052590932d4e5dd0661b7b48b6404448c54b2efab0fdb36",
+    "source_text_sha256": "9a6b04f32ddd9e2a5052590932d4e5dd0661b7b48b6404448c54b2efab0fdb36",
+    "source_evidence_fingerprint": "a7fd93121bc120232943eea89537b53f2903a7272b6bcad0b234a810e80dd812",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/19/content_WS6afe5e2fc6d00ca5f9a0e707.html",
+      "title": "Xi stresses solidarity, mutual assistance in building Asia-Pacific community",
+      "published_at": "2026-11-18T16:00:00+00:00",
+      "source_text_chars": 473,
+      "translated_text_chars": 460
+    },
+    "review_note": "Restore a continuous passage from the complete State Council English release. Preserve classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "Xi made the remarks while addressing the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders’ Meeting in Shenzhen, Guangdong Province, south China.",
+    "evidence_quote": "Chinese President Xi Jinping on Thursday called for upholding solidarity and mutual assistance in building an Asia-Pacific community.",
+    "reviewed_source_text": "SHENZHEN, Nov. 19 -- Chinese President Xi Jinping on Thursday called for upholding solidarity and mutual assistance in building an Asia-Pacific community. Xi made the remarks while addressing the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting in Shenzhen, south China's Guangdong Province. He urged efforts to strengthen the bond of shared interests, work together to tackle difficulties and challenges, and continue to foster a sense of community."
+  }
+]
