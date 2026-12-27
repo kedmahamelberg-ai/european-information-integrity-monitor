@@ -1,0 +1,242 @@
+[
+  {
+    "id": "b332fb75e5d9683cf6b1",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T14:43:23.248096+00:00",
+    "source_url": "https://www.canada.ca/en/natural-resources-canada/news/2026/11/ps-blois-to-highlight-significant-forest-sector-announcement.html",
+    "reviewed_source_sha256": "76056250cc0bf94f8b9c44e574c0128c1ebd0a7383254a0ab121ccb60b91f8fe",
+    "source_text_sha256": "76056250cc0bf94f8b9c44e574c0128c1ebd0a7383254a0ab121ccb60b91f8fe",
+    "source_evidence_fingerprint": "c54d331b8ca613599e4bb88408a78ae2e541b7f81d64e892db00825945bb14c7",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/natural-resources-canada/news/2026/11/ps-blois-to-highlight-significant-forest-sector-announcement.html",
+      "title": "PS Blois to highlight significant forest sector announcement",
+      "published_at": "2026-11-26T05:00:00+00:00",
+      "source_text_chars": 550,
+      "translated_text_chars": 570
+    },
+    "review_note": "Restore a continuous passage from the complete official English release. Preserve classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "will highlight a significant announcement about the future of Canada’s forest sector",
+    "evidence_quote": "will highlight a significant announcement regarding the future of Canada’s forest sector.",
+    "reviewed_source_text": "PS Blois to highlight significant forest sector announcement From: Natural Resources Canada Media advisory November 26, 2026 PENOBSQUIS, NEW BRUNSWICK — The Honourable Kody Blois, Parliamentary Secretary to the Prime Minister, will highlight a significant announcement regarding the future of Canada’s forest sector. Media availability will follow. Date: Friday, November 27, 2026 Time: 1:45 p.m. AT All accredited media are asked to pre-register by emailing media@nrcan-rncan.gc.ca . Details on how to participate will be provided upon registration."
+  },
+  {
+    "id": "6fca6d58b30841433ec5",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T14:43:23.248719+00:00",
+    "source_url": "https://www.whitehouse.gov/briefings-statements/2026/10/congressional-bills-h-r-5345-and-s-766-signed-into-law/",
+    "reviewed_source_sha256": "c2e926af0256a10d0378b559600883fc70392d9939619dc245342b79a39eeb95",
+    "source_text_sha256": "c2e926af0256a10d0378b559600883fc70392d9939619dc245342b79a39eeb95",
+    "source_evidence_fingerprint": "46544c27a918f1e48514998654373797f76552ffe27da754a6b817615e41c812",
+    "reviewed_identity": {
+      "url": "https://www.whitehouse.gov/briefings-statements/2026/10/congressional-bills-h-r-5345-and-s-766-signed-into-law/",
+      "title": "Congressional Bills H.R. 5345 and S. 766 Signed into Law",
+      "published_at": "2026-10-07T19:57:24+00:00",
+      "source_text_chars": 667,
+      "translated_text_chars": 675
+    },
+    "review_note": "Restore a continuous passage from the complete official English release. Preserve classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "H.R. 5345, the “Improving Social Security’s Service to Victims of Identity Theft Act,” which establishes a single point of contact at the Social Security Administration for individuals whose Social Security number has been misused",
+    "evidence_quote": "which establishes a single point of contact at the Social Security Administration for individuals whose Social Security Number has been misused",
+    "reviewed_source_text": "Briefings & Statements Congressional Bills H.R. 5345 and S. 766 Signed into Law The White House October 7, 2026 On Wednesday, October 7, 2026, the President signed into law: H.R. 5345, the “Improving Social Security’s Service to Victims of Identity Theft Act,” which establishes a single point of contact at the Social Security Administration for individuals whose Social Security Number has been misused or whose Social Security card has been lost; and S. 766, the “Billion Dollar Boondoggle Act of 2025,” which requires an annual report on federally-funded projects that are more than 5 years behind schedule or more than $1 billion over the original cost estimate."
+  },
+  {
+    "id": "45aea7272b03b540085c",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T14:43:23.249250+00:00",
+    "source_url": "https://english.www.gov.cn/news/202610/15/content_WS6ad0b740c6d00ca5f9a0db5f.html",
+    "reviewed_source_sha256": "ca05c8d336c3b48ba0f6616cb0b5ff36afb19be03cf74c0f95be796015a07bd9",
+    "source_text_sha256": "ca05c8d336c3b48ba0f6616cb0b5ff36afb19be03cf74c0f95be796015a07bd9",
+    "source_evidence_fingerprint": "108ef070e4f86ddc5d9017c63ece09c613e3b22e6caed825427ee9b173748207",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/15/content_WS6ad0b740c6d00ca5f9a0db5f.html",
+      "title": "Chinese premier to visit Uzbekistan, Tajikistan, attend meetings in Tajikistan, Russia",
+      "published_at": "2026-10-14T16:00:00+00:00",
+      "source_text_chars": 772,
+      "translated_text_chars": 775
+    },
+    "review_note": "Restore a continuous passage from the complete official English release. Preserve classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "Li will travel to Russia from Oct. 20 to 22 for the 31st regular meeting between the Chinese and Russian heads of government",
+    "evidence_quote": "Li will travel to Russia from Oct. 20 to 22 for the 31st regular meeting between Chinese and Russian heads of government",
+    "reviewed_source_text": "BEIJING, Oct. 15 -- At the invitation of Prime Minister of the Republic of Uzbekistan Abdulla Aripov, Chinese Premier Li Qiang will pay an official visit to Uzbekistan from Oct. 17 to 18, a foreign ministry spokesperson announced on Thursday. At the invitation of Prime Minister of the Republic of Tajikistan Kokhir Rasulzoda, Li will pay an official visit to Tajikistan from Oct. 18 to 20 and attend the 25th meeting of the Council of Heads of Government (Prime Ministers) of the Shanghai Cooperation Organization, said the spokesperson. At the invitation of Prime Minister of the Russian Federation Mikhail Mishustin, Li will travel to Russia from Oct. 20 to 22 for the 31st regular meeting between Chinese and Russian heads of government, according to the spokesperson."
+  },
+  {
+    "id": "e76960df335162752304",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T14:43:23.249527+00:00",
+    "source_url": "https://www.canada.ca/en/correctional-service/news/2026/10/death-of-an-inmate-from-beaver-creek-institution.html",
+    "reviewed_source_sha256": "ec3b4827bd19db9417a4dad2f44eacc594e856fca3f81287bd8dbbd8ea32d352",
+    "source_text_sha256": "ec3b4827bd19db9417a4dad2f44eacc594e856fca3f81287bd8dbbd8ea32d352",
+    "source_evidence_fingerprint": "c6ee41362d54a28854d6d617ab0225e04b0738a625112bfbc4efba41dbd74c09",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/correctional-service/news/2026/10/death-of-an-inmate-from-beaver-creek-institution.html",
+      "title": "Death of an inmate from Beaver Creek Institution",
+      "published_at": "2026-10-25T04:00:00+00:00",
+      "source_text_chars": 880,
+      "translated_text_chars": 880
+    },
+    "review_note": "Restore a continuous passage from the complete official English release. Preserve classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "Devin Paskimin, an inmate at Beaver Creek Institution, died in our custody from injuries sustained during an altercation involving other inmates.",
+    "evidence_quote": "Devin Paskimin, an inmate from Beaver Creek Institution, died while in our custody following injuries sustained during an altercation involving other inmates.",
+    "reviewed_source_text": "Death of an inmate from Beaver Creek Institution From: Correctional Service Canada News release October 25, 2026 – Gravenhurst, Ontario – Correctional Service Canada On October 24, 2026, Devin Paskimin, an inmate from Beaver Creek Institution, died while in our custody following injuries sustained during an altercation involving other inmates. The Ontario Provincial Police and the Correctional Service of Canada (CSC) are currently investigating. No staff members were injured during this incident. At the time of death, the inmate was 45 years old and had been serving a life sentence since May 12, 2003. As in all cases involving the death of an inmate, CSC will review the circumstances. CSC policy requires that the police and the coroner be notified. Associated links CSC Website Commissioner’s Directive: Death of an Inmate Deaths in custody Beaver Creek Institution -30-"
+  },
+  {
+    "id": "9a49ee3d80907fa308de",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T14:43:23.249810+00:00",
+    "source_url": "https://english.www.gov.cn/news/202610/08/content_WS6ac792a3c6d00ca5f9a0d93b.html",
+    "reviewed_source_sha256": "f7e6ed7a505293d04a74e8d7e36130dc16f5d0c1fb754b89d16c475ea820d660",
+    "source_text_sha256": "f7e6ed7a505293d04a74e8d7e36130dc16f5d0c1fb754b89d16c475ea820d660",
+    "source_evidence_fingerprint": "9c584e3c8144edc0d26a661f075585a025fb0c101b61faba02b1212867466618",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/08/content_WS6ac792a3c6d00ca5f9a0d93b.html",
+      "title": "Chinese vice premier holds video call with British chancellor of the exchequer on economic, financial cooperation",
+      "published_at": "2026-10-07T16:00:00+00:00",
+      "source_text_chars": 883,
+      "translated_text_chars": 893
+    },
+    "review_note": "Restore a continuous passage from the complete official English release. Preserve classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "the two sides should ... continue to strengthen exchanges and cooperation in the economic and financial fields",
+    "evidence_quote": "continue to strengthen exchanges and cooperation in the economic and financial fields",
+    "reviewed_source_text": "BEIJING, Oct. 8 -- Chinese Vice Premier He Lifeng on Thursday held a video call with British Chancellor of the Exchequer John Healey focused on enhancing economic and financial cooperation between the two countries. He, who leads the Chinese side to the China-UK Economic and Financial Dialogue, said the two sides should jointly implement the important consensus reached by the leaders of the two countries, continue to strengthen exchanges and cooperation in the economic and financial fields, respect each other's core interests, achieve mutual benefit and win-win results, and promote stable and positive development of bilateral economic relations. Healey, who is also the British head of the dialogue, said the British side is willing to enhance dialogue and cooperation with China in economic and financial fields, and promote the continuous development of UK-China relations."
+  },
+  {
+    "id": "51ca1158623abb7d79b0",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T14:43:23.250483+00:00",
+    "source_url": "https://www.canada.ca/en/transport-canada/news/2026/10/minister-mackinnon-to-make-an-important-announcement-regarding-trade-diversification.html",
+    "reviewed_source_sha256": "48af7b5a98278aab6fd16e8dcea6dde8582a60a2c5b476bc4e0af95de34888fa",
+    "source_text_sha256": "48af7b5a98278aab6fd16e8dcea6dde8582a60a2c5b476bc4e0af95de34888fa",
+    "source_evidence_fingerprint": "31a52e3a3ccaccd174df0078294caabbd83aaf752af8bc56a41c43bd076394a7",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/transport-canada/news/2026/10/minister-mackinnon-to-make-an-important-announcement-regarding-trade-diversification.html",
+      "title": "Minister MacKinnon to make an important announcement regarding trade diversification",
+      "published_at": "2026-10-20T04:00:00+00:00",
+      "source_text_chars": 927,
+      "translated_text_chars": 939
+    },
+    "review_note": "Restore a continuous passage from the complete official English release. Preserve classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "The Minister of Transport ... will make an important announcement in Saint John.",
+    "evidence_quote": "Steven MacKinnon will make an important announcement in Saint John.",
+    "reviewed_source_text": "Minister MacKinnon to make an important announcement regarding trade diversification From: Transport Canada Media advisory Saint John, New Brunswick — The Minister of Transport and Leader of the Government in the House of Commons, the Honourable Steven MacKinnon will make an important announcement in Saint John. Minister MacKinnon will be accompanied by Secretary of State for the Canada Revenue Agency and Financial Institutions, the Honourable Wayne Long and the Honourable Susan Holt, Premier of New Brunswick. Minister MacKinnon will be available to answer questions from the media. Date Wednesday, October 21, 2026 Time 2:00 p.m. Atlantic Time Location To be confirmed upon registration Notes for media Media representatives and others are asked to register by email for this in person event by contacting Media Relations at Transport Canada . Please include “RSVP for October 21 event” in the subject line of the email."
+  },
+  {
+    "id": "74005ba147d8424fc23c",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T14:43:23.250623+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/15/content_WS6af9b350c6d00ca5f9a0e48e.html",
+    "reviewed_source_sha256": "ce55badb293b6f2857bb7284f9beb5c44cb8e4a210d5d6ad9a51f10b54a3d6fa",
+    "source_text_sha256": "ce55badb293b6f2857bb7284f9beb5c44cb8e4a210d5d6ad9a51f10b54a3d6fa",
+    "source_evidence_fingerprint": "016f41b031702e7db556c3c6cfd38de03fea676859a1de73fd509d51656cc765",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/15/content_WS6af9b350c6d00ca5f9a0e48e.html",
+      "title": "Chinese premier lands in Manila for China-ASEAN summit",
+      "published_at": "2026-11-14T16:00:00+00:00",
+      "source_text_chars": 958,
+      "translated_text_chars": 985
+    },
+    "review_note": "Restore a continuous passage from the complete official English release. Preserve classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "Li arrived in Manila on Sunday for the 29th China-ASEAN Summit",
+    "evidence_quote": "Chinese Premier Li Qiang arrived in Manila on Sunday for the 29th China-ASEAN Summit",
+    "reviewed_source_text": "Chinese Premier Li Qiang arrives in Manila, the Philippines, Nov. 15, 2026. Li arrived here on Sunday for the 29th China-ASEAN Summit at the invitation of President Ferdinand Romualdez Marcos Jr. of the Philippines, the rotating chair of the Association of Southeast Asian Nations (ASEAN). [Photo/Xinhua] MANILA, Nov. 15 -- Chinese Premier Li Qiang arrived in Manila on Sunday for the 29th China-ASEAN Summit at the invitation of President Ferdinand Romualdez Marcos Jr. of the Philippines, the rotating chair of ASEAN. Li arrived in the Philippine capital after concluding an official visit to Thailand and will attend the China-ASEAN Summit on Monday. Chinese Premier Li Qiang arrives in Manila, the Philippines, Nov. 15, 2026. Li arrived here on Sunday for the 29th China-ASEAN Summit at the invitation of President Ferdinand Romualdez Marcos Jr. of the Philippines, the rotating chair of the Association of Southeast Asian Nations (ASEAN). [Photo/Xinhua]"
+  },
+  {
+    "id": "715a61190a329bb234d5",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T14:43:23.250752+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/09/content_WS6af187eec6d00ca5f9a0e300.html",
+    "reviewed_source_sha256": "7e69e6b8019c8b76c84f8cd42ef067b1f1cc1b3af7873debfc310577b744d10b",
+    "source_text_sha256": "7e69e6b8019c8b76c84f8cd42ef067b1f1cc1b3af7873debfc310577b744d10b",
+    "source_evidence_fingerprint": "69ab541e5ffb626ba5fbf6b47fef216d6f94a4b036706e262f2043a30d500260",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/09/content_WS6af187eec6d00ca5f9a0e300.html",
+      "title": "Xi congratulates Iotova on election as Bulgarian president",
+      "published_at": "2026-11-08T16:00:00+00:00",
+      "source_text_chars": 970,
+      "translated_text_chars": 919
+    },
+    "review_note": "Restore a continuous passage from the complete official English release. Preserve classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "Xi pledged to work with Iotova to guide the two countries as they pursue their respective paths to development and revitalization",
+    "evidence_quote": "He pledged to work with Iotova to guide the two countries as they march together along their respective paths to development and revitalization",
+    "reviewed_source_text": "BEIJING, Nov. 9 -- Chinese President Xi Jinping has extended congratulations to Iliana Iotova on her election as president of Bulgaria. In a message on Friday, Xi noted that Bulgaria was the second country in the world to establish diplomatic ties with the People's Republic of China, and that mutual respect, equality, and mutual benefit and win-win results have been hallmarks of the bilateral relations. In recent years, the two countries have been steadily advancing exchanges and cooperation at all levels and across all fields, while their strategic partnership has continued to deepen, said Xi. Xi also said that he attaches great importance to the development of the China-Bulgaria ties. He pledged to work with Iotova to guide the two countries as they march together along their respective paths to development and revitalization, build an even more positive, practical and dynamic bilateral relationship, and thereby bring greater benefits to the two peoples."
+  },
+  {
+    "id": "573574d3daac918c0246",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T14:43:23.250872+00:00",
+    "source_url": "https://www.canada.ca/en/international-trade-tribunal/news/2026/11/tribunal-finds-injurycertain-unarmoured-building-cables-from-china.html",
+    "reviewed_source_sha256": "5980827ea0dbaabad6cd6f2ef25636a02530ba0f969ac8657fc2788edc6bb730",
+    "source_text_sha256": "5980827ea0dbaabad6cd6f2ef25636a02530ba0f969ac8657fc2788edc6bb730",
+    "source_evidence_fingerprint": "e5f0af4bbe6ae46f51cc882965650d0b3dda19b264ad2e0e46acb33300e8cda3",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/international-trade-tribunal/news/2026/11/tribunal-finds-injurycertain-unarmoured-building-cables-from-china.html",
+      "title": "Tribunal Finds Injury—Certain Unarmoured Building Cables from China",
+      "published_at": "2026-11-26T05:00:00+00:00",
+      "source_text_chars": 1070,
+      "translated_text_chars": 1073
+    },
+    "review_note": "Restore a continuous passage from the complete official English release. Preserve classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "the dumping and subsidizing of certain unarmoured building cables originating in or exported from China have caused injury to the domestic industry",
+    "evidence_quote": "the dumping and subsidizing of certain unarmoured building cables, originating in or exported from China, have caused injury to the domestic industry.",
+    "reviewed_source_text": "Tribunal Finds Injury—Certain Unarmoured Building Cables from China From: Canadian International Trade Tribunal News release Ottawa, Ontario, November 26, 2026—Further to the Canadian International Trade Tribunal’s inquiry (NQ‑2026-003), the Tribunal today found that the dumping and subsidizing of certain unarmoured building cables, originating in or exported from China, have caused injury to the domestic industry. Anti-dumping and countervailing duties will therefore be collected by the Canada Border Services Agency. The complainant in this case was PTI Cables Inc. of Pointe-Claire, Quebec. The Tribunal will issue the reasons for its finding on December 11, 2026. The Tribunal is an independent quasi-judicial body that reports to Parliament through the Minister of Finance. It hears cases on dumped and subsidized imports, safeguard complaints, complaints about federal government procurement and appeals of customs and excise tax rulings. When requested by the federal government, the Tribunal also provides advice on other economic, trade and tariff matters."
+  },
+  {
+    "id": "fdca85493c2eb0776bd8",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T14:43:23.251108+00:00",
+    "source_url": "https://www.canada.ca/en/agriculture-agri-food/news/2026/10/canada-germany-joint-statement.html",
+    "reviewed_source_sha256": "70ae321605d641d983e70bf1dcab8aeeb355c821f5a5944cf4944307f33e0709",
+    "source_text_sha256": "70ae321605d641d983e70bf1dcab8aeeb355c821f5a5944cf4944307f33e0709",
+    "source_evidence_fingerprint": "2b5c32389cbcd3108ab39d80e40da8f7e3c98503198d01774205e9c2a7207149",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/agriculture-agri-food/news/2026/10/canada-germany-joint-statement.html",
+      "title": "Canada-Germany joint statement",
+      "published_at": "2026-10-19T04:00:00+00:00",
+      "source_text_chars": 1082,
+      "translated_text_chars": 1057
+    },
+    "review_note": "Restore a continuous passage from the complete official English release. Preserve classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "Both sides commit to free, rules-based trade within the framework of the CETA agreement.",
+    "evidence_quote": "Both sides commit to free and rules-based trade within the framework of the CETA agreement",
+    "reviewed_source_text": "Canada-Germany joint statement From: Agriculture and Agri-Food Canada Statement October 19, 2026 – Paris, France – Agriculture and Agri-Food Canada “We met on October 18, 2026 , for a bilateral exchange on the occasion of the G7 Agriculture Ministers' Meeting in Paris . Both sides reaffirm their friendly relations and agree to further deepen their fruitful, constructive, and trusting cooperation in the agricultural and food sectors. Both sides, building on the successful cooperation in various research areas, will jointly explore further possible areas for deepening cooperation, particularly in the fields of bioeconomics and trade in forest and agricultural products. Both sides commit to free and rules-based trade within the framework of the CETA agreement . Both sides intend to leverage the opportunities for expanding trade relations in the agricultural and food sector to the mutual benefit of both countries.” - Mr. Heath MacDonald, Minister of Agriculture and Agri-Food, Canada - Mr. Alois Rainer, Federal Minister of Agriculture, Food and Regional Identity, Germany"
+  }
+]
