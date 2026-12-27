@@ -1530,9 +1530,23 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             body = correction.get("reviewed_source_text")
             replacement = correction.get("evidence_quote")
             prior = correction.get("quote_before")
+            scope = correction.get("review_scope")
+            positions = None
+            if scope == ["evidence_quote", "viewpoints[0].evidence_quote"]:
+                before = correction.get("prior_viewpoint")
+                passage = correction.get("viewpoint_quote")
+                if not (isinstance(before, dict) and isinstance(passage, str)
+                        and isinstance(body, str) and 12 <= len(passage.strip()) <= 500
+                        and passage in body and before.get("evidence_quote")):
+                    stale.append(item["id"])
+                    continue
+                positions = [dict(before, evidence_quote=passage)]
+                if item.get("viewpoints") not in ([before], positions):
+                    stale.append(item["id"])
+                    continue
             if not (correction["literal_evidence_only"] is True
                     and correction.get("review_origin") == "source_reviewed_agent"
-                    and correction.get("review_scope") == ["evidence_quote"]
+                    and (scope == ["evidence_quote"] or positions is not None)
                     and correction.get("source_url") == item.get("url")
                     and evidence_fingerprint == source_evidence_fingerprint(item)
                     and item.get("classification_status") == "provisional"
@@ -1548,6 +1562,8 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                     and replacement in body):
                 stale.append(item["id"])
                 continue
+            if positions is not None:
+                item["viewpoints"] = positions
             item["evidence_quote"] = replacement
             item["source_text_sha256"] = reviewed_hash
             applied.append(item["id"])

@@ -16,12 +16,21 @@
     },
     "review_note": "Restore a continuous passage from the complete official English release. Preserve classification.",
     "review_scope": [
-      "evidence_quote"
+      "evidence_quote",
+      "viewpoints[0].evidence_quote"
     ],
     "literal_evidence_only": true,
     "quote_before": "They agreed to work closely with the United States and regional partners to help find a diplomatic solution and work to reopen the Strait of Hormuz.",
     "evidence_quote": "work closely together with the US and regional partners to help find a diplomatic solution and work to re-open the Strait of Hormuz.",
-    "reviewed_source_text": "The Prime Minister spoke to the Emir of Qatar, His Highness Sheikh Tamim bin Hamad Al Thani this morning. The Prime Minister began by thanking the Emir for Qatar’s efforts to support de-escalation in the Middle East. The two leaders noted that a return to conflict would have profound consequences and help no one. They agreed to work closely together with the US and regional partners to help find a diplomatic solution and work to re-open the Strait of Hormuz. They agreed to keep each other updated and to speak again soon."
+    "reviewed_source_text": "The Prime Minister spoke to the Emir of Qatar, His Highness Sheikh Tamim bin Hamad Al Thani this morning. The Prime Minister began by thanking the Emir for Qatar’s efforts to support de-escalation in the Middle East. The two leaders noted that a return to conflict would have profound consequences and help no one. They agreed to work closely together with the US and regional partners to help find a diplomatic solution and work to re-open the Strait of Hormuz. They agreed to keep each other updated and to speak again soon.",
+    "prior_viewpoint": {
+      "speaker": "The Prime Minister and the Emir of Qatar",
+      "summary": "They support de-escalation and a diplomatic solution to prevent a return to conflict, and agree to work with partners to reopen the Strait of Hormuz.",
+      "target": "Middle East conflict de-escalation and reopening the Strait of Hormuz",
+      "speaker_sentiment": "positive",
+      "evidence_quote": "The two leaders noted that a return to conflict would have profound consequences and help no one. They agreed to work closely with the United States and regional partners to help find a diplomatic solution and work to reopen the Strait of Hormuz."
+    },
+    "viewpoint_quote": "work closely together with the US and regional partners to help find a diplomatic solution and work to re-open the Strait of Hormuz."
   },
   {
     "id": "3c75073b66609c1e7fc1",
@@ -40,12 +49,21 @@
     },
     "review_note": "Restore a continuous passage from the complete official English release. Preserve classification.",
     "review_scope": [
-      "evidence_quote"
+      "evidence_quote",
+      "viewpoints[0].evidence_quote"
     ],
     "literal_evidence_only": true,
     "quote_before": "On Ukraine, the Prime Minister welcomed Italy’s steadfast support, and the leaders reflected on how best to address Ukraine’s urgent needs. Turning to GCAP, the Prime Minister set out how the UK was focused on delivering a next-generation fighter jet with Italy and Japan",
     "evidence_quote": "On Ukraine, the Prime Minister welcomed Italy’s steadfast support and the leaders reflected how best to address Ukraine’s urgent needs.",
-    "reviewed_source_text": "The Prime Minister met Italian Prime Minister Giorgia Meloni today at the European Political Community summit in Dublin. The leaders discussed the strong partnership between the two countries, from defence and security to migration, and the importance of working closely together on their common agenda to deliver change for ordinary people. Highlighting the value of closer ties with the EU, the Prime Minister outlined his vision to boost relations for the long-term. They discussed the ways in which a closer long-term relationship could deliver practical benefits and cut costs for families at home. On Ukraine, the Prime Minister welcomed Italy’s steadfast support and the leaders reflected how best to address Ukraine’s urgent needs. Turning to GCAP, the Prime Minister set out how the UK was focused on delivering a next generation fighter jet with Italy and Japan, and welcomed the progress being made both as a trilateral and with other interested partners. The leaders look forward to continuing their discussions during EPC and to building on their already very positive partnership."
+    "reviewed_source_text": "The Prime Minister met Italian Prime Minister Giorgia Meloni today at the European Political Community summit in Dublin. The leaders discussed the strong partnership between the two countries, from defence and security to migration, and the importance of working closely together on their common agenda to deliver change for ordinary people. Highlighting the value of closer ties with the EU, the Prime Minister outlined his vision to boost relations for the long-term. They discussed the ways in which a closer long-term relationship could deliver practical benefits and cut costs for families at home. On Ukraine, the Prime Minister welcomed Italy’s steadfast support and the leaders reflected how best to address Ukraine’s urgent needs. Turning to GCAP, the Prime Minister set out how the UK was focused on delivering a next generation fighter jet with Italy and Japan, and welcomed the progress being made both as a trilateral and with other interested partners. The leaders look forward to continuing their discussions during EPC and to building on their already very positive partnership.",
+    "prior_viewpoint": {
+      "speaker": "UK Prime Minister",
+      "summary": "The Prime Minister welcomed Italy’s support for Ukraine and emphasized UK-Italy-Japan cooperation on a next-generation fighter jet.",
+      "target": "Support for Ukraine and the GCAP fighter-jet partnership",
+      "speaker_sentiment": "positive",
+      "evidence_quote": "On Ukraine, the Prime Minister welcomed Italy’s steadfast support, and the leaders reflected on how best to address Ukraine’s urgent needs. Turning to GCAP, the Prime Minister set out how the UK was focused on delivering a next-generation fighter jet with Italy and Japan"
+    },
+    "viewpoint_quote": "the UK was focused on delivering a next generation fighter jet with Italy and Japan"
   },
   {
     "id": "8ce93afe952ea3ad203f",
