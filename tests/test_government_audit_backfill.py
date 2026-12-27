@@ -46,6 +46,29 @@ class AuditBackfillTests(unittest.TestCase):
         self.assertFalse(backfill.progress(cohort,held,state)['review_complete'])
         self.assertFalse(backfill.progress(cohort,self.items[:-1],state)['review_complete'])
 
+    def test_retired_id_needs_one_clean_current_identical_cohort_member(self):
+        item = self.items[0]
+        row = dict(fingerprint=audit.audit_fingerprint(item), source_url=item['url'], issue_count=0)
+        state = {'checked':{'old':dict(row), '0':dict(row)}, 'findings':{}}
+        cohort = {'ids':['old','0']}
+        def report(items=None):
+            return backfill.progress(cohort, [item] if items is None else items, state)
+        result = report()
+        self.assertEqual(result['reconciled_duplicate_ids'], {'old':'0'})
+        self.assertEqual(result['current_comparisons'], 1)
+        self.assertTrue(result['comparison_complete'])
+        self.assertEqual(result['absent_ids'], ['old'])
+        self.assertEqual(report([item, dict(item, id='other')])['missing_ids'], ['old'])
+        self.assertFalse(report([dict(item, english_summary='Changed')])['review_complete'])
+        for key, value in [('source_url','other'), ('fingerprint','stale'), ('issue_count',1)]:
+            with patch.dict(state['checked']['old'], {key:value}):
+                self.assertEqual(report()['missing_ids'], ['old'])
+        for ident in cohort['ids']:
+            with patch.dict(state['findings'], {ident:{'status':'source_unverified'}}):
+                self.assertFalse(report()['review_complete'])
+                self.assertEqual(report()['comparison_blockers'], {'missing':['old']})
+        self.assertEqual(cohort['ids'], ['old','0'])
+
     def test_large_run_resumes_checkpoint_without_replaying_ids_or_models(self):
         with tempfile.TemporaryDirectory() as folder:
             folder=Path(folder);profile=folder/'profile.json';profile.write_text(json.dumps(self.profile))

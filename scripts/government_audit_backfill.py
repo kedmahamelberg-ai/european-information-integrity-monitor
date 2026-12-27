@@ -42,6 +42,30 @@ def pin_cohort(profile, state, items):
     return cohort
 
 
+def reconciled_duplicates(absent, items, compared, state):
+    """Explain retired IDs without inventing comparisons or changing the pinned set."""
+    checked = state.get('checked', {})
+    findings = state.get('findings', {})
+    by_url = {}
+    for item in items:
+        by_url.setdefault(item.get('url'), []).append(item['id'])
+    resolved = {}
+    for old in absent:
+        previous = checked.get(old, {})
+        url = previous.get('source_url')
+        if not url or len(by_url.get(url, [])) != 1 or old in findings:
+            continue
+        survivor = by_url[url][0]
+        current = checked.get(survivor, {})
+        if (survivor in compared and survivor not in findings
+                and previous.get('issue_count') == current.get('issue_count') == 0
+                and current.get('source_url') == url
+                and previous.get('fingerprint')
+                and previous['fingerprint'] == current.get('fingerprint')):
+            resolved[old] = survivor
+    return resolved
+
+
 def progress(cohort, items, state):
     by_id = {item['id']:item for item in items}
     members = [by_id[ident] for ident in cohort['ids'] if ident in by_id]
@@ -51,9 +75,29 @@ def progress(cohort, items, state):
     unresolved = sorted(set(cohort['ids']) & set(state.get('findings', {})))
     unclassified = sorted(item['id'] for item in members if
                           item.get('classification_status') in {'needs_review','pending_classification','source_incomplete'})
-    missing = sorted(set(cohort['ids']) - set(by_id))
-    remaining = sorted(set(cohort['ids']) - compared)
+    absent = sorted(set(cohort['ids']) - set(by_id))
+    duplicates = reconciled_duplicates(absent, items, compared, state)
+    missing = sorted(set(absent) - set(duplicates))
+    remaining = sorted(set(cohort['ids']) - compared - set(duplicates))
+    blockers = {}
+    for ident in remaining:
+        item = by_id.get(ident)
+        finding = state.get('findings', {}).get(ident, {})
+        previous = state.get('attempted', {}).get(ident, {})
+        if not item:
+            reason = 'missing'
+        elif item.get('classification_status') in ('pending_classification', 'source_incomplete'):
+            reason = item['classification_status']
+        elif audit.held_model_input(item, previous, finding):
+            reason = 'input_or_evaluation_hold'
+        elif finding.get('status') == 'source_unverified':
+            reason = 'source_unverified'
+        else:
+            reason = 'pending_comparison'
+        blockers.setdefault(reason, []).append(ident)
     return {'cohort_total': len(cohort['ids']), 'current_comparisons': len(compared),
+        'reconciled_duplicate_ids': duplicates, 'absent_ids': absent,
+        'comparison_blockers': blockers,
         'remaining_comparison_ids': remaining, 'unresolved_finding_ids': unresolved,
         'unclassified_ids': unclassified, 'missing_ids': missing,
         'comparison_complete': not remaining and not missing,
@@ -135,7 +179,9 @@ def main():
     report.update(newly_attempted_ids=processed,historical_backfill=result,
         run_limits={'maximum_total_comparisons':maximum,'time_budget_seconds':seconds})
     audit.REPORT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
-    print(json.dumps({'attempted_this_run':len(processed),'cohort_total':result['cohort_total'],
+    print(json.dumps({'attempted_this_run':len(processed),
+        'reconciled_duplicates':len(result['reconciled_duplicate_ids']),
+        'comparison_blockers':{k:len(v) for k,v in result['comparison_blockers'].items()},'cohort_total':result['cohort_total'],
         'current_comparisons':result['current_comparisons'],'comparison_complete':result['comparison_complete'],
         'unresolved_findings':len(result['unresolved_finding_ids']),'review_complete':result['review_complete']}))
 
