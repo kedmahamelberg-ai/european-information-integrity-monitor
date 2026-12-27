@@ -4,6 +4,8 @@ import copy
 import datetime as dt
 import hashlib
 import html
+from html.parser import HTMLParser
+from zoneinfo import ZoneInfo
 import json
 import os
 from pathlib import Path
@@ -71,6 +73,28 @@ def china_page_metadata(item):
     return title, date.group(1) if date else None
 
 
+class GovUKPublication(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.stamps = set()
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if tag == "meta" and values.get("name") == "govuk:first-published-at":
+            self.stamps.add(values.get("content"))
+
+    def local_day(self):
+        if len(self.stamps) != 1:
+            return None
+        try:
+            stamp = dt.datetime.fromisoformat((next(iter(self.stamps)) or "").replace("Z", "+00:00"))
+        except ValueError:
+            return None
+        if stamp.tzinfo is None:
+            return None
+        return stamp.astimezone(ZoneInfo("Europe/London")).date().isoformat()
+
+
 def official_page_metadata(item):
     if item.get("country_code") == "CN":
         return china_page_metadata(item)
@@ -79,6 +103,10 @@ def official_page_metadata(item):
     heading = re.search(r"<h1\b[^>]*>(.*?)</h1>", markup, re.I | re.S)
     title = (" ".join(html.unescape(re.sub(r"<[^>]+>", " ", heading.group(1))).split())
              if heading else None)
+    if item.get("country_code") == "GB" and item["url"].startswith("https://www.gov.uk/"):
+        parser = GovUKPublication()
+        parser.feed(markup)
+        return title, parser.local_day()
     return title, None
 
 
