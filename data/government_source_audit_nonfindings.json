@@ -28,5 +28,19 @@
     "review_evidence": "The complete 11 December GOV.UK press release was read. The saved title exactly matches the h1; the audit quoted the distinct image caption as if it were the heading. The source distinguishes 1,403 on duty at Brize Norton and a further 303 on operations; the concise summary keeps both groups. The ticker accurately condenses home emergency support and both named speakers thanking personnel. The article reports a Hantavirus response with medics, oxygen and supplies, and military training of Ukrainian personnel; the saved rationale explicitly mentions the outbreak and support for allies. These five allegations do not establish a factual or topic mismatch.",
     "reviewed_at": "2026-12-11",
     "correction_reference": "data/government_corrections.json"
+  },
+  "51ca1158623abb7d79b0": {
+    "source_url": "https://www.canada.ca/en/transport-canada/news/2026/10/minister-mackinnon-to-make-an-important-announcement-regarding-trade-diversification.html",
+    "record_fingerprint": "15cdd723dbe3cd3ebf4f2af14302947457cfb4c865aec67ea7f24fc494fabf2e",
+    "issue_sha256": [
+      "e2f6380a5a44878b879f542e9096a3577a6ce319dcf2aeb262ffaea3cef9f5a1",
+      "a5dee52b733dae73840ebd3c5ed7f9798537e353c1855a57adb2228ad1fdb95b"
+    ],
+    "official_title": "Minister MacKinnon to make an important announcement regarding trade diversification",
+    "official_local_date": "2026-10-20",
+    "review_evidence": "The official advisory body contains the exact saved passage including its terminal period. The source also gives the minister a second parliamentary role. Leaving out that role does not change the announcement, speaker, location or registration instructions.",
+    "reviewed_at": "2026-12-27",
+    "source_sha256": "48af7b5a98278aab6fd16e8dcea6dde8582a60a2c5b476bc4e0af95de34888fa",
+    "correction_reference": "data/government_corrections.d/2026-12-27-legacy-evidence-d.json"
   }
 }
