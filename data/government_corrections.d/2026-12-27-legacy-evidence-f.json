@@ -1,0 +1,122 @@
+[
+  {
+    "id": "3c0b811b63d126fdb1bc",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T17:38:10.188919+00:00",
+    "source_url": "https://www.gov.uk/government/news/pm-call-with-the-emir-of-qatar-12-november-2026",
+    "reviewed_source_sha256": "518dacfeaa558d6b294412b904778a3981d37004d3f41b1894aacedb273f4f4d",
+    "source_text_sha256": "518dacfeaa558d6b294412b904778a3981d37004d3f41b1894aacedb273f4f4d",
+    "source_evidence_fingerprint": "8b04c143ecfa70958433e8b04c5dc6c7725218575f71204ae182afae0570d1f3",
+    "reviewed_identity": {
+      "url": "https://www.gov.uk/government/news/pm-call-with-the-emir-of-qatar-12-november-2026",
+      "title": "PM call with the Emir of Qatar: 12 November 2026",
+      "published_at": "2026-11-12T09:24:16+00:00",
+      "source_text_chars": 526,
+      "translated_text_chars": 530
+    },
+    "review_note": "Restore a continuous passage from the complete official English release. Preserve classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "They agreed to work closely with the United States and regional partners to help find a diplomatic solution and work to reopen the Strait of Hormuz.",
+    "evidence_quote": "work closely together with the US and regional partners to help find a diplomatic solution and work to re-open the Strait of Hormuz.",
+    "reviewed_source_text": "The Prime Minister spoke to the Emir of Qatar, His Highness Sheikh Tamim bin Hamad Al Thani this morning. The Prime Minister began by thanking the Emir for Qatar’s efforts to support de-escalation in the Middle East. The two leaders noted that a return to conflict would have profound consequences and help no one. They agreed to work closely together with the US and regional partners to help find a diplomatic solution and work to re-open the Strait of Hormuz. They agreed to keep each other updated and to speak again soon."
+  },
+  {
+    "id": "3c75073b66609c1e7fc1",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T17:38:10.189472+00:00",
+    "source_url": "https://www.gov.uk/government/news/pm-meeting-with-prime-minister-meloni-of-italy-12-november-2026",
+    "reviewed_source_sha256": "604fc9e0ef885b6d35ba0e704f7add4f4ec37806e8424d28b45d0c34f63ff28f",
+    "source_text_sha256": "604fc9e0ef885b6d35ba0e704f7add4f4ec37806e8424d28b45d0c34f63ff28f",
+    "source_evidence_fingerprint": "db770cae4e41dbf9d4f92eec4dcb55280456a077ec53857526748d5daf68d183",
+    "reviewed_identity": {
+      "url": "https://www.gov.uk/government/news/pm-meeting-with-prime-minister-meloni-of-italy-12-november-2026",
+      "title": "PM meeting with Prime Minister Meloni of Italy: 12 November 2026",
+      "published_at": "2026-11-12T21:22:29+00:00",
+      "source_text_chars": 1094,
+      "translated_text_chars": 1105
+    },
+    "review_note": "Restore a continuous passage from the complete official English release. Preserve classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "On Ukraine, the Prime Minister welcomed Italy’s steadfast support, and the leaders reflected on how best to address Ukraine’s urgent needs. Turning to GCAP, the Prime Minister set out how the UK was focused on delivering a next-generation fighter jet with Italy and Japan",
+    "evidence_quote": "On Ukraine, the Prime Minister welcomed Italy’s steadfast support and the leaders reflected how best to address Ukraine’s urgent needs.",
+    "reviewed_source_text": "The Prime Minister met Italian Prime Minister Giorgia Meloni today at the European Political Community summit in Dublin. The leaders discussed the strong partnership between the two countries, from defence and security to migration, and the importance of working closely together on their common agenda to deliver change for ordinary people. Highlighting the value of closer ties with the EU, the Prime Minister outlined his vision to boost relations for the long-term. They discussed the ways in which a closer long-term relationship could deliver practical benefits and cut costs for families at home. On Ukraine, the Prime Minister welcomed Italy’s steadfast support and the leaders reflected how best to address Ukraine’s urgent needs. Turning to GCAP, the Prime Minister set out how the UK was focused on delivering a next generation fighter jet with Italy and Japan, and welcomed the progress being made both as a trilateral and with other interested partners. The leaders look forward to continuing their discussions during EPC and to building on their already very positive partnership."
+  },
+  {
+    "id": "8ce93afe952ea3ad203f",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T17:38:10.189771+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/04/content_WS6aeb3127c6d00ca5f9a0e192.html",
+    "reviewed_source_sha256": "0ca997dba389859e94864496ab16fdb9b6b418ffc8219ab2941895b37a8532c2",
+    "source_text_sha256": "0ca997dba389859e94864496ab16fdb9b6b418ffc8219ab2941895b37a8532c2",
+    "source_evidence_fingerprint": "d9bc8fd82df1fe2a2a55c3526abc4792d46451bf68fb2c2c910aa05664692768",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/04/content_WS6aeb3127c6d00ca5f9a0e192.html",
+      "title": "Chinese premier meets director general of WIPO",
+      "published_at": "2026-11-03T16:00:00+00:00",
+      "source_text_chars": 1992,
+      "translated_text_chars": 2015
+    },
+    "review_note": "Restore a continuous passage from the complete official English release. Preserve classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "China stands ready to work with WIPO to continuously deepen and strengthen their cooperation",
+    "evidence_quote": "China stands ready to work with WIPO to continuously deepen and solidify cooperation",
+    "reviewed_source_text": "Chinese Premier Li Qiang meets with World Intellectual Property Organization (WIPO) Director General Daren Tang at the Great Hall of the People in Beijing, capital of China, Nov. 4, 2026. [Photo/Xinhua] BEIJING, Nov. 4 -- Chinese Premier Li Qiang met with World Intellectual Property Organization (WIPO) Director General Daren Tang in Beijing on Wednesday. China and WIPO have carried out fruitful cooperation in global intellectual property services, information technology, human resources and other fields in recent years, Li said. China stands ready to work with WIPO to continuously deepen and solidify cooperation, promote international cooperation on intellectual property rights, and make greater contributions to global innovative development and common prosperity, Li added. Li said China will continue to support WIPO's work, and is willing to play a greater role in global intellectual property governance. It is hoped that WIPO will continue to support the development of China's intellectual property cause, build more platforms for exchanges and cooperation, and provide more convenient and high-quality services for Chinese users. Congratulating China on the remarkable achievements made in its intellectual property cause, Tang noted that China has ranked among the top 10 in the Global Innovation Index with the largest number of top 100 innovation clusters, adding that its innovation economy in industries such as film and gaming is advancing rapidly. Tang said China's experience in the development of intellectual property rights provides useful references for other countries, noting that the WIPO is willing to deepen cooperation with China, promote Belt and Road cooperation, and jointly facilitate scientific and technological innovation and economic development. Chinese Premier Li Qiang meets with World Intellectual Property Organization (WIPO) Director General Daren Tang at the Great Hall of the People in Beijing, capital of China, Nov. 4, 2026. [Photo/Xinhua]"
+  },
+  {
+    "id": "d26faaf248954cd83d4f",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T17:38:10.190028+00:00",
+    "source_url": "https://www.whitehouse.gov/releases/2026/11/icymi-drug-prices-are-falling-at-the-fastest-rate-in-over-60-years-under-president-trump/",
+    "reviewed_source_sha256": "7a9e42a48c54b3f174163bd8a36a3c25fd0c90e7e2a49544d1842366c5165a81",
+    "source_text_sha256": "7a9e42a48c54b3f174163bd8a36a3c25fd0c90e7e2a49544d1842366c5165a81",
+    "source_evidence_fingerprint": "27e7b8c5b480fe7b5c0ab23fa7667af13391be69aac32ec476b8ecc2e78a0c60",
+    "reviewed_identity": {
+      "url": "https://www.whitehouse.gov/releases/2026/11/icymi-drug-prices-are-falling-at-the-fastest-rate-in-over-60-years-under-president-trump/",
+      "title": "ICYMI: Drug Prices Are Falling at the Fastest Rate in Over 60 Years Under President Trump",
+      "published_at": "2026-11-03T21:34:30+00:00",
+      "source_text_chars": 2007,
+      "translated_text_chars": 2012
+    },
+    "review_note": "Restore a continuous passage from the complete official English release. Preserve classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "Prescription drug prices fell 4.5 percent—the largest year-over-year decline since 1963",
+    "evidence_quote": "prescription drug prices fell 4.5 percent—the largest year-over-year decline since 1963",
+    "reviewed_source_text": "Releases ICYMI: Drug Prices Are Falling at the Fastest Rate in Over 60 Years Under President Trump The White House November 3, 2026 Prescription drug prices are plummeting for the first time in decades under the leadership of President Donald J. Trump — delivering real, measurable relief to millions of Americans. In City Journal , Dr. Joel Zinberg explains why this is a major accomplishment: “Yet few Americans realize that drug prices—a major complaint—are actually falling. The Consumer Price Index for prescription drugs has either fallen or been flat every month of 2026. The latest inflation data from the Bureau of Labor Statistics show that while the overall CPI rose 3.7 percent year to year, prescription drug prices fell 4.5 percent—the largest year-over-year decline since 1963—and nonprescription prices fell 0.9 percent… The Trump administration has pursued multiple policies to bring drug prices down. TrumpRx, launched in February 2026, provides cash-paying patients with large discounts on over 800 drugs, including many of the most popular medicines. Chief among these are the GLP-1 weight-loss drugs. U.S. prescription drug spending surged in 2025, driven by increased utilization of the GLP-1s tirzepatide and semaglutide at approximately $60 billion each. Consumers’ use of the TrumpRx discounts—particularly for GLP-1s—has been a major factor in lowering prescription prices throughout 2026. Agreements with pharmaceutical companies Eli Lilly and Novo Nordisk reduce the cost of GLP-1 medications for government programs and TrumpRx while expanding Medicare coverage for obesity with a $50 monthly copay. TrumpRx prices are most valuable to uninsured patients and those whose private plans do not cover GLP-1s to treat obesity. (Less than a third of employer-provided health plans cover GLP-1s for obesity.) By providing low, transparent prices to consumers, these programs create downward pressure on drug prices in all insurance plans.” Read the full article in City Journal here ."
+  },
+  {
+    "id": "c4cb43fd92b919b1ec8a",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T17:38:10.190302+00:00",
+    "source_url": "https://www.canada.ca/en/global-affairs/news/2026/10/minister-sidhu-meets-with-irelands-minister-for-foreign-affairs-and-trade-and-minister-for-defence.html",
+    "reviewed_source_sha256": "5c736a9adfc9a5663230e70efc58ea551ec8054e29abbc13d333a7d86c29a08a",
+    "source_text_sha256": "5c736a9adfc9a5663230e70efc58ea551ec8054e29abbc13d333a7d86c29a08a",
+    "source_evidence_fingerprint": "d6c1c19007a833919179c80d8802c19c18bc3efc6ee65685d4b673a9a437bb13",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/global-affairs/news/2026/10/minister-sidhu-meets-with-irelands-minister-for-foreign-affairs-and-trade-and-minister-for-defence.html",
+      "title": "Minister Sidhu meets with Ireland’s Minister for Foreign Affairs and Trade and Minister for Defence",
+      "published_at": "2026-10-23T04:00:00+00:00",
+      "source_text_chars": 2068,
+      "translated_text_chars": 2174
+    },
+    "review_note": "Restore a continuous passage from the complete official English release. Preserve classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "The meeting focused on the growing trade relationship between Canada and Ireland",
+    "evidence_quote": "The meeting focused on Canada and Ireland’s growing trade relationship",
+    "reviewed_source_text": "Minister Sidhu meets with Ireland’s Minister for Foreign Affairs and Trade and Minister for Defence From: Global Affairs Canada Readout October 23, 2026 - Dublin, Ireland - Global Affairs Canada Yesterday, the Honourable Maninder Sidhu, Minister of International Trade, met with Helen McEntee, Ireland’s Minister for Foreign Affairs and Trade and Minister for Defence, while in Dublin, Ireland, celebrating the 10th anniversary of the signing of the Canada‑EU Comprehensive Economic and Trade Agreement (CETA). The meeting focused on Canada and Ireland’s growing trade relationship, with bilateral merchandise trade up nearly 150% since the introduction of CETA a decade ago. Minister Sidhu noted the recent steps Ireland has taken toward ratifying CETA and emphasized that Ireland’s ratification would send a strong signal of shared commitment to rules-based trade. Minister Sidhu also highlighted Canada’s continued investment in Ireland, which is the fifth largest destination in Europe for Canadian direct investment abroad. The two ministers welcomed Prime Minister Mark Carney’s June 2026 visit to Ireland and meeting with Taoiseach Micheál Martin as a significant milestone in deepening Canada-Ireland relations. They noted opportunities to expand trade and investment in strategic sectors, including security, and committed to continued collaboration to advance these priorities. The ministers underscored the growing partnership between Canada and the EU under Ireland’s EU Council Presidency. They highlighted the upcoming Canada-EU Summit, which Canada will host in Montréal, Quebec, on October 29 and 30, 2026, as an unprecedented opportunity to build a stronger Canada-EU alliance. Associated links Minister Sidhu to join EU counterparts in Ireland to build on CETA’s success and unlock new opportunities for Canadian businesses Prime Minister Carney expands Canada’s partnership with Ireland across science, technology, and culture Doing business in Ireland Canada-Ireland relations Canada-European Union Comprehensive Economic and Trade Agreement (CETA)"
+  }
+]
