@@ -60,6 +60,13 @@ def evidence_input(video, access):
             "human_verified": False,
             "limitation": "Speech recognition and translation may contain errors. Do not infer visual content or missing speech. If the text cannot support a judgment, use unclear or not_observable.",
         }
+        # Preserve older retained request identities; enrich only new-policy input.
+        if access.get("whisper_verification_required") is False:
+            document["transcript_provenance"].update(
+                language_probability=access.get("transcription_language_probability"),
+                language_basis=access.get("language_basis"),
+                publisher_declared_language=access.get("publisher_declared_language"),
+            )
     return document
 
 

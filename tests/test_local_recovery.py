@@ -10,6 +10,14 @@ recovery = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(recovery)
 
 class LocalRecoveryTests(unittest.TestCase):
+    def test_new_week_caption_only_sources_are_queued_until_whisper_verified(self):
+        now = datetime(2026,12,27,tzinfo=timezone.utc)
+        source = {'id':'abcdefghijk','batch':'2026-W52','caption_state':'saved'}
+        self.assertEqual(recovery.candidates([source],[],now),[source])
+        verified = {**source, 'transcript_policy':'verified_english_speech_v1'}
+        self.assertEqual(recovery.candidates([verified],[],now),[])
+        self.assertEqual(recovery.candidates([{**source,'batch':'2026-W51'}],[],now),[])
+
     def test_dns_failure_prevents_audio_attempt_and_cooldown(self):
         def unavailable(*_):
             raise OSError('sandbox DNS detail')

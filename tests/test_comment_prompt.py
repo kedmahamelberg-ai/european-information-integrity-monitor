@@ -24,7 +24,7 @@ class CommentPromptTests(unittest.TestCase):
         self.assertIn("job losses", prompt)
 
     def test_human_review_scope_and_delivery_rules_are_versioned(self):
-        self.assertEqual(VERSION, "hybrid-framing-1.7")
+        self.assertEqual(VERSION, "hybrid-framing-1.8")
         prompt = (ROOT / "prompts" / (VERSION + ".txt")).read_text()
         self.assertIn("quirky baby-name rule", prompt)
         self.assertIn("substantive citizenship or statehood rule", prompt)

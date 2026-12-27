@@ -5,6 +5,7 @@ select jsonb_build_object(
     'id', s.video_id,
     'batch', s.batch_id,
     'original_language', coalesce(c.payload->>'original_audio_language', 'und'),
+    'transcript_policy', 'verified_english_speech_v1',
     'engagement', jsonb_build_object('duration', c.payload#>>'{raw_api_response,contentDetails,duration}'),
     'caption_state', case when exists (
       select 1 from eiim.pipeline_runs r
@@ -13,6 +14,15 @@ select jsonb_build_object(
         and r.payload->>'eligible'='true'
         and coalesce(r.payload->>'transcript_language','en')='en'
         and r.payload->>'transcript_complete' is distinct from 'false'
+        -- New cohorts need measured Whisper speech, not a publisher language tag.
+        and (s.batch_id < '2026-W52' or (
+          r.payload->>'caption_provider'='faster-whisper'
+          and r.payload->>'caption_source_language' ~ '^[a-z]{2,3}$'
+          and r.payload->>'caption_source_language' <> 'und'
+          and case when jsonb_typeof(r.payload->'transcription_language_probability')='number'
+            then (r.payload->>'transcription_language_probability')::numeric between 0.6 and 1
+            else false end
+        ))
     -- Match the Python full-audio gate for saved Whisper evidence.
     and (r.payload->>'caption_provider' is distinct from 'faster-whisper'
       or case

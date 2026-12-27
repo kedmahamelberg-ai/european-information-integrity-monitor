@@ -8,6 +8,23 @@ English audio recovery now uses one local multilingual Whisper `medium` pass. Fu
 
 ## Mac recovery checkpoints
 
+For 2026-W52 and later, classification uses framing 1.8 and requires a complete
+Whisper English transcript with confident detected source language. Caption-only
+sources remain pending for the existing Mac recovery. The recovery inventory SQL
+and public inventory apply the same policy marker; do not use an older inventory
+query to skip a source merely because a caption track exists. Whisper language
+takes precedence over a conflicting publisher tag while retaining that tag as
+provenance. Narrative relevance, roles and viewpoints require transcript evidence.
+Earlier retained weeks keep their framing 1.7 request identities, and completed
+or human-reviewed labels are not replayed. A running older Whisper worker may
+finish normally: its complete timestamped envelopes are validated without mutation
+by the new classification path. Do not replace a locked worker's checkout.
+
+At a checkpoint, import complete evidence even if the new main policy is still
+awaiting CI, but keep new W52 classification pending until framing 1.8 is on main.
+Then use the existing exact-ID comment handoff once; do not add another schedule,
+paid transcription service or model run merely to migrate the policy.
+
 The Codex heartbeat runs on this Mac on Sunday at 07:30, 12:30, 15:30, 18:30 and 22:30 Amsterdam. Recovery work runs at the first four checkpoints; 22:30 is the linked video/comment review handoff. A Monday 18:30 checkpoint covers unfinished eligible work, retry cooldowns and the review fallback. Each recovery session is bounded to four hours plus its final worker, uses the process lock, and never overlaps an existing worker. The Mac and Codex must be available, online and signed in. A blocked/offline Mac is a reported dependency, not a successful run. The 80-source/45-minute limit is a chunk boundary, not the end of the queue: the local helper automatically starts the next chunk while retaining its lock. No manual restart is needed at that boundary.
 
 On 7 October, 147 local attempts showed an average 30.1 seconds between consecutive attempts under 15 minutes, median 11.6 seconds and 90th percentile 59.1 seconds. A 315-source pass at the mean is about 2.6 hours. This includes failed attempts and is not a promise of usable text. Allow four hours plus collection/classification time. The fixed recovery checkpoints import completed records and resume only eligible unfinished work. Larger samples and long videos can take longer. Quality failures remain unclassified; do not relax evidence requirements just to increase coverage.

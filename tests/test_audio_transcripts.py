@@ -21,6 +21,22 @@ SPEECH = {"language": "de", "language_probability": .95, "duration": 20,
 
 
 class AudioTests(unittest.TestCase):
+    def test_detected_greek_overrides_wrong_publisher_english_with_provenance(self):
+        source = dict(VIDEO, original_audio_language="en-US")
+        result = english_result(source, dict(SPEECH, language="el"))
+        self.assertTrue(usable_english_transcript(result))
+        self.assertEqual(result["original_language"], "el")
+        self.assertEqual(result["publisher_declared_language"], "en-US")
+        self.assertEqual(result["language_basis"], "whisper_language_detection")
+        self.assertTrue(result["source_language_disagreement"])
+        self.assertEqual(source["original_audio_language"], "en-US")
+
+    def test_uncertain_speech_cannot_fall_back_to_publisher_english(self):
+        source = dict(VIDEO, original_audio_language="en")
+        result = english_result(source, dict(SPEECH, language="el", language_probability=.2))
+        self.assertFalse(usable_english_transcript(result))
+        self.assertEqual(result["failure_reason"], "AudioLanguageUncertain")
+
     def test_vocalisation_only_output_is_never_english_evidence(self):
         for text in ["HMMMMMMMMMMMMMMMMMMMMMMMMM", "[Music]", "(humming)", "uh, um, hmmm"]:
             with self.subTest(text=text):

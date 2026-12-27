@@ -520,6 +520,130 @@ class HybridTests(unittest.TestCase):
         self.assertEqual(fake.calls, 3)
 
 
+class SpeechGroundingPolicyTests(unittest.TestCase):
+    def speech_store(self, provider="faster-whisper"):
+        from test_audio_transcripts import SPEECH
+        from eiim.audio_transcripts import english_result
+        batch = "2026-W52"
+        store = MemoryStore()
+        store.batch({"id": batch}, "test")
+        source = {"video_id": "v", "title": "France prepares defence", "original_audio_language": "en-US"}
+        access = english_result(source, dict(SPEECH, language="el", segments=[
+            {"text": document()["sections"][0]["text"], "start": 1, "end": 19}
+        ]))
+        access.update(caption_provider=provider, original_language="en-US", language_basis="publisher_audio_metadata")
+        store.write(batch, [record("candidate_videos", batch, "v", source, "v"),
+                            record("sampled_videos", batch, "v", {"selected_for_sample": True}, "v"),
+                            record("pipeline_runs", batch, "access", access, "v")])
+        return store, batch
+
+    def test_new_pipeline_uses_detected_language_and_retains_source_then_skips_completed(self):
+        from eiim.hybrid import SPEECH_EVIDENCE_POLICY
+        from eiim.hybrid_public import export_public
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        store, batch = self.speech_store()
+        class Fake:
+            cfg = {"model": "test"}
+            calls = 0
+            def request(self, text, prompt, shape, kind):
+                self.calls += 1
+                doc = json.loads(text)
+                assert doc["original_audio_language"] == "el"
+                assert doc["narrative_evidence_policy"] == SPEECH_EVIDENCE_POLICY
+                assert self.cfg["prompt_version"] == "hybrid-framing-1.8"
+                result = label();result["comments"] = []
+                return {"parsed": result, "model_name": "test", "model_version": "test",
+                        "classification_timestamp": "2026-12-27T00:00:00Z"}
+        fake = Fake()
+        self.assertEqual(reclassify(store, batch, fake)["classified_videos"], 1)
+        self.assertEqual(reclassify(store, batch, fake)["classified_videos"], 1)
+        self.assertEqual(fake.calls, 1)
+        self.assertEqual(next(r for r in store.read("pipeline_runs", batch) if r["id"] == "access")["payload"]["original_language"], "en-US")
+        with TemporaryDirectory() as folder:
+            target = Path(folder)/"data.json";export_public(store, target)
+            video = json.loads(target.read_text())["videos"][0]
+        self.assertEqual(video["original_language"], "el")
+        self.assertEqual(video["classification_version"], "hybrid-framing-1.8")
+        self.assertEqual(video["narrative_evidence_policy"], SPEECH_EVIDENCE_POLICY)
+
+    def test_caption_only_new_source_cannot_reach_a_paid_classifier(self):
+        store, batch = self.speech_store(provider="youtube_captions")
+        class Fake:
+            cfg = {"model": "test"}
+            def request(self, *_):
+                raise AssertionError("Whisper source evidence must be verified first")
+        report = reclassify(store, batch, Fake())
+        self.assertEqual(report["classified_videos"], 0)
+        self.assertEqual(report["coverage"]["awaiting_transcripts"], 1)
+
+    def test_new_cohorts_cannot_select_metadata_as_narrative_evidence(self):
+        from eiim.hybrid import SPEECH_EVIDENCE_POLICY, video_schema
+        doc = document()
+        doc.update(narrative_evidence_policy=SPEECH_EVIDENCE_POLICY)
+        doc["sections"].append({"id": "title", "text": "A country is under attack"})
+        choices = video_schema(doc)['properties']['evidence']['properties']['source_id']['enum']
+        self.assertNotIn("title", choices)
+        for field in ["relevance", "role", "viewpoint", "reference"]:
+            x = label()
+            target = {"relevance": x["evidence"], "role": x["roles"][0]["evidence"],
+                      "viewpoint": x["viewpoints"][0]["evidence"],
+                      "reference": x["content_reference"]["evidence"]}[field]
+            target.update(source_id="title", quote="A country is under attack")
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "require English transcript evidence"):
+                validate_label(x, doc)
+        self.assertEqual(validate_label(label(), doc)["relevance"], "related")
+
+    def test_legacy_and_completed_labels_remain_supported_without_rekeying(self):
+        from eiim.hybrid import classification_version, SUPPORTED_VERSIONS
+        self.assertEqual(classification_version("2026-W51"), "hybrid-framing-1.7")
+        self.assertEqual(classification_version("2026-W52"), "hybrid-framing-1.8")
+        self.assertEqual(classification_version("2027-W01"), "hybrid-framing-1.8")
+        self.assertIn("hybrid-framing-1.7", SUPPORTED_VERSIONS)
+
+    def test_fresh_whisper_input_is_eligible_and_uses_measured_language(self):
+        from eiim.language_access import classification_access, usable_english_transcript
+        from eiim.reclassification import evidence_input
+        from test_audio_transcripts import VIDEO, SPEECH
+        from eiim.audio_transcripts import english_result
+        access = english_result(dict(VIDEO, original_audio_language="en-US"), dict(SPEECH, language="el"))
+        # The active older worker can also hand off its complete1.1envelopes safely.
+        access.update(original_language="en-US", language_basis="publisher_audio_metadata")
+        original = copy.deepcopy(access)
+        checked = classification_access("2026-W52", access)
+        self.assertTrue(usable_english_transcript(checked))
+        self.assertEqual(checked["original_language"], "el")
+        self.assertEqual(access, original)
+        self.assertEqual(evidence_input(VIDEO, checked)["original_audio_language"], "el")
+        self.assertEqual(classification_access("2026-W51", access), original)
+
+    def test_caption_only_and_uncertain_whisper_stay_pending_for_new_cohort(self):
+        from eiim.language_access import classification_access, usable_english_transcript
+        from test_audio_transcripts import VIDEO, SPEECH
+        from eiim.audio_transcripts import english_result
+        access = english_result(VIDEO, SPEECH)
+        for changes in [{"caption_provider": "youtube_captions"},
+                        {"transcription_language_probability": .2},
+                        {"transcription_language_probability": None},
+                        {"transcript_complete": False}]:
+            with self.subTest(changes=changes):
+                candidate = {**access, **changes}
+                self.assertFalse(usable_english_transcript(classification_access("2026-W52", candidate)))
+                self.assertTrue(classification_access("2026-W52", candidate)["whisper_verification_required"])
+        self.assertTrue(usable_english_transcript(classification_access("2026-W51", {**access, "caption_provider": "youtube_captions"})))
+
+    def test_legacy_source_document_retains_its_original_provenance_shape(self):
+        from eiim.reclassification import evidence_input
+        from test_audio_transcripts import VIDEO, SPEECH
+        from eiim.audio_transcripts import english_result
+        from eiim.language_access import classification_access
+        access = english_result(VIDEO, SPEECH)
+        legacy = evidence_input(VIDEO, classification_access("2026-W51", access))["transcript_provenance"]
+        self.assertNotIn("publisher_declared_language", legacy)
+        future = evidence_input(VIDEO, classification_access("2026-W52", access))["transcript_provenance"]
+        self.assertEqual(future["language_basis"], "whisper_language_detection")
+
+
 class EngagementTests(unittest.TestCase):
     def test_missing_is_not_zero(self):
         from eiim.engagement import engagement
@@ -625,6 +749,22 @@ class HumanReviewTests(unittest.TestCase):
         item["queue_hash"] = "stale"
         with self.assertRaises(ValueError):
             validate_review(item, row)
+
+    def test_retained_and_new_review_versions_keep_immutable_binding(self):
+        from eiim.hybrid_review import validate_review
+        from eiim.core import digest
+
+        for version in ["hybrid-framing-1.7", "hybrid-framing-1.8"]:
+            with self.subTest(version=version):
+                item, row = self.review()
+                row["payload"]["hybrid_version"] = version
+                row["payload_hash"] = digest(row["payload"])
+                item.update(version=version, queue_hash=row["payload_hash"])
+                validate_review(item, row)
+                item["version"] = ("hybrid-framing-1.8" if version.endswith("1.7")
+                                   else "hybrid-framing-1.7")
+                with self.assertRaises(ValueError):
+                    validate_review(item, row)
 
     def test_visual_judgment_requires_watching(self):
         from eiim.hybrid_review import validate_review

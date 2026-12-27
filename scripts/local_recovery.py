@@ -21,7 +21,8 @@ sys.path.insert(0, str(ROOT / 'src'))
 from eiim.audio_transcripts import AudioTranscripts
 from eiim.core import digest
 from eiim.storage import record
-from eiim.language_access import usable_english_transcript
+from eiim.language_access import usable_english_transcript, classification_access
+from eiim.speech_policy import POLICY as SPEECH_EVIDENCE_POLICY, whisper_required
 
 URL = 'https://monitor.hamelberg-ai.com/data.json'
 
@@ -128,12 +129,15 @@ def candidates(inventory, rows, now):
     for row in rows:
         r = row['record']; key = (r['batch_id'], r['video_id'])
         latest[key] = r['payload']
-        if usable_english_transcript(r['payload']):
+        if usable_english_transcript(classification_access(r['batch_id'], r['payload'])):
             saved.add(key)
     pending = []
     for source in inventory:
         key = (source['batch'], source['id'])
-        if (not retained(source['batch'], now.date()) or source.get('caption_state') == 'saved'
+        saved_under_policy = (source.get('caption_state') == 'saved'
+                              and (not whisper_required(source['batch'])
+                                   or source.get('transcript_policy') == SPEECH_EVIDENCE_POLICY))
+        if (not retained(source['batch'], now.date()) or saved_under_policy
                 or key in saved or not re.fullmatch(r'[A-Za-z0-9_-]{11}', source['id'])):
             continue
         previous = latest.get(key)

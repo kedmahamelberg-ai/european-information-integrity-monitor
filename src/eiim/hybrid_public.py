@@ -3,6 +3,8 @@
 import json
 from .core import config, now, content_country_codes
 from .hybrid import VERSION, retained_inputs, labels, latest_labels
+from .language_access import classification_access
+from .speech_policy import POLICY as SPEECH_EVIDENCE_POLICY
 from .hybrid_review import video_values
 from .review_sampling import sample_plan
 from .engagement import engagement
@@ -133,14 +135,14 @@ def export_public(store, path):
                 continue
             source = dict(sampled_row["payload"], **candidates.get(vid, {}))
             source["video_id"] = vid
-            access = video_access(source, batch, accesses)
+            access = classification_access(batch, video_access(source, batch, accesses))
             source["countries"] = content_country_codes(
                 source.get("title", ""), source.get("description", ""),
                 transcript=access.get("transcript_english", []),
             )
             reason = caption_state(access)
             caption_health[reason] += 1
-            output["inventory"].append({"id": vid, "batch": batch, "title": source.get("title", ""), "channel": source.get("channel", ""), "countries": source.get("countries", []), "published_at": source.get("published_at"), "original_language": access.get("original_language", "und"), "caption_state": reason, "engagement": engagement(source)})
+            output["inventory"].append({"id": vid, "batch": batch, "title": source.get("title", ""), "channel": source.get("channel", ""), "countries": source.get("countries", []), "published_at": source.get("published_at"), "original_language": access.get("original_language", "und"), "caption_state": reason, "transcript_policy": SPEECH_EVIDENCE_POLICY, "whisper_verification_required": access.get("whisper_verification_required", False), "engagement": engagement(source)})
         rows = {
             r["video_id"]: r
             for r in labels_by_batch[batch].values()
@@ -234,6 +236,8 @@ def export_public(store, path):
                     "caption_status": access.get("status"),
                     "transcript_method": access.get("caption_provider", "youtube_captions"),
                     "transcript_translation": access.get("caption_translation", "none"),
+                    "classification_version": row["payload"].get("hybrid_version") if row else None,
+                    "narrative_evidence_policy": row["payload"].get("narrative_evidence_policy") if row else None,
                     "responses": response,
                     "engagement": engagement(source),
                     "retained_comments": sum(x["video_id"] == vid for x in comments),
