@@ -66,5 +66,20 @@
     "review_evidence": "The original HTML ends the italicized Fisheries Act with a period immediately after the closing em tag. Removing the markup restores the exact quotation. The extraction inserted a space before the period.",
     "reviewed_at": "2026-12-27",
     "source_sha256": "9670ab8936af455166d88e03d488d29f59fddeac69c3ed4fc9147794a97c2d47"
+  },
+  "3c75073b66609c1e7fc1": {
+    "source_url": "https://www.gov.uk/government/news/pm-meeting-with-prime-minister-meloni-of-italy-12-november-2026",
+    "record_fingerprint": "92b05e8161dee6312cfb7bb5aed4fc68c440ecbd6be081741238d994dea97830",
+    "issue_sha256": [
+      "348e3fbdcf74750c5556ac229f854fa1f90dd80eb40cf2ac8e393d9fed67a3f8",
+      "353d6923e8a97e89cd56a9d32b1ed1fb4058562f17d07a86bb2186e384ec416f",
+      "a3978cd5199598d472f3b800848a451c9d8048e7f05712f3a1cbd3d25289bd23"
+    ],
+    "official_title": "PM meeting with Prime Minister Meloni of Italy: 12 November 2026",
+    "official_local_date": "2026-11-12",
+    "review_evidence": "GOV.UK first-published metadata, JSON-LD and visible publication date all confirm 12 November. Migration is listed in the partnership overview without a separate action. The UK welcomed Italian support and the leaders discussed Ukrainian needs. The ticker describes a discussion, not a new commitment.",
+    "reviewed_at": "2026-12-27",
+    "source_sha256": "604fc9e0ef885b6d35ba0e704f7add4f4ec37806e8424d28b45d0c34f63ff28f",
+    "correction_reference": "data/government_corrections.d/2026-12-27-legacy-evidence-f.json"
   }
 }
