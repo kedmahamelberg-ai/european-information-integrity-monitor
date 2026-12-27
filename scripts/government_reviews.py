@@ -1531,6 +1531,40 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             replacement = correction.get("evidence_quote")
             prior = correction.get("quote_before")
             scope = correction.get("review_scope")
+            publication = {}
+            original = item
+            if scope == ["evidence_quote", "published_date", "published_at"]:
+                # An evening Canadian statement can have a next-day UTC
+                # index date. Require explicit issuance and both publisher
+                # metadata fields. Never infer publication from an event.
+                try:
+                    day = dt.date.fromisoformat(correction["statement_issued"])
+                    published = dt.datetime.fromisoformat(correction["statement_date_published"])
+                except (KeyError, ValueError, TypeError):
+                    stale.append(item["id"])
+                    continue
+
+                def day_fields(date):
+                    midnight = dt.datetime.combine(date, dt.time(), ZoneInfo("America/Toronto"))
+                    return dict(published_date=date.isoformat(),
+                                published_at=midnight.astimezone(dt.timezone.utc).isoformat())
+
+                publication = day_fields(day)
+                previous = day_fields(day + dt.timedelta(days=1))
+                original = {**item, **previous}
+                prefix = f"{item.get('title')} From: Competition Bureau Canada News release On {day:%B} {day.day}, {day.year}, "
+                if not (item.get("country_code") == "CA" and item.get("publication_precision") == "day"
+                        and not item.get("source_reviewed")
+                        and str(item.get("url")).startswith("https://www.canada.ca/en/competition-bureau/news/")
+                        and published.date() == day and isinstance(body, str) and body.startswith(prefix)
+                        and "issued the following statement" in body[len(prefix):len(prefix)+180]
+                        and {k: item.get(k) for k in publication} in (previous, publication)
+                        and correction.get("reviewed_identity") == {k: original.get(k) for k in SOURCE_EVIDENCE_FIELDS}
+                        and correction.get("source_evidence_fingerprint_after")
+                            == source_evidence_fingerprint({**item, **publication})):
+                    stale.append(item["id"])
+                    continue
+                scope = ["evidence_quote"]
             positions = None
             paired = scope == ["evidence_quote", "viewpoints[0].evidence_quote",
                                "viewpoints[1].evidence_quote", "ticker_message",
@@ -1575,7 +1609,7 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                     and correction.get("review_origin") == "source_reviewed_agent"
                     and (scope == ["evidence_quote"] or positions is not None)
                     and correction.get("source_url") == item.get("url")
-                    and evidence_fingerprint == source_evidence_fingerprint(item)
+                    and evidence_fingerprint == source_evidence_fingerprint(original)
                     and item.get("classification_status") == "provisional"
                     and not any(item.get(k) for k in ("human_reviewed", "source_revision_pending",
                                                      "model_evaluation_hold", "withhold_reason"))
@@ -1594,6 +1628,7 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                 item["roles"] = [dict(role, evidence_quote=replacement)]
             if positions is not None:
                 item["viewpoints"] = positions
+            item.update(publication)
             item["evidence_quote"] = replacement
             item["source_text_sha256"] = reviewed_hash
             applied.append(item["id"])

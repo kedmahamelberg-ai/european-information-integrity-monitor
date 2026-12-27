@@ -1,0 +1,50 @@
+[
+  {
+    "id": "05f6ea9ce0bc20a2c71d",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T22:35:42.996801+00:00",
+    "source_url": "https://www.gov.uk/government/news/pms-message-to-devolved-governments-work-with-me-to-empower-every-single-part-of-the-uk",
+    "reviewed_source_sha256": "983304046d6cb34b6e25cc088b218a016f3635bc4783d7bdce803a0ed0a2b051",
+    "source_text_sha256": "983304046d6cb34b6e25cc088b218a016f3635bc4783d7bdce803a0ed0a2b051",
+    "source_evidence_fingerprint": "05a0f458ca6e62fb2e186b461b3e143a01466652db2c15175a1128fccd523cc2",
+    "reviewed_identity": {
+      "url": "https://www.gov.uk/government/news/pms-message-to-devolved-governments-work-with-me-to-empower-every-single-part-of-the-uk",
+      "title": "PM’s message to Devolved Governments: “Work with me to empower every single part of the UK”",
+      "published_at": "2026-10-30T00:01:00+00:00",
+      "source_text_chars": 2699,
+      "translated_text_chars": 2790
+    },
+    "review_note": "Restore continuous original English evidence without changing classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "The Prime Minister will make a new offer to work with each nation to put more decision-making in the hands of regions and cities.",
+    "reviewed_source_text": "PM offers to work together for everyone across the UK in meetings with Scotland, Wales and Northern Ireland today Opportunities for young people, reindustrialisation and regional empowerment on the agenda at the first National Economic Council for the nations in Glasgow No10 North offer to work collaboratively to support growth in every postcode Prime Minister Andy Burnham makes new offer to work with each nation to place more decision-making in the hands of regions and cities at a meeting with the First Ministers of Scotland and Wales in Glasgow today. At the first National Economic Council for the nations, the Prime Minister will say that devolution by default shouldn’t be about the transfer of powers from one Parliament to another but should go deeper within nations to empower all places and communities who know best what they need to grow and access opportunities. The Prime Minister said he would do politics differently when he took office. He is clear that when we share common challenges and the common goal of achieving better outcomes for people across the United Kingdom, we should work together. Prime Minister Andy Burnham said: “Through No10 North, we are rewiring the state. I want to make sure every city and region in the United Kingdom is part of that. “Today I’ll be making an offer to the governments of each nation. Put politics aside and work in partnership with the UK Government to develop models of regional empowerment that ensure communities can use their own strengths to unlock their potential. “This is the next stage of devolution. Together, there is no limit to what we can achieve.” Devolution works best when it is built from grass roots up, putting control into the hands of the people and the places who know their communities best. The Prime Minister wants to explore closer working with the Devolved Governments through No10 North to drive reindustrialisation, while removing existing barriers to growth. Today’s meeting follows the Prime Minister announcing that £1 billion will be invested across the UK over the next four years in innovation clusters to help high potential regions build world-leading industries. And it comes after the Chancellor this week gave families more breathing space and investment for businesses at the Budget, with action on the cost of living, fuel prices and local jobs – alongside continued funding for the Devolved Governments to provide public services. Prime Minister Andy Burnham is convening the first meeting of the National Economic Council (NEC) dedicated to the nations with the First Minister of Scotland John Swinney, the First Minister of Wales Rhun ap Iorwerth and representation from Northern Ireland.",
+    "evidence_quote": "Prime Minister Andy Burnham makes new offer to work with each nation to place more decision-making in the hands of regions and cities at a meeting with the First Ministers of Scotland and Wales in Glasgow today."
+  },
+  {
+    "id": "a4165cad82fc82bd70a8",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T22:35:42.998534+00:00",
+    "source_url": "https://www.canada.ca/en/patented-medicine-prices-review/news/2026/10/canada-continues-to-approve-and-sell-the-highest-selling-internationally-approved-new-medicines--pmprbs-latest-report.html",
+    "reviewed_source_sha256": "90eb3706b54576514fdb028e4f15a0b7ca5ee797687bd9448e0909a9889f1510",
+    "source_text_sha256": "90eb3706b54576514fdb028e4f15a0b7ca5ee797687bd9448e0909a9889f1510",
+    "source_evidence_fingerprint": "683c9c7867411257e53f476c8d8cc59e0c09b0624d3bd22a0acacbd5867d8441",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/patented-medicine-prices-review/news/2026/10/canada-continues-to-approve-and-sell-the-highest-selling-internationally-approved-new-medicines--pmprbs-latest-report.html",
+      "title": "Canada continues to approve and sell the highest-selling internationally approved new medicines – PMPRB’s latest report",
+      "published_at": "2026-10-14T04:00:00+00:00",
+      "source_text_chars": 2226,
+      "translated_text_chars": 2345
+    },
+    "review_note": "Restore continuous original English evidence without changing classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "Canada continues to approve more new medicines than the median number approved by Organisation for Economic Co-operation and Development (OECD) countries.",
+    "reviewed_source_text": "Canada continues to approve and sell the highest-selling internationally approved new medicines – PMPRB’s latest report From: Patented Medicine Prices Review Board Canada News release October 14, 2026 — Ottawa, ON — Patented Medicine Prices Review Board The Patented Medicine Prices Review Board (PMPRB) published the 10 th edition of its annual Meds Entry Watch report today. Canada continues to approve more new medicines than the median for Organisation for Economic Co-operation and Development (OECD) countries. Most new medicines come to market with high treatment costs and specialty medicines such as biologic, orphan, and cancer treatments continue to make up a growing share of the new drug landscape. The Meds Entry Watch, 10 th edition report focuses on medicines approved by the US Food and Drug Administration (FDA), the European Medicines Agency (EMA), and/or Health Canada between 2021 and 2025, and analyzes their uptake, pricing, sales, and availability as of the last quarter of 2024 (Q4-2024). This publication informs decision makers, researchers, and patients of the evolving market dynamics of emerging therapies in Canadian and international pharmaceutical markets. Quick facts From 2021 to 2025, an average of 54 new medicines were first approved by either Health Canada, the FDA, or EMA each year. Over half of these medicines received an orphan designation from the FDA or EMA. In Q4-2024, 77% of total OECD sales of new medicines were for medicines that had sales in Canada, indicating that Canada continues to approve and sell the highest-selling medicines approved internationally. Diabetes medicine tirzepatide was the internationally highest-selling new medicine approved between 2021-2024, accounting for 47% of Q4-2024 sales. Focusing on medicines receiving first Canadian approval, between 2021 and 2025, Health Canada granted market authorization to 41 medicines each year on average, of which an average of 14 (34%) were expensive drugs for rare diseases. As of Q4-2024, the RSV vaccine Abrysvo was the highest-selling among Canada’s 2021-2024 newly approved medicines with 12% of new-to-Canada sales. Related products Meds Entry Watch, 10th Edition (Patented Medicine Prices Review Board)",
+    "evidence_quote": "Canada continues to approve more new medicines than the median for Organisation for Economic Co-operation and Development (OECD) countries."
+  }
+]
