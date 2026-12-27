@@ -19,6 +19,14 @@ class LegacyEvidence(unittest.TestCase):
             self.assertNotIn(pin['quote_before'], pin['reviewed_source_text'])
             row = dict(pin['reviewed_identity'], id=pin['id'], classification_status='provisional',
                        evidence_quote=pin['quote_before'], topics=['unchanged'])
+            expected = row.copy()
+            if 'prior_viewpoint' in pin:
+                row['viewpoints'] = [pin['prior_viewpoint']]
+                expected['viewpoints'] = [dict(pin['prior_viewpoint'], evidence_quote=pin['viewpoint_quote'])]
+                for invalid in ([], [dict(pin['prior_viewpoint'], speaker='changed')]):
+                    stale = dict(row, viewpoints=invalid)
+                    self.assertEqual(apply_confirmed_corrections([stale], [pin]), ([], [row['id']]))
+                    self.assertEqual(stale, dict(row, viewpoints=invalid))
             for changes, edits in [({'human_reviewed': True}, {}), ({'source_revision_pending':True}, {}),
                                     ({'evidence_quote':'different'}, {}), ({'title':'other'}, {}),
                                     ({'source_text_sha256': '0' * 64}, {}),
@@ -33,7 +41,7 @@ class LegacyEvidence(unittest.TestCase):
                 self.assertEqual(apply_confirmed_corrections([item], [pin]), ([row['id']], []))
                 self.assertNotIn(' Media advisory ', item['evidence_quote'])
                 self.assertIn(item['evidence_quote'], pin['reviewed_source_text'])
-                self.assertEqual(item, dict(row, evidence_quote=pin['evidence_quote'],
+                self.assertEqual(item, dict(expected, evidence_quote=pin['evidence_quote'],
                                             source_text_sha256=pin['source_text_sha256']))
 
     def test_summary_then_literal_quote_is_atomic(self):
