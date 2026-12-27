@@ -70,6 +70,20 @@ def video_link(row):
     return "/?" + urlencode({"record":row["id"], "week":row["batch"]}) + "#evidence"
 
 
+def archived_video_links(html, available):
+    """Keep live evidence panels, linking to the public video after sample expiry."""
+    def destination(match):
+        video, week = match.groups()
+        if (week, video) in available:
+            return match.group(0)
+        return f'href="https://www.youtube.com/watch?v={video}"'
+
+    return re.sub(
+        r'href="/\?record=([A-Za-z0-9_-]{11})&(?:amp;)?week=(\d{4}-W\d{2})#evidence"',
+        destination, html,
+    )
+
+
 def dispatch_row(row):
     desk = row["desk"]
     key = text(row["key"])
@@ -248,11 +262,14 @@ def render(out, research, government, archive, today=None):
         draw_preview(folder / "preview.png", stamp, chart)
         render_page(folder / "index.html", rows, stamp, True, chart, [], earlier)
     keys = set()
+    # Use the same ID and batch as the dashboard. Never alter the archived files.
+    available = {(v["batch"], v["id"]) for v in research.get("inventory", research.get("videos", []))}
     for d in dates:
         folder = archive / d
         public = output / d
         public.mkdir(exist_ok=True)
         html = edition_search_headline((folder / "index.html").read_text(), d)
+        html = archived_video_links(html, available)
         (public / "index.html").write_text(search_metadata(html, d))
         shutil.copyfile(folder / "preview.png", public / "preview.png")
         keys.update(r["key"] for r in json.loads((folder / "rows.json").read_text()).values())
