@@ -52,7 +52,8 @@
       "evidence_quote",
       "viewpoints[0].evidence_quote",
       "viewpoints[1].evidence_quote",
-      "ticker_message"
+      "ticker_message",
+      "roles[0].evidence_quote"
     ],
     "literal_evidence_only": true,
     "quote_before": "Both agreed NATO Allies must maintain pressure on Russia and increase support for Ukraine through winter.",
@@ -79,6 +80,13 @@
       "The Prime Minister outlined the challenges posed by Made in Europe and set out his ambitions for a closer trading partnership with the EU to deliver growth in every postcode."
     ],
     "ticker_before": "UK and Poland PMs agree to sustain NATO pressure on Russia and boost UK-EU trade partnership ahead of summit.",
-    "ticker_message": "UK and Polish leaders agreed NATO allies should maintain pressure on Russia and increase winter support for Ukraine."
+    "ticker_message": "UK and Polish leaders agreed NATO allies should maintain pressure on Russia and increase winter support for Ukraine.",
+    "prior_role": {
+      "entity": "GBR",
+      "entity_code": "GBR",
+      "role": "readiness",
+      "evidence_quote": "Both agreed NATO Allies must maintain pressure on Russia and increase support for Ukraine through winter.",
+      "rationale": "The UK Prime Minister supports increased NATO readiness and support for Ukraine against Russian aggression."
+    }
   }
 ]

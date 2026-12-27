@@ -19,6 +19,11 @@ class MeetingEvidence(unittest.TestCase):
                        evidence_quote=pin['quote_before'], viewpoints=pin.get('prior_viewpoints') or [pin['prior_viewpoint']])
             if 'ticker_before' in pin:
                 row['ticker_message'] = pin['ticker_before']
+                row['roles'] = [pin['prior_role']]
+                for roles in ([], [dict(pin['prior_role'], role='changed')]):
+                    stale = dict(row, roles=roles)
+                    self.assertEqual(apply_confirmed_corrections([stale], pins), ([], [row['id']]))
+                    self.assertEqual(stale, dict(row, roles=roles))
                 self.assertTrue(copy_fact_issues(source, row))
                 self.assertFalse(copy_fact_issues(source + ' ' + row['ticker_message'], row))
                 stale = dict(row, ticker_message='Changed')
@@ -34,5 +39,6 @@ class MeetingEvidence(unittest.TestCase):
                 for v in row['viewpoints']:
                     self.assertIn(v['evidence_quote'], source)
                 if 'ticker_before' in pin:
+                    self.assertEqual(row['roles'], [dict(pin['prior_role'], evidence_quote=row['evidence_quote'])])
                     self.assertEqual(row['ticker_message'], pin['ticker_message'])
                     self.assertFalse(copy_fact_issues(source, row))
