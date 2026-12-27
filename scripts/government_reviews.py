@@ -38,14 +38,14 @@ def load_confirmed_corrections(path):
             raise ValueError(f'Invalid or duplicate government correction: {addition}')
         for row in rows:
             old = legacy_by_id.get(row['id'])
-            # A quote-only repair can coexist with a summary-only legacy review.
+            # A quote-only repair can coexist with a legacy summary or viewpoint review.
             # No labels, human edits or alternative source revisions can be merged.
-            if (old and set(old) == {'id','review_origin','source_url',
-                                     'source_evidence_fingerprint','english_summary'}
-                    and old['review_origin'] == 'source_reviewed_agent'
+            if (old and set(old) - {'id','review_origin','source_url',
+                                         'source_evidence_fingerprint'} in ({'english_summary'}, {'viewpoints'})
+                    and old.get('review_origin') == 'source_reviewed_agent'
                     and row.get('literal_evidence_only') is True
                     and row.get('review_scope') == ['evidence_quote']
-                    and all(old[key] and old[key] == row.get(key) for key in
+                    and all(old.get(key) and old[key] == row.get(key) for key in
                             ('id','review_origin','source_url','source_evidence_fingerprint'))):
                 old['literal_quote_followup'] = row
             elif old:
