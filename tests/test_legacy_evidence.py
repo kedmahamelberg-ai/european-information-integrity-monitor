@@ -9,6 +9,37 @@ from government_reviews import apply_confirmed_corrections
 
 
 class LegacyEvidence(unittest.TestCase):
+    def test_competition_statement_local_day_and_quote(self):
+        path = ROOT / 'data/government_corrections.d/2026-12-27-competition-statement.json'
+        pin, = json.loads(path.read_text())
+        from unittest.mock import patch
+        import collect_government_news as collector
+        markup = ('<meta name="dcterms.issued" content="2026-10-28">'
+                  '<script type="application/ld+json">{"@type":"NewsArticle",'
+                  '"datePublished":"2026-10-28T20:21:36"}</script>'
+                  '<div class="news-release-container"><p>' + pin['reviewed_source_text'] + '</p></div>')
+        with patch.object(collector, 'fetch', return_value=(None, markup.encode())):
+            info = collector.canada_cached_metadata(
+                {'url':pin['source_url'], 'published_at':'2026-10-29T04:00:00+00:00'}, {})
+            self.assertEqual(info['day'].isoformat(), '2026-10-28')
+        row = dict(pin['reviewed_identity'], id=pin['id'], country_code='CA',
+                   classification_status='provisional', publication_precision='day',
+                   published_date='2026-10-29', evidence_quote=pin['quote_before'])
+        for changes, edits in [({'human_reviewed': True}, {}), ({'source_reviewed': True}, {}),
+                               ({'publication_precision': 'instant'}, {}), ({'published_date':'2026-10-30'}, {}),
+                               ({'evidence_quote':'different'}, {}), ({}, {'statement_issued':'2026-10-29'}),
+                               ({}, {'statement_date_published':'2026-10-29T00:21:36'}),
+                               ({}, {'evidence_quote':'invented quote'})]:
+            item = dict(row, **changes)
+            self.assertFalse(apply_confirmed_corrections([item], [dict(pin, **edits)])[0])
+            self.assertEqual(item, dict(row, **changes))
+        item = row.copy()
+        for _ in range(2):
+            self.assertEqual(apply_confirmed_corrections([item], [pin]), ([row['id']], []))
+            self.assertEqual(item, dict(row, published_at='2026-10-28T04:00:00+00:00',
+                                        published_date='2026-10-28', evidence_quote=pin['evidence_quote'],
+                                        source_text_sha256=pin['source_text_sha256']))
+
     def test_exact_quote_only(self):
         folder = ROOT / 'data/government_corrections.d'
         pins = [pin for path in sorted(folder.glob('*-legacy-evidence*.json'))

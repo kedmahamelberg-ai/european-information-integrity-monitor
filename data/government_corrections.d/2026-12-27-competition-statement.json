@@ -1,0 +1,31 @@
+[
+  {
+    "id": "1b2fb8ba2cf5b34d309b",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T22:35:42.997332+00:00",
+    "source_url": "https://www.canada.ca/en/competition-bureau/news/2026/10/statement-from-the-interim-commissioner-of-competition-following-the-competition-tribunals-ruling-in-the-rogers-deceptive-marketing-case.html",
+    "reviewed_source_sha256": "45e5bc066181936de01ed10f8196f39cef2cd868da7a560c8f883ecd16404ad5",
+    "source_text_sha256": "45e5bc066181936de01ed10f8196f39cef2cd868da7a560c8f883ecd16404ad5",
+    "source_evidence_fingerprint": "5831627d42041cdaa356fcf856322fbeeb56a7b350baa612d8bba95edc332d3b",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/competition-bureau/news/2026/10/statement-from-the-interim-commissioner-of-competition-following-the-competition-tribunals-ruling-in-the-rogers-deceptive-marketing-case.html",
+      "title": "Statement from the Interim Commissioner of Competition following the Competition Tribunal’s ruling in the Rogers deceptive marketing case",
+      "published_at": "2026-10-29T04:00:00+00:00",
+      "source_text_chars": 2197,
+      "translated_text_chars": 2245
+    },
+    "review_note": "The opening sentence, dcterms.issued and datePublished agree on October 28. Restore the original quotation and Toronto publication day at existing day precision.",
+    "review_scope": [
+      "evidence_quote",
+      "published_date",
+      "published_at"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "The Competition Tribunal released its decision in the Bureau’s case against Rogers and ordered the company to pay a $15 million penalty",
+    "reviewed_source_text": "Statement from the Interim Commissioner of Competition following the Competition Tribunal’s ruling in the Rogers deceptive marketing case From: Competition Bureau Canada News release On October 28, 2026, Jeanne Pratt, Interim Commissioner of Competition, issued the following statement regarding the Competition Tribunal ruling in favour of the Competition Bureau: \"Today, the Competition Tribunal released its decision in the Bureau’s case against Rogers and ordered the company to pay a $15 million penalty in connection with the marketing of its Infinite wireless plans. The Bureau alleged that Rogers engaged in deceptive marketing by advertising its Infinite wireless plans as offering unlimited data despite a significant reduction in speed after using a set amount. As part of its decision, the Tribunal also ordered Rogers to publish a corrective notice and pay the Bureau’s legal costs. Canadians rely on accurate and truthful information when choosing essential services such as wireless plans. Misleading advertising can distort consumer choice, erode confidence in the marketplace, and disadvantage businesses that compete fairly. We look forward to the Tribunal publishing the details of its decision in the coming weeks.\" Quick facts On December 23, 2024, the Bureau filed an application with the Competition Tribunal. The matter was heard by the Competition Tribunal between March 30 and May 1, 2026. The full reasons supporting the Tribunal’s order are expected to be released within 10 business days. The Bureau obtained court orders to gather information and advance its investigation into Rogers’ marketing practices. The misleading advertising provisions of the Competition Act prohibit making any kind of false or misleading claim to promote a product, service or business interest. In 2017, the Bureau published guidance for advertisers in the telecommunications industry warning against enticing consumers with claims that promise unlimited services, only to impose additional mandatory fees or caps. Related products Tribunal's ruling in favour of the Bureau Associated links False or misleading representations The Deceptive Marketing Practices Digest — ‘Unlimited’ claims",
+    "evidence_quote": "Today, the Competition Tribunal released its decision in the Bureau’s case against Rogers and ordered the company to pay a $15 million penalty in connection with the marketing of its Infinite wireless plans.",
+    "statement_issued": "2026-10-28",
+    "statement_date_published": "2026-10-28T20:21:36",
+    "source_evidence_fingerprint_after": "8a6f748e4fc1c8aebcd596cb2ce79f79e688048f6f299e1b5bd6f154546bd2a1"
+  }
+]
