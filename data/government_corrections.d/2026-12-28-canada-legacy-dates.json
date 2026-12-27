@@ -1,0 +1,50 @@
+[
+  {
+    "id": "928a81ddd411553c9ab8",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/correctional-service/news/2026/11/recapture-of-inmate-from-saskatchewan-penitentiary--minimum-security-unit.html",
+    "reviewed_at": "2026-12-27T23:35:07.185600+00:00",
+    "legacy_issue_day": true,
+    "review_scope": [
+      "published_date",
+      "published_at"
+    ],
+    "review_note": "Use the opening Canada.ca publication dateline verified against the complete original. Retain the prior review and any event date in the copy.",
+    "issued": "2026-11-11",
+    "reviewed_source_text": "Recapture of inmate from Saskatchewan Penitentiary – Minimum security unit From: Correctional Service Canada News release November 11, 2026 – Saskatoon, Saskatchewan – Correctional Service Canada On November 11, 2026, at approximately 2:20 p.m., inmate Donald Buchanan was apprehended by the Saskatoon Police Service. This inmate had been unlawfully at large from the minimum security unit of Saskatchewan Penitentiary since September 13, 2025. The Correctional Service of Canada and Saskatchewan Penitentiary are conducting an investigation into the circumstances surrounding the incident. Ensuring the safety and security of its correctional institutions, staff, and the public remains the highest priority of the Correctional Service of Canada. - 30 -",
+    "reviewed_source_sha256": "84e12c76db9b122f680bd610ad1a30973ea7f9bca9f7933e05fd11486b2ae473",
+    "source_evidence_fingerprint": "88f50009ce40b9d6c031c4168e5603dfa5c2b1e0cf675452acc575ae0a8f1cbe",
+    "source_evidence_fingerprint_after": "adda2fae7ed865cd11747c3284b9de8c46f0f08249349eb348300d1466705ee5",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/correctional-service/news/2026/11/recapture-of-inmate-from-saskatchewan-penitentiary--minimum-security-unit.html",
+      "title": "Recapture of inmate from Saskatchewan Penitentiary – Minimum security unit",
+      "published_at": "2026-11-12T05:00:00+00:00",
+      "source_text_chars": 754,
+      "translated_text_chars": 721
+    }
+  },
+  {
+    "id": "85d3e473d6420fa1a802",
+    "review_origin": "source_reviewed_agent",
+    "source_url": "https://www.canada.ca/en/health-canada/news/2026/10/governments-of-canada-and-of-prince-edward-island-pei-to-make-healthcare-announcement-in-charlottetown.html",
+    "reviewed_at": "2026-12-27T23:35:07.187083+00:00",
+    "legacy_issue_day": true,
+    "review_scope": [
+      "published_date",
+      "published_at"
+    ],
+    "review_note": "Use the opening Canada.ca publication dateline verified against the complete original. Retain the prior review and any event date in the copy.",
+    "issued": "2026-10-01",
+    "reviewed_source_text": "Governments of Canada and of Prince Edward Island (PEI) to make healthcare announcement in Charlottetown From: Health Canada Media advisory October 1, 2026, Charlottetown, PEI – The Honourable Heath MacDonald, Minister of Agriculture and Agri-Food, on behalf of the Honourable Marjorie Michel, Minister of Health, the Honourable Premier of PEI, Rob Lantz, and the Honourable Cory Deagle, Minister of Health and Wellness for PEI, will make an important healthcare announcement to improve the cost of living for Islanders. There will be a media availability immediately following the announcement. Date October 2, 2026 Time 10:00 a.m. (ADT) Location The event will be held in-person at: UPEI Faculty of Medicine and Health Sciences Centre, Networking Space, 5 th floor 550 University Avenue Charlottetown, PEI C1A 4P3 Media may also join by Zoom: Webinar Registration Please indicate your name (first and last) and media outlet when joining the event. X: @GovCanHealth Facebook: Healthy Canadians",
+    "reviewed_source_sha256": "15d4052c1cfa247a0e0d21735514ed58139c2057b84d7e8d92afd46fde926086",
+    "source_evidence_fingerprint": "1824f23addd3463c6ddd6393542b9b0610ba12f03e6cbb9dbc4cbfddb06d135d",
+    "source_evidence_fingerprint_after": "631eb945926ce4c0cb11fc330e182c10cd87f99802104f791a9ed8ee66ea8fda",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/health-canada/news/2026/10/governments-of-canada-and-of-prince-edward-island-pei-to-make-healthcare-announcement-in-charlottetown.html",
+      "title": "Governments of Canada and of Prince Edward Island (PEI) to make healthcare announcement in Charlottetown",
+      "published_at": "2026-10-02T04:00:00+00:00",
+      "source_text_chars": 994,
+      "translated_text_chars": 1064
+    }
+  }
+]
