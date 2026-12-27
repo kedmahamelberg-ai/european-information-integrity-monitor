@@ -8,6 +8,8 @@ import re
 import tarfile
 import urllib.request
 
+from government_snapshot import MAX_SNAPSHOT_BYTES
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -59,7 +61,8 @@ def validate_archive(path):
                 raise ValueError('Saved Pages archive exceeds the recovery size limit')
             normalized = str(name)
             if normalized in required:
-                if normalized in seen or not member.isfile() or member.size > 25_000_000:
+                limit = MAX_SNAPSHOT_BYTES if normalized == 'government-data.json' else 25_000_000
+                if normalized in seen or not member.isfile() or member.size > limit:
                     raise ValueError('Duplicate or oversized public file in saved Pages archive')
                 seen.add(normalized)
                 required[normalized] = archive.extractfile(member).read()
