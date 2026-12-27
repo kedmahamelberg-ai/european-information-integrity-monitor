@@ -1,0 +1,122 @@
+[
+  {
+    "id": "649a2fc692f1d7d5efbc",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T16:36:17.631288+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/18/content_WS6afda7bec6d00ca5f9a0e6b0.html",
+    "reviewed_source_sha256": "66c8f5ca56aa22e945018c3427f9b6168211ebabe369ed330063545d0168ae57",
+    "source_text_sha256": "66c8f5ca56aa22e945018c3427f9b6168211ebabe369ed330063545d0168ae57",
+    "source_evidence_fingerprint": "3ce2a8190feccf91c1ac2e00d2388924407928a4b8b2eda75d41f739ef0d9181",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/18/content_WS6afda7bec6d00ca5f9a0e6b0.html",
+      "title": "APEC CEO Summit 2026 releases Shenzhen initiative, calling for shared prosperity in Asia-Pacific",
+      "published_at": "2026-11-17T16:00:00+00:00",
+      "source_text_chars": 1104,
+      "translated_text_chars": 1039
+    },
+    "review_note": "Restore a continuous passage from the complete official English release. Preserve classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "It calls for deepening an open regional economy, advancing inclusive growth through technological innovation, strengthening regional connectivity, and working together to achieve shared prosperity.",
+    "evidence_quote": "calling for deepening an open regional economy, driving inclusive growth through technological innovation, strengthening regional connectivity",
+    "reviewed_source_text": "SHENZHEN, Nov. 18 -- The Shenzhen initiative of the Asia-Pacific Economic Cooperation (APEC) CEO Summit 2026 was released on Wednesday, calling for deepening an open regional economy, driving inclusive growth through technological innovation, strengthening regional connectivity, and working together to achieve shared prosperity. This marks the first time in the 30-year history of the summit that an outcome document has been issued in the form of an initiative. The initiative states that, guided by four priority areas -- openness and inclusiveness, innovation-driven growth, greater connectivity and mutually beneficial cooperation -- the Asia-Pacific business community stands ready to work with all economies to fully implement the Putrajaya Vision 2040 and build an open, dynamic, resilient and peaceful Asia-Pacific community. It also calls for translating this year's APEC theme, \"Building an Asia-Pacific Community to Prosper Together,\" into concrete actions, so that the Asia-Pacific region continues to serve as the world's most dynamic engine of growth and a community of shared prosperity."
+  },
+  {
+    "id": "dae0e6925e336251ef7d",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T16:36:17.631903+00:00",
+    "source_url": "https://english.www.gov.cn/news/202610/10/content_WS6ac9b144c6d00ca5f9a0d999.html",
+    "reviewed_source_sha256": "ae7582ca0958cd1eb9fa5dc59b4700796da7fef33986dc1c4e4614cd8da9dbb5",
+    "source_text_sha256": "ae7582ca0958cd1eb9fa5dc59b4700796da7fef33986dc1c4e4614cd8da9dbb5",
+    "source_evidence_fingerprint": "0fada24451d642252ce666fdbae60cac9a9fddf834cb0425231e7191b54e3ca5",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/10/content_WS6ac9b144c6d00ca5f9a0d999.html",
+      "title": "Botswana's president to visit China",
+      "published_at": "2026-10-09T16:00:00+00:00",
+      "source_text_chars": 1438,
+      "translated_text_chars": 1420
+    },
+    "review_note": "Restore a continuous passage from the complete official English release. Preserve classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "China and Botswana are strategic partners, Mao said.",
+    "evidence_quote": "President of the Republic of Botswana Duma Gideon Boko will pay a state visit to China from Oct. 12 to 17",
+    "reviewed_source_text": "BEIJING, Oct. 9 -- At the invitation of Chinese President Xi Jinping, President of the Republic of Botswana Duma Gideon Boko will pay a state visit to China from Oct. 12 to 17, a Chinese foreign ministry spokesperson announced on Friday. Spokesperson Mao Ning told a daily press briefing that the upcoming visit will mark President Boko's first visit to China since assuming office. During the visit, President Xi will host a welcoming ceremony and a banquet for President Boko, and the two heads of state will hold talks, Mao said, adding that Premier Li Qiang and Chairman of the Standing Committee of the National People's Congress Zhao Leji will meet with him respectively. President Boko will also visit Fujian Province, she added. Noting that China and Botswana are strategic partners, Mao said that over the 51 years since the establishment of diplomatic relations, the two countries have upheld sincere friendship and mutually beneficial cooperation. \"We support each other on major issues concerning respective core interests, assist each other in times of disaster and epidemic, join hands on the journey toward modernization, and firmly stand on the right side of history on international affairs,\" Mao said. China is confident that the upcoming visit will elevate China-Botswana relations to a new height and further contribute to building an all-weather China-Africa community with a shared future for the new era, Mao added."
+  },
+  {
+    "id": "06179fa52d28b4a88c99",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T16:36:17.632678+00:00",
+    "source_url": "https://www.canada.ca/en/global-affairs/news/2026/10/minister-anand-meets-with-indias-prime-minister-modi.html",
+    "reviewed_source_sha256": "fb50398fc8fb4d35077da40d35635c7924f97146b3d8c2d592ddffbc7dbc2112",
+    "source_text_sha256": "fb50398fc8fb4d35077da40d35635c7924f97146b3d8c2d592ddffbc7dbc2112",
+    "source_evidence_fingerprint": "34cc5b0af043ffc5b929c6eb29e22fa11d92be02bc68037e496d9b75cdb917b9",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/global-affairs/news/2026/10/minister-anand-meets-with-indias-prime-minister-modi.html",
+      "title": "Minister Anand meets with India’s Prime Minister Modi",
+      "published_at": "2026-10-15T04:00:00+00:00",
+      "source_text_chars": 1577,
+      "translated_text_chars": 1615
+    },
+    "review_note": "Restore a continuous passage from the complete official English release. Preserve classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "welcomed the bilateral security dialogue held in India last week as part of ongoing security and law enforcement engagement at the National Security Advisor level.",
+    "evidence_quote": "They also welcomed the bilateral security dialogue that took place in India last week as part of ongoing security and law enforcement engagement",
+    "reviewed_source_text": "Minister Anand meets with India’s Prime Minister Modi From: Global Affairs Canada Readout October 15, 2026 – New Delhi, India - Global Affairs Canada Yesterday, the Honourable Anita Anand, Minister of Foreign Affairs, met with the Prime Minister of India, Narendra Modi. During her second meeting with Prime Minister Modi, Minister Anand congratulated him on 25 years of public service, highlighted the significant progress made on the Canada-India joint roadmap and discussed ways to deepen cooperation between Canada and India in key areas of shared interest, including energy, education, culture and technology. They also welcomed the bilateral security dialogue that took place in India last week as part of ongoing security and law enforcement engagement at the National Security Advisor level. Minister Anand and Prime Minister Modi discussed the importance of concluding a comprehensive economic partnership agreement by the end of the year and highlighted the Team Canada Trade Mission led by International Trade Minister Maninder Sidhu as a tangible example of growing the economic partnership, expansion of bilateral trade and advancing Canada’s broader engagements in the Indo-Pacific. Minister Anand said she looked forward to welcoming Prime Minister Modi in Canada in December. Related products Minister Anand to travel to India and the United Arab Emirates Minister Anand meets with India’s Minister of External Affairs Prime Minister Carney speaks with Prime Minister of India Narendra Modi Associated links Canada-India relations Canada’s Indo-Pacific Strategy"
+  },
+  {
+    "id": "d9188b8f4adb80e86c6e",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T16:36:17.632857+00:00",
+    "source_url": "https://www.canada.ca/en/department-national-defence/news/2026/11/statement-from-the-minister-of-national-defence-on-cadet-program.html",
+    "reviewed_source_sha256": "b8954be3e65410fcaa14851587927e1e9b71abc23a745a2f33fd8b0f8fa33619",
+    "source_text_sha256": "b8954be3e65410fcaa14851587927e1e9b71abc23a745a2f33fd8b0f8fa33619",
+    "source_evidence_fingerprint": "7b3b0a1526457e3c87c58fa9c557103ad2998a371af24859b3eeb0c174e0279e",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/department-national-defence/news/2026/11/statement-from-the-minister-of-national-defence-on-cadet-program.html",
+      "title": "Statement from the Minister of National Defence on Cadet Program",
+      "published_at": "2026-11-23T05:00:00+00:00",
+      "source_text_chars": 1585,
+      "translated_text_chars": 1599
+    },
+    "review_note": "Restore a continuous passage from the complete official English release. Preserve classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "additional funding will be provided to ensure that all Cadet and Junior Canadian Rangers activities can continue as planned.",
+    "evidence_quote": "additional funding will be provided to make sure that all Cadet and Junior Canadian Rangers activities can continue as planned.",
+    "reviewed_source_text": "Statement from the Minister of National Defence on Cadet Program From: National Defence Statement November 23, 2026– Ottawa, ON – National Defence / Canadian Armed Forces The Honourable Minister of National Defence, David J. McGuinty, issued the following statement on the Cadet and Junior Canadian Rangers programs: “Over the past few days, we have heard from parents and community leaders from across the country who shared their concerns about the Cadet and Junior Canadian Rangers programs funding and planned activities. “The Cadet and Junior Canadian Rangers Programs are two of Canada's most valuable youth development programs, and they continue to have a positive impact on tens of thousands of young people and their families every year. Participation has increased by 59% over the last three years, a clear sign of the value that Canadians place on these programs. This increase is an incredible success story. “To support this growth, the Department of National Defence and the Canadian Armed Forces have reviewed their funding allocations and confirmed that additional funding will be provided to make sure that all Cadet and Junior Canadian Rangers activities can continue as planned. “Our priority is to ensure that the Cadet and Junior Canadian Rangers Programs have the funding and resources required to serve cadets and Junior Canadian Rangers through this fiscal year and beyond. “These programs have a bright future. As participation continues to grow, so too will our commitment to the young Canadians, families, and communities who have made them such a success.”"
+  },
+  {
+    "id": "7e3e5f47721d17382d1a",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-27T16:36:17.633123+00:00",
+    "source_url": "https://www.canada.ca/en/transport-canada/news/2026/10/transport-minister-steven-mackinnon-announces-new-leadership-appointments-at-via-rail-and-catsa.html",
+    "reviewed_source_sha256": "d593b953d71954a5fa53fccdfb85449af38f3827f75787b904767b4af31a68d6",
+    "source_text_sha256": "d593b953d71954a5fa53fccdfb85449af38f3827f75787b904767b4af31a68d6",
+    "source_evidence_fingerprint": "d42a8b388e6f9beb4df543c347ac5b2b694dd259123dffd17dc1acd93f63149a",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/transport-canada/news/2026/10/transport-minister-steven-mackinnon-announces-new-leadership-appointments-at-via-rail-and-catsa.html",
+      "title": "Transport Minister Steven MacKinnon announces new leadership appointments at VIA Rail and CATSA",
+      "published_at": "2026-10-07T04:00:00+00:00",
+      "source_text_chars": 1861,
+      "translated_text_chars": 1888
+    },
+    "review_note": "Restore a continuous passage from the complete official English release. Preserve classification.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "announced today the appointments of Mathieu Paquette as President and Chief Executive Officer of VIA Rail, and Neil Parry as Chief Executive Officer of the Canadian Air Transport Security Authority (CATSA)",
+    "evidence_quote": "Mathieu Paquette, as VIA Rail President and Chief Executive Officer, and Neil Parry as Chief Executive Officer of the Canadian Air Transport Security Authority (CATSA)",
+    "reviewed_source_text": "Transport Minister Steven MacKinnon announces new leadership appointments at VIA Rail and CATSA From: Transport Canada News release October 7, 2026 Ottawa, Ontario Transport Canada The Minister of Transport and Leader of the Government in the House of Commons, the Honourable Steven MacKinnon, announced today the appointments of Mathieu Paquette, as VIA Rail President and Chief Executive Officer, and Neil Parry as Chief Executive Officer of the Canadian Air Transport Security Authority (CATSA), each for a five-year term. Mr. Paquette brings extensive leadership experience, with over 25 years across the transportation, mining and manufacturing sectors, including serving as Chief Communication and Human Resources Officer at VIA Rail. He has served as interim CEO since February 2026. Mr. Parry brings extensive organizational experience, with over 20 years at CATSA, where he has served as interim President and CEO since June 2025. Prior to that, he held other senior leadership positions such as CATSA’s Senior Vice-President and Vice-President, Operations. Quotes “I would like to congratulate Mr. Paquette and Mr. Parry on their appointments. These talented leaders bring valuable experience and a commitment to serving Canadians and building a stronger, more connected transportation system. I look forward to the positive contributions they will make in their new roles.” The Honourable Steven MacKinnon Minister of Transport and the Leader of the Government in the House of Commons Quick facts The Minister of Transport is responsible for one of the largest portfolios in the Government of Canada with 54 portfolio organizations , which include: 9 Crown corporations 4 administrative tribunal/agencies 21 airport authorities 17 Canada port authorities Associated links CATSA Leadership and Governance VIA Rail Board of Directors and Executive team"
+  }
+]

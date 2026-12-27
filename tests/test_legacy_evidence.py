@@ -13,7 +13,7 @@ class LegacyEvidence(unittest.TestCase):
         folder = ROOT / 'data/government_corrections.d'
         pins = [pin for path in sorted(folder.glob('*-legacy-evidence*.json'))
                 for pin in json.loads(path.read_text())]
-        self.assertGreaterEqual(len(pins), 27)
+        self.assertGreaterEqual(len(pins), 32)
         self.assertEqual(len(pins), len({pin['id'] for pin in pins}))
         for pin in pins:
             self.assertNotIn(pin['quote_before'], pin['reviewed_source_text'])
@@ -52,3 +52,10 @@ class LegacyEvidence(unittest.TestCase):
             self.assertEqual(apply_confirmed_corrections([row], reviews), ([row['id']], []))
             self.assertEqual(row['english_summary'], review['english_summary'])
             self.assertEqual(row['evidence_quote'], pin['evidence_quote'])
+
+    def test_inline_markup_spacing(self):
+        from audit_government_sources import literal_audit_match
+        self.assertTrue(literal_audit_match('enforcing the Fisheries Act . Anyone', 'enforcing the Fisheries Act.'))
+        self.assertFalse(literal_audit_match('enforcing the Fisheries Act . Anyone', 'enforcing the Act.'))
+        self.assertFalse(literal_audit_match('cost 5 .25 million', 'cost 5.25 million'))
+        self.assertFalse(literal_audit_match('Fisheries Act . Anyone', 'Fisheries Act, Anyone'))
