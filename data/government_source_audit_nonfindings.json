@@ -93,5 +93,17 @@
     "review_evidence": "The complete Donnacona release contains the saved sentence verbatim, including opening The and final period. Both also appear in the auditor’s own evidence. The article’s original spelling is preserved. No other allegation is dismissed.",
     "reviewed_at": "2026-12-28",
     "correction_reference": "data/government_corrections.d/2026-12-28-csc-quotations.json"
+  },
+  "ebf31930381dfd63e5d1": {
+    "source_url": "https://www.canada.ca/en/correctional-service/news/2026/11/seizure-of-contraband-and-unauthorized-items-at-donnacona-institution.html",
+    "record_fingerprint": "32acb86c881ec0ef154e45722d35930f99db0a502f6a62ffa7a1097511c76066",
+    "issue_sha256": [
+      "6963eaf43bace5d165561fb90f2aa0d6b2345879a0d179d851891cd25c129666"
+    ],
+    "official_title": "Seizure of contraband and unauthorized items at Donnacona Institution",
+    "official_local_date": "2026-11-17",
+    "review_evidence": "The complete 17 November release spells the drug metamphetamine. The evidence field quotes that sentence literally. The English summary normalizes the spelling to methamphetamine, as the auditor itself acknowledges. The allegation names no factual discrepancy.",
+    "reviewed_at": "2026-12-28",
+    "correction_reference": "data/government_corrections.d/2026-12-28-institutional-safety.json"
   }
 }
