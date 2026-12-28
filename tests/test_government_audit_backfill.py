@@ -15,6 +15,17 @@ import government_audit_backfill as backfill
 
 
 class AuditBackfillTests(unittest.TestCase):
+    def test_donnacona_literal_spelling_is_bound_to_exact_record_and_objection(self):
+        fixture = json.loads((Path(__file__).parent / "fixtures/donnacona-nov17.json").read_text())
+        item, issue = fixture["item"], fixture["issue"]
+        self.assertIn("metamphetamine", item["evidence_quote"])
+        self.assertIn("methamphetamine", item["english_summary"])
+        self.assertTrue(audit.source_reviewed_nonfinding(item, issue))
+        for name in ("source_text_sha256", "english_summary", "evidence_quote", "url"):
+            self.assertFalse(audit.source_reviewed_nonfinding(dict(item, **{name:"changed"}), issue))
+        self.assertFalse(audit.source_reviewed_nonfinding(item, dict(issue, explanation="Different allegation")))
+
+
     def setUp(self):
         self.items=[{'id':str(i),'country_code':'US','url':f'https://example.test/{i}',
                      'published_date':'2026-12-05','classification_status':'provisional',

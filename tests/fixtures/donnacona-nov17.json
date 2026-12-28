@@ -1,0 +1,45 @@
+{
+  "item": {
+    "title": "Seizure of contraband and unauthorized items at Donnacona Institution",
+    "published_at": "2026-11-17T05:00:00+00:00",
+    "published_date": "2026-11-17",
+    "publication_precision": "day",
+    "country": "Canada",
+    "english_summary": "Staff seized contraband and unauthorized items, including methamphetamine, steroids, tobacco, weapons, and phones, at Donnacona Institution on November 10, 2026. CSC put the estimated institutional value at $78,300 and described its security measures and anonymous tip line.",
+    "ticker_message": "Correctional Service Canada estimates the institutional value of items seized at Donnacona at $78,300.",
+    "relevance": "related",
+    "topics": [
+      "other_security"
+    ],
+    "roles": [
+      {
+        "entity": "Correctional Service Canada",
+        "entity_code": "CAN",
+        "role": "readiness",
+        "evidence_quote": "CSC is heightening measures to prevent contraband from entering its institutions in order to help ensure a safe and secure environment for everyone.",
+        "rationale": "CSC describes active measures to prevent contraband and improve institutional security."
+      }
+    ],
+    "viewpoints": [
+      {
+        "speaker": "Correctional Service Canada",
+        "summary": "CSC reports a contraband seizure and describes prevention and reporting measures to protect institutional safety.",
+        "target": "Contraband entering federal correctional institutions",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "CSC is heightening measures to prevent contraband from entering its institutions in order to help ensure a safe and secure environment for everyone."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "short_rationale": "Correctional Service Canada describes searches and contraband controls to protect visitors, inmates and staff at federal institutions.",
+    "evidence_quote": "The contraband and unauthorized items seized included metamphetamine, steroids, tobacco, edged weapons and cell phones.",
+    "id": "ebf31930381dfd63e5d1",
+    "url": "https://www.canada.ca/en/correctional-service/news/2026/11/seizure-of-contraband-and-unauthorized-items-at-donnacona-institution.html",
+    "source_text_sha256": "afb4189d8ce5958ab93dd042b8ab25acac28376a70ae4b9b4220346c468ed6a4"
+  },
+  "issue": {
+    "field": "evidence_quote",
+    "kind": "source_extraction",
+    "evidence": "The contraband and unauthorized items seized included metamphetamine, steroids, tobacco, edged weapons and cell phones.",
+    "explanation": "The saved quote reproduces the article’s wording, including its spelling “metamphetamine.” It does not support changing it to “methamphetamine” in the summary, but the summary’s spelling is a harmless correction rather than a factual mismatch."
+  }
+}
