@@ -4520,6 +4520,12 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
              "deportation of criminal offenders generally. Keep detention and deportation "
              "propositions separate, and retain attribution and proposed versus enacted status.")
     if classification or topic_review or topic_candidates:
+        task += (" Prison contraband seizures, police cooperation or a general warning about "
+                 "possible trafficking alone do not establish terrorism_organised_crime. "
+                 "Require evidence of terrorism or organised criminal activity. Drug possession "
+                 "alone cannot establish health_biosecurity without a collective health threat or "
+                 "response. Where concrete controls protect inmates, staff and visitors and no "
+                 "specific topic applies, consider other_security for institutional safety.")
         task += (" An administrative cabinet list does not become a security narrative "
                  "because it mentions proposed technical documentation for a border "
                  "crossing, a water system serving a ski centre, or a ministry unit "

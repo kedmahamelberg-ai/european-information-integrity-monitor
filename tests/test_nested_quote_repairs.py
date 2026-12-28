@@ -16,7 +16,8 @@ class NestedQuoteTests(unittest.TestCase):
 
     def row(self, pin):
         return dict(copy.deepcopy(pin['quote_context']), **pin['reviewed_identity'],
-                    id=pin['id'], classification_status='provisional')
+                    id=pin['id'], classification_status='provisional', related=True,
+                    country_code='CA', **copy.deepcopy(pin.get('institutional_security_review', {})))
 
     def test_exact_source_and_replay(self):
         for pin in self.pins:
@@ -42,3 +43,16 @@ class NestedQuoteTests(unittest.TestCase):
             prior = copy.deepcopy(item)
             self.assertEqual(apply_confirmed_corrections([item], [dict(pin, **edits)]), ([], [pin['id']]))
             self.assertEqual(item, prior)
+
+    def test_institutional_security_requires_exact_prior_topics(self):
+        for pin in self.pins:
+            if "institutional_security_review" not in pin:
+                continue
+            row = self.row(pin)
+            stale = dict(row, topics=['other_security', 'cyber'])
+            self.assertEqual(apply_confirmed_corrections([stale], [pin]), ([], [pin['id']]))
+            self.assertEqual(stale['topics'], ['other_security', 'cyber'])
+            self.assertEqual(apply_confirmed_corrections([row], [pin]), ([pin['id']], []))
+            self.assertEqual(row['topics'], ['other_security'])
+            self.assertEqual(row['primary_narrative'], 'other_security')
+            self.assertEqual(row['secondary_narratives'], [])
