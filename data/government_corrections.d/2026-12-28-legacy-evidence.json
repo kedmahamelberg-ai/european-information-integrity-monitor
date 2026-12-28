@@ -1,0 +1,50 @@
+[
+  {
+    "id": "4d016dd34a385fe6bdac",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T01:37:17.441010+00:00",
+    "source_url": "https://www.canada.ca/en/global-affairs/news/2026/11/minister-sidhu-meets-with-indonesian-and-singaporean-partners-to-advance-trade-and-investment-priorities.html",
+    "reviewed_source_sha256": "5f766e958cc7c012b0b224b0d393c70ed8634619ea1b07b265b62667ac26e196",
+    "source_text_sha256": "5f766e958cc7c012b0b224b0d393c70ed8634619ea1b07b265b62667ac26e196",
+    "source_evidence_fingerprint": "bc442642194dd4adad4b966d3b74c965b227ab2af6619d2f56ac3f3149dceabb",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/global-affairs/news/2026/11/minister-sidhu-meets-with-indonesian-and-singaporean-partners-to-advance-trade-and-investment-priorities.html",
+      "title": "Minister Sidhu meets with Indonesian and Singaporean partners to advance trade and investment priorities",
+      "published_at": "2026-11-16T05:00:00+00:00",
+      "source_text_chars": 2630,
+      "translated_text_chars": 2681
+    },
+    "review_note": "Use a continuous quotation from the verified original English release. Preserve the existing classification and publication day.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "a Canada-Singapore economic partnership framework focused on sectors such as energy, food security, two-way investment, emerging technology and supply-chain resilience.",
+    "reviewed_source_text": "Minister Sidhu meets with Indonesian and Singaporean partners to advance trade and investment priorities From: Global Affairs Canada Readout November 16, 2026 - Manila, Philippines - Global Affairs Canada The Honourable Maninder Sidhu, Minister of International Trade, met with Airlangga Hartarto, Indonesia’s Coordinating Minister for Economic Affairs, and Gan Kim Yong, Singapore’s Deputy Prime Minister and Minister for Trade and Industry, on the margins of the ASEAN Summit in Manila. The ministers acknowledged the substantial conclusion of the ASEAN-Canada free trade agreement. Minister Sidhu encouraged continued engagement to finalize the negotiations, which will deliver tangible benefits for businesses, workers and investors across the region. Once in force, this agreement will lower trade barriers, expand market access and create more predictable conditions for businesses in Canada and the ASEAN region. It is expected to add nearly $2 billion to Canada’s GDP and create nearly 14,000 Canadian jobs, including in agriculture and manufacturing. Ministers Sidhu and Hartarto discussed building on the December 1, 2026, entry into force of the Canada-Indonesia comprehensive economic partnership agreement (CEPA) . They agreed on the importance of helping businesses seize new opportunities under the CEPA, including improved market access, predictability and protection for investors, as well as enhancing cooperation in sectors such as agri-food and seafood, mining and energy and the digital economy. During the meeting between Minister Sidhu and Deputy Prime Minister Gan, the ministers welcomed progress on establishing a Canada-Singapore economic partnership framework, focused on sectors such as energy, food security, two-way investment, emerging technology and supply-chain resilience. They also discussed expanding trade and investment cooperation in the Indo-Pacific to drive economic growth and create new opportunities for workers and businesses, including through business missions. Associated links Canada concludes negotiations for two new free trade agreements with the Philippines and ASEAN – unlocking greater access to a market of more than 700 million people for Canadian businesses Minister Sidhu meets with Indonesia’s Coordinating Minister for Economic Affairs Minister Sidhu meets with Singapore’s Deputy Prime Minister and Minister for Trade and Industry Canada-Indonesia relations Doing business in Indonesia Canada-Indonesia Comprehensive Economic Partnership Agreement Canada-Singapore relations Doing business in Singapore Canada-ASEAN free trade agreement Canada’s Indo-Pacific Strategy",
+    "evidence_quote": "the ministers welcomed progress on establishing a Canada-Singapore economic partnership framework, focused on sectors such as energy, food security, two-way investment, emerging technology and supply-chain resilience."
+  },
+  {
+    "id": "a4e2239cf7e33de8f33f",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T01:37:17.442184+00:00",
+    "source_url": "https://www.canada.ca/en/health-canada/news/2026/10/government-of-canada-announces-appointment-of-dr-george-mutwiri-to-thecanadian-institutes-of-health-research-governing-council.html",
+    "reviewed_source_sha256": "ebcd76532a3b08ba294355843843bb01c7ee1caee6d24872f95cdefcb21daec9",
+    "source_text_sha256": "ebcd76532a3b08ba294355843843bb01c7ee1caee6d24872f95cdefcb21daec9",
+    "source_evidence_fingerprint": "0da3d4a22d787c205714531b156647e43bbc3a3fd7a2a46bec752caa176bec8f",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/health-canada/news/2026/10/government-of-canada-announces-appointment-of-dr-george-mutwiri-to-thecanadian-institutes-of-health-research-governing-council.html",
+      "title": "Government of Canada announces appointment of Dr. George Mutwiri to the Canadian Institutes of Health Research Governing Council",
+      "published_at": "2026-10-13T04:00:00+00:00",
+      "source_text_chars": 2708,
+      "translated_text_chars": 2704
+    },
+    "review_note": "Use a continuous quotation from the verified original English release. Preserve the existing classification and publication day.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "Today, the Honourable Marjorie Michel, Minister of Health, announced the appointment of Dr. George Mutwiri to the Governing Council of the Canadian Institutes of Health Research (CIHR).",
+    "reviewed_source_text": "Government of Canada announces appointment of Dr. George Mutwiri to the Canadian Institutes of Health Research Governing Council From: Health Canada News release October 13, 2026 | Ottawa, Ontario | Health Canada Today, the Honourable Marjorie Michel, Minister of Health, announced the appointment of Dr. George Mutwiri to the Canadian Institutes of Health Research (CIHR) Governing Council . Dr. Mutwiri brings his expertise in the research and development of vaccines and immunotherapeutic agents to the Governing Council. He is the Executive Director of the School of Public Health at the University of Saskatchewan where he is also a professor and a research fellow at the Vaccine and Infectious Disease Organization. Dr. Mutwiri holds a PhD in immunology and microbiology from the University of Guelph and has worked as a postgraduate research microbiologist at the University of California. His research has focused on vaccine discovery, formulation and exploring approaches to improve the efficacy of vaccines and immunotherapeutic agents against diseases, such as influenza, measles, hepatitis B, SARS and Ebola. CIHR creates new scientific knowledge and enables its translation into improved health, more effective health services and products, and a strengthened Canadian health care system. The Government of Canada is committed to appointing highly-qualified candidates to best serve the interests of Canadians and is committed to open, transparent, and merit-based processes for selecting Governor in Council appointees. Appointees play a fundamental role in Canadian democracy as they serve on commissions, boards, Crown corporations, agencies and tribunals across the country. Quotes “It’s a pleasure to welcome Dr. George Mutwiri to the Canadian Institutes of Health Research Governing Council. Dr. Mutwiri’s experience in vaccine research to prevent infectious diseases and his commitment to public health leadership to meet the needs and challenges of today, and the future, will be a great asset to the Council.” The Honourable Marjorie Michel Minister of Health Quick facts The Canadian Institutes of Health Research (CIHR) is an independent agency accountable to Parliament through the Minister of Health. Composed of 13 institutes , CIHR provides leadership and support to health researchers and trainees across Canada. CIHR is governed by a Governing Council of up to 18 members who are appointed by the Governor in Council and who possess a unique background and an outstanding skill set to advance health research in the overall interests of Canadians. Associated links Dr. George Mutwiri – Biography: Governing Council Canadian Institutes of Health Research (CIHR) Governing Council",
+    "evidence_quote": "Today, the Honourable Marjorie Michel, Minister of Health, announced the appointment of Dr. George Mutwiri to the Canadian Institutes of Health Research (CIHR) Governing Council"
+  }
+]
