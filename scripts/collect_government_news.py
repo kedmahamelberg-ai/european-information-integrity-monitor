@@ -4525,7 +4525,10 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                  "Require evidence of terrorism or organised criminal activity. Drug possession "
                  "alone cannot establish health_biosecurity without a collective health threat or "
                  "response. Where concrete controls protect inmates, staff and visitors and no "
-                 "specific topic applies, consider other_security for institutional safety.")
+                 "specific topic applies, consider other_security for institutional safety. "
+                 "Seizing a phone alone does not establish a cyber threat. Preserve whether "
+                 "measures are ongoing or completed and use the stated value instead of "
+                 "calling a seizure major without source support.")
         task += (" An administrative cabinet list does not become a security narrative "
                  "because it mentions proposed technical documentation for a border "
                  "crossing, a water system serving a ski centre, or a ministry unit "
