@@ -1,0 +1,35 @@
+[
+  {
+    "id": "01126ad6979ab3c0c3cb",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T20:36:48.642200+00:00",
+    "source_url": "https://www.canada.ca/en/public-services-procurement/news/2026/10/minister-lightbound-to-hold-media-scrum-in-beaupre.html",
+    "reviewed_source_sha256": "68d9d5ce522c03d9f19aceb299965fd043006cf73177c051ccd20b9ab867cdb9",
+    "source_evidence_fingerprint": "c47e1f7aaa0e3d0f68dc9816d050da0992653bd8d84fb6677f8af102a356dcc9",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/public-services-procurement/news/2026/10/minister-lightbound-to-hold-media-scrum-in-beaupre.html",
+      "title": "Minister Lightbound to hold media scrum in Beaupré",
+      "published_at": "2026-10-08T04:00:00+00:00",
+      "source_text_chars": 1036,
+      "translated_text_chars": 1036
+    },
+    "review_note": "Restore the contiguous official wording of the factory visit and media scrum. The original source was intact. The saved viewpoint paraphrased the verb inside a quotation.",
+    "quote_context": {
+      "evidence_quote": "",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Public Services and Procurement Canada",
+          "summary": "The advisory announces that Minister Joël Lightbound will meet factory workers in Beaupré and take part in a media scrum related to the mega productivity deduction.",
+          "target": "Minister Lightbound’s scheduled visit and media scrum in Beaupré",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "will meet workers at a factory in Beaupré, where he will take part in a media scrum"
+        }
+      ]
+    },
+    "reviewed_source_text": "Minister Lightbound to hold media scrum in Beaupré From: Public Services and Procurement Canada Media advisory October 8, 2026 – Montréal, Quebec The Honourable Joël Lightbound, Minister of Government Transformation, Public Works and Procurement and Quebec Lieutenant, will meet workers at a factory in Beaupré where he will participate in a media scrum as part of the mega productivity deduction. Please note that all details are subject to change. All times are local. Date: October 9 Time: 10 am Location: Beaupré, Quebec Notes for media Media wishing to attend this media scrum are asked to confirm their participation by sending their full name and the name of the media organization they represent to the Public Services and Procurement Canada Media Relations team at media@pwgsc-tpsgc.gc.ca by October 8, at 4 pm. Please include “RSVP for October 9 Media Scrum” in the subject line of the email. Event location details will be shared once media are registered. Media attending the event are asked to arrive no later than 9:50 am.",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "will meet workers at a factory in Beaupré where he will participate in a media scrum as part of the mega productivity deduction."
+    }
+  }
+]
