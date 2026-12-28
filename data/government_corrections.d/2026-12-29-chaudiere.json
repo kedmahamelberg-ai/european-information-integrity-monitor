@@ -1,0 +1,68 @@
+[
+  {
+    "id": "5262b56a2caaabfc3f6f",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T23:37:19.119481+00:00",
+    "source_url": "https://www.canada.ca/en/public-services-procurement/news/2026/10/overnight-closures-of-chaudiere-crossing-to-motorists.html",
+    "reviewed_source_sha256": "395c0190ca92a7a0cb91578b95778f80d2469df0980865883b38ba8605a36076",
+    "source_evidence_fingerprint": "5cbf501b659e4b25b0871ab5367921ec1b5b4ebc2e7782fa7f0e4aedbadaa9b2",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/public-services-procurement/news/2026/10/overnight-closures-of-chaudiere-crossing-to-motorists.html",
+      "title": "Overnight closures of Chaudière Crossing to motorists",
+      "published_at": "2026-10-26T04:00:00+00:00",
+      "source_text_chars": 1307,
+      "translated_text_chars": 1313
+    },
+    "review_note": "Restore the named crossing in the overnight closure quotation.",
+    "quote_context": {
+      "evidence_quote": "These temporary closures are necessary to ensure the safety of users and workers while rehabilitation activities are carried out.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Public Services and Procurement Canada",
+          "summary": "PSPC announces overnight closures of the Chaudière Crossing to accommodate rehabilitation work and protect users and workers, with detours for motorists, pedestrians and cyclists.",
+          "target": "Temporary overnight closures and detours at the Chaudière Crossing",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "The crossing will be fully closed to motorists to accommodate rehabilitation work"
+        }
+      ]
+    },
+    "reviewed_source_text": "Overnight closures of Chaudière Crossing to motorists From: Public Services and Procurement Canada Media advisory For immediate release Gatineau, Quebec, October 26, 2026 – Public Services and Procurement Canada (PSPC) wishes to advise users that the Chaudière Crossing will be fully closed to motorists to accommodate rehabilitation work as part of the Southern Structures Renewal Project, according to the following schedule: Wednesday, October 28, to Saturday, November 7, each night from 8 pm to 5 am During this period, motorists will be detoured via the Portage Bridge, and heavy trucks will be directed to the Macdonald-Cartier Bridge. Local traffic will be permitted between Alexandre-Taché Boulevard and Zaida Eddy Private. Appropriate signage will be in place to guide road users along the detour routes. The crossing will also be closed to pedestrians and cyclists during these overnight closures. They will be directed along a signed detour route via Chaudière Private and the Ottawa River Pathway. These temporary closures are necessary to ensure the safety of users and workers while rehabilitation activities are carried out. The schedule may change depending on weather conditions. PSPC encourages users to exercise caution when travelling on the crossing and thanks them for their patience.",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "Public Services and Procurement Canada (PSPC) wishes to advise users that the Chaudière Crossing will be fully closed to motorists to accommodate rehabilitation work as part of the Southern Structures Renewal Project"
+    }
+  },
+  {
+    "id": "791bd6e592a5f592fec7",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T23:37:19.120106+00:00",
+    "source_url": "https://www.canada.ca/en/public-services-procurement/news/2026/10/overnight-alternating-lane-closure-on-chaudiere-crossing.html",
+    "reviewed_source_sha256": "85722a38ad686197adb9e879593f6513dafd8363519c85355c8ed0d93efe658e",
+    "source_evidence_fingerprint": "fbe1d2c9875d11c58fdc1e85b741703453a5f1052ac068e2fbe4a3c3d4cc3dcd",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/public-services-procurement/news/2026/10/overnight-alternating-lane-closure-on-chaudiere-crossing.html",
+      "title": "Overnight alternating lane closure on Chaudière Crossing",
+      "published_at": "2026-10-07T04:00:00+00:00",
+      "source_text_chars": 1305,
+      "translated_text_chars": 1317
+    },
+    "review_note": "Preserve the department name and parenthesized acronym exactly in the alternating lane notice.",
+    "quote_context": {
+      "evidence_quote": "The alternating lane closure is required to allow the work to be carried out safely.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Public Services and Procurement Canada",
+          "summary": "PSPC announces an overnight alternating lane closure on the Union Bridge of the Chaudière Crossing for asphalt repairs and advises motorists and cyclists to expect delays and follow safety directions.",
+          "target": "Overnight bridge maintenance and traffic arrangements",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "PSPC wishes to inform motorists that an alternating lane closure will be in effect on the Union Bridge of the Chaudière Crossing"
+        }
+      ]
+    },
+    "reviewed_source_text": "Overnight alternating lane closure on Chaudière Crossing From: Public Services and Procurement Canada Media advisory Gatineau, Quebec, October 7, 2026 – Public Services and Procurement Canada (PSPC) wishes to inform motorists that an alternating lane closure will be in effect on the Union Bridge of the Chaudière Crossing to allow asphalt repair work to be carried out during the following period: Thursday, October 8, at 8 pm, to Friday, October 9, at 5 am During this time, only one lane will remain open, with alternating traffic in both directions. Traffic signage will be in place, and flag persons will direct traffic. Motorists should expect delays. One cycling lane will remain open on an alternating basis. Cyclists will be directed to share the available cycling lane. To ensure the safety of all users, cyclists will be required to dismount and walk their bicycles through the work area. The pedestrian path will remain open. The planned maintenance work involves rehabilitation of the asphalt on the north approach of the Union Bridge. The alternating lane closure is required to allow the work to be carried out safely. The work schedule may change depending on weather conditions. PSPC encourages users to exercise caution when travelling on the crossing and thanks them for their patience.",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "Public Services and Procurement Canada (PSPC) wishes to inform motorists that an alternating lane closure will be in effect on the Union Bridge of the Chaudière Crossing to allow asphalt repair work to be carried out"
+    }
+  }
+]
