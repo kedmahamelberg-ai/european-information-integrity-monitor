@@ -12,7 +12,7 @@ import tempfile
 import time
 from validation import compare
 from warm_worker import WarmWorker
-from timing import inspect, reconcile, VERSION
+from timing import inspect, reconcile, VERSION, needs_timing_retry
 
 def main():
     parser = argparse.ArgumentParser()
@@ -64,8 +64,7 @@ def main():
         def due(a):
             if a['status'] in transient:
                 return now-dt.datetime.fromisoformat(a['checked_at']) >= dt.timedelta(days=1)
-            return (a.get('timing_version') != VERSION and a['status'] in
-                    {'speech_coverage_incomplete', 'alignment_unavailable'})
+            return needs_timing_retry(a)
         done={key for key, attempt in latest_attempt.items() if not due(attempt)}
         saved.update(a['video_id'] for a in attempts if a.get('complete') is True)
         for vid in dict.fromkeys(args.ids):
@@ -101,8 +100,11 @@ def main():
                         result=json.loads((folder/'candidate.json').read_text())
                         words=result['words']
                         reason, coverage, invalid = inspect(words,regions,duration)
-                        base.update(timing_version=VERSION, native_timing_reason=reason,
-                                    native_invalid_words=invalid, native_coverage=coverage)
+                        initial=result.pop('first_pass_words',words)
+                        initial_reason,initial_coverage,initial_invalid=inspect(initial,regions,duration)
+                        base.update(timing_version=VERSION, speech_regions=regions, native_timing_reason=initial_reason,
+                                    native_invalid_words=initial_invalid, native_coverage=initial_coverage,
+                                    local_realignments=sum(x!=y for x,y in zip(words,initial)))
                         status=result['status']
                         if status in {'aligned','alignment_unavailable','alignment_empty'}:
                             if reason and regions:
@@ -118,8 +120,9 @@ def main():
                                 witness=json.loads((folder/'witness.json').read_text())
                                 if witness['language']==result['source_language'] and witness['confidence']>=.6:
                                     repaired=reconcile(result,witness['words'],regions,duration)
-                                    if repaired:
-                                        reason,coverage=None,repaired
+                                    if repaired is not None:
+                                        coverage=repaired
+                                        reason=None if coverage['complete'] else 'uncovered_detected_speech'
                                 base['witness_language_agreement']=(witness['language']==result['source_language'])
                             status=reason or compare(result,old['payload'],coverage,duration)
                         base.update(candidate=result,audio_duration=duration,expected_duration=download['duration'],
