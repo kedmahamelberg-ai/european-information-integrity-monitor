@@ -9,6 +9,23 @@
     const section = path === '/' ? location.hash?.slice(1) : '';
     return location.origin + path + (titles[section] && section !== 'monitor' ? '#' + section : '');
   }
+  function campaignFields() {
+    const fields = {};
+    if (!location.search) return fields;
+    const query = new URL(location.origin + '/' + location.search).searchParams;
+    for (const [key, field] of [['utm_source', 'campaign_source'], ['utm_medium', 'campaign_medium'],
+                                ['utm_campaign', 'campaign_name'], ['utm_content', 'campaign_content']]) {
+      const value = query.get(key);
+      if (value && /^[a-z0-9][a-z0-9_.-]{0,79}$/i.test(value)) fields[field] = value;
+    }
+    return fields;
+  }
+  function referrerOrigin() {
+    try {
+      const url = new URL(document.referrer);
+      return /^https?:$/.test(url.protocol) ? url.origin : '';
+    } catch { return ''; }
+  }
   function pageTitle() {
     const section = location.pathname === '/' ? location.hash?.slice(1) || 'monitor' : '';
     return titles[section] ? titles[section] + ' | European AI Security Monitor' : document.title;
@@ -37,11 +54,16 @@
   });
   window.gtag('set', 'ads_data_redaction', true);
   let previousLocation = '';
+  let landing = true;
   try { const referrer = new URL(document.referrer); if (referrer.origin === location.origin) previousLocation = referrer.origin + referrer.pathname.replace(/\/index(?:\.html)?$/, '/'); } catch (_) {}
   let tagStarted = false, restoredViewPending = false, lastLocation = '';
+  function arrivalFields() {
+    if (!landing || choice !== 'granted') return {page_referrer:previousLocation};
+    return {page_referrer:referrerOrigin(), ...campaignFields()};
+  }
   function sendView() {
     const current = pageLocation();
-    window.gtag('event', 'page_view', {page_location:current, page_referrer:previousLocation, page_title:pageTitle()});
+    window.gtag('event', 'page_view', {page_location:current, ...arrivalFields(), page_title:pageTitle()});
     previousLocation = current;
     lastLocation = current;
   }
@@ -86,8 +108,8 @@
     } else if (restoredViewPending || lastLocation !== pageLocation()) sendView();
     restoredViewPending = false;
   }
-  window.addEventListener('pageshow', event => { if (event.persisted) { restoredViewPending = true; recordVisibleView(); } });
-  window.addEventListener('hashchange', recordVisibleView);
+  window.addEventListener('pageshow', event => { if (event.persisted) { landing = false; restoredViewPending = true; recordVisibleView(); } });
+  window.addEventListener('hashchange', () => { landing = false; recordVisibleView(); });
   window.addEventListener('online', recordVisibleView);
   document.addEventListener('visibilitychange', recordVisibleView);
   function showChoices() {

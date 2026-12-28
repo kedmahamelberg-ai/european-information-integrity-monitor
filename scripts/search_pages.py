@@ -83,6 +83,31 @@ def build_findings(out: Path, data_file: Path):
     return entries
 
 
+def homepage_finding(research, findings):
+    weeks = [row for row in research.get("history", [])
+             if re.fullmatch(r"[0-9]{4}-W[0-9]{2}", row.get("id", ""))
+             and row.get("classified_videos", 0) > 0]
+    if weeks:
+        week = max(weeks, key=lambda row: row["id"])
+        year, number = map(int, week["id"].split("-W"))
+        monday = date.fromisocalendar(year, number, 1)
+        title = f'Video sample for the week of {display_date(monday.isoformat())}'
+        detail = (f'Of {week["sampled_videos"]} sampled videos, {week["classified_videos"]} had '
+                  f'classifications. Of those, {week["security_related_videos"]} were classified '
+                  'as related to European security. The figures describe the Monitor’s sample.')
+        link = public_link({"url": "/data.json", "label": "Download the public weekly counts"})
+    elif findings:
+        finding = max(findings, key=lambda row: (row["source_date"], row["published"]))
+        title = f'Finding from {display_date(finding["source_date"])}'
+        detail = escape(finding["description"])
+        link = public_link({"url": finding["path"], "label": "Read the finding and its sources"})
+    else:
+        return ""
+    return (f'<section id="weekly-finding" class="panel"><div class="panel-body"><h2>{title}</h2>'
+            f'<p>{detail}</p><p>{link} · <a href="/research.html">Methods and coverage</a>'
+            '</p></div></section>')
+
+
 def coverage_summary(research, government, editions, findings):
     dates = []
     for label, records in (("Government releases through", government.get("items", [])),

@@ -135,7 +135,7 @@ if "--live" in sys.argv or "--camera-only" in sys.argv:
     refresh(out / "cameras.json", os.environ.get("YOUTUBE_API_KEY"),
             strict="--camera-only" in sys.argv)
 from field_wire import render as render_field_wire
-from search_pages import add_page_view_script, build_findings, coverage_summary, sitemap
+from search_pages import add_page_view_script, build_findings, coverage_summary, homepage_finding, sitemap
 research = json.loads((out / "data.json").read_text())
 government = json.loads(gov_public.read_text())
 edition_dates = render_field_wire(out, research, government,
@@ -159,12 +159,12 @@ html = html.replace('src="visitor-count.js"', f'src="visitor-count.js?v={revisio
 html = html.replace('src="analytics.js"', f'src="analytics.js?v={revision}"')
 html = html.replace('src="map-data.js"', f'src="map-data.js?v={revision}"')
 html = html.replace('src="ads.js"', f'src="ads.js?v={revision}"')
-html = html.replace("<!-- public-research-summary -->", "")
+html = html.replace("<!-- public-research-summary -->", homepage_finding(research, findings))
 page.write_text(html)
 research_page = out / "research.html"
 methods = research_page.read_text().replace('src="ads.js"', f'src="ads.js?v={revision}"')
 coverage = coverage_summary(research, government, edition_dates, findings)
-research_page.write_text(methods.replace("</main>", coverage + "</main>", 1))
+research_page.write_text(methods.replace("</main>", coverage + '<p><a href="/#weekly-finding">Read the latest Monitor finding</a></p></main>', 1))
 # A stable, server-rendered authorship page is readable without JavaScript.
 about = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
