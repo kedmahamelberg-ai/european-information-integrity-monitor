@@ -13,6 +13,8 @@ UNKNOWN = "not_observable"
 NO_CUE = "No distinctive verbal recall cue identified in the retained text. Sound and imagery were not assessed."
 LIMIT = "Evidence is incomplete or ambiguous. No conclusion about the full video."
 REASONS = {
+    "callback": "The closing refusal echoes the opening strip of land that always said no, linking Portugal’s independence to a repeated answer.",
+    "nine": "The opening pairs nine reasons with nine years, using the same number to link the list to Finland’s ranking.",
     "neglect": "Three parallel clauses reinforce an accusation that the threat to Albanian territory was ignored.",
     "wish": "A recurring wish introduces a sequence of rhyming images of peace.",
     "reversal": "The reversed clauses make the speaker’s claim about the relation between wealth and poverty easy to reconstruct.",
