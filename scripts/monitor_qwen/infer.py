@@ -52,15 +52,15 @@ def translate(parts, path):
     return None
 
 
+def load_asr(models, options):
+    return Qwen3ASRModel.from_pretrained(str(models / 'Qwen3-ASR-0.6B'), **options,
+                                        max_inference_batch_size=1, max_new_tokens=2048)
+
+
 @torch.inference_mode()
-def run(folder, models):
-    torch.set_num_threads(2)
-    torch.set_num_interop_threads(1)
+def run(folder, models, asr, options):
     wave = np.load(folder / 'wave.npy', allow_pickle=False, mmap_mode='r')
     regions = json.loads((folder / 'regions.json').read_text())
-    options = dict(dtype=torch.float32, device_map='cpu', attn_implementation='eager')
-    asr = Qwen3ASRModel.from_pretrained(str(models / 'Qwen3-ASR-0.6B'), **options,
-                                        max_inference_batch_size=1, max_new_tokens=2048)
     parts = []
     windows = list(chunks(len(wave), regions))
     for start, end in windows:
@@ -69,7 +69,6 @@ def run(folder, models):
         text = result.text.strip()
         parts.append(dict(language=result.language, source_language=code, source_text=text,
                           english=text if code == 'en' else ''))
-    del asr
     spoken = [part for part in parts if part['source_text']]
     languages = {part['source_language'] for part in spoken}
     data = dict(model='Qwen/Qwen3-ASR-0.6B', source_language=next(iter(languages)) if len(languages)==1 else 'und',
@@ -96,12 +95,25 @@ def run(folder, models):
             return dict(data, status='alignment_empty')
         words = [dict(text=item.text, start=start/RATE + item.start_time,
                       end=start/RATE + item.end_time) for item in aligned.items]
-        part.update(start=words[0]['start'], end=words[-1]['end'])
+        part.update(start=words[0]['start'], end=words[-1]['end'], word_count=len(words))
         data['words'].extend(words)
     return dict(data, status='aligned')
 
 
 if __name__ == '__main__':
     os.umask(0o077)
-    work, models_dir = map(Path, sys.argv[1:])
-    (work / 'candidate.json').write_text(json.dumps(run(work, models_dir)))
+    torch.set_num_threads(2)
+    torch.set_num_interop_threads(1)
+    options = dict(dtype=torch.float32, device_map='cpu', attn_implementation='eager')
+    if sys.argv[1] == '--serve':
+        import socket
+        models = Path(sys.argv[2])
+        with socket.socket(fileno=int(sys.argv[3])) as channel:
+            asr = load_asr(models, options)
+            for line in sys.stdin:
+                work = Path(line.rstrip('\n'))
+                (work / 'candidate.json').write_text(json.dumps(run(work, models, asr, options)))
+                channel.sendall(b'1')
+    else:
+        work, models = map(Path, sys.argv[1:])
+        (work / 'candidate.json').write_text(json.dumps(run(work, models, load_asr(models, options), options)))

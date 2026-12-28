@@ -637,6 +637,22 @@ class SpeechGroundingPolicyTests(unittest.TestCase):
                         {"transcript_validation": {}}, {"caption_translation": "whisper_translation"}):
             self.assertFalse(usable_english_transcript(classification_access("2026-W52", dict(access, **changes))))
 
+    def test_alternate_word_timing_requires_every_source_word(self):
+        from eiim.audio_transcripts import english_result
+        from eiim.language_access import classification_access, usable_english_transcript
+        from test_audio_transcripts import VIDEO, SPEECH
+        access = english_result(VIDEO, dict(SPEECH, language="en"))
+        access.update(caption_provider="qwen3-asr", transcription_model="Qwen/Qwen3-ASR-0.6B",
+                      whisper_failure_record="failure-id", whisper_detected_language="en")
+        v = access["transcript_validation"]
+        v.update(qwen_validation="validated_local_english", alignment_model="Systran/faster-whisper-medium",
+                 timing_witness="Systran/faster-whisper-medium", matched_timing_words=2, timing_word_count=2)
+        v["speech_coverage"]["uncovered_seconds"] = 0
+        self.assertTrue(usable_english_transcript(classification_access("2026-W52", access)))
+        for key, value in (("matched_timing_words",1),("timing_witness",""),("timing_word_count",True)):
+            bad = dict(access, transcript_validation=dict(v, **{key:value}))
+            self.assertFalse(usable_english_transcript(classification_access("2026-W52", bad)))
+
     def test_caption_only_and_uncertain_whisper_stay_pending_for_new_cohort(self):
         from eiim.language_access import classification_access, usable_english_transcript
         from test_audio_transcripts import VIDEO, SPEECH

@@ -21,7 +21,12 @@ with retained as (
         then (payload->>'transcription_language_probability')::numeric between 0.6 and 1 else false end
       and payload->>'caption_translation'=case when payload->>'caption_source_language'='en' then 'none' else 'facebook/m2m100_418M' end
       and payload->>'transcript_complete'='true'
-      and payload#>>'{transcript_validation,alignment_model}'='Qwen/Qwen3-ForcedAligner-0.6B'
+      and (payload#>>'{transcript_validation,alignment_model}'='Qwen/Qwen3-ForcedAligner-0.6B'
+        or (payload#>>'{transcript_validation,alignment_model}'='Systran/faster-whisper-medium'
+            and payload#>>'{transcript_validation,timing_witness}'='Systran/faster-whisper-medium'
+            and jsonb_typeof(payload#>'{transcript_validation,timing_word_count}')='number'
+            and payload#>>'{transcript_validation,timing_word_count}' ~ '^[1-9][0-9]*$'
+            and payload#>'{transcript_validation,timing_word_count}'=payload#>'{transcript_validation,matched_timing_words}'))
       and payload#>>'{transcript_validation,qwen_validation}'='validated_local_english'
       and payload#>>'{transcript_validation,audio_complete}'='true'
       and payload#>>'{transcript_validation,speech_coverage,complete}'='true'
