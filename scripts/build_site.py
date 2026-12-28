@@ -3,7 +3,7 @@
 import hashlib, json, shutil, sys, os, urllib.error, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
-from government_snapshot import read_bounded_snapshot
+from government_snapshot import fetch_public_snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
 source = ROOT / "apps/dashboard"
@@ -43,8 +43,7 @@ if not gov_public.exists() and ("--live" in sys.argv or "--camera-only" in sys.a
         headers={"Cache-Control": "no-cache", "User-Agent": "EIIM-government-snapshot/1.0"},
     )
     try:
-        with urllib.request.urlopen(request, timeout=20) as response:
-            published = read_bounded_snapshot(response)
+        published = fetch_public_snapshot(request)
         if not isinstance(published,dict) or not isinstance(published.get("items"),list):
             raise RuntimeError("Published government snapshot is invalid")
         snapshot = choose_public_government_snapshot(snapshot, published)
