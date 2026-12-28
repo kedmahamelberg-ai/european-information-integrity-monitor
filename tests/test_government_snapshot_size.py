@@ -59,3 +59,17 @@ class SnapshotSizeTest(unittest.TestCase):
             with patch.object(coverage, 'MAX_SNAPSHOT_BYTES', 2), self.assertRaises(error):
                 coverage.fetch_public_snapshot(request)
             get.assert_called_once()
+
+    @patch('government_snapshot.time.sleep')
+    @patch('government_snapshot.urllib.request.urlopen')
+    def test_preserved_assets_retry_timeout_without_reencoding(self, get, sleep):
+        for name, limit, timeout in [('data.json', 10_000_001, 30), ('cameras.json', 1_000_001, 20)]:
+            request = coverage.urllib.request.Request('https://example.org/' + name)
+            raw = b'{ "videos": [] }\n'
+            get.reset_mock()
+            get.side_effect = [TimeoutError(), io.BytesIO(raw)]
+            payload = coverage.fetch_public_snapshot(
+                request, reader=lambda response: response.read(limit), first_timeout=timeout)
+            self.assertEqual(payload, raw)
+            self.assertEqual([c.kwargs['timeout'] for c in get.call_args_list], [timeout, 45])
+            self.assertTrue(all(c.args[0] is request for c in get.call_args_list))

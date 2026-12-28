@@ -14,17 +14,17 @@ def read_bounded_snapshot(response):
     return json.loads(payload)
 
 
-def fetch_public_snapshot(request):
+def fetch_public_snapshot(request, *, reader=read_bounded_snapshot, first_timeout=20):
     """Retry a timed-out public GET once. Never downgrade to stale data."""
     if request.get_method() != "GET" or request.data is not None:
         raise ValueError("Expected snapshot GET")
-    for timeout in (20, 45):
+    for attempt, timeout in enumerate((first_timeout, 45)):
         try:
             with urllib.request.urlopen(request, timeout=timeout) as response:
-                return read_bounded_snapshot(response)
+                return reader(response)
         except (TimeoutError, urllib.error.URLError) as error:
-            if (timeout == 45 or isinstance(error, urllib.error.HTTPError)
+            if (attempt == 1 or isinstance(error, urllib.error.HTTPError)
                     or not isinstance(getattr(error, "reason", error), TimeoutError)):
                 raise
-            print("Public government snapshot timed out. Retrying GET once.")
+            print("Public snapshot timed out. Retrying GET once.")
             time.sleep(2)

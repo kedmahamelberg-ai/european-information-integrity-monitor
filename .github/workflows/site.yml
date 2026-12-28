@@ -122,6 +122,7 @@ jobs:
               'ops/check-government-source-audit-clock.sql',
               'ops/government-source-audit-clock.md',
               'scripts/build_site.py',
+              'scripts/government_snapshot.py',
               'scripts/government_display.py',
               'tests/test_government_display.py',
               'apps/dashboard/live.js',
