@@ -34,7 +34,12 @@ select jsonb_build_object(
         then (r.payload->>'transcription_language_probability')::numeric between 0.6 and 1 else false end
       and r.payload->>'caption_translation'=case when r.payload->>'caption_source_language'='en' then 'none' else 'facebook/m2m100_418M' end
       and r.payload->>'transcript_complete'='true'
-      and r.payload#>>'{transcript_validation,alignment_model}'='Qwen/Qwen3-ForcedAligner-0.6B'
+      and (r.payload#>>'{transcript_validation,alignment_model}'='Qwen/Qwen3-ForcedAligner-0.6B'
+        or (r.payload#>>'{transcript_validation,alignment_model}'='Systran/faster-whisper-medium'
+            and r.payload#>>'{transcript_validation,timing_witness}'='Systran/faster-whisper-medium'
+            and jsonb_typeof(r.payload#>'{transcript_validation,timing_word_count}')='number'
+            and r.payload#>>'{transcript_validation,timing_word_count}' ~ '^[1-9][0-9]*$'
+            and r.payload#>'{transcript_validation,timing_word_count}'=r.payload#>'{transcript_validation,matched_timing_words}'))
       and r.payload#>>'{transcript_validation,qwen_validation}'='validated_local_english'
       and r.payload#>>'{transcript_validation,audio_complete}'='true'
       and r.payload#>>'{transcript_validation,speech_coverage,complete}'='true'

@@ -11,6 +11,8 @@ import sys
 import tempfile
 import time
 from validation import compare
+from warm_worker import WarmWorker
+from timing import inspect, reconcile, VERSION
 
 def main():
     parser = argparse.ArgumentParser()
@@ -40,7 +42,7 @@ def main():
     sample={s['id']:s for s in snapshot['inventory'] if s['batch']==batch}
     if not set(args.ids)<=sample.keys():raise SystemExit('Outside retained sample')
     deadline=time.monotonic()+args.seconds
-    with (p/'local-recovery.lock').open('a') as lock:
+    with (p/'local-recovery.lock').open('a') as lock, WarmWorker(args.qwen_python, p/'qwen-models') as worker:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         for prior_file in (*p.glob('qwen-fallback-????-W??.jsonl'), *p.glob('qwen-handoff-????-W??.jsonl')):
             prior_batch=prior_file.stem.rsplit('-',2)[-2:]
@@ -58,8 +60,13 @@ def main():
         ledger=p/('qwen-fallback-'+batch+'.jsonl')
         attempts=list(map(json.loads,ledger.read_text().splitlines())) if ledger.exists() else []
         transient={'AudioDownloadUnavailable','AudioAccessBlocked','AudioLiveOrUpcoming'}
-        done={a['whisper_record'] for a in attempts if a['status'] not in transient
-              or now-dt.datetime.fromisoformat(a['checked_at']) < dt.timedelta(days=1)}
+        latest_attempt = {a['whisper_record']: a for a in attempts}
+        def due(a):
+            if a['status'] in transient:
+                return now-dt.datetime.fromisoformat(a['checked_at']) >= dt.timedelta(days=1)
+            return (a.get('timing_version') != VERSION and a['status'] in
+                    {'speech_coverage_incomplete', 'alignment_unavailable'})
+        done={key for key, attempt in latest_attempt.items() if not due(attempt)}
         saved.update(a['video_id'] for a in attempts if a.get('complete') is True)
         for vid in dict.fromkeys(args.ids):
             if time.monotonic()>=deadline:break
@@ -87,22 +94,34 @@ def main():
                         (folder/'regions.json').write_text(json.dumps(regions))
                         try:
                             remaining=max(1,int(deadline-time.monotonic()))
-                            proc=subprocess.run([str(args.qwen_python),str(Path(__file__).with_name('infer.py')),
-                                name,str(p/'qwen-models')],env=dict(os.environ,HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',OMP_NUM_THREADS='2'),
-                                capture_output=True,text=True,timeout=min(remaining,3600,max(900,math.ceil(duration*2))))
-                        except subprocess.TimeoutExpired:
-                            print('Time bound reached; source remains pending',flush=True)
+                            worker.infer(folder, min(remaining, 3600, max(900, math.ceil(duration*2))))
+                        except TimeoutError:
+                            print('Time bound reached; source remains pending', flush=True)
                             return
-                        if proc.returncode:
-                            # An installation or runtime failure is systemic. Stop before writing any source cooldown.
-                            safe=[line for line in proc.stderr.splitlines() if line.startswith(('ImportError:','ModuleNotFoundError:','RuntimeError:','AttributeError:','TypeError:','ValueError:','OSError:','FileNotFoundError:'))]
-                            print('Runtime failure:',(safe[-1] if safe else str(proc.returncode))[:350],flush=True)
-                            raise SystemExit(2)
                         result=json.loads((folder/'candidate.json').read_text())
                         words=result['words']
-                        valid_times=bool(words) and all(0<=w['start']<w['end']<=duration+.25 for w in words) and all(a['start']<=b['start'] for a,b in zip(words,words[1:]))
-                        coverage=speech_coverage(regions,words) if valid_times else {}
-                        status=compare(result,old['payload'],coverage,duration)
+                        reason, coverage, invalid = inspect(words,regions,duration)
+                        base.update(timing_version=VERSION, native_timing_reason=reason,
+                                    native_invalid_words=invalid, native_coverage=coverage)
+                        status=result['status']
+                        if status in {'aligned','alignment_unavailable','alignment_empty'}:
+                            if reason and regions:
+                                model=p/'whisper-cache/hub/models--Systran--faster-whisper-medium/snapshots/08e178d48790749d25932bbc082711ddcfdfbc4f'
+                                remaining=max(1,int(deadline-time.monotonic()))
+                                try:
+                                    subprocess.run([sys.executable,str(Path(__file__).with_name('timing.py')),
+                                                    name,str(model)],check=True,capture_output=True,
+                                                   timeout=min(remaining,3600,max(900,math.ceil(duration*2))))
+                                except subprocess.TimeoutExpired:
+                                    print('Timing worker reached its time limit; source remains pending', flush=True)
+                                    return
+                                witness=json.loads((folder/'witness.json').read_text())
+                                if witness['language']==result['source_language'] and witness['confidence']>=.6:
+                                    repaired=reconcile(result,witness['words'],regions,duration)
+                                    if repaired:
+                                        reason,coverage=None,repaired
+                                base['witness_language_agreement']=(witness['language']==result['source_language'])
+                            status=reason or compare(result,old['payload'],coverage,duration)
                         base.update(candidate=result,audio_duration=duration,expected_duration=download['duration'],
                                     coverage=coverage,status=status,complete=(status=='validated_local_english'))
             with ledger.open('a') as f:

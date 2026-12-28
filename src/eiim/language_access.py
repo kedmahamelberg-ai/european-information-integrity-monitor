@@ -111,6 +111,11 @@ def validated_qwen_fallback(access):
     v = access.get("transcript_validation") or {}
     coverage = v.get("speech_coverage") or {}
     source = access.get("caption_source_language")
+    aligner = v.get("alignment_model")
+    alternate = (aligner == "Systran/faster-whisper-medium" and v.get("timing_witness") == aligner
+                 and type(v.get("timing_word_count")) is int and v["timing_word_count"] > 0
+                 and type(v.get("matched_timing_words")) is int
+                 and v["timing_word_count"] == v["matched_timing_words"])
     return bool(
         access.get("transcript_complete") is True
         and access.get("transcription_model") == "Qwen/Qwen3-ASR-0.6B"
@@ -118,7 +123,7 @@ def validated_qwen_fallback(access):
         and access.get("whisper_detected_language") == source
         and access.get("caption_translation") == ("none" if source == "en" else "facebook/m2m100_418M")
         and v.get("qwen_validation") == "validated_local_english"
-        and v.get("alignment_model") == "Qwen/Qwen3-ForcedAligner-0.6B"
+        and (aligner == "Qwen/Qwen3-ForcedAligner-0.6B" or alternate)
         and v.get("audio_complete") is True and coverage.get("complete") is True
         and coverage.get("uncovered_seconds") == 0
     )

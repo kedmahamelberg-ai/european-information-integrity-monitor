@@ -66,7 +66,11 @@ def main():
                        transcription_quality='automatic_unreviewed', audio_duration_seconds=duration,
                        transcript_validation=dict(qwen_validation='validated_local_english', audio_complete=True,
                              expected_duration=expected, speech_coverage=coverage,
-                             alignment_model='Qwen/Qwen3-ForcedAligner-0.6B', evidence_hash=digest(candidate)))
+                             alignment_model=candidate.get('alignment_model','Qwen/Qwen3-ForcedAligner-0.6B'), evidence_hash=digest(candidate)))
+        if candidate.get('timing_witness'):
+            payload['transcript_validation'].update(
+                timing_witness=candidate['timing_witness'], matched_timing_words=candidate['matched_timing_words'],
+                timing_word_count=candidate['timing_word_count'])
         if not usable_english_transcript(classification_access(batch, payload)):
             raise ValueError('Checkout does not accept this validated fallback')
         entries[vid] = record('pipeline_runs', batch, batch + ':hybrid-caption:' + digest([vid, payload]), payload, vid)
