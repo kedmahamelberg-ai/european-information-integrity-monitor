@@ -4,19 +4,19 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const analytics = fs.readFileSync('apps/dashboard/analytics.js', 'utf8');
 const visitor = fs.readFileSync('apps/dashboard/visitor-count.js', 'utf8');
-function page({respond, retryAfter, footer = true, mobile = false, online = true, userAgent = '', blocked = false, hostname = 'monitor.hamelberg-ai.com', pathname = '/', clock = Date, consent = null} = {}) {
+function page({respond, retryAfter, footer = true, mobile = false, online = true, userAgent = '', blocked = false, hostname = 'monitor.hamelberg-ai.com', pathname = '/', clock = Date, consent = null, search = '', referrer = ''} = {}) {
   const nodes = [], requests = [], store = new Map();
   const listeners = new Map(), intervals = [];
   if(consent)store.set('esm-analytics-consent-v1',consent);
   const uuids = require('node:crypto').randomUUID;
   const head = {appendChild(node) { nodes.push(node); }};
   const ids = {'visitor-message': {hidden: true}, 'visitor-number': {}};
-  const ctx = {Date: clock, JSON, Intl, AbortController, setTimeout: retryAfter || setTimeout, setInterval: (callback,ms) => intervals.push({callback,ms}),
-    location: {protocol: 'https:', hostname, origin: 'https://' + hostname, pathname},
+  const ctx = {URL, Date: clock, JSON, Intl, AbortController, setTimeout: retryAfter || setTimeout, setInterval: (callback,ms) => intervals.push({callback,ms}),
+    location: {protocol: 'https:', hostname, search, origin: 'https://' + hostname, pathname},
     localStorage: {getItem(k) { if (blocked) throw Error('blocked'); return store.get(k) || null; },
       setItem(k, v) { if (blocked) throw Error('blocked'); store.set(k, v); },
       removeItem(k) { if (blocked) throw Error('blocked'); store.delete(k); }},
-    document: {addEventListener(name, callback) {
+    document: {referrer, addEventListener(name, callback) {
       if (!listeners.has(name)) listeners.set(name, []);
       listeners.get(name).push(callback);
     }, title: 'Monitor', cookie: '', head, body: {appendChild(node) { nodes.push(node); }},
@@ -250,4 +250,15 @@ test('accepting analytics records the current page once after consent', () => {
   assert.equal(views(), 2);
   p.ctx.MonitorAnalytics.setConsent('denied');
   assert.equal(views(), 2);
+});
+
+test('campaign fields and external origins require consent', () => {
+  for (const consent of ['denied', 'granted']) {
+    const p = page({consent, search:'?utm_source=linkedin&utm_medium=social&utm_campaign=weekly&email=private',
+      referrer:'https://www.google.com/search?q=private'});
+    const view = p.ctx.dataLayer.find(call => call[1] === 'page_view')[2];
+    assert.equal(view.page_referrer, consent === 'granted' ? 'https://www.google.com' : '');
+    assert.equal(view.campaign_source, consent === 'granted' ? 'linkedin' : undefined);
+    assert.doesNotMatch(JSON.stringify(view), /private/);
+  }
 });
