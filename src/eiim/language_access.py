@@ -93,7 +93,7 @@ def caption_span_matches_video(segments, duration):
 
 def credible_whisper_speech(access):
     """Reject tiny speech detections standing in for an entire audio download."""
-    if access.get("caption_provider") != "faster-whisper":
+    if access.get("caption_provider") not in {"faster-whisper", "qwen3-asr"}:
         return True
     duration = access.get("audio_duration_seconds")
     coverage = access.get("transcript_validation", {}).get("speech_coverage", {})
@@ -106,6 +106,24 @@ def credible_whisper_speech(access):
     return duration < 8 or speech_seconds >= max(0.5, duration * 0.02)
 
 
+def validated_qwen_fallback(access):
+    """Only the verified local handoff can supply Qwen classification evidence."""
+    v = access.get("transcript_validation") or {}
+    coverage = v.get("speech_coverage") or {}
+    source = access.get("caption_source_language")
+    return bool(
+        access.get("transcript_complete") is True
+        and access.get("transcription_model") == "Qwen/Qwen3-ASR-0.6B"
+        and access.get("whisper_failure_record")
+        and access.get("whisper_detected_language") == source
+        and access.get("caption_translation") == ("none" if source == "en" else "facebook/m2m100_418M")
+        and v.get("qwen_validation") == "validated_local_english"
+        and v.get("alignment_model") == "Qwen/Qwen3-ForcedAligner-0.6B"
+        and v.get("audio_complete") is True and coverage.get("complete") is True
+        and coverage.get("uncovered_seconds") == 0
+    )
+
+
 def usable_english_transcript(access):
     """A saved fragment or a flagged partial transcript is not full evidence."""
     return bool(
@@ -113,6 +131,7 @@ def usable_english_transcript(access):
         and primary_language(access.get("transcript_language") or "en") == "en"
         and access.get("transcript_complete") is not False
         and access.get("_payload_hash") not in QUARANTINED_TRANSCRIPT_HASHES
+        and (access.get("caption_provider") != "qwen3-asr" or validated_qwen_fallback(access))
         and credible_whisper_speech(access)
         and lexical_transcript(access.get("transcript_english", []))
         and not apparent_caption_language_mismatch(access.get("transcript_english", []))
@@ -135,7 +154,7 @@ def confident_whisper_language(access):
     """Return a measured source language only for complete accepted speech."""
     language = access.get("caption_source_language")
     confidence = access.get("transcription_language_probability")
-    if (access.get("caption_provider") != "faster-whisper"
+    if (access.get("caption_provider") not in {"faster-whisper", "qwen3-asr"}
             or not usable_english_transcript(access)
             or not isinstance(language, str)
             or not re.fullmatch(r"[a-z]{2,3}", language) or language == "und"
@@ -154,7 +173,8 @@ def whisper_detected_access(access):
     return dict(access, original_language=language,
                 publisher_declared_language=declared,
                 publisher_language_basis=access.get("publisher_language_basis", access.get("language_basis")),
-                language_basis="whisper_language_detection",
+                language_basis=("qwen_whisper_language_agreement" if access.get("caption_provider") == "qwen3-asr"
+                                else "whisper_language_detection"),
                 source_language_disagreement=primary_language(declared) not in {"und", language})
 
 

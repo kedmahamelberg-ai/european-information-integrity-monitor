@@ -4,12 +4,12 @@ GitHub collects on Sunday at 00:37 Europe/Amsterdam. It freezes the weekly sampl
 
 The repository runs an early saved-evidence comment/classification pass at 15:17 Sunday, a second pass at 19:17 Sunday, and a Monday 19:17 catch-up (Amsterdam time). These passes reuse retained evidence and stay within the existing research concurrency group and budget. A public research health workflow checks at 22:45 Sunday and 21:15 Monday that the completed week reached the site with at least one coded source; a failed check is an actionable alert, not evidence that the missing work was repaired. The dashboard shows Pending rather than zero metrics when a selected sample has no valid classifications.
 
-English audio recovery now uses one local multilingual Whisper `medium` pass. Full audio duration, English translation mode and detected-speech coverage are required; unresolved speech stays unclassified. The existing 900-second worker and four-hour session limits remain. See `docs/ENGLISH-TRANSCRIPT-VALIDATION.md` for the paired local trial. Do not change an active recovery checkout mid-session; install runtime changes only while its process lock is free.
+English audio recovery starts with one local multilingual Whisper `medium` pass. When that pass fails on a retained speech source, run local Qwen3-ASR on the failed video within the same Mac time and spending limits. Use source-word alignment and local English translation where needed. Keep the failed Whisper identity, original provider and measured language for comparison. Import only validated, timestamped full English results. Resume from the per-batch fallback ledger. See [the Mac worker and handoff](monitor_qwen/README.md). Full audio duration, English translation mode and detected-speech coverage are required; unresolved speech stays unclassified. The existing 900-second worker and four-hour session limits remain. See `docs/ENGLISH-TRANSCRIPT-VALIDATION.md` for the paired local trial. Do not change an active recovery checkout mid-session; install runtime changes only while its process lock is free.
 
 ## Mac recovery checkpoints
 
 For 2026-W52 and later, classification uses framing 1.8 and requires a complete
-Whisper English transcript with confident detected source language. Caption-only
+English transcript with confident detected source language from Whisper or a validated Qwen fallback that agrees with independent Whisper language evidence. Caption-only
 sources remain pending for the existing Mac recovery. The recovery inventory SQL
 and public inventory apply the same policy marker; do not use an older inventory
 query to skip a source merely because a caption track exists. Whisper language

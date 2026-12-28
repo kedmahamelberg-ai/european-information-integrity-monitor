@@ -16,7 +16,23 @@ with retained as (
     and coalesce(r.payload->>'transcript_language','en')='en'
     and r.payload->>'transcript_complete' is distinct from 'false'
     -- Match the Python full-audio gate for saved Whisper evidence.
-    and (r.payload->>'caption_provider' is distinct from 'faster-whisper'
+    and (r.payload->>'caption_provider' is distinct from 'qwen3-asr' or (
+      r.payload->>'transcription_model'='Qwen/Qwen3-ASR-0.6B'
+      and nullif(r.payload->>'whisper_failure_record','') is not null
+      and r.payload->>'whisper_detected_language'=r.payload->>'caption_source_language'
+      and r.payload->>'caption_source_language' ~ '^[a-z]{2,3}$'
+      and r.payload->>'caption_source_language'<>'und'
+      and case when jsonb_typeof(r.payload->'transcription_language_probability')='number'
+        then (r.payload->>'transcription_language_probability')::numeric between 0.6 and 1 else false end
+      and r.payload->>'caption_translation'=case when r.payload->>'caption_source_language'='en' then 'none' else 'facebook/m2m100_418M' end
+      and r.payload->>'transcript_complete'='true'
+      and r.payload#>>'{transcript_validation,alignment_model}'='Qwen/Qwen3-ForcedAligner-0.6B'
+      and r.payload#>>'{transcript_validation,qwen_validation}'='validated_local_english'
+      and r.payload#>>'{transcript_validation,audio_complete}'='true'
+      and r.payload#>>'{transcript_validation,speech_coverage,complete}'='true'
+      and r.payload#>'{transcript_validation,speech_coverage,uncovered_seconds}'='0'::jsonb
+    ))
+    and (coalesce(r.payload->>'caption_provider','') not in ('faster-whisper','qwen3-asr')
       or case
         when jsonb_typeof(r.payload->'audio_duration_seconds')='number'
           and jsonb_typeof(r.payload#>'{transcript_validation,speech_coverage,speech_seconds}')='number'

@@ -51,7 +51,7 @@ def evidence_input(video, access):
         "transcript_segments_available": len(segments),
         "sections": sections,
     }
-    if access.get("caption_provider") == "faster-whisper":
+    if access.get("caption_provider") in {"faster-whisper", "qwen3-asr"}:
         document["transcript_provenance"] = {
             "method": "automatic_speech_recognition",
             "model": access.get("transcription_model"),

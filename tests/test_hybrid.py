@@ -617,6 +617,26 @@ class SpeechGroundingPolicyTests(unittest.TestCase):
         self.assertEqual(evidence_input(VIDEO, checked)["original_audio_language"], "el")
         self.assertEqual(classification_access("2026-W51", access), original)
 
+    def test_qwen_fallback_requires_confirmed_whisper_failure_and_aligned_english(self):
+        from eiim.audio_transcripts import english_result
+        from eiim.language_access import classification_access, usable_english_transcript
+        from eiim.reclassification import evidence_input
+        from test_audio_transcripts import VIDEO, SPEECH
+        access = english_result(VIDEO, dict(SPEECH, language="en"))
+        access.update(caption_provider="qwen3-asr", transcription_model="Qwen/Qwen3-ASR-0.6B",
+                      whisper_failure_record="failure-id", whisper_detected_language="en")
+        validation = access["transcript_validation"]
+        validation.update(qwen_validation="validated_local_english", alignment_model="Qwen/Qwen3-ForcedAligner-0.6B")
+        validation["speech_coverage"]["uncovered_seconds"] = 0
+        checked = classification_access("2026-W52", access)
+        self.assertTrue(usable_english_transcript(checked))
+        self.assertEqual(evidence_input(VIDEO, checked)["transcript_provenance"]["language_basis"],
+                         "qwen_whisper_language_agreement")
+        for changes in ({"whisper_failure_record": ""}, {"whisper_detected_language": "de"},
+                        {"transcription_language_probability": 0.1}, {"transcript_complete": False},
+                        {"transcript_validation": {}}, {"caption_translation": "whisper_translation"}):
+            self.assertFalse(usable_english_transcript(classification_access("2026-W52", dict(access, **changes))))
+
     def test_caption_only_and_uncertain_whisper_stay_pending_for_new_cohort(self):
         from eiim.language_access import classification_access, usable_english_transcript
         from test_audio_transcripts import VIDEO, SPEECH
