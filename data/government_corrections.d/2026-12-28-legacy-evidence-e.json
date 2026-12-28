@@ -1,0 +1,26 @@
+[
+  {
+    "id": "c11b395b08f44439602d",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T06:41:25.353840+00:00",
+    "source_url": "https://www.canada.ca/en/department-finance/news/2026/11/minister-champagne-advances-trade-diversification-and-investment-partnerships-in-the-gulf-region.html",
+    "reviewed_source_sha256": "222a8bee74827147b5d633bd74a22941cf5019790a86752d0b8bc2e58f3e35fb",
+    "source_text_sha256": "222a8bee74827147b5d633bd74a22941cf5019790a86752d0b8bc2e58f3e35fb",
+    "source_evidence_fingerprint": "67b55367fa4f1db93e1aef1010887db19e409a29892a5e5eee91c2c7c543505e",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/department-finance/news/2026/11/minister-champagne-advances-trade-diversification-and-investment-partnerships-in-the-gulf-region.html",
+      "title": "Minister Champagne advances trade diversification and investment partnerships in the Gulf region",
+      "published_at": "2026-11-20T05:00:00+00:00",
+      "source_text_chars": 3504,
+      "translated_text_chars": 3511
+    },
+    "review_note": "Restore continuous evidence from the original Canadian government source. Keep summary and classification unchanged.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "The Government of Canada is focused on diversifying trade, catalyzing new investment, and building major projects",
+    "reviewed_source_text": "Minister Champagne advances trade diversification and investment partnerships in the Gulf region From: Department of Finance Canada Media advisory November 20, 2026 - Ottawa, Ontario Canada’s government is focused on diversifying trade, catalyzing new investment, and building major projects that will create good jobs for Canadians for generations to come. In a more dangerous and divided world, this means focusing on what we can control: building our strength at home and forging reliable new partnerships abroad. The Honourable François-Philippe Champagne, Minister of Finance and National Revenue, will visit the Gulf region from No vember 21 to 26 to deepen Canada’s economic and strategic partnerships and advance new trade and investment opportunities. He will visit Doha, Qatar, from Novemb er 21 to 23 , followed by Abu Dhabi and Dubai, United Arab Emirates (UAE), from Nov ember 23 to 26 . Throughout his visit, the Minister will meet with government and business leaders to strengthen economic ties, advance investment opportunities, and support Canada’s broader trade diversification efforts. In Dubai, the Minister will also participate in ceremonies to mark the opening of new offices by the National Bank of Canada and Manulife, highlighting the growing presence of Canadian financial institutions in the region. The visit builds on Canada’s recent engagement with Qatar and the UAE, including Minister Champagne’s visit to the UAE in 20 25, and to Qatar earlier this year, both alongside the Prime Minister, the visit of the Crown Prince of Abu Dhabi to Canada in Oc tober 202 6, and ongoing efforts to expand bilateral trade and investment and deepen cooperation in areas such as financial services, artificial intelligence, aerospace, defence, agri-food and advanced manufacturing. Quick facts Canada has maintained positive and growing bilateral relations with Qatar and the United Arab Emirates for more than five decades. Canada also enjoys strong and progressively expanding trade and investment relationships with both countries. More than 1 50 Can adian companies have an operational presence in the UAE, and it is estimated that 60 ,000 Cana dians live and work in the country. Approximately 1 0,000 Canadian expatriates live and thrive in Qatar, and more than 2 50 Cana dian companies have an operational presence in the country. With 2 0 fr ee trade agreements across 6 0 countr ies, Canada will have preferential access to more than 2 billion consumers, representing two-thirds of global GDP – making Canada the best-connected economy in the world. In October 2026, the Prime Minister launched a new Strategic Partnership with the UAE, which includes a new Canada-UAE Comprehensive Economic Partnership Agreement (CEPA) that will reduce or eliminate tariffs on ov er 99% of current Canadian exports to the UAE once fully implemented. In Jan uary 20 26, Prime Minister Carney participated in discussions that will lead to the conclusion of negotiations on a new Canada-Qatar Foreign Investment Promotion and Protection Agreement (FIPA), which will enable Canadian businesses to more easily expand their operations in, and attract investment from, Qatar. Associated Links Canada-Qatar relations Canada-United Arab Emirates relations Prime Minister Carney secures new partnership with Qatar to increase trade, investment, and defence cooperation Prime Minister Carney launches new Strategic Partnership with the UAE, welcoming landmark trade agreement and billions in investment",
+    "evidence_quote": "Throughout his visit, the Minister will meet with government and business leaders to strengthen economic ties, advance investment opportunities, and support Canada’s broader trade diversification efforts."
+  }
+]
