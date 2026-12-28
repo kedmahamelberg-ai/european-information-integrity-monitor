@@ -124,6 +124,8 @@ def reconcile(candidate, measured, regions, duration):
 
 
 def measure(wave, model_path):
+    import onnxruntime
+    onnxruntime.disable_telemetry_events()
     from faster_whisper import WhisperModel
     model = WhisperModel(str(model_path), device='cpu', compute_type='int8',
                          cpu_threads=2, num_workers=1, local_files_only=True)
