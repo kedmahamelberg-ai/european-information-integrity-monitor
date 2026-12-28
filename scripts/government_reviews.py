@@ -212,6 +212,44 @@ def legacy_feed_exclusion(item, correction, attempt):
     return None
 
 
+def reviewed_quote_patch(item, correction):
+    """Apply a complete, source-bound set of literal edits or reject the whole set."""
+    body = correction.get("reviewed_source_text")
+    digest = correction.get("reviewed_source_sha256")
+    before = correction.get("quote_context")
+    edits = correction.get("quote_edits")
+    if not (correction.get("review_origin") == "source_reviewed_agent"
+            and correction.get("source_url") == item.get("url")
+            and correction.get("source_evidence_fingerprint") == source_evidence_fingerprint(item)
+            and item.get("classification_status") == "provisional"
+            and not any(item.get(k) for k in ("human_reviewed", "source_reviewed",
+                "source_revision_pending", "model_evaluation_hold", "withhold_reason"))
+            and isinstance(body, str) and len(body) == item.get("source_text_chars")
+            and hashlib.sha256(body.encode()).hexdigest() == digest
+            and item.get("source_text_sha256") in (None, digest)
+            and isinstance(before, dict) and set(before) == {"evidence_quote", "roles", "viewpoints"}
+            and isinstance(edits, dict) and edits):
+        return None
+    after = copy.deepcopy(before)
+    targets = {"evidence_quote": after}
+    for key in ("roles", "viewpoints"):
+        if not isinstance(after[key], list):
+            return None
+        for index, record in enumerate(after[key]):
+            if not isinstance(record, dict):
+                return None
+            targets[f"{key}[{index}].evidence_quote"] = record
+    for path, quote in edits.items():
+        record = targets.get(path)
+        if (not record or not record.get("evidence_quote") or not isinstance(quote, str)
+                or not 12 <= len(quote.strip()) <= 500 or quote not in body):
+            return None
+        record["evidence_quote"] = quote
+    if {key: item.get(key) for key in before} not in (before, after):
+        return None
+    return {**after, "source_text_sha256": digest}
+
+
 def apply_confirmed_corrections(items, corrections, *, public=False):
     """Mutate matching items and return (applied IDs, stale IDs)."""
     by_id = {correction["id"]: correction for correction in corrections
@@ -1585,6 +1623,14 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                 item["english_summary"] = after["english_summary"]
             if "viewpoint_summary" in after:
                 item["viewpoints"] = [dict(positions[0], summary=after["viewpoint_summary"])]
+            applied.append(item["id"])
+            continue
+        if "quote_edits" in correction:
+            patch = reviewed_quote_patch(item, correction)
+            if patch is None:
+                stale.append(item["id"])
+                continue
+            item.update(patch)
             applied.append(item["id"])
             continue
         if "literal_evidence_only" in correction:

@@ -1,0 +1,617 @@
+[
+  {
+    "id": "00ae2286a0b6e2538db8",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T17:42:36.903470+00:00",
+    "source_url": "https://www.canada.ca/en/correctional-service/news/2026/11/lockdown-and-search-at-beaver-creek-institution--medium-security-unit.html",
+    "reviewed_source_sha256": "622ff5c5027f568433e4b0abcb4ee08eaddbc19900d7a7806e26fb2f319709bb",
+    "source_evidence_fingerprint": "5f722370d6cd5890c7e9f5996dc79902e27ea789251e8c2ccc2137f8abcd0617",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/correctional-service/news/2026/11/lockdown-and-search-at-beaver-creek-institution--medium-security-unit.html",
+      "title": "Lockdown and search at Beaver Creek Institution – medium security unit",
+      "published_at": "2026-11-04T05:00:00+00:00",
+      "source_text_chars": 856,
+      "translated_text_chars": 848
+    },
+    "review_note": "Restore exact publisher wording in evidence fields only. No classification or approval decision.",
+    "quote_context": {
+      "evidence_quote": "The search was ordered to ensure the safety and security of the institution, its staff, and inmates.",
+      "roles": [
+        {
+          "entity": "Correctional Service Canada",
+          "entity_code": "CAN",
+          "role": "readiness",
+          "evidence_quote": "The search was ordered to ensure the safety and security of the institution, its staff, and inmates.",
+          "rationale": "The institution conducted an exceptional search as a measure to protect institutional safety and security."
+        }
+      ],
+      "viewpoints": [
+        {
+          "speaker": "Correctional Service Canada",
+          "summary": "CSC says the lockdown and search were undertaken to protect institutional safety and prevent contraband from entering.",
+          "target": "Beaver Creek Institution, its staff and inmates",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "CSC is committed to preventing contraband and/or unauthorized items from entering its institutions."
+        }
+      ]
+    },
+    "reviewed_source_text": "Lockdown and search at Beaver Creek Institution – medium security unit From: Correctional Service Canada News release November 4, 2026 – Gravenhurst, ON – Correctional Service Canada On November 3, 2026, a lockdown was put in place in the medium security unit at Beaver Creek Institution to enable staff members to conduct an exceptional search. The search was ordered to ensure the safety and security of the institution, its staff, and inmates. Visits have been suspended until the search is completed. Normal operations will resume as soon as it is considered safe to do so. The Correctional Service of Canada (CSC) is committed to preventing the entry of contraband and/or unauthorized items into its institutions. CSC works in partnership with the police to take action against those who attempt to introduce contraband into correctional institutions.",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "The Correctional Service of Canada (CSC) is committed to preventing the entry of contraband and/or unauthorized items into its institutions."
+    }
+  },
+  {
+    "id": "029f5ea82aaafd4e68e3",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T17:42:36.903907+00:00",
+    "source_url": "https://www.canada.ca/en/correctional-service/news/2026/11/assault-of-an-inmate-at-mountain-institution.html",
+    "reviewed_source_sha256": "9e42a3b39c1e37e0a9faf421da07499bb4ed0baed8ee2c85456d6ab32215ba04",
+    "source_evidence_fingerprint": "0018f2da57e6da1a0c72e400f008118f806a3add07bb2d3bf8d420d5ee26c320",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/correctional-service/news/2026/11/assault-of-an-inmate-at-mountain-institution.html",
+      "title": "Assault of an inmate at Mountain Institution",
+      "published_at": "2026-11-19T05:00:00+00:00",
+      "source_text_chars": 1057,
+      "translated_text_chars": 992
+    },
+    "review_note": "Restore exact publisher wording in evidence fields only. No classification or approval decision.",
+    "quote_context": {
+      "evidence_quote": "To improve practices for preventing this type of incident, the Correctional Service of Canada will review the circumstances and take appropriate measures.",
+      "roles": [
+        {
+          "entity": "Canada",
+          "entity_code": "CAN",
+          "role": "readiness",
+          "evidence_quote": "the Correctional Service of Canada will review the circumstances and take appropriate measures.",
+          "rationale": "Canada is reviewing the assault to improve prevention practices and institutional safety."
+        }
+      ],
+      "viewpoints": [
+        {
+          "speaker": "Correctional Service Canada",
+          "summary": "The service reports an inmate assault and says it will review the circumstances and take measures to improve prevention and institutional safety.",
+          "target": "Safety and security in federal correctional institutions",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "The safety and security of institutions, their staff, and the public remain the highest priority"
+        }
+      ]
+    },
+    "reviewed_source_text": "Assault of an inmate at Mountain Institution From: Correctional Service Canada News release November 19, 2026 – Agassiz, British Columbia – Correctional Service Canada On November 14, 2026, an inmate was the victim of an assault at Mountain Institution, a medium-security federal institution. The injured inmate was evaluated by staff members and transported to an outside hospital to receive treatment and has since returned to the institution. The Agassiz detachment of the Royal Canadian Mounted Police and the institution are presently investigating the incident. The assailant has been identified, and the appropriate actions have been taken. No staff members or other inmates were injured during this incident. The safety and security of institutions, their staff, and the public remains the highest priority in the operations of the federal correctional system. In order to improve practices aimed at preventing this type of incident, the Correctional Service of Canada will review the circumstances of the incident and take the appropriate measures.",
+    "quote_edits": {
+      "evidence_quote": "In order to improve practices aimed at preventing this type of incident, the Correctional Service of Canada will review the circumstances of the incident and take the appropriate measures.",
+      "viewpoints[0].evidence_quote": "The safety and security of institutions, their staff, and the public remains the highest priority in the operations of the federal correctional system.",
+      "roles[0].evidence_quote": "the Correctional Service of Canada will review the circumstances of the incident and take the appropriate measures."
+    }
+  },
+  {
+    "id": "076e16c1002d4a437104",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T17:42:36.904281+00:00",
+    "source_url": "https://www.canada.ca/en/correctional-service/news/2026/11/lockdown-and-search-at-springhill-institution.html",
+    "reviewed_source_sha256": "9f6518f95587fa31f0ddd88d6341ff5aefeea264e0112fcde4ba1d23cfe2b302",
+    "source_evidence_fingerprint": "583c293643bb0724d9b4617e17a1a4c794adc42fd0909c9b8e161c5e08296742",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/correctional-service/news/2026/11/lockdown-and-search-at-springhill-institution.html",
+      "title": "Lockdown and search at Springhill Institution",
+      "published_at": "2026-11-24T05:00:00+00:00",
+      "source_text_chars": 848,
+      "translated_text_chars": 834
+    },
+    "review_note": "Restore exact publisher wording in evidence fields only. No classification or approval decision.",
+    "quote_context": {
+      "evidence_quote": "The search was ordered to ensure the safety and security of the institution, its staff, and inmates.",
+      "roles": [
+        {
+          "entity": "Correctional Service Canada",
+          "entity_code": "CAN",
+          "role": "readiness",
+          "evidence_quote": "The search was ordered to ensure the safety and security of the institution, its staff, and inmates.",
+          "rationale": "The institution initiated an exceptional search as a concrete measure to protect staff, inmates, and institutional safety."
+        }
+      ],
+      "viewpoints": [
+        {
+          "speaker": "Correctional Service Canada",
+          "summary": "CSC says it imposed a lockdown and conducted an exceptional search to protect institutional safety and prevent contraband from entering correctional facilities.",
+          "target": "Safety and contraband prevention at Springhill Institution",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "CSC is committed to preventing contraband and unauthorized items from entering its institutions."
+        }
+      ]
+    },
+    "reviewed_source_text": "Lockdown and search at Springhill Institution From: Correctional Service Canada News release November 24, 2026 – Springhill, Nova Scotia – Correctional Service Canada On November 20, 2026, a lockdown was put in place at Springhill Institution, a medium security federal institution, to enable staff members to conduct an exceptional search. The search was ordered to ensure the safety and security of the institution, its staff, and inmates. Visits have been suspended until the search is completed. Normal operations will resume as soon as it is considered safe to do so. The Correctional Service of Canada (CSC) is committed to preventing the entry of contraband and unauthorized items into its institutions. CSC works in partnership with the police to take action against those who attempt to introduce contraband into correctional institutions.",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "The Correctional Service of Canada (CSC) is committed to preventing the entry of contraband and unauthorized items into its institutions."
+    }
+  },
+  {
+    "id": "27719e8b6c997bb0f05d",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T17:42:36.904693+00:00",
+    "source_url": "https://www.canada.ca/en/correctional-service/news/2026/11/seizure-of-contraband-and-unauthorized-items-at-donnacona-institution0.html",
+    "reviewed_source_sha256": "8d65f631917de71790c8b76371a658440ac6bdbfc5b7c7428077b3e92fcbc689",
+    "source_evidence_fingerprint": "a2646c506a25b6db4874e9758bd0086e1126965b97fea05e6dd3fac7ebfd1644",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/correctional-service/news/2026/11/seizure-of-contraband-and-unauthorized-items-at-donnacona-institution0.html",
+      "title": "Seizure of contraband and unauthorized items at Donnacona Institution",
+      "published_at": "2026-11-26T05:00:00+00:00",
+      "source_text_chars": 1672,
+      "translated_text_chars": 1613
+    },
+    "review_note": "Restore exact publisher wording in evidence fields only. No classification or approval decision.",
+    "quote_context": {
+      "evidence_quote": "The items seized included methamphetamine, cannabis concentrate, unidentified pills, tobacco and cellphones.",
+      "roles": [
+        {
+          "entity": "Canada",
+          "entity_code": "CAN",
+          "role": "readiness",
+          "evidence_quote": "CSC is increasing its efforts to prevent contraband from entering its institutions and to help ensure a safe and secure environment for everyone.",
+          "rationale": "Canada’s Correctional Service describes strengthened contraband-prevention measures to protect institutional safety."
+        }
+      ],
+      "viewpoints": [
+        {
+          "speaker": "Correctional Service Canada",
+          "summary": "CSC reports a seizure of drugs and unauthorized items and describes screening, tip-line and police-cooperation measures to prevent contraband and protect safety at federal institutions.",
+          "target": "Contraband and unauthorized items at Donnacona Institution",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "CSC is increasing its efforts to prevent contraband from entering its institutions and to help ensure a safe and secure environment for everyone."
+        }
+      ]
+    },
+    "reviewed_source_text": "Seizure of contraband and unauthorized items at Donnacona Institution From: Correctional Service Canada News release November 26, 2026 – Donnacona, Quebec – Correctional Service Canada On November 15, 2026, as a result of the vigilance of staff members, contraband and unauthorized items were seized at Donnacona Institution, a maximum security federal institution. The contraband and unauthorized items seized included metamphetamine, cannabis contrate, unidentified pills, tobacco and cellphones. The total estimated institutional value of this seizure $176,350. The Correctional Service of Canada (CSC) uses a number of tools to prevent drugs from entering its institutions. These tools include ion scanners and drug-detector dogs to search buildings, personal property, inmates, and visitors. CSC is heightening measures to prevent contraband from entering its institutions in order to help ensure a safe and secure environment for everyone. CSC also works in partnership with the police to take action against those who attempt to introduce contraband into correctional institutions. CSC has also set up a telephone tip line for all federal institutions so that it may receive additional information about activities relating to security at CSC institutions. These activities may be related to drug use or trafficking that may threaten the safety and security of visitors, inmates, and staff members working at CSC institutions. The toll-free number, 1‑866‑780‑3784, helps ensure that the information shared is protected and that callers remain anonymous. Associated links Taking action against illegal drone activity Institutional security CSC’s Detector Dog Program",
+    "quote_edits": {
+      "evidence_quote": "The contraband and unauthorized items seized included metamphetamine, cannabis contrate, unidentified pills, tobacco and cellphones.",
+      "viewpoints[0].evidence_quote": "CSC is heightening measures to prevent contraband from entering its institutions in order to help ensure a safe and secure environment for everyone.",
+      "roles[0].evidence_quote": "CSC is heightening measures to prevent contraband from entering its institutions in order to help ensure a safe and secure environment for everyone."
+    }
+  },
+  {
+    "id": "3a934a4cddc1589501b2",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T17:42:36.905014+00:00",
+    "source_url": "https://www.canada.ca/en/correctional-service/news/2026/11/death-of-an-inmate-from-pacific-institutions-regional-treatment-centre.html",
+    "reviewed_source_sha256": "59817ffec1a8dd49d5af569d79f14afd1c90317c17a710303dc27b4b24069aa6",
+    "source_evidence_fingerprint": "0335ddd22be88de330dc36d12a1fa3f7c621275974bfa20f732d1e2e0b639e61",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/correctional-service/news/2026/11/death-of-an-inmate-from-pacific-institutions-regional-treatment-centre.html",
+      "title": "Death of an inmate from Pacific Institution’s Regional Treatment Centre",
+      "published_at": "2026-11-18T05:00:00+00:00",
+      "source_text_chars": 860,
+      "translated_text_chars": 845
+    },
+    "review_note": "Restore exact publisher wording in evidence fields only. No classification or approval decision.",
+    "quote_context": {
+      "evidence_quote": "",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Correctional Service Canada",
+          "summary": "An inmate died in custody of apparent natural causes. CSC will review the circumstances and notify police and the coroner, as required by policy.",
+          "target": "Death of an inmate at Pacific Institution’s Regional Treatment Centre",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "CSC will review the circumstances."
+        }
+      ]
+    },
+    "reviewed_source_text": "Death of an inmate from Pacific Institution’s Regional Treatment Centre From: Correctional Service Canada News release November 18, 2026 – Abbotsford, British Columbia – Correctional Service Canada On November 13, 2026, James Ralph Lawson, an inmate from Pacific Institution’s Regional Treatment Centre, died while in our custody of apparent natural causes. At the time of death, the inmate was 81 years old and had been serving an indeterminate sentence, which commenced on May 22, 1970. The inmate’s next of kin have been notified. As in all cases involving the death of an inmate, the Correctional Service of Canada (CSC) will review the circumstances. CSC policy requires that the police and the coroner be notified. Associated links CSC Website Commissioner’s Directive: Death of an Inmate Deaths in custody Pacific Institution / Regional Treatment Centre",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "As in all cases involving the death of an inmate, the Correctional Service of Canada (CSC) will review the circumstances. CSC policy requires that the police and the coroner be notified."
+    }
+  },
+  {
+    "id": "3dfdca4a0bf90e1a3283",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T17:42:36.905257+00:00",
+    "source_url": "https://www.canada.ca/en/correctional-service/news/2026/11/death-of-an-inmate-from-drumheller-institution.html",
+    "reviewed_source_sha256": "8e628ab66b14bf18b0e58cec371b5ad46057a6df2e6dae342695218be29d09e6",
+    "source_evidence_fingerprint": "a0ab85f4f942338b5b1430c33b7b38ceaaba66d0a876af62ae9405a3cd4c3239",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/correctional-service/news/2026/11/death-of-an-inmate-from-drumheller-institution.html",
+      "title": "Death of an inmate from Drumheller Institution",
+      "published_at": "2026-11-18T05:00:00+00:00",
+      "source_text_chars": 762,
+      "translated_text_chars": 747
+    },
+    "review_note": "Restore exact publisher wording in evidence fields only. No classification or approval decision.",
+    "quote_context": {
+      "evidence_quote": "",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Correctional Service Canada",
+          "summary": "The agency reports that an inmate died in custody of apparent natural causes and that it will review the circumstances, notifying police and the coroner as required by policy.",
+          "target": "An inmate’s death in custody and the required review",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "CSC will review the circumstances."
+        }
+      ]
+    },
+    "reviewed_source_text": "Death of an inmate from Drumheller Institution From: Correctional Service Canada News release November 18, 2026 – Drumheller, Alberta – Correctional Service Canada On November 17, 2026, Michael Carpan, an inmate from Drumheller Institution, died while in our custody of apparent natural causes. At the time of death, the inmate was 68 years old and had been serving a sentence of eight years since November 8, 2022. The inmate’s next of kin have been notified. As in all cases involving the death of an inmate, the Correctional Service of Canada (CSC) will review the circumstances. CSC policy requires that the police and the coroner be notified. Associated links CSC Website Commissioner’s Directive: Death of an Inmate Deaths in custody Drumheller Institution",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "As in all cases involving the death of an inmate, the Correctional Service of Canada (CSC) will review the circumstances. CSC policy requires that the police and the coroner be notified."
+    }
+  },
+  {
+    "id": "56bd55f0490e81249031",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T17:42:36.905474+00:00",
+    "source_url": "https://www.canada.ca/en/correctional-service/news/2026/11/seizures-of-contraband-and-unauthorized-items-at-drummond-institution.html",
+    "reviewed_source_sha256": "6d8de83fcc26c31f91382bd3413ef14a0683ee59d399578464128855391d1acb",
+    "source_evidence_fingerprint": "375be4856fc77dd6cd68d4b40e26c590fe619a9d98b0faf2f19ebf0fafdc4fe5",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/correctional-service/news/2026/11/seizures-of-contraband-and-unauthorized-items-at-drummond-institution.html",
+      "title": "Seizures of contraband and unauthorized items at Drummond Institution",
+      "published_at": "2026-11-27T05:00:00+00:00",
+      "source_text_chars": 1847,
+      "translated_text_chars": 1831
+    },
+    "review_note": "Restore exact publisher wording in evidence fields only. No classification or approval decision.",
+    "quote_context": {
+      "evidence_quote": "CSC is stepping up measures to prevent contraband from entering its institutions to help ensure a safe and secure environment for everyone.",
+      "roles": [
+        {
+          "entity": "Correctional Service Canada",
+          "entity_code": "CAN",
+          "role": "readiness",
+          "evidence_quote": "CSC is stepping up measures to prevent contraband from entering its institutions",
+          "rationale": "The service describes concrete prevention measures intended to strengthen security in federal institutions."
+        }
+      ],
+      "viewpoints": [
+        {
+          "speaker": "Correctional Service Canada",
+          "summary": "CSC reports contraband seizures and describes stepped-up measures and police cooperation to protect safety and security at federal institutions.",
+          "target": "Contraband entering correctional institutions and the resulting risks to institutional safety",
+          "speaker_sentiment": "negative",
+          "evidence_quote": "These activities may be related to drug use or trafficking that could threaten the safety and security of visitors, inmates and staff members working at CSC institutions."
+        }
+      ]
+    },
+    "reviewed_source_text": "Seizures of contraband and unauthorized items at Drummond Institution From: Correctional Service Canada News release The contraband and unauthorized items seized included cannabis, tobacco, a cell phone and electronic devices. The total estimated institutional value of these seizures is $79,000. November 27, 2026 – Drummondville, Quebec – Correctional Service Canada Between November 13 and 15, 2026, as a result of the vigilance of staff members, contraband and unauthorized items were seized at Drummond Institution, a medium security federal institution. The contraband and unauthorized items seized included cannabis, tobacco, a cell phone and electronic devices. The total estimated institutional value of these seizures is $79,000. The Correctional Service of Canada (CSC) uses a number of tools to prevent drugs from entering its institutions. These tools include ion scanners and drug-detector dogs to search buildings, personal property, inmates, and visitors. CSC is heightening measures to prevent contraband from entering its institutions in order to help ensure a safe and secure environment for everyone. CSC also works in partnership with the police to take action against those who attempt to introduce contraband into correctional institutions. CSC has also set up a telephone tip line for all federal institutions so that it may receive additional information about activities relating to security at CSC institutions. These activities may be related to drug use or trafficking that may threaten the safety and security of visitors, inmates, and staff members working at CSC institutions. The toll-free number, 1‑866‑780‑3784, helps ensure that the information shared is protected and that callers remain anonymous. Associated links Taking action against illegal drone activity Institutional security CSC’s Detector Dog Program",
+    "quote_edits": {
+      "evidence_quote": "CSC is heightening measures to prevent contraband from entering its institutions in order to help ensure a safe and secure environment for everyone.",
+      "viewpoints[0].evidence_quote": "These activities may be related to drug use or trafficking that may threaten the safety and security of visitors, inmates, and staff members working at CSC institutions.",
+      "roles[0].evidence_quote": "CSC is heightening measures to prevent contraband from entering its institutions in order to help ensure a safe and secure environment for everyone."
+    }
+  },
+  {
+    "id": "5ba53ac202993d08f84b",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T17:42:36.905717+00:00",
+    "source_url": "https://www.canada.ca/en/correctional-service/news/2026/10/assault-of-an-inmate-at-kent-institution.html",
+    "reviewed_source_sha256": "4179dc7bdd2f112d2e805bb26175521948999e4e79115112790f13cf2aa79af4",
+    "source_evidence_fingerprint": "d81310ee46ed0fd647d16f0d27d09a5c70dbc5d2276614228ae81bbe15cb5732",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/correctional-service/news/2026/10/assault-of-an-inmate-at-kent-institution.html",
+      "title": "Assault of an inmate at Kent Institution",
+      "published_at": "2026-10-19T04:00:00+00:00",
+      "source_text_chars": 1048,
+      "translated_text_chars": 974
+    },
+    "review_note": "Restore exact publisher wording in evidence fields only. No classification or approval decision.",
+    "quote_context": {
+      "evidence_quote": "an inmate was assaulted at Kent Institution, a maximum-security federal institution.",
+      "roles": [
+        {
+          "entity": "Correctional Service Canada",
+          "entity_code": "CAN",
+          "role": "readiness",
+          "evidence_quote": "will review the circumstances and take appropriate measures.",
+          "rationale": "The service describes a preventive review and measures intended to improve practices and institutional safety."
+        },
+        {
+          "entity": "Inmate assailant",
+          "entity_code": "OTHER",
+          "role": "projecting_power",
+          "evidence_quote": "The assailant has been identified, and appropriate action has been taken.",
+          "rationale": "The release reports an assault against another inmate."
+        },
+        {
+          "entity": "Injured inmate",
+          "entity_code": "CAN",
+          "role": "under_pressure",
+          "evidence_quote": "The injured inmate was assessed by staff and transported to an outside hospital for treatment.",
+          "rationale": "The inmate is reported as the target of the assault."
+        }
+      ],
+      "viewpoints": [
+        {
+          "speaker": "Correctional Service Canada",
+          "summary": "The agency reports an inmate assault and says institutional safety is a priority, with a review and appropriate measures planned to help prevent similar incidents.",
+          "target": "The assault and safety of correctional institutions, staff and the public",
+          "speaker_sentiment": "negative",
+          "evidence_quote": "The safety and security of institutions, their staff, and the public remains the highest priority"
+        }
+      ]
+    },
+    "reviewed_source_text": "Assault of an inmate at Kent Institution From: Correctional Service Canada News release October 19, 2026 – Agassiz, British Columbia – Correctional Service Canada On October 12, 2026, an inmate was the victim of an assault at Kent Institution, a maximum-security federal institution. The injured inmate was evaluated by staff members and transported to an outside hospital to receive treatment and has since returned to the institution. The Agassiz detachment of the Royal Canadian Mounted Police and the institution are presently investigating the incident. The assailant has been identified, and the appropriate actions have been taken. No staff members or other inmates were injured during this incident. The safety and security of institutions, their staff, and the public remains the highest priority in the operations of the federal correctional system. In order to improve practices aimed at preventing this type of incident, the Correctional Service of Canada will review the circumstances of the incident and take the appropriate measures.",
+    "quote_edits": {
+      "evidence_quote": "On October 12, 2026, an inmate was the victim of an assault at Kent Institution, a maximum-security federal institution.",
+      "roles[0].evidence_quote": "In order to improve practices aimed at preventing this type of incident, the Correctional Service of Canada will review the circumstances of the incident and take the appropriate measures.",
+      "roles[1].evidence_quote": "The assailant has been identified, and the appropriate actions have been taken.",
+      "roles[2].evidence_quote": "The injured inmate was evaluated by staff members and transported to an outside hospital to receive treatment and has since returned to the institution."
+    }
+  },
+  {
+    "id": "67746a11c3fdcdb01a22",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T17:42:36.905988+00:00",
+    "source_url": "https://www.canada.ca/en/correctional-service/news/2026/10/seizure-of-contraband-and-unauthorized-items-at-drummond-institution0.html",
+    "reviewed_source_sha256": "f61930c28fe2c4f3ec0b61531ec32769cea73d4aa3f6d870b3c901c117b628af",
+    "source_evidence_fingerprint": "7e956ee9ac0bb117a9c97882525085f01fb045447fa2395fe4e5c4c925e067fb",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/correctional-service/news/2026/10/seizure-of-contraband-and-unauthorized-items-at-drummond-institution0.html",
+      "title": "Seizure of contraband and unauthorized items at Drummond institution",
+      "published_at": "2026-10-16T04:00:00+00:00",
+      "source_text_chars": 1919,
+      "translated_text_chars": 1816
+    },
+    "review_note": "Restore exact publisher wording in evidence fields only. No classification or approval decision.",
+    "quote_context": {
+      "evidence_quote": "These activities may involve drug use or trafficking that could threaten the safety and security of visitors, inmates and staff.",
+      "roles": [
+        {
+          "entity": "Correctional Service Canada",
+          "entity_code": "CAN",
+          "role": "readiness",
+          "evidence_quote": "CSC is increasing measures to prevent contraband from entering its institutions and help ensure a safe and secure environment for everyone.",
+          "rationale": "The agency describes active prevention and security measures against contraband in federal institutions."
+        }
+      ],
+      "viewpoints": [
+        {
+          "speaker": "Correctional Service Canada",
+          "summary": "CSC reports a contraband seizure and describes measures to prevent drugs and other unauthorized items from entering institutions to protect safety and security.",
+          "target": "Contraband and unauthorized items entering federal correctional institutions",
+          "speaker_sentiment": "negative",
+          "evidence_quote": "CSC is increasing measures to prevent contraband from entering its institutions and help ensure a safe and secure environment for everyone."
+        }
+      ]
+    },
+    "reviewed_source_text": "Seizure of contraband and unauthorized items at Drummond institution From: Correctional Service Canada News release The contraband and unauthorized items seized included crystal methamphetamine, marijuana, cannabis concentrate, a edged weapon, tobacco, smoking paraphernalia, cell phones and accessories. October 16, 2026 – Drummondville, Quebec – Correctional Service Canada On October 13, 2026, as a result of the vigilance of staff members, contraband and unauthorized items were seized at Drummond Institution, a medium security federal institution. The contraband and unauthorized items seized included crystal methamphetamine, marijuana, cannabis concentrate, a edged weapon, tobacco, smoking paraphernalia, cell phones and accessories. The total estimated institutional value of this seizure is $103,250. The Correctional Service of Canada (CSC) uses a number of tools to prevent drugs from entering its institutions. These tools include ion scanners and drug-detector dogs to search buildings, personal property, inmates, and visitors. CSC is heightening measures to prevent contraband from entering its institutions in order to help ensure a safe and secure environment for everyone. CSC also works in partnership with the police to take action against those who attempt to introduce contraband into correctional institutions. CSC has also set up a telephone tip line for all federal institutions so that it may receive additional information about activities relating to security at CSC institutions. These activities may be related to drug use or trafficking that may threaten the safety and security of visitors, inmates, and staff members working at CSC institutions. The toll-free number, 1‑866‑780‑3784, helps ensure that the information shared is protected and that callers remain anonymous. Associated links Taking action against illegal drone activity Institutional security CSC’s Detector Dog Program",
+    "quote_edits": {
+      "evidence_quote": "These activities may be related to drug use or trafficking that may threaten the safety and security of visitors, inmates, and staff members working at CSC institutions.",
+      "viewpoints[0].evidence_quote": "CSC is heightening measures to prevent contraband from entering its institutions in order to help ensure a safe and secure environment for everyone.",
+      "roles[0].evidence_quote": "CSC is heightening measures to prevent contraband from entering its institutions in order to help ensure a safe and secure environment for everyone."
+    }
+  },
+  {
+    "id": "6873f6b4959a9a4f1588",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T17:42:36.906291+00:00",
+    "source_url": "https://www.canada.ca/en/correctional-service/news/2026/10/correctional-service-of-canada-responds-to-correctional-investigators-annual-report-for-2025-to-2026.html",
+    "reviewed_source_sha256": "993eea5e07ffaf6b42a32b1e8ca9c945ed2b3adb104386eff707ebf28e404757",
+    "source_evidence_fingerprint": "593760a136c1b2c80acafdc5c2b19b8535fd867ab127f49e3263df42b4ad2507",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/correctional-service/news/2026/10/correctional-service-of-canada-responds-to-correctional-investigators-annual-report-for-2025-to-2026.html",
+      "title": "Correctional Service of Canada Responds to Correctional Investigator’s Annual Report for 2025 to 2026",
+      "published_at": "2026-10-26T04:00:00+00:00",
+      "source_text_chars": 4215,
+      "translated_text_chars": 4218
+    },
+    "review_note": "Restore exact publisher wording in evidence fields only. No classification or approval decision.",
+    "quote_context": {
+      "evidence_quote": "protecting Canadians by supporting safe and humane custody, effective rehabilitation, and the safe reintegration of federally sentenced individuals.",
+      "roles": [
+        {
+          "entity": "Canada",
+          "entity_code": "CAN",
+          "role": "readiness",
+          "evidence_quote": "CSC continues to strengthen investigations, family liaison services, suicide prevention, and the follow-through and implementation of corrective measures.",
+          "rationale": "Canada’s correctional service describes strengthening prevention, investigations and corrective action to improve safety in federal custody."
+        }
+      ],
+      "viewpoints": [
+        {
+          "speaker": "Correctional Service of Canada Commissioner Talal Dakalbab",
+          "summary": "CSC says it is reviewing the Correctional Investigator’s findings and continuing reforms to improve safe and humane custody, rehabilitation and reintegration, while acknowledging areas needing further improvement.",
+          "target": "Correctional conditions, oversight and safety reforms",
+          "speaker_sentiment": "mixed",
+          "evidence_quote": "CSC has made progress, but we know there are areas where we need to do better."
+        }
+      ]
+    },
+    "reviewed_source_text": "Correctional Service of Canada Responds to Correctional Investigator’s Annual Report for 2025 to 2026 From: Correctional Service Canada Statement OTTAWA, October 26, 2026 – Today, Talal Dakalbab, the Commissioner of the Correctional Service of Canada (CSC), issued the following statement: “I welcome the Office of the Correctional Investigator’s (OCI) 53rd Annual Report. Its 10-year review gives us an important opportunity to look honestly at where federal corrections has made progress, and where we still have work to do. The report examines several important areas, including conditions of confinement, health care, Indigenous corrections, women’s corrections, and rehabilitation and reintegration. CSC values the OCI’s independent oversight. External reviews help us see where changes are working, and where the experience on the ground may not yet match what our policies are intended to achieve. We will carefully review the report’s findings and continue to work openly and constructively with the OCI. Over the past decade, CSC has made changes in several important areas. These reforms include Structured Intervention Units, stronger oversight of dry cell placements, body scanner technology, a dedicated policy on sexual coercion and violence, and improvements to complaints and grievance processes. CSC has also strengthened health and mental health services, expanded substance-use treatment and harm reduction, and developed new ways of responding to the needs of an aging population in federal custody. The OCI review also notes progress in areas such as digital education, Indigenous leadership and Pathways initiatives, harm reduction measures, modernization of health services, and stronger responses to sexual coercion and violence. Addressing the overrepresentation of Indigenous peoples remains one of CSC’s most important priorities. CSC continues to work with Indigenous communities and organizations to improve access to Healing Lodges, section 84 release planning, Pathways initiatives, Elders and culturally responsive interventions. These partnerships are essential to ensuring Indigenous perspectives and approaches are reflected not only in policy, but in the day-to-day experience of those in our care. CSC is also advancing women-centred and trauma-informed corrections, digital education, targeted strategies for Black offenders and individuals serving life sentences, and stronger community partnerships. These advancements help people maintain the supports they need as they prepare to return to the community. When serious incidents or deaths occur in custody, we also have a responsibility to learn from them and act on those lessons. CSC continues to strengthen investigations, family liaison services, suicide prevention and the follow-through and implementation of corrective measures. The OCI’s ten-year review is a reminder that meaningful change in corrections does not happen overnight. It requires sustained effort, clear accountability and making sure changes made at the national level are felt in institutions and communities across the country. CSC has made progress, but we know there are areas where we need to do better. We will continue to draw upon evidence, professional expertise, the experiences and perspectives of people directly affected by the correctional system, and constructive external oversight to improve our policies, practices and outcomes. I would also like to thank Interim Correctional Investigator Valerie Phillips for her leadership and collaboration during this period of transition for the OCI, and welcome David Paradiso as Correctional Investigator. We look forward to continuing our constructive work with the Office in the years ahead. I am proud of the work CSC employees and partners carry out each day, and I remain committed to building on this progress. At the heart of that work is our core responsibility: protecting Canadians by supporting safe and humane custody, effective rehabilitation and the safe reintegration of federally sentenced individuals.” Associated links Response to the 53rd Annual Report of the Correctional Investigator 2025 to 2026 Annual Report of the Office of the Correctional Investigator 2025 to 2026",
+    "quote_edits": {
+      "evidence_quote": "protecting Canadians by supporting safe and humane custody, effective rehabilitation and the safe reintegration of federally sentenced individuals.",
+      "roles[0].evidence_quote": "CSC continues to strengthen investigations, family liaison services, suicide prevention and the follow-through and implementation of corrective measures."
+    }
+  },
+  {
+    "id": "77519bedf8a81a047e53",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T17:42:36.906551+00:00",
+    "source_url": "https://www.canada.ca/en/correctional-service/news/2026/10/death-of-an-inmate-from-joyceville-institution.html",
+    "reviewed_source_sha256": "d7f1056e59538650ff6a72ac0019fedcdb4117fb2fcc18d9f1539e6f2c94c428",
+    "source_evidence_fingerprint": "c6de89b98f49858c625d8b20e9c557fb74ed1b8d2e662cf6a0ee4e6f1f704326",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/correctional-service/news/2026/10/death-of-an-inmate-from-joyceville-institution.html",
+      "title": "Death of an inmate from Joyceville Institution",
+      "published_at": "2026-10-02T04:00:00+00:00",
+      "source_text_chars": 720,
+      "translated_text_chars": 724
+    },
+    "review_note": "Restore exact publisher wording in evidence fields only. No classification or approval decision.",
+    "quote_context": {
+      "evidence_quote": "Robert Filion, an inmate from Joyceville Institution, died while in our custody.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Correctional Service Canada",
+          "summary": "Reports an inmate’s death in custody and says CSC will review the circumstances and notify police and the coroner as required by policy.",
+          "target": "The death of an inmate at Joyceville Institution",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "CSC will review the circumstances."
+        }
+      ]
+    },
+    "reviewed_source_text": "Death of an inmate from Joyceville Institution From: Correctional Service Canada News release October 2, 2026 – Kingston, Ontario – Correctional Service Canada On October 1, 2026, Robert Filion, an inmate from Joyceville Institution, died while in our custody. At the time of death, the inmate was 62 years old and had been serving a 3-year sentence since October 24, 2024. The inmate’s next of kin have been notified. As in all cases involving the death of an inmate, the Correctional Service of Canada (CSC) will review the circumstances. CSC policy requires that the police and the coroner be notified. Associated links CSC Website Commissioner’s Directive: Death of an Inmate Deaths in custody Joyceville Institution",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "As in all cases involving the death of an inmate, the Correctional Service of Canada (CSC) will review the circumstances. CSC policy requires that the police and the coroner be notified."
+    }
+  },
+  {
+    "id": "957e5a03f43eb1db61c5",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T17:42:36.906776+00:00",
+    "source_url": "https://www.canada.ca/en/correctional-service/news/2026/11/death-of-an-inmate-from-warkworth-institution.html",
+    "reviewed_source_sha256": "1f0ff8018b413209b118c4b0fa1d3e6179b311c183408a3b7e3267488d9586be",
+    "source_evidence_fingerprint": "9ce6452be4f8c1239b9221d694517e8083f455b120fc2e22a73e4cabaffadd57",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/correctional-service/news/2026/11/death-of-an-inmate-from-warkworth-institution.html",
+      "title": "Death of an inmate from Warkworth Institution",
+      "published_at": "2026-11-12T05:00:00+00:00",
+      "source_text_chars": 857,
+      "translated_text_chars": 866
+    },
+    "review_note": "Restore exact publisher wording in evidence fields only. No classification or approval decision.",
+    "quote_context": {
+      "evidence_quote": "an inmate from Warkworth Institution died while in our custody.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Correctional Service Canada",
+          "summary": "Reports an inmate’s death in custody and says CSC will review the circumstances and notify police and the coroner.",
+          "target": "The circumstances of the inmate’s death",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "CSC will review the circumstances. CSC policy requires that the police and the coroner be notified."
+        }
+      ]
+    },
+    "reviewed_source_text": "Death of an inmate from Warkworth Institution From: Correctional Service Canada News release November 12, 2026 – Campbellford, Ontario – Correctional Service Canada On November 12, 2026, an inmate from Warkworth Institution died while in our custody. The individual’s name has been anonymized in accordance with a court-ordered publication ban to protect the identity of the victim(s). At the time of death, the inmate was 48 years old and had been serving a 19 year and 13 day sentence, since December 1, 2017. The inmate’s next of kin have been notified. As in all cases involving the death of an inmate, the Correctional Service of Canada (CSC) will review the circumstances. CSC policy requires that the police and the coroner be notified. Associated links CSC Website Commissioner’s Directive: Death of an Inmate Deaths in custody Warkworth Institution",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "As in all cases involving the death of an inmate, the Correctional Service of Canada (CSC) will review the circumstances. CSC policy requires that the police and the coroner be notified."
+    }
+  },
+  {
+    "id": "987b5fd28fe18dc48a68",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T17:42:36.906996+00:00",
+    "source_url": "https://www.canada.ca/en/correctional-service/news/2026/11/seizures-of-contraband-and-unauthorized-items-at-drumheller-institution.html",
+    "reviewed_source_sha256": "109c090b06abdb1e931dbdbf642f89edfb5a5fc21270799502edc2310cbe91c3",
+    "source_evidence_fingerprint": "14f9f8365c13ca625475916ad0041462ae8d86fa826be2bcaf7a8ba9f1d24799",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/correctional-service/news/2026/11/seizures-of-contraband-and-unauthorized-items-at-drumheller-institution.html",
+      "title": "Seizures of contraband and unauthorized items at Drumheller Institution",
+      "published_at": "2026-11-24T05:00:00+00:00",
+      "source_text_chars": 1735,
+      "translated_text_chars": 1661
+    },
+    "review_note": "Restore exact publisher wording in evidence fields only. No classification or approval decision.",
+    "quote_context": {
+      "evidence_quote": "CSC is strengthening measures to prevent contraband from entering its institutions and help ensure a safe and secure environment for everyone.",
+      "roles": [
+        {
+          "entity": "Correctional Service Canada",
+          "entity_code": "CAN",
+          "role": "readiness",
+          "evidence_quote": "CSC is strengthening measures to prevent contraband from entering its institutions",
+          "rationale": "The agency describes strengthening institutional security measures to prevent contraband and protect people in correctional facilities."
+        }
+      ],
+      "viewpoints": [
+        {
+          "speaker": "Correctional Service Canada",
+          "summary": "CSC reports a seizure of methamphetamine and other unauthorized items and describes measures to prevent contraband from entering federal institutions and protect staff, inmates and visitors.",
+          "target": "Contraband and security at federal correctional institutions",
+          "speaker_sentiment": "negative",
+          "evidence_quote": "These activities may involve drug use or trafficking that could threaten the safety and security of visitors, inmates, and staff working at CSC institutions."
+        }
+      ]
+    },
+    "reviewed_source_text": "Seizures of contraband and unauthorized items at Drumheller Institution From: Correctional Service Canada News release November 24, 2026 – Drumheller, Alberta – Correctional Service Canada On November 17 and 18, 2026, as a result of the vigilance of staff members, packages containing contraband and unauthorized items were seized at Drumheller Institution. The contraband and unauthorized items seized included methamphetamine, tobacco products, cell phones and accessories, and SIM cards. The total estimated institutional value of this seizure is $108,250. The police have been notified and the institution is investigating. The Correctional Service of Canada (CSC) uses a number of tools to prevent drugs from entering its institutions. These tools include ion scanners and drug-detector dogs to search buildings, personal property, inmates, and visitors. CSC is heightening measures to prevent contraband from entering its institutions in order to help ensure a safe and secure environment for everyone. CSC also works in partnership with the police to take action against those who attempt to introduce contraband into correctional institutions. CSC has also set up a telephone tip line for all federal institutions so that it may receive additional information about activities relating to security at CSC institutions. These activities may be related to drug use or trafficking that may threaten the safety and security of visitors, inmates, and staff members working at CSC institutions. The toll-free number, 1‑866‑780‑3784, helps ensure that the information shared is protected and that callers remain anonymous. Associated links Taking action against illegal drone activity Institutional security CSC’s Detector Dog Program",
+    "quote_edits": {
+      "evidence_quote": "CSC is heightening measures to prevent contraband from entering its institutions in order to help ensure a safe and secure environment for everyone.",
+      "viewpoints[0].evidence_quote": "These activities may be related to drug use or trafficking that may threaten the safety and security of visitors, inmates, and staff members working at CSC institutions.",
+      "roles[0].evidence_quote": "CSC is heightening measures to prevent contraband from entering its institutions in order to help ensure a safe and secure environment for everyone."
+    }
+  },
+  {
+    "id": "ba3b6a21409c2274ff71",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T17:42:36.907226+00:00",
+    "source_url": "https://www.canada.ca/en/correctional-service/news/2026/11/seizure-of-contraband-at-mountain-institution.html",
+    "reviewed_source_sha256": "5336d3921898791d06099eb140a5e44516fe552852f89ebb6b568567859c7f5b",
+    "source_evidence_fingerprint": "60851cae584da9da4c06fb2e8d1f716b823f3e27cc26e8f314b4df3f1574d0f9",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/correctional-service/news/2026/11/seizure-of-contraband-at-mountain-institution.html",
+      "title": "Seizure of contraband at Mountain Institution",
+      "published_at": "2026-11-27T05:00:00+00:00",
+      "source_text_chars": 1588,
+      "translated_text_chars": 1600
+    },
+    "review_note": "Restore exact publisher wording in evidence fields only. No classification or approval decision.",
+    "quote_context": {
+      "evidence_quote": "“CSC is heightening measures to prevent contraband from entering its institutions in order to help ensure a safe and secure environment for everyone.”",
+      "roles": [
+        {
+          "entity": "Canada",
+          "entity_code": "CAN",
+          "role": "readiness",
+          "evidence_quote": "“CSC is heightening measures to prevent contraband from entering its institutions”",
+          "rationale": "Canada’s correctional service describes strengthening security measures to prevent drugs and other contraband from entering federal institutions."
+        }
+      ],
+      "viewpoints": [
+        {
+          "speaker": "Correctional Service Canada",
+          "summary": "CSC reports seizing a package containing methamphetamine and cocaine at Mountain Institution and describes strengthened searches, police cooperation and a tip line to prevent contraband trafficking and protect institutional safety.",
+          "target": "Contraband seizure and measures to protect safety and security at federal institutions",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "“CSC also works in partnership with the police to take action against those who attempt to introduce contraband into correctional institutions.”"
+        }
+      ]
+    },
+    "reviewed_source_text": "Seizure of contraband at Mountain Institution From: Correctional Service Canada News release November 27, 2026 – Agassiz, British Columbia – Correctional Service Canada On November 23, 2026, as a result of the vigilance of staff members, a package containing contraband was seized at Mountain Institution, a medium-security federal institution. The contraband items seized included methamphetamine and cocaine. The total estimated institutional value of these seizures is $95,500. The Correctional Service of Canada (CSC) uses a number of tools to prevent drugs from entering its institutions. These tools include ion scanners and drug-detector dogs to search buildings, personal property, inmates, and visitors. CSC is heightening measures to prevent contraband from entering its institutions in order to help ensure a safe and secure environment for everyone. CSC also works in partnership with the police to take action against those who attempt to introduce contraband into correctional institutions. CSC has also set up a telephone tip line for all federal institutions so that it may receive additional information about activities relating to security at CSC institutions. These activities may be related to drug use or trafficking that may threaten the safety and security of visitors, inmates, and staff members working at CSC institutions. The toll-free number, 1‑866‑780‑3784, helps ensure that the information shared is protected and that callers remain anonymous. Associated links Taking action against illegal drone activity Institutional security CSC’s Detector Dog Program",
+    "quote_edits": {
+      "evidence_quote": "CSC is heightening measures to prevent contraband from entering its institutions in order to help ensure a safe and secure environment for everyone.",
+      "viewpoints[0].evidence_quote": "CSC also works in partnership with the police to take action against those who attempt to introduce contraband into correctional institutions.",
+      "roles[0].evidence_quote": "CSC is heightening measures to prevent contraband from entering its institutions in order to help ensure a safe and secure environment for everyone."
+    }
+  },
+  {
+    "id": "fa10a69fac23f3dd86c2",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T17:42:36.907466+00:00",
+    "source_url": "https://www.canada.ca/en/correctional-service/news/2026/10/seizures-of-contraband-and-unauthorized-items-at-drummond-institution.html",
+    "reviewed_source_sha256": "e2e998ae7d3b64712b5fca57fc7d568718c5c01cba7d81f0b1d35b8360b9c4ba",
+    "source_evidence_fingerprint": "fe3a5b0cfbdec5349f7c12205615254597b308ad07aec2d94a0cea480944e1b7",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/correctional-service/news/2026/10/seizures-of-contraband-and-unauthorized-items-at-drummond-institution.html",
+      "title": "Seizures of contraband and unauthorized items at Drummond institution",
+      "published_at": "2026-10-14T04:00:00+00:00",
+      "source_text_chars": 1731,
+      "translated_text_chars": 1651
+    },
+    "review_note": "Restore exact publisher wording in evidence fields only. No classification or approval decision.",
+    "quote_context": {
+      "evidence_quote": "The items seized included crystal methamphetamine, cocaine, marijuana, cannabis concentrate, tobacco, smoking paraphernalia, cell phones, and accessories.",
+      "roles": [
+        {
+          "entity": "Correctional Service Canada",
+          "entity_code": "CAN",
+          "role": "readiness",
+          "evidence_quote": "CSC is increasing measures to prevent contraband from entering its institutions and help ensure a safe and secure environment for everyone.",
+          "rationale": "The release reports enhanced prevention and security measures at federal correctional institutions."
+        }
+      ],
+      "viewpoints": [
+        {
+          "speaker": "Correctional Service Canada",
+          "summary": "CSC reports contraband seizures at Drummond Institution and describes measures to prevent drugs and other unauthorized items from entering federal institutions.",
+          "target": "Contraband and security risks within correctional institutions",
+          "speaker_sentiment": "negative",
+          "evidence_quote": "CSC is increasing measures to prevent contraband from entering its institutions and help ensure a safe and secure environment for everyone."
+        }
+      ]
+    },
+    "reviewed_source_text": "Seizures of contraband and unauthorized items at Drummond institution From: Correctional Service Canada News release October 14, 2026 – Drummondville, Quebec – Correctional Service Canada On October 3 and 8, 2026, as a result of the vigilance of staff members, contraband and unauthorized items were seized at Drummond Institution, a medium security federal institution. The contraband and unauthorized items seized included crystal methamphetamine, cocaine, marijuana, cannabis concentrate, tobacco, smoking paraphernalia, cell phones and accessories. The total estimated institutional value of these seizures is $285,900. The Correctional Service of Canada (CSC) uses a number of tools to prevent drugs from entering its institutions. These tools include ion scanners and drug-detector dogs to search buildings, personal property, inmates, and visitors. CSC is heightening measures to prevent contraband from entering its institutions in order to help ensure a safe and secure environment for everyone. CSC also works in partnership with the police to take action against those who attempt to introduce contraband into correctional institutions. CSC has also set up a telephone tip line for all federal institutions so that it may receive additional information about activities relating to security at CSC institutions. These activities may be related to drug use or trafficking that may threaten the safety and security of visitors, inmates, and staff members working at CSC institutions. The toll-free number, 1‑866‑780‑3784, helps ensure that the information shared is protected and that callers remain anonymous. Associated links Taking action against illegal drone activity Institutional security CSC’s Detector Dog Program",
+    "quote_edits": {
+      "evidence_quote": "The contraband and unauthorized items seized included crystal methamphetamine, cocaine, marijuana, cannabis concentrate, tobacco, smoking paraphernalia, cell phones and accessories.",
+      "viewpoints[0].evidence_quote": "CSC is heightening measures to prevent contraband from entering its institutions in order to help ensure a safe and secure environment for everyone.",
+      "roles[0].evidence_quote": "CSC is heightening measures to prevent contraband from entering its institutions in order to help ensure a safe and secure environment for everyone."
+    }
+  }
+]
