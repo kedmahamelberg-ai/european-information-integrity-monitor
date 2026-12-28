@@ -1,0 +1,83 @@
+[
+  {
+    "id": "17a93aed06c7c7e34036",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T05:34:39.146076+00:00",
+    "source_url": "https://www.canada.ca/en/global-affairs/news/2026/11/minister-sidhu-to-advance-canadas-trade-and-investment-priorities-during-visit-to-china.html",
+    "reviewed_source_sha256": "a6a730c915636620ed97e6b8ef77864f6d516b7b9891a6a02f4cfc77c8c8c388",
+    "source_text_sha256": "a6a730c915636620ed97e6b8ef77864f6d516b7b9891a6a02f4cfc77c8c8c388",
+    "source_evidence_fingerprint": "a7306257290bf44a6d26b47b7e58da4d38cd16278fda039423d0da24f86d1c00",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/global-affairs/news/2026/11/minister-sidhu-to-advance-canadas-trade-and-investment-priorities-during-visit-to-china.html",
+      "title": "Minister Sidhu to advance Canada’s trade and investment priorities during visit to China",
+      "published_at": "2026-11-02T05:00:00+00:00",
+      "source_text_chars": 3112,
+      "translated_text_chars": 3122
+    },
+    "review_note": "Restore continuous evidence from the original Canadian government source. Keep summary and classification unchanged.",
+    "review_scope": [
+      "evidence_quote",
+      "viewpoints[0].evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "Minister Sidhu will be in China from November 3 to 6, 2026, to advance Canada’s work to diversify trade partnerships, create jobs and support Canadian businesses abroad.",
+    "reviewed_source_text": "Minister Sidhu to advance Canada’s trade and investment priorities during visit to China From: Global Affairs Canada News release November 2, 2026 - Ottawa, Ontario - Global Affairs Canada Today, the Honourable Maninder Sidhu, Minister of International Trade, announced that he will be in China from November 3 to 6, 2026, to advance Canada’s work to diversify trade partnerships, create jobs and support Canadian businesses abroad. In Beijing, Minister Sidhu will co-lead the Joint Economic and Trade Commission (JETC) meeting with China’s Minister of Commerce, Wang Wentao. Held at the ministerial level for the first time, the JETC will provide Canada and China an opportunity to discuss bilateral trade issues, advance areas of mutual economic interest and deepen cooperation that supports a stable and predictable trading relationship. In Shanghai, Minister Sidhu will meet with government officials, investors and businesses, including at the China International Import Expo, one of the world’s largest trade and investment events, where Canada is the Guest Country of Honour. While there, the Minister will highlight Canada's strengths and explore opportunities to expand commercial cooperation in priority sectors, including agri-food and agriculture, energy, clean technology, energy and consumer products. The visit will build on the progress made during Prime Minister Mark Carney’s visit to Beijing in January 2026 and support Canada’s efforts to strengthen trade and investment ties with China. Quotes “In January, I joined the Prime Minister as we unlocked a new trade arrangement with China, Canada's second-largest single-country trading partner, unlocking $7 billion of new opportunities for Canadian businesses. In the first half of this year, our merchandise exports to China grew by 31.4% to $21.5 billion. Now, at the Joint Economic and Trade Commission and the China International Import Expo this week, I'll build on that progress towards a stable and predictable trading relationship, as we work to grow our exports to China by 50% by 2030.” - Maninder Sidhu, Minister of International Trade Quick facts Prime Minister Carney’s first official visit to China in January 2026 marked a turning point in the Canada-China relationship. Together, Prime Minister Carney and President Xi Jinping announced a new strategic partnership that builds on productive engagements undertaken to advance cooperation and revitalize the trade partnership. China is Canada’s second-largest single-country merchandise trading partner, with $125.7 billion worth of two-way merchandise trade in 2025. Canadian merchandise exports to China were valued at $35.0 billion, while merchandise imports were $90.6 billion. China is an important trading partner for consumer products, natural health products, sportswear, and food and beverages. Canada values its role as an important and reliable supplier of high-quality products to the Chinese market. Associated links Doing business in China Canada-China relations Canada secures renewed market access with China to boost exports and strengthen economic collaboration",
+    "evidence_quote": "Today, the Honourable Maninder Sidhu, Minister of International Trade, announced that he will be in China from November 3 to 6, 2026, to advance Canada’s work to diversify trade partnerships, create jobs and support Canadian businesses abroad.",
+    "prior_viewpoint": {
+      "speaker": "Maninder Sidhu, Minister of International Trade",
+      "summary": "The visit and trade commission will build on recent trade progress and advance a stable, predictable Canada–China trading relationship, with an aim to grow Canadian exports to China by 50% by 2030.",
+      "target": "Canada–China trade relationship",
+      "speaker_sentiment": "positive",
+      "evidence_quote": "I’ll build on that progress towards a stable and predictable trading relationship, as we work to grow our exports to China by 50% by 2030."
+    },
+    "viewpoint_quote": "I'll build on that progress towards a stable and predictable trading relationship, as we work to grow our exports to China by 50% by 2030."
+  },
+  {
+    "id": "a48887e264d26d83ccaa",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T05:34:39.146705+00:00",
+    "source_url": "https://www.canada.ca/en/veterans-affairs-canada/news/2026/10/minister-mcknight-unveils-2026-veterans-week-poster-featuring-youths-artwork.html",
+    "reviewed_source_sha256": "b4e21e6248d00171cb47b857630f68a57599d40ed5f5ef5202ab7e8239c12386",
+    "source_text_sha256": "b4e21e6248d00171cb47b857630f68a57599d40ed5f5ef5202ab7e8239c12386",
+    "source_evidence_fingerprint": "f37823c9efa952ffea9035d904ab0f7907d37dd0e03c07a886a4a7f80278da96",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/veterans-affairs-canada/news/2026/10/minister-mcknight-unveils-2026-veterans-week-poster-featuring-youths-artwork.html",
+      "title": "Minister McKnight unveils 2026 Veterans’ Week poster featuring youth’s artwork",
+      "published_at": "2026-10-16T04:00:00+00:00",
+      "source_text_chars": 3353,
+      "translated_text_chars": 3334
+    },
+    "review_note": "Restore continuous evidence from the original Canadian government source. Keep summary and classification unchanged.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "Today, at Delta Secondary School, the Honourable Jill McKnight, Minister of Veterans Affairs and Associate Minister of National Defence, unveiled the 2026 Veterans’ Week poster alongside Persian Gulf War Veteran Lynn Doucette and students.",
+    "reviewed_source_text": "Minister McKnight unveils 2026 Veterans’ Week poster featuring youth’s artwork From: Veterans Affairs Canada News release 16 October 2026 – Delta, British Columbia – Veterans Affairs Canada The service and sacrifices of Canada’s military members have helped shape the nation we know today. Their dedication has safeguarded our freedoms and created a legacy that continues to inspire and connect all Canadians. Today, at the Delta Secondary School, the Honourable Jill McKnight, Minister of Veterans Affairs and Associate Minister of National Defence, unveiled the 2026 Veterans’ Week poster, in the company of Persian Gulf War Veteran, Lynn Doucette, and students. This year’s Veterans’ Week poster features artwork created by Chaelyn Han of Vancouver, British Columbia, as part of The Royal Canadian Legion’s National Youth Remembrance Contest held in conjunction with the Legion National Foundation. Following the poster unveiling, the Minister invited Veterans and students to share their stories and perspectives on what remembrance means to them. Their in-depth conversation reflected how each has different perspectives, and that remembrance and sharing stories is for Canadians of all ages. Quotes “Remembrance lives on when stories are shared from one generation to the next. By learning about the service and sacrifices of Canada's Veterans, young Canadians play an important role in ensuring their legacy endures. Chaelyn's artwork is a powerful example of how youth across Canada are helping carry remembrance forward and honour those who served our country.” The Honourable Jill McKnight, Minister of Veterans Affairs and Associate Minister of National Defence “I am really grateful to be able to share my artwork as a part of Veterans’ Week. I hope my piece can help encourage people to reflect on the meaning of remembrance and connect in their own ways.” Chaelyn Han “We are so pleased by the artwork on the Veterans’ Week poster this year. With the thoughtful creativity we have seen over more than sixty years of the Legion’s contests, it is clear that our youth have a deep understanding of Remembrance and sacrifice and will carry Canada’s collective gratitude forward.” Sharon McKeown, Dominion President, The Royal Canadian Legion Quick facts Every year, in the lead up to Remembrance Day, Canadians observe Veterans’ Week from November 5-11. From the World Wars to today’s Canadian Armed Forces missions, Canadian Veterans have safeguarded peace and security at home and around the world. Their contributions continue to shape the freedoms, values and safety Canadians benefit from every day. This year’s Veterans’ Week poster features the artwork of Chaelyn, a former student of École Cariboo Hill Secondary School in British Columbia. Chaelyn used bright colours and stylized figures to show how the service and sacrifice of Canada’s Veterans supports the safe and free Canada we enjoy today. The Royal Canadian Legion is a valuable pillar of the Veteran community and local communities across Canada. We are honoured to work alongside the Legion with a shared commitment to honouring service, supporting Canada’s Veterans and fostering remembrance. Associated links 2026 Veterans’ Week poster Remembrance Day & Veterans' Week - Veterans Affairs Canada Learning resources Royal Canadian Legion National Youth Remembrance Contests",
+    "evidence_quote": "Today, at the Delta Secondary School, the Honourable Jill McKnight, Minister of Veterans Affairs and Associate Minister of National Defence, unveiled the 2026 Veterans’ Week poster, in the company of Persian Gulf War Veteran, Lynn Doucette, and students."
+  },
+  {
+    "id": "e8f0698fe3309d90f31b",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T05:34:39.147074+00:00",
+    "source_url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/10/minister-valdez-announces-access-to-capital-for-women-entrepreneurs.html",
+    "reviewed_source_sha256": "29ca4db71305aa13c7a29b1bd2dca05a420a9dc3564b9a4df25784d795561ac6",
+    "source_text_sha256": "29ca4db71305aa13c7a29b1bd2dca05a420a9dc3564b9a4df25784d795561ac6",
+    "source_evidence_fingerprint": "01ed3252e3d77324cbae24c8459335af11fe6ef2965461d0e68ae480022f7391",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/10/minister-valdez-announces-access-to-capital-for-women-entrepreneurs.html",
+      "title": "Minister Valdez announces access to capital for women entrepreneurs",
+      "published_at": "2026-10-13T04:00:00+00:00",
+      "source_text_chars": 3092,
+      "translated_text_chars": 3115
+    },
+    "review_note": "Restore continuous evidence from the original Canadian government source. Keep summary and classification unchanged.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "The federal government is helping more women entrepreneurs access the financing, training and networks they need to succeed.",
+    "reviewed_source_text": "Minister Valdez announces access to capital for women entrepreneurs From: Innovation, Science and Economic Development Canada News release October 13, 2026 – Winnipeg, Manitoba Building the strongest economy in the G7 requires the full and equal participation of women. Through the Women Entrepreneurship Strategy (WES), the federal government is helping more women entrepreneurs access the financing, training and networks they need to succeed as we build a stronger, more competitive Canada. Today, the Honourable Rechie Valdez, Minister of Women and Gender Equality and Secretary of State (Small Business and Tourism), announced $30 million in renewed funding for the Women Entrepreneurship Loan Fund . Through the Women Entrepreneurship Loan Fund, four not-for-profit organizations are providing microloans of up to $50,000 to help women entrepreneurs start or grow their businesses. The organizations also provide robust wrap-around services that help women entrepreneurs navigate challenges and build sustainable businesses. The organizations delivering these services are: Women’s Enterprise Organizations of Canada National Aboriginal Capital Corporations Association Nventure Evol Since launching in 2022, the Women Entrepreneurship Loan Fund has delivered nearly 1,600 loans totalling over $50 million to help women entrepreneurs reach their business goals. To continue removing barriers facing women entrepreneurs, including those in under-represented sectors, the Government of Canada announced in June 2026 funding for WES with $173.7 million over five years. Since its launch in 2018, WES has supported more than 600,000 women entrepreneurs across Canada. Women entrepreneurs are also benefiting from the federal government’s broader efforts to strengthen small businesses, including tariff relief measures, funding for AI adoption, red tape reduction and support for exporting to new markets. Quotes “Women entrepreneurs are essential to building the strongest economy in the G7. When women have the financing, networks and support they need to grow their businesses, they create jobs, strengthen communities and help grow Canada’s economy. Through the Women Entrepreneurship Loan Fund, we are helping more women turn their ideas into successful businesses and ensuring they have the opportunity to contribute fully to Canada's economic strength as we build a stronger, more competitive Canadian economy.” – The Honourable Rechie Valdez, Minister of Women and Gender Equality and Secretary of State (Small Business and Tourism) Quick facts The Women Entrepreneurship Strategy (WES), the first of its kind in Canada, includes more than $7 billion in investments to strengthen women entrepreneurship across Canada. In June 2026, the Government of Canada announced that it was renewing funding for WES with a further $173.7 million over five years. The government is also investing in removing systemic barriers faced by diverse entrepreneurs through programs like the Black Entrepreneurship Program and the 2SLGBTQI+ Entrepreneurship Program and organizations like Futurpreneur .",
+    "evidence_quote": "Through the Women Entrepreneurship Loan Fund, four not-for-profit organizations are providing microloans of up to $50,000 to help women entrepreneurs start or grow their businesses."
+  }
+]
