@@ -61,6 +61,15 @@ class CueTests(unittest.TestCase):
             item["rationale"] = "New assessment"
             self.assertIs(m.project(row, lambda: {}), row)
 
+    def test_association_can_link_two_numbers_or_bookend_a_story(self):
+        for quote, reason in [
+            ("Nine reasons for nine years", "memory aid | Nine reasons for nine years | ranking | The list length links the reasons to the duration of the ranking"),
+            ("Portugal kept saying no", "wordplay | Portugal kept saying no | independence | The closing refusal recalls the opening refusal to join Spain"),
+        ]:
+            self.assertTrue(m.supported(example(quote, reason)))
+        self.assertEqual(sum(r[0] == "nine" for r in m.rulings().values()), 3)
+        self.assertEqual(sum(r[0] == "callback" for r in m.rulings().values()), 1)
+
     def test_ledger(self):
         self.assertEqual(len(m.rulings()), 1006)
         for rule in m.rulings().values():
