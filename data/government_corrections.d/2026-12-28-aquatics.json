@@ -1,0 +1,68 @@
+[
+  {
+    "id": "110d7e9c84419a9cdb61",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T21:41:39.202236+00:00",
+    "source_url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/11/parliamentary-secretary-myles-to-highlight-federal-budget-investments-in-community-recreational-facilities-and-ice-rinks.html",
+    "reviewed_source_sha256": "eebc25d0d1f5762130a183ed2e7b7aa18900a4e7d82b5f24e57e6e86bbad7109",
+    "source_evidence_fingerprint": "1cb831205831a169dc957c81383a8208423261f87291335948552bc32c65e9be",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/11/parliamentary-secretary-myles-to-highlight-federal-budget-investments-in-community-recreational-facilities-and-ice-rinks.html",
+      "title": "Parliamentary Secretary Myles to highlight federal budget investments in community recreational facilities and aquatic centres",
+      "published_at": "2026-11-13T05:00:00+00:00",
+      "source_text_chars": 1057,
+      "translated_text_chars": 1051
+    },
+    "review_note": "Restore exact aquatics wording from the Fredericton advisory.",
+    "quote_context": {
+      "evidence_quote": "",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Housing, Infrastructure and Communities Canada",
+          "summary": "The department announced an event to highlight federal budget investments in community recreational facilities and aquatic centres.",
+          "target": "Federal budget investments in community aquatic facilities",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "to highlight federal budget investments to build stronger community aquatic infrastructure"
+        }
+      ]
+    },
+    "reviewed_source_text": "Parliamentary Secretary Myles to highlight federal budget investments in community recreational facilities and aquatic centres From: Housing, Infrastructure and Communities Canada Media advisory Fredericton (New Brunswick), November 13, 2026 – David Myles, Parliamentary Secretary to the Minister of Canadian Identity and Culture and Minister responsible for Official Languages and Parliamentary Secretary to the Secretary of State (Nature), will host an event at Fredericton City Hall to highlight federal budget investments to build stronger community aquatics infrastructure. A media availability will follow the event. Please note that all details are subject to change. All times are local. The details are as follows: Date : Saturday, November 14, 2026 Time : 10:00 a.m. ADT Media representatives wishing to attend this event must confirm their participation by sending their full name and the name of their organization to ethan.nylen.121@parl.gc.ca by 8 a.m. (EST) on Saturday, November 14, 2026. Details on how to attend will be provided afterward.",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "will host an event at Fredericton City Hall to highlight federal budget investments to build stronger community aquatics infrastructure."
+    }
+  },
+  {
+    "id": "12e7ef3bf1d3233cbaec",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T21:41:39.202780+00:00",
+    "source_url": "https://www.canada.ca/en/privy-council/news/2026/11/the-deputy-leader-of-the-government-in-the-house-of-commons-and-the-parliamentary-secretary-to-the-minister-of-immigration-and-refugees-and-citizen.html",
+    "reviewed_source_sha256": "865dc89202140537e5cc65711b6f7099b56a37a0bdfa8b131c169b800e527c49",
+    "source_evidence_fingerprint": "c2cf32a68975cfe7827726725a9baffdbacb1a9af05135197db7af751bcc5c1f",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/privy-council/news/2026/11/the-deputy-leader-of-the-government-in-the-house-of-commons-and-the-parliamentary-secretary-to-the-minister-of-immigration-and-refugees-and-citizen.html",
+      "title": "The Deputy Leader of the Government in the House of Commons and the Parliamentary Secretary to the Minister of Immigration and Refugees and Citizenship Canada will highlight federal budget investments in community recreational facilities and ice rinks",
+      "published_at": "2026-11-13T05:00:00+00:00",
+      "source_text_chars": 886,
+      "translated_text_chars": 883
+    },
+    "review_note": "Restore the London advisory’s exact investment wording without inserting intended.",
+    "quote_context": {
+      "evidence_quote": "",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Privy Council Office",
+          "summary": "Government representatives will highlight federal budget investments in community recreational facilities and ice rinks, described as supporting a stronger, more independent and resilient economy and affordability.",
+          "target": "Federal budget investments in recreational facilities and ice rinks",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "will host an event at the Canada Games Aquatic Centre in London to highlight federal budget investments intended to build a stronger, more independent and resilient economy and make life more affordable for Canadians."
+        }
+      ]
+    },
+    "reviewed_source_text": "The Deputy Leader of the Government in the House of Commons and the Parliamentary Secretary to the Minister of Immigration and Refugees and Citizenship Canada will highlight federal budget investments in community recreational facilities and ice rinks From: Privy Council Office Media advisory The Honourable Arielle Kayabaga, Deputy Leader of the Government in the House of Commons, and Peter Fragiskatos, Parliamentary Secretary to the Minister of Immigration, Refugees and Citizenship, will host an event at the Canada Games Aquatic Centre in London to highlight federal budget investments to build a stronger, more independent and resilient economy and make life more affordable for Canadians. A media availability will follow the event. Date: November 14, 2026 Times (all times local) : 12:00 E.T. Location: Canada Games Aquatic Centre 1045 Wonderland Road North London, ON N6G 2Y9",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "will host an event at the Canada Games Aquatic Centre in London to highlight federal budget investments to build a stronger, more independent and resilient economy and make life more affordable for Canadians."
+    }
+  }
+]
