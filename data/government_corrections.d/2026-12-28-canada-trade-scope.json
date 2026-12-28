@@ -1,0 +1,48 @@
+[
+  {
+    "id": "4d016dd34a385fe6bdac",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T01:37:17.441010+00:00",
+    "source_url": "https://www.canada.ca/en/global-affairs/news/2026/11/minister-sidhu-meets-with-indonesian-and-singaporean-partners-to-advance-trade-and-investment-priorities.html",
+    "reviewed_source_sha256": "5f766e958cc7c012b0b224b0d393c70ed8634619ea1b07b265b62667ac26e196",
+    "source_text_sha256": "5f766e958cc7c012b0b224b0d393c70ed8634619ea1b07b265b62667ac26e196",
+    "source_evidence_fingerprint": "bc442642194dd4adad4b966d3b74c965b227ab2af6619d2f56ac3f3149dceabb",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/global-affairs/news/2026/11/minister-sidhu-meets-with-indonesian-and-singaporean-partners-to-advance-trade-and-investment-priorities.html",
+      "title": "Minister Sidhu meets with Indonesian and Singaporean partners to advance trade and investment priorities",
+      "published_at": "2026-11-16T05:00:00+00:00",
+      "source_text_chars": 2630,
+      "translated_text_chars": 2681
+    },
+    "review_note": "Full Global Affairs Canada readout reviewed. Preserve the exact quotation and civilian AI decision. Trade facilitation and a proposed list of sectors do not meet the security threshold.",
+    "review_scope": [
+      "evidence_quote",
+      "topics",
+      "relevance",
+      "short_rationale"
+    ],
+    "quote_before": "a Canada-Singapore economic partnership framework focused on sectors such as energy, food security, two-way investment, emerging technology and supply-chain resilience.",
+    "reviewed_source_text": "Minister Sidhu meets with Indonesian and Singaporean partners to advance trade and investment priorities From: Global Affairs Canada Readout November 16, 2026 - Manila, Philippines - Global Affairs Canada The Honourable Maninder Sidhu, Minister of International Trade, met with Airlangga Hartarto, Indonesia’s Coordinating Minister for Economic Affairs, and Gan Kim Yong, Singapore’s Deputy Prime Minister and Minister for Trade and Industry, on the margins of the ASEAN Summit in Manila. The ministers acknowledged the substantial conclusion of the ASEAN-Canada free trade agreement. Minister Sidhu encouraged continued engagement to finalize the negotiations, which will deliver tangible benefits for businesses, workers and investors across the region. Once in force, this agreement will lower trade barriers, expand market access and create more predictable conditions for businesses in Canada and the ASEAN region. It is expected to add nearly $2 billion to Canada’s GDP and create nearly 14,000 Canadian jobs, including in agriculture and manufacturing. Ministers Sidhu and Hartarto discussed building on the December 1, 2026, entry into force of the Canada-Indonesia comprehensive economic partnership agreement (CEPA) . They agreed on the importance of helping businesses seize new opportunities under the CEPA, including improved market access, predictability and protection for investors, as well as enhancing cooperation in sectors such as agri-food and seafood, mining and energy and the digital economy. During the meeting between Minister Sidhu and Deputy Prime Minister Gan, the ministers welcomed progress on establishing a Canada-Singapore economic partnership framework, focused on sectors such as energy, food security, two-way investment, emerging technology and supply-chain resilience. They also discussed expanding trade and investment cooperation in the Indo-Pacific to drive economic growth and create new opportunities for workers and businesses, including through business missions. Associated links Canada concludes negotiations for two new free trade agreements with the Philippines and ASEAN – unlocking greater access to a market of more than 700 million people for Canadian businesses Minister Sidhu meets with Indonesia’s Coordinating Minister for Economic Affairs Minister Sidhu meets with Singapore’s Deputy Prime Minister and Minister for Trade and Industry Canada-Indonesia relations Doing business in Indonesia Canada-Indonesia Comprehensive Economic Partnership Agreement Canada-Singapore relations Doing business in Singapore Canada-ASEAN free trade agreement Canada’s Indo-Pacific Strategy",
+    "evidence_quote": "the ministers welcomed progress on establishing a Canada-Singapore economic partnership framework, focused on sectors such as energy, food security, two-way investment, emerging technology and supply-chain resilience.",
+    "reviewed_fields_before": {
+      "topics": [
+        "economic_financial_security",
+        "technology_supply_chains",
+        "diplomacy_alliances"
+      ],
+      "short_rationale": "The readout describes trade agreements and an economic partnership framework that explicitly includes supply-chain resilience, supporting economic and supply-chain security. It is one attributable government position; no actor role is established by ordinary diplomatic and trade cooperation."
+    },
+    "review_preconditions": {
+      "classification_status": [
+        "provisional"
+      ],
+      "relevance": [
+        "related",
+        "not_related"
+      ]
+    },
+    "topics": [],
+    "relevance": "not_related",
+    "short_rationale": "The ministers discussed trade and investment. Supply-chain resilience appears in a list of areas for cooperation. The readout identifies no specific vulnerability, protective measure or security commitment."
+  }
+]

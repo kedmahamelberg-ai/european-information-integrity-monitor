@@ -20,6 +20,9 @@ SECURITY_RELEVANCE_GUIDANCE = (
     "dependence or supply-chain security, including food-supply-chain resilience. Routine adoption, "
     "general technology-sector growth, innovation and AI sovereignty alone do not establish "
     "technology_supply_chains. Require a specific dependency, vulnerability or supply-chain measure. "
+    "Listing supply-chain resilience or food security among proposed trade partnership sectors "
+    "does not establish security action. Cite the specific measure, dependency or risk instead. "
+    "Trade negotiations and ordinary investor protections alone do not qualify. "
     "A specific financing institution that addresses defence-production financing gaps and "
     "strengthens supply chains explicitly relied on for collective security can support "
     "technology_supply_chains. It need not name a separate technology or have disbursed funds "
@@ -243,3 +246,13 @@ def validate_topic_checks(labels, topics, source):
     article = normalized(source)
     if any(normalized(checks[code]) not in article for code in positive):
         raise ValueError("topic_checks_evidence_not_in_source")
+
+    # Require better evidence, never infer a negative decision for the source.
+    # A separate passage describing a protective action can still qualify.
+    if 'technology_supply_chains' in positive:
+        passage = normalized(checks['technology_supply_chains'])
+        if re.fullmatch(
+                r"(?:(?:the )?ministers welcomed progress on establishing )?(?:a )?"
+                r"(?:[a-z-]+ )?economic partnership framework,? focused on sectors such as "
+                r"[a-z ,'-]+ and supply[- ]chain resilience[.]?", passage, re.I):
+            raise ValueError("topic_checks_sector_list_without_measure")
