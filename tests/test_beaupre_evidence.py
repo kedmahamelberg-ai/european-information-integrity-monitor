@@ -32,7 +32,8 @@ class AdvisoryEvidence(unittest.TestCase):
     def test_advisory_paraphrases_are_not_literal(self):
         pins = json.loads((ROOT / 'data/government_corrections.d/2026-12-28-aquatics.json').read_text())
         pins += json.loads((ROOT / 'data/government_corrections.d/2026-12-28-north-york-london.json').read_text())
-        self.assertEqual(len(pins), 4)
+        pins += json.loads((ROOT / 'data/government_corrections.d/2026-12-29-chaudiere.json').read_text())
+        self.assertEqual(len(pins), 6)
         for pin in pins:
             with self.subTest(id=pin['id']):
                 row = dict(copy.deepcopy(pin['quote_context']), **pin['reviewed_identity'],
