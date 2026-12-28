@@ -13,6 +13,11 @@ UNKNOWN = "not_observable"
 NO_CUE = "No distinctive verbal recall cue identified in the retained text. Sound and imagery were not assessed."
 LIMIT = "Evidence is incomplete or ambiguous. No conclusion about the full video."
 REASONS = {
+    "neglect": "Three parallel clauses reinforce an accusation that the threat to Albanian territory was ignored.",
+    "wish": "A recurring wish introduces a sequence of rhyming images of peace.",
+    "reversal": "The reversed clauses make the speaker’s claim about the relation between wealth and poverty easy to reconstruct.",
+    "monaco": "The compact opening claim returns as the conclusion, pairing non-annexation with an explanation.",
+    "finality": "The repeated closing formula frames the speaker’s claim about Kosovo as settled.",
     "signoff": "The closing formula links this example to the next instalment about Dutch life.",
     "motto": "The quiz uses the national motto as a clue to recall the country.",
     "unknown_history": "The recurring refrain ties distinct accounts of wartime suffering to a shared claim of public ignorance.",
