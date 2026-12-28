@@ -55,3 +55,8 @@ class TimingTests(unittest.TestCase):
         self.assertEqual(fixed[0],words[0])
         self.assertEqual(fixed[2],words[2])
         self.assertEqual(words[1]['end'],.4)
+
+    def test_witness_reuses_vad_on_original_clock(self):
+        from timing import speech_clips
+        self.assertEqual(speech_clips([{'start':.1,'end':1.0},{'start':1.2,'end':1.75},
+                                      {'start':3.5,'end':4.0}],4), [0,2.15,3.1,4])

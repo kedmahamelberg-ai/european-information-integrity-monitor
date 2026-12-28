@@ -123,14 +123,24 @@ def reconcile(candidate, measured, regions, duration):
     return None
 
 
-def measure(wave, model_path):
-    import onnxruntime
-    onnxruntime.disable_telemetry_events()
+def speech_clips(regions, duration):
+    """Reuse the parent's VAD measurements in original recording time."""
+    clips = []
+    for r in regions:
+        start, end = max(0, r['start']-.4), min(duration, r['end']+.4)
+        if clips and start <= clips[-1][1]:
+            clips[-1][1] = max(clips[-1][1], end)
+        else:
+            clips.append([start, end])
+    return [t for pair in clips for t in pair]
+
+
+def measure(wave, model_path, regions):
     from faster_whisper import WhisperModel
     model = WhisperModel(str(model_path), device='cpu', compute_type='int8',
                          cpu_threads=2, num_workers=1, local_files_only=True)
     segments, info = model.transcribe(wave, task='transcribe', word_timestamps=True,
-                                     vad_filter=True, vad_parameters={'min_silence_duration_ms':500},
+                                     vad_filter=False, clip_timestamps=speech_clips(regions,len(wave)/16000),
                                      condition_on_previous_text=False, beam_size=5)
     words = [dict(text=w.word, start=w.start, end=w.end, probability=w.probability)
              for s in segments for w in s.words or []]
@@ -143,5 +153,6 @@ if __name__ == '__main__':
     import sys
     import numpy as np
     folder, model_dir = map(Path, sys.argv[1:])
-    result = measure(np.load(folder/'wave.npy', allow_pickle=False), model_dir)
+    result = measure(np.load(folder/'wave.npy', allow_pickle=False), model_dir,
+                     json.loads((folder/'regions.json').read_text()))
     (folder/'witness.json').write_text(json.dumps(result))
