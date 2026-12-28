@@ -108,8 +108,9 @@ if "--camera-only" in sys.argv or "--government-only" in sys.argv:
         f"https://monitor.hamelberg-ai.com/data.json?camera-refresh={timestamp}",
         headers={"Cache-Control": "no-cache", "User-Agent": "EIIM-camera-refresh/1.0"},
     )
-    with urllib.request.urlopen(request, timeout=30) as response:
-        payload = response.read(10_000_001)
+    payload = fetch_public_snapshot(
+        request, reader=lambda response: response.read(10_000_001), first_timeout=30,
+    )
     if len(payload) > 10_000_000:
         raise RuntimeError("Published research snapshot exceeds camera refresh limit")
     published = json.loads(payload)
@@ -123,8 +124,9 @@ if "--government-only" in sys.argv:
         f"https://monitor.hamelberg-ai.com/cameras.json?government-refresh={int(datetime.now(timezone.utc).timestamp())}",
         headers={"Cache-Control": "no-cache", "User-Agent": "EIIM-government-snapshot/1.0"},
     )
-    with urllib.request.urlopen(request, timeout=20) as response:
-        payload = response.read(1_000_001)
+    payload = fetch_public_snapshot(
+        request, reader=lambda response: response.read(1_000_001),
+    )
     if len(payload) > 1_000_000 or not isinstance(json.loads(payload), (dict, list)):
         raise RuntimeError("Published camera snapshot is invalid")
     (out / "cameras.json").write_bytes(payload)
