@@ -3853,6 +3853,35 @@ def unilateral_ai_offer_as_joint_pledge(source, headline):
                          source, re.I) for actor, partner in ((first, second), (second, first)))
 
 
+def ai_scope_issue(source, headline, summary):
+    """Catch specific changes of scope even when every individual number is real."""
+    original = " ".join(source.split())
+    copy = " ".join((headline + " " + summary).split())
+    # Annual portfolios often describe individual grantees in the next paragraph.
+    # Require the explicit aggregate and its qualifier when reporting jobs.
+    support = re.search(
+        r"\b(?:together|combined|in total|across the portfolio)\b(?:[^.!?]|\.(?=\d)){0,170}"
+        r"\bsupport\s+((?:more than |over |up to |about |nearly )?)([\d,]+)\s+jobs\b",
+        original, re.I)
+    if support and re.search(r"\b[\d,]+\s+jobs\b", copy, re.I):
+        number = support[2].replace(",", "")
+        text = re.sub(r"(?<=\d),(?=\d)", "", copy.lower())
+        qualifier = support[1].lower().replace("more than ", "over ")
+        text = text.replace("more than ", "over ")
+        if not re.search(r"\bsupport(?:ing|s)? " + re.escape(qualifier + number) + r" jobs\b", text):
+            return "ai_announcement_portfolio_job_scope"
+        if re.search(r"\bexpect\w*\b", support[0], re.I) and not re.search(
+                r"\b(?:expect\w*|projected|forecast\w*|could|would|estimat\w*)\b[^.!?]{0,80}\bsupport\b", text):
+            return "ai_announcement_jobs_forecast"
+    if (re.search(r"strongly recommends?[^.]{0,120}review\w*[^.]{0,100}requires?[^.]{0,50}high-impact", original, re.I)
+            and re.search(r"\b(?:must|requires?(?: users)? to|are required to)\s+review\s+(?:all |the )?(?:AI )?translations\b", copy, re.I)):
+        return "ai_announcement_review_requirement_scope"
+    if (re.search(r"donated [^.;]{1,120}licenses and [\d,]+ robotics kits", original, re.I)
+            and re.search(r"separate donation[^.;]*robotics kits", copy, re.I)):
+        return "ai_announcement_joint_donation_split"
+    return None
+
+
 def validate_ai_announcement_output(source, result):
     """Hold unsupported AI copy until a source-bound answer passes every check."""
     if not result["substantive"]:
@@ -3910,6 +3939,9 @@ def validate_ai_announcement_output(source, result):
         raise ModelOutputError("ai_announcement_briefing_recipient_as_author")
     if summary_reports_source_access(summary):
         raise ModelOutputError("ai_announcement_source_access_copy")
+    issue = ai_scope_issue(source, headline, summary)
+    if issue:
+        raise ModelOutputError(issue)
     if unilateral_ai_offer_as_joint_pledge(source, headline):
         raise ModelOutputError("ai_announcement_joint_pledge_not_supported")
     if grant_invitation_overstatement(source, headline):
@@ -4366,6 +4398,13 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
             "Keep evidence quotations within their source proposition; never append the next numbered list item's marker or prose. "
             "Separate the body commissioning a revision or receiving a briefing from the author. "
             "If authorship is unclear, lead with the revised policy itself. "
+            "Read the whole release, including its headline and totals. Lead with the main "
+            "announcement and identify the specific AI activity in that context. In a roundup, "
+            "name the wider programme and mark the AI case as one example. Never ascribe "
+            "portfolio totals to AI or to one recipient. Preserve units, qualifiers and timeframes. "
+            "Keep jobs supported distinct from jobs created and forecasts from outcomes. "
+            "Preserve who made a forecast. Distinguish guidance from binding requirements "
+            "and keep their scope. Do not separate jointly reported donations. "
             "Choose a continuous verbatim passage in the supplied language that contains the AI term and its action. "
             "Never translate the evidence quote or replace Super Intelligence with AI inside a quotation. "
             "Independently label whether this complete official government communication reports a "
