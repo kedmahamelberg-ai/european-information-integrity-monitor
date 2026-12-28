@@ -664,6 +664,18 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
         if correction.get("review_origin") == "source_reviewed_agent" and item.get("human_reviewed"):
             stale.append(item["id"])
             continue
+        if "reviewed_fields_before" in correction and "quote_before" in correction:
+            # A combined review must retain the literal source binding even
+            # when replayed on the checkpoint preceding the quotation fix.
+            body = correction.get("reviewed_source_text")
+            quote = correction.get("evidence_quote")
+            if not (isinstance(body, str) and len(body) == item.get("source_text_chars")
+                    and hashlib.sha256(body.encode()).hexdigest() == correction.get("reviewed_source_sha256")
+                    and isinstance(quote, str) and 12 <= len(quote) <= 500 and quote in body
+                    and item.get("evidence_quote") in (correction["quote_before"], quote)
+                    and not item.get("model_evaluation_hold") and not item.get("withhold_reason")):
+                stale.append(item["id"])
+                continue
         if "reviewed_fields_before" in correction:
             before = correction["reviewed_fields_before"]
             if (not isinstance(before, dict) or not before

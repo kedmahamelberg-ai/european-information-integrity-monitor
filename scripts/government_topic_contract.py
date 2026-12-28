@@ -243,3 +243,13 @@ def validate_topic_checks(labels, topics, source):
     article = normalized(source)
     if any(normalized(checks[code]) not in article for code in positive):
         raise ValueError("topic_checks_evidence_not_in_source")
+
+    # Require better evidence, never infer a negative decision for the source.
+    # A separate passage describing a protective action can still qualify.
+    if 'technology_supply_chains' in positive:
+        passage = normalized(checks['technology_supply_chains'])
+        if re.fullmatch(
+                r"(?:(?:the )?ministers welcomed progress on establishing )?(?:a )?"
+                r"(?:[a-z-]+ )?economic partnership framework,? focused on sectors such as "
+                r"[a-z ,'-]+ and supply[- ]chain resilience[.]?", passage, re.I):
+            raise ValueError("topic_checks_sector_list_without_measure")
