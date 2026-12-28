@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 import torch
 from timing_refinement import refine_points
+from validation import independent_reference_hold
 from qwen_asr import Qwen3ASRModel, Qwen3ForcedAligner
 
 LANG = dict(zip(
@@ -58,22 +59,59 @@ def load_asr(models, options):
                                         max_inference_batch_size=1, max_new_tokens=2048)
 
 
+class LocalRecognizer:
+    """Keep one recognizer warm and retry the same audio on CPU if Metal fails."""
+
+    def __init__(self, models, options):
+        self.models = models
+        self.options = options
+        self.model = None
+        self.device = 'cpu'
+        if os.environ.get('EIIM_QWEN_DEVICE', 'auto') != 'cpu' and torch.backends.mps.is_available():
+            torch.mps.set_per_process_memory_fraction(.65)
+            self.device = 'mps'
+
+    def _transcribe(self, audio):
+        if self.model is None:
+            self.model = load_asr(self.models, dict(self.options, device_map=self.device))
+        return self.model.transcribe(audio=audio)
+
+    def transcribe(self, audio):
+        try:
+            return self._transcribe(audio)
+        except (RuntimeError, NotImplementedError, MemoryError):
+            if self.device != 'mps':
+                raise
+        # Release the failed call's traceback and tensors before the CPU retry.
+        import gc
+        self.model = None
+        self.device = 'cpu'
+        gc.collect()
+        torch.mps.empty_cache()
+        return self._transcribe(audio)
+
+
 @torch.inference_mode()
 def run(folder, models, asr, options):
     wave = np.load(folder / 'wave.npy', allow_pickle=False, mmap_mode='r')
     regions = json.loads((folder / 'regions.json').read_text())
     parts = []
+    devices = set()
     windows = list(chunks(len(wave), regions))
     for start, end in windows:
         result = asr.transcribe(audio=(np.array(wave[start:end]), RATE))[0]
+        devices.add(asr.device)
         code = LANG.get(result.language, 'und')
         text = result.text.strip()
         parts.append(dict(language=result.language, source_language=code, source_text=text,
                           english=text if code == 'en' else ''))
+    if asr.device == 'mps':
+        # Leave shared memory available to the CPU translator and word aligner.
+        torch.mps.empty_cache()
     spoken = [part for part in parts if part['source_text']]
     languages = {part['source_language'] for part in spoken}
     data = dict(model='Qwen/Qwen3-ASR-0.6B', source_language=next(iter(languages)) if len(languages)==1 else 'und',
-                segments=parts, english='', translation_model=None, words=[])
+                segments=parts, english='', translation_model=None, words=[], recognition_devices=sorted(devices))
     if not spoken:
         return dict(data, status='no_recognized_speech')
     if 'und' in languages:
@@ -84,6 +122,11 @@ def run(folder, models, asr, options):
             return dict(data, status=error)
         data['translation_model'] = 'facebook/m2m100_418M'
     data['english'] = ' '.join(part['english'] for part in spoken)
+    reference = folder / 'reference.json'
+    if reference.is_file():
+        hold = independent_reference_hold(data, json.loads(reference.read_text()))
+        if hold:
+            return dict(data, status=hold, timing_deferred=True)
     if languages - ALIGN:
         return dict(data, status='alignment_unavailable')
     aligner = Qwen3ForcedAligner.from_pretrained(str(models / 'Qwen3-ForcedAligner-0.6B'), **options)
@@ -113,11 +156,11 @@ if __name__ == '__main__':
         import socket
         models = Path(sys.argv[2])
         with socket.socket(fileno=int(sys.argv[3])) as channel:
-            asr = load_asr(models, options)
+            asr = LocalRecognizer(models, options)
             for line in sys.stdin:
                 work = Path(line.rstrip('\n'))
                 (work / 'candidate.json').write_text(json.dumps(run(work, models, asr, options)))
                 channel.sendall(b'1')
     else:
         work, models = map(Path, sys.argv[1:])
-        (work / 'candidate.json').write_text(json.dumps(run(work, models, load_asr(models, options), options)))
+        (work / 'candidate.json').write_text(json.dumps(run(work, models, LocalRecognizer(models, options), options)))
