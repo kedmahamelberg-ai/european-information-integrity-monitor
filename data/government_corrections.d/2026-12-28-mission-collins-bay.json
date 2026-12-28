@@ -1,0 +1,116 @@
+[
+  {
+    "id": "e41165291fa742f6e977",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T18:58:12.746618+00:00",
+    "source_url": "https://www.canada.ca/en/correctional-service/news/2026/11/seizure-of-contraband-and-unauthorized-items-at-mission-institution--medium-security-unit.html",
+    "reviewed_source_sha256": "fe4682e56778a186fa97b567db96cf106605feae48f318f8b4ffea8b6841e5ec",
+    "source_evidence_fingerprint": "d10699863d4cf5481aeddd671f9739977a08f4acc018ea587fc2ca8b3aab23c1",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/correctional-service/news/2026/11/seizure-of-contraband-and-unauthorized-items-at-mission-institution--medium-security-unit.html",
+      "title": "Seizure of contraband and unauthorized items at Mission Institution – medium security unit",
+      "published_at": "2026-11-20T05:00:00+00:00",
+      "source_text_chars": 1940,
+      "translated_text_chars": 1905
+    },
+    "review_note": "Full release checked against seizure details and stated protections. A phone, drugs and a general tip-line warning do not establish cyber, biosecurity or organised crime. Preserve institutional safety.",
+    "quote_context": {
+      "evidence_quote": "CSC is strengthening measures to prevent contraband from entering its institutions and help ensure a safe and secure environment for everyone.",
+      "roles": [
+        {
+          "entity": "Correctional Service Canada",
+          "entity_code": "CAN",
+          "role": "readiness",
+          "evidence_quote": "CSC is strengthening measures to prevent contraband from entering its institutions",
+          "rationale": "CSC describes strengthening institutional security measures and tools to prevent drugs and contraband from entering federal correctional institutions."
+        }
+      ],
+      "viewpoints": [
+        {
+          "speaker": "Correctional Service Canada",
+          "summary": "CSC reports a seizure of methamphetamine, THC, a phone and a charging cable, and says it is strengthening measures and working with police to prevent contraband from entering correctional institutions.",
+          "target": "Contraband prevention and safety at federal correctional institutions",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "CSC is strengthening measures to prevent contraband from entering its institutions and help ensure a safe and secure environment for everyone."
+        }
+      ]
+    },
+    "reviewed_source_text": "Seizure of contraband and unauthorized items at Mission Institution – medium security unit From: Correctional Service Canada News release The contraband and unauthorized items seized included methamphetamine, THC, one cell phone and charging cable. The total estimated institutional value of these seizures is $434,300. November 20, 2026 – Mission, British Columbia – Correctional Service Canada On November 14, 2026, as a result of the vigilance of staff members, a package containing contraband and unauthorized items was seized in the medium-security unit at Mission Institution. The contraband and unauthorized items seized included methamphetamine, THC, one cell phone and charging cable. The total estimated institutional value of these seizures is $434,300. The police have been notified and the institution is investigating. The Correctional Service of Canada (CSC) uses a number of tools to prevent drugs from entering its institutions. These tools include ion scanners and drug-detector dogs to search buildings, personal property, inmates, and visitors. CSC is heightening measures to prevent contraband from entering its institutions in order to help ensure a safe and secure environment for everyone. CSC also works in partnership with the police to take action against those who attempt to introduce contraband into correctional institutions. CSC has also set up a telephone tip line for all federal institutions so that it may receive additional information about activities relating to security at CSC institutions. These activities may be related to drug use or trafficking that may threaten the safety and security of visitors, inmates, and staff members working at CSC institutions. The toll-free number, 1‑866‑780‑3784, helps ensure that the information shared is protected and that callers remain anonymous. Associated links Taking action against illegal drone activity Institutional security CSC’s Detector Dog Program",
+    "quote_edits": {
+      "evidence_quote": "CSC is heightening measures to prevent contraband from entering its institutions in order to help ensure a safe and secure environment for everyone.",
+      "viewpoints[0].evidence_quote": "CSC is heightening measures to prevent contraband from entering its institutions in order to help ensure a safe and secure environment for everyone.",
+      "roles[0].evidence_quote": "CSC is heightening measures to prevent contraband from entering its institutions in order to help ensure a safe and secure environment for everyone."
+    },
+    "institutional_security_review": {
+      "topics": [
+        "terrorism_organised_crime",
+        "cyber"
+      ],
+      "primary_narrative": "terrorism_organised_crime",
+      "secondary_narratives": [
+        "cyber"
+      ],
+      "short_rationale": "The release describes drug trafficking and unauthorized items as threats to the safety and security of inmates, visitors and staff, alongside prevention measures and police cooperation. The phone seizure alone does not establish a cybersecurity issue, so cyber is not included."
+    },
+    "institutional_ticker": {
+      "before": "Correctional Service Canada reports a contraband seizure and strengthened measures to protect institutional safety.",
+      "after": "Correctional Service Canada is tightening controls after a seizure at Mission Institution."
+    }
+  },
+  {
+    "id": "baad51c62d549810384f",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T18:58:12.747145+00:00",
+    "source_url": "https://www.canada.ca/en/correctional-service/news/2026/10/seizures-of-contraband-and-unauthorized-items-at-collins-bay-institution0.html",
+    "reviewed_source_sha256": "5cee9dc76876b5f8a8d3fb5bdaca1eb3deac5a08166e6eddabfc028a8c04b30c",
+    "source_evidence_fingerprint": "e940abf45daf78313eb90fa94f91e48981b857da42ab93eb49fef227a383fca6",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/correctional-service/news/2026/10/seizures-of-contraband-and-unauthorized-items-at-collins-bay-institution0.html",
+      "title": "Seizures of contraband and unauthorized items at Collins Bay Institution",
+      "published_at": "2026-10-13T04:00:00+00:00",
+      "source_text_chars": 1974,
+      "translated_text_chars": 1983
+    },
+    "review_note": "Full release checked against seizure details and stated protections. A phone, drugs and a general tip-line warning do not establish cyber, biosecurity or organised crime. Preserve institutional safety.",
+    "quote_context": {
+      "evidence_quote": "multiple packages containing contraband and unauthorized items were seized at Collins Bay Institution",
+      "roles": [
+        {
+          "entity": "Correctional Service Canada",
+          "entity_code": "CAN",
+          "role": "readiness",
+          "evidence_quote": "CSC has heightened measures to prevent contraband from entering its institutions",
+          "rationale": "The agency describes strengthening security measures to prevent drugs and other contraband from entering a federal correctional institution."
+        }
+      ],
+      "viewpoints": [
+        {
+          "speaker": "Correctional Service Canada",
+          "summary": "CSC reports seizures of drugs and unauthorized items and describes measures intended to prevent contraband and protect safety at its institutions.",
+          "target": "Contraband and security threats within federal correctional institutions",
+          "speaker_sentiment": "negative",
+          "evidence_quote": "These activities may be related to drug use or trafficking that may threaten the safety and security of visitors, inmates, and staff members working at CSC institutions."
+        }
+      ]
+    },
+    "reviewed_source_text": "Seizures of contraband and unauthorized items at Collins Bay Institution From: Correctional Service Canada News release The items seized included tobacco, marijuana, “shatter” (cannabis concentrate), crystal methamphetamine, hashish, morphine, and drug paraphernalia, as well as cell phones and accessories. October 13, 2026 – Kingston, Ontario – Correctional Service Canada Between October 2 and October 7, 2026, as a result of the vigilance of staff members, multiple packages containing contraband and unauthorized items were seized at Collins Bay Institution, a multi-level security federal institution. The items seized included tobacco, marijuana, “shatter” (cannabis concentrate), crystal methamphetamine, hashish, morphine, and drug paraphernalia, as well as cell phones and accessories. The total estimated institutional value of these seizures is $145,045. The Correctional Service of Canada (CSC) uses a number of tools to prevent drugs from entering its institutions. These tools include ion scanners and drug-detector dogs to search buildings, personal property, inmates, and visitors. CSC has heightened measures to prevent contraband from entering its institutions in order to help ensure a safe and secure environment for everyone. CSC also works in partnership with the police to take action against those who attempt to introduce contraband into correctional institutions. CSC has also set up a telephone tip line for all federal institutions so that it may receive additional information about activities relating to security at CSC institutions. These activities may be related to drug use or trafficking that may threaten the safety and security of visitors, inmates, and staff members working at CSC institutions. The toll-free number, 1‑866‑780‑3784, helps ensure that the information shared is protected and that callers remain anonymous. Associated links Taking action against illegal drone activity Institutional security CSC’s Detector Dog Program",
+    "quote_edits": {
+      "roles[0].evidence_quote": "CSC has heightened measures to prevent contraband from entering its institutions in order to help ensure a safe and secure environment for everyone."
+    },
+    "institutional_security_review": {
+      "topics": [
+        "health_biosecurity",
+        "terrorism_organised_crime"
+      ],
+      "primary_narrative": "health_biosecurity",
+      "secondary_narratives": [
+        "terrorism_organised_crime"
+      ],
+      "short_rationale": "The release reports drug and contraband seizures and concrete prevention measures, framing drug trafficking as a threat to safety and security in federal institutions. This supports public-health and organized-crime security topics; CSC’s stated prevention measures indicate readiness."
+    },
+    "institutional_ticker": {
+      "before": "Correctional Service Canada reports major contraband seizures and heightened measures at Collins Bay Institution.",
+      "after": "Correctional Service Canada estimates the institutional value of contraband seized at Collins Bay at $145,045."
+    }
+  }
+]

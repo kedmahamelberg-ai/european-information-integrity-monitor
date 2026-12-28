@@ -255,11 +255,12 @@ def reviewed_quote_patch(item, correction):
         if not (isinstance(prior, dict) and set(prior) == fields
                 and item.get("country_code") == "CA" and item.get("related") is True
                 and item.get("url", "").startswith("https://www.canada.ca/en/correctional-service/news/")
-                and "CSC is heightening measures to prevent contraband" in body
+                and any(phrase in body for phrase in ("CSC is heightening measures to prevent contraband",
+                    "CSC has heightened measures to prevent contraband"))
                 and "may threaten the safety and security of visitors, inmates, and staff" in body
                 and isinstance(prior.get("topics"), list)
                 and "terrorism_organised_crime" in prior["topics"]
-                and set(prior["topics"]) <= {"other_security", "terrorism_organised_crime", "health_biosecurity"}
+                and set(prior["topics"]) <= {"other_security", "terrorism_organised_crime", "health_biosecurity", "cyber"}
                 and not item.get("topic_evidence")):
             return None
         reviewed = dict(topics=["other_security"], primary_narrative="other_security",
@@ -267,6 +268,14 @@ def reviewed_quote_patch(item, correction):
                         short_rationale="Correctional Service Canada describes searches and contraband controls to protect visitors, inmates and staff at federal institutions.")
         if {key: item.get(key) for key in fields} not in (prior, reviewed):
             return None
+        if "institutional_ticker" in correction:
+            ticker = correction["institutional_ticker"]
+            if not (isinstance(ticker, dict) and set(ticker) == {"before", "after"}
+                    and isinstance(ticker["before"], str) and ticker["before"].strip()
+                    and isinstance(ticker["after"], str) and 1 <= len(ticker["after"].split()) <= 18
+                    and item.get("ticker_message") in (ticker["before"], ticker["after"])):
+                return None
+            reviewed["ticker_message"] = ticker["after"]
         patch.update(reviewed)
     return patch
 

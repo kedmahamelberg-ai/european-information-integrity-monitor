@@ -56,3 +56,21 @@ class NestedQuoteTests(unittest.TestCase):
             self.assertEqual(row['topics'], ['other_security'])
             self.assertEqual(row['primary_narrative'], 'other_security')
             self.assertEqual(row['secondary_narratives'], [])
+
+    def test_phone_and_drug_seizures_and_ticker_pins(self):
+        from government_topic_contract import topic_rationale_conflicts
+        for pin in json.loads((ROOT / 'data/government_corrections.d/2026-12-28-mission-collins-bay.json').read_text()):
+            item = self.row(pin)
+            if 'cyber' in item['topics']:
+                self.assertTrue(topic_rationale_conflicts(item['short_rationale'], item['topics']))
+            item['ticker_message'] = 'Different subsequent ticker'
+            prior = copy.deepcopy(item)
+            self.assertEqual(apply_confirmed_corrections([item], [pin]), ([], [pin['id']]))
+            self.assertEqual(item, prior)
+            item['ticker_message'] = pin['institutional_ticker']['before']
+            for _ in range(2):
+                self.assertEqual(apply_confirmed_corrections([item], [pin]), ([pin['id']], []))
+                self.assertEqual(item['topics'], ['other_security'])
+                self.assertEqual(item['ticker_message'], pin['institutional_ticker']['after'])
+                self.assertNotIn('major', item['ticker_message'])
+                self.assertFalse(topic_rationale_conflicts(item['short_rationale'], item['topics']))
