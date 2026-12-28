@@ -176,6 +176,8 @@ class AudioTests(unittest.TestCase):
             self.assertEqual(len(calls),1)
             self.assertEqual(loaded,["medium"])
             self.assertEqual(calls[0]["task"],"translate")
+            self.assertEqual(calls[0]["language_detection_threshold"], .6)
+            self.assertEqual(calls[0]["language_detection_segments"], 5)
             truncated=transcribe_audio_file("private-audio",20,model_name="medium")
             self.assertFalse(english_result(VIDEO,truncated)["eligible"])
             def broken():
@@ -191,6 +193,34 @@ class AudioTests(unittest.TestCase):
             uncertain=transcribe_audio_file("private-audio",4,model_name="medium")
             self.assertEqual(uncertain["failure_reason"],"AudioLanguageUncertain")
             self.assertNotIn("segments",uncertain)
+
+    def test_rejected_worker_measurements_survive_without_text_or_exceptions(self):
+        for speech in [dict(SPEECH, failure_reason="AudioLanguageUncertain", language_probability=.55),
+                       {"failure_reason":"AudioNoUsableSpeech", "duration":25, "expected_duration":25},
+                       {"failure_reason":"AudioDurationLimit", "duration":20495}]:
+            speech["exception"] = "private details must never enter diagnostic metadata"
+            def failed(command, **kwargs):
+                Path(command[-1], "result.json").write_text(json.dumps(speech))
+                return SimpleNamespace(returncode=0)
+            result = AudioTranscripts(runner=failed).check(VIDEO)
+            self.assertFalse(result["eligible"])
+            self.assertEqual(result["audio_diagnostics"]["duration"], speech["duration"])
+            self.assertNotIn("text", result["audio_diagnostics"])
+            self.assertNotIn("exception", result["audio_diagnostics"])
+            self.assertNotIn("transcript_english", result["audio_diagnostics"])
+        invalid = english_result(VIDEO, dict(SPEECH, segments=[{"text":TEXT,"start":1,"end":24}]))
+        self.assertFalse(invalid["eligible"])
+        self.assertEqual(invalid["audio_diagnostics"]["invalid_segment_index"],0)
+        self.assertEqual(invalid["audio_diagnostics"]["duration"],20)
+        self.assertFalse(invalid["transcript_english"])
+        invalid_number = english_result(VIDEO, dict(SPEECH, duration=float("nan")))
+        self.assertNotIn("duration", invalid_number["audio_diagnostics"])
+
+    def test_worker_exit_status_is_retained_and_raw_stderr_is_not(self):
+        result = AudioTranscripts(runner=lambda *a, **k: SimpleNamespace(
+            returncode=-9, stderr="private credentials and source text")).check(VIDEO)
+        self.assertFalse(result["eligible"])
+        self.assertEqual(result["audio_diagnostics"], {"worker_returncode":-9,"result_present":False})
 
     def test_later_network_failure_cannot_erase_saved_evidence(self):
         saved = english_result(VIDEO, SPEECH)

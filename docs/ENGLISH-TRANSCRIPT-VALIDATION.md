@@ -49,6 +49,22 @@ The evidence includes validation diagnostics and the actual model used.
 `transcript_complete=false` still blocks classification and publication. Existing
 human corrections and already stored evidence are not rewritten by this change.
 
+## Language detection and failure diagnosis
+
+The December W52 recovery exposed a mismatch between faster-whisper's default
+0.5 language-detection stopping threshold and the Monitor's 0.6 acceptance
+threshold. Worker 1.3 explicitly uses 0.6 for both and examines at most five
+30-second speech windows when the opening window is uncertain. This remains
+one bounded local medium-model translation pass. A low-confidence result is
+still rejected, and this change does not establish that every older language
+failure is recoverable.
+
+Rejected results now retain finite duration and language measurements, segment
+counts and the invalid segment index where available. Worker failures retain
+the exit status and whether a result was produced. Diagnostic metadata excludes
+source text, exception messages and stderr. This supports diagnosis without
+changing completeness gates, replaying held sources or rewriting saved evidence.
+
 ## Prospective Monitor policy from 2026-W52
 
 New video cohorts require complete local multilingual Whisper evidence before
@@ -69,7 +85,8 @@ Public video records expose their individual classification version and policy.
 
 ## Operational bounds
 
-The 900-second per-worker limit, four-hour recovery session, access cooldowns,
+The duration-aware worker limit (900 seconds minimum, up to 3,600 seconds),
+four-hour recovery session, access cooldowns,
 process lock, PID-bound stay-awake guard and five-record import groups remain.
 Model files are cached locally. Test audio and cookie copies are removed after
 the comparison; complete accepted evidence follows the existing private
