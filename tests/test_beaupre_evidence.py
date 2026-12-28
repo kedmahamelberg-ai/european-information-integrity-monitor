@@ -29,9 +29,10 @@ class AdvisoryEvidence(unittest.TestCase):
             self.assertFalse(row['related'])
             self.assertFalse(row.get('human_reviewed'))
 
-    def test_singularisation_and_inserted_verbs_are_not_literal(self):
+    def test_advisory_paraphrases_are_not_literal(self):
         pins = json.loads((ROOT / 'data/government_corrections.d/2026-12-28-aquatics.json').read_text())
-        self.assertEqual(len(pins), 2)
+        pins += json.loads((ROOT / 'data/government_corrections.d/2026-12-28-north-york-london.json').read_text())
+        self.assertEqual(len(pins), 4)
         for pin in pins:
             with self.subTest(id=pin['id']):
                 row = dict(copy.deepcopy(pin['quote_context']), **pin['reviewed_identity'],

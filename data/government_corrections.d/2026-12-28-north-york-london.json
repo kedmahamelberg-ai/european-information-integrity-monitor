@@ -1,0 +1,68 @@
+[
+  {
+    "id": "32c9e850b4d2f96b1906",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T22:36:16.222324+00:00",
+    "source_url": "https://www.canada.ca/en/privy-council/news/2026/11/parliamentary-secretary-ehsassi-to-highlight-federal-budget-investments-in-community-recreational-facilities-and-ice-rinks.html",
+    "reviewed_source_sha256": "74d1134bf7cb1a192184f757cecbc6d89effabe204dbb55a368f2961ebead2b0",
+    "source_evidence_fingerprint": "2cedd74d8662182e4f514f6d6b0816efdf43b10bb3fdc108e72e71f82dc1abfd",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/privy-council/news/2026/11/parliamentary-secretary-ehsassi-to-highlight-federal-budget-investments-in-community-recreational-facilities-and-ice-rinks.html",
+      "title": "Parliamentary Secretary Ehsassi to highlight federal budget investments in community recreational facilities and ice rinks",
+      "published_at": "2026-11-13T05:00:00+00:00",
+      "source_text_chars": 791,
+      "translated_text_chars": 799
+    },
+    "review_note": "Use the contiguous North York investment wording.",
+    "quote_context": {
+      "evidence_quote": "",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Privy Council Office",
+          "summary": "Parliamentary Secretary Ali Ehsassi will attend an event highlighting federal budget investments in community recreational facilities and ice rinks, described as supporting a stronger, more independent and resilient economy and affordability.",
+          "target": "Federal budget investments in community recreational facilities and ice rinks",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "to highlight federal budget investments aimed at building a stronger, more independent and resilient economy and making life more affordable for Canadians."
+        }
+      ]
+    },
+    "reviewed_source_text": "Parliamentary Secretary Ehsassi to highlight federal budget investments in community recreational facilities and ice rinks From: Privy Council Office Media advisory Parliamentary Secretary to the President of the King’s Privy Council for Canada and Minister responsible for Canada- U.S. Trade, Intergovernmental Affairs, Internal Trade and One Canadian Economy (Canada- U.S. Trade), the Honourable Ali Ehsassi, member of parliament for Willowdale, will attend an event in North York to highlight federal budget investments to build a stronger, more independent and resilient economy and make life more affordable for Canadians. A media availability will follow the event. Date: November 15, 2026 Times (all times local): 5:00 p.m. Location: Mitchell Field Arena 89 Church Ave. North York, ON",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "will attend an event in North York to highlight federal budget investments to build a stronger, more independent and resilient economy and make life more affordable for Canadians."
+    }
+  },
+  {
+    "id": "4742b53fb27b77301dd1",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T22:36:16.223124+00:00",
+    "source_url": "https://www.canada.ca/en/natural-resources-canada/news/2026/10/minister-hodgson-to-travel-to-the-united-kingdom.html",
+    "reviewed_source_sha256": "848731851963b02354e9a33a01606953a8206b5cdbcc33feba282ec506526fe7",
+    "source_evidence_fingerprint": "fce5cbe3c994ea4b6c31a09e342a4be9883bb6cde1593e9b94a1a6bb8c551163",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/natural-resources-canada/news/2026/10/minister-hodgson-to-travel-to-the-united-kingdom.html",
+      "title": "Minister Hodgson to travel to the United Kingdom",
+      "published_at": "2026-10-15T04:00:00+00:00",
+      "source_text_chars": 1056,
+      "translated_text_chars": 1076
+    },
+    "review_note": "Restore the exact keynote interview wording from the London itinerary.",
+    "quote_context": {
+      "evidence_quote": "",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Natural Resources Canada",
+          "summary": "The advisory announces Minister Tim Hodgson’s travel to London for official events, including a speech and fireside chat and a keynote interview at the Energy Transition Summit.",
+          "target": "Minister Hodgson’s scheduled events in the United Kingdom",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "will take part in a keynote interview at the Energy Transition Summit 2026"
+        }
+      ]
+    },
+    "reviewed_source_text": "Minister Hodgson to travel to the United Kingdom From: Natural Resources Canada Media advisory October 15, 2026 OTTAWA — The Honourable Tim Hodgson, Minister of Energy and Natural Resources, will travel to London, U.K., on October 19 and 20, 2026, to participate in official meetings and events. Speech and fireside chat at Canada House Minister Hodgson will give opening remarks and participate in a fireside chat alongside Teck President and CEO Jonathan Price. Date: Monday, October 19, 2026 Time: 3:30 p.m. BST / 10:30 a.m. EDT Accredited media are asked to pre-register by emailing media.ldn@international.gc.ca or calling +44 (0)207 004 6114. A link will be available for those wishing to watch virtually. Energy Transition Summit 2026 Minister Hodgson will participate in a keynote interview at the Energy Transition Summit 2026, moderated by Financial Times’ Energy Editor Malcolm Moore. Date: Tuesday, October 20, 2026 Time: 2 p.m. BST Accredited media wishing to cover this engagement must pre-register for a press pass via the Summit’s website .",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "Minister Hodgson will participate in a keynote interview at the Energy Transition Summit 2026"
+    }
+  }
+]
