@@ -74,3 +74,38 @@ class NestedQuoteTests(unittest.TestCase):
                 self.assertEqual(item['ticker_message'], pin['institutional_ticker']['after'])
                 self.assertNotIn('major', item['ticker_message'])
                 self.assertFalse(topic_rationale_conflicts(item['short_rationale'], item['topics']))
+
+    def test_institutional_security_and_source_bound_copy(self):
+        pins = json.loads((ROOT / 'data/government_corrections.d/2026-12-28-institutional-safety.json').read_text())
+        self.assertEqual(len(pins), 15)
+        for pin in pins:
+            item = self.row(pin)
+            changes = [{'topics': ['cyber']}, {'human_reviewed': True}, {'model_evaluation_hold': True}]
+            for key, field in [('institutional_ticker', 'ticker_message'), ('institutional_summary', 'english_summary')]:
+                if key in pin:
+                    item[field] = pin[key]['before']
+                    changes.append({field: 'Newer copy'})
+            for change in changes:
+                stale = dict(item, **change)
+                before = copy.deepcopy(stale)
+                self.assertEqual(apply_confirmed_corrections([stale], [pin]), ([], [pin['id']]))
+                self.assertEqual(stale, before)
+            for _ in range(2):
+                self.assertEqual(apply_confirmed_corrections([item], [pin]), ([pin['id']], []))
+                self.assertEqual(item['topics'], ['other_security'])
+                for record in [item] + item['roles'] + item['viewpoints']:
+                    self.assertIn(record['evidence_quote'], pin['reviewed_source_text'])
+                if 'institutional_summary' in pin:
+                    self.assertIn('estimated institutional value at $78,300', item['english_summary'])
+
+    def test_generic_tip_line_does_not_confirm_specialist_labels(self):
+        from collect_government_news import check_institutional_evidence, TopicCoverageError
+        source = json.loads((ROOT / 'data/government_corrections.d/2026-12-28-institutional-safety.json').read_text())[0]['reviewed_source_text']
+        quote = 'may threaten the safety and security of visitors, inmates, and staff'
+        for topic in ['terrorism_organised_crime', 'critical_infrastructure', 'civil_protection',
+                      'cyber', 'health_biosecurity']:
+            with self.assertRaises(TopicCoverageError):
+                check_institutional_evidence(source, {topic: quote})
+        check_institutional_evidence(source, {'other_security': quote})
+        specific = 'Police identified an organised drug trafficking network'
+        check_institutional_evidence(specific + '. ' + source, {'terrorism_organised_crime': specific})

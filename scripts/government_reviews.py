@@ -228,7 +228,7 @@ def reviewed_quote_patch(item, correction):
             and hashlib.sha256(body.encode()).hexdigest() == digest
             and item.get("source_text_sha256") in (None, digest)
             and isinstance(before, dict) and set(before) == {"evidence_quote", "roles", "viewpoints"}
-            and isinstance(edits, dict) and edits):
+            and isinstance(edits, dict) and (edits or "institutional_security_review" in correction)):
         return None
     after = copy.deepcopy(before)
     targets = {"evidence_quote": after}
@@ -260,7 +260,8 @@ def reviewed_quote_patch(item, correction):
                 and "may threaten the safety and security of visitors, inmates, and staff" in body
                 and isinstance(prior.get("topics"), list)
                 and "terrorism_organised_crime" in prior["topics"]
-                and set(prior["topics"]) <= {"other_security", "terrorism_organised_crime", "health_biosecurity", "cyber"}
+                and set(prior["topics"]) <= {"other_security", "terrorism_organised_crime", "health_biosecurity", "cyber",
+                                             "critical_infrastructure", "civil_protection"}
                 and not item.get("topic_evidence")):
             return None
         reviewed = dict(topics=["other_security"], primary_narrative="other_security",
@@ -276,6 +277,17 @@ def reviewed_quote_patch(item, correction):
                     and item.get("ticker_message") in (ticker["before"], ticker["after"])):
                 return None
             reviewed["ticker_message"] = ticker["after"]
+        if "institutional_summary" in correction:
+            summary = correction["institutional_summary"]
+            if not (isinstance(summary, dict) and set(summary) == {"before", "after"}
+                    and isinstance(summary["before"], str) and summary["before"].strip()
+                    and isinstance(summary["after"], str) and 1 <= len(summary["after"].split()) <= 45
+                    and item.get("english_summary") in (summary["before"], summary["after"])
+                    and "estimated institutional value" in body
+                    and "estimated institutional value" in summary["after"]
+                    and re.findall(r"\$[\d,]+", summary["after"]) == re.findall(r"\$[\d,]+", body)):
+                return None
+            reviewed["english_summary"] = summary["after"]
         patch.update(reviewed)
     return patch
 

@@ -4526,6 +4526,10 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                  "alone cannot establish health_biosecurity without a collective health threat or "
                  "response. Where concrete controls protect inmates, staff and visitors and no "
                  "specific topic applies, consider other_security for institutional safety. "
+                 "A prison search or seizure alone does not establish critical_infrastructure "
+                 "or civil_protection. Require specific evidence of essential service risk or "
+                 "civilian emergency protection respectively. Preserve estimated institutional "
+                 "value as such and distinguish ongoing precautions from new measures. "
                  "Seizing a phone alone does not establish a cyber threat. Preserve whether "
                  "measures are ongoing or completed and use the stated value instead of "
                  "calling a seizure major without source support.")
@@ -4793,6 +4797,27 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
     raise ModelProcessingError(f"Model request failed after 5 attempts: {last_problem}")
 
 
+def check_institutional_evidence(source, evidence):
+    """Generic CSC precautions cannot alone support a specialist topic."""
+    start = source.find("The Correctional Service of Canada (CSC) uses a number of tools")
+    end = source.find("The toll-free number", max(0, start))
+    if start < 0 or end <= start:
+        return
+    boilerplate = source[start:end]
+    if "may threaten the safety and security of visitors, inmates, and staff" not in boilerplate:
+        return
+    generic = tuple(sentence.strip() for sentence in boilerplate.split(". ")
+                    if sentence.startswith(("The Correctional Service of Canada (CSC) uses",
+                        "These tools include ion scanners", "CSC is heightening measures to prevent contraband",
+                        "CSC has heightened measures to prevent contraband", "CSC also works in partnership",
+                        "CSC has also set up a telephone tip line", "These activities may be related to drug use")))
+    for topic in {"terrorism_organised_crime", "critical_infrastructure", "civil_protection",
+                  "cyber", "health_biosecurity"}:
+        quote = (evidence.get(topic) or "").strip().rstrip(".")
+        if quote and any(quote in sentence for sentence in generic) and quote not in source[:start]:
+            raise TopicCoverageError("topic_only_supported_by_csc_boilerplate")
+
+
 def review_topic_coverage(source, labels):
     """Recheck every topic without exposing the first pass to the reviewer."""
     try:
@@ -4822,6 +4847,7 @@ def review_topic_coverage(source, labels):
             or len(confirmed) != len(set(confirmed))):
         raise TopicCoverageError("topic_review_invalid_confirmation")
     evidence = {code: quote for code, quote in evidence.items() if code in confirmed}
+    check_institutional_evidence(source, evidence)
     if not evidence:
         # The final confirmation owns the final rationale. Borrowing the
         # independent review's positive rationale can publish 'water qualifies'
