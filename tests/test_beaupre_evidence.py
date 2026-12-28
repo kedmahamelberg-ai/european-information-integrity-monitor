@@ -28,3 +28,19 @@ class AdvisoryEvidence(unittest.TestCase):
             self.assertIn('where he will participate', row['viewpoints'][0]['evidence_quote'])
             self.assertFalse(row['related'])
             self.assertFalse(row.get('human_reviewed'))
+
+    def test_singularisation_and_inserted_verbs_are_not_literal(self):
+        pins = json.loads((ROOT / 'data/government_corrections.d/2026-12-28-aquatics.json').read_text())
+        self.assertEqual(len(pins), 2)
+        for pin in pins:
+            with self.subTest(id=pin['id']):
+                row = dict(copy.deepcopy(pin['quote_context']), **pin['reviewed_identity'],
+                           id=pin['id'], country_code='CA', classification_status='provisional',
+                           relevance='not_related', related=False, topics=[])
+                source = pin['reviewed_source_text']
+                self.assertFalse(source_contains_quotes(source, row))
+                for _ in range(2):
+                    self.assertEqual(apply_confirmed_corrections([row], [pin]), ([pin['id']], []))
+                    self.assertTrue(source_contains_quotes(source, row))
+                    self.assertEqual(row['topics'], [])
+                    self.assertFalse(row.get('human_reviewed'))
