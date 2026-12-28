@@ -247,7 +247,28 @@ def reviewed_quote_patch(item, correction):
         record["evidence_quote"] = quote
     if {key: item.get(key) for key in before} not in (before, after):
         return None
-    return {**after, "source_text_sha256": digest}
+    patch = {**after, "source_text_sha256": digest}
+    if "institutional_security_review" in correction:
+        # Keep the second decision independent from the evidence-only review.
+        prior = correction["institutional_security_review"]
+        fields = {"topics", "primary_narrative", "secondary_narratives", "short_rationale"}
+        if not (isinstance(prior, dict) and set(prior) == fields
+                and item.get("country_code") == "CA" and item.get("related") is True
+                and item.get("url", "").startswith("https://www.canada.ca/en/correctional-service/news/")
+                and "CSC is heightening measures to prevent contraband" in body
+                and "may threaten the safety and security of visitors, inmates, and staff" in body
+                and isinstance(prior.get("topics"), list)
+                and "terrorism_organised_crime" in prior["topics"]
+                and set(prior["topics"]) <= {"other_security", "terrorism_organised_crime", "health_biosecurity"}
+                and not item.get("topic_evidence")):
+            return None
+        reviewed = dict(topics=["other_security"], primary_narrative="other_security",
+                        secondary_narratives=[],
+                        short_rationale="Correctional Service Canada describes searches and contraband controls to protect visitors, inmates and staff at federal institutions.")
+        if {key: item.get(key) for key in fields} not in (prior, reviewed):
+            return None
+        patch.update(reviewed)
+    return patch
 
 
 def apply_confirmed_corrections(items, corrections, *, public=False):

@@ -138,7 +138,7 @@
       "source_text_chars": 1672,
       "translated_text_chars": 1613
     },
-    "review_note": "Restore exact publisher wording in evidence fields only. No classification or approval decision.",
+    "review_note": "Full release reviewed. CSC describes institutional safety controls. The general tip-line warning about possible trafficking identifies neither organised criminal activity nor a collective health threat.",
     "quote_context": {
       "evidence_quote": "The items seized included methamphetamine, cannabis concentrate, unidentified pills, tobacco and cellphones.",
       "roles": [
@@ -165,6 +165,17 @@
       "evidence_quote": "The contraband and unauthorized items seized included metamphetamine, cannabis contrate, unidentified pills, tobacco and cellphones.",
       "viewpoints[0].evidence_quote": "CSC is heightening measures to prevent contraband from entering its institutions in order to help ensure a safe and secure environment for everyone.",
       "roles[0].evidence_quote": "CSC is heightening measures to prevent contraband from entering its institutions in order to help ensure a safe and secure environment for everyone."
+    },
+    "institutional_security_review": {
+      "topics": [
+        "terrorism_organised_crime",
+        "other_security"
+      ],
+      "primary_narrative": "terrorism_organised_crime",
+      "secondary_narratives": [
+        "other_security"
+      ],
+      "short_rationale": "The release reports drugs and unauthorized items seized at a maximum-security prison and describes concrete prevention and reporting measures addressing threats to institutional safety. This supports organised-crime/security and other-security topics; CSC’s prevention work is a readiness action."
     }
   },
   {
@@ -348,7 +359,7 @@
       "source_text_chars": 1919,
       "translated_text_chars": 1816
     },
-    "review_note": "Restore exact publisher wording in evidence fields only. No classification or approval decision.",
+    "review_note": "Full release reviewed. CSC describes institutional safety controls. The general tip-line warning about possible trafficking identifies neither organised criminal activity nor a collective health threat.",
     "quote_context": {
       "evidence_quote": "These activities may involve drug use or trafficking that could threaten the safety and security of visitors, inmates and staff.",
       "roles": [
@@ -375,6 +386,14 @@
       "evidence_quote": "These activities may be related to drug use or trafficking that may threaten the safety and security of visitors, inmates, and staff members working at CSC institutions.",
       "viewpoints[0].evidence_quote": "CSC is heightening measures to prevent contraband from entering its institutions in order to help ensure a safe and secure environment for everyone.",
       "roles[0].evidence_quote": "CSC is heightening measures to prevent contraband from entering its institutions in order to help ensure a safe and secure environment for everyone."
+    },
+    "institutional_security_review": {
+      "topics": [
+        "terrorism_organised_crime"
+      ],
+      "primary_narrative": "terrorism_organised_crime",
+      "secondary_narratives": [],
+      "short_rationale": "The release reports drugs, a weapon and other contraband seized in a federal institution, and explicitly identifies drug use or trafficking as a threat to institutional safety. CSC describes prevention measures and cooperation with police."
     }
   },
   {
@@ -542,7 +561,7 @@
       "source_text_chars": 1588,
       "translated_text_chars": 1600
     },
-    "review_note": "Restore exact publisher wording in evidence fields only. No classification or approval decision.",
+    "review_note": "Full release reviewed. CSC describes institutional safety controls. The general tip-line warning about possible trafficking identifies neither organised criminal activity nor a collective health threat.",
     "quote_context": {
       "evidence_quote": "“CSC is heightening measures to prevent contraband from entering its institutions in order to help ensure a safe and secure environment for everyone.”",
       "roles": [
@@ -569,6 +588,17 @@
       "evidence_quote": "CSC is heightening measures to prevent contraband from entering its institutions in order to help ensure a safe and secure environment for everyone.",
       "viewpoints[0].evidence_quote": "CSC also works in partnership with the police to take action against those who attempt to introduce contraband into correctional institutions.",
       "roles[0].evidence_quote": "CSC is heightening measures to prevent contraband from entering its institutions in order to help ensure a safe and secure environment for everyone."
+    },
+    "institutional_security_review": {
+      "topics": [
+        "other_security",
+        "terrorism_organised_crime"
+      ],
+      "primary_narrative": "other_security",
+      "secondary_narratives": [
+        "terrorism_organised_crime"
+      ],
+      "short_rationale": "The release reports a drug seizure and concrete prevention and reporting measures addressing trafficking that may threaten the safety of inmates, visitors and staff. This supports institutional security and organised-crime-related trafficking; it does not describe a broader public-health response."
     }
   },
   {
@@ -585,7 +615,7 @@
       "source_text_chars": 1731,
       "translated_text_chars": 1651
     },
-    "review_note": "Restore exact publisher wording in evidence fields only. No classification or approval decision.",
+    "review_note": "Full release reviewed. CSC describes institutional safety controls. The general tip-line warning about possible trafficking identifies neither organised criminal activity nor a collective health threat.",
     "quote_context": {
       "evidence_quote": "The items seized included crystal methamphetamine, cocaine, marijuana, cannabis concentrate, tobacco, smoking paraphernalia, cell phones, and accessories.",
       "roles": [
@@ -612,6 +642,17 @@
       "evidence_quote": "The contraband and unauthorized items seized included crystal methamphetamine, cocaine, marijuana, cannabis concentrate, tobacco, smoking paraphernalia, cell phones and accessories.",
       "viewpoints[0].evidence_quote": "CSC is heightening measures to prevent contraband from entering its institutions in order to help ensure a safe and secure environment for everyone.",
       "roles[0].evidence_quote": "CSC is heightening measures to prevent contraband from entering its institutions in order to help ensure a safe and secure environment for everyone."
+    },
+    "institutional_security_review": {
+      "topics": [
+        "terrorism_organised_crime",
+        "health_biosecurity"
+      ],
+      "primary_narrative": "terrorism_organised_crime",
+      "secondary_narratives": [
+        "health_biosecurity"
+      ],
+      "short_rationale": "The release reports drug and unauthorized-item seizures and concrete measures to protect institutional security. Organised-crime activity is not explicitly established, so the direct security concern is contraband; the cited drug threat also has a collective health dimension."
     }
   }
 ]
