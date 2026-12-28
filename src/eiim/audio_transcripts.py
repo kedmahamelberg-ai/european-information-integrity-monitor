@@ -15,11 +15,28 @@ from .core import now
 from .language_access import credible_whisper_speech, declared_access, lexical_transcript, primary_language, video_duration_seconds
 from .youtube_session import cookie_file
 
-VERSION = "whisper-audio-1.2"
+VERSION = "whisper-audio-1.3"
 MODEL = "medium"
 MAX_DURATION = 7200
 MAX_BYTES = 256 * 1024 * 1024
 TIMESTAMP_TOLERANCE = 0.25
+LANGUAGE_CONFIDENCE = 0.6
+
+
+def speech_diagnostics(speech):
+    """Retain finite measurements on failures, never source text or exceptions."""
+    details = {}
+    for key in ("duration", "expected_duration", "language_probability"):
+        value = speech.get(key)
+        if type(value) in (int, float) and math.isfinite(value):
+            details[key] = value
+    language = speech.get("language")
+    if isinstance(language, str) and re.fullmatch(r"[a-z]{2,3}", language):
+        details["language"] = language
+    for key in ("segments", "rejected_speech_spans"):
+        if isinstance(speech.get(key), list):
+            details[key + "_count"] = len(speech[key])
+    return details
 
 
 def speech_coverage(regions, segments):
@@ -96,29 +113,33 @@ def english_result(video, speech):
                   caption_is_generated=True, transcript_complete=False)
     language = speech.get("language", "und")
     confidence = speech.get("language_probability", 0)
-    if not isinstance(language, str) or not re.fullmatch(r"[a-z]{2,3}", language) or language == "und" or type(confidence) not in (int, float) or not 0.6 <= confidence <= 1:
-        return dict(result, failure_reason="AudioLanguageUncertain")
+    def failed(reason, **details):
+        return dict(result, failure_reason=reason,
+                    audio_diagnostics=dict(speech_diagnostics(speech), **details))
+    if not isinstance(language, str) or not re.fullmatch(r"[a-z]{2,3}", language) or language == "und" or type(confidence) not in (int, float) or not LANGUAGE_CONFIDENCE <= confidence <= 1:
+        return failed("AudioLanguageUncertain")
     if speech.get("task") != "translate" or speech.get("output_language") != "en":
-        return dict(result, failure_reason="AudioEnglishTranslationRequired")
+        return failed("AudioEnglishTranslationRequired")
     duration = speech.get("duration")
     if type(duration) not in (int, float) or not math.isfinite(duration) or not 0 < duration <= MAX_DURATION + 1:
-        return dict(result, failure_reason="AudioInvalidSegments")
+        return failed("AudioInvalidSegments", invalid_reason="audio_duration")
     segments = speech.get("segments", [])
     if not segments:
-        return dict(result, failure_reason="AudioNoUsableSpeech")
+        return failed("AudioNoUsableSpeech")
     clean = []
-    for s in segments:
+    for index, s in enumerate(segments):
         text = s.get("text", "").strip()
         start, end = s.get("start"), s.get("end")
         if (not text or type(start) not in (int, float) or type(end) not in (int, float)
                 or not math.isfinite(start) or not math.isfinite(end)
                 or not 0 <= start < end <= duration + TIMESTAMP_TOLERANCE
                 or (clean and start < clean[-1]["start"])):
-            return dict(result, failure_reason="AudioInvalidSegments")
+            return failed("AudioInvalidSegments", invalid_reason="segment_interval_or_text",
+                          invalid_segment_index=index)
         clean.append({"text": text, "start": start, "duration": end - start})
     words = re.findall(r"\w+", " ".join(s["text"] for s in clean).casefold())
     if not lexical_transcript(clean) or (len(words) >= 20 and len(set(words)) < 10):
-        return dict(result, failure_reason="AudioNoUsableSpeech")
+        return failed("AudioNoUsableSpeech", invalid_reason="nonlexical_or_repetitive_text")
     declared = result["original_language"]
     result.update(
         publisher_declared_language=declared,
@@ -212,10 +233,13 @@ class AudioTranscripts:
                 )
                 if completed.returncode or not Path(target).exists():
                     result["failure_reason"] = "AudioWorkerFailed"
+                    result["audio_diagnostics"] = {"worker_returncode": completed.returncode,
+                                                   "result_present": Path(target).exists()}
                 else:
                     speech = json.loads(Path(target).read_text())
                     if speech.get("failure_reason"):
                         result["failure_reason"] = speech["failure_reason"]
+                        result["audio_diagnostics"] = speech_diagnostics(speech)
                         category = speech.get("audio_download_error")
                         if category in {"youtube_bot_check", "youtube_sign_in", "http_403", "http_429", "format_unavailable", "javascript_runtime", "private_video", "video_unavailable", "other_download_error"}:
                             result["audio_download_error"] = category
@@ -286,7 +310,10 @@ def download_public_audio(video_id, folder):
                 return {"failure_reason": "AudioLiveOrUpcoming"}
             duration = info.get("duration")
             if not isinstance(duration, (int, float)) or not 0 < duration <= MAX_DURATION:
-                return {"failure_reason": "AudioDurationLimit"}
+                result = {"failure_reason": "AudioDurationLimit"}
+                if type(duration) in (int, float) and math.isfinite(duration):
+                    result["duration"] = duration
+                return result
             downloader.process_info(info)
         media = [p for p in Path(folder).glob("audio.*") if p.suffix not in {".part", ".ytdl"}]
         if len(media) != 1 or not 0 < media[0].stat().st_size <= MAX_BYTES:
@@ -324,13 +351,16 @@ def transcribe_audio_file(path, expected_duration, *, model_name=MODEL):
         spans = get_speech_timestamps(waveform, VadOptions(min_silence_duration_ms=500, speech_pad_ms=0))
         regions = [{"start": s["start"] / 16000, "end": s["end"] / 16000} for s in spans]
         if not regions:
-            return {"failure_reason": "AudioNoUsableSpeech"}
+            return {"failure_reason": "AudioNoUsableSpeech", "duration": duration,
+                    "expected_duration": expected_duration}
         segments, info = model.transcribe(waveform, task="translate", beam_size=5,
                                          vad_filter=True, vad_parameters={"min_silence_duration_ms": 500},
+                                         language_detection_threshold=LANGUAGE_CONFIDENCE,
+                                         language_detection_segments=5,
                                          condition_on_previous_text=False)
         # Language detection is available before decoding the generator. Do not
         # spend the whole worker budget on speech that cannot pass this gate.
-        if not math.isfinite(info.language_probability) or info.language_probability < 0.6:
+        if not math.isfinite(info.language_probability) or info.language_probability < LANGUAGE_CONFIDENCE:
             return {"failure_reason": "AudioLanguageUncertain", "model": model_name,
                     "language": info.language, "language_probability": info.language_probability,
                     "duration": duration}
