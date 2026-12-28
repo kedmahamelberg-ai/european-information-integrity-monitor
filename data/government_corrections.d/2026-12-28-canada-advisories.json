@@ -1,0 +1,539 @@
+[
+  {
+    "id": "0ed809329fa74458a9c7",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T17:45:50.441201+00:00",
+    "source_url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/10/minister-joly-to-announce-new-investment-in-canadas-radiopharmaceutical-manufacturing-sector.html",
+    "reviewed_source_sha256": "18a08fe34388a73beb6d24a4f0875f273f6b00c3c34f123dae96347414d625d4",
+    "source_evidence_fingerprint": "77bc4134e6aeb852c77e8d379f350ad74a2f378175bbf5c28ea7218a558ea013",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/10/minister-joly-to-announce-new-investment-in-canadas-radiopharmaceutical-manufacturing-sector.html",
+      "title": "Minister Joly to announce new investment in Canada’s radiopharmaceutical manufacturing sector",
+      "published_at": "2026-10-07T04:00:00+00:00",
+      "source_text_chars": 691,
+      "translated_text_chars": 698
+    },
+    "review_note": "Restore exact publisher wording in evidence fields only. No classification or approval decision.",
+    "quote_context": {
+      "evidence_quote": "will announce a new investment in life sciences company Jubilant Radiopharma to advance the production of medical technologies.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Innovation, Science and Economic Development Canada",
+          "summary": "The minister will announce a new investment in Jubilant Radiopharma to advance production of medical technologies.",
+          "target": "A planned investment announcement in medical-technology production",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "will announce a new investment in life sciences company Jubilant Radiopharma to advance the production of medical technologies."
+        }
+      ]
+    },
+    "reviewed_source_text": "Minister Joly to announce new investment in Canada’s radiopharmaceutical manufacturing sector From: Innovation, Science and Economic Development Canada Media advisory October 7, 2026 – Kirkland, Quebec The Honourable Mélanie Joly, Minister of Industry and Minister responsible for Canada Economic Development for Quebec Regions, will be announcing a new investment in life sciences company Jubilant Radiopharma to advance the production of medical technologies. Date: Thursday, October 8, 2026 Time: 1:00 pm (ET) Location: Kirkland, Quebec Members of the media are asked to contact ISED Media Relations at media@ised-isde.gc.ca to receive event location details and confirm their attendance.",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "The Honourable Mélanie Joly, Minister of Industry and Minister responsible for Canada Economic Development for Quebec Regions, will be announcing a new investment in life sciences company Jubilant Radiopharma to advance the production of medical technologies.",
+      "evidence_quote": "The Honourable Mélanie Joly, Minister of Industry and Minister responsible for Canada Economic Development for Quebec Regions, will be announcing a new investment in life sciences company Jubilant Radiopharma to advance the production of medical technologies."
+    }
+  },
+  {
+    "id": "18833e1eec859d006d93",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T17:45:50.441568+00:00",
+    "source_url": "https://www.canada.ca/en/natural-resources-canada/news/2026/11/minister-hodgson-to-make-energy-announcement.html",
+    "reviewed_source_sha256": "d95f53f0ee9a8777b65a56fd5c5bcc35463164e5a19eb65ceef9c8e28036c5f5",
+    "source_evidence_fingerprint": "0442f4a8c7a4321950952c499a882d6580de2bd26bf786b523f71b915cee5f57",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/natural-resources-canada/news/2026/11/minister-hodgson-to-make-energy-announcement.html",
+      "title": "Minister Hodgson to make energy announcement",
+      "published_at": "2026-11-12T05:00:00+00:00",
+      "source_text_chars": 723,
+      "translated_text_chars": 722
+    },
+    "review_note": "Restore exact publisher wording in evidence fields only. No classification or approval decision.",
+    "quote_context": {
+      "evidence_quote": "funding for a liquefied natural gas project intended to strengthen Canada’s energy sector and exports.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Natural Resources Canada",
+          "summary": "The minister will announce funding for a liquefied natural gas project intended to strengthen Canada’s energy sector and exports.",
+          "target": "Funding for a Canadian liquefied natural gas project",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "intended to strengthen Canada’s energy sector and exports."
+        }
+      ]
+    },
+    "reviewed_source_text": "Minister Hodgson to make energy announcement From: Natural Resources Canada Media advisory November 12, 2026 VANCOUVER — The Honourable Tim Hodgson, Minister of Energy and Natural Resources, will make a funding announcement for a liquefied natural gas project that will strengthen Canada’s energy sector and exports. He will be joined by Premier Designate Lorne Doerkson. Media availability will follow. Date: Friday, November 13, 2026 Time: 10:30 a.m. PT Location: 16K Lunchroom in the Port Offices Port of Vancouver 100 The Pointe, 999 Canada Place Vancouver, BC V6C 3T4 All accredited media are asked to pre-register by emailing media@nrcan-rncan.gc.ca . Details on how to participate will be provided upon registration.",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "The Honourable Tim Hodgson, Minister of Energy and Natural Resources, will make a funding announcement for a liquefied natural gas project that will strengthen Canada’s energy sector and exports.",
+      "evidence_quote": "The Honourable Tim Hodgson, Minister of Energy and Natural Resources, will make a funding announcement for a liquefied natural gas project that will strengthen Canada’s energy sector and exports."
+    }
+  },
+  {
+    "id": "29145044566bd5313753",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T17:45:50.441778+00:00",
+    "source_url": "https://www.canada.ca/en/natural-resources-canada/news/2026/11/parliamentary-secretary-guay-to-make-a-digital-core-scanning-announcement.html",
+    "reviewed_source_sha256": "3467e3e2b3c010f3869e72fbe2a37ddd68b3283a9b5535abdd0f1313b908c296",
+    "source_evidence_fingerprint": "bffc0dd0225273d02342662f70984d43a8c8468a88d3cdd0b7d2ad569db9547c",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/natural-resources-canada/news/2026/11/parliamentary-secretary-guay-to-make-a-digital-core-scanning-announcement.html",
+      "title": "Parliamentary Secretary Guay to make a digital core scanning announcement",
+      "published_at": "2026-11-20T05:00:00+00:00",
+      "source_text_chars": 528,
+      "translated_text_chars": 531
+    },
+    "review_note": "Restore exact publisher wording in evidence fields only. No classification or approval decision.",
+    "quote_context": {
+      "evidence_quote": "Claude Guay, Parliamentary Secretary to the Minister of Energy and Natural Resources, will announce funding for digital core scanning.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Natural Resources Canada",
+          "summary": "Natural Resources Canada announced that Parliamentary Secretary Claude Guay would announce funding for digital core scanning.",
+          "target": "Planned funding announcement for digital core scanning",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "Claude Guay, Parliamentary Secretary to the Minister of Energy and Natural Resources, will announce funding for digital core scanning."
+        }
+      ]
+    },
+    "reviewed_source_text": "Parliamentary Secretary Guay to make a digital core scanning announcement From: Natural Resources Canada Media advisory November 20, 2026 RICHMOND HILL — Claude Guay, Parliamentary Secretary to the Minister of Energy and Natural Resources, will make a digital core scanning funding announcement. A media availability will follow. Date: Monday, November 23, 2026 Time: 2 p.m. ET All accredited media are asked to pre-register by emailing media@nrcan-rncan.gc.ca . Details on how to participate will be provided upon registration.",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "Claude Guay, Parliamentary Secretary to the Minister of Energy and Natural Resources, will make a digital core scanning funding announcement.",
+      "evidence_quote": "Claude Guay, Parliamentary Secretary to the Minister of Energy and Natural Resources, will make a digital core scanning funding announcement."
+    }
+  },
+  {
+    "id": "2e18f67667add6b27a05",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T17:45:50.441981+00:00",
+    "source_url": "https://www.canada.ca/en/natural-resources-canada/news/2026/11/parliamentary-secretary-hogan-to-deliver-remarks-at-scaling-up-conference.html",
+    "reviewed_source_sha256": "70c4f707b966c0ec4a936f9b5f36af03f182af5f08744f97d70a27dcb17a41a3",
+    "source_evidence_fingerprint": "2fb8270094e77a9cff5bb29eaaeecd098696b8b0808be8f1a4b9e9bff70b3a14",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/natural-resources-canada/news/2026/11/parliamentary-secretary-hogan-to-deliver-remarks-at-scaling-up-conference.html",
+      "title": "Parliamentary Secretary Hogan to deliver remarks at Scaling Up Conference",
+      "published_at": "2026-11-17T05:00:00+00:00",
+      "source_text_chars": 599,
+      "translated_text_chars": 609
+    },
+    "review_note": "Restore exact publisher wording in evidence fields only. No classification or approval decision.",
+    "quote_context": {
+      "evidence_quote": "",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Natural Resources Canada",
+          "summary": "The advisory announces that Parliamentary Secretary Corey Hogan will speak and join a panel at a Canadian industrial bioeconomy business conference.",
+          "target": "Corey Hogan’s participation in the Scaling Up conference",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "Corey Hogan, Parliamentary Secretary to the Minister of Energy and Natural Resources, will deliver remarks and take part in a panel discussion at Scaling Up, Canada’s industrial bioeconomy business conference."
+        }
+      ]
+    },
+    "reviewed_source_text": "Parliamentary Secretary Hogan to deliver remarks at Scaling Up Conference From: Natural Resources Canada Media advisory November 17, 2026 OTTAWA — Corey Hogan, Parliamentary Secretary to the Minister of Energy and Natural Resources, will deliver remarks and participate in a panel discussion at Scaling Up, Canada’s industrial bioeconomy business conference. Open to media. Date: Thursday, November 19, 2026 Time: 8:15 a.m. ET Accredited reporters from recognized media are welcome to attend Scaling Up 2026 on a complimentary basis. To request press credentials, email info@scalingupconference.ca .",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "Corey Hogan, Parliamentary Secretary to the Minister of Energy and Natural Resources, will deliver remarks and participate in a panel discussion at Scaling Up, Canada’s industrial bioeconomy business conference."
+    }
+  },
+  {
+    "id": "3c715991d57f34541ca2",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T17:45:50.442156+00:00",
+    "source_url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/10/samuel-de-champlain-bridge-special-illumination-for-the-canada-european-union-summit.html",
+    "reviewed_source_sha256": "b76eeb7ff8e3640d74427471603f94bf7d6f1c8806bdec028012515f22e5ab87",
+    "source_evidence_fingerprint": "e6adc4e0b4a6b949b187111a75212d29d26469c126f31c97dd82b9b3b50df7d6",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/10/samuel-de-champlain-bridge-special-illumination-for-the-canada-european-union-summit.html",
+      "title": "Samuel De Champlain Bridge: Special Illumination for the Canada-European Union Summit",
+      "published_at": "2026-10-29T04:00:00+00:00",
+      "source_text_chars": 540,
+      "translated_text_chars": 546
+    },
+    "review_note": "Restore exact publisher wording in evidence fields only. No classification or approval decision.",
+    "quote_context": {
+      "evidence_quote": "",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Housing, Infrastructure and Communities Canada",
+          "summary": "The Samuel De Champlain Bridge will receive special yellow-and-blue illumination for the Canada-European Union Summit, then return to blue-green lighting intended to reduce the risk of disorienting migratory birds.",
+          "target": "Temporary bridge lighting for the summit and bird migration period",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "the architectural lighting will return to blue-green illumination, which reduces the risk of disorienting birds"
+        }
+      ]
+    },
+    "reviewed_source_text": "Samuel De Champlain Bridge: Special Illumination for the Canada-European Union Summit From: Housing, Infrastructure and Communities Canada Media advisory Montreal, Quebec, October 29, 2026 — Tonight, the Samuel De Champlain Bridge will be lit up in yellow and blue from sunset to 8:00 p.m. for the Canada-European Union Summit, in Montreal. Note: After 8:00 p.m., the architectural lighting will return to the blue-green illumination that reduces the risk of disorientating birds during their migratory period, which runs until November 20.",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "the architectural lighting will return to the blue-green illumination that reduces the risk of disorientating birds during their migratory period, which runs until November 20."
+    }
+  },
+  {
+    "id": "3f4ddc15d750918efb23",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T17:45:50.442324+00:00",
+    "source_url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/10/infrastructure-announcement-in-yorkton.html",
+    "reviewed_source_sha256": "8681a3a8917faabeafd5e74bd63566c3929c2f3b656534bc10dfc7ab21a60437",
+    "source_evidence_fingerprint": "62a6a28a776e695b1f951c55621facf9929c2f219ee84b4818e4a65db7cc8c04",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/10/infrastructure-announcement-in-yorkton.html",
+      "title": "Infrastructure Announcement in Yorkton",
+      "published_at": "2026-10-09T04:00:00+00:00",
+      "source_text_chars": 718,
+      "translated_text_chars": 728
+    },
+    "review_note": "Restore exact publisher wording in evidence fields only. No classification or approval decision.",
+    "quote_context": {
+      "evidence_quote": "an important announcement regarding community infrastructure across Saskatchewan",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Housing, Infrastructure and Communities Canada",
+          "summary": "The department invites media to an announcement about community infrastructure in Saskatchewan at Yorkton’s water pollution control plant; no details of the announcement are provided.",
+          "target": "A forthcoming community-infrastructure announcement in Saskatchewan",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "Members of the media are invited to attend an important announcement regarding community infrastructure across Saskatchewan"
+        }
+      ]
+    },
+    "reviewed_source_text": "Infrastructure Announcement in Yorkton From: Housing, Infrastructure and Communities Canada Media advisory Yorkton, Saskatchewan, October 9, 2026 —Members of the media are invited to join an important announcement regarding community infrastructure across Saskatchewan with the Honourable Buckley Belanger, Secretary of State (Rural Development), Member of Parliament for Desnethé–Missinippi–Churchill River, the Honourable Lori Carr, Saskatchewan’s Minister of Mental Health and Addictions, Seniors and Rural and Remote Health, and His Worship Aaron Kienle, Mayor of Yorkton. Date: Tuesday, October 13, 2026 Time: 2:00 p.m. CST Location: H.M. Bailey Water Pollution Control Plant Google Maps Pin Yorkton, Saskatchewan",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "Members of the media are invited to join an important announcement regarding community infrastructure across Saskatchewan with the Honourable Buckley Belanger, Secretary of State (Rural Development), Member of Parliament for Desnethé–Missinippi–Churchill River, the Honourable Lori Carr, Saskatchewan’s Minister of Mental Health and Addictions, Seniors and Rural and Remote Health, and His Worship Aaron Kienle, Mayor of Yorkton."
+    }
+  },
+  {
+    "id": "4e78a43500ee0732236d",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T17:45:50.442492+00:00",
+    "source_url": "https://www.canada.ca/en/atlantic-canada-opportunities/news/2026/10/atlantic-canadian-companies-and-organizations-taking-part-in-uk-export-trade-program-and-sial-paris-2026.html",
+    "reviewed_source_sha256": "d9809485a6f394f073c180b0122c82d6809ccbe5e7147a35f091ac1b3604441d",
+    "source_evidence_fingerprint": "de5a32075f89f7d24fe6016634838bcae1838e3cf9e839192184d652698d81f8",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/atlantic-canada-opportunities/news/2026/10/atlantic-canadian-companies-and-organizations-taking-part-in-uk-export-trade-program-and-sial-paris-2026.html",
+      "title": "Atlantic Canadian companies and organizations taking part in UK export trade program and SIAL Paris 2026",
+      "published_at": "2026-10-20T04:00:00+00:00",
+      "source_text_chars": 493,
+      "translated_text_chars": 499
+    },
+    "review_note": "Restore exact publisher wording in evidence fields only. No classification or approval decision.",
+    "quote_context": {
+      "evidence_quote": "Atlantic Canadian companies and organizations taking part in the UK export trade program and SIAL Paris 2026",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Atlantic Canada Opportunities Agency",
+          "summary": "The backgrounder lists Atlantic Canadian companies and organizations taking part in a UK export trade program and SIAL Paris 2026.",
+          "target": "Participation in export trade events",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "Atlantic Canadian companies and organizations taking part in the UK export trade program and SIAL Paris 2026"
+        }
+      ]
+    },
+    "reviewed_source_text": "Atlantic Canadian companies and organizations taking part in UK export trade program and SIAL Paris 2026 From: Atlantic Canada Opportunities Agency Backgrounder October 20, 2026 · Moncton, New Brunswick · Atlantic Canada Opportunities Agency (ACOA) Cocoa and Fusion Foods Fancy Pokket Corporation Grand Pré Wines Ltd. Goulding’s Wholesale Limited/Chatman’s Bakery Labrador Gem Seafoods Nabuurs Gardens Ltd. Whitecap International Seafood Exporters Inc. Wildman Protein Treats Ltd. (Nutracelle)",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "Atlantic Canadian companies and organizations taking part in UK export trade program and SIAL Paris 2026",
+      "evidence_quote": "Atlantic Canadian companies and organizations taking part in UK export trade program and SIAL Paris 2026"
+    }
+  },
+  {
+    "id": "55e7c40ce07af2b5e29c",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T17:45:50.442658+00:00",
+    "source_url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/10/minister-joly-to-announce-support-for-canadas-food-sector.html",
+    "reviewed_source_sha256": "9bbbfb795b3a06f62b7baaa5c0a69459a2d229189df4c4e13bf363a294b917a4",
+    "source_evidence_fingerprint": "d5a0c05488301e6cd6f865c32d43fbf0cff94d74e428f4847e4fb0f01cec8b3d",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/10/minister-joly-to-announce-support-for-canadas-food-sector.html",
+      "title": "Minister Joly to announce support for Canada’s food sector",
+      "published_at": "2026-10-14T04:00:00+00:00",
+      "source_text_chars": 727,
+      "translated_text_chars": 734
+    },
+    "review_note": "Restore exact publisher wording in evidence fields only. No classification or approval decision.",
+    "quote_context": {
+      "evidence_quote": "strengthen Canada’s food sector, increase domestic food processing capacity, and improve access to affordable food, in support of the National Food Security Strategy.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Innovation, Science and Economic Development Canada",
+          "summary": "The minister will announce support to strengthen Canada’s food sector, expand domestic food-processing capacity, and improve access to affordable food under the National Food Security Strategy.",
+          "target": "Canada’s food-sector capacity and access to affordable food",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "strengthen Canada’s food sector, increase domestic food processing capacity, and improve access to affordable food"
+        }
+      ]
+    },
+    "reviewed_source_text": "Minister Joly to announce support for Canada’s food sector From: Innovation, Science and Economic Development Canada Media advisory October 14, 2026 – Peterborough, Ontario The Honourable Mélanie Joly, Minister of Industry and Minister responsible for Canada Economic Development for Quebec Regions, will make an announcement to strengthen Canada’s food sector, increase domestic food processing capacity and improve access to affordable food, in support of the National Food Security Strategy. Date: Thursday, October 15, 2026 Time: Noon (ET) Location: Peterborough, Ontario Members of the media are asked to contact ISED Media Relations at media@ised-isde.gc.ca to receive event location details and confirm their attendance.",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "The Honourable Mélanie Joly, Minister of Industry and Minister responsible for Canada Economic Development for Quebec Regions, will make an announcement to strengthen Canada’s food sector, increase domestic food processing capacity and improve access to affordable food, in support of the National Food Security Strategy.",
+      "evidence_quote": "The Honourable Mélanie Joly, Minister of Industry and Minister responsible for Canada Economic Development for Quebec Regions, will make an announcement to strengthen Canada’s food sector, increase domestic food processing capacity and improve access to affordable food, in support of the National Food Security Strategy."
+    }
+  },
+  {
+    "id": "5aa224d06cc0ffa7394b",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T17:45:50.442825+00:00",
+    "source_url": "https://www.canada.ca/en/atlantic-canada-opportunities/news/2026/11/minister-fraser-to-highlight-federal-budget-investments-in-the-wine-sector.html",
+    "reviewed_source_sha256": "3a20f9be626fcd21f748b4e8e5c0a29ba08b9401c487772552b59dfd1e57e53c",
+    "source_evidence_fingerprint": "ccb3aff0748e1aed2bb5a42ac1dfab5410d1c7726487533691bb0bc0e98a2f68",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/atlantic-canada-opportunities/news/2026/11/minister-fraser-to-highlight-federal-budget-investments-in-the-wine-sector.html",
+      "title": "Cancelled - Minister Fraser to highlight federal budget investments in the wine sector",
+      "published_at": "2026-11-12T05:00:00+00:00",
+      "source_text_chars": 664,
+      "translated_text_chars": 684
+    },
+    "review_note": "Restore exact publisher wording in evidence fields only. No classification or approval decision.",
+    "quote_context": {
+      "evidence_quote": "highlight key federal budget investments in the Canadian wine sector",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Atlantic Canada Opportunities Agency",
+          "summary": "The advisory announces that Minister Sean Fraser would visit Benjamin Bridge to highlight federal budget investments in Canada’s wine sector; the event was cancelled.",
+          "target": "Federal budget investments in Canada’s wine sector",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "highlight key federal budget investments in the Canadian wine sector"
+        }
+      ]
+    },
+    "reviewed_source_text": "Cancelled - Minister Fraser to highlight federal budget investments in the wine sector From: Atlantic Canada Opportunities Agency Media advisory Gaspereau, NS · November 12, 2026 · Atlantic Canada Opportunities Agency (ACOA) The Honourable Sean Fraser, Minister of Justice and Attorney General of Canada and Minister responsible for the Atlantic Canada Opportunities Agency, will visit Benjamin Bridge and highlight key federal budget investments to the Canadian wine sector. Media are invited to join the site tour. A media availability will follow. Date : November 13, 2026 Time : 11:00 a.m. Location: Benjamin Bridge Vineyards 1966 White Rock Road Gaspereau, NS",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "The Honourable Sean Fraser, Minister of Justice and Attorney General of Canada and Minister responsible for the Atlantic Canada Opportunities Agency, will visit Benjamin Bridge and highlight key federal budget investments to the Canadian wine sector.",
+      "evidence_quote": "The Honourable Sean Fraser, Minister of Justice and Attorney General of Canada and Minister responsible for the Atlantic Canada Opportunities Agency, will visit Benjamin Bridge and highlight key federal budget investments to the Canadian wine sector."
+    }
+  },
+  {
+    "id": "a568476a8e16f5880cb5",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T17:45:50.442980+00:00",
+    "source_url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/11/parliamentary-secretary-bardeesy-to-highlight-budget2026-federal-support-for-industry-in-oshawa.html",
+    "reviewed_source_sha256": "906c123afbd8dcbc74454db672467232a1dbe73c17170c5384b82b32361368d4",
+    "source_evidence_fingerprint": "6e0b46479ad45a1e503e78f5ddea3e98073e6bd2b6f0dd80472a868c607e4468",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/11/parliamentary-secretary-bardeesy-to-highlight-budget2026-federal-support-for-industry-in-oshawa.html",
+      "title": "Parliamentary Secretary Bardeesy to highlight Budget 2026 federal support for industry in Oshawa",
+      "published_at": "2026-11-12T05:00:00+00:00",
+      "source_text_chars": 716,
+      "translated_text_chars": 730
+    },
+    "review_note": "Restore exact publisher wording in evidence fields only. No classification or approval decision.",
+    "quote_context": {
+      "evidence_quote": "",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Innovation, Science and Economic Development Canada",
+          "summary": "The Parliamentary Secretary will host an event to highlight Budget 2026 investments intended to support Ontario industries and build a stronger, more independent and resilient economy.",
+          "target": "Budget 2026 investments supporting industry in Ontario",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "investments aimed at building a stronger, more independent and more resilient economy and supporting industries in Ontario"
+        }
+      ]
+    },
+    "reviewed_source_text": "Parliamentary Secretary Bardeesy to highlight Budget 2026 federal support for industry in Oshawa From: Innovation, Science and Economic Development Canada Media advisory November 12, 2026 – Oshawa, Ontario Karim Bardeesy, Parliamentary Secretary to the Minister of Industry, will host an event in Oshawa to highlight Budget 2026 investments to build a stronger, more independent and more resilient economy and to support industries in Ontario. A media availability will follow the event. Date: Friday, November 13, 2026 Time: 8:30 am (ET) Location: Oshawa, Ontario Members of the media are asked to contact ISED Media Relations at media@ised-isde.gc.ca to receive event location details and confirm their attendance.",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "Karim Bardeesy, Parliamentary Secretary to the Minister of Industry, will host an event in Oshawa to highlight Budget 2026 investments to build a stronger, more independent and more resilient economy and to support industries in Ontario."
+    }
+  },
+  {
+    "id": "ae2592bf316f81c84b37",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T17:45:50.443133+00:00",
+    "source_url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/11/parliamentary-secretary-bardeesy-to-deliver-remarks-at-the-canadian-science-and-innovation-policy-conference.html",
+    "reviewed_source_sha256": "ba72521249fe6565f6c0742f4c420d3b97695c84ffa15be0bcd8a28cd1106b30",
+    "source_evidence_fingerprint": "0c2f56510bcca14ba498164479c477383f0019beb52241fd58d4d04f21c99a00",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/11/parliamentary-secretary-bardeesy-to-deliver-remarks-at-the-canadian-science-and-innovation-policy-conference.html",
+      "title": "Parliamentary Secretary Bardeesy to deliver remarks at the Canadian Science and Innovation Policy Conference",
+      "published_at": "2026-11-24T05:00:00+00:00",
+      "source_text_chars": 673,
+      "translated_text_chars": 687
+    },
+    "review_note": "Restore exact publisher wording in evidence fields only. No classification or approval decision.",
+    "quote_context": {
+      "evidence_quote": "",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Innovation, Science and Economic Development Canada",
+          "summary": "Parliamentary Secretary Karim Bardeesy will speak at a science and innovation policy conference and highlight federal support for science and research.",
+          "target": "Bardeesy’s conference remarks",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "Karim Bardeesy, Parliamentary Secretary to the Minister of Industry, will deliver remarks at the Canadian Science and Innovation Policy Conference and highlight the Government of Canada’s support for science and research."
+        }
+      ]
+    },
+    "reviewed_source_text": "Parliamentary Secretary Bardeesy to deliver remarks at the Canadian Science and Innovation Policy Conference From: Innovation, Science and Economic Development Canada Media advisory November 24, 2026 – Ottawa, Ontario Karim Bardeesy, Parliamentary Secretary to the Minister of Industry, will deliver remarks at the Canadian Science and Innovation Policy Conference and highlight Government of Canada support for science and research. Date: Wednesday, November 25, 2026 Time: 8:00 pm (ET) Location: Rogers Centre Ottawa 55 Colonel By Drive Ottawa, Ontario Members of the media are asked to contact Mathis Denis to receive event location details and confirm their attendance.",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "Karim Bardeesy, Parliamentary Secretary to the Minister of Industry, will deliver remarks at the Canadian Science and Innovation Policy Conference and highlight Government of Canada support for science and research."
+    }
+  },
+  {
+    "id": "b1350b0a5206a1101ef7",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T17:45:50.443279+00:00",
+    "source_url": "https://www.canada.ca/en/natural-resources-canada/news/2026/11/parliamentary-secretary-guay-to-speak-at-irpp-fall-lecture.html",
+    "reviewed_source_sha256": "b4e8b3c0924efb47988695ca9702ed5b00dcad90efa1a323baf4d8b2272fa0d8",
+    "source_evidence_fingerprint": "56f6f0d544c704548b7248a060450094ff2b9b312ad3f8970d4d40bb4de9b048",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/natural-resources-canada/news/2026/11/parliamentary-secretary-guay-to-speak-at-irpp-fall-lecture.html",
+      "title": "Parliamentary Secretary Guay to speak at IRPP Fall Lecture",
+      "published_at": "2026-11-16T05:00:00+00:00",
+      "source_text_chars": 562,
+      "translated_text_chars": 589
+    },
+    "review_note": "Restore exact publisher wording in evidence fields only. No classification or approval decision.",
+    "quote_context": {
+      "evidence_quote": "",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Natural Resources Canada",
+          "summary": "Natural Resources Canada announced that Parliamentary Secretary Claude Guay will deliver remarks at an IRPP lecture titled “The race for the critical minerals shaping the future.”",
+          "target": "Claude Guay’s scheduled remarks at the IRPP Fall Lecture",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "Claude Guay, Parliamentary Secretary to the Honourable Tim Hodgson, Minister of Energy and Natural Resources, will deliver remarks at the Institute for Research on Public Policy (IRPP) Fall Lecture, “The race for the critical minerals shaping the future.”"
+        }
+      ]
+    },
+    "reviewed_source_text": "Parliamentary Secretary Guay to speak at IRPP Fall Lecture From: Natural Resources Canada Media advisory OTTAWA — Claude Guay, Parliamentary Secretary to the Honourable Tim Hodgson, Minister of Energy and Natural Resources, will deliver remarks at the Institute for Research on Public Policy (IRPP) Fall Lecture: The race for the critical minerals shaping the future . Date: Tuesday, November 17, 2026 Time: 5 p.m. ET All accredited media are asked to pre-register by emailing belliott@irpp.org . Details on how to participate will be provided upon registration.",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "Claude Guay, Parliamentary Secretary to the Honourable Tim Hodgson, Minister of Energy and Natural Resources, will deliver remarks at the Institute for Research on Public Policy (IRPP) Fall Lecture: The race for the critical minerals shaping the future ."
+    }
+  },
+  {
+    "id": "c4a7e4685cb2e4f44dc7",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T17:45:50.443429+00:00",
+    "source_url": "https://www.canada.ca/en/natural-resources-canada/news/2026/10/minister-chartrand-to-celebrate-mining-milestone.html",
+    "reviewed_source_sha256": "0776c1a12699d79bc5d827b4b1358ddbd092426864eee2ac6551da7549d2df04",
+    "source_evidence_fingerprint": "c216c31d381cc33596138a693490c342e993a33368c924374d5a43d2a933f470",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/natural-resources-canada/news/2026/10/minister-chartrand-to-celebrate-mining-milestone.html",
+      "title": "Minister Chartrand to celebrate mining milestone",
+      "published_at": "2026-10-15T04:00:00+00:00",
+      "source_text_chars": 564,
+      "translated_text_chars": 573
+    },
+    "review_note": "Restore exact publisher wording in evidence fields only. No classification or approval decision.",
+    "quote_context": {
+      "evidence_quote": "will celebrate an important milestone for a mining project",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Natural Resources Canada",
+          "summary": "The minister will celebrate a milestone for a mining project in Thompson, Manitoba.",
+          "target": "Mining project milestone",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "will celebrate an important milestone for a mining project"
+        }
+      ]
+    },
+    "reviewed_source_text": "Minister Chartrand to celebrate mining milestone From: Natural Resources Canada Media advisory October 15, 2026 THOMPSON —The Honourable Rebecca Chartrand, Minister of Northern and Arctic Affairs and Minister responsible for the Canadian Northern Economic Development Agency, will celebrate an important mining project milestone. A media availability will follow. Date: Friday, October 16, 2026 Time: 1:40 p.m. CT All accredited media are asked to pre-register by emailing Seeon.Smith@manitoba.ca . Details on how to participate will be provided upon registration.",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "The Honourable Rebecca Chartrand, Minister of Northern and Arctic Affairs and Minister responsible for the Canadian Northern Economic Development Agency, will celebrate an important mining project milestone.",
+      "evidence_quote": "The Honourable Rebecca Chartrand, Minister of Northern and Arctic Affairs and Minister responsible for the Canadian Northern Economic Development Agency, will celebrate an important mining project milestone."
+    }
+  },
+  {
+    "id": "d1b38a2b87d9924e2c6c",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T17:45:50.443578+00:00",
+    "source_url": "https://www.canada.ca/en/fednor/news/2026/10/minister-hajdu-to-announce-fednor-support-for-businesses-and-entrepreneurs-across-northern-ontario.html",
+    "reviewed_source_sha256": "9a7350cf2de16dade42a2bcf6de4e55afe55c20041d7b0926987cbe44d97bd03",
+    "source_evidence_fingerprint": "0b5bc575192e55df55f01d8b4f23a02e3b257867768206fc79ef22482d3d0a9b",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/fednor/news/2026/10/minister-hajdu-to-announce-fednor-support-for-businesses-and-entrepreneurs-across-northern-ontario.html",
+      "title": "Minister Hajdu to announce FedNor support for businesses and entrepreneurs across Northern Ontario",
+      "published_at": "2026-10-13T04:00:00+00:00",
+      "source_text_chars": 702,
+      "translated_text_chars": 707
+    },
+    "review_note": "Restore exact publisher wording in evidence fields only. No classification or approval decision.",
+    "quote_context": {
+      "evidence_quote": "will announce support for businesses and entrepreneurs in Northern Ontario.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Federal Economic Development Agency for Northern Ontario – FedNor",
+          "summary": "Minister Patty Hajdu is scheduled to announce support for businesses and entrepreneurs in Northern Ontario.",
+          "target": "Upcoming business-support announcement in Northern Ontario",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "will announce support for businesses and entrepreneurs in Northern Ontario."
+        }
+      ]
+    },
+    "reviewed_source_text": "Minister Hajdu to announce FedNor support for businesses and entrepreneurs across Northern Ontario From: Federal Economic Development Agency for Northern Ontario - FedNor Media advisory Thunder Bay, ON, October 13, 2026 — The Honourable Patty Hajdu, Minister of Jobs and Families and Minister responsible for FedNor, and Member of Parliament for Thunder Bay—Superior North will make announce support for business and entrepreneurs in Northern Ontario. Minister Hajdu and guest speakers will be available to answer questions from the media following the announcement. Date: Wednesday, October 14, 2026 Time: 8:30 am Location: PARO Centre for Women's Enterprise 34 Cumberland St N Ste 201 Thunder Bay, ON",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "The Honourable Patty Hajdu, Minister of Jobs and Families and Minister responsible for FedNor, and Member of Parliament for Thunder Bay—Superior North will make announce support for business and entrepreneurs in Northern Ontario.",
+      "evidence_quote": "The Honourable Patty Hajdu, Minister of Jobs and Families and Minister responsible for FedNor, and Member of Parliament for Thunder Bay—Superior North will make announce support for business and entrepreneurs in Northern Ontario."
+    }
+  },
+  {
+    "id": "d555ade1d4aaf0eef69b",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T17:45:50.443743+00:00",
+    "source_url": "https://www.canada.ca/en/natural-resources-canada/news/2026/09/minister-hodgson-to-deliver-keynote-at-global-risk-institute-summit.html",
+    "reviewed_source_sha256": "7bc5ca0252a65472c5889fde872b03acc29ae411cf741a520ce65b49af953f60",
+    "source_evidence_fingerprint": "632c72cc0a0abd8b194de9f8e496562f6dcc08273326ac2414077304d7f3f1c4",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/natural-resources-canada/news/2026/09/minister-hodgson-to-deliver-keynote-at-global-risk-institute-summit.html",
+      "title": "Minister Hodgson to deliver keynote at Global Risk Institute Summit",
+      "published_at": "2026-10-05T04:00:00+00:00",
+      "source_text_chars": 482,
+      "translated_text_chars": 497
+    },
+    "review_note": "Restore exact publisher wording in evidence fields only. No classification or approval decision.",
+    "quote_context": {
+      "evidence_quote": "",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Natural Resources Canada",
+          "summary": "Minister Tim Hodgson is scheduled to deliver a keynote address at the Global Risk Institute Summit 2026.",
+          "target": "Minister Hodgson’s scheduled summit address",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "will deliver a keynote address at the Global Risk Institute’s Summit 2026."
+        }
+      ]
+    },
+    "reviewed_source_text": "Minister Hodgson to deliver keynote at Global Risk Institute Summit From: Natural Resources Canada Media advisory October 5, 2026 TORONTO — The Honourable Tim Hodgson, Minister of Energy and Natural Resources, will make a keynote address at the Global Risk Institute’s Summit 2026. Open to the media. Date: Wednesday, October 7, 2026 Time: 10 a.m. ET All accredited media are asked to register with GRI Summit 2026 . Details on how to participate will be provided upon registration.",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "The Honourable Tim Hodgson, Minister of Energy and Natural Resources, will make a keynote address at the Global Risk Institute’s Summit 2026."
+    }
+  },
+  {
+    "id": "fb931c0addebf28d4527",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-28T17:45:50.443793+00:00",
+    "source_url": "https://www.canada.ca/en/crown-indigenous-relations-northern-affairs/news/2026/11/minister-chartrand-to-highlight-budget-2026-investments-in-first-nations-inuit-and-metis-supports.html",
+    "reviewed_source_sha256": "42c057d74482a61141084baedd343566d94e0eb99671af23452e76381ab51c62",
+    "source_evidence_fingerprint": "de5395428f38d7437ec57d02dbd65fc2c3f116168ef0124a107b7ce3869b9f6f",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/crown-indigenous-relations-northern-affairs/news/2026/11/minister-chartrand-to-highlight-budget-2026-investments-in-first-nations-inuit-and-metis-supports.html",
+      "title": "Minister Chartrand to highlight Budget 2026 investments in First Nations, Inuit, and Métis Supports",
+      "published_at": "2026-11-12T05:00:00+00:00",
+      "source_text_chars": 478,
+      "translated_text_chars": 499
+    },
+    "review_note": "Restore exact publisher wording in evidence fields only. No classification or approval decision.",
+    "quote_context": {
+      "evidence_quote": "investments aimed at advancing reconciliation with First Nations, Inuit and Métis Peoples",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Crown-Indigenous Relations and Northern Affairs Canada",
+          "summary": "Minister Chartrand will highlight Budget 2026 investments aimed at advancing reconciliation with First Nations, Inuit and Métis Peoples.",
+          "target": "Budget 2026 investments supporting reconciliation with Indigenous Peoples",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "investments aimed at advancing reconciliation with First Nations, Inuit and Métis Peoples"
+        }
+      ]
+    },
+    "reviewed_source_text": "Minister Chartrand to highlight Budget 2026 investments in First Nations, Inuit, and Métis Supports From: Crown-Indigenous Relations and Northern Affairs Canada Media advisory Minister Chartrand will attend the Manitoba Keewatinowi Okimakanak Office in Winnipeg, Manitoba, to highlight Budget 2026 investments to advance reconciliation with First Nations, Inuit and Métis Peoples. A media availability will follow the event. Date: November 13, 2026 Time: 11:00 a.m. (local time)",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "Minister Chartrand will attend the Manitoba Keewatinowi Okimakanak Office in Winnipeg, Manitoba, to highlight Budget 2026 investments to advance reconciliation with First Nations, Inuit and Métis Peoples.",
+      "evidence_quote": "Minister Chartrand will attend the Manitoba Keewatinowi Okimakanak Office in Winnipeg, Manitoba, to highlight Budget 2026 investments to advance reconciliation with First Nations, Inuit and Métis Peoples."
+    }
+  }
+]
