@@ -230,6 +230,10 @@ def calibration_examples(store, exclude_video_id=None):
             "reference": source_label["content_reference"],
             "basis": p["basis"],
         }
+        if not cid and not row["payload"].get("mnemonic_policy"):
+            # Preserve the human record, but don't teach the former count rule.
+            example["human_label"] = {k: v for k, v in p["human_label"].items()
+                                      if k != "execution:mnemonic_devices"}
         if "viewpoints" in source_label:
             example.update(
                 viewpoint_structure=source_label["viewpoint_structure"],

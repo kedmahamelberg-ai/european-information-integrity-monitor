@@ -236,6 +236,8 @@ def export_public(store, path):
                     "caption_status": access.get("status"),
                     "transcript_method": access.get("caption_provider", "youtube_captions"),
                     "transcript_translation": access.get("caption_translation", "none"),
+                    "mnemonic_policy": ("human_review" if review else
+                                        row["payload"].get("mnemonic_policy") if row else None),
                     "classification_version": row["payload"].get("hybrid_version") if row else None,
                     "narrative_evidence_policy": row["payload"].get("narrative_evidence_policy") if row else None,
                     "responses": response,
