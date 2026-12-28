@@ -8,6 +8,7 @@ from collections import Counter
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
+from . import mnemonic
 from .core import ROOT, config, content_country_codes, digest, now
 from .language_access import (
     access_records,
@@ -264,6 +265,7 @@ def validate_label(value, document):
             evidence(x["evidence"], True, "execution." + x["category"] + ".evidence")
             if not x["evidence"]["source_id"].startswith("transcript"):
                 errors.append("Execution requires transcript evidence")
+        mnemonic.guard(x, document)
     if errors:
         raise ValueError("Validation issues: " + " | ".join(errors))
     return value
@@ -574,9 +576,18 @@ def retained_inputs(store, batch):
 
 
 def labels(store, batch=None):
+    rows = store.read("pipeline_runs", batch)
+    cache = None
+
+    def transcripts():
+        nonlocal cache
+        if cache is None:
+            cache = access_records(rows)
+        return cache
+
     return [
-        r
-        for r in store.read("pipeline_runs", batch)
+        mnemonic.project(r, transcripts)
+        for r in rows
         if not r.get("purged_at")
         and r["payload"].get("hybrid_version") in SUPPORTED_VERSIONS
         and "label" in r["payload"]
@@ -754,6 +765,7 @@ def reclassify(store, batch, classifier=None, video_ids=None):
             label = validate_label(label, document)
             payload = {
                 "hybrid_version": version,
+                "mnemonic_policy": mnemonic.POLICY,
                 "narrative_evidence_policy": document.get("narrative_evidence_policy"),
                 "video_id": vid,
                 "label": label,

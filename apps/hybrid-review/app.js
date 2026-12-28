@@ -79,6 +79,13 @@ function itemState(i, cid = "") {
       confirmed: false,
     };
   }
+  // Keep the entire old draft. Re-open only a now inconsistent agreement.
+  const field = "execution:mnemonic_devices";
+  if (!cid && !i.confirmed_review && state[k].decisions?.[field] === "agree" &&
+      state[k].values?.[field] !== i.model_values[field]) {
+    delete state[k].decisions[field];
+    state[k].confirmed = false;
+  }
   return state[k];
 }
 function expected(i, c) {
