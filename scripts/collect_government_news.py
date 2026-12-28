@@ -4546,7 +4546,10 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                  "supply-chain resilience can independently support technology_supply_chains, "
                  "including within an infrastructure or connectivity blueprint. Do not require "
                  "an AI or technology keyword for a directly stated protective supply-chain "
-                 "action. Ordinary trade growth or a supply-chain mention alone is insufficient.")
+                 "action. Ordinary trade growth or a supply-chain mention alone is insufficient. "
+                 "Listing supply-chain resilience or food security among proposed trade partnership sectors "
+                 "does not establish security action. Cite the specific measure, dependency or risk instead. "
+                 "Trade negotiations and ordinary investor protections alone do not qualify.")
         task += (" Apply the same proposition-first boundary to energy and civilian protection. "
                  "Routine electricity-generation capacity, expected jobs or plant investment "
                  "alone do not establish energy security: identify an explicit essential-supply "
