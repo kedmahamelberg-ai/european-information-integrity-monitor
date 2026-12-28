@@ -12,7 +12,7 @@ import tempfile
 import time
 from validation import compare
 from warm_worker import WarmWorker
-from timing import inspect, reconcile, VERSION
+from timing import inspect, reconcile, VERSION, needs_timing_retry
 
 def main():
     parser = argparse.ArgumentParser()
@@ -59,15 +59,15 @@ def main():
                 if usable_english_transcript(classification_access(batch,r['payload'])):saved.add(r['video_id'])
         ledger=p/('qwen-fallback-'+batch+'.jsonl')
         attempts=list(map(json.loads,ledger.read_text().splitlines())) if ledger.exists() else []
-        transient={'AudioDownloadUnavailable','AudioAccessBlocked','AudioLiveOrUpcoming'}
+        transient={'AudioDownloadUnavailable','AudioAccessBlocked','AudioLiveOrUpcoming','timing_worker_failed'}
         latest_attempt = {a['whisper_record']: a for a in attempts}
         def due(a):
             if a['status'] in transient:
                 return now-dt.datetime.fromisoformat(a['checked_at']) >= dt.timedelta(days=1)
-            return (a.get('timing_version') != VERSION and a['status'] in
-                    {'speech_coverage_incomplete', 'alignment_unavailable'})
+            return needs_timing_retry(a)
         done={key for key, attempt in latest_attempt.items() if not due(attempt)}
         saved.update(a['video_id'] for a in attempts if a.get('complete') is True)
+        worker_failures=0
         for vid in dict.fromkeys(args.ids):
             if time.monotonic()>=deadline:break
             old=latest.get(vid)
@@ -101,32 +101,42 @@ def main():
                         result=json.loads((folder/'candidate.json').read_text())
                         words=result['words']
                         reason, coverage, invalid = inspect(words,regions,duration)
-                        base.update(timing_version=VERSION, native_timing_reason=reason,
-                                    native_invalid_words=invalid, native_coverage=coverage)
+                        initial=result.pop('first_pass_words',words)
+                        initial_reason,initial_coverage,initial_invalid=inspect(initial,regions,duration)
+                        base.update(timing_version=VERSION, speech_regions=regions, native_timing_reason=initial_reason,
+                                    native_invalid_words=initial_invalid, native_coverage=initial_coverage,
+                                    local_realignments=sum(x!=y for x,y in zip(words,initial)))
                         status=result['status']
                         if status in {'aligned','alignment_unavailable','alignment_empty'}:
                             if reason and regions:
                                 model=p/'whisper-cache/hub/models--Systran--faster-whisper-medium/snapshots/08e178d48790749d25932bbc082711ddcfdfbc4f'
                                 remaining=max(1,int(deadline-time.monotonic()))
                                 try:
-                                    subprocess.run([sys.executable,str(Path(__file__).with_name('timing.py')),
-                                                    name,str(model)],check=True,capture_output=True,
+                                    witness_run=subprocess.run([sys.executable,str(Path(__file__).with_name('timing.py')),
+                                                    name,str(model)],capture_output=True,
                                                    timeout=min(remaining,3600,max(900,math.ceil(duration*2))))
                                 except subprocess.TimeoutExpired:
                                     print('Timing worker reached its time limit; source remains pending', flush=True)
                                     return
-                                witness=json.loads((folder/'witness.json').read_text())
-                                if witness['language']==result['source_language'] and witness['confidence']>=.6:
-                                    repaired=reconcile(result,witness['words'],regions,duration)
-                                    if repaired:
-                                        reason,coverage=None,repaired
-                                base['witness_language_agreement']=(witness['language']==result['source_language'])
+                                if witness_run.returncode:
+                                    reason='timing_worker_failed'
+                                    base['witness_exit_code']=witness_run.returncode
+                                    worker_failures+=1
+                                else:
+                                    worker_failures=0
+                                    witness=json.loads((folder/'witness.json').read_text())
+                                    if witness['language']==result['source_language'] and witness['confidence']>=.6:
+                                        repaired=reconcile(result,witness['words'],regions,duration)
+                                        if repaired is not None:
+                                            coverage=repaired
+                                            reason=None if coverage['complete'] else 'uncovered_detected_speech'
+                                    base['witness_language_agreement']=(witness['language']==result['source_language'])
                             status=reason or compare(result,old['payload'],coverage,duration)
                         base.update(candidate=result,audio_duration=duration,expected_duration=download['duration'],
                                     coverage=coverage,status=status,complete=(status=='validated_local_english'))
             with ledger.open('a') as f:
                 f.write(json.dumps(base,ensure_ascii=False)+'\n');f.flush();os.fsync(f.fileno())
             print(vid,base['status'],flush=True)
-            if base['status']=='AudioAccessBlocked':
+            if base['status']=='AudioAccessBlocked' or worker_failures>=2:
                 break
 if __name__=='__main__':main()

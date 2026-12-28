@@ -5,7 +5,16 @@ import unicodedata
 
 QWEN = 'Qwen/Qwen3-ForcedAligner-0.6B'
 WHISPER = 'Systran/faster-whisper-medium'
-VERSION = 'source-word-timing-2'
+VERSION = 'source-word-timing-3'
+
+
+def needs_timing_retry(attempt):
+    if attempt.get('timing_version') == VERSION:
+        return False
+    if attempt['status'] in {'speech_coverage_incomplete','alignment_unavailable'}:
+        return True
+    return (attempt.get('timing_version') == 'source-word-timing-2' and attempt.get('native_invalid_words',0)>0
+            and attempt['status'] in {'invalid_word_timestamps','uncovered_detected_speech'})
 
 
 def token(text):
@@ -62,6 +71,7 @@ def reconcile(candidate, measured, regions, duration):
                 continue
             replacements[i] = dict(text=original[i]['text'] if original else w['text'],
                                    start=w['start'], end=w['end'])
+    candidate['witness_matched_words'] = len(replacements)
     if not replacements or (not original and len(replacements) != len(wanted)):
         return None
     if original:
@@ -72,10 +82,28 @@ def reconcile(candidate, measured, regions, duration):
                    [replacements.get(i,w) for i,w in enumerate(original)]]
     else:
         options = [[replacements[i] for i in range(len(wanted))]]
+    best = None
     for words in options:
-        reason, coverage, _ = inspect(words, regions, duration)
-        if reason is not None:
+        reason, coverage, invalid = inspect(words, regions, duration)
+        if reason not in {None, 'uncovered_detected_speech'}:
             continue
+        # Both intervals were observed on this audio for the same word. Count
+        # their actual union, never the gap between two disjoint observations.
+        corroboration = []
+        if original:
+            for i, second in replacements.items():
+                first = original[i]
+                if (valid_word(first, duration) and min(first['end'], second['end']) >
+                        max(first['start'], second['start'])):
+                    corroboration.extend((first, second))
+        from eiim.audio_transcripts import speech_coverage
+        coverage = speech_coverage(regions, words + corroboration)
+        if best is None or coverage['uncovered_seconds'] < best[0]['uncovered_seconds']:
+            best = (coverage, words, corroboration)
+        if coverage['complete']:
+            break
+    if best is not None:
+        coverage, words, corroboration = best
         sizes = []
         if original:
             # Infer.py records the aligner's actual per-part token count.
@@ -83,24 +111,36 @@ def reconcile(candidate, measured, regions, duration):
         else:
             sizes = [sum(bool(token(w)) for w in p['source_text'].split()) for p in parts]
         if sum(sizes) != len(words) or min(sizes) < 1:
-            continue
+            return None
         index = 0
         for p, n in zip(parts, sizes):
             p.update(start=words[index]['start'], end=words[index+n-1]['end'])
             index += n
         candidate.update(words=words, status='aligned', alignment_model=QWEN if original else WHISPER,
-                         timing_witness=WHISPER, matched_timing_words=len(replacements),
+                         timing_witness=WHISPER, timing_corroboration=corroboration, matched_timing_words=len(replacements),
                          timing_word_count=len(words))
         return coverage
     return None
 
 
-def measure(wave, model_path):
+def speech_clips(regions, duration):
+    """Reuse the parent's VAD measurements in original recording time."""
+    clips = []
+    for r in regions:
+        start, end = max(0, r['start']-.4), min(duration, r['end']+.4)
+        if clips and start <= clips[-1][1]:
+            clips[-1][1] = max(clips[-1][1], end)
+        else:
+            clips.append([start, end])
+    return [t for pair in clips for t in pair]
+
+
+def measure(wave, model_path, regions):
     from faster_whisper import WhisperModel
     model = WhisperModel(str(model_path), device='cpu', compute_type='int8',
                          cpu_threads=2, num_workers=1, local_files_only=True)
     segments, info = model.transcribe(wave, task='transcribe', word_timestamps=True,
-                                     vad_filter=True, vad_parameters={'min_silence_duration_ms':500},
+                                     vad_filter=False, clip_timestamps=speech_clips(regions,len(wave)/16000),
                                      condition_on_previous_text=False, beam_size=5)
     words = [dict(text=w.word, start=w.start, end=w.end, probability=w.probability)
              for s in segments for w in s.words or []]
@@ -113,5 +153,6 @@ if __name__ == '__main__':
     import sys
     import numpy as np
     folder, model_dir = map(Path, sys.argv[1:])
-    result = measure(np.load(folder/'wave.npy', allow_pickle=False), model_dir)
+    result = measure(np.load(folder/'wave.npy', allow_pickle=False), model_dir,
+                     json.loads((folder/'regions.json').read_text()))
     (folder/'witness.json').write_text(json.dumps(result))

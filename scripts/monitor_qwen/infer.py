@@ -6,6 +6,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
+from timing_refinement import refine_points
 from qwen_asr import Qwen3ASRModel, Qwen3ForcedAligner
 
 LANG = dict(zip(
@@ -95,6 +96,9 @@ def run(folder, models, asr, options):
             return dict(data, status='alignment_empty')
         words = [dict(text=item.text, start=start/RATE + item.start_time,
                       end=start/RATE + item.end_time) for item in aligned.items]
+        data.setdefault('first_pass_words', []).extend(words)
+        if any(w['start']==w['end'] for w in words):
+            words = refine_points(aligner, wave, words, part['language'])
         part.update(start=words[0]['start'], end=words[-1]['end'], word_count=len(words))
         data['words'].extend(words)
     return dict(data, status='aligned')

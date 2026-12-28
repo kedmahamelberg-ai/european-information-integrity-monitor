@@ -43,6 +43,15 @@ def main():
         duration = row['audio_duration']
         coverage = row['coverage']
         expected = row['expected_duration']
+        if 'speech_regions' in row:
+            from eiim.audio_transcripts import speech_coverage
+            from timing import inspect
+            words = candidate['words']
+            reason, _, _ = inspect(words, row['speech_regions'], duration)
+            independent = candidate.get('timing_corroboration', [])
+            measured = speech_coverage(row['speech_regions'], words + independent)
+            if reason not in {None, 'uncovered_detected_speech'} or measured != coverage or not measured['complete']:
+                raise ValueError('Saved word intervals do not reproduce the coverage receipt')
         if (row['batch'] != batch or old['video_id'] != vid or not source.get('failure_reason')
                 or abs(duration - expected) > max(.75, min(2, expected * .002))
                 or compare(candidate, source, coverage, duration) != 'validated_local_english'):
