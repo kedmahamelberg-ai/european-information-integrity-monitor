@@ -88,6 +88,12 @@ function expected(i, c) {
       )
     : i.model_values;
 }
+function sampleDescription(plan) {
+  if (plan.phase === "calibration") return "Initial calibration sample.";
+  if (!Number.isFinite(plan.fraction) || !Number.isInteger(plan.minimum)) return "";
+  const percent = new Intl.NumberFormat("en", {style: "percent", maximumFractionDigits: 3});
+  return `Weekly sample: ${percent.format(plan.fraction)} of classified videos, rounded up, with a minimum of ${plan.minimum} where available.`;
+}
 function summary() {
   let done = 0,
     comments = 0;
@@ -97,7 +103,7 @@ function summary() {
       comments += !!itemState(i, c.comment_id).confirmed;
   }
   $("#summary").textContent =
-    `${P.plan.target} videos selected from ${P.plan.population} · ${P.comment_plan?.target ?? 0} classified comments attached to those videos · ${done} videos and ${comments} comments confirmed. Weekly video samples use 3%, rounded up, minimum 5 where available. The first video calibration uses 30.`;
+    `${P.plan.target} videos selected from ${P.plan.population} · ${P.comment_plan?.target ?? 0} classified comments attached to those videos · ${done} videos and ${comments} comments confirmed. ${sampleDescription(P.plan)}`;
 }
 function options(values, current) {
   return values
