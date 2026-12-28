@@ -2888,6 +2888,11 @@ def canada_news_metadata(url):
     markup=re.sub(r'<p class="teaser hidden">.*?</p>',"",body.decode("utf-8","replace"),flags=re.S)
     match=CANADA_ISSUED.search(markup)
     if not match: raise RuntimeError("Canada release has no original issued date")
+    # Canada.ca may begin or end a formatting span mid-word or mid-number.
+    # Preserve the publisher's spaces inside plain nowrap spans before the
+    # block parser separates text nodes. Leave nested markup untouched.
+    markup = re.sub(r"""<span\s+class=["']nowrap["']\s*>([^<>]*)</span>""",
+                    r"\1", markup, flags=re.I)
     parser=CanadaReleaseText();parser.feed(markup)
     article=re.sub(r"\s+"," "," ".join(parser.parts)).strip()
     if len(article)<80: raise RuntimeError("Canada release has no usable full article body")
