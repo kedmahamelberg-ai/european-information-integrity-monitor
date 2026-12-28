@@ -12,6 +12,8 @@ from government_reviews import apply_confirmed_corrections
 class NestedQuoteTests(unittest.TestCase):
     pins = json.loads((ROOT / 'data/government_corrections.d/2026-12-28-csc-quotations.json').read_text())
 
+    pins += json.loads((ROOT / 'data/government_corrections.d/2026-12-28-canada-advisories.json').read_text())
+
     def row(self, pin):
         return dict(copy.deepcopy(pin['quote_context']), **pin['reviewed_identity'],
                     id=pin['id'], classification_status='provisional')
