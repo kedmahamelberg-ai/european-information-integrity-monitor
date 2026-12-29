@@ -17,11 +17,16 @@ class ChinaBriefEvidence(unittest.TestCase):
         pins.extend(json.loads((ROOT / 'data/government_corrections.d/2026-12-29-china-trade.json').read_text()))
         pins.extend(json.loads((ROOT / 'data/government_corrections.d/2026-12-29-china-november.json').read_text()))
         pins.extend(json.loads((ROOT / 'data/government_corrections.d/2026-12-29-china-protocol.json').read_text()))
+        pins.extend(json.loads((ROOT / 'data/government_corrections.d/2026-12-29-china-fall.json').read_text()))
         reviews = load_confirmed_corrections(ROOT / 'data/government_corrections.json')
         for p in pins:
             original = dict(copy.deepcopy(p['quote_context']), **p['reviewed_identity'],
                             id=p['id'], classification_status='provisional',
                             source_reviewed=bool(p.get('legacy_viewpoint_quote')))
+            original.update(p.get('speaker_copy_before', {}))
+            if 'speaker_copy_before' in p:
+                stale = dict(original, english_summary='New review')
+                self.assertEqual(apply_confirmed_corrections([stale], reviews), ([], [p['id']]))
             self.assertFalse(source_contains_quotes(p['reviewed_source_text'], original))
             for public in (True, False):
                 row = copy.deepcopy(original)
@@ -29,7 +34,13 @@ class ChinaBriefEvidence(unittest.TestCase):
                     self.assertEqual(apply_confirmed_corrections([row], reviews, public=public),
                                      ([p['id']], []))
                     self.assertEqual(row['evidence_quote'], p['quote_edits']['evidence_quote'])
-                    self.assertEqual(row['viewpoints'][0]['evidence_quote'], row['evidence_quote'])
+                    for i, v in enumerate(row['viewpoints']):
+                        expected = p['quote_edits'].get(f'viewpoints[{i}].evidence_quote',
+                                                        p['quote_context']['viewpoints'][i]['evidence_quote'])
+                        self.assertEqual(v['evidence_quote'], expected)
+                    if 'speaker_copy_before' in p:
+                        self.assertIn('Wang Yi co-chaired', row['english_summary'])
+                        self.assertTrue(row['ticker_message'].startswith('Wang Wentao urges'))
                     self.assertTrue(source_contains_quotes(p['reviewed_source_text'], row))
                 for change in (dict(human_reviewed=True), dict(evidence_quote='Changed'),
                                dict(source_revision_pending=True), dict(viewpoints=[])):

@@ -1,0 +1,184 @@
+[
+  {
+    "id": "4d0f9490e3d17355df2a",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T19:42:29.577054+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/19/content_WS6afeb546c6d00ca5f9a0e76a.html",
+    "reviewed_source_sha256": "b6944ffbd0d98bcb12d1fe2530574b5f4dcd49415a0ca7ad831c61a634e34c8e",
+    "source_evidence_fingerprint": "1b54ae5b75aa672793b349c82f6d6ed5c2b5f92b859cae86cda47c6d83c35dcc",
+    "review_note": "Restore exact Xinhua wording in both evidence excerpts. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "Chinese President Xi Jinping held a China-Russia-U.S. summit with Russian President Vladimir Putin and U.S. President Donald Trump in Shenzhen",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Official communication",
+          "summary": "Reports that the Chinese, Russian and U.S. presidents held a summit in Shenzhen.",
+          "target": "The summit meeting",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "Chinese President Xi Jinping held a China-Russia-U.S. summit with Russian President Vladimir Putin and U.S. President Donald Trump in Shenzhen"
+        }
+      ]
+    },
+    "reviewed_source_text": "SHENZHEN, Nov. 19 -- Chinese President Xi Jinping on Thursday afternoon held a China-Russia-U.S. summit with Russian President Vladimir Putin and U.S. President Donald Trump in Shenzhen, south China's Guangdong Province.",
+    "quote_edits": {
+      "evidence_quote": "Chinese President Xi Jinping on Thursday afternoon held a China-Russia-U.S. summit with Russian President Vladimir Putin and U.S. President Donald Trump in Shenzhen, south China's Guangdong Province.",
+      "viewpoints[0].evidence_quote": "Chinese President Xi Jinping on Thursday afternoon held a China-Russia-U.S. summit with Russian President Vladimir Putin and U.S. President Donald Trump in Shenzhen, south China's Guangdong Province."
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/19/content_WS6afeb546c6d00ca5f9a0e76a.html",
+      "title": "Xi holds China-Russia-U.S. summit with Putin, Trump",
+      "published_at": "2026-11-18T16:00:00+00:00",
+      "source_text_chars": 220,
+      "translated_text_chars": 222
+    }
+  },
+  {
+    "id": "577e4dd0b58950bcd532",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T19:42:29.592421+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/04/content_WS6aea9fe1c6d00ca5f9a0e152.html",
+    "reviewed_source_sha256": "25823ca0a0b6aafa0325c406be1c8d4c95399b29a3f864476ccd4dc8b8b89d9e",
+    "source_evidence_fingerprint": "db68ea349b65911cbf1cde609db5cbfff094e5fbee75281f70d7618445bc7c6f",
+    "review_note": "Wang Wentao alone made the remarks. Wang Yi co-chaired. Fragmentation is a risk he noted. Digital and intelligent trade rules do not explicitly identify an AI action.",
+    "quote_context": {
+      "evidence_quote": "the risk of fragmentation in industrial and supply chains is increasing",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Chinese Commerce Minister Wang Wentao",
+          "summary": "Called on APEC members to uphold free trade and innovation-driven development, coordinate rules for digital and intelligent trade, and build a fair international economic order amid supply-chain fragmentation risks and sluggish growth.",
+          "target": "APEC members and the international economic and trade system",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Wang called on APEC members to uphold free trade and innovation-driven development"
+        }
+      ]
+    },
+    "reviewed_source_text": "BEIJING, Nov. 3 -- All Asia-Pacific Economic Cooperation (APEC) parties should continue to contribute practical and effective \"Asia-Pacific solutions\" to the development of the Asia-Pacific region and the world at large, Chinese Commerce Minister Wang Wentao said on Tuesday. Wang made the remarks when co-chairing the 37th APEC Ministerial Meeting via video conference with Wang Yi, member of the Political Bureau of the Communist Party of China Central Committee and Minister of Foreign Affairs, noting the international situation is fraught with changes and turmoil, risks of fragmentation in industrial and supply chains are mounting, and the world economy is growing sluggishly. He called on all APEC parties to uphold free trade and innovation-driven development, foster a vibrant engine for growth, advance discussions and policy coordination on digital and intelligent economic and trade rules, and build a fair and equitable international economic and trade order.",
+    "quote_edits": {
+      "evidence_quote": "risks of fragmentation in industrial and supply chains are mounting",
+      "viewpoints[0].evidence_quote": "He called on all APEC parties to uphold free trade and innovation-driven development, foster a vibrant engine for growth, advance discussions and policy coordination on digital and intelligent economic and trade rules, and build a fair and equitable international economic and trade order."
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/04/content_WS6aea9fe1c6d00ca5f9a0e152.html",
+      "title": "APEC parties should contribute solutions to Asia-Pacific, world development: China's commerce minister",
+      "published_at": "2026-11-03T16:00:00+00:00",
+      "source_text_chars": 973,
+      "translated_text_chars": 962
+    },
+    "speaker_copy_before": {
+      "ticker_message": "China’s commerce minister urges APEC cooperation to address supply-chain fragmentation and support free trade.",
+      "english_summary": "At the 37th APEC Ministerial Meeting, Chinese ministers called on members to promote practical regional solutions, uphold free trade and innovation, coordinate on digital and intelligent trade rules, and strengthen a fair international economic order amid global uncertainty."
+    }
+  },
+  {
+    "id": "5d8b2e99cfa075fa5e6e",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T19:42:29.597282+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/18/content_WS6afd10d6c6d00ca5f9a0e616.html",
+    "reviewed_source_sha256": "cc284b0d75b09af9e19c5610e143ceda19e0d74574c55e29a4a8f0fcfab993ac",
+    "source_evidence_fingerprint": "6346886a011a1299a01bc2a224d35f5ae17f93f02005a73e156bc26f41b43ce2",
+    "review_note": "Restore exact Xinhua wording in both evidence excerpts. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "China’s 15th Five-Year Plan (2026–2030) offers a range of opportunities for economic growth in the Asia-Pacific and beyond",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Chinese President Xi Jinping",
+          "summary": "Xi presented China’s development plan and market as opportunities for economic growth and cooperation with global businesses.",
+          "target": "The global business community",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China will offer the global business community its vast, open market, broad development prospects, and a cooperative environment that promotes mutual progress"
+        }
+      ]
+    },
+    "reviewed_source_text": "SHENZHEN, Nov. 18 -- China's 15th Five-Year Plan (2026-2030) presents a list of opportunities for economic growth of the Asia-Pacific and beyond, Chinese President Xi Jinping said on Wednesday, describing the development blueprint as an invitation for cooperation extended to the global business community. Xi made the remarks while delivering a keynote speech at the APEC CEO Summit 2026 in Shenzhen, south China's Guangdong Province. China will provide the global business community with its super-large, open market, broad development prospects, as well as a cooperative environment that promotes mutual progress, Xi said.",
+    "quote_edits": {
+      "evidence_quote": "China's 15th Five-Year Plan (2026-2030) presents a list of opportunities for economic growth of the Asia-Pacific and beyond, Chinese President Xi Jinping said on Wednesday, describing the development blueprint as an invitation for cooperation extended to the global business community.",
+      "viewpoints[0].evidence_quote": "China will provide the global business community with its super-large, open market, broad development prospects, as well as a cooperative environment that promotes mutual progress, Xi said."
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/18/content_WS6afd10d6c6d00ca5f9a0e616.html",
+      "title": "China's 15th Five-Year Plan presents opportunities for growth of Asia-Pacific and beyond: Xi",
+      "published_at": "2026-11-17T16:00:00+00:00",
+      "source_text_chars": 625,
+      "translated_text_chars": 578
+    }
+  },
+  {
+    "id": "5fd84c0b13432ba39b57",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T19:42:29.602477+00:00",
+    "source_url": "https://english.www.gov.cn/news/202610/30/content_WS6ae47c16c6d00ca5f9a0dfcd.html",
+    "reviewed_source_sha256": "88eeb4f32b51a5fb76297700d3f1bd6b4c27ba763ebe4620c1970eff8a4dc8b7",
+    "source_evidence_fingerprint": "f698117fe15c4143ea226f479cc82df775ad5c9c2d5db567b3d831b4261ce7c1",
+    "review_note": "Restore exact Xinhua wording in both evidence excerpts. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "Austrian Federal Chancellor Christian Stocker will pay an official visit to China from November 2 to 7",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "China’s Foreign Ministry spokesperson",
+          "summary": "Announced that Austrian Chancellor Christian Stocker will make an official visit to China at Premier Li Qiang’s invitation.",
+          "target": "The planned China visit",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "At the invitation of Chinese Premier Li Qiang, Austrian Federal Chancellor Christian Stocker will pay an official visit to China from November 2 to 7"
+        }
+      ]
+    },
+    "reviewed_source_text": "BEIJING, Oct. 30 -- At the invitation of Chinese Premier Li Qiang, Federal Chancellor Christian Stocker of Austria will pay an official visit to China from November 2 to 7, a Chinese foreign ministry spokesperson announced on Friday.",
+    "quote_edits": {
+      "evidence_quote": "At the invitation of Chinese Premier Li Qiang, Federal Chancellor Christian Stocker of Austria will pay an official visit to China from November 2 to 7, a Chinese foreign ministry spokesperson announced on Friday.",
+      "viewpoints[0].evidence_quote": "At the invitation of Chinese Premier Li Qiang, Federal Chancellor Christian Stocker of Austria will pay an official visit to China from November 2 to 7, a Chinese foreign ministry spokesperson announced on Friday."
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/30/content_WS6ae47c16c6d00ca5f9a0dfcd.html",
+      "title": "Austrian chancellor to visit China",
+      "published_at": "2026-10-29T16:00:00+00:00",
+      "source_text_chars": 233,
+      "translated_text_chars": 231
+    }
+  },
+  {
+    "id": "63655024246f68e8c844",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T19:42:29.608230+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/18/content_WS6afd8540c6d00ca5f9a0e67d.html",
+    "reviewed_source_sha256": "aaeaf0c12c61c5c7d742f59221b0938623eee30c42d9814d7dd23f0603b116d0",
+    "source_evidence_fingerprint": "e842a8c5af72b5212d6ead45137a1d2712f2d7f381ae5af55d5b9590ce5933d5",
+    "review_note": "Restore exact Xinhua wording in both evidence excerpts. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "Wang said China is ready to work with Malaysia to strengthen joint efforts to combat transnational crime and promote the development of the International Alliance Combating Telecom and Cyber Fraud",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Wang Xiaohong",
+          "summary": "China is ready to deepen joint efforts against transnational crime and develop an international alliance against telecom and cyber fraud.",
+          "target": "Transnational crime and telecom and cyber fraud",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Wang said China is ready to work with Malaysia to strengthen joint efforts to combat transnational crime and promote the development of the International Alliance Combating Telecom and Cyber Fraud"
+        },
+        {
+          "speaker": "Saifuddin Nasution Ismail",
+          "summary": "Malaysia is willing to maintain close communication with China and advance bilateral law-enforcement and security cooperation.",
+          "target": "China-Malaysia law-enforcement and security cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Saifuddin said he was willing to maintain close communication with China and further advance law enforcement and security cooperation between the two countries."
+        }
+      ]
+    },
+    "reviewed_source_text": "SHENZHEN, Nov. 18 -- Chinese State Councilor and Minister of Public Security Wang Xiaohong on Wednesday met with Minister of Home Affairs of Malaysia Saifuddin Nasution Ismail in Shenzhen, south China's Guangdong Province. Wang noted that the Chinese side stands ready to work with Malaysia to step up joint efforts to combat transnational crimes and advance the development of the International Alliance Combating Telecom and Cyber Fraud. The alliance was inaugurated in China in September this year. He also called for stronger cooperation in key areas to further enhance bilateral law enforcement and security cooperation. Saifuddin expressed his willingness to maintain close communication with the Chinese side and further advance law enforcement and security cooperation between the two countries.",
+    "quote_edits": {
+      "evidence_quote": "Wang noted that the Chinese side stands ready to work with Malaysia to step up joint efforts to combat transnational crimes and advance the development of the International Alliance Combating Telecom and Cyber Fraud.",
+      "viewpoints[0].evidence_quote": "Wang noted that the Chinese side stands ready to work with Malaysia to step up joint efforts to combat transnational crimes and advance the development of the International Alliance Combating Telecom and Cyber Fraud.",
+      "viewpoints[1].evidence_quote": "Saifuddin expressed his willingness to maintain close communication with the Chinese side and further advance law enforcement and security cooperation between the two countries."
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/18/content_WS6afd8540c6d00ca5f9a0e67d.html",
+      "title": "Chinese police chief meets Malaysian home affairs minister",
+      "published_at": "2026-11-17T16:00:00+00:00",
+      "source_text_chars": 803,
+      "translated_text_chars": 759
+    }
+  }
+]
