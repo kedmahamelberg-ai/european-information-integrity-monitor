@@ -1,0 +1,98 @@
+[
+  {
+    "id": "52321c5a2f3de8b8d6c4",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T06:33:38.212336+00:00",
+    "source_url": "https://www.canada.ca/en/global-affairs/news/2026/11/minister-anand-announces-additional-sanctions-to-reduce-russias-missile-capabilities-and-raise-economic-costs.html",
+    "reviewed_source_sha256": "7a692a3ed0697c5227ed2dcd1c284dfec18e177f8997df390ad43984a72172c2",
+    "source_evidence_fingerprint": "90c0d3e7b4acc1c69690b404a6be99038d93be799ac2fd2d8ac656daaaecfdfd",
+    "review_note": "Use the continuous clause that identifies Ukraine as the target of Russian aggression.",
+    "quote_context": {
+      "evidence_quote": "Canada is listing an additional 38 entities and 24 individuals to further reduce Russia’s military capabilities",
+      "roles": [
+        {
+          "entity": "Canada",
+          "entity_code": "CAN",
+          "role": "projecting_power",
+          "evidence_quote": "Canada is imposing additional sanctions on Russia",
+          "rationale": "Canada is using sanctions to exert economic pressure on Russia."
+        },
+        {
+          "entity": "Russia",
+          "entity_code": "RUS",
+          "role": "projecting_power",
+          "evidence_quote": "Russia continues to pursue its war of aggression against Ukraine",
+          "rationale": "Russia is described as waging an aggressive war and striking Ukrainian targets."
+        },
+        {
+          "entity": "Ukraine",
+          "entity_code": "UKR",
+          "role": "under_pressure",
+          "evidence_quote": "Russia’s war of aggression against Ukraine",
+          "rationale": "Ukraine is portrayed as the target of Russia’s ongoing aggression."
+        }
+      ],
+      "viewpoints": [
+        {
+          "speaker": "Government of Canada / Global Affairs Canada",
+          "summary": "Canada says new sanctions target Russia’s defence-industrial and cyber capabilities, financial enablers, and war economy, while supporting Ukraine’s sovereignty.",
+          "target": "Russia and entities supporting its war effort",
+          "speaker_sentiment": "negative",
+          "evidence_quote": "These new sanctions will help constrain Russia’s capacity to strike civilian targets in Ukraine."
+        }
+      ]
+    },
+    "reviewed_source_text": "Minister Anand announces additional sanctions to reduce Russia’s missile capabilities and raise economic costs From: Global Affairs Canada News release November 9, 2026 - Paris, France - Global Affairs Canada The Honourable Anita Anand, Minister of Foreign Affairs, today announced on the margins of the G7 Foreign Ministers’ Meeting in Paris, France, that Canada is imposing additional sanctions on Russia under the Special Economic Measures (Russia) Regulations . Canada is listing an additional 38 entities and 24 individuals to further reduce Russia’s military capabilities by targeting elements of its defence industrial base, including actors involved in ballistic missile technology development and Russia’s cyber activities. The measures are also intended to further raise the economic costs of Russia’s war against Ukraine by targeting financial enablers, including crypto exchanges, that help sustain Russia’s war economy. Russia continues to pursue its war of aggression against Ukraine and to rely on sanctions-evasion networks to sustain its military operations. These new sanctions will help constrain Russia’s capacity to strike civilian targets in Ukraine. Canada, together with its allies and partners, remains committed to increasing pressure on those who enable and support Russia’s war machine. Canada will continue to stand with Ukraine and work with international partners to advance a just and lasting peace consistent with the principles of the United Nations Charter. Quotes “Canada is taking action to undermine Putin’s capacity to strike Ukrainian cities with its missiles. We remain steadfast in our support for Ukraine and will continue to impose costs on Russia until it ends its aggression and respects Ukraine’s sovereignty and territorial integrity.” - Anita Anand, Minister of Foreign Affairs Quick facts Since 2014, Canada has imposed sanctions on more than 3,500 individuals and entities and over 700 vessels that are complicit in the violation of Ukraine’s sovereignty and territorial integrity and in gross and systematic human rights violations. Associated links Sanctions: Russian invasion of Ukraine Canadian sanctions related to Russia Canada’s response to the Russian invasion of Ukraine",
+    "quote_edits": {
+      "roles[2].evidence_quote": "Russia continues to pursue its war of aggression against Ukraine"
+    },
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/global-affairs/news/2026/11/minister-anand-announces-additional-sanctions-to-reduce-russias-missile-capabilities-and-raise-economic-costs.html",
+      "title": "Minister Anand announces additional sanctions to reduce Russia’s missile capabilities and raise economic costs",
+      "published_at": "2026-11-09T05:00:00+00:00",
+      "source_text_chars": 2230,
+      "translated_text_chars": 2280
+    }
+  },
+  {
+    "id": "e8a3ed31885058995b25",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T06:33:38.226060+00:00",
+    "source_url": "https://www.canada.ca/en/health-canada/news/2026/10/safe-and-effective-health-products-for-canadians-new-authorizations-between-july-and-september-2026.html",
+    "reviewed_source_sha256": "596bd99a1f7a10396ae27682769f8a601eb0c44f6cddda432868a21bf74f4f2d",
+    "source_evidence_fingerprint": "4e47be0dba5269472767fd6f6c80f653cf1eda8cdcf4c8680018cf8a22fc1404",
+    "review_note": "Restore the exact Health Canada language on drug supply disruptions.",
+    "quote_context": {
+      "evidence_quote": "prevent and minimize disruptions to Canada’s drug supply",
+      "roles": [
+        {
+          "entity": "Health Canada",
+          "entity_code": "CAN",
+          "role": "readiness",
+          "evidence_quote": "prioritizing the review of certain generic drug submissions to improve access to medicines in Canada, prevent and minimize disruptions to Canada’s drug supply",
+          "rationale": "The department describes measures to protect continuity of medicine supply and improve regulatory capacity."
+        }
+      ],
+      "viewpoints": [
+        {
+          "speaker": "Health Canada",
+          "summary": "The department says it is modernizing drug and device reviews to improve timely access while maintaining safety, quality and efficacy, and to reduce risks of medicine-supply disruption.",
+          "target": "Canada’s medicines and medical-device regulatory system and supply",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Together, these changes are creating a faster, more efficient regulatory system that is improving access to medicines while maintaining Canada’s high standards for safety, efficacy and quality."
+        }
+      ]
+    },
+    "reviewed_source_text": "Safe and effective health products for Canadians: New authorizations between July and September 2026 From: Health Canada News release October 15, 2026 | Ottawa, Ontario | Health Canada Canadians expect timely access to safe and effective drugs and medical devices. Health Canada is providing a quarterly update on the steps the department is taking to make its regulatory processes more modern and efficient, while maintaining high standards for safety, efficacy, and quality. From July 1 to September 30, 2026, Health Canada has taken a number of steps to improve access to the drugs and medical devices Canadians need. The department has authorized 16 new prescription drugs and 33 generic and biosimilar drugs. During this period, Health Canada also approved 540 new medical devices. A growing number of increasingly complex drug submissions is putting pressure on the drug review process. To address this, Health Canada is prioritizing the review of certain generic drug submissions to provide better access to medicines in Canada, prevent and minimize disruptions to Canada’s drug supply, and make the generic drug review system more sustainable in the long term. To help Canadians access promising new treatments sooner, Health Canada is also moving forward with the first phase of its clinical trials modernization efforts. This includes : Supporting faster implementation of modernized clinical trial requirements ahead of new regulations, which will modernize Canada’s clinical trial framework and help attract more clinical research to Canada. Providing information on clinical trials approved by Health Canada through a new clinical trials portal , to help patients find information about clinical trials that may help them and help researchers, health care providers and other stakeholders access information about ongoing trials. Making it easier for researchers to conduct pediatric standard-of-care studies through a new pilot project . This could generate better evidence leading to improved treatment outcomes for children, who are often prescribed drugs intended for adults off label (i.e. outside of their indicated use). Health Canada is also working to get more medicines approved for children and youth to Canadians faster. Under the proposed approach, review times would be reduced by up to 40%, from 300 days to 180 days. Health Canada is currently consulting on the proposed changes until October 23, 2026. The department has already begun implementing shortened review timelines and welcomes additional ideas and comments on how to continue to improve on these efforts. Finally, Health Canada is launching a new pilot for Access Consortium work-sharing submissions that will provide more flexibility during the review process and prevent delays. This will result in stronger alignment between international regulators and help bring products to the Canadian market faster. The Access Consortium is a coalition of international regulatory authorities that work together to promote greater regulatory collaboration and alignment, including joint reviews of new drug submissions. Together, these changes are creating a faster, more efficient regulatory system that is improving access to medicines while maintaining Canada’s high standards for safety, efficacy and quality. Related products Backgrounder – Drugs and medical devices authorized, July 1 to September 30, 2026",
+    "quote_edits": {
+      "roles[0].evidence_quote": "prioritizing the review of certain generic drug submissions to provide better access to medicines in Canada, prevent and minimize disruptions to Canada’s drug supply"
+    },
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/health-canada/news/2026/10/safe-and-effective-health-products-for-canadians-new-authorizations-between-july-and-september-2026.html",
+      "title": "Safe and effective health products for Canadians: New authorizations between July and September 2026",
+      "published_at": "2026-10-15T04:00:00+00:00",
+      "source_text_chars": 3395,
+      "translated_text_chars": 3390
+    }
+  }
+]
