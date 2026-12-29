@@ -105,5 +105,65 @@
     "review_evidence": "The complete 17 November release spells the drug metamphetamine. The evidence field quotes that sentence literally. The English summary normalizes the spelling to methamphetamine, as the auditor itself acknowledges. The allegation names no factual discrepancy.",
     "reviewed_at": "2026-12-28",
     "correction_reference": "data/government_corrections.d/2026-12-28-institutional-safety.json"
+  },
+  "ddd57c3676c2a3c19792": {
+    "source_url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/10/infrastructure-announcement-in-sudbury.html",
+    "record_fingerprint": "b1d38f9dfdc245db3dcad90a626062d59f6c94aa3d6615ee7e1cc2b2a175d3af",
+    "issue_sha256": [
+      "5781381a9feb4c4a4861e26a3cb48957043d9d388507e7e1132298ee2f9630c2"
+    ],
+    "official_title": "Infrastructure Announcement in Sudbury",
+    "official_local_date": "2026-10-22",
+    "source_text_sha256": "a48c2ceed5ce6fae5b33c9c89190e9c18c82709eadd8833e13588ef7b70e42a0",
+    "review_evidence": "The official heading matches the saved title verbatim. The objection itself confirms this. The October 23 invitation specifies 2 p.m. EDT at 135 Hazelton Drive in Greater Sudbury.",
+    "reviewed_at": "2026-12-29"
+  },
+  "e9d83cb99d7dd6c91604": {
+    "source_url": "https://www.canada.ca/en/natural-resources-canada/news/2026/10/minister-hodgson-to-hold-media-callback-following-his-visit-to-the-united-kingdom.html",
+    "record_fingerprint": "f7d6fb6760281e18136040db97806e4964ede0ef299fdfa1232b2c5ba4662b95",
+    "issue_sha256": [
+      "cf3b8c07b7490671a206a2592780ad5b1555018e699a62b2a16783b1e56aa74c"
+    ],
+    "official_title": "Minister Hodgson to hold media callback following his visit to the United Kingdom",
+    "official_local_date": "2026-10-20",
+    "source_text_sha256": "dca74d432559fea05aa5e76f9a669362efe448f7a36f9b9aaa928160eba469b0",
+    "review_evidence": "Natural Resources Canada uses this exact heading. The minister’s portfolio appears in the body. The October 21 media callback follows the October 19–20 London visit.",
+    "reviewed_at": "2026-12-29"
+  },
+  "98cccd897ca702cd8200": {
+    "source_url": "https://www.canada.ca/en/employment-social-development/news/2026/11/minister-hajdu-to-make-an-announcement-on-the-team-canada-strong-red-seal-completion-bonus.html",
+    "record_fingerprint": "2e3ff1924367e4e44f677db43e6137ce053cc065e49b6e7a3e0e5d46329a0eff",
+    "issue_sha256": [
+      "acf8e7ac666e36f8bb52a96bfdf3d5e8126221691411178552eb2a2d93b95156"
+    ],
+    "official_title": "Minister Hajdu to make an announcement on the Team Canada Strong Red Seal Completion Bonus",
+    "official_local_date": "2026-11-23",
+    "source_text_sha256": "06b276116efb0e730da09001be0fc66bd77d3d3871fd0a0cdd5835cf559cc625",
+    "review_evidence": "The Ottawa advisory explicitly schedules a tour at 8:30 a.m. EST and the announcement at 9 a.m. on November 24. It lists a photo opportunity and media availability afterward. The summary preserves the qualification that details may change.",
+    "reviewed_at": "2026-12-29"
+  },
+  "23b65186a480e94c9928": {
+    "source_url": "https://www.canada.ca/en/parks-canada/news/2026/12/government-of-canada-and-cree-nation-government-to-make-an-important-announcement-regarding-the-protection-of-the-eeyou-marine-region-in-eastern-ja.html",
+    "record_fingerprint": "6529770957ebf2f3fbd3bf35317ca277c23b7a6d38f3ae2f56f43f326d1a05b6",
+    "issue_sha256": [
+      "d33b197d958f2d21d289882b1e73af6feb1277443ad32494ff05f33a1094a894"
+    ],
+    "official_title": "Government of Canada and Cree Nation Government to make an important announcement regarding the protection of the Eeyou Marine Region, in eastern James Bay",
+    "official_local_date": "2026-12-01",
+    "source_text_sha256": "0e11bb1a5849e7f1f1c4c59396cde48cf4a90bcd7c7ed419762414b3d73e4637",
+    "review_evidence": "Parks Canada names Paul John Murdoch as Grand Chief and Chairperson and names both bodies. The summary describes him as a leader and names both bodies. This accurately condenses his roles. December 2 is the announcement date, not the December 1 advisory date.",
+    "reviewed_at": "2026-12-29"
+  },
+  "c97fc75780b8add246e6": {
+    "source_url": "https://www.canada.ca/en/environment-climate-change/news/2026/10/ministers-dabrusin-and-thompson-to-announce-funding-to-lower-home-heating-costs-in-newfoundland-and-labrador.html",
+    "record_fingerprint": "4693e43b23cc1fad79f64dfbe48f3f189bfe0867c68f69aefb553c7f599f6513",
+    "issue_sha256": [
+      "066e681f9097c05722bcd4912228ac151af25ed3bf14e04f40759458b1298e72"
+    ],
+    "official_title": "Ministers Dabrusin and Thompson to announce funding to lower home heating costs in Newfoundland and Labrador",
+    "official_local_date": "2026-10-15",
+    "source_text_sha256": "2050e92fffb78dd689e4739f48d0cd3a6cdf41574ddbf8607b740b2cb5f92252",
+    "review_evidence": "The St. John’s advisory is dated October 15. It lists the announcement for Friday, October 16 at 10:30 a.m. NDT. The saved publication date and summary use those dates for their respective purposes.",
+    "reviewed_at": "2026-12-29"
   }
 }

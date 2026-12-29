@@ -1,0 +1,68 @@
+[
+  {
+    "id": "5afd1a82b99be5e8a692",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T03:38:54.609435+00:00",
+    "source_url": "https://www.canada.ca/en/health-canada/news/2026/10/update-federal-provincial-territorial-health-ministers-meeting.html",
+    "reviewed_source_sha256": "62d8c4701a1d174b9be19d40bb54d5df949f25e0413b783981bb9838c233ba27",
+    "source_evidence_fingerprint": "ecb6a838b5721b8f92657bfe4bed0dbcbc573118bf004de9b4d06aa2a329858c",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/health-canada/news/2026/10/update-federal-provincial-territorial-health-ministers-meeting.html",
+      "title": "UPDATE: Federal-Provincial-Territorial Health Ministers’ Meeting",
+      "published_at": "2026-10-16T04:00:00+00:00",
+      "source_text_chars": 1141,
+      "translated_text_chars": 1169
+    },
+    "review_note": "Restore the exact meeting date wording and punctuation.",
+    "quote_context": {
+      "evidence_quote": "",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Health Canada",
+          "summary": "Health Canada announced an upcoming Federal-Provincial-Territorial health ministers’ meeting and press conference in Winnipeg.",
+          "target": "The meeting and press conference arrangements",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "An in-person meeting of Federal, Provincial and Territorial (FPT) Ministers of Health will take place on October 16 in Winnipeg, Manitoba."
+        }
+      ]
+    },
+    "reviewed_source_text": "UPDATE: Federal-Provincial-Territorial Health Ministers’ Meeting From: Health Canada Media advisory October 16, 2026, Winnipeg MB – An in-person meeting of Federal, Provincial and Territorial (FPT) Ministers of Health will take place October 16, in Winnipeg, Manitoba. The October 16 meeting will be co-chaired by the Honourable Marjorie Michel, Federal Minister of Health and the Honourable Uzoma Asagwara, Manitoba’s Minister of Health, Seniors and Long-Term Care. Ministers Michel and Asagwara will co-chair the FPT Meeting. A news conference will take place after this meeting. Date and New Time FPT Press Conference: Friday, October 16 Accredited on-site media check-in: 1:00 p.m. to 1:20 p.m. (CT) News conference: 2:00 p.m. (CT) Location Winnipeg, Manitoba Pre-registration for media accreditation Media must register in advance to attend the news conferences in person or via Zoom. Event location details will be provided to media following registration. To register for the October 16 FPT press conference, email: media@hc-sc.gc.ca Please include names and roles of requested participants and any specific audio-visual requirements.",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "An in-person meeting of Federal, Provincial and Territorial (FPT) Ministers of Health will take place October 16, in Winnipeg, Manitoba."
+    }
+  },
+  {
+    "id": "fac38e9b767bd5f0f306",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T03:38:54.610030+00:00",
+    "source_url": "https://www.canada.ca/en/women-gender-equality/news/2026/10/minister-valdez-to-announce-2025-and-2026-recipients-of-the-governor-generals-awards-in-commemoration-of-the-persons-case.html",
+    "reviewed_source_sha256": "8198ac30efc03617901605c4623dabbcff280ab56dd4a38b1cee52cabfa75ba7",
+    "source_evidence_fingerprint": "c9425d299c123e2d3af8cd134ade3bda421ac4cce5876bc42797144b778a1cdb",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/women-gender-equality/news/2026/10/minister-valdez-to-announce-2025-and-2026-recipients-of-the-governor-generals-awards-in-commemoration-of-the-persons-case.html",
+      "title": "Minister Valdez to present the 2025 and 2026 Recipients of the Governor General’s Awards in Commemoration of the Persons Case",
+      "published_at": "2026-10-15T04:00:00+00:00",
+      "source_text_chars": 902,
+      "translated_text_chars": 883
+    },
+    "review_note": "Remove a comma absent from the source after the ministerial portfolio.",
+    "quote_context": {
+      "evidence_quote": "",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Women and Gender Equality Canada",
+          "summary": "Minister Rechie Valdez will present the recipients of the Governor General’s Awards in Commemoration of the Persons Case.",
+          "target": "Presentation of the Governor General’s Persons Case awards",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "The Honourable Rechie Valdez, Minister of Women and Gender Equality and Secretary of State (Small Business and Tourism), will present the recipients of the Governor General’s Awards in Commemoration of the Persons Case."
+        }
+      ]
+    },
+    "reviewed_source_text": "Minister Valdez to present the 2025 and 2026 Recipients of the Governor General’s Awards in Commemoration of the Persons Case From: Women and Gender Equality Canada Media advisory October 15, 2026 – Ottawa, Ontario — The Honourable Rechie Valdez, Minister of Women and Gender Equality and Secretary of State (Small Business and Tourism) will present the recipients of the Governor General’s Awards in Commemoration of the Persons Case. Date: October 19, 2026 Time: 10:00 AM EDT Location: Rideau Hall 51, Sussex Drive Ottawa, Ontario K1A 0A1 Notes for media: To guarantee your access, we ask that you please confirm your attendance with the Rideau Hall Press Office in advance via media@gg.ca. Media are asked to arrive at the Princess Anne Entrance no later than 9:30 a.m. of the morning of the ceremony. Photos taken by the Governor General’s official photographer will be made available upon request.",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "The Honourable Rechie Valdez, Minister of Women and Gender Equality and Secretary of State (Small Business and Tourism) will present the recipients of the Governor General’s Awards in Commemoration of the Persons Case."
+    }
+  }
+]

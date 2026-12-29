@@ -34,7 +34,8 @@ class AdvisoryEvidence(unittest.TestCase):
         pins += json.loads((ROOT / 'data/government_corrections.d/2026-12-28-north-york-london.json').read_text())
         pins += json.loads((ROOT / 'data/government_corrections.d/2026-12-29-chaudiere.json').read_text())
         pins += json.loads((ROOT / 'data/government_corrections.d/2026-12-29-barrie-halifax-gaspe.json').read_text())
-        self.assertEqual(len(pins), 9)
+        pins += json.loads((ROOT / 'data/government_corrections.d/2026-12-29-winnipeg-ottawa.json').read_text())
+        self.assertEqual(len(pins), 11)
         for pin in pins:
             with self.subTest(id=pin['id']):
                 row = dict(copy.deepcopy(pin['quote_context']), **pin['reviewed_identity'],
@@ -46,4 +47,25 @@ class AdvisoryEvidence(unittest.TestCase):
                     self.assertEqual(apply_confirmed_corrections([row], [pin]), ([pin['id']], []))
                     self.assertTrue(source_contains_quotes(source, row))
                     self.assertEqual(row['topics'], [])
+                    self.assertFalse(row.get('human_reviewed'))
+
+    def test_exact_excerpts_preserve_advisory_and_joint_statement_labels(self):
+        pins = json.loads((ROOT / 'data/government_corrections.d/2026-12-29-st-thomas-finance.json').read_text())
+        self.assertEqual(len(pins), 2)
+        for pin in pins:
+            with self.subTest(id=pin['id']):
+                related = pin['id'] == '3ddd3a4e127939fe121c'
+                topics = ['military_defence', 'economic_financial_security',
+                          'technology_supply_chains', 'diplomacy_alliances'] if related else []
+                row = dict(copy.deepcopy(pin['quote_context']), **pin['reviewed_identity'],
+                           id=pin['id'], country_code='CA', classification_status='provisional',
+                           relevance='related' if related else 'not_related',
+                           related=related, topics=list(topics))
+                source = pin['reviewed_source_text']
+                self.assertFalse(source_contains_quotes(source, row))
+                for _ in range(2):
+                    self.assertEqual(apply_confirmed_corrections([row], [pin]), ([pin['id']], []))
+                    self.assertTrue(source_contains_quotes(source, row))
+                    self.assertEqual(row['topics'], topics)
+                    self.assertEqual(row['roles'], pin['quote_context']['roles'])
                     self.assertFalse(row.get('human_reviewed'))
