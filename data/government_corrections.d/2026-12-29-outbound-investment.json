@@ -1,0 +1,42 @@
+[
+  {
+    "id": "056f1115b6644c0a2776",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T12:34:00+00:00",
+    "source_url": "https://english.www.gov.cn/news/202610/22/content_WS6ada15ffc6d00ca5f9a0de8d.html",
+    "reviewed_source_sha256": "940a2e2a122799bd7f6228fee6e868a58e395c688b2dbcdfe216150fee15d55f",
+    "source_text_sha256": "940a2e2a122799bd7f6228fee6e868a58e395c688b2dbcdfe216150fee15d55f",
+    "source_evidence_fingerprint": "1e347b3b3745c4a9e5130699aa690aa94b59014bcc8a25839afb9206d509a5b8",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/22/content_WS6ada15ffc6d00ca5f9a0de8d.html",
+      "title": "China issues revised administrative measures for outbound investment",
+      "published_at": "2026-10-21T16:00:00+00:00",
+      "source_text_chars": 1810,
+      "translated_text_chars": 1816
+    },
+    "review_note": "The full State Council News article distinguishes October reporting requirements from a June call for industrial cooperation. Only the former addresses a concrete risk.",
+    "review_scope": [
+      "topics",
+      "short_rationale"
+    ],
+    "reviewed_fields_before": {
+      "topics": [
+        "economic_financial_security",
+        "technology_supply_chains"
+      ],
+      "short_rationale": "China reports a concrete regulatory safeguard for overseas investment risks, an explicit economic-security measure. The article also discusses international industrial and supply-chain cooperation; it does not describe a specific actor as preparing, projecting power, or under pressure."
+    },
+    "review_preconditions": {
+      "classification_status": [
+        "provisional"
+      ],
+      "relevance": [
+        "related"
+      ]
+    },
+    "topics": [
+      "economic_financial_security"
+    ],
+    "short_rationale": "China strengthened reporting requirements to help investors manage overseas risks. A separate June regulation calls for international supply-chain cooperation without specifying a risk to supplies or a protective measure."
+  }
+]
