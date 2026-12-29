@@ -1,0 +1,83 @@
+[
+  {
+    "id": "f5890746cef999f6fdc2",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T04:34:56.676761+00:00",
+    "source_url": "https://www.canada.ca/en/department-national-defence/news/2026/11/minister-mcguinty-to-attend-imt-precision-groundbreaking-event.html",
+    "reviewed_source_sha256": "d7f7836ec80c71bfc915a8c3e48806d4cc793f459d212e7c2bab0c366c6b3101",
+    "source_evidence_fingerprint": "ce13037991f6400bb245dd38495bc6674169835b00fd7fab22d23177f6980907",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/department-national-defence/news/2026/11/minister-mcguinty-to-attend-imt-precision-groundbreaking-event.html",
+      "title": "Minister McGuinty to attend IMT Precision Groundbreaking Event",
+      "published_at": "2026-11-26T05:00:00+00:00",
+      "source_text_chars": 956,
+      "translated_text_chars": 976
+    },
+    "review_note": "End the literal excerpt at St. Thomas before the inline spacing discrepancy. Ontario remains in the summary.",
+    "quote_context": {
+      "evidence_quote": "",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "National Defence media advisory",
+          "summary": "The advisory announces that Defence Minister David J. McGuinty will attend a groundbreaking ceremony for IMT Precision’s new manufacturing facility in St. Thomas, Ontario.",
+          "target": "The minister’s attendance at a manufacturing-facility groundbreaking",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "The Honourable David J. McGuinty, Minister of National Defence, will attend a groundbreaking ceremony at the site of IMT Precision’s new manufacturing facility in St. Thomas, Ontario."
+        }
+      ]
+    },
+    "reviewed_source_text": "Minister McGuinty to attend IMT Precision Groundbreaking Event From: National Defence Media advisory November 26, 2026 – St.Thomas, Ontario – Department of National Defence / Canadian Armed Forces The Honourable David J. McGuinty, Minister of National Defence, will attend a groundbreaking ceremony at the site of IMT Precision’s new manufacturing facility in St. Thomas , Ontario. Minister McGuinty will be joined in St. Thomas by the Honourable Rob Flack, Ontario’s Minister of Municipal Affairs and Housing, Jeff Kohler, mayor of St. Thomas and Cheryl Hacking, CEO of IMT. Media are invited to the groundbreaking ceremony. Following the ceremony, Minister McGuinty will be available for questions from media. When: Friday, November 27, 2026 Time: 1:30 PM EST Location: 44021 Conductor Xing, St Thomas, ON N5P 3T3 Notes to media Media interested in attending can contact the Department of National Defence Media Relations Office at mlo-blm@forces.gc.ca .",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "The Honourable David J. McGuinty, Minister of National Defence, will attend a groundbreaking ceremony at the site of IMT Precision’s new manufacturing facility in St. Thomas"
+    }
+  },
+  {
+    "id": "3ddd3a4e127939fe121c",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T04:34:56.677463+00:00",
+    "source_url": "https://www.canada.ca/en/department-finance/news/2026/10/joint-statement-from-canada-and-the-united-kingdom.html",
+    "reviewed_source_sha256": "b4d5adbf5fc82413123603624aa1b6a38c79b255a051960138b783411adf92a4",
+    "source_evidence_fingerprint": "41577ad39e534bf0ac777b2ba11de551c4f2dbc82e4fefa0cc6826044abee08a",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/department-finance/news/2026/10/joint-statement-from-canada-and-the-united-kingdom.html",
+      "title": "Joint statement from Canada and the United Kingdom",
+      "published_at": "2026-10-25T04:00:00+00:00",
+      "source_text_chars": 1090,
+      "translated_text_chars": 1096
+    },
+    "review_note": "Restore the exact joint statement wording about the framework of cooperation. Both readiness quotations match the final sentence.",
+    "quote_context": {
+      "evidence_quote": "Together, they will provide complementary tools to strengthen the defence industrial base and enhance collective defence readiness.",
+      "roles": [
+        {
+          "entity": "Canada",
+          "entity_code": "CAN",
+          "role": "readiness",
+          "evidence_quote": "Together, they will provide complementary tools to strengthen the defence industrial base and enhance collective defence readiness.",
+          "rationale": "Canada and the United Kingdom describe developing institutions and financing tools to strengthen defence capabilities and collective readiness."
+        },
+        {
+          "entity": "United Kingdom",
+          "entity_code": "GBR",
+          "role": "readiness",
+          "evidence_quote": "Together, they will provide complementary tools to strengthen the defence industrial base and enhance collective defence readiness.",
+          "rationale": "The joint statement presents the institutions as measures to strengthen defence capabilities and collective readiness."
+        }
+      ],
+      "viewpoints": [
+        {
+          "speaker": "Canada and the United Kingdom",
+          "summary": "The two governments will develop a framework for cooperation between distinct but complementary defence-financing institutions, intended to strengthen the defence industrial base and collective defence readiness.",
+          "target": "Cooperation between two institutions to support defence financing and readiness",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "We have agreed to develop a framework for cooperation that serves the interests of both institutions"
+        }
+      ]
+    },
+    "reviewed_source_text": "Joint statement from Canada and the United Kingdom From: Department of Finance Canada Statement October 25, 2026 – Ottawa, Ontario – Department of Finance Canada The United Kingdom and Canada reiterate our commitment to strengthening defence financing and improving the efficiency of spending to transform our collective defence capabilities. We have been working closely to consider how the Multilateral Defence Mechanism and Defence, Security and Resilience Bank can best advance our shared objectives. We have agreed to develop a framework of cooperation that works in the interest of both institutions, having mutually concluded that it is best to develop two distinct but complementary institutions that work in partnership. As they are operationalised, the two institutions will be designed to work in close partnership, so that they can support each other on emerging industrial priorities, investment opportunities and strategic financing challenges. Together, they will provide complementary tools to strengthen the defence industrial base and enhance collective defence readiness.",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "We have agreed to develop a framework of cooperation that works in the interest of both institutions"
+    }
+  }
+]
