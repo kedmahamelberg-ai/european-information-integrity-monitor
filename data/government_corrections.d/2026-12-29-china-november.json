@@ -1,0 +1,172 @@
+[
+  {
+    "id": "26e21fe6ec2c2df6c0dc",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T17:41:28.734144+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/19/content_WS6afeb680c6d00ca5f9a0e76d.html",
+    "reviewed_source_sha256": "145c7eaf090ad94723588fffcf29a98e1a85fab0976c8e7d4389899ff1f8471f",
+    "source_evidence_fingerprint": "0a1a40afcbb20dea85ba7cc668fa4400e511cdf526210f3c3f2c898ee73b6197",
+    "review_note": "Restore exact Xinhua wording in both evidence excerpts. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "Xi made the remarks at a summit with Russian President Vladimir Putin and U.S. President Donald Trump in Shenzhen, Guangdong Province, in southern China.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Chinese President Xi Jinping",
+          "summary": "Xi described the first face-to-face meeting among the leaders of China, Russia and the United States as groundbreaking.",
+          "target": "The leaders’ meeting",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Xi Jinping said Thursday that the first face-to-face meeting among the leaders of China, Russia and the United States is of groundbreaking significance."
+        }
+      ]
+    },
+    "reviewed_source_text": "SHENZHEN, Nov. 19 -- Chinese President Xi Jinping on Thursday said that the first-ever face-to-face meeting between the Chinese, Russian and U.S. heads of state is of groundbreaking significance. Xi made the remarks at a summit with Russian President Vladimir Putin and U.S. President Donald Trump in Shenzhen, south China's Guangdong Province.",
+    "quote_edits": {
+      "evidence_quote": "Chinese President Xi Jinping on Thursday said that the first-ever face-to-face meeting between the Chinese, Russian and U.S. heads of state is of groundbreaking significance.",
+      "viewpoints[0].evidence_quote": "Chinese President Xi Jinping on Thursday said that the first-ever face-to-face meeting between the Chinese, Russian and U.S. heads of state is of groundbreaking significance."
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/19/content_WS6afeb680c6d00ca5f9a0e76d.html",
+      "title": "Xi says China-Russia-U.S. Shenzhen Summit of groundbreaking significance",
+      "published_at": "2026-11-18T16:00:00+00:00",
+      "source_text_chars": 344,
+      "translated_text_chars": 344
+    }
+  },
+  {
+    "id": "2d1ee381c593f6a4bdaf",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T17:41:28.737114+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/17/content_WS6afc1035c6d00ca5f9a0e5a5.html",
+    "reviewed_source_sha256": "105c2e9f9cc385f3c7d59aba1b1dc8bf6fee80bf9acd3030bd179e34e7a9bcab",
+    "source_evidence_fingerprint": "b06fa1f01bb5e81e64f0b4b46bcaa04aaede85b2d8f29909b63fe02eeafe1de9",
+    "review_note": "Restore exact Xinhua wording in both evidence excerpts. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "Chinese President Xi Jinping met with Mexican President Claudia Sheinbaum Pardo in Shenzhen on Tuesday.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Official report",
+          "summary": "Xi Jinping and Claudia Sheinbaum Pardo met in Shenzhen.",
+          "target": "The meeting between the two presidents",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "Chinese President Xi Jinping met with Mexican President Claudia Sheinbaum Pardo in Shenzhen on Tuesday."
+        }
+      ]
+    },
+    "reviewed_source_text": "SHENZHEN, Nov. 17 -- Chinese President Xi Jinping on Tuesday met with Mexican President Claudia Sheinbaum Pardo in Shenzhen. The city in south China's Guangdong Province will host the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting, scheduled for Nov. 18-19.",
+    "quote_edits": {
+      "evidence_quote": "Chinese President Xi Jinping on Tuesday met with Mexican President Claudia Sheinbaum Pardo in Shenzhen.",
+      "viewpoints[0].evidence_quote": "Chinese President Xi Jinping on Tuesday met with Mexican President Claudia Sheinbaum Pardo in Shenzhen."
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/17/content_WS6afc1035c6d00ca5f9a0e5a5.html",
+      "title": "Xi meets Mexican president in Shenzhen",
+      "published_at": "2026-11-16T16:00:00+00:00",
+      "source_text_chars": 282,
+      "translated_text_chars": 283
+    }
+  },
+  {
+    "id": "3460b0cdd7267c7c1853",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T17:41:28.739763+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/19/content_WS6afe5eaec6d00ca5f9a0e708.html",
+    "reviewed_source_sha256": "ce31b203d1b6a862a400c32cf16ce2fce107441cdedf69fc14837060dfe83afb",
+    "source_evidence_fingerprint": "5ba23e5e7fe952abd012b6bd8947ef14562d31cdd1bdbb6c4a6b0ea1337267b1",
+    "review_note": "Restore exact Xinhua wording in both evidence excerpts. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "Xi called on all parties in the region to facilitate free and open trade and investment",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Chinese President Xi Jinping",
+          "summary": "Xi called for openness, regional economic integration, and free and open trade and investment in the Asia-Pacific.",
+          "target": "Asia-Pacific regional economic cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Xi called on all parties in the region to facilitate free and open trade and investment"
+        }
+      ]
+    },
+    "reviewed_source_text": "SHENZHEN, Nov. 19 -- Chinese President Xi Jinping on Thursday called for upholding openness and integration in building an Asia-Pacific community. Xi made the remarks at the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting held in Shenzhen, south China's Guangdong Province. Xi stressed the need to uphold an open regionalism and steadily advance economic integration in the Asia-Pacific. He called on all parties in the region to facilitate free, open trade and investment, unclog bottlenecks in factor flow, and ensure smooth economic circulation.",
+    "quote_edits": {
+      "evidence_quote": "He called on all parties in the region to facilitate free, open trade and investment, unclog bottlenecks in factor flow, and ensure smooth economic circulation.",
+      "viewpoints[0].evidence_quote": "He called on all parties in the region to facilitate free, open trade and investment, unclog bottlenecks in factor flow, and ensure smooth economic circulation."
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/19/content_WS6afe5eaec6d00ca5f9a0e708.html",
+      "title": "Xi calls for openness, integration in building Asia-Pacific community",
+      "published_at": "2026-11-18T16:00:00+00:00",
+      "source_text_chars": 572,
+      "translated_text_chars": 596
+    }
+  },
+  {
+    "id": "3b1143122c4ba5a02a72",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T17:41:28.742315+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/25/content_WS6b06936bc6d00ca5f9a0e980.html",
+    "reviewed_source_sha256": "daffd5caa0f5e7234e3c2f63bdb3851abf2dd3f61a257948ee07089b4e015547",
+    "source_evidence_fingerprint": "18388bf66af966b53efc5d47b5d3687e6511c564c5fee4aa2974bfe0731445fb",
+    "review_note": "Restore exact Xinhua wording in both evidence excerpts. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "Xi said China was ready to work with Pakistan and other countries to champion the peaceful use of outer space and deepen space cooperation.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Xi Jinping",
+          "summary": "Xi described the joint space exploration as an achievement in China–Pakistan cooperation and called for peaceful use of outer space and deeper cooperation.",
+          "target": "China–Pakistan space cooperation and peaceful use of outer space",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Xi said China was ready to work with Pakistan and other countries to champion the peaceful use of outer space and deepen space cooperation."
+        }
+      ]
+    },
+    "reviewed_source_text": "BEIJING, Nov. 25 -- Chinese President Xi Jinping and Pakistani President Asif Ali Zardari exchanged congratulations on Wednesday on the joint spaceflight mission carried out by astronauts from the two countries. In his message, Xi said the joint space exploration of astronauts from China and Pakistan is a vivid embodiment of the deep-rooted friendship between the two countries, as well as another important achievement in bilateral cooperation. Xi said China stands ready to work with Pakistan and other countries to champion peaceful use of outer space and deepen space cooperation.",
+    "quote_edits": {
+      "evidence_quote": "Xi said China stands ready to work with Pakistan and other countries to champion peaceful use of outer space and deepen space cooperation.",
+      "viewpoints[0].evidence_quote": "Xi said China stands ready to work with Pakistan and other countries to champion peaceful use of outer space and deepen space cooperation."
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/25/content_WS6b06936bc6d00ca5f9a0e980.html",
+      "title": "Xi, Pakistani president exchange congratulations over joint spaceflight mission",
+      "published_at": "2026-11-24T16:00:00+00:00",
+      "source_text_chars": 586,
+      "translated_text_chars": 567
+    }
+  },
+  {
+    "id": "3ca77f86da04585e0174",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T17:41:28.745180+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/20/content_WS6affaf07c6d00ca5f9a0e7e0.html",
+    "reviewed_source_sha256": "5c9fe8b8f8b588e93f0a225a25527410bd9d52e38908f1e2194ee4988bcb3a6b",
+    "source_evidence_fingerprint": "091835e3039d7e9f0bb834525ccfcbbd642ff339258e304d1fca5dd17ff11d57",
+    "review_note": "Restore exact Xinhua wording in both evidence excerpts. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "Chinese President Xi Jinping met with Indonesian President Prabowo Subianto in Shenzhen on Friday.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "The report",
+          "summary": "Xi Jinping met Indonesian President Prabowo Subianto in Shenzhen.",
+          "target": "The meeting",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "Chinese President Xi Jinping met with Indonesian President Prabowo Subianto in Shenzhen on Friday."
+        }
+      ]
+    },
+    "reviewed_source_text": "SHENZHEN, Nov. 20 -- Chinese President Xi Jinping on Friday met with Indonesian President Prabowo Subianto in Shenzhen. The city in south China's Guangdong Province hosted the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting from Wednesday to Thursday.",
+    "quote_edits": {
+      "evidence_quote": "Chinese President Xi Jinping on Friday met with Indonesian President Prabowo Subianto in Shenzhen.",
+      "viewpoints[0].evidence_quote": "Chinese President Xi Jinping on Friday met with Indonesian President Prabowo Subianto in Shenzhen."
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/20/content_WS6affaf07c6d00ca5f9a0e7e0.html",
+      "title": "Xi meets Indonesian president in Shenzhen",
+      "published_at": "2026-11-19T16:00:00+00:00",
+      "source_text_chars": 275,
+      "translated_text_chars": 276
+    }
+  }
+]
