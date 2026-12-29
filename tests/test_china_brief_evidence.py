@@ -13,6 +13,7 @@ from government_reviews import apply_confirmed_corrections, load_confirmed_corre
 class ChinaBriefEvidence(unittest.TestCase):
     def test_literal_and_stale(self):
         pins = json.loads((ROOT / 'data/government_corrections.d/2026-12-29-china-briefs.json').read_text())
+        pins.extend(json.loads((ROOT / 'data/government_corrections.d/2026-12-29-china-diplomacy.json').read_text()))
         reviews = load_confirmed_corrections(ROOT / 'data/government_corrections.json')
         for p in pins:
             original = dict(copy.deepcopy(p['quote_context']), **p['reviewed_identity'],

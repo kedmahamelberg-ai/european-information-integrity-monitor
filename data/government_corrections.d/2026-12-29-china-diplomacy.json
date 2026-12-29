@@ -1,0 +1,104 @@
+[
+  {
+    "id": "18ac968ff32671c601f9",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T15:35:53.006796+00:00",
+    "source_url": "https://english.www.gov.cn/news/202610/13/content_WS6ace02fcc6d00ca5f9a0da70.html",
+    "reviewed_source_sha256": "30862c62bfe1f5a259796121bf5a6c3e3d1a4988b8a752af82e26c00a4f9ee1e",
+    "source_evidence_fingerprint": "46d7f5887d3670f44656c0f17b8134e6a39549cb0ad8ae7529a750d92b8e42ba",
+    "review_note": "Restore exact Xinhua wording in both evidence excerpts. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "Chinese President Xi Jinping met with Faure Essozimna Gnassingbé, President of the Council of Ministers of Togo, in Beijing on Tuesday.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Official communication",
+          "summary": "Reports that Xi Jinping met with Togo’s President of the Council of Ministers, Faure Essozimna Gnassingbé.",
+          "target": "The meeting",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "Chinese President Xi Jinping met with Faure Essozimna Gnassingbé, President of the Council of Ministers of Togo, in Beijing on Tuesday."
+        }
+      ]
+    },
+    "reviewed_source_text": "BEIJING, Oct. 13 -- Chinese President Xi Jinping met with President of the Council of Ministers of Togo Faure Essozimna Gnassingbé in Beijing on Tuesday.",
+    "quote_edits": {
+      "evidence_quote": "Chinese President Xi Jinping met with President of the Council of Ministers of Togo Faure Essozimna Gnassingbé in Beijing on Tuesday.",
+      "viewpoints[0].evidence_quote": "Chinese President Xi Jinping met with President of the Council of Ministers of Togo Faure Essozimna Gnassingbé in Beijing on Tuesday."
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/13/content_WS6ace02fcc6d00ca5f9a0da70.html",
+      "title": "Xi meets Togo's president of Council of Ministers",
+      "published_at": "2026-10-12T16:00:00+00:00",
+      "source_text_chars": 153,
+      "translated_text_chars": 154
+    }
+  },
+  {
+    "id": "1980fb251254f0632a00",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T15:35:53.009799+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/18/content_WS6afd0e43c6d00ca5f9a0e610.html",
+    "reviewed_source_sha256": "45e8fda5b8cbad6886767065d007de56051b6720805f2fd34c2187c7b26c3a03",
+    "source_evidence_fingerprint": "159ddc3e2982c43355965e6127e5d08d40b74e1bcc6f1fe0c965a766bea05bf1",
+    "review_note": "Restore exact Xinhua wording in both evidence excerpts. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "The Asia-Pacific should support free and open trade and investment while maintaining stable and smooth global industrial and supply chains",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Xi Jinping",
+          "summary": "Xi called for open trade and investment, stable supply chains, and progress toward an Asia-Pacific free trade area.",
+          "target": "Asia-Pacific economies and regional trade arrangements",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Xi also called for steadily advancing the process of establishing the Free Trade Area of the Asia-Pacific."
+        }
+      ]
+    },
+    "reviewed_source_text": "SHENZHEN, Nov. 18 -- Chinese President Xi Jinping on Wednesday called for building a bridge of openness and cooperation for the Asia-Pacific to prosper together. Xi made the remarks while delivering a keynote speech at the APEC CEO Summit 2026 in Shenzhen, south China's Guangdong Province. The Asia-Pacific should support free and open trade and investment while keeping the global industrial and supply chains stable and smooth, Xi said. He also called for efforts to steadily advance the process of the Free Trade Area of the Asia-Pacific.",
+    "quote_edits": {
+      "evidence_quote": "The Asia-Pacific should support free and open trade and investment while keeping the global industrial and supply chains stable and smooth, Xi said. He also called for efforts to steadily advance the process of the Free Trade Area of the Asia-Pacific.",
+      "viewpoints[0].evidence_quote": "The Asia-Pacific should support free and open trade and investment while keeping the global industrial and supply chains stable and smooth, Xi said. He also called for efforts to steadily advance the process of the Free Trade Area of the Asia-Pacific."
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/18/content_WS6afd0e43c6d00ca5f9a0e610.html",
+      "title": "Xi calls for openness, cooperation for Asia-Pacific to prosper together",
+      "published_at": "2026-11-17T16:00:00+00:00",
+      "source_text_chars": 542,
+      "translated_text_chars": 538
+    }
+  },
+  {
+    "id": "1af2c758ebbaf0717c86",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T15:35:53.012396+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/03/content_WS6ae94e6cc6d00ca5f9a0e0ef.html",
+    "reviewed_source_sha256": "853f55879b5c7192ea7e6472592a29d4db9e23249333412ec879cee2a3460af7",
+    "source_evidence_fingerprint": "295b37c50a4778daa873e08c17a694844c8e7015ec4ed92a1e183d9f3c003233",
+    "review_note": "Restore exact Xinhua wording in both evidence excerpts. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "Wang Yi ... will chair the 11th Lancang-Mekong Cooperation Foreign Ministers’ Meeting in Beijing from Nov. 3 to 4",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Foreign Ministry spokesperson",
+          "summary": "Announced that Wang Yi will chair the meeting.",
+          "target": "Meeting participants",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "a Foreign Ministry spokesperson announced on Monday"
+        }
+      ]
+    },
+    "reviewed_source_text": "BEIJING, Nov. 2 -- Wang Yi, member of the Political Bureau of the Communist Party of China Central Committee and Chinese foreign minister, will chair the 11th Lancang-Mekong Cooperation Foreign Ministers' Meeting in Beijing from Nov. 3 to 4, a foreign ministry spokesperson announced on Monday.",
+    "quote_edits": {
+      "evidence_quote": "Wang Yi, member of the Political Bureau of the Communist Party of China Central Committee and Chinese foreign minister, will chair the 11th Lancang-Mekong Cooperation Foreign Ministers' Meeting in Beijing from Nov. 3 to 4, a foreign ministry spokesperson announced on Monday.",
+      "viewpoints[0].evidence_quote": "Wang Yi, member of the Political Bureau of the Communist Party of China Central Committee and Chinese foreign minister, will chair the 11th Lancang-Mekong Cooperation Foreign Ministers' Meeting in Beijing from Nov. 3 to 4, a foreign ministry spokesperson announced on Monday."
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/03/content_WS6ae94e6cc6d00ca5f9a0e0ef.html",
+      "title": "Chinese FM to chair 11th Lancang-Mekong Cooperation Foreign Ministers' Meeting",
+      "published_at": "2026-11-02T16:00:00+00:00",
+      "source_text_chars": 294,
+      "translated_text_chars": 295
+    }
+  }
+]
