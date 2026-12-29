@@ -179,5 +179,17 @@
     "source_text_sha256": "7cef687ff4a95de19615ddb057cc5373e18132e1df8cdc0d393538cc00c9c0a7",
     "reviewed_at": "2026-12-29",
     "review_evidence": "Full Manila speech, 16 November, published 17 November. The trade paragraph proposes cooperation for growth without identifying a supply risk or protection. The rationale explicitly records opposition to foreign interference and cooperation against transnational crime, matching the first and third proposals. Retain the distinct AI cooperation announcement."
+  },
+  "6a6ce3219f5e8c2a0d12": {
+    "source_url": "https://english.www.gov.cn/news/202612/02/content_WS6b0fbcebc6d00ca5f9a0eb49.html",
+    "record_fingerprint": "da133d23d918867f2fa36bceb1dc955075731646f59d4e49051e767ac1eaf9e4",
+    "issue_sha256": [
+      "fcbd0d4d1bf5117f3b199bfc38c883ed426400ef2cf17eb1c8fdb866eea1f78b"
+    ],
+    "official_title": "China remains committed to integrating with world economy for shared development: premier",
+    "official_local_date": "2026-12-02",
+    "source_text_sha256": "185466ce119a8b9cb65d720a1e047455068a299b37e2526302f9d9876d3fef54",
+    "reviewed_at": "2026-12-30",
+    "review_evidence": "Li describes filling supply gaps under threat of disruption. The participating organizations also support supply chain stability. Both support technology_supply_chains, which is already present. The allegation offers additional support for that existing topic. AI appears only in a list of areas for cooperation."
   }
 }

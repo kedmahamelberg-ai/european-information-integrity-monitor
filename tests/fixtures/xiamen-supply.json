@@ -1,0 +1,45 @@
+{
+  "item": {
+    "title": "China remains committed to integrating with world economy for shared development: premier",
+    "published_at": "2026-12-01T16:00:00+00:00",
+    "published_date": "2026-12-02",
+    "publication_precision": "day",
+    "country": "China",
+    "english_summary": "At the “1+10” Dialogue, Li Qiang called for regulatory cooperation against systemic financial risks and greater technology sharing. He said China’s supply capacity helps stabilize industrial and supply chains facing disruption, while reaffirming economic openness.",
+    "ticker_message": "Li urges cooperation against systemic financial risks and says China helps stabilize threatened supply chains.",
+    "relevance": "related",
+    "topics": [
+      "economic_financial_security",
+      "technology_supply_chains"
+    ],
+    "roles": [],
+    "viewpoints": [
+      {
+        "speaker": "Chinese Premier Li Qiang",
+        "summary": "Li calls for diversified capital allocation and regulatory cooperation to prevent systemic financial risks.",
+        "target": "Systemic financial risks",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "Third, over-concentration of capital is building up systemic risks. We need to resolutely promote the diversified and balanced allocation of capital, strengthen prevention and control of international financial risks, and enhance regulatory cooperation to build a stronger firewall against systemic risks."
+      },
+      {
+        "speaker": "Heads of the participating international economic organizations",
+        "summary": "The participating organizations praise China’s economic resilience and growth as a stabilizing force for the world economy.",
+        "target": "China’s economic resilience and growth",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "The heads of the participating organizations applauded China's new achievements in high-quality development, and said that the Chinese economy, with its resilience and growth, provides a stabilizing force and an important engine for the world economy."
+      }
+    ],
+    "viewpoint_structure": "multiple_viewpoints",
+    "short_rationale": "Li identifies capital concentration as a systemic financial risk and calls for preventive regulation and diversified allocation. He also describes China’s supply capability as protecting global industrial and supply chains against severing risks. AI appears only in a cooperation-sector list and does not qualify separately.",
+    "evidence_quote": "Third, over-concentration of capital is building up systemic risks. We need to resolutely promote the diversified and balanced allocation of capital, strengthen prevention and control of international financial risks, and enhance regulatory cooperation to build a stronger firewall against systemic risks.",
+    "id": "6a6ce3219f5e8c2a0d12",
+    "url": "https://english.www.gov.cn/news/202612/02/content_WS6b0fbcebc6d00ca5f9a0eb49.html",
+    "source_text_sha256": "185466ce119a8b9cb65d720a1e047455068a299b37e2526302f9d9876d3fef54"
+  },
+  "issue": {
+    "field": "topics",
+    "kind": "label",
+    "evidence": "“The participating organizations also expressed readiness to strengthen cooperation with China in such areas as trade, finance, AI, green transition and poverty alleviation, uphold multilateralism and supply chain stability”",
+    "explanation": "The article states that participants were ready to cooperate on supply-chain stability, a concrete collective-resilience proposition. The rationale dismisses AI as merely a sector-list mention but omits this distinct qualifying proposition, so technology_supply_chains is supported independently of Li’s description of China’s supply capacity."
+  }
+}
