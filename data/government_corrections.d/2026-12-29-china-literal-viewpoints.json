@@ -1,0 +1,134 @@
+[
+  {
+    "id": "ca006ad2a514415aa6bf",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T10:33:40.163276+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/19/content_WS6afe606fc6d00ca5f9a0e70a.html",
+    "reviewed_source_sha256": "105f83563febc44c6afd8a652921b24f25cc25e8962a94077923fda18b93c1d5",
+    "reviewed_source_text": "SHENZHEN, Nov. 19 -- Chinese President Xi Jinping on Thursday stressed the need to adhere to inclusive development in building an Asia-Pacific community. Xi made the remarks at the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting held in Shenzhen, south China's Guangdong Province. Efforts should be made to ensure that the benefits of development are shared by all, increase people's sense of gain, accommodate the comfort levels of all parties, and create favorable conditions for building an Asia-Pacific community, Xi said.",
+    "source_evidence_fingerprint": "9347adbb98ccc4b2930562f6a463aa1f1ce975ba277a87b492b56f01de8a9122",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/19/content_WS6afe606fc6d00ca5f9a0e70a.html",
+      "title": "Xi stresses inclusive development in building Asia-Pacific community",
+      "published_at": "2026-11-18T16:00:00+00:00",
+      "source_text_chars": 550,
+      "translated_text_chars": 559
+    },
+    "quote_context": {
+      "evidence_quote": "Xi Jinping on Thursday stressed the need to adhere to inclusive development in building an Asia-Pacific community.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Xi Jinping",
+          "summary": "Xi called for inclusive development so people share its benefits and parties’ concerns are considered in building an Asia-Pacific community.",
+          "target": "Asia-Pacific community development",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Efforts should be made to ensure that everyone shares in the benefits of development, strengthen people’s sense of gain, take account of the comfort levels of all parties, and create favorable conditions for building an Asia-Pacific community"
+        }
+      ]
+    },
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "Efforts should be made to ensure that the benefits of development are shared by all, increase people's sense of gain, accommodate the comfort levels of all parties, and create favorable conditions for building an Asia-Pacific community"
+    },
+    "review_note": "Restore the exact English phrasing of the official report in the nested quotation."
+  },
+  {
+    "id": "4f7fda9649753ba3c75e",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T10:33:40.164260+00:00",
+    "source_url": "https://english.www.gov.cn/news/202610/22/content_WS6ad97604c6d00ca5f9a0de50.html",
+    "reviewed_source_sha256": "9b9fca21b0538076f5d234617d4602f4e2d4830a73bf73b421913e9e899c5a2a",
+    "reviewed_source_text": "BEIJING, Oct. 22 -- China held a gathering in Beijing on Thursday to commemorate the 90th anniversary of the victory of the Red Army's Long March. Chinese President Xi Jinping, also general secretary of the Communist Party of China (CPC) Central Committee and chairman of the Central Military Commission, attended the gathering and delivered an important speech. Also present at the event were Li Qiang, Zhao Leji, Wang Huning, Cai Qi, Ding Xuexiang and Li Xi, who are members of the Standing Committee of the Political Bureau of the CPC Central Committee, as well as Chinese Vice President Han Zheng.",
+    "source_evidence_fingerprint": "904d08c431a69e27f474f9de31f3094fedc03fa238451ac70fbd1f90fadef711",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/22/content_WS6ad97604c6d00ca5f9a0de50.html",
+      "title": "China holds gathering to mark 90th anniversary of Long March victory",
+      "published_at": "2026-10-21T16:00:00+00:00",
+      "source_text_chars": 601,
+      "translated_text_chars": 573
+    },
+    "quote_context": {
+      "evidence_quote": "China held a gathering in Beijing on Thursday to commemorate the 90th anniversary of the victory of the Red Army’s Long March.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "The article",
+          "summary": "Reports that Chinese leaders attended a commemoration of the Long March anniversary; no substantive security proposition is stated.",
+          "target": "The commemoration",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "Xi Jinping... attended the gathering and delivered an important speech."
+        }
+      ]
+    },
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "Chinese President Xi Jinping, also general secretary of the Communist Party of China (CPC) Central Committee and chairman of the Central Military Commission, attended the gathering and delivered an important speech."
+    },
+    "review_note": "Restore the exact English phrasing of the official report in the nested quotation."
+  },
+  {
+    "id": "1a549548ddf1a56faaa9",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T10:33:40.164724+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/06/content_WS6aed9e22c6d00ca5f9a0e242.html",
+    "reviewed_source_sha256": "e43e882ebb7e0850c21a9d92f7b9edb3b7b47212aaab1a1a611c66729da17ce0",
+    "reviewed_source_text": "BEIJING, Nov. 6 -- As agreed between China and Canada, the second China-Canada Economic and Financial Strategic Dialogue will be held in Canada on November 9, a Chinese foreign ministry spokesperson announced on Friday. He Lifeng, member of the Political Bureau of the Communist Party of China Central Committee and Vice Premier of the State Council, will co-chair the dialogue as the Chinese lead person with the co-leaders on the Canadian side, the spokesperson said. The Canadian co-leaders are Minister of Finance and National Revenue Francois-Philippe Champagne and Minister of International Trade Maninder Sidhu, according to the spokesperson.",
+    "source_evidence_fingerprint": "507f7056a30638249dc540036706ced713c453ff04aa550b30db7c6c2a52710d",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/06/content_WS6aed9e22c6d00ca5f9a0e242.html",
+      "title": "Chinese vice premier to chair second China-Canada economic, financial strategic dialogue in Canada",
+      "published_at": "2026-11-05T16:00:00+00:00",
+      "source_text_chars": 649,
+      "translated_text_chars": 640
+    },
+    "quote_context": {
+      "evidence_quote": "the second China-Canada Economic and Financial Strategic Dialogue will be held in Canada on November 9",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Chinese Foreign Ministry spokesperson",
+          "summary": "Announced the upcoming China-Canada Economic and Financial Strategic Dialogue and identified its co-chairs.",
+          "target": "China-Canada dialogue",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "He Lifeng ... will co-chair the dialogue as China’s lead representative alongside the Canadian co-leaders"
+        }
+      ]
+    },
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "He Lifeng, member of the Political Bureau of the Communist Party of China Central Committee and Vice Premier of the State Council, will co-chair the dialogue as the Chinese lead person with the co-leaders on the Canadian side"
+    },
+    "review_note": "Restore the exact English phrasing of the official report in the nested quotation."
+  },
+  {
+    "id": "16262b3cc0b86d7c4767",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T10:33:40.165085+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/06/content_WS6aed7acfc6d00ca5f9a0e236.html",
+    "reviewed_source_sha256": "d7bc9e73f7ed2da9ef01431392584d1d5ec2a12b51a3500ecc251d96ab2af5ad",
+    "reviewed_source_text": "BEIJING, Nov. 6 -- Chinese President Xi Jinping has appointed the following ambassadors in accordance with a decision of the Standing Committee of the National People's Congress, China's top legislature, an official statement said on Friday. Zhou Jingxing was appointed ambassador to Norway, replacing Hou Yue. Zhou Qian was appointed ambassador to the Czech Republic, replacing Feng Biao. Hou Yue was appointed ambassador to Italy and San Marino, replacing Jia Guide. Yao Fei was appointed ambassador to Kiribati, replacing Zhou Limin. Chen Haiping was appointed ambassador to Fiji, replacing Zhou Jian. Zhao Xing was appointed ambassador to New Zealand and the Cook Islands, as well as ambassador to the Island of Niue, replacing Wang Xiaolong.",
+    "source_evidence_fingerprint": "ed6dcb865145a1ae2ef8bf33a83112f9ffe728bf8c1ba98ddce1eb489bdb8541",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/06/content_WS6aed7acfc6d00ca5f9a0e236.html",
+      "title": "Chinese president appoints new ambassadors",
+      "published_at": "2026-11-05T16:00:00+00:00",
+      "source_text_chars": 746,
+      "translated_text_chars": 726
+    },
+    "quote_context": {
+      "evidence_quote": "Chinese President Xi Jinping has appointed the following ambassadors",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Official statement",
+          "summary": "Reports ambassadorial appointments and replacements.",
+          "target": "Ambassadorial appointments",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "An official statement said on Friday."
+        }
+      ]
+    },
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "Chinese President Xi Jinping has appointed the following ambassadors in accordance with a decision of the Standing Committee of the National People's Congress, China's top legislature, an official statement said on Friday."
+    },
+    "review_note": "Restore the exact English phrasing of the official report in the nested quotation."
+  }
+]
