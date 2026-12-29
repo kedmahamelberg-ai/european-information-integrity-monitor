@@ -48,6 +48,15 @@ def load_confirmed_corrections(path):
                     and all(old.get(key) and old[key] == row.get(key) for key in
                             ('id','review_origin','source_url','source_evidence_fingerprint'))):
                 old['literal_quote_followup'] = row
+            elif (old and row.get('legacy_viewpoint_quote') is True
+                  and set(old) == {'id', 'review_origin', 'source_url',
+                                   'source_evidence_fingerprint', 'evidence_quote'}
+                  and old['review_origin'] == 'source_reviewed_agent'
+                  and old['evidence_quote'] == row.get('quote_context', {}).get('evidence_quote')
+                  and set(row.get('quote_edits', {})) == {'viewpoints[0].evidence_quote'}
+                  and all(old[k] and old[k] == row.get(k) for k in
+                          ('id', 'review_origin', 'source_url', 'source_evidence_fingerprint'))):
+                old['nested_quote_followup'] = row
             elif (old and row.get('legacy_role_quote') is True
                   and set(old) == {'id', 'review_origin', 'source_url',
                                    'source_evidence_fingerprint', 'viewpoints'}
@@ -221,7 +230,7 @@ def legacy_feed_exclusion(item, correction, attempt):
     return None
 
 
-def reviewed_quote_patch(item, correction, *, prior_viewpoints=None):
+def reviewed_quote_patch(item, correction, *, prior_viewpoints=None, prior_evidence=None):
     """Apply a complete, source-bound set of literal edits or reject the whole set."""
     body = correction.get("reviewed_source_text")
     digest = correction.get("reviewed_source_sha256")
@@ -232,6 +241,9 @@ def reviewed_quote_patch(item, correction, *, prior_viewpoints=None):
             and correction.get("source_evidence_fingerprint") == source_evidence_fingerprint(item)
             and item.get("classification_status") == "provisional"
             and (not item.get("source_reviewed") or
+                 (prior_evidence and item.get("evidence_quote") == prior_evidence
+                  and correction.get("legacy_viewpoint_quote") is True
+                  and set(edits or {}) == {"viewpoints[0].evidence_quote"}) or
                  (prior_viewpoints and item.get("viewpoints") == prior_viewpoints
                   and correction.get("legacy_role_quote") is True
                   and set(edits or {}) == {"roles[0].evidence_quote"}))
@@ -593,6 +605,32 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             staged.update(after, source_text_sha256=sha)
             item.update(staged)
             applied.append(item['id'])
+            continue
+        if 'nested_quote_followup' in correction:
+            # Preserve the reviewed top-level quote and independently verify
+            # the literal first viewpoint against the very same original.
+            original = dict(correction)
+            quote = original.pop('nested_quote_followup')
+            staged = copy.deepcopy(item)
+            valid = (isinstance(quote, dict) and quote.get('legacy_viewpoint_quote') is True
+                     and set(original) == {'id', 'review_origin', 'source_url',
+                                           'source_evidence_fingerprint', 'evidence_quote'}
+                     and original['review_origin'] == 'source_reviewed_agent'
+                     and set(quote.get('quote_edits', {})) == {'viewpoints[0].evidence_quote'}
+                     and original['evidence_quote'] == staged.get('evidence_quote')
+                     and original['evidence_quote'] in (quote.get('reviewed_source_text') or '')
+                     and not item.get('human_reviewed') and not item.get('source_revision_pending')
+                     and not diagnostics_before_projection.get('policy_denial')
+                     and retained_body in (None, quote.get('reviewed_source_text'))
+                     and all(original[k] and original[k] == quote.get(k) for k in
+                             ('id', 'review_origin', 'source_url', 'source_evidence_fingerprint')))
+            if valid and apply_confirmed_corrections([staged], [original], public=public) == ([item['id']], []):
+                patch = reviewed_quote_patch(staged, quote, prior_evidence=original['evidence_quote'])
+                if patch is not None and set(patch) == {'roles', 'viewpoints', 'evidence_quote', 'source_text_sha256'}:
+                    item.update(viewpoints=patch['viewpoints'], source_text_sha256=patch['source_text_sha256'])
+                    applied.append(item['id'])
+                    continue
+            stale.append(item['id'])
             continue
         if 'role_quote_followup' in correction:
             # Replay the legacy viewpoint first. Only the exact remaining

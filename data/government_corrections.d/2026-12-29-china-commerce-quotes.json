@@ -1,0 +1,69 @@
+[
+  {
+    "id": "82d59fe1ba2dfc75ef25",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T09:40:52.232593+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/03/content_WS6ae9454ec6d00ca5f9a0e0eb.html",
+    "reviewed_source_sha256": "7be877367bc818a82c8caf74279d65cbaca0f48cec16f3db2b0bcef105a00fd2",
+    "reviewed_source_text": "BEIJING, Nov. 3 -- Chinese Vice Premier Ding Xuexiang will attend the opening ceremony of the ninth China International Import Expo (CIIE) and relevant events, and deliver a keynote speech, a Ministry of Commerce spokesperson announced Tuesday. The ninth CIIE will be held from Nov. 5 to 10 in Shanghai, said spokesperson He Yadong.",
+    "source_evidence_fingerprint": "11d71798b7f9a6da8e06ad7e0c532bba2b35ced31e6b8363b297d06fea4c4990",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/03/content_WS6ae9454ec6d00ca5f9a0e0eb.html",
+      "title": "Chinese vice premier to attend CIIE opening ceremony, relevant events",
+      "published_at": "2026-11-02T16:00:00+00:00",
+      "source_text_chars": 332,
+      "translated_text_chars": 340
+    },
+    "quote_context": {
+      "evidence_quote": "The ninth CIIE will be held from Nov. 5 to 10 in Shanghai",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Ministry of Commerce spokesperson He Yadong",
+          "summary": "Announced that Vice Premier Ding Xuexiang will attend the CIIE opening ceremony and related events, deliver a keynote speech, and that the expo will take place in Shanghai.",
+          "target": "The ninth China International Import Expo",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "Chinese Vice Premier Ding Xuexiang will attend the opening ceremony of the ninth China International Import Expo (CIIE) and related events, and deliver a keynote speech"
+        }
+      ]
+    },
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "Chinese Vice Premier Ding Xuexiang will attend the opening ceremony of the ninth China International Import Expo (CIIE) and relevant events, and deliver a keynote speech"
+    },
+    "review_note": "Restore the exact English phrasing of the ministry announcement in the nested quotation.",
+    "legacy_viewpoint_quote": true
+  },
+  {
+    "id": "1eb16703b3fad51f106a",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T09:40:52.233268+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/19/content_WS6afedd54c6d00ca5f9a0e794.html",
+    "reviewed_source_sha256": "4888787bfd1ea2268eedd87c7d2966f566a99b037e2a783ea81a5aed6bdcf75b",
+    "reviewed_source_text": "BEIJING, Nov. 19 -- The agricultural working group under the China-U.S. Board of Trade will hold its first meeting in the near future, China's Ministry of Commerce said on Thursday. The two countries' economic and trade teams have maintained communication at various levels, ministry spokesperson He Yadong said at a regular press conference. The two sides held the first meeting of the Board of Trade under the China-U.S. economic and trade consultation mechanism via video link on Nov. 13, the spokesperson added.",
+    "source_evidence_fingerprint": "afc5090a840b1caba88a113e71f6943dbc0da4c8d69ffeac1e86091614cf0e37",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/19/content_WS6afedd54c6d00ca5f9a0e794.html",
+      "title": "China, U.S. agricultural working group to hold first meeting soon: commerce ministry",
+      "published_at": "2026-11-18T16:00:00+00:00",
+      "source_text_chars": 515,
+      "translated_text_chars": 511
+    },
+    "quote_context": {
+      "evidence_quote": "The agricultural working group under the China-U.S. Board of Trade will hold its first meeting in the near future",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "China’s Ministry of Commerce spokesperson He Yadong",
+          "summary": "He reported that China and U.S. economic and trade teams maintain communication and that the Board of Trade held its first meeting; an agricultural working-group meeting is planned.",
+          "target": "China-U.S. economic and trade consultation",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "The economic and trade teams of the two countries have maintained communication at various levels"
+        }
+      ]
+    },
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "The two countries' economic and trade teams have maintained communication at various levels"
+    },
+    "review_note": "Restore the exact English phrasing of the ministry announcement in the nested quotation."
+  }
+]
