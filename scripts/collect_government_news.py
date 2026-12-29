@@ -594,6 +594,10 @@ def source_failure_diagnostic(error):
         category = "incomplete_response"
     elif isinstance(reason, http.client.RemoteDisconnected):
         category = "connection_closed"
+    elif isinstance(error, EstoniaWindowGap):
+        category = "archive_window_incomplete"
+    elif isinstance(error, SlovakMaintenance):
+        category = "possible_service_outage"
     elif isinstance(error, RuntimeError):
         category = "collector_or_page_format_changed"
     else:
@@ -966,6 +970,29 @@ def estonia_article(body):
     return published,article
 
 
+class EstoniaWindowGap(RuntimeError):
+    """Recent RSS entries passed validation but the requested history is deeper."""
+    def __init__(self, entries):
+        super().__init__("Estonian news RSS does not reach the requested start; a deeper archive is required")
+        self.entries = entries
+
+
+class SlovakMaintenance(RuntimeError):
+    pass
+
+
+def discovery_result(future, source, discovery_only):
+    try:
+        entries, final = future.result()
+        return entries, final, None
+    except EstoniaWindowGap as gap:
+        if discovery_only or source["iso2"] != "EE" or not gap.entries:
+            raise
+        # The ordinary identity index and source checks still apply. Report the
+        # gap after staging so no cursor or full coverage proof can advance.
+        return gap.entries, source["url"], gap
+
+
 def discover_estonia(country,start,end):
     """Use the government's dated Uudis RSS feed; fail if its 100-item edge is reached."""
     _,body=fetch("https://www.valitsus.ee/rss-feeds/rss.xml")
@@ -984,7 +1011,7 @@ def discover_estonia(country,start,end):
         previous=published
         if start<=published<=end:
             item["published_at"]=published.isoformat(); item["text"]=""; dated.append(item)
-    if previous>=start: raise RuntimeError("Estonian news RSS does not reach the requested start; a deeper archive is required")
+    if previous>=start: raise EstoniaWindowGap(dated)
     return dated,country["url"]
 
 
@@ -1654,6 +1681,8 @@ def discover_slovakia(country,start,end):
         _,body=fetch(url)
         page=body.decode("utf-8","replace")
         cards=re.split(r"<div class=['\"]idsk-card idsk-card-secondary uvidsk-article['\"]>",page)[1:]
+        if not cards and "<title>Údržba systému</title>" in page and "práve prebieha údržba" in page:
+            raise SlovakMaintenance("Slovak cabinet site reports maintenance")
         if not cards: raise RuntimeError("Slovak cabinet press page has no dated cards")
         older=False
         for card in cards:
@@ -5265,7 +5294,7 @@ def main():
         for future in as_completed(futures):
             source=futures[future]
             try:
-                entries, final=future.result()
+                entries, final, gap = discovery_result(future, source, args.discovery_only)
                 validate_archive_window(source, entries, existing.values(),
                     starts_by_code[source["iso2"]], end, reconciliation_plans[source["iso2"]][1])
                 archive_entries[source["iso2"]]=entries
@@ -5297,6 +5326,8 @@ def main():
                         # Staging an identity here also merges language pairs
                         # and publisher aliases discovered later in this pass.
                         identity_index.update(index_records([item]))
+                if gap is not None:
+                    raise gap
                 sources_status.append({"country_code":source["iso2"],"country":source["name"],"official_home":final,"status":"discovered","candidate_count":len(entries)})
                 print(f"Discovered {source['name']}: {len(entries)} candidate links",flush=True)
             except Exception as e:

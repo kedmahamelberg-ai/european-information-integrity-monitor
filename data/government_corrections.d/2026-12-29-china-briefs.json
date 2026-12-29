@@ -1,0 +1,104 @@
+[
+  {
+    "id": "0600bb17d4c0a3ba8144",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T14:44:08.720863+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/19/content_WS6afe57f2c6d00ca5f9a0e6f2.html",
+    "reviewed_source_sha256": "888c30421d238cc8eb83d81d70e4cb37937cfcf62e3e370178b990d17ca58dfd",
+    "source_evidence_fingerprint": "97d4fb740bdf6260da0cb8d95ccfdefb042b17eaaf2b0fe4e6c35caea2d9b764",
+    "review_note": "Restore exact Xinhua wording in both evidence excerpts. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "Chinese President Xi Jinping chaired the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders’ Meeting in Shenzhen, Guangdong Province, southern China, on Thursday.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Official communication",
+          "summary": "Xi Jinping chaired the APEC Economic Leaders’ Meeting in Shenzhen.",
+          "target": "APEC Economic Leaders’ Meeting",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "Chinese President Xi Jinping chaired the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders’ Meeting in Shenzhen, Guangdong Province, southern China, on Thursday."
+        }
+      ]
+    },
+    "reviewed_source_text": "SHENZHEN, Nov. 19 -- Chinese President Xi Jinping on Thursday chaired the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting in Shenzhen, south China's Guangdong Province.",
+    "quote_edits": {
+      "evidence_quote": "Chinese President Xi Jinping on Thursday chaired the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting in Shenzhen, south China's Guangdong Province.",
+      "viewpoints[0].evidence_quote": "Chinese President Xi Jinping on Thursday chaired the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting in Shenzhen, south China's Guangdong Province."
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/19/content_WS6afe57f2c6d00ca5f9a0e6f2.html",
+      "title": "Xi chairs 33rd APEC Economic Leaders' Meeting",
+      "published_at": "2026-11-18T16:00:00+00:00",
+      "source_text_chars": 192,
+      "translated_text_chars": 194
+    }
+  },
+  {
+    "id": "0a5e0293170156254157",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T14:44:08.723809+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/20/content_WS6affcefac6d00ca5f9a0e7ed.html",
+    "reviewed_source_sha256": "370d1fea3bc721aebe72fa37ed5008f7cff1bf7e5ff39d5b218193d1cefce586",
+    "source_evidence_fingerprint": "db7de5fb03e2ae5a9ab465342f9dfdd34a178a4cac268006be4225bbe83bb613",
+    "review_note": "Restore exact Xinhua wording in both evidence excerpts. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "Chinese President Xi Jinping met Malaysian Prime Minister Anwar Ibrahim in Shenzhen on Friday.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Official communication",
+          "summary": "Reports that Xi Jinping met Malaysian Prime Minister Anwar Ibrahim in Shenzhen; no substantive security proposition is stated.",
+          "target": "The meeting",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "Chinese President Xi Jinping met Malaysian Prime Minister Anwar Ibrahim in Shenzhen on Friday."
+        }
+      ]
+    },
+    "reviewed_source_text": "SHENZHEN, Nov. 20 -- Chinese President Xi Jinping on Friday met with Malaysian Prime Minister Anwar Ibrahim in Shenzhen. The city in south China's Guangdong Province hosted the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting from Wednesday to Thursday.",
+    "quote_edits": {
+      "evidence_quote": "Chinese President Xi Jinping on Friday met with Malaysian Prime Minister Anwar Ibrahim in Shenzhen.",
+      "viewpoints[0].evidence_quote": "Chinese President Xi Jinping on Friday met with Malaysian Prime Minister Anwar Ibrahim in Shenzhen."
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/20/content_WS6affcefac6d00ca5f9a0e7ed.html",
+      "title": "Xi meets Malaysian PM in Shenzhen",
+      "published_at": "2026-11-19T16:00:00+00:00",
+      "source_text_chars": 276,
+      "translated_text_chars": 277
+    }
+  },
+  {
+    "id": "1073f649a446a53b1ffa",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T14:44:08.726282+00:00",
+    "source_url": "https://english.www.gov.cn/news/202610/29/content_WS6ae312cfc6d00ca5f9a0df65.html",
+    "reviewed_source_sha256": "7fc8d7b5f6a1b3839dd02a0d501177556d427c55916483976abc6d301dd90679",
+    "source_evidence_fingerprint": "b1eec65cd68673534bae84d97a3ae0b40268881630d12d5e597ccf2b9ce6e11f",
+    "review_note": "Restore exact Xinhua wording in both evidence excerpts. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "Xi expressed deep condolences for the victims and sincere sympathy to their bereaved families",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Chinese President Xi Jinping",
+          "summary": "Expressed condolences to Spain over the train collision and sympathy for victims’ families, and wished the injured a speedy recovery.",
+          "target": "Victims and families affected by the train collision in Spain",
+          "speaker_sentiment": "negative",
+          "evidence_quote": "Xi expressed deep condolences for the victims and sincere sympathy to their bereaved families"
+        }
+      ]
+    },
+    "reviewed_source_text": "BEIJING, Oct. 29 -- Chinese President Xi Jinping on Thursday sent a message of condolence to Spanish King Felipe VI over the deadly high-speed train collision in the Spanish province of Toledo. In the message, Xi expressed deep condolences for the victims and sincere sympathies to the bereaved families on behalf of the Chinese government and people upon learning that the accident caused heavy casualties. He also wished those injured in the tragic crash a speedy recovery. Also on Thursday, Chinese Premier Li Qiang sent a message of condolence to Spanish Prime Minister Pedro Sanchez.",
+    "quote_edits": {
+      "evidence_quote": "Xi expressed deep condolences for the victims and sincere sympathies to the bereaved families",
+      "viewpoints[0].evidence_quote": "Xi expressed deep condolences for the victims and sincere sympathies to the bereaved families"
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/29/content_WS6ae312cfc6d00ca5f9a0df65.html",
+      "title": "Xi extends condolences over deadly train collision in Spain",
+      "published_at": "2026-10-28T16:00:00+00:00",
+      "source_text_chars": 588,
+      "translated_text_chars": 581
+    }
+  }
+]
