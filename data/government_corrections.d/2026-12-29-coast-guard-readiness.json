@@ -1,0 +1,85 @@
+[
+  {
+    "id": "87837363e7de01adeb60",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T05:33:30.162138+00:00",
+    "source_url": "https://www.canada.ca/en/canadian-coast-guard/news/2026/11/annual-closure-of-canadian-coast-guards-seasonal-search-and-rescue-stations-across-ontario.html",
+    "reviewed_source_sha256": "e60a38abdf58ee8d66b2c4aa0d845d8587bbed3d163dfbb5519dfaea153fae1b",
+    "source_evidence_fingerprint": "270ae0b2149013515a8c8c451673fb1fae1663e88de77fab7a197e74f550eedf",
+    "review_note": "Use the exact winter rescue sentence and preserve conditional vessel availability.",
+    "quote_context": {
+      "evidence_quote": "Highly trained CCG Auxiliary volunteers and their vessels also remain available to help boaters in distress.",
+      "roles": [
+        {
+          "entity": "Canadian Coast Guard",
+          "entity_code": "CAN",
+          "role": "readiness",
+          "evidence_quote": "During winter, the CCG conducts search and rescue operations using icebreakers and other vessels available in the area, when required.",
+          "rationale": "The Coast Guard describes continued winter search-and-rescue capacity and coordination to respond to emergencies."
+        }
+      ],
+      "viewpoints": [
+        {
+          "speaker": "Canadian Coast Guard",
+          "summary": "Seasonal search-and-rescue stations in Ontario will close on scheduled dates, while winter rescue operations remain available through Coast Guard vessels, partner agencies and auxiliary volunteers.",
+          "target": "Continued search-and-rescue response during the winter after seasonal station closures",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "Winter search and rescue operations are carried out by the CCG using icebreakers and other available vessels in the area, if required."
+        }
+      ]
+    },
+    "reviewed_source_text": "Annual closure of Canadian Coast Guard’s seasonal Search and Rescue stations across Ontario From: Canadian Coast Guard News release November 20, 2026 – Ottawa, ON. – National Defence / Canadian Coast Guard The Canadian Coast Guard’s (CCG) seasonal search and rescue stations across Ontario will close on the following dates: November 23: Thunder Bay November 30: Goderich, Meaford, Tobermory December 7: Amherstburg, Cobourg, Kingston, Port Dover, Port Weller Maritime emergencies can be reported to the Joint Rescue Coordination Centre, Trenton, at all times at 1-800-267-7270, or through channel 16 on VHF radios. Winter search and rescue operations are carried out by the CCG using icebreakers and other available vessels in the area, if required. We also partner with the Canadian Armed Forces, and local and provincial agencies for search and rescue operations, as needed. Highly trained CCG Auxiliary volunteers and their vessels also remain available to help boaters in distress. Associated links Canadian Coast Guard Search and Rescue program Start Your Career With the Canadian Coast Guard",
+    "quote_edits": {
+      "roles[0].evidence_quote": "Winter search and rescue operations are carried out by the CCG using icebreakers and other available vessels in the area, if required."
+    },
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/canadian-coast-guard/news/2026/11/annual-closure-of-canadian-coast-guards-seasonal-search-and-rescue-stations-across-ontario.html",
+      "title": "Annual closure of Canadian Coast Guard’s seasonal Search and Rescue stations across Ontario",
+      "published_at": "2026-11-20T05:00:00+00:00",
+      "source_text_chars": 1098,
+      "translated_text_chars": 1112
+    },
+    "legacy_role_quote": true
+  },
+  {
+    "id": "e664aa670403d2471fed",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T05:33:30.194340+00:00",
+    "source_url": "https://www.canada.ca/en/canadian-coast-guard/news/2026/10/canadian-coast-guard-to-carry-out-full-scale-exercise-in-kingston-ontario.html",
+    "reviewed_source_sha256": "ef61417201cd2a1080f533e0306c1d1cd9ab376cb9a8842d482ee798b8eb45e9",
+    "source_evidence_fingerprint": "8f231597a44c1e1ec651a1860386076e47062f6c4524a744970ae554672602f0",
+    "review_note": "Restore the Coast Guard wording for the Kingston exercise, retaining location and dates.",
+    "quote_context": {
+      "evidence_quote": "to improve interoperability and coordination during complex marine emergency response operations.",
+      "roles": [
+        {
+          "entity": "Canadian Coast Guard",
+          "entity_code": "CAN",
+          "role": "readiness",
+          "evidence_quote": "will conduct Exercise Cataraqui Convergence, a full-scale on-water exercise",
+          "rationale": "The exercise prepares participating organizations to coordinate responses to marine emergencies."
+        }
+      ],
+      "viewpoints": [
+        {
+          "speaker": "Canadian Coast Guard",
+          "summary": "The Coast Guard will hold a multi-agency exercise to improve coordination in complex marine emergencies.",
+          "target": "Marine emergency response operations",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "to improve interoperability and coordination during complex marine emergency response operations."
+        }
+      ]
+    },
+    "reviewed_source_text": "Canadian Coast Guard to carry out full-scale exercise in Kingston, Ontario From: Canadian Coast Guard News release October 5, 2026 – Kingston, Ontario – Department of National Defence / Canadian Coast Guard The Canadian Coast Guard will carry out Exercise Cataraqui Convergence, a full-scale on-water exercise in Kingston, Ontario, between October 6-8. The exercise brings together multiple federal, provincial, municipal, Indigenous, and non-governmental organizations to improve interoperability and coordination during complex marine emergency response operations. The exercise will take place on the waters in and around the Kingston area and along nearby shorelines. Members of the public can expect to see vessels, aircraft, drones, and emergency response personnel throughout the area. There is no real emergency and no danger to the public. Associated links Search and Rescue Environmental Response and Maritime Hazards Start a Career with the Canadian Coast Guard",
+    "quote_edits": {
+      "roles[0].evidence_quote": "The Canadian Coast Guard will carry out Exercise Cataraqui Convergence, a full-scale on-water exercise in Kingston, Ontario, between October 6-8"
+    },
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/canadian-coast-guard/news/2026/10/canadian-coast-guard-to-carry-out-full-scale-exercise-in-kingston-ontario.html",
+      "title": "Canadian Coast Guard to carry out full-scale exercise in Kingston, Ontario",
+      "published_at": "2026-10-05T04:00:00+00:00",
+      "source_text_chars": 972,
+      "translated_text_chars": 968
+    }
+  }
+]
