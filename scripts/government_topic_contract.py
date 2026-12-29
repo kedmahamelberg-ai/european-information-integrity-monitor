@@ -253,3 +253,10 @@ def validate_topic_checks(labels, topics, source):
                 r"(?:[a-z-]+ )?economic partnership framework,? focused on sectors such as "
                 r"[a-z ,'-]+ and supply[- ]chain resilience[.]?", passage, re.I):
             raise ValueError("topic_checks_sector_list_without_measure")
+        # A call for cooperation alone names a field, not a vulnerability.
+        # Require a better passage without blocking specific protective action.
+        if re.fullmatch(
+                r"(?:(?:promote|promoting|strengthen|strengthening|deepen|deepening) )?"
+                r"(?:international )?cooperation (?:in|on) (?:industrial and )?"
+                r"supply[- ]chains[.]?", passage, re.I):
+            raise ValueError("topic_checks_cooperation_without_measure")
