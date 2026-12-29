@@ -18,6 +18,7 @@ class ChinaBriefEvidence(unittest.TestCase):
         pins.extend(json.loads((ROOT / 'data/government_corrections.d/2026-12-29-china-november.json').read_text()))
         pins.extend(json.loads((ROOT / 'data/government_corrections.d/2026-12-29-china-protocol.json').read_text()))
         pins.extend(json.loads((ROOT / 'data/government_corrections.d/2026-12-29-china-fall.json').read_text()))
+        pins.extend(json.loads((ROOT / 'data/government_corrections.d/2026-12-29-china-exchanges.json').read_text()))
         pins.extend(json.loads((ROOT / 'data/government_corrections.d/2026-12-29-china-djibouti.json').read_text()))
         reviews = load_confirmed_corrections(ROOT / 'data/government_corrections.json')
         for p in pins:

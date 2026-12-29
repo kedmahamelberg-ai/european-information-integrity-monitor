@@ -1,0 +1,112 @@
+[
+  {
+    "id": "662b04b563b1ef6c164f",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T21:41:02.130552+00:00",
+    "source_url": "https://english.www.gov.cn/news/202610/13/content_WS6acdc96cc6d00ca5f9a0da45.html",
+    "reviewed_source_sha256": "acfb336a6d51815774612b6b61aeeda0cdd5c7d8ecbcf160fb63c828345741e2",
+    "source_evidence_fingerprint": "61e1ba1fb0dcd464503cb4189f70c0d7d317bffc0145b6620e38a6ec5d4aceec",
+    "review_note": "Restore exact Xinhua wording in both evidence excerpts. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "He added that he hoped the NCUSCR would continue to play an active role in promoting China-U.S. economic cooperation.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "He Lifeng",
+          "summary": "China and the United States should implement their leaders’ consensus to add certainty and stability to bilateral economic and trade cooperation and the world economy.",
+          "target": "China-U.S. economic and trade cooperation and the world economy",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China and the United States should jointly implement the important consensus reached by the two heads of state and inject greater certainty and stability into China-U.S. economic and trade cooperation and the world economy, He said."
+        },
+        {
+          "speaker": "U.S. side",
+          "summary": "Stable U.S.-China relations are significant, and it is willing to help promote closer economic exchanges and cooperation.",
+          "target": "U.S.-China relations and economic cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "The U.S. side stressed the great significance of stable development in U.S.-China relations and expressed its willingness to continue playing a bridging role in promoting closer economic exchanges and cooperation between the two sides."
+        }
+      ]
+    },
+    "reviewed_source_text": "Chinese Vice Premier He Lifeng, also a member of the Political Bureau of the Communist Party of China Central Committee, meets with Evan Greenberg, executive vice chair of the National Committee on U.S.-China Relations (NCUSCR), at the Diaoyutai State Guesthouse in Beijing, capital of China, Oct. 12, 2026. [Photo/Xinhua] BEIJING, Oct. 13 -- Chinese Vice Premier He Lifeng met with Evan Greenberg, executive vice chair of the National Committee on U.S.-China Relations (NCUSCR), in Beijing on Monday. He, who is also a member of the Political Bureau of the Communist Party of China Central Committee, said Chinese President Xi Jinping paid a state visit to the United States recently, and the two heads of state agreed to build a constructive China-U.S. relationship of strategic stability based on respect, fairness and reciprocity. China and the United States should jointly implement the important consensus reached by the two heads of state, and inject more certainty and stability into China-U.S. economic and trade cooperation and the world economy, He said. It is hoped that the NCUSCR will continue to play an active role in promoting China-U.S. economic cooperation, He added. Stressing that stable development of U.S.-China relations is of great significance, the U.S. side expressed willingness to continue to play a bridging role in promoting enhanced economic exchanges and cooperation between the two sides. Chinese Vice Premier He Lifeng, also a member of the Political Bureau of the Communist Party of China Central Committee, meets with Evan Greenberg, executive vice chair of the National Committee on U.S.-China Relations (NCUSCR), at the Diaoyutai State Guesthouse in Beijing, capital of China, Oct. 12, 2026. [Photo/Xinhua]",
+    "quote_edits": {
+      "evidence_quote": "It is hoped that the NCUSCR will continue to play an active role in promoting China-U.S. economic cooperation, He added.",
+      "viewpoints[0].evidence_quote": "China and the United States should jointly implement the important consensus reached by the two heads of state, and inject more certainty and stability into China-U.S. economic and trade cooperation and the world economy, He said.",
+      "viewpoints[1].evidence_quote": "Stressing that stable development of U.S.-China relations is of great significance, the U.S. side expressed willingness to continue to play a bridging role in promoting enhanced economic exchanges and cooperation between the two sides."
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/13/content_WS6acdc96cc6d00ca5f9a0da45.html",
+      "title": "Chinese vice premier meets executive vice chair of National Committee on U.S.-China Relations",
+      "published_at": "2026-10-12T16:00:00+00:00",
+      "source_text_chars": 1745,
+      "translated_text_chars": 1783
+    }
+  },
+  {
+    "id": "6642955309f424a4c0e6",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T21:41:02.133752+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/07/content_WS6aeea876c6d00ca5f9a0e2b0.html",
+    "reviewed_source_sha256": "f878ee04033441f9ba208bd4033a43e6873e3778a45eb3ae66f45a6457a81395",
+    "source_evidence_fingerprint": "174c2126f6b897ecf42993943f48cd1d0a7b8c76a2928290db98f6a5aa33acc6",
+    "review_note": "Restore exact Xinhua wording in both evidence excerpts. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "The CPC will hold its 21st National Congress in Beijing in the second half of 2027",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "CPC statement",
+          "summary": "The statement sets requirements and procedures for electing delegates to the Party’s 21st National Congress.",
+          "target": "Delegate election process",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "It called for putting political standards first, applying strict eligibility criteria, following rigorous electoral procedures and strictly enforcing electoral discipline."
+        }
+      ]
+    },
+    "reviewed_source_text": "BEIJING, Nov. 7 -- The Central Committee of the Communist Party of China (CPC) has released a circular for the election of delegates to the Party's 21st national congress, making comprehensive plans for related work. The Organization Department of the CPC Central Committee has made detailed arrangements for the election, according to an official statement released Saturday. The CPC will convene its 21st national congress in the second half of 2027 in Beijing, the 20th CPC Central Committee decided at its fifth plenary session in late October. The congress comes at a critical time when the CPC has been working to basically realize socialist modernization and heading toward the Second Centenary Goal. It will be a highly important meeting and an event of great political significance for both the Party and the country, the statement said. The election of the delegates will lay an important foundation for the success of this congress, it said. Xi Jinping, general secretary of the CPC Central Committee, convened meetings of the Standing Committee of the Political Bureau of the CPC Central Committee and the Political Bureau of the CPC Central Committee to study the matter in depth and set out overall requirements, objectives and tasks for carrying out the work, according to the statement. A total of 2,360 delegates to the congress will be elected by 38 electoral units across the country, the statement said. It urged putting political standards first, applying strict eligibility criteria, following rigorous electoral procedures, and strictly enforcing electoral discipline, to ensure that those elected are of high caliber, well-structured in composition, and broadly representative, with the support of Party members. The statement stressed the importance of examining candidates' political stance and awareness, as well as their capacity for political judgment, thinking and implementation. It also called for strict scrutiny of candidates' integrity and conduct. Front-line workers should account for an appropriate proportion of the delegates. Efforts must be made to recommend model workers, farmers and professionals as candidates in the election. Women Party members and Party members from ethnic minority groups should each make up a certain proportion of the delegates. The delegates should come from a wide range of fields, including the economy, science and technology, national defense, law enforcement and the justice system, education, public communication, culture, health, sports and social administration. The delegates should also include workers in new forms of employment, the statement said. The delegates will be elected through a process in which the number of candidates must exceed the number of seats by more than 15 percent. The statement stressed the need to ensure oversight throughout the electoral process and maintain zero tolerance for violations of rules, discipline and laws. Any violation should be resolutely investigated and dealt with, it added. It urged making the election a process of studying and implementing Xi Jinping Thought on Socialism with Chinese Characteristics for a New Era, particularly Xi Jinping Thought on Party Building. The election will run from now until the end of June 2027.",
+    "quote_edits": {
+      "evidence_quote": "The CPC will convene its 21st national congress in the second half of 2027 in Beijing, the 20th CPC Central Committee decided at its fifth plenary session in late October.",
+      "viewpoints[0].evidence_quote": "It urged putting political standards first, applying strict eligibility criteria, following rigorous electoral procedures, and strictly enforcing electoral discipline, to ensure that those elected are of high caliber, well-structured in composition, and broadly representative, with the support of Party members."
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/07/content_WS6aeea876c6d00ca5f9a0e2b0.html",
+      "title": "CPC initiates election process for delegates to 21st national congress",
+      "published_at": "2026-11-06T16:00:00+00:00",
+      "source_text_chars": 3256,
+      "translated_text_chars": 3170
+    }
+  },
+  {
+    "id": "674e7bb03ea369acd548",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T21:41:02.136928+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/18/content_WS6afd0ec8c6d00ca5f9a0e611.html",
+    "reviewed_source_sha256": "0cfea102ae29ffed8ed9e6d5c420a18207693c15e4402193ac22b8bd970e0562",
+    "source_evidence_fingerprint": "5486f05d4dab8c3083895291eb200fb593e662c2090d4ac9cafe2c0342e41b86",
+    "review_note": "Restore exact Xinhua wording in both evidence excerpts. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "Xi said Wednesday that China is willing to work with all parties to move forward with greater confidence and resolve and jointly build an Asia-Pacific community that prospers together.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Xi Jinping",
+          "summary": "China is willing to cooperate with others to build a prosperous Asia-Pacific community.",
+          "target": "APEC participants and the wider Asia-Pacific community",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China is willing to work with all parties to move forward with greater confidence and resolve and jointly build an Asia-Pacific community that prospers together."
+        }
+      ]
+    },
+    "reviewed_source_text": "Chinese President Xi Jinping delivers a keynote speech at the opening ceremony of the Asia-Pacific Economic Cooperation (APEC) CEO Summit 2026 at the Qianhai International Convention Center in Shenzhen, south China's Guangdong Province, Nov. 18, 2026. [Photo/Xinhua] SHENZHEN, Nov. 18 -- Chinese President Xi Jinping on Wednesday said China is willing to work with all parties to forge ahead with greater confidence and resolve to jointly build an Asia-Pacific community to prosper together. Xi made the remarks while delivering a keynote speech at the APEC CEO Summit 2026 in Shenzhen, south China's Guangdong Province. Chinese President Xi Jinping delivers a keynote speech at the opening ceremony of the Asia-Pacific Economic Cooperation (APEC) CEO Summit 2026 at the Qianhai International Convention Center in Shenzhen, south China's Guangdong Province, Nov. 18, 2026. [Photo/Xinhua] Chinese President Xi Jinping delivers a keynote speech at the opening ceremony of the Asia-Pacific Economic Cooperation (APEC) CEO Summit 2026 at the Qianhai International Convention Center in Shenzhen, south China's Guangdong Province, Nov. 18, 2026. [Photo/Xinhua] Chinese President Xi Jinping delivers a keynote speech at the opening ceremony of the Asia-Pacific Economic Cooperation (APEC) CEO Summit 2026 at the Qianhai International Convention Center in Shenzhen, south China's Guangdong Province, Nov. 18, 2026. [Photo/Xinhua] Chinese President Xi Jinping delivers a keynote speech at the opening ceremony of the Asia-Pacific Economic Cooperation (APEC) CEO Summit 2026 at the Qianhai International Convention Center in Shenzhen, south China's Guangdong Province, Nov. 18, 2026. [Photo/Xinhua] Chinese President Xi Jinping poses for a group photo with the Asia-Pacific business community representatives attending the Asia-Pacific Economic Cooperation (APEC) CEO Summit 2026 before the opening ceremony of the summit in Shenzhen, south China's Guangdong Province, Nov. 18, 2026. Xi on Wednesday delivered a keynote speech at the opening ceremony of the summit held at the Qianhai International Convention Center in Shenzhen. [Photo/Xinhua]",
+    "quote_edits": {
+      "evidence_quote": "Chinese President Xi Jinping on Wednesday said China is willing to work with all parties to forge ahead with greater confidence and resolve to jointly build an Asia-Pacific community to prosper together.",
+      "viewpoints[0].evidence_quote": "Chinese President Xi Jinping on Wednesday said China is willing to work with all parties to forge ahead with greater confidence and resolve to jointly build an Asia-Pacific community to prosper together."
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/18/content_WS6afd0ec8c6d00ca5f9a0e611.html",
+      "title": "Xi urges joint efforts to build Asia-Pacific community to prosper together",
+      "published_at": "2026-11-17T16:00:00+00:00",
+      "source_text_chars": 2134,
+      "translated_text_chars": 2133
+    }
+  }
+]
