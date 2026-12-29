@@ -34,7 +34,8 @@ class AdvisoryEvidence(unittest.TestCase):
         pins += json.loads((ROOT / 'data/government_corrections.d/2026-12-28-north-york-london.json').read_text())
         pins += json.loads((ROOT / 'data/government_corrections.d/2026-12-29-chaudiere.json').read_text())
         pins += json.loads((ROOT / 'data/government_corrections.d/2026-12-29-barrie-halifax-gaspe.json').read_text())
-        self.assertEqual(len(pins), 9)
+        pins += json.loads((ROOT / 'data/government_corrections.d/2026-12-29-winnipeg-ottawa.json').read_text())
+        self.assertEqual(len(pins), 11)
         for pin in pins:
             with self.subTest(id=pin['id']):
                 row = dict(copy.deepcopy(pin['quote_context']), **pin['reviewed_identity'],
