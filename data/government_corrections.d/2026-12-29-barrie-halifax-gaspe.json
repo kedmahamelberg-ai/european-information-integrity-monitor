@@ -1,0 +1,101 @@
+[
+  {
+    "id": "aa2b895df773c8381963",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T00:33:30.348520+00:00",
+    "source_url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/11/parliamentary-secretary-mckelvie-to-highlight-federal-budget-investments-in-community-recreational-facilities-and-ice-rinks.html",
+    "reviewed_source_sha256": "21735b20ad81557148220a139a210811090ac566683c1ae544f46e1d4a8254a9",
+    "source_evidence_fingerprint": "9019009dbee3e46e64988f1d7db925f983c7429d2b747f2a3018c3f49f756d94",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/11/parliamentary-secretary-mckelvie-to-highlight-federal-budget-investments-in-community-recreational-facilities-and-ice-rinks.html",
+      "title": "Parliamentary Secretary McKelvie to highlight federal budget investments in community recreational facilities and ice rinks",
+      "published_at": "2026-11-13T05:00:00+00:00",
+      "source_text_chars": 754,
+      "translated_text_chars": 767
+    },
+    "review_note": "Keep the stated investment purpose verbatim.",
+    "quote_context": {
+      "evidence_quote": "",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Housing, Infrastructure and Communities Canada",
+          "summary": "A parliamentary secretary will highlight federal budget investments in community recreation facilities and ice rinks, described as supporting economic resilience and affordability.",
+          "target": "Federal budget investments in community recreation facilities and ice rinks",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "investments aimed at building a stronger, more independent and resilient economy and making life more affordable for Canadians."
+        }
+      ]
+    },
+    "reviewed_source_text": "Parliamentary Secretary McKelvie to highlight federal budget investments in community recreational facilities and ice rinks From: Housing, Infrastructure and Communities Canada Media advisory Barrie, Ontario, November 13, 2026 — Jennifer McKelvie, Parliamentary Secretary to the Minister of Housing and Infrastructure, will host an event in Barrie to highlight federal budget investments to build a stronger, more independent and resilient economy and make life more affordable for Canadians. A media availability and site tour will follow the event. * Personal protection equipment is required (safety boots, hard hat and vest). Date: Sunday, November 15, 2026 Time: 10:00 A.M. EST Location: YMCA Center of Community 535 Bayview Drive Barrie, ON L4N 8Y2",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "will host an event in Barrie to highlight federal budget investments to build a stronger, more independent and resilient economy and make life more affordable for Canadians"
+    }
+  },
+  {
+    "id": "b0d46e756458cea0f8fa",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T00:33:30.348927+00:00",
+    "source_url": "https://www.canada.ca/en/atlantic-canada-opportunities/news/2026/10/minister-sean-fraser-to-discuss-atlantic-economic-panels-report-with-halifax-business-community.html",
+    "reviewed_source_sha256": "4e850dcdc09e70b8fff65dd49adda0fa6f8bb70becf41bebada871b0ecf55269",
+    "source_evidence_fingerprint": "470864da182044bb5a6e05b59575be1d76e87df86fa7f5d1f54c39205f86dac3",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/atlantic-canada-opportunities/news/2026/10/minister-sean-fraser-to-discuss-atlantic-economic-panels-report-with-halifax-business-community.html",
+      "title": "Minister Sean Fraser to discuss Atlantic Economic Panel’s report with Halifax business community",
+      "published_at": "2026-10-13T04:00:00+00:00",
+      "source_text_chars": 1516,
+      "translated_text_chars": 1528
+    },
+    "review_note": "Restore the opening attribution and original list punctuation.",
+    "quote_context": {
+      "evidence_quote": "",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Atlantic Canada Opportunities Agency",
+          "summary": "The advisory announces a minister’s event to discuss the Atlantic Economic Panel’s recommendations on productivity, investment, interprovincial barriers and economic growth.",
+          "target": "A Halifax event on recommendations for Atlantic Canada’s economic growth",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "The event will explore the Panel’s recommendations to strengthen productivity, attract investment, reduce interprovincial barriers, and support long-term economic growth across Atlantic Canada."
+        }
+      ]
+    },
+    "reviewed_source_text": "Minister Sean Fraser to discuss Atlantic Economic Panel’s report with Halifax business community From: Atlantic Canada Opportunities Agency Media advisory Halifax, Nova Scotia · October 13, 2026 · Atlantic Canada Opportunities Agency (ACOA) The Honourable Sean Fraser, Minister of Justice and Attorney General of Canada and Minister responsible for the Atlantic Canada Opportunities Agency, will join members of the Halifax business community to speak about the opportunities for Atlantic Canada's economy following the release of the Atlantic Economic Panel's report, Bolder Ambitions: Greater Prosperity for All . Hosted by the Halifax Chamber of Commerce, the event will explore the Panel's recommendations to strengthen productivity, attract investment, reduce interprovincial barriers and support long-term economic growth across Atlantic Canada. Minister Fraser will be joined by Joyce Carter, Atlantic Economic Panel member, to discuss how the region can turn ambition into action. Registration begins at 12:30 p.m. with the presentation starting at approximately 1:40 p.m. Date : Wednesday, October 14, 2026 Time : 12:30 – 2:30 p.m. Location : Halifax Marriott Harbourfront Hotel Nova Scotia Ballroom 1919 Upper Water Street Halifax, Nova Scotia Notes for Media: Media representatives wishing to attend must register, no later than 5:00 p.m. today, October 13, 2026. Please email denise@halifaxchamber.com to confirm registration. Please check in with the Halifax Chamber team onsite for any AV requirements.",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "Hosted by the Halifax Chamber of Commerce, the event will explore the Panel's recommendations to strengthen productivity, attract investment, reduce interprovincial barriers and support long-term economic growth across Atlantic Canada"
+    }
+  },
+  {
+    "id": "75d1bb0359ba39e4eb20",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T00:33:30.349138+00:00",
+    "source_url": "https://www.canada.ca/en/canadian-coast-guard/news/2026/10/canadian-coast-guard-to-dedicate-the-final-bay-class-search-and-rescue-lifeboat-the-ccgs-baie-de-gaspe.html",
+    "reviewed_source_sha256": "a35182cee7ddaf4db636f7cee35aa09250ebad393fcb1941fd16ffee84059241",
+    "source_evidence_fingerprint": "d35bad9e493e5e871431eeeeed93217234c88e10cd8ddd46ac71c1bd94e9498d",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/canadian-coast-guard/news/2026/10/canadian-coast-guard-to-dedicate-the-final-bay-class-search-and-rescue-lifeboat-the-ccgs-baie-de-gaspe.html",
+      "title": "Canadian Coast Guard to dedicate the final Bay Class Search and Rescue Lifeboat, the CCGS Baie de Gaspé",
+      "published_at": "2026-10-13T04:00:00+00:00",
+      "source_text_chars": 1038,
+      "translated_text_chars": 1043
+    },
+    "review_note": "Keep the vessel designation, capitalization and comma as printed.",
+    "quote_context": {
+      "evidence_quote": "",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Canadian Coast Guard",
+          "summary": "The Canadian Coast Guard announces a dedication ceremony and vessel tour for the CCGS Baie de Gaspé, a Bay Class search and rescue lifeboat.",
+          "target": "Dedication of the CCGS Baie de Gaspé",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "for the dedication of the search and rescue lifeboat CCGS Baie de Gaspé"
+        }
+      ]
+    },
+    "reviewed_source_text": "Canadian Coast Guard to dedicate the final Bay Class Search and Rescue Lifeboat, the CCGS Baie de Gaspé From: Canadian Coast Guard Media advisory October 13, 2026 – Rivière-au-Renard, Québec – National Defence / Canadian Coast Guard Media are invited to the Rivière-au-Renard Multipurpose Center, Québec, for the dedication of the Search and Rescue Lifeboat, CCGS Baie de Gaspé . Marc-André Meunier, Assistant Commissioner for the Canadian Coast Guard’s Central Region, and community members will be in attendance. When: October 15, 2026 at 10:00 a.m. (EDT) Where: Rivière-au-Renard Multipurpose Centre, 55 rue du Banc, Rivière-au-Renard, Québec, G4X 5E3 What: A media availability, photo opportunity, and ship tour will follow remarks. Notes to editor Media must register by Wednesday, October 14 at noon, EDT. Please send your name and outlet by email to: mlo-blm@forces.gc.ca . Media are asked to arrive at 9:45 (EDT). The ceremony and reception will take place indoors and outdoors. Closed toe shoes are mandatory for the vessel tour.",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "Media are invited to the Rivière-au-Renard Multipurpose Center, Québec, for the dedication of the Search and Rescue Lifeboat, CCGS Baie de Gaspé"
+    }
+  }
+]
