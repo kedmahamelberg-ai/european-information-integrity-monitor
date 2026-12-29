@@ -1,0 +1,104 @@
+[
+  {
+    "id": "02028e21e866c671fbd0",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T13:42:47.039243+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/19/content_WS6afe5e21c6d00ca5f9a0e706.html",
+    "reviewed_source_sha256": "b0467a4f0b5295baeeda4aed368e81e414c45f1c130072c2fa2f150656b04c45",
+    "source_evidence_fingerprint": "ce66414eb7f07c89d007946c03057669e8f1813f03e5c729d7cdaf9375d30354",
+    "review_note": "Restore exact Xinhua wording in both evidence excerpts. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "Xi Jinping on Thursday called for further efforts to build an Asia-Pacific community characterized by solidarity and mutual assistance, openness and integration, innovation, and inclusive development.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Xi Jinping",
+          "summary": "Xi called for further efforts to build an Asia-Pacific community based on solidarity, openness, innovation and inclusive development.",
+          "target": "Asia-Pacific community",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Xi Jinping on Thursday called for further efforts to build an Asia-Pacific community characterized by solidarity and mutual assistance, openness and integration, innovation, and inclusive development."
+        }
+      ]
+    },
+    "reviewed_source_text": "SHENZHEN, Nov. 19 -- Chinese President Xi Jinping on Thursday called for further efforts to build an Asia-Pacific community that features solidarity and mutual assistance, openness and integration, innovation, and inclusive development. Xi made the remarks at the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting in Shenzhen, south China's Guangdong Province.",
+    "quote_edits": {
+      "evidence_quote": "Chinese President Xi Jinping on Thursday called for further efforts to build an Asia-Pacific community that features solidarity and mutual assistance, openness and integration, innovation, and inclusive development.",
+      "viewpoints[0].evidence_quote": "Chinese President Xi Jinping on Thursday called for further efforts to build an Asia-Pacific community that features solidarity and mutual assistance, openness and integration, innovation, and inclusive development."
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/19/content_WS6afe5e21c6d00ca5f9a0e706.html",
+      "title": "Xi calls for further efforts to build Asia-Pacific community",
+      "published_at": "2026-11-18T16:00:00+00:00",
+      "source_text_chars": 382,
+      "translated_text_chars": 383
+    }
+  },
+  {
+    "id": "0403246a447559b41280",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T13:42:47.039691+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/20/content_WS6affb139c6d00ca5f9a0e7e2.html",
+    "reviewed_source_sha256": "0dd2af688e474119090899647bab989f331e930f872278498d50cb7f5c23b50f",
+    "source_evidence_fingerprint": "750f37f8e1747071051954fe9dba1fdd9e8b8b59e533ec110f06cadf9b7419dc",
+    "review_note": "Restore exact Xinhua wording in both evidence excerpts. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "Chinese President Xi Jinping met Australian Prime Minister Anthony Albanese in Shenzhen on Friday.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Official communication",
+          "summary": "Reports that Xi Jinping met Australian Prime Minister Anthony Albanese in Shenzhen.",
+          "target": "The meeting between the Chinese and Australian leaders",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "Chinese President Xi Jinping met Australian Prime Minister Anthony Albanese in Shenzhen on Friday."
+        }
+      ]
+    },
+    "reviewed_source_text": "SHENZHEN, Nov. 20 -- Chinese President Xi Jinping on Friday met with Australian Prime Minister Anthony Albanese in Shenzhen. The city in south China's Guangdong Province hosted the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting from Wednesday to Thursday.",
+    "quote_edits": {
+      "evidence_quote": "Chinese President Xi Jinping on Friday met with Australian Prime Minister Anthony Albanese in Shenzhen.",
+      "viewpoints[0].evidence_quote": "Chinese President Xi Jinping on Friday met with Australian Prime Minister Anthony Albanese in Shenzhen."
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/20/content_WS6affb139c6d00ca5f9a0e7e2.html",
+      "title": "Xi meets Australian PM in Shenzhen",
+      "published_at": "2026-11-19T16:00:00+00:00",
+      "source_text_chars": 280,
+      "translated_text_chars": 276
+    }
+  },
+  {
+    "id": "045f1bb561cb84fde399",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T13:42:47.039880+00:00",
+    "source_url": "https://english.www.gov.cn/news/202610/27/content_WS6ae08557c6d00ca5f9a0df42.html",
+    "reviewed_source_sha256": "34773598f6b56391e848c99f0520d16b633e2d2a029999231389806e33f86c8f",
+    "source_evidence_fingerprint": "86e9e0452e8842cd1290c3cd1f54adf456d99250126b4ee7513cfb6adc68642d",
+    "review_note": "Restore exact Xinhua wording in both evidence excerpts. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "Xi expressed the hope that the Japanese authorities would cherish the efforts of earlier generations of statesmen, abide by the four political documents between China and Japan, and safeguard the political foundation of bilateral relations.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Xi Jinping",
+          "summary": "Xi offered condolences and urged Japan to honor prior bilateral agreements and preserve the political basis of China-Japan relations.",
+          "target": "Japanese authorities and the Fukuda family",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Xi expressed the hope that the Japanese authorities would cherish the efforts of earlier generations of statesmen, abide by the four political documents between China and Japan, and safeguard the political foundation of bilateral relations."
+        }
+      ]
+    },
+    "reviewed_source_text": "BEIJING, Oct. 27 -- Chinese President Xi Jinping on Tuesday extended condolences over the death of former Japanese Prime Minister Yasuo Fukuda to his family. In his message, Xi also extended sympathy to the family. Fukuda was a Japanese statesman known for his integrity and sense of responsibility, as well as a longtime friend of the Chinese people. He had long been committed to the China-Japan friendship and upheld a correct view of history, Xi said. During his tenure as prime minister, he signed the fourth political document between China and Japan with the Chinese side, setting out important principles for the development of bilateral relations, Xi said. Fukuda also served as chairman of the Boao Forum for Asia, playing an important role in promoting exchanges and cooperation in Asia, Xi said, noting that China will remember his contributions to China-Japan relations and Asia's development. Xi also expressed the hope that Fukuda's family would carry on his legacy and continue to work for China-Japan friendship. Xi expressed the hope that Japanese authorities would cherish the efforts of previous generations of statesmen, abide by the four political documents between China and Japan, and safeguard the political foundation of bilateral relations.",
+    "quote_edits": {
+      "evidence_quote": "Xi expressed the hope that Japanese authorities would cherish the efforts of previous generations of statesmen, abide by the four political documents between China and Japan, and safeguard the political foundation of bilateral relations.",
+      "viewpoints[0].evidence_quote": "Xi expressed the hope that Japanese authorities would cherish the efforts of previous generations of statesmen, abide by the four political documents between China and Japan, and safeguard the political foundation of bilateral relations."
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/27/content_WS6ae08557c6d00ca5f9a0df42.html",
+      "title": "Xi extends condolences over death of Japan's former PM Yasuo Fukuda",
+      "published_at": "2026-10-26T16:00:00+00:00",
+      "source_text_chars": 1267,
+      "translated_text_chars": 1294
+    }
+  }
+]
