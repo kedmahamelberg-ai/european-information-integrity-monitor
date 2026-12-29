@@ -14,7 +14,8 @@ class NestedCommerceQuotes(unittest.TestCase):
     def test_literal_and_stale(self):
         pins = json.loads((ROOT / 'data/government_corrections.d/2026-12-29-china-commerce-quotes.json').read_text())
         pins.extend(json.loads((ROOT / 'data/government_corrections.d/2026-12-29-china-literal-viewpoints.json').read_text()))
-        self.assertEqual(len(pins), 6)
+        pins.extend(json.loads((ROOT / 'data/government_corrections.d/2026-12-29-china-study-sport.json').read_text()))
+        self.assertEqual(len(pins), 8)
         reviews = load_confirmed_corrections(ROOT / 'data/government_corrections.json')
         for p in pins:
             original = dict(copy.deepcopy(p['quote_context']), **p['reviewed_identity'],

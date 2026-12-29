@@ -188,6 +188,15 @@ def _reviewed_diagnostics_match(correction, diagnostics, current):
                 'commit': commit, 'saved': previous, 'current': current})
 
 
+def iceland_session_terms(native, value):
+    """Keep the special Iran session distinct from separately called urgent debates."""
+    if not value or 'sérstakan aukafund um stöðu mannréttinda í Íran' not in native:
+        return value
+    return re.sub(r"\b(?:special )?emergency session (on|about|concerning) "
+                  r"(?=(?:the (?:human rights situation|situation of human rights) in )?Iran\b)",
+                  r"special session \1 ", value)
+
+
 def administration_terms(country, native, fields):
     """Use Liechtenstein's official English name, without changing Swiss references."""
     if (country != "LI" or not re.search(r"\bLandesverwaltung\b", native, re.I)
@@ -2034,7 +2043,7 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                        'reviewed_source_sha256','reviewed_source_text',
                        'source_evidence_fingerprint','source_identity_fingerprint',
                        'review_note','ai_broad_list_exclusion','ai_context_exclusion',
-                       'ai_credential_only_exclusion','ai_discussion_only_exclusion','native_discussion_quote',
+                       'ai_credential_only_exclusion','ai_discussion_only_exclusion','native_discussion_quote','session_copy_before',
                        'reviewed_classification_status',
                        'ai_announcement_before','ai_announcement_after'}
             source = correction.get('reviewed_source_text')
@@ -2120,8 +2129,22 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                        and (ai_quote_only_credential(source,before['evidence_quote'])
                             if credential_only else
                             ai_quote_only_middle_of_list(before['evidence_quote'])))
+            session_patch = {}
+            if valid and 'session_copy_before' in correction:
+                prior_copy = correction['session_copy_before']
+                valid = (discussion and item.get('country_code') == 'IS'
+                         and reviewed_status == 'provisional'
+                         and not item.get('human_reviewed') and not item.get('source_reviewed')
+                         and isinstance(prior_copy, dict)
+                         and set(prior_copy) == {'ticker_message', 'short_rationale'}
+                         and all(isinstance(v, str) for v in prior_copy.values()))
+                if valid:
+                    session_patch = {k: iceland_session_terms(source, v) for k, v in prior_copy.items()}
+                    valid = all(v != prior_copy[k] and item.get(k) in (prior_copy[k], v)
+                                for k, v in session_patch.items())
             if not valid:
                 stale.append(item['id']);continue
+            item.update(session_patch)
             item['ai_announcement']=dict(after)
             applied.append(item['id'])
             continue

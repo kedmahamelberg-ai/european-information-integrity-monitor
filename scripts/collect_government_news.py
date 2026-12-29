@@ -29,7 +29,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT / "src"))
 from eiim.storage import Store
-from government_reviews import armenian_english_release,apply_confirmed_corrections,load_confirmed_corrections,administration_terms
+from government_reviews import armenian_english_release,apply_confirmed_corrections,load_confirmed_corrections,administration_terms,iceland_session_terms
 from government_tls import official_tls_context
 from government_copy_contract import (data_prerequisite_only, pilot_timing_issues, recurring_rank_issues, aircraft_actor_conflict, COPY_FACT_GUIDANCE, copy_fact_issues, notification_issues,
                                       invented_translation_notice, unsupported_copy_artifacts)
@@ -5438,6 +5438,9 @@ def main():
                     item["english_translation"],item["english_summary"]=translate_document(text,item.setdefault("translation_checkpoint",{}),save_translation_progress)
                 if publisher_english is not None:
                     item["english_translation"] = publisher_english
+                if item['country_code'] == 'IS':
+                    for field in ('english_translation', 'english_summary'):
+                        item[field] = iceland_session_terms(text, item[field])
                 if item['country_code'] == 'LI':
                     item.update(administration_terms('LI', text, {
                         field:item[field] for field in ('english_translation','english_summary')}))
@@ -5485,6 +5488,10 @@ def main():
                         item["english_summary"] = usable_government_copy(draft["short_english_summary"], 45)
                         if not item["english_summary"]:
                             raise ModelOutputError("summary_and_ticker_unavailable")
+                if item['country_code'] == 'IS':
+                    for field in ('short_rationale', 'ticker_message'):
+                        if labels.get(field):
+                            labels[field] = iceland_session_terms(text, labels[field])
                 if item['country_code'] == 'LI':
                     labels = administration_terms('LI', text, labels)
                     item['english_summary'] = administration_terms('LI', text, item['english_summary'])

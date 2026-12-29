@@ -44,6 +44,10 @@
     },
     "ai_discussion_only_exclusion": true,
     "native_discussion_quote": "Í haustlotu mannréttindaráðsins voru tæknimál og málefni gervigreindar áberandi í umræðum og ályktunum ráðsins.",
-    "review_note": "Full Icelandic annual account describes AI as prominent in discussions and resolutions without a specific AI position, decision or action."
+    "review_note": "Full Icelandic annual account describes AI as prominent in discussions and resolutions without a specific AI position, decision or action.",
+    "session_copy_before": {
+      "ticker_message": "Iceland led a call for a UN Human Rights Council emergency session on Iran.",
+      "short_rationale": "Armed conflict: the Council called an urgent debate on protecting educational institutions in armed conflict and another on Iran’s attacks on neighbouring countries. Diplomacy and alliances: Iceland led a multistate call for a special emergency session on Iran’s human rights situation, and states adopted a resolution on violence against protesters."
+    }
   }
 ]
