@@ -165,5 +165,19 @@
     "source_text_sha256": "2050e92fffb78dd689e4739f48d0cd3a6cdf41574ddbf8607b740b2cb5f92252",
     "review_evidence": "The St. John’s advisory is dated October 15. It lists the announcement for Friday, October 16 at 10:30 a.m. NDT. The saved publication date and summary use those dates for their respective purposes.",
     "reviewed_at": "2026-12-29"
+  },
+  "3814133e4f6eef0b021b": {
+    "source_url": "https://english.www.gov.cn/news/202611/17/content_WS6afba4a5c6d00ca5f9a0e545.html",
+    "record_fingerprint": "acccf238b61fb2fecbefc4ef16a2a3ace493faa5459b98d1caea9224fcfd6eec",
+    "issue_sha256": [
+      "37ae2409e797b7095d173d20efa68459946ecfdc5269eefe758fe0d659c99e17",
+      "9ebcea294d42edbac00ca26554f19149bb358c2ff8b3b86b109621b396640eb4",
+      "f40f1b2c9b296c024e8fb107ad078b271890fc786f6aac27659fcfdfa5c5a45b"
+    ],
+    "official_title": "Full Text: Remarks by Chinese Premier Li Qiang at the 29th China-ASEAN Summit",
+    "official_local_date": "2026-11-17",
+    "source_text_sha256": "7cef687ff4a95de19615ddb057cc5373e18132e1df8cdc0d393538cc00c9c0a7",
+    "reviewed_at": "2026-12-29",
+    "review_evidence": "Full Manila speech, 16 November, published 17 November. The trade paragraph proposes cooperation for growth without identifying a supply risk or protection. The rationale explicitly records opposition to foreign interference and cooperation against transnational crime, matching the first and third proposals. Retain the distinct AI cooperation announcement."
   }
 }
