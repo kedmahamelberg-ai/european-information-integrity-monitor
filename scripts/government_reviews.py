@@ -282,6 +282,20 @@ def reviewed_quote_patch(item, correction, *, prior_viewpoints=None, prior_evide
     if {key: item.get(key) for key in before} not in (before, after):
         return None
     patch = {**after, "source_text_sha256": digest}
+    if "speaker_copy_before" in correction:
+        prior_copy = correction["speaker_copy_before"]
+        revised = {
+            "english_summary": ("Chinese Commerce Minister Wang Wentao urged APEC members to support free trade "
+                                "and innovation and coordinate digital trade rules. He warned of growing risks "
+                                "of fragmentation in industrial and supply chains. Wang Yi co-chaired the meeting."),
+            "ticker_message": "Wang Wentao urges APEC members to support free trade and coordinate digital trade rules.",
+        }
+        if (digest != "25823ca0a0b6aafa0325c406be1c8d4c95399b29a3f864476ccd4dc8b8b89d9e"
+                or item.get("id") != "577e4dd0b58950bcd532"
+                or not isinstance(prior_copy, dict) or set(prior_copy) != set(revised)
+                or {key: item.get(key) for key in revised} not in (prior_copy, revised)):
+            return None
+        patch.update(revised)
     if "institutional_security_review" in correction:
         # Keep the second decision independent from the evidence-only review.
         prior = correction["institutional_security_review"]
