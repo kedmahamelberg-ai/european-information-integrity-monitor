@@ -1,0 +1,81 @@
+[
+  {
+    "id": "67fb24cc897cbe884726",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T22:34:27.766370+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/05/content_WS6aebe673c6d00ca5f9a0e1b2.html",
+    "reviewed_source_sha256": "aa230add6587a4f8817fcb894636ff1981b3bd05e29c87fb51cb00dfe1d180a7",
+    "source_evidence_fingerprint": "cd11a23213efeb6e9bfa1764caa7d9d753e1fcf6d9a747d9de7bf11e3ed4eb60",
+    "review_note": "Restore exact source wording for the first viewpoint.",
+    "quote_context": {
+      "evidence_quote": "jointly maintain peace and stability in the South China Sea",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Wang Yi",
+          "summary": "China is willing to deepen connectivity, trade and investment facilitation, and bilateral and regional coordination, including on maritime issues and South China Sea stability.",
+          "target": "Vietnam and regional partners",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China is willing to work with Vietnam to promote comprehensive connectivity by land, sea and air"
+        },
+        {
+          "speaker": "Le Hoai Trung",
+          "summary": "Vietnam is willing to implement leaders’ consensus, align development strategies, and strengthen coordination with China on regional cooperation.",
+          "target": "China",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Vietnam is willing to work with China to implement the consensus reached by the top leaders of the two parties and the two countries"
+        }
+      ]
+    },
+    "reviewed_source_text": "Chinese Foreign Minister Wang Yi, also a member of the Political Bureau of the Communist Party of China Central Committee, meets with Vietnamese Foreign Minister Le Hoai Trung, who is here for the 11th Lancang-Mekong Cooperation (LMC) Foreign Ministers' Meeting, in Beijing, capital of China, Nov. 4, 2026. [Photo/Xinhua] BEIJING, Nov. 4 -- China is willing to work with Vietnam to promote all-round connectivity covering land, sea and air, improve trade and investment facilitation, seize opportunities in emerging industries, Chinese Foreign Minister Wang Yi said Wednesday. Wang, also a member of the Political Bureau of the Communist Party of China (CPC) Central Committee, made the remarks in Beijing when meeting with Vietnamese Foreign Minister Le Hoai Trung, who is in China for the 11th Lancang-Mekong Cooperation Foreign Ministers' Meeting. Since the beginning of this year, under the personal leadership of the top leaders of the two parties and the two countries, the building of a China-Vietnam community with a shared future has been deepened and solidified, said Wang, noting that China is willing to work with Vietnam to implement the consensus reached by the leaders of the two parties and the two countries and enhance high-level exchanges. Wang said China stands ready to join hands with Vietnam to strengthen multilateral coordination on platforms such as East Asia Cooperation, properly handle maritime issues, and jointly maintain peace and stability in the South China Sea. Wang called on the two sides to support each other in successfully hosting the Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting. Noting that the two parties share common ideals and beliefs, as well as their approaches to governing the party and the country, Wang said that they should enhance mutual learning and support, continuously enrich the contemporary connotations of the China-Vietnam community with a shared future, advance the modernization process of their respective countries, and inject new impetus into the rejuvenation of the world socialist cause. For his part, Trung congratulated the successful convening of the fifth plenary session of the 20th CPC Central Committee and expressed belief that the important arrangements of the meeting would help China enter a new stage of development. Vietnam is willing to work with China to implement the consensus reached by the top leaders of the two parties and the two countries, and enhance the alignment of development strategies, said Trung. He noted that Vietnam commended the achievements of the Lancang-Mekong Cooperation and positive contributions made by China, and stands ready to strengthen coordination with China to continue promoting cooperation among regional countries.",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "China is willing to work with Vietnam to promote all-round connectivity covering land, sea and air, improve trade and investment facilitation, seize opportunities in emerging industries, Chinese Foreign Minister Wang Yi said Wednesday."
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/05/content_WS6aebe673c6d00ca5f9a0e1b2.html",
+      "title": "China ready to promote all-round connectivity covering land, sea, air with Vietnam: top diplomat",
+      "published_at": "2026-11-04T16:00:00+00:00",
+      "source_text_chars": 2759,
+      "translated_text_chars": 2727
+    }
+  },
+  {
+    "id": "6874226729cb77e7f60d",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T22:34:27.769404+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/15/content_WS6af97326c6d00ca5f9a0e486.html",
+    "reviewed_source_sha256": "fcc49e449eda775352584d3b799843453c0dd604b86854329cd38133f50ba35b",
+    "source_evidence_fingerprint": "22d8ddcfa583ff2f10dcd9a11b4278693f42b8c9f8e439979e716a985e9e995a",
+    "review_note": "Restore exact source wording for the first viewpoint. AI appears only at the end of a general list of cooperation areas. No specific AI action.",
+    "quote_context": {
+      "evidence_quote": "It calls for sustaining the region’s strong development momentum, embracing a future of shared prosperity",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Xi Jinping, as quoted in the article",
+          "summary": "Xi advocates regional openness, economic cooperation, peaceful dispute resolution and shared development, including practical cooperation in digital economy and artificial intelligence.",
+          "target": "Asia-Pacific countries and regional cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China is ready to work with all parties to jointly build an Asia-Pacific community"
+        }
+      ]
+    },
+    "reviewed_source_text": "BEIJING, Nov. 15 -- An article by Xi Jinping, general secretary of the Communist Party of China (CPC) Central Committee, on jointly building an Asia-Pacific community with a shared future will be published on Monday. The article by Xi, also Chinese president and chairman of the Central Military Commission, will be published in this year's 22nd issue of the Qiushi Journal, a flagship magazine of the CPC Central Committee. It is a compilation of excerpts from Xi's important remarks on the subject made between October 2013 and November 2025. The article stresses that the Asia-Pacific at present is an economic region with the world's greatest growth dynamism and development potential and is widely recognized as an important engine of global economic growth. It calls for sustaining the region's strong development momentum, embracing a future of shared prosperity, and jointly building an Asia-Pacific community with a shared future featuring openness and inclusiveness, innovation-driven growth, greater connectivity and mutually beneficial cooperation. The article points out that the Asia-Pacific should remain the locomotive of economic globalization. Efforts should be made to contribute significantly to the world through more vibrant and resilient Asia-Pacific cooperation, it notes. The article calls for taking the lead in safeguarding peace and stability, and resolving differences and disputes through dialogue and consultation. It emphasizes the need to play a leading role in enhancing openness and connectivity, firmly uphold the rules-based multilateral trading system with the World Trade Organization at its core, and advance regional economic integration and the building of the Free Trade Area of the Asia-Pacific. The article also urges efforts to lead the way in pursuing win-win cooperation, fostering a pattern of cooperation in which countries support each other's success and achieve common development. It further underlines the importance of taking the lead in pursuing benefits for all and inclusiveness, with efforts to better bridge development gaps, continuously improve people's well-being, and advance common prosperity for all people in the Asia-Pacific. The article stresses that no matter how far China develops, it will remain rooted in the Asia-Pacific, contribute to its development and bring benefits to the region. China will remain committed to the path of peaceful development and pursue a win-win strategy of opening up. While pursuing its own development, China will actively promote common development among Asia-Pacific countries and create more opportunities for people in the region, it states. The article says China stands ready to work with all parties to jointly build an Asia-Pacific community, promote regional growth and prosperity, and advance practical cooperation in areas that include the Free Trade Area of the Asia-Pacific, connectivity, the digital economy and artificial intelligence.",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "The article says China stands ready to work with all parties to jointly build an Asia-Pacific community, promote regional growth and prosperity, and advance practical cooperation in areas that include the Free Trade Area of the Asia-Pacific, connectivity, the digital economy and artificial intelligence."
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/15/content_WS6af97326c6d00ca5f9a0e486.html",
+      "title": "Xi's article on jointly building Asia-Pacific community with shared future to be published",
+      "published_at": "2026-11-14T16:00:00+00:00",
+      "source_text_chars": 2954,
+      "translated_text_chars": 2891
+    },
+    "incidental_cooperation_before": {
+      "status": "included",
+      "evidence_quote": "advance practical cooperation in areas that include the Free Trade Area of the Asia-Pacific, connectivity, the digital economy and artificial intelligence.",
+      "headline": "Xi Calls for Asia-Pacific Cooperation on Artificial Intelligence",
+      "summary": "An article compiling Xi Jinping’s remarks from October 2013 to November 2025 says China stands ready to work with other parties on practical Asia-Pacific cooperation, including artificial intelligence; it does not specify a particular AI measure."
+    }
+  }
+]

@@ -282,6 +282,21 @@ def reviewed_quote_patch(item, correction, *, prior_viewpoints=None, prior_evide
     if {key: item.get(key) for key in before} not in (before, after):
         return None
     patch = {**after, "source_text_sha256": digest}
+    if "incidental_cooperation_before" in correction:
+        from government_copy_contract import ai_context_only
+        prior = correction["incidental_cooperation_before"]
+        excluded = {"status": "excluded", "reason": "incidental_ai_reference"}
+        if (item.get("id") != "6874226729cb77e7f60d"
+                or digest != "fcc49e449eda775352584d3b799843453c0dd604b86854329cd38133f50ba35b"
+                or item.get("ai_announcement_review_version") != 1
+                or item.get("ai_announcement_attempt")
+                or not isinstance(prior, dict) or prior.get("status") != "included"
+                or not isinstance(prior.get("evidence_quote"), str)
+                or prior["evidence_quote"] not in body or not ai_context_only(prior["evidence_quote"])
+                or (item.get("ai_announcement"), item.get("ai_announcement_source_reviewed_sha256"))
+                    not in ((prior, None), (excluded, digest))):
+            return None
+        patch.update(ai_announcement=excluded, ai_announcement_source_reviewed_sha256=digest)
     if "speaker_copy_before" in correction:
         prior_copy = correction["speaker_copy_before"]
         key = (item.get("id"), digest)

@@ -209,6 +209,13 @@ def data_prerequisite_only(quote):
 def ai_context_only(quote):
     """Reject evidence that only names an institution, analogy or background trend."""
     q = " ".join(quote.casefold().split())
+    # A general cooperation list can end in AI. Match the complete sentence
+    # or its list clause, without swallowing a following AI-specific action.
+    if len(re.findall(r"\b(?:ai|artificial intelligence)\b", q)) == 1 and re.search(
+            r"\b(?:advance|strengthen|promote|expand|deepen) (?:practical )?cooperation "
+            r"in (?:areas|fields|sectors) (?:that include|including|such as) "
+            r"(?:[^,.;!?]{2,65}, ){1,6}[^,.;!?]{2,55},? and (?:ai|artificial intelligence)[.]?$", q):
+        return True
     if division_name_only(q) or data_prerequisite_only(q):
         return True
     # A generic progress statement supplies no implementation detail.
