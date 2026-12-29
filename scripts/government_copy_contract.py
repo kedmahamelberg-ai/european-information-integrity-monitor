@@ -96,6 +96,14 @@ def ai_quote_only_middle_of_list(quote):
     with a concrete AI project should supply that project's own evidence.
     """
     value = str(quote or '')
+    # Generic calls to cooperate across sectors do not specify an AI measure.
+    if len(re.findall(r"\b(?:AI|artificial intelligence)\b", value, re.I)) == 1 and re.fullmatch(
+            r"[^.!?]{0,100}\b(?:deepen|expand|strengthen|enhance) cooperation in "
+            r"(?:areas|fields|sectors) (?:such as|including) (?:[^,.;!?]{2,55}, ){1,6}"
+            r"(?:artificial intelligence|AI),? and [\w-]+(?: [\w-]+){0,2}"
+            r"(?: to (?:help )?(?:promote|support|strengthen) [\w -]{1,55}development)?"
+            r"(?:, [\w -]{1,30} said)?[.]?", " ".join(value.split()), re.I):
+        return True
     # Praise for cooperation across sectors in Croatian can end with
     # "... AI and industrial development" without an AI-specific action.
     if re.search(r'\bsuradnju\b[^.!?]{0,160}\bna području\b(?:[^,.!?]{2,100},){3,8}'
@@ -233,6 +241,14 @@ def ai_context_only(quote):
 
 def ai_quote_only_discussion(quote):
     """A topic of conversation alone establishes no government AI action."""
+    # A retrospective saying AI featured prominently names no specific decision.
+    if re.fullmatch(
+            r"(?:technology and )?(?:AI|artificial intelligence) "
+            r"(?:(?:was|were) prominent|featured(?: prominently)?) in "
+            r"(?:the [\w’' -]{1,80} )?discussions and resolutions"
+            r"(?: (?:at|during) (?:its|the) (?:autumn|spring|summer|winter) session)?[.]?",
+            " ".join(quote.split()), re.I):
+        return True
     # Forum segment headings identify a theme, without attributing a position.
     if re.fullmatch(
             r"(?:décider|comprendre|agir|transmettre)\s*,?\s*(?:ensuite,? )?face à "
