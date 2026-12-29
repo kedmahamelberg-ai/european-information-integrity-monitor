@@ -1,0 +1,104 @@
+[
+  {
+    "id": "1b4e6d6106246e4f48ac",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T16:39:46.044123+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/03/content_WS6ae9bf53c6d00ca5f9a0e128.html",
+    "reviewed_source_sha256": "7bcbab3a4f3f36e310d6697266e41062672019c57a8ffb5cc5cf14eec04931d3",
+    "source_evidence_fingerprint": "25de04b0171146527f0d891e6ace819e5ba004fc2dd920a09a4034e8beceed9a",
+    "review_note": "Restore exact Xinhua wording in both evidence excerpts. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "Foreign leaders will attend, upon invitation, the opening ceremony of the ninth China International Import Expo",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Chinese Foreign Ministry spokesperson",
+          "summary": "Announced that foreign leaders will attend the China International Import Expo and related events.",
+          "target": "Expo attendance",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "Foreign leaders will attend, upon invitation, the opening ceremony of the ninth China International Import Expo"
+        }
+      ]
+    },
+    "reviewed_source_text": "BEIJING, Nov. 3 -- Foreign leaders will attend upon invitation the opening ceremony of the ninth China International Import Expo, which will be held in Shanghai from November 5 to 10, and related events, a Chinese foreign ministry spokesperson announced on Tuesday. The foreign leaders include Gabonese President Brice Clotaire Oligui Nguema, Austrian Federal Chancellor Christian Stocker, Liberian Vice President Jeremiah Koung, Cuban Deputy Prime Minister and Minister of Foreign Trade and Investment Oscar Perez-Oliva Fraga, Slovak Deputy Prime Minister and Minister of Economy Denisa Sakova, and Georgian Vice Prime Minister and Minister of Economy and Sustainable Development Mariam Kvrivishvili, according to the spokesperson.",
+    "quote_edits": {
+      "evidence_quote": "Foreign leaders will attend upon invitation the opening ceremony of the ninth China International Import Expo, which will be held in Shanghai from November 5 to 10, and related events",
+      "viewpoints[0].evidence_quote": "Foreign leaders will attend upon invitation the opening ceremony of the ninth China International Import Expo, which will be held in Shanghai from November 5 to 10, and related events"
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/03/content_WS6ae9bf53c6d00ca5f9a0e128.html",
+      "title": "Foreign leaders to attend ninth China International Import Expo",
+      "published_at": "2026-11-02T16:00:00+00:00",
+      "source_text_chars": 732,
+      "translated_text_chars": 706
+    }
+  },
+  {
+    "id": "1dee94de88f419ca45b2",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T16:39:46.046959+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/10/content_WS6af2e346c6d00ca5f9a0e336.html",
+    "reviewed_source_sha256": "e06292b154fffdec98bedb6b8a2cf61c7cad09705c8b6fdddf307af55e858959",
+    "source_evidence_fingerprint": "ce582af86064ae397ac1b0e4bf2426f9c953c5dc1db586fba904b1b8199470ce",
+    "review_note": "Restore exact Xinhua wording in both evidence excerpts. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "Intended deals for one year reached a record 85.45 billion U.S. dollars, an increase of 2.3 percent from the previous edition.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Article",
+          "summary": "The CIIE concluded with record intended deals for one year.",
+          "target": "China International Import Expo",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "Intended deals for one year reached a record 85.45 billion U.S. dollars, an increase of 2.3 percent from the previous edition."
+        }
+      ]
+    },
+    "reviewed_source_text": "SHANGHAI, Nov. 10 -- The ninth China International Import Expo (CIIE) concluded in Shanghai on Tuesday, with one-year intended deals reaching a record high of 85.45 billion U.S. dollars, up 2.3 percent from the previous edition. First held in 2018, the CIIE is the world's first national-level expo dedicated to imports.",
+    "quote_edits": {
+      "evidence_quote": "one-year intended deals reaching a record high of 85.45 billion U.S. dollars, up 2.3 percent from the previous edition",
+      "viewpoints[0].evidence_quote": "one-year intended deals reaching a record high of 85.45 billion U.S. dollars, up 2.3 percent from the previous edition"
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/10/content_WS6af2e346c6d00ca5f9a0e336.html",
+      "title": "China's import expo reports over 85 bln USD in intended deals",
+      "published_at": "2026-11-09T16:00:00+00:00",
+      "source_text_chars": 320,
+      "translated_text_chars": 321
+    }
+  },
+  {
+    "id": "23dfdcd2c9d5a7925d76",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T16:39:46.049722+00:00",
+    "source_url": "https://english.www.gov.cn/news/202610/14/content_WS6acf3eafc6d00ca5f9a0dadb.html",
+    "reviewed_source_sha256": "505165cb4522f74bba06b028ef0df198daaf4f9452dc71df52e063d065380683",
+    "source_evidence_fingerprint": "67f872592a8cd9c41988754083f639ffff85f50f343e98d7e1fef1eddb557622",
+    "review_note": "Restore exact Xinhua wording in both evidence excerpts. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "work with countries around the world to safeguard the multilateral trading system, ensure the stability and smooth operation of global industrial and supply chains",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Xi Jinping",
+          "summary": "China is willing to cooperate internationally to protect the multilateral trading system, maintain stable global industrial and supply chains, and promote mutually beneficial trade and inclusive globalization.",
+          "target": "Global trading system and industrial and supply chains",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China is willing to work with countries around the world to safeguard the multilateral trading system, ensure the stability and smooth operation of global industrial and supply chains"
+        }
+      ]
+    },
+    "reviewed_source_text": "BEIJING, Oct. 14 -- Chinese President Xi Jinping on Wednesday sent a congratulatory letter to the 140th edition of the China Import and Export Fair, which is also known as the Canton Fair. In his letter, Xi said over the past 70 years since its establishment, the Canton Fair has played a significant role in promoting trade exchanges between China and other countries, serving as an effective platform for China to expand high-level opening up and promote the building of an open world economy. Under the new circumstances, China is willing to join hands with countries around the world to safeguard the multilateral trading system, ensure the stability and smooth operation of global industrial and supply chains, expand the space for mutually beneficial international economic and trade cooperation, and promote a universally beneficial and inclusive economic globalization, to inject new momentum into global development and prosperity, Xi said. The fair opened on the same day in Guangzhou, capital of south China's Guangdong Province.",
+    "quote_edits": {
+      "evidence_quote": "China is willing to join hands with countries around the world to safeguard the multilateral trading system, ensure the stability and smooth operation of global industrial and supply chains",
+      "viewpoints[0].evidence_quote": "China is willing to join hands with countries around the world to safeguard the multilateral trading system, ensure the stability and smooth operation of global industrial and supply chains"
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/14/content_WS6acf3eafc6d00ca5f9a0dadb.html",
+      "title": "Xi sends congratulatory letter to 140th Canton Fair",
+      "published_at": "2026-10-13T16:00:00+00:00",
+      "source_text_chars": 1040,
+      "translated_text_chars": 1034
+    }
+  }
+]
