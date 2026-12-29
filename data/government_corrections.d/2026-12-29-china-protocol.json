@@ -1,0 +1,172 @@
+[
+  {
+    "id": "3cbd6f1e783a9d69eb9a",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T18:33:52.769592+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/06/content_WS6aeda914c6d00ca5f9a0e24f.html",
+    "reviewed_source_sha256": "8dce6a74d1606c99955858601cd40412fad5427bbdb6ebf35e43112b7e4c8065",
+    "source_evidence_fingerprint": "be5eb72c958e5e24cc349d3a0e5145da40848d8e0d959b93240b3ebad796e921",
+    "review_note": "Restore exact Xinhua wording in both evidence excerpts. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "Chinese President Xi Jinping and Gabonese President Brice Clotaire Oligui Nguema attended a ceremony in Beijing on Friday for the signing of cooperation documents.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Xinhua",
+          "summary": "Reports that the Chinese and Gabonese presidents attended a ceremony for signing cooperation documents.",
+          "target": "China-Gabon cooperation",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "Chinese President Xi Jinping and Gabonese President Brice Clotaire Oligui Nguema attended a ceremony in Beijing on Friday for the signing of cooperation documents."
+        }
+      ]
+    },
+    "reviewed_source_text": "BEIJING, Nov. 6 -- Chinese President Xi Jinping and Gabonese President Brice Clotaire Oligui Nguema attended a signing ceremony of cooperation documents in Beijing on Friday.",
+    "quote_edits": {
+      "evidence_quote": "Chinese President Xi Jinping and Gabonese President Brice Clotaire Oligui Nguema attended a signing ceremony of cooperation documents in Beijing on Friday.",
+      "viewpoints[0].evidence_quote": "Chinese President Xi Jinping and Gabonese President Brice Clotaire Oligui Nguema attended a signing ceremony of cooperation documents in Beijing on Friday."
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/06/content_WS6aeda914c6d00ca5f9a0e24f.html",
+      "title": "Chinese, Gabonese presidents attend signing ceremony of cooperation documents",
+      "published_at": "2026-11-05T16:00:00+00:00",
+      "source_text_chars": 174,
+      "translated_text_chars": 191
+    }
+  },
+  {
+    "id": "3f35784ae453ecc2fc4d",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T18:33:52.772603+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/17/content_WS6afbd098c6d00ca5f9a0e575.html",
+    "reviewed_source_sha256": "a0d4f3aeffcf7f982a23b4fa533dacb43a2c55151825c237df46da01911fcfea",
+    "source_evidence_fingerprint": "4147f72621aeeff284a391ae3aed11330f1e9e4a9d75be91795502e811a1df31",
+    "review_note": "Restore exact Xinhua wording in both evidence excerpts. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "Xi Jinping ... met on Tuesday in Shenzhen with To Lam",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Official communication",
+          "summary": "Xi Jinping and To Lam met in Shenzhen ahead of the APEC Economic Leaders’ Meeting.",
+          "target": "The meeting and its setting",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "Shenzhen ... will host the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders’ Meeting on Nov. 18–19."
+        }
+      ]
+    },
+    "reviewed_source_text": "SHENZHEN, Nov. 17 -- General Secretary of the Communist Party of China Central Committee and Chinese President Xi Jinping on Tuesday met with General Secretary of the Communist Party of Vietnam Central Committee and Vietnamese President To Lam in Shenzhen. The city in south China's Guangdong Province will host the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting, scheduled for Nov. 18-19.",
+    "quote_edits": {
+      "evidence_quote": "Chinese President Xi Jinping on Tuesday met with General Secretary of the Communist Party of Vietnam Central Committee and Vietnamese President To Lam in Shenzhen.",
+      "viewpoints[0].evidence_quote": "Chinese President Xi Jinping on Tuesday met with General Secretary of the Communist Party of Vietnam Central Committee and Vietnamese President To Lam in Shenzhen."
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/17/content_WS6afbd098c6d00ca5f9a0e575.html",
+      "title": "Xi meets Vietnam's top leader in Shenzhen",
+      "published_at": "2026-11-16T16:00:00+00:00",
+      "source_text_chars": 414,
+      "translated_text_chars": 407
+    }
+  },
+  {
+    "id": "3f41a7a3f5537e7aafd7",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T18:33:52.775161+00:00",
+    "source_url": "https://english.www.gov.cn/news/202610/30/content_WS6ae47c03c6d00ca5f9a0dfcc.html",
+    "reviewed_source_sha256": "30cae43a9ca52987c5faa862c2f5650a0f7d3c0d364c1a3e0ef18c8f7bf12b1a",
+    "source_evidence_fingerprint": "75877fe74013757dc24928fe9dc6bf2c26d25cfefd505d3be25ac2acd4f27250",
+    "review_note": "Restore exact Xinhua wording in both evidence excerpts. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "Gao Zhidan, President Xi Jinping’s Special Envoy and Director of China’s General Administration of Sport, will attend the opening ceremony of the fourth Youth Olympic Games in Dakar, Senegal, on Oct. 31",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Chinese Foreign Ministry spokesperson",
+          "summary": "Announced that Gao Zhidan will attend the Youth Olympic Games opening ceremony as President Xi Jinping’s special envoy.",
+          "target": "Youth Olympic Games in Dakar",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "Gao Zhidan, President Xi Jinping’s Special Envoy and Director of China’s General Administration of Sport, will attend the opening ceremony of the fourth Youth Olympic Games in Dakar, Senegal, on Oct. 31"
+        }
+      ]
+    },
+    "reviewed_source_text": "BEIJING, Oct. 30 -- At the invitation of the government of the Republic of Senegal, President Xi Jinping's Special Envoy and Director of China's General Administration of Sport Gao Zhidan will attend the opening ceremony of the fourth Youth Olympic Games in Dakar, Senegal on Oct. 31, a Chinese foreign ministry spokesperson announced on Friday.",
+    "quote_edits": {
+      "evidence_quote": "President Xi Jinping's Special Envoy and Director of China's General Administration of Sport Gao Zhidan will attend the opening ceremony of the fourth Youth Olympic Games in Dakar, Senegal on Oct. 31",
+      "viewpoints[0].evidence_quote": "President Xi Jinping's Special Envoy and Director of China's General Administration of Sport Gao Zhidan will attend the opening ceremony of the fourth Youth Olympic Games in Dakar, Senegal on Oct. 31"
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/30/content_WS6ae47c03c6d00ca5f9a0dfcc.html",
+      "title": "Xi's special envoy to attend opening ceremony of 4th Youth Olympic Games in Dakar",
+      "published_at": "2026-10-29T16:00:00+00:00",
+      "source_text_chars": 345,
+      "translated_text_chars": 347
+    }
+  },
+  {
+    "id": "42085379946593f99b72",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T18:33:52.777928+00:00",
+    "source_url": "https://english.www.gov.cn/news/202610/12/content_WS6acce4a3c6d00ca5f9a0da04.html",
+    "reviewed_source_sha256": "8ec7d8c081aa506a83a5e3571b24aab378ea656f8a32441ef209850a2c386ac6",
+    "source_evidence_fingerprint": "7d4703986a5477aaaedc6cd218609f5afd49f3e82dd98d49ca9b960885828e0f",
+    "review_note": "Restore exact Xinhua wording in both evidence excerpts. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "Xi said he attaches great importance to the development of China-Estonia relations",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Xi Jinping",
+          "summary": "Xi expressed willingness to strengthen China-Estonia relations through political trust, mutually beneficial cooperation and cultural exchanges.",
+          "target": "China-Estonia relations",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "ready to work with President Madise, taking the 35th anniversary of the establishment of diplomatic relations between the two countries this year as an opportunity to strengthen political mutual trust, expand mutually beneficial cooperation"
+        }
+      ]
+    },
+    "reviewed_source_text": "BEIJING, Oct. 12 -- Chinese President Xi Jinping on Monday extended congratulations to Ulle Madise on her assumption of office as president of Estonia. Xi said that China and Estonia enjoy a traditional friendship and that bilateral relations have maintained steady development in recent years, with continued progress in exchanges and cooperation across various fields, bringing benefits to the two peoples. Xi said that he attaches great importance to the development of China-Estonia relations and stands ready to work with President Madise to take the 35th anniversary of the establishment of diplomatic relations between the two countries this year as an opportunity to enhance political mutual trust, expand mutually beneficial cooperation, deepen people-to-people and cultural exchanges, and continuously enrich the contemporary connotations of bilateral relations.",
+    "quote_edits": {
+      "evidence_quote": "stands ready to work with President Madise to take the 35th anniversary of the establishment of diplomatic relations between the two countries this year as an opportunity to enhance political mutual trust, expand mutually beneficial cooperation, deepen people-to-people and cultural exchanges",
+      "viewpoints[0].evidence_quote": "stands ready to work with President Madise to take the 35th anniversary of the establishment of diplomatic relations between the two countries this year as an opportunity to enhance political mutual trust, expand mutually beneficial cooperation, deepen people-to-people and cultural exchanges"
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/12/content_WS6acce4a3c6d00ca5f9a0da04.html",
+      "title": "Xi congratulates Madise on assuming Estonian presidency",
+      "published_at": "2026-10-11T16:00:00+00:00",
+      "source_text_chars": 872,
+      "translated_text_chars": 837
+    }
+  },
+  {
+    "id": "48f154a1e9628fac5e28",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T18:33:52.780376+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/02/content_WS6ae86d85c6d00ca5f9a0e08d.html",
+    "reviewed_source_sha256": "704e4259a9826413cf066d705b79b7dd524923fa5d41d1c2a286da1f23c8e6cf",
+    "source_evidence_fingerprint": "fd0f4d2c1eb817b45287fba4e9e7f98d4e42b1aeac13a033fec7bfad2a52081d",
+    "review_note": "Restore exact Xinhua wording in both evidence excerpts. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "will co-chair the 37th APEC Ministerial Meeting by video conference in Beijing on Nov. 3",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Foreign Ministry spokesperson",
+          "summary": "Wang Yi and Wang Wentao will co-chair the 37th APEC Ministerial Meeting by video conference.",
+          "target": "APEC Ministerial Meeting",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "Wang Yi ... and Minister of Commerce Wang Wentao will co-chair the 37th APEC Ministerial Meeting"
+        }
+      ]
+    },
+    "reviewed_source_text": "BEIJING, Nov. 2 -- Wang Yi, member of the Political Bureau of the Communist Party of China Central Committee and Minister of Foreign Affairs, and Minister of Commerce Wang Wentao will co-chair the 37th APEC Ministerial Meeting via video conference in Beijing on Nov. 3, a foreign ministry spokesperson announced on Monday.",
+    "quote_edits": {
+      "evidence_quote": "Wang Yi, member of the Political Bureau of the Communist Party of China Central Committee and Minister of Foreign Affairs, and Minister of Commerce Wang Wentao will co-chair the 37th APEC Ministerial Meeting via video conference in Beijing on Nov. 3",
+      "viewpoints[0].evidence_quote": "Wang Yi, member of the Political Bureau of the Communist Party of China Central Committee and Minister of Foreign Affairs, and Minister of Commerce Wang Wentao will co-chair the 37th APEC Ministerial Meeting via video conference in Beijing on Nov. 3"
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/02/content_WS6ae86d85c6d00ca5f9a0e08d.html",
+      "title": "Chinese foreign minister, commerce minister to co-chair 37th APEC Ministerial Meeting",
+      "published_at": "2026-11-01T16:00:00+00:00",
+      "source_text_chars": 322,
+      "translated_text_chars": 319
+    }
+  }
+]
