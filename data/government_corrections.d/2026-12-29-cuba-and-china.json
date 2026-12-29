@@ -1,0 +1,93 @@
+[
+  {
+    "id": "88b084a581216861c942",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T08:34:37.462166+00:00",
+    "source_url": "https://www.canada.ca/en/global-affairs/news/2026/12/joint-statement-by-the-foreign-ministers-of-canada-brazil-and-mexico-on-the-situation-in-cuba.html",
+    "reviewed_source_sha256": "d9a23bd12450508818043648a27a4d40dc9ce55f6d4b81f5b3c8b59b03e74f8e",
+    "source_evidence_fingerprint": "646a23af096b9add1f32572648e3ec8521f70cb71b6637bea5d04a7d8fae1b62",
+    "reviewed_identity": {
+      "url": "https://www.canada.ca/en/global-affairs/news/2026/12/joint-statement-by-the-foreign-ministers-of-canada-brazil-and-mexico-on-the-situation-in-cuba.html",
+      "title": "Joint statement by the foreign ministers of Canada, Brazil, and Mexico on the situation in Cuba",
+      "published_at": "2026-12-28T05:00:00+00:00",
+      "source_text_chars": 1454,
+      "translated_text_chars": 1454
+    },
+    "source_text_sha256": "d9a23bd12450508818043648a27a4d40dc9ce55f6d4b81f5b3c8b59b03e74f8e",
+    "copy_only": true,
+    "review_scope": [
+      "ticker_message"
+    ],
+    "copy_before": {
+      "ticker_message": "Canada, Brazil and Mexico urge restraint after reported U.S. strikes in Cuba and call for respect for Cubanian?"
+    },
+    "ticker_message": "Canada, Brazil and Mexico urge restraint and respect for Cuban sovereignty after U.S. strikes in Cuba.",
+    "review_note": "Full joint statement confirms restraint, sovereignty and location. Replace the malformed final word and incomplete clause."
+  },
+  {
+    "id": "6c8de513d7442c7a7a8a",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T08:34:37.464157+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/27/content_WS6b096fd9c6d00ca5f9a0ea39.html",
+    "reviewed_source_sha256": "69bbb24bf9ed81fd3d20aed274d8bda7ba78bf81908990c575ab21544305860c",
+    "source_evidence_fingerprint": "b7d3e8ca4e84af5350f05fd198dc95fe8840321899a6106da949167a37c022e7",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/27/content_WS6b096fd9c6d00ca5f9a0ea39.html",
+      "title": "China's State Council appoints, removes officials",
+      "published_at": "2026-11-26T16:00:00+00:00",
+      "source_text_chars": 501,
+      "translated_text_chars": 491
+    },
+    "review_note": "Restore the original word order on appointments.",
+    "quote_context": {
+      "evidence_quote": "Lyu Wuqin was appointed vice minister of public security.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "China’s State Council",
+          "summary": "The State Council announced appointments and removals of several officials, including in public security, the Xinjiang Production and Construction Corps, and China Media Group.",
+          "target": "Appointments and removals of officials",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "China’s State Council announced on Friday the appointment and removal of several officials."
+        }
+      ]
+    },
+    "reviewed_source_text": "BEIJING, Nov. 27 -- China's State Council announced the appointment and removal of several officials on Friday. Lyu Wuqin was appointed vice minister of public security. Yang Hongbin was appointed deputy commander of the Xinjiang Production and Construction Corps and vice general manager of China Xinjian Group. Ren Guangpeng was appointed deputy political commissar of the Xinjiang Production and Construction Corps. Xing Bo, female, was removed from the post of vice president of China Media Group.",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "China's State Council announced the appointment and removal of several officials on Friday."
+    }
+  },
+  {
+    "id": "f301589352c14a329cd6",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T08:34:37.464657+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/25/content_WS6b06c4b4c6d00ca5f9a0e99f.html",
+    "reviewed_source_sha256": "5ab824f14b57a92a29cb810b2d90f6c0c3423ee5154aacf486092c4f992a7860",
+    "source_evidence_fingerprint": "8b31a8d641ed90d6dba720744f8c6e4c3d5d98961f565d3fe852e99450fd6eaf",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/25/content_WS6b06c4b4c6d00ca5f9a0e99f.html",
+      "title": "China, U.S. hold first agricultural working group meeting under Board of Trade",
+      "published_at": "2026-11-24T16:00:00+00:00",
+      "source_text_chars": 726,
+      "translated_text_chars": 729
+    },
+    "review_note": "Restore the official description of the working group’s plans.",
+    "quote_context": {
+      "evidence_quote": "Both sides will continue to strengthen communication through the working group and work toward addressing each other’s concerns in the agricultural sector",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "China’s Ministry of Commerce",
+          "summary": "The two sides discussed agricultural regulation, market access and trade, and will continue communicating to address concerns and promote stable economic and trade relations.",
+          "target": "China-U.S. agricultural and trade relations",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Both sides will continue to strengthen communication through the working group and work toward addressing each other’s concerns in the agricultural sector to promote the sound, stable and sustainable development of China-U.S. economic and trade relations"
+        }
+      ]
+    },
+    "reviewed_source_text": "BEIJING, Nov. 25 -- China and the United States held the first meeting of their agricultural working group under the China-U.S. Board of Trade in Beijing from Monday to Tuesday, according to China's Ministry of Commerce. Guided by the important consensus reached by the two heads of state, the two sides held candid, in-depth and constructive discussions on issues including agricultural product regulation, market access and agricultural trade, the ministry said. Both sides will continue to strengthen communication through the working group and work toward addressing each other's concerns in the agricultural sector to promote sound, stable and sustainable development of China-U.S. economic and trade relations, it added.",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "Both sides will continue to strengthen communication through the working group and work toward addressing each other's concerns in the agricultural sector to promote sound, stable and sustainable development of China-U.S. economic and trade relations"
+    }
+  }
+]

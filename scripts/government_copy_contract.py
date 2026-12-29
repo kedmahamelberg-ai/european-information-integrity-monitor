@@ -282,7 +282,16 @@ def ticker_tail_issues(source, fields):
     words = value.split() if isinstance(value, str) else []
     if len(words) >= 18:
         tail = words[-1].rstrip('.,!')
-        if (_INCOMPLETE_TICKER.fullmatch(words[-1]) or
+        # At the cap a declarative clause may end in a guessed adjective
+        # and a question mark. Preserve source terms and real questions.
+        suspect = (words[-2].casefold() in {'for', 'of', 'to', 'with', 'in'}
+                   and re.fullmatch(r'[A-Za-z-]+[?]', tail)
+                   and words[0].casefold() not in {
+                       'who', 'what', 'when', 'where', 'why', 'how', 'which',
+                       'can', 'could', 'will', 'would', 'should', 'is', 'are',
+                       'do', 'does', 'did', 'has', 'have'}
+                   and not re.search(r'\b' + re.escape(tail[:-1]) + r'\b', source or '', re.I))
+        if (suspect or _INCOMPLETE_TICKER.fullmatch(words[-1]) or
                 (_TICKER_TAIL.search(tail) and tail.casefold() not in (source or '').casefold())):
             yield {'field': 'ticker_message', 'artifact': tail}
 
