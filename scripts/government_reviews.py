@@ -284,15 +284,24 @@ def reviewed_quote_patch(item, correction, *, prior_viewpoints=None, prior_evide
     patch = {**after, "source_text_sha256": digest}
     if "speaker_copy_before" in correction:
         prior_copy = correction["speaker_copy_before"]
-        revised = {
-            "english_summary": ("Chinese Commerce Minister Wang Wentao urged APEC members to support free trade "
-                                "and innovation and coordinate digital trade rules. He warned of growing risks "
-                                "of fragmentation in industrial and supply chains. Wang Yi co-chaired the meeting."),
-            "ticker_message": "Wang Wentao urges APEC members to support free trade and coordinate digital trade rules.",
-        }
-        if (digest != "25823ca0a0b6aafa0325c406be1c8d4c95399b29a3f864476ccd4dc8b8b89d9e"
-                or item.get("id") != "577e4dd0b58950bcd532"
-                or not isinstance(prior_copy, dict) or set(prior_copy) != set(revised)
+        key = (item.get("id"), digest)
+        if key == ("63fc7c438f00a636dc29", "fbdb0ccc84f346e55bbe8fd5867d75a1d949421d4d0f03ecd960d70fcb1c3798"):
+            revised = {
+                "english_summary": ("In Beijing, Wang Yi thanked Djibouti for backing the one-China principle "
+                                    "and offered cooperation to ease regional tensions. Djibouti’s foreign minister "
+                                    "Abdoulkader Houssein Omar supported dialogue and peaceful dispute resolution."),
+                "ticker_message": "Wang Yi offers to work with Djibouti to ease regional tensions.",
+            }
+        elif key == ("577e4dd0b58950bcd532", "25823ca0a0b6aafa0325c406be1c8d4c95399b29a3f864476ccd4dc8b8b89d9e"):
+            revised = {
+                "english_summary": ("Chinese Commerce Minister Wang Wentao urged APEC members to support free trade "
+                                    "and innovation and coordinate digital trade rules. He warned of growing risks "
+                                    "of fragmentation in industrial and supply chains. Wang Yi co-chaired the meeting."),
+                "ticker_message": "Wang Wentao urges APEC members to support free trade and coordinate digital trade rules.",
+            }
+        else:
+            return None
+        if (not isinstance(prior_copy, dict) or set(prior_copy) != set(revised)
                 or {key: item.get(key) for key in revised} not in (prior_copy, revised)):
             return None
         patch.update(revised)

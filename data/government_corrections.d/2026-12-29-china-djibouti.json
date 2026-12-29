@@ -1,0 +1,48 @@
+[
+  {
+    "id": "63fc7c438f00a636dc29",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T20:43:40.031965+00:00",
+    "source_url": "https://english.www.gov.cn/news/202610/22/content_WS6ad964e8c6d00ca5f9a0de4d.html",
+    "reviewed_source_sha256": "fbdb0ccc84f346e55bbe8fd5867d75a1d949421d4d0f03ecd960d70fcb1c3798",
+    "source_evidence_fingerprint": "5b88aa0e9cb9afec0a5e4d09a8cfa64d319ddcbf75e18ad5876d15032cd9be8d",
+    "review_note": "Wang expressed willingness to cooperate to ease tensions. Omar supported peaceful dispute resolution and dialogue. No joint pledge was announced.",
+    "quote_context": {
+      "evidence_quote": "China is willing to work with Djibouti and other countries to strengthen communication and cooperation, ease tensions, and earnestly safeguard regional peace and stability",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Wang Yi",
+          "summary": "China seeks cooperation with Djibouti and others to ease regional tensions and safeguard peace and stability.",
+          "target": "Regional peace and stability",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China is willing to work with Djibouti and other countries to strengthen communication and cooperation, ease tensions, and earnestly safeguard regional peace and stability"
+        },
+        {
+          "speaker": "Abdoulkader Houssein Omar",
+          "summary": "Djibouti supports peaceful dispute resolution and is willing to strengthen dialogue with China on international issues.",
+          "target": "International disputes and cooperation with China",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Djibouti is ready to strengthen communication and dialogue with China on international issues."
+        }
+      ]
+    },
+    "reviewed_source_text": "Chinese Foreign Minister Wang Yi, also a member of the Political Bureau of the Communist Party of China Central Committee, meets with Abdoulkader Houssein Omar, Minister of Foreign Affairs and International Cooperation of Djibouti, in Beijing, capital of China, Oct. 21, 2026. [Photo/Xinhua] BEIJING, Oct. 21 -- Chinese Foreign Minister Wang Yi met with Abdoulkader Houssein Omar, Minister of Foreign Affairs and International Cooperation of Djibouti, in Beijing on Wednesday. Wang, also a member of the Political Bureau of the Communist Party of China Central Committee, said that under the strategic guidance of the two heads of state, China-Djibouti relations have maintained a healthy and stable momentum of development. He noted that political mutual trust has deepened and that cooperation across various fields has brought benefits to the people of Djibouti. China appreciates Djibouti's adherence to the one-China principle and hopes that Djibouti will continue to firmly support China on issues concerning its core interests, Wang said. Wang said that China values the comprehensive strategic partnership between China and Djibouti and is willing to further deepen pragmatic cooperation with Djibouti, adding that both sides should give full play to China's zero-tariff policy and Djibouti's geographical advantages. China encourages its enterprises to invest and operate in Djibouti, Wang added. Since the beginning of this year, Wang said, China has proposed four principles on the constructive participation of relevant parties in the resolution of African hotspot issues, and proposed a series of initiatives on promoting peace and security in the Middle East. These efforts, he noted, demonstrate China's role as a responsible major country and align with people's aspirations for peace in the region. China is willing to work with Djibouti and other countries to enhance communication and cooperation, strive to ease tensions, and earnestly maintain peace and stability in the region, Wang said. Omar said that since the establishment of diplomatic relations between the two countries, Djibouti has been developing relations with China based on the principles of mutual trust and mutual respect for each other's core interests, adding that Djibouti is willing to further enrich the connotation of the comprehensive strategic partnership between the two countries. Omar expressed the appreciation of Djibouti for China's contributions to promoting lasting world peace, adding that the two countries share broad consensus on abiding by the purposes of the UN Charter and peacefully resolving disputes, and Djibouti stands ready to enhance communication and dialogue with China on international issues. Chinese Foreign Minister Wang Yi, also a member of the Political Bureau of the Communist Party of China Central Committee, meets with Abdoulkader Houssein Omar, Minister of Foreign Affairs and International Cooperation of Djibouti, in Beijing, capital of China, Oct. 21, 2026. [Photo/Xinhua]",
+    "quote_edits": {
+      "evidence_quote": "China is willing to work with Djibouti and other countries to enhance communication and cooperation, strive to ease tensions, and earnestly maintain peace and stability in the region, Wang said.",
+      "viewpoints[0].evidence_quote": "China is willing to work with Djibouti and other countries to enhance communication and cooperation, strive to ease tensions, and earnestly maintain peace and stability in the region, Wang said.",
+      "viewpoints[1].evidence_quote": "Djibouti stands ready to enhance communication and dialogue with China on international issues."
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/22/content_WS6ad964e8c6d00ca5f9a0de4d.html",
+      "title": "Chinese FM meets Djibouti's counterpart",
+      "published_at": "2026-10-21T16:00:00+00:00",
+      "source_text_chars": 3006,
+      "translated_text_chars": 2888
+    },
+    "speaker_copy_before": {
+      "ticker_message": "China and Djibouti pledge dialogue and cooperation to ease tensions and support regional peace.",
+      "english_summary": "Wang Yi met Djibouti’s foreign minister in Beijing, reaffirming the countries’ strategic partnership and discussing trade, investment, regional peace and security, and international cooperation. Omar welcomed deeper ties and highlighted shared support for the UN Charter and peaceful dispute resolution."
+    }
+  }
+]
