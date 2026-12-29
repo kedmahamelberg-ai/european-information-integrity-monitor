@@ -1,0 +1,68 @@
+[
+  {
+    "id": "29090e345cdc8e55fdf2",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T11:36:06.163200+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/17/content_WS6afc010ac6d00ca5f9a0e5a0.html",
+    "reviewed_source_sha256": "1e751ac4f34148d7cd5019c62f3081904cda6e6b865cf865bb6d739a1f499cf5",
+    "reviewed_source_text": "BEIJING, Nov. 17 -- A study guide on Xi Jinping Thought on the Rule of Law, designed for officials of the Communist Party of China (CPC), has recently been published and distributed nationwide. Compiled by the Office of the Commission for Overall Law-Based Governance of the CPC Central Committee, the book consists of an introduction and 12 chapters. It reviews major progress and achievements in the new era in legislation, law enforcement, the judiciary, law observance and foreign-related rule of law. The book also explains the significance, core principles, essence and practical requirements of Xi Jinping Thought on the Rule of Law. Its publication is expected to help CPC members and officials deepen their understanding of the thought and better use the thought to guide their thinking, inform their practice and advance their work. It is also expected to contribute to building a more complete system of socialist rule of law with Chinese characteristics and building a socialist country under the rule of law at a higher level. The book was jointly published by the People's Publishing House and the Law Press.",
+    "source_evidence_fingerprint": "0eaa144861eb872d6aee5c82ad0f1eee03d1ec08d17f73be0bc0bb6c260ac008",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/17/content_WS6afc010ac6d00ca5f9a0e5a0.html",
+      "title": "Study guide for CPC officials on Xi Jinping Thought on the Rule of Law published",
+      "published_at": "2026-11-16T16:00:00+00:00",
+      "source_text_chars": 1122,
+      "translated_text_chars": 1112
+    },
+    "quote_context": {
+      "evidence_quote": "A study guide on Xi Jinping Thought on the Rule of Law, designed for officials of the Communist Party of China (CPC), has recently been published and distributed nationwide.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Article",
+          "summary": "The guide is expected to deepen officials’ understanding of Xi Jinping Thought on the Rule of Law and support development of China’s rule-of-law system.",
+          "target": "CPC members and officials; China’s rule-of-law system",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Its publication is expected to help CPC members and officials deepen their understanding of the thought and better use it to guide their thinking, inform their practice and advance their work."
+        }
+      ]
+    },
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "Its publication is expected to help CPC members and officials deepen their understanding of the thought and better use the thought to guide their thinking, inform their practice and advance their work."
+    },
+    "review_note": "Restore the exact English phrasing of the official report in the nested quotation."
+  },
+  {
+    "id": "e17030a17347bfae8ded",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T11:36:06.164134+00:00",
+    "source_url": "https://english.www.gov.cn/news/202610/09/content_WS6ac8dc11c6d00ca5f9a0d95e.html",
+    "reviewed_source_sha256": "a6b30ece17ef317edf7a2d71f0e9a9aa2acde941a8f672f399c3eb43c54cbb66",
+    "reviewed_source_text": "Chinese State Councilor Shen Yiqin meets with the Chinese delegation to the Aichi-Nagoya Asian Games, in Beijing, capital of China, Oct. 9, 2026. [Photo/Xinhua] BEIJING, Oct. 9 -- Chinese State Councilor Shen Yiqin urged Chinese athletes to build on their experiences from the 20th Asian Games and continue working hard in preparation for the 2028 Olympic Games. Shen made the remarks on Friday in Beijing during a meeting with the Chinese delegation to the Aichi-Nagoya Asian Games, which concluded on Sunday. China topped the medal table for the 12th consecutive edition, collecting 169 gold, 89 silver and 83 bronze medals to achieve its best medal haul at an overseas Asian Games. Shen extended her congratulations to the delegation for its brilliant performances, saying the athletes had brought glory to the country and its people through their patriotism, determination, teamwork, confidence and sportsmanship. With less than two years remaining before the 2028 Los Angeles Olympic Games, Shen urged athletes to address their shortcomings and weaknesses, maintain their preparations and further strengthen China's position as a leading Olympic sporting nation. Chinese State Councilor Shen Yiqin meets with the Chinese delegation to the Aichi-Nagoya Asian Games, in Beijing, capital of China, Oct. 9, 2026. [Photo/Xinhua]",
+    "source_evidence_fingerprint": "5e05c66ff18f586d8d9a528f3b741f5b431ee2e71f77115a912defc4b76fa8cf",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/09/content_WS6ac8dc11c6d00ca5f9a0d95e.html",
+      "title": "Chinese state councilor urges athletes to step up preparations for 2028 Olympics",
+      "published_at": "2026-10-08T16:00:00+00:00",
+      "source_text_chars": 1328,
+      "translated_text_chars": 1297
+    },
+    "quote_context": {
+      "evidence_quote": "Shen urged athletes to address their shortcomings and weaknesses, maintain their preparations and further strengthen China's position as a leading Olympic sporting nation.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Shen Yiqin",
+          "summary": "She congratulated the athletes and urged continued preparation for the 2028 Olympics and stronger Chinese sporting performance.",
+          "target": "Chinese athletes and delegation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Shen congratulated the delegation on its outstanding performances"
+        }
+      ]
+    },
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "Shen extended her congratulations to the delegation for its brilliant performances, saying the athletes had brought glory to the country and its people through their patriotism, determination, teamwork, confidence and sportsmanship. With less than two years remaining before the 2028 Los Angeles Olympic Games, Shen urged athletes to address their shortcomings and weaknesses, maintain their preparations and further strengthen China's position as a leading Olympic sporting nation."
+    },
+    "review_note": "Restore the exact English phrasing of the official report in the nested quotation."
+  }
+]
