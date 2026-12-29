@@ -1,0 +1,68 @@
+[
+  {
+    "id": "f55977b202636d3faddb",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T07:37:00.960607+00:00",
+    "source_url": "https://english.www.gov.cn/news/202610/19/content_WS6ad5dd29c6d00ca5f9a0dcad.html",
+    "reviewed_source_sha256": "efb2e13c0905f86738eca9e52fbee18ad69ab3fc96c9b6684dee33ee800b9c9e",
+    "source_evidence_fingerprint": "d99da1a73487934b53f4e8b88ebaf1c8591aecd9dac4a00b06eb324a5e272a8b",
+    "review_note": "Restore the official description of commercial distribution efficiency.",
+    "quote_context": {
+      "evidence_quote": "the guidelines call for integrating AI into product development, design, manufacturing and marketing",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Nine Chinese government departments",
+          "summary": "The guidelines promote AI and other advanced technologies in commerce to upgrade consumption and improve commercial distribution efficiency.",
+          "target": "China’s commercial sector and consumers",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "efforts to upgrade consumption and improve the efficiency of commercial distribution"
+        }
+      ]
+    },
+    "reviewed_source_text": "BEIJING, Oct. 19 -- China has released new guidelines to promote the application of artificial intelligence (AI) and other advanced technologies in commerce, as part of efforts to upgrade consumption and improve commercial distribution efficiency. These guidelines, jointly issued by nine government departments, including the Ministry of Commerce, outline 18 measures covering goods consumption, services consumption, commercial distribution, innovative business applications and policy support. To upgrade consumer goods, the guidelines call for integrating AI into product development, design, manufacturing and marketing, expanding the supply of smart devices and robots, and encouraging flexible manufacturing and AI-powered customization. In the services sector, these guidelines support the application of AI in healthcare and smart elderly care services, the digital transformation of catering businesses, and pilot applications of AI in culture and tourism. In commercial distribution, the measures include promoting smart warehouses, intelligent logistics equipment and unmanned delivery, alongside digital upgrades in wholesale and retail businesses. The guidelines also call for developing commercial AI agents for shopping assistance, business operations and logistics, expanding applications of embodied intelligence, and creating virtual shopping experiences. They additionally outline support for technology standards, digital infrastructure and financing. In June, the Ministry of Commerce and seven other government departments released guidelines containing 17 measures to promote \"AI plus consumption,\" focusing on smart products, AI-enabled services and new consumption scenarios. China's retail sales of consumer goods rose 1.1 percent year on year to 37 trillion yuan (about 5.5 trillion U.S. dollars) in the first three quarters of 2026, while retail sales of services increased 5 percent, outpacing the 1-percent growth in retail sales of goods, official data released on Monday showed.",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "China has released new guidelines to promote the application of artificial intelligence (AI) and other advanced technologies in commerce, as part of efforts to upgrade consumption and improve commercial distribution efficiency"
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/19/content_WS6ad5dd29c6d00ca5f9a0dcad.html",
+      "title": "China unveils new measures to boost technology-driven innovation in commerce",
+      "published_at": "2026-10-18T16:00:00+00:00",
+      "source_text_chars": 2011,
+      "translated_text_chars": 1988
+    }
+  },
+  {
+    "id": "28d0fa8d7940e8ae797e",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T07:37:00.961340+00:00",
+    "source_url": "https://english.www.gov.cn/news/202610/20/content_WS6ad76e83c6d00ca5f9a0dda6.html",
+    "reviewed_source_sha256": "7b63d3c333898761861ee7c0eddd289a97d988eafc67dbd0ee88aa49d7950999",
+    "source_evidence_fingerprint": "9e7c50aad311f67755ecf67d621247e43bfb46a9f58e0a897dc251d35de47900",
+    "review_note": "Restore the exact manufacturing-chain clause attributed to Wang Weiming.",
+    "quote_context": {
+      "evidence_quote": "China is drafting policies for next-generation smart manufacturing to deepen the integration of artificial intelligence (AI) and manufacturing",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Wang Weiming, MIIT chief engineer",
+          "summary": "China is developing policies to integrate AI into manufacturing and expand smart-factory capabilities, aiming to improve efficiency and meet market demand.",
+          "target": "China's smart-manufacturing policy and industry",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "the measures aim to integrate AI throughout the manufacturing chain and develop new manufacturing models that help companies reduce costs, improve efficiency and better meet diverse market demand."
+        }
+      ]
+    },
+    "reviewed_source_text": "BEIJING, Oct. 20 -- China is drafting policies for next-generation smart manufacturing to deepen the integration of artificial intelligence (AI) and manufacturing, the Ministry of Industry and Information Technology (MIIT) said Tuesday. Wang Weiming, MIIT chief engineer, told a press conference that the measures aim to integrate AI across the entire manufacturing chain and develop new manufacturing models that help firms cut costs, raise efficiency and better meet diverse market demands. To that end, a tiered approach will be taken to build smart factories and upgrade equipment, with basic and advanced factories expanding digital systems and AI use while top-tier plants explore next-generation architectures and future manufacturing models. Support will also target smarter machine tools, robots, inspection and control equipment, as well as industry-specific models and industrial AI agents, Wang said. Beyond domestic efforts, China will expand international cooperation in smart manufacturing, leveraging mechanisms such as BRICS to share standards and experience, and help partners build smart factories, he added. These measures reinforce and expand upon prior accomplishments. China has already built over 13,000 advanced-level smart factories, and more than 1,000 application scenarios have been formed across 20 industries including steel, automobiles and pharmaceuticals, Wang noted. Underpinning this push is a solid infrastructure base. By the end of September, China's smart computing power reached 2,592 EFLOPS, up 146 percent year on year. EFLOPS refers to a unit measuring computing performance, with each unit representing 1 quintillion floating-point operations per second. Latest data from the National Bureau of Statistics (NBS) showed that China's gross domestic product (GDP) grew 4.6 percent year on year in the first three quarters to more than 107 trillion yuan (about 15.9 trillion U.S. dollars), with the manufacturing sector accounting for 25.7 percent of GDP. New growth drivers have become a key engine of industrial growth. In the first three quarters, high-tech and digital manufacturing made up over 20 percent of industrial value-added output but generated more than half of industrial growth, NBS data showed.",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "the measures aim to integrate AI across the entire manufacturing chain and develop new manufacturing models that help firms cut costs, raise efficiency and better meet diverse market demands"
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/20/content_WS6ad76e83c6d00ca5f9a0dda6.html",
+      "title": "China mulls policies to accelerate smart manufacturing",
+      "published_at": "2026-10-19T16:00:00+00:00",
+      "source_text_chars": 2252,
+      "translated_text_chars": 2276
+    }
+  }
+]
