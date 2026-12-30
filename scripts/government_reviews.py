@@ -431,6 +431,25 @@ def reviewed_quote_patch(item, correction, *, legacy_excerpt=False, prior_viewpo
                 or {key: item.get(key) for key in revised} not in (prior_copy, revised)):
             return None
         patch.update(revised)
+    if "crossing_scope_before" in correction:
+        # Keep the original label decision and literal excerpts bound together.
+        # Neither a border crossing nor broad cooperation establishes a
+        # protective measure, essential service or security agreement.
+        prior = correction["crossing_scope_before"]
+        fields = {"related","relevance","topics","primary_narrative","secondary_narratives","short_rationale"}
+        if (item.get("id") != "a43b0ef775423fa9cb9d"
+                or digest != "4066ecef2d1d86d2db7cefd71c3df4b1ed117a65d0e70377358000972bb85402"
+                or not isinstance(prior, dict) or set(prior) != fields
+                or prior["topics"] != ["critical_infrastructure","diplomacy_alliances"]
+                or item.get("topic_evidence") or before["roles"]
+                or set(edits) != {"evidence_quote","viewpoints[0].evidence_quote"}):
+            return None
+        revised = dict(related=False, relevance="not_related", topics=[],
+                       primary_narrative="none_unclear", secondary_narratives=[],
+                       short_rationale="Li promoted trade, travel and closer bilateral ties. He described no essential service dependent on the bridge or specific joint security measure.")
+        if {k:item.get(k) for k in fields} not in (prior, revised):
+            return None
+        patch.update(revised)
     if "institutional_security_review" in correction:
         # Keep the second decision independent from the evidence-only review.
         prior = correction["institutional_security_review"]
