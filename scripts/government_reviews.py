@@ -51,7 +51,12 @@ def load_confirmed_corrections(path):
             old = legacy_by_id.get(row['id'])
             # A quote-only repair can coexist with a legacy summary or viewpoint review.
             # No labels, human edits or alternative source revisions can be merged.
-            if old and row.get('legacy_literal_excerpt') is True:
+            if old and row.get('sector_list_reassessment') is True:
+                if (old != row.get('prior_review') or old.get('review_origin') != 'source_reviewed_agent'
+                        or old.get('review_decision') != 'remove_incidental_artificial_intelligence_topic_after_full_source_review'):
+                    raise ValueError(f'Stale prior AI review: {addition}')
+                old['sector_review_followup'] = row
+            elif old and row.get('legacy_literal_excerpt') is True:
                 keys = {'id','review_origin','source_url','source_evidence_fingerprint'}
                 if (set(old) - keys not in ({'viewpoints'}, {'viewpoints','ai_broad_list_followup'})
                         or old.get('review_origin') != 'source_reviewed_agent'
@@ -468,6 +473,35 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                 item.pop(field, None)
         correction = by_id.get(item.get("id"))
         if not correction:
+            continue
+        if 'sector_review_followup' in correction:
+            prior = dict(correction)
+            review = prior.pop('sector_review_followup')
+            body = review.get('reviewed_source_text', '')
+            digest = '617d5d43ea3f349fb80e069a98ad200779e9fe475fd9e243155316baff04f5d9'
+            before = dict(topics=prior['topics'], secondary_narratives=prior['topics'][1:],
+                          short_rationale=prior['short_rationale'])
+            after = dict(topics=['diplomacy_alliances','technology_supply_chains'],
+                         secondary_narratives=['technology_supply_chains'],
+                         short_rationale='Xi urged dialogue to preserve regional stability and called for keeping supply chains open. He proposed AI cooperation to support growth without linking it to a security measure.')
+            if (item['id'] != '8a3a580f187cb644fc35' or review.get('prior_review') != prior
+                    or review.get('review_origin') != 'source_reviewed_agent'
+                    or item.get('url') != review.get('source_url')
+                    or prior.get('source_evidence_fingerprint') != source_evidence_fingerprint(item)
+                    or item.get('classification_status') != 'provisional'
+                    or item.get('primary_narrative') != 'diplomacy_alliances'
+                    or not item.get('source_reviewed') or not item.get('related')
+                    or any(item.get(k) for k in ('human_reviewed','topic_evidence',
+                            'model_evaluation_hold','source_revision_pending','withhold_reason'))
+                    or not isinstance(body,str) or len(body) != item.get('source_text_chars')
+                    or hashlib.sha256(body.encode()).hexdigest() != digest
+                    or review.get('reviewed_source_sha256') != digest
+                    or item.get('source_text_sha256') not in (None,digest)
+                    or {k:item.get(k) for k in before} not in (before,after)):
+                stale.append(item['id'])
+                continue
+            item.update(after, source_text_sha256=digest)
+            applied.append(item['id'])
             continue
         if 'literal_excerpt_followup' in correction:
             # Replay the existing decision on a copy. Do not let replay hide

@@ -4624,6 +4624,12 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                  "threat, dependency or protective measure before selecting "
                  "food_security; do not infer that connection from the agency "
                  "name or an existing certificate's purpose.")
+        task += (" In summit speeches, test each field of cooperation separately. Public health, "
+                 "food security and energy in a list do not establish protective measures. "
+                 "Distinguish a general green transition or investment opportunity from an "
+                 "environmental hazard or financial safeguard. Retain separately stated action "
+                 "to keep essential supply chains open. Explain growth-oriented AI cooperation "
+                 "accurately even when it has no stated security role.")
         task += (" Review protective actions independently of the headline and other topics. "
                  "An explicit instruction to modernize mine or large-plant equipment, introduce "
                  "monitoring and prevent industrial accidents can independently support "
