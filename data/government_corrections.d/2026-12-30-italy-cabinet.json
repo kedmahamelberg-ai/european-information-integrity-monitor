@@ -1,0 +1,34 @@
+[
+  {
+    "id": "1bdd2b37fcb3e4ef428c",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30T12:43:27.368376+00:00",
+    "source_url": "https://www.governo.it/it/articolo/consiglio-dei-ministri-n-204/33373",
+    "reviewed_source_sha256": "554364388be7b2fc4365ed34a3ac6df0f95edae8008e9fc2a28d368b61fc966c",
+    "source_text_sha256": "554364388be7b2fc4365ed34a3ac6df0f95edae8008e9fc2a28d368b61fc966c",
+    "source_evidence_fingerprint": "43fe92065e3b0d2dfbab1417d2ac4f429305e412580d6237290300c903ec3e93",
+    "reviewed_identity": {
+      "url": "https://www.governo.it/it/articolo/consiglio-dei-ministri-n-204/33373",
+      "title": "Consiglio dei Ministri n. 204",
+      "published_at": "2026-12-29T16:25:20+00:00",
+      "source_text_chars": 7230,
+      "translated_text_chars": 6666
+    },
+    "review_note": "Read notice and complete communiqué 204. Identify both officeholders, preliminary status, housing decision and cyber priority. Preserve parliamentary condition.",
+    "review_scope": [
+      "english_summary"
+    ],
+    "reviewed_fields_before": {
+      "english_summary": "Italy’s Council of Ministers extended authorisation for Ukraine aid transfers through 2027, subject to parliamentary guidance, and made senior security appointments effective in 2027."
+    },
+    "review_preconditions": {
+      "classification_status": [
+        "provisional"
+      ],
+      "relevance": [
+        "related"
+      ]
+    },
+    "english_summary": "Subject to parliamentary guidance, Italy extended authorisation for Ukraine equipment transfers through 2027, prioritising cyber and air defence. Ministers provisionally approved capital-market changes, expanded housing investment and appointed Demetrio Martino as anti-racketeering and anti-usury commissioner and Umberto Sirico to lead the Guardia di Finanza."
+  }
+]
