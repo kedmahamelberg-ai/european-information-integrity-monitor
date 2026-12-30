@@ -1,0 +1,108 @@
+{
+  "988bc52e00995f14128a": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/19/content_WS6afe6164c6d00ca5f9a0e70d.html",
+    "title": "China is advocate, promoter, forerunner in Asia-Pacific economic cooperation: Xi",
+    "published_at": "2026-11-18T16:00:00+00:00",
+    "published_date": "2026-11-19",
+    "publication_precision": "day",
+    "id": "988bc52e00995f14128a",
+    "english_summary": "At the APEC leaders’ meeting in Shenzhen, Xi urged wider AI use and digital infrastructure investment, stronger trade and connectivity, and cooperation on energy, food security and a green transition.",
+    "relevance": "related",
+    "topics": [
+      "diplomacy_alliances",
+      "economic_financial_security",
+      "technology_supply_chains",
+      "energy",
+      "food_security",
+      "artificial_intelligence",
+      "climate_environment"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "Xi stressed the importance of development, calling on regional economies to advance cooperation on energy and food security",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Chinese President Xi Jinping",
+        "summary": "Xi advocated stronger Asia-Pacific economic cooperation, including trade and investment facilitation, digital infrastructure and AI adoption, and cooperation on energy, food security and low-carbon development.",
+        "target": "APEC economies and Asia-Pacific cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Xi said efforts should be made to facilitate trade and investment, advance digitalization, and lower barriers to them."
+      }
+    ],
+    "confidence": 0.94,
+    "short_rationale": "Xi makes concrete calls for regional cooperation on energy and food security, alongside trade, infrastructure, digitalization and low-carbon development. The AI application call is a substantive proposal, not a passing mention.",
+    "ticker_message": "Xi urges wider AI use and stronger Asia-Pacific trade, connectivity, energy and food-security cooperation.",
+    "related": true,
+    "primary_narrative": "diplomacy_alliances",
+    "secondary_narratives": [
+      "economic_financial_security",
+      "technology_supply_chains",
+      "energy",
+      "food_security",
+      "artificial_intelligence",
+      "climate_environment"
+    ],
+    "classification_status": "provisional",
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 1320,
+    "translated_text_chars": 1312,
+    "translation_complete": true,
+    "human_reviewed": false,
+    "source_reviewed": true,
+    "source_text_sha256": "4169a890ffbe114a7a5c82188f29f9b847a88671213e064232d8b24361273f20",
+    "ai_announcement": {
+      "status": "legacy_security_ai",
+      "reason": "existing_ai_topic"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "991cb0810406d22e3082": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/27/content_WS6b098a0dc6d00ca5f9a0ea40.html",
+    "title": "China unveils plan to strengthen science popularization for basic research",
+    "published_at": "2026-11-26T16:00:00+00:00",
+    "published_date": "2026-11-27",
+    "publication_precision": "day",
+    "id": "991cb0810406d22e3082",
+    "english_summary": "Five Chinese institutions issued a plan to improve public outreach on basic research through new content, youth-focused activities and talent programmes, aiming to strengthen scientific curiosity, original innovation and China’s science and technology capabilities.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "The plan sets out arrangements in areas including improving the supply of high-quality science popularization content on basic research",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "China Association for Science and Technology (CAST)",
+        "summary": "CAST announced a multi-agency plan to promote public understanding of basic research and encourage young people to pursue it through science communication, interactive programmes and talent-development measures.",
+        "target": "Promoting science communication and cultivating future basic-research talent",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "To help develop future talent in basic research, the plan proposes programmes to identify, select and cultivate outstanding students"
+      }
+    ],
+    "confidence": 0.96,
+    "short_rationale": "The article describes science education, public engagement and research-talent development. Its general goal of strengthening scientific capacity does not state a concrete security risk, strategic dependency, or security-protection measure.",
+    "ticker_message": "China’s agencies launch a plan to promote basic research and encourage young people to pursue science.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classification_status": "provisional",
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 1923,
+    "translated_text_chars": 1883,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  }
+}

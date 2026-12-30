@@ -117,6 +117,12 @@ def load_confirmed_corrections(path):
                   and row.get('prior_data_mandate') == old
                   and all(row.get(k) == old[k] for k in ('source_url','source_evidence_fingerprint'))):
                 corrections[corrections.index(old)] = row
+            elif (old and row.get('legacy_security_scope') is True
+                  and row['id'] == '988bc52e00995f14128a'
+                  and old.get('review_origin') == 'source_reviewed_agent'
+                  and row.get('prior_apec_copy') == old
+                  and all(row.get(k) == old[k] for k in ('source_url','source_evidence_fingerprint','reviewed_source_sha256'))):
+                corrections[corrections.index(old)] = row
             elif (old and row.get('forum_list_review') is True
                   and row['id'] == '821f8ce01f76985583ed'
                   and old.get('review_origin') == 'source_reviewed_agent'
@@ -524,7 +530,32 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                           and prior['topics'] == ['critical_infrastructure']
                           and all(prior[k] == mandate.get(k) for k in
                                   ('topics','short_rationale','relevance','viewpoints','evidence_quote')))
-            if reassessed:
+            # Earlier copy-only review left a broad sector list coded as
+            # seven security topics. Retain the checked copy and test the
+            # independent AI proposal against its own sentence.
+            previous = correction.get('prior_apec_copy') or {}
+            apec = (key == ('988bc52e00995f14128a','4169a890ffbe114a7a5c82188f29f9b847a88671213e064232d8b24361273f20')
+                    and previous.get('review_origin') == 'source_reviewed_agent'
+                    and all(item.get(k) == previous[k] for k in previous.get('review_scope', ()))
+                    and previous.get('reviewed_source_text') == body
+                    and prior['ai_announcement'] == {'status':'legacy_security_ai','reason':'existing_ai_topic'}
+                    and 'artificial_intelligence' in prior['topics'])
+            if apec:
+                from collect_government_news import validate_ai_announcement_output
+                try:
+                    decision = validate_ai_announcement_output(body, correction['civilian_ai'])
+                except (KeyError, TypeError, ValueError, RuntimeError, AttributeError):
+                    decision = {}
+                if (decision.get('status') != 'included'
+                        or decision['evidence_quote'] != body[body.index('Emphasizing innovation'):body.index(' Xi stressed')]
+                        or item.get('ai_announcement_source_reviewed_sha256') not in (None,digest)):
+                    stale.append(item['id'])
+                    continue
+                revised.update(related=False, relevance='not_related', topics=[],
+                               primary_narrative='none_unclear', secondary_narratives=[],
+                               ai_announcement=decision,
+                               short_rationale='Xi urged wider AI adoption. His list of areas for regional cooperation included energy and food security without specifying a supply risk, dependency or protective measure.')
+            elif reassessed:
                 revised.update(related=False, relevance='not_related', topics=[],
                                primary_narrative='none_unclear', secondary_narratives=[],
                                short_rationale='Ding called for better national data services and connectivity. He identified no essential service at risk of disruption or requiring protection.')
@@ -554,7 +585,7 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                 stale.append(item['id'])
                 continue
             current = {k:item.get(k) for k in fields}
-            if (current not in (prior,revised) or (item.get('source_reviewed') and not reassessed and current != revised)
+            if (current not in (prior,revised) or (item.get('source_reviewed') and not (reassessed or apec) and current != revised)
                     or any(not part.get('evidence_quote') or part['evidence_quote'] not in body
                            for part in (revised,*revised['roles'],*revised['viewpoints']))):
                 stale.append(item['id'])
