@@ -1,0 +1,124 @@
+[
+  {
+    "id": "908d2b90fa72a7249eb8",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30",
+    "source_url": "https://english.www.gov.cn/news/202611/19/content_WS6afe78d7c6d00ca5f9a0e722.html",
+    "reviewed_source_sha256": "aedaa9dd851f754f5a56762bb90b72ea066d0efeecc9d41e36578208b74dc205",
+    "source_evidence_fingerprint": "12e022751f1998b2647eb6604563ac71e1238a062d7b1ec6cd82c91c712dec4c",
+    "reviewed_source_text": "BEIJING, Nov. 19 -- Chinese President Xi Jinping has urged further efforts to implement the national strategy of actively addressing population aging and to ensure happier and more fulfilling lives for elderly people. Xi, also general secretary of the Communist Party of China (CPC) Central Committee and chairman of the Central Military Commission, made the remarks in a recent instruction on work related to aging. Since the 18th National Congress of the CPC in 2012, China has made fresh progress in responding to population aging, with both elderly care services and the elderly care industry developing at a rapid pace, Xi said. Xi emphasized the importance of coordinating efforts among the government, market, society and families and further strengthening social security, elderly care services, health services, and social participation for older people. He also stressed the need to boost the silver economy and build an age-friendly society. Xi's instruction was conveyed at a national meeting on aging held from Wednesday to Thursday in Beijing. Premier Li Qiang, also a member of the Standing Committee of the Political Bureau of the CPC Central Committee, attended and delivered a speech at the meeting. Chinese Premier Li Qiang, also a member of the Standing Committee of the Political Bureau of the Communist Party of China (CPC) Central Committee, attends a national meeting on aging and delivers a speech in Beijing, capital of China. The national meeting on aging was held from Wednesday to Thursday in Beijing. An instruction of Chinese President Xi Jinping, also general secretary of the CPC Central Committee and chairman of the Central Military Commission, was conveyed at the meeting. [Photo/Xinhua] Li stressed the need to take a balanced perspective on the far-reaching implications of an aging population, be fully aware of China's unique advantages in addressing this demographic shift, and act with a stronger sense of responsibility and greater proactivity to advance work in this area. With the goal of enhancing the wellbeing of elderly people, efforts should be made to meet their needs for a better life and deliver on key tasks concerning elderly people, Li said. China has the world's largest elderly population. By the end of 2025, China had 323.38 million people aged 60 and above, or 23 percent of the population. The figure is projected to exceed 400 million by around 2035.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/19/content_WS6afe78d7c6d00ca5f9a0e722.html",
+      "title": "Xi urges actively addressing population aging",
+      "published_at": "2026-11-18T16:00:00+00:00",
+      "source_text_chars": 1908,
+      "translated_text_chars": 1865
+    },
+    "source_drift_quote_repair": true,
+    "metadata_before": {
+      "evidence_quote": "Xi emphasized the importance of coordinating the efforts of government, markets, society and families, and of further strengthening social security, elderly care services, health services and older people’s participation in society.",
+      "viewpoints": [
+        {
+          "speaker": "Xi Jinping",
+          "summary": "Xi called for implementing China’s population-aging strategy and strengthening social security, elder care and health services to improve older people’s lives.",
+          "target": "China’s response to population aging",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Xi Jinping has called for further efforts to implement the national strategy for proactively addressing population aging and to ensure older people enjoy happier, more fulfilling lives."
+        }
+      ]
+    },
+    "metadata_after": {
+      "evidence_quote": "Xi emphasized the importance of coordinating efforts among the government, market, society and families and further strengthening social security, elderly care services, health services, and social participation for older people.",
+      "viewpoints": [
+        {
+          "speaker": "Xi Jinping",
+          "summary": "Xi called for implementing China’s population-aging strategy and strengthening social security, elder care and health services to improve older people’s lives.",
+          "target": "China’s response to population aging",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Chinese President Xi Jinping has urged further efforts to implement the national strategy of actively addressing population aging and to ensure happier and more fulfilling lives for elderly people."
+        }
+      ]
+    },
+    "review_scope": [
+      "evidence_quote",
+      "viewpoints"
+    ],
+    "review_note": "Use the current official English text for the quotation only. Its inline photo caption accounts for the length difference. Retain the saved source metadata and labels."
+  },
+  {
+    "id": "924de6d09540e4772508",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30",
+    "source_url": "https://english.www.gov.cn/news/202611/17/content_WS6afbfe76c6d00ca5f9a0e57c.html",
+    "reviewed_source_sha256": "37068afdfd62743a763d23b671c01dd740b97c40c0582033d97b035e32153df1",
+    "source_evidence_fingerprint": "f8932b09fb68adce99d4f836afb63bbd75411786fa48b24865408d7267b0fe5c",
+    "reviewed_source_text": "Chinese President Xi Jinping meets with Canadian Prime Minister Mark Carney, who is in China to attend the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting, in Shenzhen, south China's Guangdong Province, Nov. 17, 2026. [Photo/Xinhua] SHENZHEN, Nov. 17 -- Chinese President Xi Jinping said Tuesday that the improvement and development of China-Canada relations is a right choice that serves the interests of both peoples and is conducive to world peace, stability, development and prosperity. Xi made the remarks while meeting with Canadian Prime Minister Mark Carney in Shenzhen, south China's Guangdong Province. Carney is in Shenzhen to attend the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting, scheduled for Nov. 18-19. The development of China-Canada relations over the years has shown that mutual respect, equality and mutual benefit, and seeking common ground while respecting differences are essential, Xi said. China stands ready to work with Canada to further advance their new strategic partnership, he added. Xi said China and Canada should build on the current momentum to enhance political mutual trust and steadily build the right perception of each other's development path and policy intent, deepen understanding of and respect for each other's core interests and major concerns, and properly manage and settle differences and disagreements. The two countries should better align efforts to deepen cooperation in traditional areas such as trade, energy, agriculture and finance, and expand cooperation in emerging areas including the green economy, e-commerce and the digital economy, in order to better harness each other's strengths and achieve win-win outcomes, he said. He called for deeper people-to-people exchanges and more exchanges and cooperation in education, culture, tourism, science, technology and youth as well as at subnational levels. He also proposed closer coordination to jointly practice true multilateralism, uphold the authority of the United Nations and the multilateral trading system, and build a more just and equitable global governance system. Carney said that bilateral relations have been on the right track of development since the launch of the Canada-China new strategic partnership during his meeting with Xi early this year. The two countries can fully advance and deepen cooperation on the basis of mutual respect, Carney said. Canada will work with China to pursue stronger cooperation in trade, investment, new energy, agricultural products, artificial intelligence, tourism and other areas, reduce the list of irritants, and expand the list of cooperation, he said. Canada stands ready to strengthen coordination with China to advance cooperation in the Asia-Pacific, uphold multilateralism, promote free trade, and contribute to stability and prosperity in the Asia-Pacific region and the world, Carney added. Chinese President Xi Jinping meets with Canadian Prime Minister Mark Carney, who is in China to attend the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting, in Shenzhen, south China's Guangdong Province, Nov. 17, 2026. [Photo/Xinhua]",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/17/content_WS6afbfe76c6d00ca5f9a0e57c.html",
+      "title": "Xi says improvement, development of China-Canada relations right choice",
+      "published_at": "2026-11-16T16:00:00+00:00",
+      "source_text_chars": 3173,
+      "translated_text_chars": 3151
+    },
+    "after_sector_exclusion": true,
+    "review_note": "Keep the prior AI sector-list exclusion. Restore the exact wording of Xi’s proposal and partnership statement.",
+    "quote_context": {
+      "evidence_quote": "Xi said China and Canada should better coordinate efforts to deepen cooperation in traditional areas such as trade, energy, agriculture and finance",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Xi Jinping",
+          "summary": "Xi advocated improving China-Canada relations and expanding bilateral cooperation, while managing disagreements and coordinating on multilateral governance.",
+          "target": "China-Canada relations and international cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China is ready to work with Canada to further advance their new strategic partnership"
+        },
+        {
+          "speaker": "Mark Carney",
+          "summary": "Carney supported deepening cooperation with China in trade, investment, energy, agriculture, AI and other areas, and advancing Asia-Pacific cooperation and free trade.",
+          "target": "Canada-China relations and regional cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Canada will work with China to pursue stronger cooperation in trade, investment, new energy, agricultural products, artificial intelligence, tourism and other areas"
+        }
+      ]
+    },
+    "quote_edits": {
+      "evidence_quote": "The two countries should better align efforts to deepen cooperation in traditional areas such as trade, energy, agriculture and finance, and expand cooperation in emerging areas including the green economy, e-commerce and the digital economy, in order to better harness each other's strengths and achieve win-win outcomes, he said.",
+      "viewpoints[0].evidence_quote": "China stands ready to work with Canada to further advance their new strategic partnership, he added."
+    }
+  },
+  {
+    "id": "93894a721d452e6f7378",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30",
+    "source_url": "https://english.www.gov.cn/news/202611/17/content_WS6afbbafac6d00ca5f9a0e56f.html",
+    "reviewed_source_sha256": "28240a982c86ae2c931f3bdc5ce2a8d1b0df14f2e0d490030b21a55a5d53e0e4",
+    "source_evidence_fingerprint": "e5b01983bf6451f4afbab2d7003b3feb6a35aa1539530442ddb7538d1833bb3a",
+    "reviewed_source_text": "BEIJING, Nov. 16 -- The 14th Central China Investment and Trade Exposition will be held from Nov. 21 to 23 in Zhengzhou, capital city of central China's Henan Province, with a series of activities planned to promote trade and investment cooperation in this region, officials said on Monday. Themed \"Building three bases and one hub to accelerate the rise of central China,\" the expo will focus on the region's position as an important grain production base, an energy and raw materials base, a base for modern equipment manufacturing and high-tech industries, and a comprehensive transport hub, Vice Minister of Commerce Ling Ji said at a press conference. The six provinces in China's central region, namely Shanxi, Anhui, Jiangxi, Henan, Hubei and Hunan, account for about one-tenth of the country's land area, one-quarter of its population and one-fifth of its economic output. For the first time, the expo will hold a high-level symposium on speeding up the rise of central China, bringing together representatives from the region's six provinces to discuss new measures for regional development. The Ministry of Commerce will also hold a special event to encourage national-level economic and technological development zones in central China to innovate development paths. Zhang Min, executive vice governor of Henan Province, said the expo will feature 10 industry matchmaking events focusing on the strengths of the six central provinces and covering key industrial chains and clusters in sectors such as intelligent manufacturing, intelligent connected new energy vehicles (NEVs), electronic information and biomedicine. The expo has also invited senior representatives of international organizations and business associations, executives of multinational companies on the Fortune Global 500 list, and heads of leading enterprises and prominent investment institutions. The platform is expected to facilitate high-level dialogue and exchanges and help generate a number of high-quality cooperation outcomes, she said. Among those invited are executives from companies including Walmart, Siemens, Chery and CATL to attend, said Zhang Daxing, an official with the Henan Provincial Department of Commerce. He noted that the expo will feature 30,000 square meters of exhibition space, divided into a comprehensive exhibition area and an exhibition area for integrated domestic and foreign trade. The comprehensive exhibition area will comprise five sections: one showcasing the six central provinces, one for other provinces, an international cooperation section, a central roadshow area, and a comprehensive service area. The integrated domestic and foreign trade exhibition area will feature seven sections, including advanced manufacturing and lab-grown diamonds, and showcase high-quality products from Henan's foreign trade sector. Joint investment promotion by the six central provinces has become a key feature of the expo, said Liu Minqiang, an official with the Ministry of Commerce. This year's investment promotion activities will focus on the region's industrial development needs, with coordinated, differentiated and targeted efforts to attract investment along key industrial chains. The six provinces will organize investment promotion and matchmaking activities based on their respective industrial strengths. Henan will focus on intelligent manufacturing, modern food and superhard materials, while Shanxi will focus on cooperation in its new materials industrial chain and Anhui on intelligent connected NEVs and high-end equipment manufacturing. Jiangxi will focus on its key industries, while Hubei will focus on industrial cooperation and innovation in the Wuhan metropolitan area, and Hunan on advanced manufacturing and frontier materials. The expo is held every two years, rotating among the six central provinces. The 13th edition was held in Changsha, the capital of Hunan Province, in 2024.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/17/content_WS6afbbafac6d00ca5f9a0e56f.html",
+      "title": "China to hold expo to boost trade, investment in central region",
+      "published_at": "2026-11-16T16:00:00+00:00",
+      "source_text_chars": 3922,
+      "translated_text_chars": 3822
+    },
+    "review_note": "Use the exact original wording about central China and the expected outcome of investment talks. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "The expo will focus on the region’s role as an important grain production base, an energy and raw materials base, a base for modern equipment manufacturing and high-tech industries, and a comprehensive transport hub.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Chinese Commerce Ministry and Henan provincial officials",
+          "summary": "Officials describe the expo as a platform to promote regional investment, trade cooperation and industrial development.",
+          "target": "The expo’s economic and investment program",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "The platform is expected to facilitate high-level dialogue and exchanges and help produce a number of high-quality cooperation outcomes."
+        }
+      ]
+    },
+    "quote_edits": {
+      "evidence_quote": "the expo will focus on the region's position as an important grain production base, an energy and raw materials base, a base for modern equipment manufacturing and high-tech industries, and a comprehensive transport hub, Vice Minister of Commerce Ling Ji said at a press conference.",
+      "viewpoints[0].evidence_quote": "The platform is expected to facilitate high-level dialogue and exchanges and help generate a number of high-quality cooperation outcomes, she said."
+    }
+  }
+]
