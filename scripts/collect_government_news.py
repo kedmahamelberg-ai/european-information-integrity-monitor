@@ -4685,6 +4685,11 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
     if ORIENTAL_HORNET.search(text):
         task += (" Preserve the species identified in the source. The Maltese name "
                  "bagħal taż-żunżan refers to the Oriental hornet (Vespa orientalis).")
+    if classification or checks_topics or topic_candidates:
+        task += (" Do not transfer a security mandate to adjacent trade proposals. A call for resilient "
+                 "transport corridors and stable supply chains alone states neither a protection measure "
+                 "nor a strategic vulnerability. For critical infrastructure identify which essential "
+                 "service depends on the corridor. Check separately for concrete safeguards elsewhere. ")
     if checks_topics:
         task += (" " + TOPIC_GUIDANCE + " The numbered passages contain the complete source in its "
                  "original order. Return each topic code exactly once in topic_checks. Put supported "

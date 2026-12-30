@@ -12,7 +12,9 @@ from government_topic_contract import TOPIC_GUIDANCE
 
 class CorridorAndQuoteTests(unittest.TestCase):
     def test_scoped_replays(self):
-        self.assertIn('security mandate to adjacent trade proposals', TOPIC_GUIDANCE)
+        self.assertNotIn('security mandate to adjacent trade proposals', TOPIC_GUIDANCE)
+        self.assertIn('security mandate to adjacent trade proposals',
+                      (ROOT / 'scripts/collect_government_news.py').read_text())
         self.assertIn('defence-production financing gaps', TOPIC_GUIDANCE)
         merged = load_confirmed_corrections(ROOT / 'data/government_corrections.json')
         pins = json.loads((ROOT / 'data/government_corrections.d/2026-12-30-corridors-registration-shenzhen.json').read_text())
