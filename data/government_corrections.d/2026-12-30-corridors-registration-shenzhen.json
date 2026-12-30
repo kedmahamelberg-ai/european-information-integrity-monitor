@@ -17,7 +17,8 @@
     "review_note": "Li requested institutional rules for the four security centers. The separate call for economic integration specifies no protective intervention or disruption of essential services.",
     "review_scope": [
       "topics",
-      "short_rationale"
+      "short_rationale",
+      "ticker_message"
     ],
     "reviewed_fields_before": {
       "topics": [
@@ -26,7 +27,8 @@
         "technology_supply_chains",
         "critical_infrastructure"
       ],
-      "short_rationale": "Li explicitly urges collective security cooperation and resilient international transport corridors and supply chains; participants also call for coordinated implementation of SCO outcomes. These are substantive multilateral resilience and economic-system propositions."
+      "short_rationale": "Li explicitly urges collective security cooperation and resilient international transport corridors and supply chains; participants also call for coordinated implementation of SCO outcomes. These are substantive multilateral resilience and economic-system propositions.",
+      "ticker_message": "Li urges SCO members to strengthen security cooperation, resilient transport corridors and supply chains."
     },
     "review_preconditions": {
       "classification_status": [
@@ -39,7 +41,8 @@
     "topics": [
       "diplomacy_alliances"
     ],
-    "short_rationale": "Li called for SCO members to complete the rules for four security centers. He separately urged trade integration, resilient transport corridors and stable supply chains."
+    "short_rationale": "Li said China was ready to coordinate with partners to complete the institutional frameworks and rules for four security centers. He separately urged trade integration, resilient transport corridors and stable supply chains.",
+    "ticker_message": "Li says China is ready to help finalize rules for four SCO security centers."
   },
   {
     "id": "80838caa732fdcbb538e",

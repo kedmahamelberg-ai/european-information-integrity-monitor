@@ -4521,6 +4521,12 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
     task += (" Keep each ranking tied to its year. Consecutive recognition does not imply "
              "the same placing in consecutive years. Check the prior result before summarizing.")
     task += " Preserve the geographic population for each species described as extinct. Never extend a regional finding to an entire species."
+    if stage in ("translation", "summary"):
+        task += (" For multi-decision cabinet releases, use up to 45 words to distinguish "
+                 "preliminary from final measures, keep approval conditions and priorities, "
+                 "and identify appointed offices instead of grouping unlike roles. "
+                 "Keep a speaker's offer distinct from a collective decision. If both sides "
+                 "name a field of cooperation, say so without inventing a project or agreement.")
     # Collector presentation instructions are separate from the historical
     # source auditor's pinned comparison policy and input fingerprints.
     task += (" End a ticker with a complete sentence or phrase; do not drop an adjective's noun "

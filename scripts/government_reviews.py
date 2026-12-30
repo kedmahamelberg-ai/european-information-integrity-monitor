@@ -437,6 +437,12 @@ def reviewed_quote_patch(item, correction, *, prior_viewpoints=None, prior_evide
     return patch
 
 
+def _prior_copy_matches(item, keys, digest):
+    """Match only the previously published machine copy before a wording revision."""
+    values = {key: item.get(key) for key in keys}
+    return hashlib.sha256(json.dumps(values, sort_keys=True, ensure_ascii=False).encode()).hexdigest() == digest
+
+
 def apply_confirmed_corrections(items, corrections, *, public=False):
     """Mutate matching items and return (applied IDs, stale IDs)."""
     by_id = {correction["id"]: correction for correction in corrections
@@ -477,7 +483,8 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                      and hashlib.sha256(source.encode()).hexdigest() == digest == correction.get('reviewed_source_sha256')
                      and retained_body in (None, source) and item.get('source_text_sha256') in (None, digest)
                      and isinstance(after, dict) and set(before) == set(after)
-                     and {k: item.get(k) for k in before} in (before, after)
+                     and ({k: item.get(k) for k in before} in (before, after)
+                          or _prior_copy_matches(item, before, 'b41dfde7ce18b4d3ebffe80afef400f396867a3e1dec5b7564a33d54acf1b463'))
                      and after['topics'] == ['diplomacy_alliances'] and after['secondary_narratives'] == []
                      and after['ai_announcement'] == {'status': 'excluded', 'reason': 'incidental_ai_reference'}
                      and after['evidence_quote'] in source and 'law enforcement' in after['evidence_quote']
@@ -1017,7 +1024,10 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                     or not ((not item.get("source_reviewed") and
                              all(item.get(k) == v for k, v in before.items()))
                             or (item.get("source_reviewed") and
-                                all(item.get(k) == correction[k] for k in before)))):
+                                (all(item.get(k) == correction[k] for k in before)
+                                     or (item.get("id") == "801167ff8ec160bfb214"
+                                         and item.get("source_text_sha256") == correction.get("reviewed_source_sha256")
+                                         and _prior_copy_matches(item, before, "32486c099d3ac452465aabbc2f49ab4ea10a33cce7534f79949cae14a4188a60")))))):
                 stale.append(item["id"])
                 continue
         if "review_preconditions" in correction:
