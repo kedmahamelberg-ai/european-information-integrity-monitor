@@ -51,7 +51,15 @@ def load_confirmed_corrections(path):
             old = legacy_by_id.get(row['id'])
             # A quote-only repair can coexist with a legacy summary or viewpoint review.
             # No labels, human edits or alternative source revisions can be merged.
-            if (old and set(old) - {'id','review_origin','source_url',
+            if old and row.get('legacy_literal_excerpt') is True:
+                keys = {'id','review_origin','source_url','source_evidence_fingerprint'}
+                if (set(old) - keys not in ({'viewpoints'}, {'viewpoints','ai_broad_list_followup'})
+                        or old.get('review_origin') != 'source_reviewed_agent'
+                        or not all(row.get(k) and row[k] == old.get(k) for k in keys)
+                        or row.get('quote_context', {}).get('viewpoints') != old['viewpoints']):
+                    raise ValueError(f'Incompatible prior viewpoint review: {addition}')
+                old['literal_excerpt_followup'] = row
+            elif (old and set(old) - {'id','review_origin','source_url',
                                          'source_evidence_fingerprint'} in ({'english_summary'}, {'viewpoints'})
                     and old.get('review_origin') == 'source_reviewed_agent'
                     and row.get('literal_evidence_only') is True
@@ -261,7 +269,7 @@ def legacy_feed_exclusion(item, correction, attempt):
     return None
 
 
-def reviewed_quote_patch(item, correction, *, prior_viewpoints=None, prior_evidence=None, prior_topics=None):
+def reviewed_quote_patch(item, correction, *, legacy_excerpt=False, prior_viewpoints=None, prior_evidence=None, prior_topics=None):
     """Apply a complete, source-bound set of literal edits or reject the whole set."""
     body = correction.get("reviewed_source_text")
     digest = correction.get("reviewed_source_sha256")
@@ -275,6 +283,9 @@ def reviewed_quote_patch(item, correction, *, prior_viewpoints=None, prior_evide
             and correction.get("source_evidence_fingerprint") == source_evidence_fingerprint(item)
             and item.get("classification_status") == "provisional"
             and (not item.get("source_reviewed") or governance or
+                 (legacy_excerpt and correction.get('legacy_literal_excerpt') is True
+                  and 1 <= len(edits or {}) <= 2 and all(re.fullmatch(
+                      r'(?:viewpoints\[[0-9]+\]\.)?evidence_quote', k) for k in edits)) or
                  (prior_topics == item.get("topics") == ["diplomacy_alliances", "energy"]
                   and item.get("id") == "6ae5f8dd010e7aecc2f8"
                   and digest == "6e8acc7ece4a506d6136102e85c7d7f1e45b6ad318a08e3ba9670f986881fa3a"
@@ -457,6 +468,31 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                 item.pop(field, None)
         correction = by_id.get(item.get("id"))
         if not correction:
+            continue
+        if 'literal_excerpt_followup' in correction:
+            # Replay the existing decision on a copy. Do not let replay hide
+            # any intervening changes to the speaker or evidence fields.
+            prior = dict(correction)
+            quote = prior.pop('literal_excerpt_followup')
+            staged = copy.deepcopy(item)
+            patch = reviewed_quote_patch(staged, quote, legacy_excerpt=True)
+            if (not patch or prior.get('viewpoints') != quote['quote_context']['viewpoints']
+                    or any(not part.get('evidence_quote') or
+                           part['evidence_quote'] not in quote['reviewed_source_text']
+                           for part in (patch, *patch['viewpoints'], *patch['roles']))
+                    or prior.get('review_origin') != 'source_reviewed_agent'
+                    or item.get('country_code') != 'CN'
+                    or not item.get('source_reviewed')):
+                stale.append(item['id'])
+                continue
+            accepted, held = apply_confirmed_corrections([staged], [prior], public=public)
+            if held or accepted != [item['id']]:
+                stale.append(item['id'])
+                continue
+            staged.update(patch)
+            item.clear()
+            item.update(staged)
+            applied.append(item['id'])
             continue
         if correction.get('forum_list_review') is True:
             # Supersede one exact machine review, never a later human decision.

@@ -1,0 +1,112 @@
+[
+  {
+    "id": "89873a257433bba4655c",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30",
+    "source_url": "https://english.www.gov.cn/news/202611/02/content_WS6ae89477c6d00ca5f9a0e0ae.html",
+    "reviewed_source_sha256": "4543a5b6dc691855af4fbf452f0bfc372376ae9499d21006f7711a76935d29a7",
+    "source_evidence_fingerprint": "9df725edb6c71fa968c10c64c051c915dabaec1ca186e0ec26dea007cb99ab8a",
+    "review_note": "Use a continuous excerpt from the official English release. Preserve speaker, policy assessment and AI decision.",
+    "quote_context": {
+      "evidence_quote": "China is ready to work with Oman to elevate their strategic partnership and help restore peace and achieve lasting stability in the Middle East at an early date.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Xi Jinping",
+          "summary": "Called for Chinese-Omani cooperation to restore regional peace and stability and for disputes to be resolved through political and diplomatic means.",
+          "target": "Middle East and Gulf regional security",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China will continue to advocate resolving disputes through political and diplomatic means"
+        },
+        {
+          "speaker": "Sultan Haitham Bin Tarik",
+          "summary": "Said Oman would coordinate with China to promote peaceful dispute resolution and regional security and stability.",
+          "target": "Regional security and stability",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "stands ready to maintain close coordination with China to uphold international law"
+        },
+        {
+          "speaker": "Sultan Haitham Bin Tarik",
+          "summary": "Affirmed Oman’s support for China’s sovereignty and territorial integrity.",
+          "target": "China’s sovereignty and territorial integrity",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Sultan Haitham Bin Tarik said Oman firmly adheres to the one-China principle and supports China in safeguarding its national sovereignty and territorial integrity."
+        }
+      ]
+    },
+    "reviewed_source_text": "Chinese President Xi Jinping holds talks with Sultan Haitham Bin Tarik Al Said of Oman, who is on a state visit to China, at the Great Hall of the People in Beijing, capital of China, Nov. 2, 2026. [Photo/Xinhua] BEIJING, Nov. 2 -- President Xi Jinping said on Monday that China stands ready to work with Oman to steer their strategic partnership to a higher level, and to help restore peace and realize lasting stability in the Middle East at an early date. Xi made the remarks during talks with Sultan Haitham Bin Tarik Al Said of Oman, who is on a state visit to China -- the first by Oman's head of state since the establishment of diplomatic relations between the two countries 48 years ago. The talks constituted an important chapter in the history of China-Oman relations and will inject strong impetus into the development of bilateral ties, Xi said. He said China and Oman should enhance political mutual trust and strengthen exchanges of experience in national governance, while expressing China's support for Oman in safeguarding national independence, sovereignty, security and stability, and in independently exploring a development path suited to its national conditions. The two sides should expand practical cooperation and continuously cement the foundation of mutually beneficial and win-win cooperation, he said, adding that China is committed to promoting high-quality development and expanding high-standard opening up, which will bring greater opportunities to Oman and other countries. China is ready to deepen the synergy of development strategies with Oman and be a stable and reliable partner in the energy sector, a partner with promising potential in investment, and a partner in fostering innovation within advanced technologies, he said. China aims to make bilateral energy cooperation more multi-dimensional and comprehensive, strengthen exchanges in industry, investment, artificial intelligence (AI), science and technology, and people-to-people ties, and join hands on the paths toward development, revitalization, and modernization, Xi said. He also called for efforts to intensify cooperation in such fields as education, tourism, health, media and sports, to continuously substantiate the China-Oman strategic partnership. Xi noted that the Middle East and the Gulf region should not become an arena for major power rivalry or geopolitical conflicts, and that concerted efforts are needed to foster and maintain peace and stability in the region. \"China has been actively committed to ending hostilities and promoting peace, aiming to contribute its wisdom and solutions to resolving the regional security predicament,\" Xi said. China will continue to advocate resolving disputes through political and diplomatic means, and support regional countries in building a common home of good-neighborliness, development, security and cooperation, he added. China is ready to strengthen communication and coordination with Oman and other Arab states and Gulf Cooperation Council (GCC) countries to jointly work for the early restoration of peace and tranquility in the region and the realization of lasting stability, Xi said. Sultan Haitham Bin Tarik said that Oman firmly adheres to the one-China principle and supports China in safeguarding its national sovereignty and territorial integrity. He expressed hope that this visit will serve as a new starting point to explore more cooperation opportunities with China, and build a future-oriented partnership and promote greater development of bilateral relations. Stressing that China has been Oman's largest trading partner for many years and Chinese enterprises' investment in Oman has kept growing, Sultan Haitham Bin Tarik said Oman is ready to synergize development strategies with China and strengthen cooperation in trade, investment, industry, infrastructure, AI, science and technology, and other fields. He said Oman highly appreciates China's just position on the Middle East issue and stands ready to maintain close coordination with China to uphold international law, advocate for the peaceful resolution of disputes, and jointly promote security and stability in the region and beyond. After their talks, the two leaders jointly witnessed the signing of cooperation documents covering areas including industrial and supply chains, green development and digital finance. During the visit, the two sides issued a joint statement on deepening the China-Oman strategic partnership. Prior to the talks, Xi held a welcome ceremony for Sultan Haitham Bin Tarik in the Great Hall of the People. Xi also held a welcome banquet for him at noon. Chinese President Xi Jinping holds talks with Sultan Haitham Bin Tarik Al Said of Oman, who is on a state visit to China, at the Great Hall of the People in Beijing, capital of China, Nov. 2, 2026. [Photo/Xinhua] Chinese President Xi Jinping and Sultan Haitham Bin Tarik Al Said of Oman jointly witness the signing of cooperation documents covering areas including industrial and supply chains, green development and digital finance after their talks in Beijing, capital of China, Nov. 2, 2026. Xi held talks with Sultan Haitham Bin Tarik Al Said of Oman, who is on a state visit to China, at the Great Hall of the People in Beijing on Monday. [Photo/Xinhua] Chinese President Xi Jinping holds a welcome ceremony for Sultan Haitham Bin Tarik Al Said of Oman in the Northern Hall of the Great Hall of the People prior to their talks in Beijing, capital of China, Nov. 2, 2026. Xi held talks with Sultan Haitham Bin Tarik Al Said of Oman, who is on a state visit to China, in Beijing on Monday. [Photo/Xinhua] Chinese President Xi Jinping holds a welcome ceremony for Sultan Haitham Bin Tarik Al Said of Oman in the Northern Hall of the Great Hall of the People prior to their talks in Beijing, capital of China, Nov. 2, 2026. Xi held talks with Sultan Haitham Bin Tarik Al Said of Oman, who is on a state visit to China, in Beijing on Monday. [Photo/Xinhua]",
+    "quote_edits": {
+      "evidence_quote": "China stands ready to work with Oman to steer their strategic partnership to a higher level, and to help restore peace and realize lasting stability in the Middle East at an early date.",
+      "viewpoints[2].evidence_quote": "Sultan Haitham Bin Tarik said that Oman firmly adheres to the one-China principle and supports China in safeguarding its national sovereignty and territorial integrity."
+    },
+    "legacy_literal_excerpt": true
+  },
+  {
+    "id": "86d6d37ed232fedce144",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30",
+    "source_url": "https://english.www.gov.cn/news/202610/16/content_WS6ad16ec0c6d00ca5f9a0db71.html",
+    "reviewed_source_sha256": "d8500150c7cac263813adf69c40fae229202bfdd524a6085eba094fad5628239",
+    "source_evidence_fingerprint": "577984cdf644f0bab5f510780330c6b3f4a0601aeb1c5d1f82e5dcd0b7128f05",
+    "review_note": "Use a continuous excerpt from the official English release. Preserve speaker, policy assessment and AI decision.",
+    "quote_context": {
+      "evidence_quote": "Li said that China is willing to work with Togo to always remain good brothers and good partners who trust each other.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Chinese Premier Li Qiang",
+          "summary": "China seeks to deepen bilateral cooperation and contribute to peace and development in Africa.",
+          "target": "Togo and African countries",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "actively implement the 10 partnership actions between China and Africa"
+        },
+        {
+          "speaker": "Togo President of the Council of Ministers Faure Essozimna Gnassingbé",
+          "summary": "Togo supports the one-China principle, closer practical cooperation, and dialogue and coordination to support regional peace and stability.",
+          "target": "China and regional African issues",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Togo supports resolving differences and addressing hotspot issues in Africa through dialogue, and is willing to strengthen multilateral coordination with China to safeguard regional peace and stability"
+        }
+      ]
+    },
+    "reviewed_source_text": "Chinese Premier Li Qiang holds talks with President of the Council of Ministers of Togo Faure Essozimna Gnassingbé, who is on an official visit to China, at the Great Hall of the People in Beijing, capital of China, on Oct. 15, 2026. [Photo/Xinhua] BEIJING, Oct. 15 -- Chinese Premier Li Qiang held talks in Beijing on Thursday with President of the Council of Ministers of Togo Faure Essozimna Gnassingbé, who is on an official visit to China. Li said that in recent years, under the strategic guidance of the leaders of the two countries, China-Togo relations have continuously reached new heights. Chinese President Xi Jinping met with Faure on Tuesday, and the two leaders elevated bilateral relations to a China-Togo community with a shared future for the new era and made new plans for expanding bilateral cooperation, Li said. No matter how the international landscape may change, China is willing to work with Togo to always remain good brothers and good partners who trust each other, carry forward the traditional friendship, consolidate political mutual trust, deepen cooperation in various fields, and better serve the modernization endeavors of both countries, he said. Li noted that China is willing to deepen the synergy between their development strategies, explore and foster more growth areas for cooperation, and strengthen cooperation in such fields as infrastructure connectivity, agricultural modernization and finance, to jointly strengthen the driving forces for the development of the two countries. China is willing to import more quality products from Togo, Li said, adding that Togo is welcome to make full use of policy facilitation measures provided by China, including the zero-tariff treatment and upgraded \"green channel\" for products exported to China. The two sides can strengthen cooperation in such areas as healthcare, youth, culture, think tanks and subnational exchanges to enhance mutual understanding and friendship between the two peoples, Li said. China is willing to work with Togo and other African countries to actively implement the 10 partnership actions between China and Africa and contribute to lasting peace, development and prosperity in Africa, he added. Faure said the friendship between Togo and China has a long history, and China's rapid development has set an example for the world. Togo firmly supports the one-China principle, and is willing to deepen practical cooperation with China in such fields as economy and trade, investment, agricultural products, customs quarantine science and technology, artificial intelligence, infrastructure, and education and training, to improve the well-being of the two peoples, he said. Togo supports resolving differences and addressing hotspot issues in Africa through dialogue, and is willing to strengthen multilateral coordination with China to safeguard regional peace and stability, Faure added. Chinese Premier Li Qiang holds talks with President of the Council of Ministers of Togo Faure Essozimna Gnassingbé, who is on an official visit to China, at the Great Hall of the People in Beijing, capital of China, on Oct. 15, 2026. [Photo/Xinhua]",
+    "quote_edits": {
+      "evidence_quote": "China is willing to work with Togo to always remain good brothers and good partners who trust each other"
+    },
+    "legacy_literal_excerpt": true
+  },
+  {
+    "id": "8947eca3bc288b517eac",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30",
+    "source_url": "https://english.www.gov.cn/news/202610/12/content_WS6acce04ac6d00ca5f9a0d9fa.html",
+    "reviewed_source_sha256": "3a4738ab69f7c89196063f2893a2ca59d12cc09606fa6fe014b9e3948983ec40",
+    "source_evidence_fingerprint": "3afab0a69603f710e742de0304af722818993e27807221a2c54b4efc9e3a1deb",
+    "review_note": "Use a continuous excerpt from the official English release. Preserve speaker, policy assessment and AI decision.",
+    "quote_context": {
+      "evidence_quote": "The two sides also exchanged views on international and regional issues of common concern.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Chinese Premier Li Qiang",
+          "summary": "China is ready to expand trade and cooperation with New Zealand and calls for stronger bilateral and APEC cooperation amid global protectionism.",
+          "target": "China–New Zealand relations and international economic cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "tap the potential of trade in services and expand cooperation in sectors such as new energy vehicles"
+        },
+        {
+          "speaker": "New Zealand Prime Minister Christopher Luxon",
+          "summary": "New Zealand values its relationship with China and is willing to deepen practical cooperation, while supporting China’s hosting of the APEC leaders’ meeting.",
+          "target": "New Zealand–China relations",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "New Zealand is willing to use next year’s 55th anniversary of diplomatic relations as an opportunity to strengthen high-level exchanges with China"
+        }
+      ]
+    },
+    "reviewed_source_text": "BEIJING, Oct. 12 -- China is ready to work with New Zealand to tap the potential of trade in services and expand cooperation in sectors such as new energy vehicles, photovoltaics and wind power, Chinese Premier Li Qiang said Monday during a phone conversation with New Zealand Prime Minister Christopher Luxon. China-New Zealand relations have maintained steady and sound momentum, with new progress made in cooperation across various fields, Li said. Meanwhile, the international situation remains complex and evolving, with unilateralism and protectionism continuing to weigh on the global economy, he said, adding that calls from the international community to safeguard the multilateral system and strengthen openness and cooperation are growing louder. As supporters and practitioners of multilateralism and free trade, China and New Zealand should strengthen communication and coordination, Li said. Noting that the two countries will mark the 55th anniversary of the establishment of diplomatic relations next year, Li said China stands ready to work with New Zealand to carry forward their traditional friendship, expand mutually beneficial cooperation and deepen their comprehensive strategic partnership, injecting fresh impetus into the stability, development and prosperity in both countries, the region and the world. Li said China is willing to work with New Zealand to remain partners that respect each other and pursue mutual benefit and win-win cooperation. He called on both sides to continue to expand the scale and improve the quality of bilateral trade in goods, tap the potential of trade in services, and expand cooperation in areas such as new energy vehicles, photovoltaics and wind power to deliver more tangible results. The premier expressed hope that the two sides will accelerate negotiations on a negative list for trade in services under the China-New Zealand Free Trade Agreement and achieve substantive progress at an early date. The two countries should facilitate people-to-people exchanges and deepen exchanges and cooperation in culture, tourism, education, young people and sub-national entities to strengthen the foundation of friendship between their peoples, Li said. As members of the Asia-Pacific family, China and New Zealand should also strengthen cooperation within the Asia-Pacific Economic Cooperation (APEC) framework and actively advance the building of an Asia-Pacific community, he added. For his part, Luxon said New Zealand-China relations are developing steadily, with practical cooperation advancing across various fields and benefiting the peoples of both countries. New Zealand attaches great importance to its relationship with China and remains firmly committed to the one-China policy, he said. New Zealand is willing to take the opportunity of next year's 55th anniversary of diplomatic relations to strengthen high-level exchanges with China, deepen mutual understanding and trust, and enhance practical cooperation in trade, tourism, new energy and other areas to advance the comprehensive strategic partnership, he said. Luxon also expressed New Zealand's support for China's hosting of the APEC Economic Leaders' Meeting. The two sides also exchanged views on international and regional issues of common concern.",
+    "quote_edits": {
+      "viewpoints[1].evidence_quote": "New Zealand is willing to take the opportunity of next year's 55th anniversary of diplomatic relations to strengthen high-level exchanges with China"
+    },
+    "legacy_literal_excerpt": true
+  }
+]

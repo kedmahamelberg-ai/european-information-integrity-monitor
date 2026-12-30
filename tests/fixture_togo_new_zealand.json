@@ -1,0 +1,175 @@
+{
+  "89873a257433bba4655c": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/02/content_WS6ae89477c6d00ca5f9a0e0ae.html",
+    "title": "Xi holds talks with Sultan of Oman, stressing bilateral cooperation, peace efforts in Middle East",
+    "published_at": "2026-11-01T16:00:00+00:00",
+    "published_date": "2026-11-02",
+    "publication_precision": "day",
+    "id": "89873a257433bba4655c",
+    "classification_status": "provisional",
+    "english_summary": "Xi Jinping and Oman’s Sultan Haitham discussed strengthening bilateral ties and cooperation in energy, trade, technology and other fields. They called for peaceful dispute resolution and regional stability, witnessed cooperation-document signings, and issued a joint statement on deepening their strategic partnership.",
+    "relevance": "related",
+    "topics": [
+      "armed_conflict",
+      "diplomacy_alliances",
+      "sovereignty_borders"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "China is ready to work with Oman to elevate their strategic partnership and help restore peace and achieve lasting stability in the Middle East at an early date.",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Xi Jinping",
+        "summary": "Called for Chinese-Omani cooperation to restore regional peace and stability and for disputes to be resolved through political and diplomatic means.",
+        "target": "Middle East and Gulf regional security",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "China will continue to advocate resolving disputes through political and diplomatic means"
+      },
+      {
+        "speaker": "Sultan Haitham Bin Tarik",
+        "summary": "Said Oman would coordinate with China to promote peaceful dispute resolution and regional security and stability.",
+        "target": "Regional security and stability",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "stands ready to maintain close coordination with China to uphold international law"
+      },
+      {
+        "speaker": "Sultan Haitham Bin Tarik",
+        "summary": "Affirmed Oman’s support for China’s sovereignty and territorial integrity.",
+        "target": "China’s sovereignty and territorial integrity",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Sultan Haitham Bin Tarik said Oman firmly adheres to the one-China principle and supports China in safeguarding its national sovereignty and territorial integrity."
+      }
+    ],
+    "confidence": 0.9,
+    "short_rationale": "The leaders discussed regional security, peaceful dispute resolution and Oman’s stated support for China’s sovereignty. Their reported positions are distinct, though both emphasize cooperation and stability.",
+    "ticker_message": "China and Oman pledge closer coordination for Middle East stability and peaceful dispute resolution.",
+    "related": true,
+    "primary_narrative": "armed_conflict",
+    "secondary_narratives": [
+      "diplomacy_alliances",
+      "sovereignty_borders"
+    ],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 5985,
+    "translated_text_chars": 5967,
+    "translation_complete": true,
+    "human_reviewed": false,
+    "source_reviewed": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "86d6d37ed232fedce144": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/16/content_WS6ad16ec0c6d00ca5f9a0db71.html",
+    "title": "Chinese premier holds talks with Togo's president of Council of Ministers",
+    "published_at": "2026-10-15T16:00:00+00:00",
+    "published_date": "2026-10-16",
+    "publication_precision": "day",
+    "id": "86d6d37ed232fedce144",
+    "classification_status": "provisional",
+    "english_summary": "Li Qiang and Faure Gnassingbé discussed strengthening China-Togo ties and cooperation in trade, agriculture, infrastructure, finance and other areas. They also addressed people-to-people exchanges, China-Africa cooperation, regional stability and Togo’s support for the one-China principle.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "Li said that China is willing to work with Togo to always remain good brothers and good partners who trust each other.",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Chinese Premier Li Qiang",
+        "summary": "China seeks to deepen bilateral cooperation and contribute to peace and development in Africa.",
+        "target": "Togo and African countries",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "actively implement the 10 partnership actions between China and Africa"
+      },
+      {
+        "speaker": "Togo President of the Council of Ministers Faure Essozimna Gnassingbé",
+        "summary": "Togo supports the one-China principle, closer practical cooperation, and dialogue and coordination to support regional peace and stability.",
+        "target": "China and regional African issues",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Togo supports resolving differences and addressing hotspot issues in Africa through dialogue, and is willing to strengthen multilateral coordination with China to safeguard regional peace and stability"
+      }
+    ],
+    "confidence": 0.95,
+    "short_rationale": "This is a routine bilateral meeting focused on development and cooperation. References to regional peace and stability do not identify a concrete security risk, protection measure, or resilience action; AI is only listed among cooperation fields.",
+    "ticker_message": "China and Togo discuss expanding bilateral development and trade cooperation.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 3150,
+    "translated_text_chars": 3141,
+    "translation_complete": true,
+    "human_reviewed": false,
+    "source_reviewed": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "passing_sector_or_agenda_list"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "8947eca3bc288b517eac": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/12/content_WS6acce04ac6d00ca5f9a0d9fa.html",
+    "title": "China ready to expand cooperation with New Zealand in services trade, new energy sectors, says premier",
+    "published_at": "2026-10-11T16:00:00+00:00",
+    "published_date": "2026-10-12",
+    "publication_precision": "day",
+    "id": "8947eca3bc288b517eac",
+    "classification_status": "provisional",
+    "english_summary": "Chinese Premier Li Qiang and New Zealand Prime Minister Christopher Luxon discussed expanding trade and cooperation in services, clean energy, tourism and education, reaffirmed support for closer bilateral ties and the one-China policy, and highlighted APEC cooperation ahead of the 55th anniversary of diplomatic relations.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "The two sides also exchanged views on international and regional issues of common concern.",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Chinese Premier Li Qiang",
+        "summary": "China is ready to expand trade and cooperation with New Zealand and calls for stronger bilateral and APEC cooperation amid global protectionism.",
+        "target": "China–New Zealand relations and international economic cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "tap the potential of trade in services and expand cooperation in sectors such as new energy vehicles"
+      },
+      {
+        "speaker": "New Zealand Prime Minister Christopher Luxon",
+        "summary": "New Zealand values its relationship with China and is willing to deepen practical cooperation, while supporting China’s hosting of the APEC leaders’ meeting.",
+        "target": "New Zealand–China relations",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "New Zealand is willing to use next year’s 55th anniversary of diplomatic relations as an opportunity to strengthen high-level exchanges with China"
+      }
+    ],
+    "confidence": 0.94,
+    "short_rationale": "The communication reports routine bilateral diplomacy, trade and clean-energy cooperation, without stating a concrete security risk, essential-system dependency, protection measure or resilience action.",
+    "ticker_message": "China and New Zealand discuss expanding trade, clean-energy cooperation and bilateral ties.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 3279,
+    "translated_text_chars": 3227,
+    "translation_complete": true,
+    "human_reviewed": false,
+    "source_reviewed": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  }
+}
