@@ -595,7 +595,7 @@ def source_failure_diagnostic(error):
         category = "incomplete_response"
     elif isinstance(reason, http.client.RemoteDisconnected):
         category = "connection_closed"
-    elif isinstance(error, EstoniaWindowGap):
+    elif isinstance(error, (EstoniaWindowGap, MoldovaWindowGap)):
         category = "archive_window_incomplete"
     elif isinstance(error, SlovakMaintenance):
         category = "possible_service_outage"
@@ -978,6 +978,13 @@ class EstoniaWindowGap(RuntimeError):
         self.entries = entries
 
 
+class MoldovaWindowGap(RuntimeError):
+    """Retain validated earlier pages without certifying a partial archive."""
+    def __init__(self, entries, page_number):
+        super().__init__(f"Moldovan government press page {page_number} has no dated cards")
+        self.entries = entries
+
+
 class SlovakMaintenance(RuntimeError):
     pass
 
@@ -986,6 +993,10 @@ def discovery_result(future, source, discovery_only):
     try:
         entries, final = future.result()
         return entries, final, None
+    except MoldovaWindowGap as gap:
+        if discovery_only or source["iso2"] != "MD" or not gap.entries:
+            raise
+        return gap.entries, source["url"], gap
     except EstoniaWindowGap as gap:
         if discovery_only or source["iso2"] != "EE" or not gap.entries:
             raise
@@ -1263,6 +1274,8 @@ def discover_moldova(country,start,end):
         _,body=fetch(listing)
         page=body.decode("utf-8","replace")
         cards=re.findall(r'<article\b[^>]*class=["\']item post[^"\']*["\'][^>]*>(.*?)</article>',page,re.I|re.S)
+        if not cards and page_number and entries:
+            raise MoldovaWindowGap(entries, page_number)
         if not cards: raise RuntimeError("Moldovan government press page has no dated cards")
         oldest=None
         for card in cards:
