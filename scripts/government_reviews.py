@@ -496,6 +496,48 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
         correction = by_id.get(item.get("id"))
         if not correction:
             continue
+        if correction.get('reviewed_quote_failure') is True:
+            # The legacy checkpoint retained the exact English input and
+            # rejection code but no usable classifier output. Accept only the
+            # individually reviewed replacement, leaving private history intact.
+            from collect_government_news import source_contains_quotes, viewpoint_structure_issues
+            before = correction['before']
+            body = correction['reviewed_source_text']
+            digest = correction['reviewed_source_sha256']
+            labels = correction['reviewed_labels']
+            after = dict(before, **labels, source_text_chars=len(body),
+                         translated_text_chars=len(body), translation_complete=True,
+                         source_text_sha256=digest, source_reviewed=True, human_reviewed=False,
+                         classification_status='provisional', related=False, relevance='not_related',
+                         primary_narrative='none_unclear', secondary_narratives=[], topics=[], roles=[])
+            after.pop('classification_error', None)
+            snapshot = {k:v for k,v in item.items() if k not in PRIVATE_CHECKPOINT_FIELDS}
+            if (item['id'] != '99b58384aeafdccdc9e0'
+                    or correction.get('review_origin') != 'source_reviewed_agent'
+                    or before.get('classification_status') != 'needs_review'
+                    or before.get('classification_error') != 'evidence_quote_not_in_supplied_source'
+                    or before.get('source_reviewed') or item.get('human_reviewed')
+                    or snapshot not in (before,after)
+                    or any(item.get(k) for k in ('model_evaluation_hold','source_revision_pending','withhold_reason'))
+                    or retained_ai_attempt or diagnostics_before_projection
+                    or retained_body not in (None,body)
+                    or (not public and item.get('english_translation') != body)
+                    or digest != '0650e2dc160d1a641b31b69abf8ff19da94279b0cfcc6c8897587b229ec0a097'
+                    or hashlib.sha256(body.encode()).hexdigest() != digest
+                    or item['url'] != correction['source_url']
+                    or source_evidence_fingerprint(before) != correction['source_evidence_fingerprint']
+                    or set(labels) != {'evidence_quote','evidence_status','short_rationale',
+                                       'viewpoint_structure','viewpoints','ticker_message'}
+                    or not source_contains_quotes(body, after)
+                    or viewpoint_structure_issues(after)
+                    or not all(v.get('evidence_quote') and v['evidence_quote'] in body
+                               for v in [after, *after['viewpoints'], after['ai_announcement']])):
+                stale.append(item['id'])
+                continue
+            item.pop('classification_error', None)
+            item.update(after)
+            applied.append(item['id'])
+            continue
         if correction.get('legacy_security_scope') is True:
             # Early records inherited a civilian AI verdict from a security
             # topic. Require the exact reviewed input and a separate AI test.
@@ -556,6 +598,13 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                                ai_announcement=decision,
                                short_rationale='Xi urged wider AI adoption. His list of areas for regional cooperation included energy and food security without specifying a supply risk, dependency or protective measure.')
             elif reassessed:
+                # The launch names AI as an opportunity only. Bind that
+                # finding to this full text, including the deployed interim
+                # state that already dropped the infrastructure label.
+                if (prior['ai_announcement'] != {'status':'excluded','reason':'no_ai_in_saved_monitor_record'}
+                        or item.get('ai_announcement_source_reviewed_sha256') not in (None,digest)):
+                    stale.append(item['id'])
+                    continue
                 revised.update(related=False, relevance='not_related', topics=[],
                                primary_narrative='none_unclear', secondary_narratives=[],
                                short_rationale='Ding called for better national data services and connectivity. He identified no essential service at risk of disruption or requiring protection.')
@@ -585,13 +634,17 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                 stale.append(item['id'])
                 continue
             current = {k:item.get(k) for k in fields}
-            if (current not in (prior,revised) or (item.get('source_reviewed') and not (reassessed or apec) and current != revised)
+            accepted_inputs = [prior, revised]
+            if reassessed:
+                accepted_inputs.append(copy.deepcopy(revised))
+                revised['ai_announcement'] = {'status':'excluded','reason':'incidental_ai_reference'}
+            if (current not in accepted_inputs or (item.get('source_reviewed') and not (reassessed or apec) and current != revised)
                     or any(not part.get('evidence_quote') or part['evidence_quote'] not in body
                            for part in (revised,*revised['roles'],*revised['viewpoints']))):
                 stale.append(item['id'])
                 continue
             item.update(revised,source_reviewed=True,source_text_sha256=digest)
-            if 'civilian_ai' in correction and revised['ai_announcement'].get('status') == 'included':
+            if reassessed or ('civilian_ai' in correction and revised['ai_announcement'].get('status') == 'included'):
                 item['ai_announcement_source_reviewed_sha256'] = digest
             applied.append(item['id'])
             continue
