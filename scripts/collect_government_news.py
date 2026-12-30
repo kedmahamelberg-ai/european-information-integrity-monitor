@@ -480,12 +480,13 @@ def official_article_text(body):
     return re.sub(r"\s+"," "," ".join(parser.parts))
 
 
-def fetch(url, limit=2_000_000, timeout=8, user_agent=UA):
+def fetch(url, limit=2_000_000, timeout=8, user_agent=UA, *, retry_rate_limit=True):
     """Retry transient source-network failures without accepting a failed archive."""
     for attempt in range(3):
         try:
             return _fetch_once(url,limit,timeout,user_agent)
         except urllib.error.HTTPError as error:
+            if error.code == 429 and not retry_rate_limit: raise
             if error.code not in {408,429,500,502,503,504} or attempt==2: raise
             error.close()
         except (urllib.error.URLError,TimeoutError,ConnectionError,http.client.IncompleteRead):
@@ -994,7 +995,7 @@ def discovery_result(future, source, discovery_only):
 
 
 def discover_estonia(country,start,end):
-    """Use the government's dated Uudis RSS feed; fail if its 100-item edge is reached."""
+    """Use the dated RSS feed and verify the older window against original articles."""
     _,body=fetch("https://www.valitsus.ee/rss-feeds/rss.xml")
     entries=parse_feed(body,country["url"],country)
     if not entries: raise RuntimeError("Estonian government news RSS returned no items")
@@ -1011,7 +1012,18 @@ def discover_estonia(country,start,end):
         previous=published
         if start<=published<=end:
             item["published_at"]=published.isoformat(); item["text"]=""; dated.append(item)
-    if previous>=start: raise EstoniaWindowGap(dated)
+    if previous >= start:
+        from estonia_news_archive import older_news
+        try:
+            older = older_news(country, start, end, {urllib.parse.urlsplit(url).path for url in seen},
+                               lambda url: fetch(url, retry_rate_limit=False), estonia_article)
+            identities = [row["estonia_rss_id"] for row in dated + older if row.get("estonia_rss_id")]
+            if len(set(identities)) != len(identities):
+                raise ValueError("Estonian article identity repeated across RSS and sitemap")
+        except (ValueError, KeyError, ET.ParseError, OSError, RuntimeError, http.client.HTTPException) as error:
+            raise EstoniaWindowGap(dated) from error
+        dated.extend(older)
+        dated.sort(key=lambda row: row["published_at"], reverse=True)
     return dated,country["url"]
 
 
