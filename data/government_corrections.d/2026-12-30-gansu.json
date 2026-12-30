@@ -1,0 +1,36 @@
+[
+  {
+    "id": "8425b380aa148885aed6",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30T11:40:57.658583+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/20/content_WS6aff98e0c6d00ca5f9a0e7c5.html",
+    "reviewed_source_sha256": "38ee663eaa3120c8f5055d3ad6636a2824d7b0fb544d94decba506aac52511f5",
+    "source_evidence_fingerprint": "58553f317b426b548baf36151684ae248f326a094820d49c91dc40bfad494b50",
+    "reviewed_source_text": "LANZHOU, Nov. 19 -- Chinese Vice Premier Liu Guozhong has called for consolidating poverty alleviation achievements, preventing large-scale relapse into poverty, and steadily advancing rural revitalization across the board. Liu, who is also a member of the Political Bureau of the Communist Party of China Central Committee, made the remarks during a research tour from Monday to Thursday in northwest China's Gansu Province. He chaired a symposium on regular assistance work in five provinces and autonomous regions in northwest China. In Longnan's Tanchang County, Wenxian County and Wudu District, Liu inspected the monitoring system to prevent relapse into poverty, industrial and employment assistance, east-west collaboration, and targeted assistance by central government agencies. This year marks the first year of implementing regular assistance. Efforts must be made to carry out all related policies and measures in a meticulous and thorough manner, and continue to improve the lives of rural residents, he said. It is necessary to promote the upgrading of assistance industries in accordance with local conditions, strengthen skills training and labor cooperation, and spare no effort to expand employment channels, Liu noted. Also, work should be done to develop the county-level economy and help accelerate the development of old revolutionary base areas, ethnic minority areas and border areas, he said. The vice premier, in addition, stressed applying the experience gained from the Green Rural Revival Program in Zhejiang Province in east China to build a beautiful and harmonious countryside that is desirable to live and work in.",
+    "quote_context": {
+      "evidence_quote": "Liu called for consolidating the gains made in poverty alleviation, preventing large-scale returns to poverty, and steadily advancing rural revitalization",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Chinese Vice Premier Liu Guozhong",
+          "summary": "He called for continuing poverty alleviation assistance and rural revitalization, including employment support and development of county-level economies.",
+          "target": "Rural development and assistance in northwest China",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Liu Guozhong called for consolidating the gains made in poverty alleviation, preventing large-scale returns to poverty, and steadily advancing rural revitalization in all respects."
+        }
+      ]
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/20/content_WS6aff98e0c6d00ca5f9a0e7c5.html",
+      "title": "Chinese vice premier urges steadily advancing rural revitalization",
+      "published_at": "2026-11-19T16:00:00+00:00",
+      "source_text_chars": 1648,
+      "translated_text_chars": 1580
+    },
+    "review_note": "Restore the exact Xinhua wording in the main quotation and attributed viewpoint on rural revitalization.",
+    "quote_edits": {
+      "evidence_quote": "Chinese Vice Premier Liu Guozhong has called for consolidating poverty alleviation achievements, preventing large-scale relapse into poverty, and steadily advancing rural revitalization across the board.",
+      "viewpoints[0].evidence_quote": "Chinese Vice Premier Liu Guozhong has called for consolidating poverty alleviation achievements, preventing large-scale relapse into poverty, and steadily advancing rural revitalization across the board."
+    }
+  }
+]
