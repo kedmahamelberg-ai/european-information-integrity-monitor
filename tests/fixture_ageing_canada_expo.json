@@ -1,0 +1,141 @@
+{
+  "908d2b90fa72a7249eb8": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/19/content_WS6afe78d7c6d00ca5f9a0e722.html",
+    "title": "Xi urges actively addressing population aging",
+    "published_at": "2026-11-18T16:00:00+00:00",
+    "published_date": "2026-11-19",
+    "publication_precision": "day",
+    "id": "908d2b90fa72a7249eb8",
+    "english_summary": "Xi called for stronger coordination and expanded social security, care, health services, participation, and age-friendly development to address population aging. Li urged proactive action focused on older people’s wellbeing. China’s population aged 60 and above was reported at 323.38 million by the end of 2025.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "Xi emphasized the importance of coordinating the efforts of government, markets, society and families, and of further strengthening social security, elderly care services, health services and older people’s participation in society.",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Xi Jinping",
+        "summary": "Xi called for implementing China’s population-aging strategy and strengthening social security, elder care and health services to improve older people’s lives.",
+        "target": "China’s response to population aging",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Xi Jinping has called for further efforts to implement the national strategy for proactively addressing population aging and to ensure older people enjoy happier, more fulfilling lives."
+      }
+    ],
+    "confidence": 0.96,
+    "short_rationale": "The communication reports routine social-welfare and aging-policy priorities. It does not state a concrete public-health threat, essential-system dependency, security risk, or resilience measure.",
+    "ticker_message": "Xi calls for stronger elderly care and social services as China’s population ages.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classification_status": "provisional",
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 1908,
+    "translated_text_chars": 1865,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "924de6d09540e4772508": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/17/content_WS6afbfe76c6d00ca5f9a0e57c.html",
+    "title": "Xi says improvement, development of China-Canada relations right choice",
+    "published_at": "2026-11-16T16:00:00+00:00",
+    "published_date": "2026-11-17",
+    "publication_precision": "day",
+    "id": "924de6d09540e4772508",
+    "classification_status": "provisional",
+    "english_summary": "Xi Jinping and Mark Carney discussed strengthening China-Canada relations through political trust, expanded cooperation, people-to-people exchanges and multilateral coordination. Carney said Canada would pursue cooperation across several sectors and work with China to promote Asia-Pacific stability, multilateralism and free trade.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "Xi said China and Canada should better coordinate efforts to deepen cooperation in traditional areas such as trade, energy, agriculture and finance",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Xi Jinping",
+        "summary": "Xi advocated improving China-Canada relations and expanding bilateral cooperation, while managing disagreements and coordinating on multilateral governance.",
+        "target": "China-Canada relations and international cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "China is ready to work with Canada to further advance their new strategic partnership"
+      },
+      {
+        "speaker": "Mark Carney",
+        "summary": "Carney supported deepening cooperation with China in trade, investment, energy, agriculture, AI and other areas, and advancing Asia-Pacific cooperation and free trade.",
+        "target": "Canada-China relations and regional cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Canada will work with China to pursue stronger cooperation in trade, investment, new energy, agricultural products, artificial intelligence, tourism and other areas"
+      }
+    ],
+    "confidence": 0.94,
+    "short_rationale": "The article reports a diplomatic meeting and proposals for bilateral cooperation in trade, energy, agriculture and other areas, but states no concrete security risk, protection measure, strategic dependency or resilience action. AI is listed as a cooperation area without a specific AI security measure.",
+    "ticker_message": "Xi and Carney call for broader China-Canada cooperation and stronger bilateral ties.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 3173,
+    "translated_text_chars": 3151,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "passing_sector_or_agenda_list"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "93894a721d452e6f7378": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/17/content_WS6afbbafac6d00ca5f9a0e56f.html",
+    "title": "China to hold expo to boost trade, investment in central region",
+    "published_at": "2026-11-16T16:00:00+00:00",
+    "published_date": "2026-11-17",
+    "publication_precision": "day",
+    "id": "93894a721d452e6f7378",
+    "classification_status": "provisional",
+    "english_summary": "The 14th Central China Investment and Trade Exposition will take place in Zhengzhou on Nov. 21–23, featuring industry matchmaking, investment promotion, regional development discussions and exhibitions. The biennial event rotates among six central provinces and was last held in Changsha in 2024.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "The expo will focus on the region’s role as an important grain production base, an energy and raw materials base, a base for modern equipment manufacturing and high-tech industries, and a comprehensive transport hub.",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Chinese Commerce Ministry and Henan provincial officials",
+        "summary": "Officials describe the expo as a platform to promote regional investment, trade cooperation and industrial development.",
+        "target": "The expo’s economic and investment program",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "The platform is expected to facilitate high-level dialogue and exchanges and help produce a number of high-quality cooperation outcomes."
+      }
+    ],
+    "confidence": 0.94,
+    "short_rationale": "The article reports a routine regional investment and trade expo. References to grain, energy, raw materials and transport describe development sectors and regional strengths, not a concrete security risk, protection measure, strategic dependency or resilience action.",
+    "ticker_message": "Central China’s trade expo will promote investment and cooperation across regional industries.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 3922,
+    "translated_text_chars": 3822,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  }
+}

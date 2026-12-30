@@ -56,6 +56,16 @@ def load_confirmed_corrections(path):
                         or old.get('review_decision') != 'remove_incidental_artificial_intelligence_topic_after_full_source_review'):
                     raise ValueError(f'Stale prior AI review: {addition}')
                 old['sector_review_followup'] = row
+            elif old and row.get('after_sector_exclusion') is True:
+                # A legacy sector-list decision owns this ID. Never replace
+                # that decision with a separate quote-only correction.
+                if (old.get('ai_broad_list_exclusion') is not True
+                        or old.get('review_origin') != 'source_reviewed_agent'
+                        or not all(row.get(k) and row[k] == old.get(k) for k in (
+                            'id','source_url','review_origin','source_evidence_fingerprint',
+                            'reviewed_source_sha256','reviewed_source_text'))):
+                    raise ValueError(f'Incompatible prior sector exclusion: {addition}')
+                old['sector_excerpt_followup'] = row
             elif old and row.get('legacy_literal_excerpt') is True:
                 keys = {'id','review_origin','source_url','source_evidence_fingerprint'}
                 if (set(old) - keys not in ({'viewpoints'}, {'viewpoints','ai_broad_list_followup'})
@@ -560,6 +570,27 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                 stale.append(item['id'])
                 continue
             item.update(after, source_text_sha256=digest)
+            applied.append(item['id'])
+            continue
+        if 'sector_excerpt_followup' in correction:
+            prior = dict(correction)
+            quote = prior.pop('sector_excerpt_followup')
+            staged = copy.deepcopy(item)
+            accepted, held = apply_confirmed_corrections([staged], [prior], public=public)
+            valid = (accepted == [item['id']] and not held
+                     and prior.get('ai_broad_list_exclusion') is True
+                     and staged.get('ai_announcement') == prior.get('ai_announcement_after')
+                     and quote.get('reviewed_source_text') == prior.get('reviewed_source_text')
+                     and set(quote.get('quote_edits') or {}) == {'evidence_quote','viewpoints[0].evidence_quote'})
+            patch = reviewed_quote_patch(staged, quote) if valid else None
+            if (not patch or set(patch) != {'evidence_quote','viewpoints','roles','source_text_sha256'}
+                    or any(not part.get('evidence_quote') or part['evidence_quote'] not in quote['reviewed_source_text']
+                           for part in (patch, *patch['viewpoints'], *patch['roles']))):
+                stale.append(item['id'])
+                continue
+            staged.update(patch)
+            item.clear()
+            item.update(staged)
             applied.append(item['id'])
             continue
         if 'literal_excerpt_followup' in correction:
