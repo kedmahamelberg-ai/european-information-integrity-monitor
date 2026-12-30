@@ -25,9 +25,12 @@ class DataMandatePlenum(unittest.TestCase):
                     self.assertFalse(row['related'])
                     self.assertEqual(row['topics'], [])
                     self.assertEqual(row['primary_narrative'], 'none_unclear')
+                    self.assertEqual(row['ai_announcement']['reason'], 'incidental_ai_reference')
+                    self.assertEqual(row['ai_announcement_source_reviewed_sha256'], pin['reviewed_source_sha256'])
                 else:
                     self.assertEqual(row['topics'], original['topics'])
-                for field in ('ai_announcement', 'english_summary'):
+                    self.assertEqual(row['ai_announcement'], original['ai_announcement'])
+                for field in ('english_summary',):
                     self.assertEqual(row[field], original[field])
                 for old, new in zip(original['viewpoints'], row['viewpoints']):
                     self.assertEqual(new, dict(old, evidence_quote=new['evidence_quote']))

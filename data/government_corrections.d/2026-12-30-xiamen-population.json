@@ -1,0 +1,90 @@
+[
+  {
+    "id": "99b58384aeafdccdc9e0",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30",
+    "source_url": "https://english.www.gov.cn/news/202612/02/content_WS6b101ad5c6d00ca5f9a0ebc0.html",
+    "reviewed_source_sha256": "0650e2dc160d1a641b31b69abf8ff19da94279b0cfcc6c8897587b229ec0a097",
+    "source_evidence_fingerprint": "f3c8af065f93bef9ecee9c9e17d267cf78f82bdc78c0700af468594e5d14e504",
+    "reviewed_source_text": "XIAMEN, Dec. 2 -- China is confident and capable of achieving its economic and social development targets for the year, and will continue pursuing innovation-driven, higher-quality development, injecting stability and certainty into the world economy, Chinese Premier Li Qiang said on Wednesday. Li made the remarks when meeting separately with World Bank Group President Ajay Banga, International Monetary Fund Managing Director Kristalina Georgieva and World Trade Organization Director-General Ngozi Okonjo-Iweala, who were in China to attend the \"1+10\" Dialogue in Xiamen, east China's Fujian Province. Li said China's economy has withstood pressure and maintained steady growth, playing an important role in strengthening global innovation momentum and maintaining the stability of international industrial and supply chains. China will maintain supportive macroeconomic policies, step up countercyclical adjustments as needed, and place greater emphasis on improving policy effectiveness to support economic growth, Li said. China will remain committed to its strategy of expanding domestic demand, closely integrating efforts to improve people's well-being and boost consumption with investment in both physical assets and people. It will promote the upgrading and expansion of consumption, tap the investment potential of emerging industries, stimulate private investment, and continue to unlock demand in its vast market of 1.4 billion people, he noted. China is committed to continuously expanding employment and improving people's well-being, Li said, adding that China has always been and will continue to be a constructive force in promoting balanced global development. \"China will continue to be an active promoter and contributor to common development, firmly uphold the multilateral trading system, properly handle differences and deepen cooperation with its trading partners, and advance high-standard opening up,\" said Li. \"We will also actively promote South-South cooperation, strengthen international cooperation on artificial intelligence (AI), and share more market opportunities and development gains to help developing countries benefit more from economic globalization,\" he added. Li said China stands ready to deepen cooperation with the World Bank, share its development experience and accelerate reform of the institution. China supports the IMF Shanghai Center in enhancing its research capacity and influence. China also supports the WTO in playing a greater role through reform to better accommodate the interests of developing countries. Banga, Georgieva and Okonjo-Iweala congratulated China on the successful holding of the \"1+10\" Dialogue, saying that China has made significant contributions to world economic growth and provided valuable stability and predictability, setting an example for the world. The three heads said their organizations look forward to strengthening policy communication with China, deepening cooperation in trade, investment, employment and AI, improving global economic governance, and jointly building an open world economy.",
+    "reviewed_quote_failure": true,
+    "before": {
+      "country": "China",
+      "country_code": "CN",
+      "url": "https://english.www.gov.cn/news/202612/02/content_WS6b101ad5c6d00ca5f9a0ebc0.html",
+      "title": "China confident of meeting annual development targets: premier",
+      "published_at": "2026-12-01T16:00:00+00:00",
+      "published_date": "2026-12-02",
+      "publication_precision": "day",
+      "id": "99b58384aeafdccdc9e0",
+      "english_summary": "At the “1+10” Dialogue in Xiamen, Premier Li Qiang called for growth, stronger domestic demand, high-standard opening up and international AI cooperation enabling developing countries to share globalization’s gains; World Bank, IMF and WTO leaders welcomed deeper policy and AI cooperation with China.",
+      "classification_status": "needs_review",
+      "classification_error": "evidence_quote_not_in_supplied_source",
+      "ai_announcement": {
+        "status": "included",
+        "evidence_quote": "We will also actively promote South-South cooperation, strengthen international cooperation on artificial intelligence (AI), and share more market opportunities and development gains to help developing countries benefit more from economic globalization,",
+        "headline": "Li Qiang Calls for Stronger International Cooperation on AI",
+        "summary": "At meetings in Xiamen on Wednesday, Premier Li Qiang said China would strengthen international cooperation on AI. The World Bank, IMF and WTO leaders also said their organizations seek to deepen cooperation with China on AI."
+      },
+      "ai_announcement_review_version": 1
+    },
+    "reviewed_labels": {
+      "evidence_status": "reported",
+      "evidence_quote": "XIAMEN, Dec. 2 -- China is confident and capable of achieving its economic and social development targets for the year, and will continue pursuing innovation-driven, higher-quality development, injecting stability and certainty into the world economy, Chinese Premier Li Qiang said on Wednesday.",
+      "ticker_message": "Li Qiang calls for stronger international AI cooperation in Xiamen.",
+      "short_rationale": "Li discussed growth, trade and international AI cooperation. He described supply chains as stable without identifying a specific vulnerability or protection measure.",
+      "viewpoint_structure": "multiple_viewpoints",
+      "viewpoints": [
+        {
+          "speaker": "Chinese Premier Li Qiang",
+          "summary": "Li pledged stronger international AI cooperation and more opportunities for developing countries.",
+          "target": "International AI and development cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "We will also actively promote South-South cooperation, strengthen international cooperation on artificial intelligence (AI), and share more market opportunities and development gains to help developing countries benefit more from economic globalization,"
+        },
+        {
+          "speaker": "Ajay Banga, Kristalina Georgieva and Ngozi Okonjo-Iweala",
+          "summary": "The World Bank, IMF and WTO leaders welcomed deeper cooperation with China on trade, investment, employment and AI.",
+          "target": "Cooperation with China",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "The three heads said their organizations look forward to strengthening policy communication with China, deepening cooperation in trade, investment, employment and AI, improving global economic governance, and jointly building an open world economy."
+        }
+      ]
+    },
+    "review_note": "Original and retained translation match byte for byte. The checkpoint preserves a rejected evidence quote error, without model prose. Independently code the two attributed positions using literal excerpts. Preserve the civilian AI decision."
+  },
+  {
+    "id": "9cd3a266cfdb94e0daeb",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30",
+    "source_url": "https://english.www.gov.cn/news/202610/23/content_WS6adb6170c6d00ca5f9a0ded2.html",
+    "reviewed_source_sha256": "9597ea5a42ac9a3b4a6539274e881f296b35d326f54128ffb0a90ce13aa03c48",
+    "source_evidence_fingerprint": "968dcb13edf9cf1fafaec4b9b9654f9cd5dfa2e391474e1946a0c5699b689a75",
+    "reviewed_source_text": "BEIJING, Oct. 23 -- Chinese Premier Li Qiang on Friday presided over a State Council executive meeting that studied measures to coordinate population development with economic and social development and heard a report on the implementation of the arrangements made at the national conference on the services sector. Noting that population is fundamental to a country's economic and social development, the meeting called for efforts to tap the demographic dividend and support high-quality economic and social development through high-quality population development. The meeting stressed the need to expand skills training and better align education and training with industrial development to promote high-quality and full employment. It also called for steady progress in ensuring equal access to basic public services and optimizing the infrastructure layout in line with population distribution. Efforts should be made to accelerate the development of a birth-friendly society and to maintain a stable number of newborns, according to the meeting. Regarding the service industry, the meeting emphasized its underpinning role in driving economic growth and called for stronger support in areas such as financing, land use, talent and data. The meeting urged continuous efforts to break down market access barriers, remove hidden hurdles for private investment, and explore innovative development paths tailored to local conditions. It also emphasized the need to increase investment in the services sector to unleash the potential of service consumption as well as cultivate leading enterprises and distinctive brands.",
+    "legacy_viewpoint_quote": true,
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/23/content_WS6adb6170c6d00ca5f9a0ded2.html",
+      "title": "Chinese premier chairs State Council executive meeting",
+      "published_at": "2026-10-22T16:00:00+00:00",
+      "source_text_chars": 1621,
+      "translated_text_chars": 1596
+    },
+    "quote_context": {
+      "evidence_quote": "studied measures to coordinate population development with economic and social development",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Chinese State Council executive meeting",
+          "summary": "Called for population-development measures and stronger support, investment and market access in the services sector to promote economic and social development.",
+          "target": "China’s population and services-sector development",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "The meeting called for efforts to tap the demographic dividend and support high-quality economic and social development"
+        }
+      ]
+    },
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "Noting that population is fundamental to a country's economic and social development, the meeting called for efforts to tap the demographic dividend and support high-quality economic and social development through high-quality population development."
+    },
+    "review_note": "Restore the entire sentence including its introductory clause to preserve original casing. Retain the checked main quotation."
+  }
+]

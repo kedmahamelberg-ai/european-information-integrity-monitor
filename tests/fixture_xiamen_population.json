@@ -1,0 +1,68 @@
+{
+  "99b58384aeafdccdc9e0": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202612/02/content_WS6b101ad5c6d00ca5f9a0ebc0.html",
+    "title": "China confident of meeting annual development targets: premier",
+    "published_at": "2026-12-01T16:00:00+00:00",
+    "published_date": "2026-12-02",
+    "publication_precision": "day",
+    "id": "99b58384aeafdccdc9e0",
+    "english_summary": "At the “1+10” Dialogue in Xiamen, Premier Li Qiang called for growth, stronger domestic demand, high-standard opening up and international AI cooperation enabling developing countries to share globalization’s gains; World Bank, IMF and WTO leaders welcomed deeper policy and AI cooperation with China.",
+    "classification_status": "needs_review",
+    "classification_error": "evidence_quote_not_in_supplied_source",
+    "ai_announcement": {
+      "status": "included",
+      "evidence_quote": "We will also actively promote South-South cooperation, strengthen international cooperation on artificial intelligence (AI), and share more market opportunities and development gains to help developing countries benefit more from economic globalization,",
+      "headline": "Li Qiang Calls for Stronger International Cooperation on AI",
+      "summary": "At meetings in Xiamen on Wednesday, Premier Li Qiang said China would strengthen international cooperation on AI. The World Bank, IMF and WTO leaders also said their organizations seek to deepen cooperation with China on AI."
+    },
+    "ai_announcement_review_version": 1
+  },
+  "9cd3a266cfdb94e0daeb": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/23/content_WS6adb6170c6d00ca5f9a0ded2.html",
+    "title": "Chinese premier chairs State Council executive meeting",
+    "published_at": "2026-10-22T16:00:00+00:00",
+    "published_date": "2026-10-23",
+    "publication_precision": "day",
+    "id": "9cd3a266cfdb94e0daeb",
+    "classification_status": "provisional",
+    "english_summary": "A State Council meeting chaired by Premier Li Qiang discussed coordinating population and economic development, including skills training, public services and support for births. It also called for stronger support and investment in the services sector, fewer market barriers, and development tailored to local conditions.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "studied measures to coordinate population development with economic and social development",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Chinese State Council executive meeting",
+        "summary": "Called for population-development measures and stronger support, investment and market access in the services sector to promote economic and social development.",
+        "target": "China’s population and services-sector development",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "The meeting called for efforts to tap the demographic dividend and support high-quality economic and social development"
+      }
+    ],
+    "confidence": 0.98,
+    "short_rationale": "The article reports routine population, employment, public-services and services-sector economic policy. It states no concrete security risk, essential-system dependency, protection measure or resilience action.",
+    "ticker_message": "China’s State Council discusses population development and support for the services sector.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 1621,
+    "translated_text_chars": 1596,
+    "translation_complete": true,
+    "human_reviewed": false,
+    "source_reviewed": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  }
+}
