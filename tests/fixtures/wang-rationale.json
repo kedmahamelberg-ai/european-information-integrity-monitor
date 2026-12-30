@@ -1,0 +1,64 @@
+{
+  "item": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/24/content_WS6adc161bc6d00ca5f9a0def6.html",
+    "title": "China's top diplomat says Global Governance Initiative increasingly relevant",
+    "published_at": "2026-10-23T16:00:00+00:00",
+    "published_date": "2026-10-24",
+    "publication_precision": "day",
+    "id": "7478a4055278b55bbf1c",
+    "classification_status": "provisional",
+    "english_summary": "At the 2026 Global Governance Forum in Xiong’an, Wang Yi urged countries to implement China’s Global Governance Initiative, strengthen the UN and developing countries’ role, uphold peaceful cooperation and multilateral trade, and improve governance of emerging fields, including AI.",
+    "relevance": "related",
+    "topics": [
+      "diplomacy_alliances",
+      "political_institutions",
+      "artificial_intelligence"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "All parties should adhere to a vision of common, comprehensive, cooperative and sustainable security and resolve differences and disputes between countries through peaceful means to safeguard peace, he said.",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Wang Yi, conveying Xi Jinping’s Global Governance Initiative",
+        "summary": "He urged stronger multilateral institutions and cooperation, peaceful settlement of disputes, and development of consensus-based governance for emerging fields, including AI and outer space.",
+        "target": "Countries and international institutions",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "He also called for improving governance rules in emerging fields, turning new frontiers such as the deep sea, the polar regions and outer space into areas for international cooperation, and evolving an AI governance structure based on general consensus soon."
+      }
+    ],
+    "confidence": 0.95,
+    "short_rationale": "Wang urged countries to strengthen the UN Security Council’s rapid response capacity and build a consensus-based AI governance structure.",
+    "ticker_message": "Wang Yi calls for consensus on AI governance, UN reform and peaceful dispute resolution.",
+    "related": true,
+    "primary_narrative": "diplomacy_alliances",
+    "secondary_narratives": [
+      "political_institutions",
+      "artificial_intelligence"
+    ],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 3000,
+    "translated_text_chars": 3038,
+    "translation_complete": true,
+    "human_reviewed": false,
+    "source_reviewed": true,
+    "ai_announcement": {
+      "status": "included",
+      "evidence_quote": "evolving an AI governance structure based on general consensus soon",
+      "headline": "Wang Yi Calls for Consensus-Based AI Governance at Global Forum",
+      "summary": "At the October 23, 2026, forum opening, Chinese Foreign Minister Wang Yi called for countries to develop an AI governance structure based on general consensus; he presented this as a call for future action, not an implemented measure."
+    },
+    "ai_announcement_review_version": 1,
+    "source_text_sha256": "39c971dc699929d31394db6d42447776b676221439a3a2175952b75c34b50a4c"
+  },
+  "issue": {
+    "field": "short_rationale",
+    "kind": "source_extraction",
+    "evidence": "Wang Yi said countries should jointly uphold the central role of the United Nations, enhance the Security Council's rapid response capacity, and respond to the legitimate concerns of developing countries.",
+    "explanation": "The rationale says the proposal is to strengthen the UN Security Council’s rapid-response capacity, but omits the source’s distinct call to uphold the UN’s central role and respond to developing countries’ concerns. This materially narrows the stated position."
+  }
+}
