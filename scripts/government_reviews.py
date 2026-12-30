@@ -239,7 +239,7 @@ def legacy_feed_exclusion(item, correction, attempt):
     return None
 
 
-def reviewed_quote_patch(item, correction, *, prior_viewpoints=None, prior_evidence=None):
+def reviewed_quote_patch(item, correction, *, prior_viewpoints=None, prior_evidence=None, prior_topics=None):
     """Apply a complete, source-bound set of literal edits or reject the whole set."""
     body = correction.get("reviewed_source_text")
     digest = correction.get("reviewed_source_sha256")
@@ -250,6 +250,11 @@ def reviewed_quote_patch(item, correction, *, prior_viewpoints=None, prior_evide
             and correction.get("source_evidence_fingerprint") == source_evidence_fingerprint(item)
             and item.get("classification_status") == "provisional"
             and (not item.get("source_reviewed") or
+                 (prior_topics == item.get("topics") == ["diplomacy_alliances", "energy"]
+                  and item.get("id") == "6ae5f8dd010e7aecc2f8"
+                  and digest == "6e8acc7ece4a506d6136102e85c7d7f1e45b6ad318a08e3ba9670f986881fa3a"
+                  and set(edits or {}) == {"evidence_quote", "viewpoints[0].evidence_quote",
+                                           "viewpoints[1].evidence_quote", "viewpoints[2].evidence_quote"}) or
                  (prior_evidence and item.get("evidence_quote") == prior_evidence
                   and correction.get("legacy_viewpoint_quote") is True
                   and set(edits or {}) == {"viewpoints[0].evidence_quote"}) or
@@ -753,8 +758,21 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                 # AI verdict. Keep their original source review effective;
                 # only withdraw the exact later included verdict when present.
                 if valid and staged.get('ai_announcement') is not None:
-                    accepted,held=apply_confirmed_corrections([staged],[followup],public=public)
+                    verdict = dict(followup)
+                    quotes = verdict.pop('topic_review_quotes', None)
+                    accepted,held=apply_confirmed_corrections([staged],[verdict],public=public)
                     valid=not held and accepted==[item['id']]
+                    if valid and quotes is not None:
+                        valid = (isinstance(quotes, dict)
+                                 and set(quotes) == {'quote_context', 'quote_edits', 'reviewed_identity'}
+                                 and original.get('review_decision') ==
+                                 'remove_incidental_artificial_intelligence_topic_after_full_source_review')
+                        if valid:
+                            patch = reviewed_quote_patch(staged, {**verdict, **quotes},
+                                                         prior_topics=original.get('topics'))
+                            valid = patch is not None
+                            if valid:
+                                staged.update(patch)
             if valid:
                 item.clear();item.update(staged);applied.append(item['id'])
             else:stale.append(item['id'])

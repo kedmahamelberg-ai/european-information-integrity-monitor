@@ -1,0 +1,67 @@
+[
+  {
+    "id": "6ae5f8dd010e7aecc2f8",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30T00:42:18.952627+00:00",
+    "source_url": "https://english.www.gov.cn/news/202610/21/content_WS6ad8bdebc6d00ca5f9a0de1b.html",
+    "reviewed_source_sha256": "6e8acc7ece4a506d6136102e85c7d7f1e45b6ad318a08e3ba9670f986881fa3a",
+    "reviewed_source_text": "Chinese Premier Li Qiang and Russian Prime Minister Mikhail Mishustin sign a joint communique after the 31st regular meeting between Chinese and Russian heads of government in St. Petersburg, Russia, Oct. 21, 2026. Li Qiang co-chaired the meeting with Mikhail Mishustin on Wednesday. [Photo/Xinhua] ST. PETERSBURG, Oct. 21 -- Chinese Premier Li Qiang said on Wednesday that China and Russia have in recent years stood side by side and moved forward together in the face of a complex and turbulent international landscape. Co-chairing the 31st regular meeting between Chinese and Russian heads of government with Russian Prime Minister Mikhail Mishustin in St. Petersburg, Li said that in recent years, under the strategic guidance of the two heads of state, China and Russia have leveraged more dynamic and resilient cooperation to cushion the impact of external uncertainties and instability, and bilateral cooperation has continued to broaden and grow ever more steady. At present, he said, the China-Russia comprehensive strategic partnership of coordination for the new era is entering a new stage, marked by greater achievements and faster development. China stands ready to work with Russia in the spirit of mutual respect, mutual benefit and win-win cooperation to deepen and substantiate cooperation across various fields, better translate the important consensus reached by the two heads of state into concrete actions and tangible outcomes, better serve the development and revitalization of both countries, and bring greater benefits to the two peoples, Li said. Noting that this year marks the 25th anniversary of the signing of the Russia-China Treaty of Good-Neighborliness and Friendly Cooperation, Mishustin said the Russia-China comprehensive strategic partnership of coordination for a new era is currently at its highest level in history and has set an example for relations between countries. Despite uncertainties in the international landscape, Russia-China economic and trade cooperation has maintained sound momentum, he said. Russia is willing to work with China on the basis of mutual benefit, win-win cooperation, mutual respect and good-neighborliness and friendship, to further strengthen practical cooperation in various fields and safeguard the common interests of the two countries, he added. Li and Mishustin heard reports from representatives of both sides on the work of the China-Russia Investment Cooperation Committee, the China-Russia Energy Cooperation Committee, the China-Russia Committee on Humanities Cooperation, the committee for regular meetings between the Chinese and Russian heads of government, and the Intergovernmental Commission for Cooperation of Northeast China and the Far East Region of Russia. The two countries fully affirmed the work of the committees over the past year. Both sides agreed that strategic guidance from the heads of state is an important guarantee for the steady development of China-Russia relations. China and Russia should take the important consensus of the two heads of state as the fundamental guide, advance cooperation in key areas such as economy and trade, investment, energy and resources, connectivity, aerospace, finance and industry, foster new drivers of development in frontier areas such as artificial intelligence, biotechnology and the digital economy, jointly ensure the success of the China-Russia Years of Education, strengthen people-to-people and cultural exchanges in tourism, culture, youth and media, stimulate the vitality of local cooperation, maintain close communication and coordination on multilateral affairs, and strive for more practical outcomes. After the meeting, Li and Mishustin signed the joint communique of the 31st regular meeting between Chinese and Russian heads of government. The two sides also reached cooperation documents in areas such as economy and trade, space, science and technology, and education. Chinese Premier Li Qiang and Russian Prime Minister Mikhail Mishustin co-chair the 31st regular meeting between Chinese and Russian heads of government in St. Petersburg, Russia, Oct. 21, 2026. [Photo/Xinhua]",
+    "source_evidence_fingerprint": "28ae1a807571695cfe8ed3bd1dc9e6931ec7ee9fae4f850bd43b84743277a22d",
+    "source_identity_fingerprint": "ac44eea7ba686a3da5da01c2239b2d40630aee84a463df19a821e5a324d604bb",
+    "reviewed_classification_status": "provisional",
+    "ai_announcement_before": {
+      "status": "included",
+      "evidence_quote": "foster new drivers of development in frontier areas such as artificial intelligence, biotechnology and the digital economy",
+      "headline": "China and Russia Call for AI as a Driver of Development in Frontier Areas",
+      "summary": "At the Oct. 21, 2026 meeting, China and Russia agreed to foster new drivers of development in frontier areas including artificial intelligence; the communique presents this as a cooperation goal, not a reported completed measure."
+    },
+    "ai_announcement_after": {
+      "status": "excluded",
+      "reason": "passing_sector_or_agenda_list"
+    },
+    "ai_broad_list_exclusion": true,
+    "review_note": "The only AI reference is one of three frontier growth fields. The listed documents do not identify an AI-specific action. Preserve the prior topic review and restore exact passages for all speakers.",
+    "topic_review_quotes": {
+      "quote_context": {
+        "roles": [],
+        "viewpoints": [
+          {
+            "speaker": "Li Qiang",
+            "summary": "China is ready to deepen cooperation with Russia, translate leaders' agreements into concrete outcomes, and benefit both countries and their peoples.",
+            "target": "China-Russia cooperation",
+            "speaker_sentiment": "positive",
+            "evidence_quote": "China stands ready to work with Russia in the spirit of mutual respect, mutual benefit and win-win cooperation to deepen and strengthen cooperation in various fields"
+          },
+          {
+            "speaker": "Mikhail Mishustin",
+            "summary": "Russia is willing to strengthen practical cooperation with China and safeguard their common interests.",
+            "target": "China-Russia cooperation",
+            "speaker_sentiment": "positive",
+            "evidence_quote": "Russia is willing to work with China on the basis of mutual benefit, win-win cooperation, mutual respect, good-neighborliness and friendship to further strengthen practical cooperation in various fields and safeguard the two countries’ common interests"
+          },
+          {
+            "speaker": "Both sides",
+            "summary": "The countries agreed to advance cooperation in energy and other sectors, including artificial intelligence and the digital economy.",
+            "target": "Bilateral cooperation",
+            "speaker_sentiment": "positive",
+            "evidence_quote": "advance cooperation in key areas such as economy and trade, investment, energy and resources, connectivity, aerospace, finance and industry; foster new drivers of development in emerging areas such as artificial intelligence, biotechnology and the digital economy"
+          }
+        ],
+        "evidence_quote": "advance cooperation in key areas such as economy and trade, investment, energy and resources, connectivity, aerospace, finance and industry; foster new drivers of development in emerging areas such as artificial intelligence, biotechnology and the digital economy"
+      },
+      "quote_edits": {
+        "evidence_quote": "advance cooperation in key areas such as economy and trade, investment, energy and resources, connectivity, aerospace, finance and industry, foster new drivers of development in frontier areas such as artificial intelligence, biotechnology and the digital economy",
+        "viewpoints[0].evidence_quote": "China stands ready to work with Russia in the spirit of mutual respect, mutual benefit and win-win cooperation to deepen and substantiate cooperation across various fields, better translate the important consensus reached by the two heads of state into concrete actions and tangible outcomes, better serve the development and revitalization of both countries, and bring greater benefits to the two peoples, Li said.",
+        "viewpoints[1].evidence_quote": "Russia is willing to work with China on the basis of mutual benefit, win-win cooperation, mutual respect and good-neighborliness and friendship, to further strengthen practical cooperation in various fields and safeguard the common interests of the two countries, he added.",
+        "viewpoints[2].evidence_quote": "advance cooperation in key areas such as economy and trade, investment, energy and resources, connectivity, aerospace, finance and industry, foster new drivers of development in frontier areas such as artificial intelligence, biotechnology and the digital economy"
+      },
+      "reviewed_identity": {
+        "url": "https://english.www.gov.cn/news/202610/21/content_WS6ad8bdebc6d00ca5f9a0de1b.html",
+        "title": "Chinese premier says China, Russia work side by side in complex, turbulent world",
+        "published_at": "2026-10-20T16:00:00+00:00",
+        "source_text_chars": 4141,
+        "translated_text_chars": 4108
+      }
+    }
+  }
+]
