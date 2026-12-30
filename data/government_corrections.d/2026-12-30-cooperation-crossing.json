@@ -1,0 +1,159 @@
+[
+  {
+    "id": "9dc315daac232330b4c2",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30",
+    "source_url": "https://english.www.gov.cn/news/202611/19/content_WS6afe5f84c6d00ca5f9a0e709.html",
+    "reviewed_source_sha256": "41d6d83e089048b8ced3a302767c48516404e75dae3415d052764edb4624d8ac",
+    "source_evidence_fingerprint": "b2c3c62ff3882b650d9c67b4ff985d93960393998e59cfc4ee9c603f09e4563f",
+    "reviewed_source_text": "SHENZHEN, Nov. 19 -- Chinese President Xi Jinping on Thursday emphasized the importance of innovation in building an Asia-Pacific community. Xi made the remarks at the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting held in Shenzhen, south China's Guangdong Province. It is imperative to encourage exchanges and cooperation on the sci-tech front, facilitate the utilization of innovation outcomes, and foster a cooperation environment that is open, fair, just and non-discriminatory, Xi said.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/19/content_WS6afe5f84c6d00ca5f9a0e709.html",
+      "title": "Xi stresses innovation in building Asia-Pacific community",
+      "published_at": "2026-11-18T16:00:00+00:00",
+      "source_text_chars": 516,
+      "translated_text_chars": 525
+    },
+    "quote_context": {
+      "evidence_quote": "It is imperative to encourage scientific and technological exchanges and cooperation, facilitate the application of innovation outcomes, and foster a cooperation environment that is open, fair, just and non-discriminatory",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Xi Jinping",
+          "summary": "Xi urged scientific and technological exchange, application of innovation, and an open and non-discriminatory cooperation environment.",
+          "target": "Asia-Pacific cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "It is imperative to encourage scientific and technological exchanges and cooperation, facilitate the application of innovation outcomes, and foster a cooperation environment that is open, fair, just and non-discriminatory"
+        }
+      ]
+    },
+    "review_note": "Xi speaks of exchanges on the sci-tech front. Use the actual statement rather than the translated paraphrase. No AI announcement in this specific release.",
+    "quote_edits": {
+      "evidence_quote": "It is imperative to encourage exchanges and cooperation on the sci-tech front, facilitate the utilization of innovation outcomes, and foster a cooperation environment that is open, fair, just and non-discriminatory, Xi said.",
+      "viewpoints[0].evidence_quote": "It is imperative to encourage exchanges and cooperation on the sci-tech front, facilitate the utilization of innovation outcomes, and foster a cooperation environment that is open, fair, just and non-discriminatory, Xi said."
+    }
+  },
+  {
+    "id": "a07806ddc717fe37a1ec",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30",
+    "source_url": "https://english.www.gov.cn/news/202610/31/content_WS6ae53962c6d00ca5f9a0dfe3.html",
+    "reviewed_source_sha256": "33cbfc8fddcca831982e16b94453a89ad7dde7ebdcca1d1828a6a593fed801a7",
+    "source_evidence_fingerprint": "fd434ea65c0b567547b99cf716fe6f766361e79b0b9fb4f22d110eb9f6bbd2e2",
+    "reviewed_source_text": "Chinese Premier Li Qiang, who is also secretary of the leading Party members group of the State Council, presides over a meeting of the group to study and discuss plans to implement the guiding principles of the fifth plenary session of the 20th Central Committee of the Communist Party of China (CPC) in Beijing, capital of China, Oct. 30, 2026. The meeting was attended by Ding Xuexiang. [Photo/Xinhua] BEIJING, Oct. 30 -- The leading Party members group of China's State Council met on Friday to study and discuss plans to implement the guiding principles of the fifth plenary session of the 20th Central Committee of the Communist Party of China (CPC). Chinese Premier Li Qiang, who is also secretary of the leading Party members group of the State Council, presided over the meeting. The meeting noted that the resolution on persevering with full and rigorous Party self-governance, adopted at the plenary session, analyzes challenges and tasks in supervising, governing, developing and strengthening the Party at present and in the period to come, and sets out the overall requirements and key priorities for persevering with full and rigorous Party self-governance. The meeting emphasized that the leading Party members group of the State Council and all departments under the State Council should make studying and implementing the guiding principles of the plenary session a major political priority at present and in the period ahead. The meeting stressed that the requirements of full and rigorous Party self-governance should be applied throughout every aspect and at every stage of government work. The meeting pledged that the State Council and its departments will remain steadfast in their role as effective implementers in carrying out the decisions and plans of the CPC Central Committee. They will integrate the implementation of the requirements of full and rigorous Party self-governance into the planning, deployment and execution of economic and social development initiatives. They will also maintain an unwavering commitment to improving Party and government conduct, enforcing Party discipline and combating corruption, and ensure that administrative conduct is strictly regulated, the meeting noted. The meeting was attended by Ding Xuexiang, He Lifeng, Zhang Guoqing, Liu Guozhong, Wang Xiaohong, Wu Zhenglong and Shen Yiqin.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/31/content_WS6ae53962c6d00ca5f9a0dfe3.html",
+      "title": "China's State Council studies guiding principles of key Party plenum",
+      "published_at": "2026-10-30T16:00:00+00:00",
+      "source_text_chars": 2353,
+      "translated_text_chars": 2219
+    },
+    "quote_context": {
+      "evidence_quote": "The meeting stressed that the requirements of full and rigorous Party self-governance should be applied in every aspect and at every stage of government work.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "The State Council leading Party members group",
+          "summary": "Called for implementing the plenary session’s principles through stricter Party governance, discipline, anti-corruption measures, and regulation of administrative conduct.",
+          "target": "State Council and its departments",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "they would remain firmly committed to improving Party and government conduct, enforcing Party discipline and combating corruption, and ensure strict regulation of administrative conduct"
+        }
+      ]
+    },
+    "review_note": "Restore throughout and exact wording on administrative conduct. Published October 31 for the October 30 meeting.",
+    "quote_edits": {
+      "evidence_quote": "The meeting stressed that the requirements of full and rigorous Party self-governance should be applied throughout every aspect and at every stage of government work.",
+      "viewpoints[0].evidence_quote": "They will also maintain an unwavering commitment to improving Party and government conduct, enforcing Party discipline and combating corruption, and ensure that administrative conduct is strictly regulated, the meeting noted."
+    }
+  },
+  {
+    "id": "a3c4df46c2b660267195",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30",
+    "source_url": "https://english.www.gov.cn/news/202610/24/content_WS6adc15e4c6d00ca5f9a0def4.html",
+    "reviewed_source_sha256": "918745126e1deee4d0166b02d40280b66aed3e05e14e0faf92fcf3f43a111669",
+    "source_evidence_fingerprint": "16e7110bad9bddaf9f9d48f6faeb7d77f3395d6ba632f708c8f5ab4c11337d6e",
+    "reviewed_source_text": "Chinese Foreign Minister Wang Yi, also a member of the Political Bureau of the Communist Party of China Central Committee, meets with UN High Commissioner for Refugees (UNHCR) Barham Salih, who is in China for the 2026 Global Governance Forum (Xiong'an), in Xiong'an New Area, north China's Hebei Province, Oct. 23, 2026. [Photo/Xinhua] Xiong'an, Oct. 23 -- Chinese Foreign Minister Wang Yi on Friday met with UN High Commissioner for Refugees (UNHCR) Barham Salih, who is in China for the 2026 Global Governance Forum (Xiong'an). Wang, also a member of the Political Bureau of the Communist Party of China Central Committee, said that the Global Governance Initiative (GGI) put forward by President Xi Jinping offers guidance for the international community to join hands in addressing the refugee challenge. China attaches great importance to the status and role of UNHCR and stands ready to cooperate more closely with it, Wang added. He said that China believes that peace is of primary importance for ending the refugee crisis. China does its utmost to advance the settlement of global hotspot issues and takes an active part in UN peacekeeping operations, Wang added. China holds that development is the foundation for improving the conditions of refugees, said Wang, adding that China has provided a large amount of humanitarian assistance and support to developing countries, especially the least developed countries, creating conditions for addressing the refugee issue at its root. Wang said that improving refugee governance hinges on international cooperation. China welcomes and supports UNHCR in playing a leading role in global refugee governance, and is willing to jointly explore effective ways to solve the problems of major source countries of refugees with UNHCR, he added. China stands ready to take the GGI as a guide, open up new prospects for cooperation with UNHCR, and work together to make greater contributions to the international humanitarian cause, Wang said. For his part, Salih thanked China for its long-term and firm support for the cause of the United Nations and the work of the UNHCR, saying that China has long played an important role in peacekeeping, international mediation and promoting development. The UNHCR looks forward to building a close partnership with China and jointly addressing the refugee challenge under the framework of the GGI, said Salih.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/24/content_WS6adc15e4c6d00ca5f9a0def4.html",
+      "title": "Chinese FM meets UN High Commissioner for Refugees",
+      "published_at": "2026-10-23T16:00:00+00:00",
+      "source_text_chars": 2398,
+      "translated_text_chars": 2355
+    },
+    "quote_context": {
+      "evidence_quote": "China welcomes and supports UNHCR’s leading role in global refugee governance and is willing to work with the agency to explore effective ways of addressing problems in major countries of origin for refugees",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Wang Yi",
+          "summary": "China supports UNHCR’s role and proposes closer cooperation to address refugee challenges, including conditions in countries of origin.",
+          "target": "UNHCR and international refugee governance",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China welcomes and supports UNHCR’s leading role in global refugee governance and is willing to work with the agency to explore effective ways of addressing problems in major countries of origin for refugees"
+        },
+        {
+          "speaker": "Barham Salih",
+          "summary": "UNHCR seeks a close partnership with China to address refugee challenges within the Global Governance Initiative framework.",
+          "target": "China",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "UNHCR looks forward to building a close partnership with China and jointly addressing the refugee challenge within the framework of the GGI"
+        }
+      ]
+    },
+    "review_note": "Use the full literal statements on refugee governance and retain the distinction between the positions of Wang and Salih.",
+    "quote_edits": {
+      "evidence_quote": "China welcomes and supports UNHCR in playing a leading role in global refugee governance, and is willing to jointly explore effective ways to solve the problems of major source countries of refugees with UNHCR, he added.",
+      "viewpoints[0].evidence_quote": "China welcomes and supports UNHCR in playing a leading role in global refugee governance, and is willing to jointly explore effective ways to solve the problems of major source countries of refugees with UNHCR, he added.",
+      "viewpoints[1].evidence_quote": "The UNHCR looks forward to building a close partnership with China and jointly addressing the refugee challenge under the framework of the GGI, said Salih."
+    }
+  },
+  {
+    "id": "a43b0ef775423fa9cb9d",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30",
+    "source_url": "https://english.www.gov.cn/news/202610/15/content_WS6ad0aacec6d00ca5f9a0db46.html",
+    "reviewed_source_sha256": "4066ecef2d1d86d2db7cefd71c3df4b1ed117a65d0e70377358000972bb85402",
+    "source_evidence_fingerprint": "4d31acfd3a0c915493096bbf04a543ce125855afc391d04c0519218ac2e97e1e",
+    "reviewed_source_text": "Chinese Premier Li Qiang delivers a video speech at the opening ceremony of the new China-DPRK Yalu River bridge connecting northeast China's Liaoning Province and North Pyongan Province of the Democratic People's Republic of Korea (DPRK), Oct. 15, 2026. [Photo/Xinhua] BEIJING, Oct. 15 -- Chinese premier Li Qiang on Thursday called on China and the Democratic People's Republic of Korea (DPRK) to take the opening of the new China-DPRK Yalu River bridge as an opportunity to continuously optimize port clearance, enhance connectivity, tap the potential for cooperation in border areas, and improve the well-being of the two peoples. \"The bridge is bound to become a new landmark symbolizing the traditional friendship between China and the DPRK,\" Li said. Li made the remarks when delivering a video speech at the opening ceremony of the bridge connecting China's Liaoning Province and North Pyongan Province of the DPRK. Noting that the bridge is an important cross-border infrastructure project that General Secretary Xi Jinping and General Secretary Kim Jong Un have jointly cared about and promoted, Li said that with the joint efforts of both sides, the opening of the bridge will not only effectively promote economic and trade cooperation between the two countries, but also further enhance personnel exchanges and strengthen the emotional bond between the two peoples. China and the DPRK are friendly socialist neighbors linked by mountains and rivers, said Li, adding that at present, under the strategic guidance of the top leaders of the two parties and countries, China-DPRK relations are entering a new stage and opening a new chapter. Xi has pointed out that no matter how the international landscape evolves, the firm position of China's Party and government to attach great importance to the traditional friendship between China and the DPRK will remain unchanged; the firm support for Kim in leading the DPRK's socialist cause will remain unchanged; and the determination to safeguard the common interests of both sides and maintain a favorable strategic environment will remain unchanged, said Li. China is willing to work with the DPRK to continue making efforts to implement the important consensus reached by the two top leaders, strengthen strategic communication, consolidate political mutual trust, expand practical cooperation, and enhance multilateral coordination, so as to continuously deepen the development of China-DPRK relations and bring more benefits to the two peoples, Li said. Pak Thae Song, premier of the DPRK Cabinet, delivered a video speech.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/15/content_WS6ad0aacec6d00ca5f9a0db46.html",
+      "title": "Chinese premier hails cross-border bridge as new landmark of China-DPRK friendship",
+      "published_at": "2026-10-14T16:00:00+00:00",
+      "source_text_chars": 2585,
+      "translated_text_chars": 2483
+    },
+    "quote_context": {
+      "evidence_quote": "the opening of the bridge would not only effectively promote economic and trade cooperation between the two countries, but also further facilitate people-to-people exchanges",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Li Qiang, Chinese premier",
+          "summary": "Li presents the new cross-border bridge as infrastructure for improving connectivity, trade and exchanges, and calls for deeper China-DPRK cooperation.",
+          "target": "China-DPRK relations and cross-border cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China is willing to work with the DPRK to continue implementing the important consensus reached by the two top leaders, strengthen strategic communication, consolidate political mutual trust, expand practical cooperation, and enhance multilateral coordination"
+        }
+      ]
+    },
+    "crossing_scope_before": {
+      "related": true,
+      "relevance": "related",
+      "topics": [
+        "critical_infrastructure",
+        "diplomacy_alliances"
+      ],
+      "primary_narrative": "critical_infrastructure",
+      "secondary_narratives": [
+        "diplomacy_alliances"
+      ],
+      "short_rationale": "The article describes a cross-border bridge as important infrastructure and reports that it will facilitate connectivity, trade and exchanges. Li advocates further bilateral strategic and practical cooperation; the article does not describe a threat or defensive readiness measure."
+    },
+    "review_note": "The text describes economic access, exchanges and strategic communication. No essential service dependence, joint security operation or protective measure is specified.",
+    "quote_edits": {
+      "evidence_quote": "the opening of the bridge will not only effectively promote economic and trade cooperation between the two countries, but also further enhance personnel exchanges and strengthen the emotional bond between the two peoples.",
+      "viewpoints[0].evidence_quote": "China is willing to work with the DPRK to continue making efforts to implement the important consensus reached by the two top leaders, strengthen strategic communication, consolidate political mutual trust, expand practical cooperation, and enhance multilateral coordination, so as to continuously deepen the development of China-DPRK relations and bring more benefits to the two peoples, Li said."
+    }
+  }
+]
