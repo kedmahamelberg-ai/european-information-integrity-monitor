@@ -152,6 +152,21 @@ def ai_quote_only_credential(source, quote):
     mentions = list(re.finditer(ai, source, re.I))
     if quote not in source or not re.search(ai, quote, re.I) or not mentions:
         return False
+    # A company in a board biography is not an announced deployment.
+    # Inspect the sentence even if the model quotes only the platform name.
+    founder_bio = re.compile(
+        r'\b(?:is|was|serves as)\s+(?:also\s+)?(?:(?:the|a)\s+)?'
+        r'(?:co[- ]?)?founder of\b[^.!?]{1,140}' + ai, re.I)
+    if (len(mentions) == 1
+            and re.search(r'\b(?:appointees?|appointments?|board of directors)\b', source, re.I)
+            and not re.search(r'\b(?:GenAI|AGI|ASI|LLMs?|machine learning)\b', source, re.I)):
+        sentence = next((part for part in re.split(r'(?<=[.!?])\s+', source)
+                         if re.search(ai, part, re.I)), '')
+        if (founder_bio.search(sentence)
+                and not re.search(r'\b(?:will|shall|to lead|mandate|tasked|selected|contract\w*|'
+                                  r'pilot\w*|launch\w*|fund\w*|deploy\w*|invest\w*|'
+                                  r'adopt\w*|using|uses?|implement\w*)\b', sentence, re.I)):
+            return True
     # This gate applies only when every AI reference in the article belongs to
     # a personnel biography. An independent AI measure elsewhere may qualify.
     credential_context = re.compile(
