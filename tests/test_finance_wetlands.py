@@ -1,7 +1,10 @@
 import copy
 import json
 from pathlib import Path
+import sys
 import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from government_reviews import apply_confirmed_corrections, load_confirmed_corrections
 
 

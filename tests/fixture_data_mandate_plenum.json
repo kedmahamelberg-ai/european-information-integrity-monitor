@@ -1,0 +1,124 @@
+{
+  "94ff34f2f45ab9bcd36a": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/20/content_WS6ad76d74c6d00ca5f9a0dda0.html",
+    "title": "Chinese vice premier attends inauguration of state-owned enterprise focused on data",
+    "published_at": "2026-10-19T16:00:00+00:00",
+    "published_date": "2026-10-20",
+    "publication_precision": "day",
+    "id": "94ff34f2f45ab9bcd36a",
+    "classification_status": "provisional",
+    "english_summary": "China launched the centrally administered China National Data Group in Xiong’an. Ding Xuexiang called on it to connect data infrastructure, develop core technologies and improve national data services.",
+    "relevance": "related",
+    "topics": [
+      "critical_infrastructure"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "improve data-related services, accelerate the development of data infrastructure",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Ding Xuexiang",
+        "summary": "He said the new state-owned data enterprise would advance data services and infrastructure, key technology development, and China's digital development and competitiveness.",
+        "target": "China National Data Group and China's data sector",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "improve data-related services, accelerate the development of data infrastructure"
+      }
+    ],
+    "confidence": 0.94,
+    "short_rationale": "The central government assigns the company a national mandate for data resources, infrastructure connectivity and core technologies.",
+    "ticker_message": "China inaugurates a state-owned data company to develop data services, infrastructure and technology.",
+    "related": true,
+    "primary_narrative": "critical_infrastructure",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": true,
+    "calibration_item": false,
+    "source_text_chars": 2498,
+    "translated_text_chars": 2505,
+    "translation_complete": true,
+    "human_reviewed": false,
+    "source_reviewed": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "952a009135345ef09eff": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/30/content_WS6ae4aa49c6d00ca5f9a0dfcf.html",
+    "title": "CPC advances Party self-governance with resolute anti-graft efforts",
+    "published_at": "2026-10-29T16:00:00+00:00",
+    "published_date": "2026-10-30",
+    "publication_precision": "day",
+    "id": "952a009135345ef09eff",
+    "classification_status": "provisional",
+    "english_summary": "A CPC plenum adopted a resolution on rigorous Party self-governance, emphasizing anti-corruption, discipline, oversight and stronger Party organizations. Officials highlighted prevention priorities, including oversight of grassroots power and fair handling of public affairs, and said sustained efforts are needed to build public trust.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "The CPC Central Committee adopted a resolution on persevering with full and rigorous Party self-governance",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "CPC Central Committee plenum",
+        "summary": "Calls for continued anti-corruption action, stronger oversight of power and rigorous Party governance.",
+        "target": "Corruption and the conduct of Party officials",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "The plenum made systematic plans for persevering with full and rigorous Party self-governance."
+      },
+      {
+        "speaker": "Zhang Fuhai",
+        "summary": "Says corruption remains a serious challenge and vows anti-graft authorities will pursue the campaign to the end.",
+        "target": "Corruption",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "The anti-graft fight remains a grave and complex challenge"
+      },
+      {
+        "speaker": "Huang Jianfa",
+        "summary": "Says strict discipline is intended to guide officials and prevent corruption while enabling them to take initiative.",
+        "target": "Party discipline and officials’ conduct",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "it seeks to set clear direction, enforce rules, promote sound conduct and guard against corruption"
+      },
+      {
+        "speaker": "Liu Haixing",
+        "summary": "Presents the CPC’s Party-building experience as valuable to political parties and progressive forces around the world.",
+        "target": "CPC Party-building experience",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Many political parties are turning their eyes to us in the hope of finding paths and solutions for reference."
+      },
+      {
+        "speaker": "Zhong Baijun",
+        "summary": "Supports checking grassroots power and rooting out petty corruption to earn public trust through clean governance.",
+        "target": "Grassroots corruption and governance",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "power at the micro level must be kept in check"
+      }
+    ],
+    "confidence": 0.93,
+    "short_rationale": "The article reports Party discipline and anti-corruption measures as internal political governance, but states no concrete national-security, sovereignty, essential-system or collective-resilience proposition.",
+    "ticker_message": "China’s ruling party reiterates its anti-corruption campaign and tighter internal oversight.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 6633,
+    "translated_text_chars": 6682,
+    "translation_complete": true,
+    "human_reviewed": false,
+    "source_reviewed": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  }
+}

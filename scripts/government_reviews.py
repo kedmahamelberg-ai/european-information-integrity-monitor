@@ -111,6 +111,12 @@ def load_confirmed_corrections(path):
                   and row.get('source_evidence_fingerprint') == old.get('source_evidence_fingerprint')):
                 # Retain the superseded agent decision in the new evidence record.
                 corrections[corrections.index(old)] = row
+            elif (old and row.get('legacy_security_scope') is True
+                  and row['id'] == '94ff34f2f45ab9bcd36a'
+                  and old.get('review_origin') == 'source_reviewed_agent'
+                  and row.get('prior_data_mandate') == old
+                  and all(row.get(k) == old[k] for k in ('source_url','source_evidence_fingerprint'))):
+                corrections[corrections.index(old)] = row
             elif (old and row.get('forum_list_review') is True
                   and row['id'] == '821f8ce01f76985583ed'
                   and old.get('review_origin') == 'source_reviewed_agent'
@@ -507,7 +513,22 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                 continue
             revised = copy.deepcopy(prior)
             key = (item['id'],digest)
-            if (key == ('8dcef13be6d8767c597d','2d3b43a8dc4dde2af67583b76fa4b3293a644690e3b8bace1a0e627c2349327b')
+            # A national data mandate alone establishes no dependency on
+            # essential services. Bind this reassessment to the prior agent
+            # decision so an unrelated reviewed record cannot be reopened.
+            mandate = correction.get('prior_data_mandate') or {}
+            reassessed = (key == ('94ff34f2f45ab9bcd36a','baf13eaabd0e5e4bda5bdb4c38caa83345a7c49f4b3d1cb592afa99c22b70e88')
+                          and mandate.get('review_origin') == 'source_reviewed_agent'
+                          and item.get('source_reviewed') is True
+                          and item.get('english_summary') == mandate.get('english_summary')
+                          and prior['topics'] == ['critical_infrastructure']
+                          and all(prior[k] == mandate.get(k) for k in
+                                  ('topics','short_rationale','relevance','viewpoints','evidence_quote')))
+            if reassessed:
+                revised.update(related=False, relevance='not_related', topics=[],
+                               primary_narrative='none_unclear', secondary_narratives=[],
+                               short_rationale='Ding called for better national data services and connectivity. He identified no essential service at risk of disruption or requiring protection.')
+            elif (key == ('8dcef13be6d8767c597d','2d3b43a8dc4dde2af67583b76fa4b3293a644690e3b8bace1a0e627c2349327b')
                     and prior['topics'] == ['water','climate_environment','critical_infrastructure','civil_protection']
                     and prior['primary_narrative'] == 'water'):
                 revised.update(topics=['water','climate_environment'],secondary_narratives=['climate_environment'],
@@ -533,7 +554,7 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                 stale.append(item['id'])
                 continue
             current = {k:item.get(k) for k in fields}
-            if (current not in (prior,revised) or (item.get('source_reviewed') and current != revised)
+            if (current not in (prior,revised) or (item.get('source_reviewed') and not reassessed and current != revised)
                     or any(not part.get('evidence_quote') or part['evidence_quote'] not in body
                            for part in (revised,*revised['roles'],*revised['viewpoints']))):
                 stale.append(item['id'])

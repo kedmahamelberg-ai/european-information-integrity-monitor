@@ -1,0 +1,131 @@
+[
+  {
+    "id": "94ff34f2f45ab9bcd36a",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30",
+    "source_url": "https://english.www.gov.cn/news/202610/20/content_WS6ad76d74c6d00ca5f9a0dda0.html",
+    "reviewed_source_sha256": "baf13eaabd0e5e4bda5bdb4c38caa83345a7c49f4b3d1cb592afa99c22b70e88",
+    "source_evidence_fingerprint": "faa09a50edc3e43f48303e67c4baf3bb6b69ea8803be3dbd4bc743a46afae1ac",
+    "reviewed_source_text": "Chinese Vice Premier Ding Xuexiang, also a member of the Standing Committee of the Political Bureau of the Communist Party of China Central Committee, inspects the Zhongguancun Science Park in Xiong'an New Area, north China's Hebei Province, Oct. 20, 2026. Ding also attended the inauguration ceremony of China National Data Group Co., Ltd. in Xiong'an on Tuesday. [Photo/Xinhua] XIONGAN, Oct. 20 -- Chinese Vice Premier Ding Xuexiang attended the inauguration ceremony of China National Data Group Co., Ltd., a new state-owned enterprise (SOE) directly administered by the central government, in Xiongan New Area, north China's Hebei Province, on Tuesday. Ding, also a member of the Standing Committee of the Political Bureau of the Communist Party of China Central Committee, said the establishment of the enterprise is of great significance for seizing opportunities in artificial intelligence, accelerating the building of Digital China, and fostering new competitive advantages for the country. Headquartered in Xiongan New Area, the newly established enterprise is tasked with specializing in the development and utilization of data resources. It is positioned as a national team for data services, a leader in data infrastructure connectivity and a strategic force for national data sci-tech innovation. Ding urged the enterprise to improve data-related services, accelerate the development of data infrastructure, step up efforts to achieve breakthroughs in key and core technologies, and play a strategic, leading and supporting role in the data sector. He also called on relevant government departments to step up support, local authorities to ensure the necessary resources, and related enterprises to strengthen cooperation to build a concerted effort to promote the development of the data industry. Ding also inspected Xiongan New Area. During the inspection tour, he stressed the need to firmly adhere to the area's functional positioning and advance the relocation of Beijing's non-capital functions to Xiongan more effectively and in an orderly manner. He also called for stronger policy support and services to take the high-quality development of the area to a new level. Chinese Vice Premier Ding Xuexiang, also a member of the Standing Committee of the Political Bureau of the Communist Party of China Central Committee, addresses the inauguration ceremony of China National Data Group Co., Ltd. in Xiong'an New Area, north China's Hebei Province, Oct. 20, 2026. [Photo/Xinhua]",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/20/content_WS6ad76d74c6d00ca5f9a0dda0.html",
+      "title": "Chinese vice premier attends inauguration of state-owned enterprise focused on data",
+      "published_at": "2026-10-19T16:00:00+00:00",
+      "source_text_chars": 2498,
+      "translated_text_chars": 2505
+    },
+    "legacy_security_scope": true,
+    "prior_data_mandate": {
+      "id": "94ff34f2f45ab9bcd36a",
+      "review_origin": "source_reviewed_agent",
+      "source_url": "https://english.www.gov.cn/news/202610/20/content_WS6ad76d74c6d00ca5f9a0dda0.html",
+      "source_evidence_fingerprint": "faa09a50edc3e43f48303e67c4baf3bb6b69ea8803be3dbd4bc743a46afae1ac",
+      "relevance": "related",
+      "topics": [
+        "critical_infrastructure"
+      ],
+      "english_summary": "China launched the centrally administered China National Data Group in Xiong’an. Ding Xuexiang called on it to connect data infrastructure, develop core technologies and improve national data services.",
+      "short_rationale": "The central government assigns the company a national mandate for data resources, infrastructure connectivity and core technologies.",
+      "evidence_quote": "improve data-related services, accelerate the development of data infrastructure",
+      "viewpoints": [
+        {
+          "speaker": "Ding Xuexiang",
+          "summary": "He said the new state-owned data enterprise would advance data services and infrastructure, key technology development, and China's digital development and competitiveness.",
+          "target": "China National Data Group and China's data sector",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "improve data-related services, accelerate the development of data infrastructure"
+        }
+      ]
+    },
+    "before": {
+      "relevance": "related",
+      "related": true,
+      "topics": [
+        "critical_infrastructure"
+      ],
+      "primary_narrative": "critical_infrastructure",
+      "secondary_narratives": [],
+      "short_rationale": "The central government assigns the company a national mandate for data resources, infrastructure connectivity and core technologies.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Ding Xuexiang",
+          "summary": "He said the new state-owned data enterprise would advance data services and infrastructure, key technology development, and China's digital development and competitiveness.",
+          "target": "China National Data Group and China's data sector",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "improve data-related services, accelerate the development of data infrastructure"
+        }
+      ],
+      "evidence_quote": "improve data-related services, accelerate the development of data infrastructure",
+      "ai_announcement": {
+        "status": "excluded",
+        "reason": "no_ai_in_saved_monitor_record"
+      },
+      "ai_announcement_review_version": 1
+    },
+    "review_note": "The prior agent classified infrastructure connectivity as critical without a named essential dependency. AI is an opportunity, not a specific AI deployment or program."
+  },
+  {
+    "id": "952a009135345ef09eff",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30",
+    "source_url": "https://english.www.gov.cn/news/202610/30/content_WS6ae4aa49c6d00ca5f9a0dfcf.html",
+    "reviewed_source_sha256": "8a2930106d281761886ea7262cead7900f6cf3b07526a0f66a237e39503d4cd8",
+    "source_evidence_fingerprint": "da4bfd72162cc3fd803d43cdde5f5628e4c62969d0b04c9aad3da907688f5f6b",
+    "reviewed_source_text": "BEIJING, Oct. 30 -- The Communist Party of China (CPC) remains resolute in its fight against corruption as part of broader efforts to advance full and rigorous Party self-governance, according to Party officials. At a plenum that concluded Thursday, the CPC Central Committee adopted a resolution on persevering with full and rigorous Party self-governance, stressing the need to maintain a tough stance against corruption and strengthen checks on and oversight over the exercise of power. The Fifth Plenary Session of the 20th CPC Central Committee also called for fortifying the cultural-ethical foundations for championing integrity and disdaining graft, and enhancing coordinated efforts to ensure that officials do not have the audacity, opportunity, or desire to commit corruption. \"The anti-graft fight remains a grave and complex challenge, and much remains to be done to eliminate the conditions and fertile ground that give rise to corruption,\" senior anti-graft official Zhang Fuhai said on Friday at a press conference held by the CPC Central Committee on the guiding principles from the plenum. Since 2012, discipline inspection and supervisory organs across the country have filed 8.105 million cases and punished 7.922 million people, including 963 officials registered with and supervised by the CPC Central Committee, said Zhang, deputy secretary of the CPC Central Commission for Discipline Inspection and deputy head of the National Commission of Supervision. China has over the years launched an unprecedented anti-graft campaign that has reached every level of the Party and government, netting both high-ranking \"tigers\" and lower-level \"flies.\" Some of the most senior officials -- including former members of the Political Bureau and its Standing Committee, senior military officials, and retirees who left their leading positions years ago -- have been brought to justice. The campaign has continued unabated. In 2025 alone, 115 officials at ministerial level or above were placed under investigation, while 627,000 people were disciplined in cases involving misconduct and graft that affect the people's immediate interests. The same year, China also opened investigations into more than 500 cases of cross-border corruption. It was noted at the plenum this week that the Party must steadfastly follow a distinctive Chinese path of anti-graft and strengthen the Party Central Committee's centralized, unified leadership over anti-corruption work. \"We must take systematic steps to address both symptoms and root causes of corruption and adopt a holistic approach that combines severe punishment, targeted remedy, and effective prevention, carrying this fight through to the end,\" said a communique issued after the plenary session. Zhang said anti-graft authorities will, in line with the arrangements made at the plenum, resolutely win the battle against corruption. \"This is a battle that we cannot afford to lose and must never lose.\" The plenum pledged to take targeted, well-designed measures to select and appoint officials, inspire them to foster and act on the correct view of performance, and enhance their competence in fulfilling duties and breaking new ground. Huang Jianfa, deputy head of the Organization Department of the CPC Central Committee, said at the press conference that strict discipline is not intended to stifle initiative or constrain officials' actions. \"Rather, it seeks to set clear direction, enforce rules, promote sound conduct and guard against corruption, fostering a clean political environment and enabling officials to take initiative in their work,\" he said. The resolution stresses that everyone is equal before the rules, no one enjoys privileges and no exceptions are allowed in their enforcement, said Xie Chuntao, vice president of the Party School of the CPC Central Committee. It also calls for enforcement and oversight to be integrated into every stage of the work of Party organizations, members and officials, ensuring that institutional rules remain authoritative at all times and effective at every level, Xie said at the press conference. FULL, RIGOROUS PARTY SELF-GOVERNANCE The plenum made systematic plans for persevering with full and rigorous Party self-governance. Key priorities include strengthening the Party spirit, improving conduct and tightening discipline, taking firm and coordinated action against corruption, running the Party with systems and regulations, and refining Party and state oversight systems. With over 100 million members, the Party has attached great importance to its own building since it was founded in 1921, said Liu Haixing, a member of the CPC Central Committee and head of the International Department of the CPC Central Committee. For 105 years, he added, Party members have treated Party building as a great project, pressing ahead one generation after another -- forging and tempering the Party into the great, glorious and correct CPC that stands today. \"The Party demonstrates the strong vitality of Marxism,\" he said. As profound changes unseen in a century gather pace across the world, political parties around the globe are confronting a stream of new issues and challenges. \"Many political parties are turning their eyes to us in the hope of finding paths and solutions for reference,\" said Liu. That attention, he noted, attests to the valuable experience the CPC has accumulated during the periods of revolution, development and reform -- experience that progressive forces around the world can draw on. Wu Hansheng, head of the Society Work Department of the CPC Central Committee, underscored the importance of Party building in emerging sectors. Wu's department will work to expand the coverage of Party organizations in these sectors, strengthen Party building and improve services and management for people in new forms of employment. Built on internet platforms, new forms of employment now engage some 84 million workers nationwide, including couriers, ride-hailing drivers and e-commerce workers. Zhong Baijun, party chief of Xijidang Village in Lianyungang City in east China's Jiangsu Province, who attended the plenum as a non-voting participant, said that for communities like the one he leads, the latest arrangements from the meeting mean power at the micro level must be kept in check, affairs handled fairly, and petty graft close to the people rooted out. The aim, he said, is to win public trust with integrity and clean governance. \"Weeds don't stop growing just because you've pulled them once,\" said Zhong, adding that the same goes for the Party's full and rigorous self-governance.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/30/content_WS6ae4aa49c6d00ca5f9a0dfcf.html",
+      "title": "CPC advances Party self-governance with resolute anti-graft efforts",
+      "published_at": "2026-10-29T16:00:00+00:00",
+      "source_text_chars": 6633,
+      "translated_text_chars": 6682
+    },
+    "legacy_literal_excerpt": true,
+    "quote_context": {
+      "evidence_quote": "The CPC Central Committee adopted a resolution on persevering with full and rigorous Party self-governance",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "CPC Central Committee plenum",
+          "summary": "Calls for continued anti-corruption action, stronger oversight of power and rigorous Party governance.",
+          "target": "Corruption and the conduct of Party officials",
+          "speaker_sentiment": "negative",
+          "evidence_quote": "The plenum made systematic plans for persevering with full and rigorous Party self-governance."
+        },
+        {
+          "speaker": "Zhang Fuhai",
+          "summary": "Says corruption remains a serious challenge and vows anti-graft authorities will pursue the campaign to the end.",
+          "target": "Corruption",
+          "speaker_sentiment": "negative",
+          "evidence_quote": "The anti-graft fight remains a grave and complex challenge"
+        },
+        {
+          "speaker": "Huang Jianfa",
+          "summary": "Says strict discipline is intended to guide officials and prevent corruption while enabling them to take initiative.",
+          "target": "Party discipline and officials’ conduct",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "it seeks to set clear direction, enforce rules, promote sound conduct and guard against corruption"
+        },
+        {
+          "speaker": "Liu Haixing",
+          "summary": "Presents the CPC’s Party-building experience as valuable to political parties and progressive forces around the world.",
+          "target": "CPC Party-building experience",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Many political parties are turning their eyes to us in the hope of finding paths and solutions for reference."
+        },
+        {
+          "speaker": "Zhong Baijun",
+          "summary": "Supports checking grassroots power and rooting out petty corruption to earn public trust through clean governance.",
+          "target": "Grassroots corruption and governance",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "power at the micro level must be kept in check"
+        }
+      ]
+    },
+    "quote_edits": {
+      "evidence_quote": "At a plenum that concluded Thursday, the CPC Central Committee adopted a resolution on persevering with full and rigorous Party self-governance, stressing the need to maintain a tough stance against corruption and strengthen checks on and oversight over the exercise of power.",
+      "viewpoints[3].evidence_quote": "Many political parties are turning their eyes to us in the hope of finding paths and solutions for reference"
+    },
+    "review_note": "Restore the full resolution sentence and the literal Liu excerpt without the substituted stop."
+  }
+]
