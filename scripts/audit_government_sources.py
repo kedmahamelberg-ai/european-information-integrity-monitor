@@ -98,7 +98,9 @@ class GovUKPublication(HTMLParser):
 def official_page_metadata(item):
     if item.get("country_code") == "CN":
         return china_page_metadata(item)
-    _, body = fetch(item["url"], timeout=20)
+    final, body = fetch(item["url"], timeout=20)
+    if item.get("country_code") in {"IT", "EE"} and final.rstrip("/") != item["url"].rstrip("/"):
+        return None, None
     markup = body.decode("utf-8", "replace")
     heading = re.search(r"<h1\b[^>]*>(.*?)</h1>", markup, re.I | re.S)
     title = (" ".join(html.unescape(re.sub(r"<[^>]+>", " ", heading.group(1))).split())
@@ -445,9 +447,13 @@ def audit_one(item):
         source_metadata = {key:source_item[key] for key in (
             "published_at", "published_date", "full_source_url", "source_text_sha256")
             if key in source_item}
-    if item.get("country_code") in {"CN", "LU", "KZ", "GB"}:
+    if item.get("country_code") in {"CN", "LU", "KZ", "GB", "EE", "IT"}:
         try:
-            official_title, official_date = official_page_metadata(item)
+            # The Italian notice supplies the heading, the linked communiqué
+            # supplies the complete article and its verified local date.
+            official_title, page_date = official_page_metadata(item)
+            if page_date:
+                official_date = page_date
         except Exception:
             # The complete source was already retrieved. Optional page metadata
             # must not turn an accessible source into an unverified record.

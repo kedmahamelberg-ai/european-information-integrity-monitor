@@ -203,5 +203,31 @@
     "source_text_sha256": "39c971dc699929d31394db6d42447776b676221439a3a2175952b75c34b50a4c",
     "reviewed_at": "2026-12-30",
     "review_evidence": "The rationale explains the security and AI labels. Wang expressly called for faster Security Council response and consensus on AI governance. His separate calls to uphold the UN role and address developing countries’ concerns do not qualify or contradict either proposal. The rationale makes no claim to list all proposals."
+  },
+  "bbe24e65daa9a56c973b": {
+    "source_url": "https://valitsus.ee/uudised/memoriam-olari-taal-7081953-28122026",
+    "record_fingerprint": "901871f0aba2b2a4f9ea53a1e9ac4c39a539ef384d158fc7e4522409a6f02bdd",
+    "issue_sha256": [
+      "99e022c8017fcbc83e7eeff18af8b605daaa15636f2ee6c05557998ef5b0cc90",
+      "8260abbce3dd2ad8a1aa8d43d6148d7c5fdd46ee4aced36f4ca9d241b12e6813"
+    ],
+    "official_title": "In memoriam Olari Taal 7.08.1953 – 28.12.2026",
+    "source_sha256": "246cc39327f86e3f609529a033dd8d37598c83482e4ead79c0ba4fcc21599bc7",
+    "reviewed_at": "2026-12-30",
+    "review_evidence": "Official heading matches. The obituary credits Taal for contributing to public administration reform. His time and resources are supporting detail, not a contradiction."
+  },
+  "1bdd2b37fcb3e4ef428c": {
+    "source_url": "https://www.governo.it/it/articolo/consiglio-dei-ministri-n-204/33373",
+    "record_fingerprint": "144c8aac6117b76658b770e9a4ca5af5c9c99ffa085123700cb028e239b12a4d",
+    "issue_sha256": [
+      "2aad5157038051affe3cbd0273c735b7a842176f3c1acf5caf569b8583a9d149",
+      "3f9089fd0ec181dadd3e2ea271affc3e0ad4c4db38bcf00e9a5b8c30d73c44f6",
+      "97b7c26bbcedf402d6b6594e6fdb89e666a53103cfc75257e3055be023262ac6"
+    ],
+    "official_title": "Consiglio dei Ministri n. 204",
+    "source_sha256": "554364388be7b2fc4365ed34a3ac6df0f95edae8008e9fc2a28d368b61fc966c",
+    "reviewed_at": "2026-12-30",
+    "review_evidence": "The notice heading matches. The complete linked decree prioritizes protection against cyberattacks. Both the rationale and existing cyber topic already record this. Separate summary allegation retained.",
+    "full_source_url": "https://www.governo.it/it/articolo/comunicato-stampa-del-consiglio-dei-ministri-n-204/33377"
   }
 }
