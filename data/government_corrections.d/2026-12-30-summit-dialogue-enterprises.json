@@ -1,0 +1,98 @@
+[
+  {
+    "id": "8bcb6fb0f2b6155f75d5",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30",
+    "source_url": "https://english.www.gov.cn/news/202611/20/content_WS6affcb37c6d00ca5f9a0e7eb.html",
+    "reviewed_source_sha256": "ebb3489ed179de4fc2edf1afc6a4a726560a331b50dee8ad545c9a81a4c784fe",
+    "source_evidence_fingerprint": "bc089a0afaf5fd0f97c01f0d6aa1d63be206246d9d70be26f8228e10548ed4fd",
+    "review_note": "Restore continuous English publisher wording in evidence fields only. Preserve all policy, speaker and AI decisions.",
+    "quote_context": {
+      "evidence_quote": "the three leaders articulated their respective strategic intentions face-to-face and agreed to prevent conflict and confrontation",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Wang Yi",
+          "summary": "Wang characterized the summit and its declaration as a significant step toward preventing conflict and confrontation and maintaining peace and stability.",
+          "target": "China-Russia-U.S. relations and global peace",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "The China-Russia-U.S. Heads of State Declaration toward Peace, issued after the meeting, is instrumental in addressing global challenges and maintaining world peace and stability, Wang said."
+        }
+      ]
+    },
+    "reviewed_source_text": "SHENZHEN, Nov. 19 -- The China-Russia-U.S. summit was the first-ever face-to-face meeting between the heads of state of the three countries and is of great significance with a far-reaching impact, Chinese Foreign Minister Wang Yi said on Thursday, calling it a landmark event that will go down in history. Wang, also a member of the Political Bureau of the Communist Party of China Central Committee, made the remarks when meeting the press after the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting in Shenzhen, south China's Guangdong Province. The meeting between Chinese President Xi Jinping, Russian President Vladimir Putin and U.S. President Donald Trump reached important consensus. The China-Russia-U.S. Heads of State Declaration toward Peace issued after the meeting is instrumental to addressing global challenges and maintaining world peace and stability, Wang said. \"You could certainly call it a peace summit.\" Noting that the top leaders of the three countries exchanged views on the international situation and global challenges, Wang said the summit sent a positive message to the world. Calling the meeting a historic one, Wang said it created a paradigm for interaction between major countries in the new era, and represented a new step in building a new type of major-country relations. It was indeed a major pioneering move in the history of international relations, he added. It was also a landmark meeting showing a sense of responsibility of major countries, Wang noted. Articulating their respective strategic intentions face-to-face, the three leaders agreed to prevent conflict and confrontation and build a paradigm of major-country relations featuring peaceful coexistence, overall stability and balanced development. \"This is not only good for the three countries, but also benefits the whole world,\" Wang said.",
+    "quote_edits": {
+      "evidence_quote": "Articulating their respective strategic intentions face-to-face, the three leaders agreed to prevent conflict and confrontation and build a paradigm of major-country relations featuring peaceful coexistence, overall stability and balanced development.",
+      "viewpoints[0].evidence_quote": "The China-Russia-U.S. Heads of State Declaration toward Peace issued after the meeting is instrumental to addressing global challenges and maintaining world peace and stability, Wang said."
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/20/content_WS6affcb37c6d00ca5f9a0e7eb.html",
+      "title": "China-Russia-U.S. summit a landmark to go down in history: Chinese FM",
+      "published_at": "2026-11-19T16:00:00+00:00",
+      "source_text_chars": 1865,
+      "translated_text_chars": 1889
+    }
+  },
+  {
+    "id": "8bced362b535b409f4ae",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30",
+    "source_url": "https://english.www.gov.cn/news/202610/11/content_WS6acae67fc6d00ca5f9a0d9b8.html",
+    "reviewed_source_sha256": "1971d5a6b9765984145a3381d0e11ca16ebf0a0376faf27c578026d0ba6e39b7",
+    "source_evidence_fingerprint": "0b0edecf54ebd66a097b4db18eb7d4a7602452ba7477f5d5dedbfb38637ba343",
+    "review_note": "Restore continuous English publisher wording in evidence fields only. Preserve all policy, speaker and AI decisions.",
+    "quote_context": {
+      "evidence_quote": "The two sides reached broad consensus.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Wang Yi",
+          "summary": "China is ready to deepen cooperation with France and the EU, address trade differences through dialogue, and promote stable relations.",
+          "target": "France and the European Union",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China is willing to work with France to fully implement the consensus reached by the two heads of state"
+        },
+        {
+          "speaker": "Emmanuel Bonne",
+          "summary": "France supports closer cooperation with China and says the EU does not seek a trade war or decoupling.",
+          "target": "China",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "The EU does not want a trade war with China, nor does it seek to “decouple” from China"
+        }
+      ]
+    },
+    "reviewed_source_text": "TAIYUAN, Oct. 10 -- China's top diplomat Wang Yi held the 28th China-France Strategic Dialogue with French President's Diplomatic Adviser Emmanuel Bonne in Datong, north China's Shanxi Province, on Saturday. Wang, a member of the Political Bureau of the Communist Party of China (CPC) Central Committee and director of the Office of the Central Commission for Foreign Affairs, had lengthy and in-depth discussions with Bonne on deepening China-France strategic cooperation, and the two reached broad consensus. They also spoke positively of the progress made through the China-EU trade and investment consultation mechanism. Wang said the China-France Strategic Dialogue has served head-of-state diplomacy and consolidated political mutual trust. China is willing to work with France to fully implement the consensus reached by the two heads of state, make new efforts to ensure the steady and sustained development of China-France and China-EU relations, and promote world peace, stability and development. Wang also said China is willing to maintain high-level exchanges with France, continue to expand and strengthen cooperation in traditional areas such as aviation, aerospace and nuclear energy, and broaden cooperation in emerging areas including advanced manufacturing, green and low-carbon development, and artificial intelligence. China hopes that France will provide policy support and a favorable environment for Chinese enterprises investing and doing business in the country. China and France should strengthen communication and coordination, jointly promote the implementation of the four global initiatives proposed by President Xi Jinping, and work together to build a more just and equitable global governance system, Wang noted. He added China hopes that France will honor its commitment to the one-China policy and safeguard the political foundation of China-France relations. Bonne said France is ready to work with China to continuously build a comprehensive strategic partnership characterized by mutual respect, friendship and mutual trust, solidity and vitality. France adheres to the one-China policy, he added. France looks forward to closer high-level exchanges, stronger people-to-people and cultural exchanges, and deeper mutually beneficial cooperation with China in various fields to better benefit the two peoples, Bonne said. France will continue to provide a predictable business environment for Chinese enterprises, he noted. Bonne spoke positively of China's global initiatives and said France is willing to strengthen multilateral coordination with China. Wang said China and the EU are fully capable of properly handling economic and trade differences via dialogue and bringing bilateral relations back to a track of stable and sound development. He expressed hope that France will continue to play a constructive role in promoting mutually beneficial China-EU cooperation. Bonne said the EU does not want a trade war with China, nor does it seek to \"decouple\" from China, and is willing to be a trustworthy and reliable partner of the country.",
+    "quote_edits": {
+      "evidence_quote": "Wang, a member of the Political Bureau of the Communist Party of China (CPC) Central Committee and director of the Office of the Central Commission for Foreign Affairs, had lengthy and in-depth discussions with Bonne on deepening China-France strategic cooperation, and the two reached broad consensus.",
+      "viewpoints[1].evidence_quote": "Bonne said the EU does not want a trade war with China, nor does it seek to \"decouple\" from China, and is willing to be a trustworthy and reliable partner of the country."
+    },
+    "legacy_literal_excerpt": true
+  },
+  {
+    "id": "8bcf84b803f9b24401d2",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30",
+    "source_url": "https://english.www.gov.cn/news/202611/13/content_WS6af6a8c2c6d00ca5f9a0e3eb.html",
+    "reviewed_source_sha256": "934a4f50c52c9d64e1e055d9e0f3ca044b7afcdcafeb5642ad104a1a7f2fd51f",
+    "source_evidence_fingerprint": "bcf386dbfb8e07f603ef61ce567240f5a3feb1d66b627f362dc264ddd04fbdc7",
+    "review_note": "Restore continuous English publisher wording in evidence fields only. Preserve all policy, speaker and AI decisions.",
+    "quote_context": {
+      "evidence_quote": "He called for further efforts to uphold and strengthen the Party’s overall leadership of SOEs",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Xi Jinping",
+          "summary": "Xi calls for stronger Party leadership and governance in state-owned enterprises, including discipline and anti-corruption efforts.",
+          "target": "Party building and governance in Chinese state-owned enterprises",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Xi urged further efforts to uphold and strengthen the Party's overall leadership of SOEs"
+        }
+      ]
+    },
+    "reviewed_source_text": "BEIJING, Nov. 13 -- Chinese President Xi Jinping has emphasized the need to persevere with full and rigorous Party self-governance in state-owned enterprises (SOEs) to provide strong guarantees for SOEs and state capital to get stronger, do better, and grow bigger. Xi, also general secretary of the Communist Party of China (CPC) Central Committee and chairman of the Central Military Commission, made the remarks in a recent instruction on Party building in SOEs. He noted that Party building in SOEs has been strengthened and new progress has been made across the board since the 18th CPC National Congress in 2012. Xi urged further efforts to uphold and strengthen the Party's overall leadership of SOEs, better integrate the Party's leadership into all links of corporate governance, advance in-depth integration of Party building with production and operation, foster high-caliber, professional teams, and build good conduct, enforce discipline and fight corruption. Cai Qi, a member of the Standing Committee of the Political Bureau of the Communist Party of China (CPC) Central Committee and a member of the CPC Central Committee Secretariat, speaks at a meeting on Party building in state-owned enterprises (SOEs) in Beijing, capital of China, Nov. 13, 2026. An important instruction by Chinese President Xi Jinping, also general secretary of the Communist Party of China Central Committee and chairman of the Central Military Commission, was conveyed at the meeting held in Beijing on Friday. [Photo/Xinhua] The instruction was conveyed at a meeting on Party building in SOEs held in Beijing on Friday. Cai Qi, a member of the Standing Committee of the Political Bureau of the CPC Central Committee and a member of the Secretariat of the CPC Central Committee, attended the event. Cai said Xi's important instruction has charted the course for further strengthening Party building in SOEs. Cai emphasized the need to accurately grasp the new requirements for Party building in SOEs arising from the evolving global, national and Party conditions. He called for efforts to resolutely combat corruption and further institutionalize and standardize the Party's leadership over SOEs.",
+    "quote_edits": {
+      "evidence_quote": "Xi urged further efforts to uphold and strengthen the Party's overall leadership of SOEs, better integrate the Party's leadership into all links of corporate governance, advance in-depth integration of Party building with production and operation, foster high-caliber, professional teams, and build good conduct, enforce discipline and fight corruption."
+    },
+    "legacy_literal_excerpt": true
+  }
+]
