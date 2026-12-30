@@ -1,0 +1,107 @@
+[
+  {
+    "id": "821f8ce01f76985583ed",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30T12:42:11.094663+00:00",
+    "source_url": "https://english.www.gov.cn/news/202610/19/content_WS6ad53b16c6d00ca5f9a0dc4a.html",
+    "reviewed_source_sha256": "e22c99587e808b1da77bbf1e13d3f23c7587e35fffa918041dd8c50efe2797db",
+    "source_text_sha256": "e22c99587e808b1da77bbf1e13d3f23c7587e35fffa918041dd8c50efe2797db",
+    "source_evidence_fingerprint": "61dee747f63ebe4e1664f7749f8e62e9b15f56bcc3f6935ab969ae74e63a78f3",
+    "reviewed_source_text": "Chinese Premier Li Qiang holds talks with Tajik Prime Minister Kokhir Rasulzoda in Dushanbe, Tajikistan, Oct. 18, 2026. Following the talks, the two sides witnessed the signing of multiple documents covering infrastructure development, education, anti-corruption and standardized cooperation. [Photo/Xinhua] DUSHANBE, Oct. 18 -- Chinese Premier Li Qiang said on Sunday that China stands ready to work with Tajikistan to advance high-quality Belt and Road cooperation. He made the remarks in talks with Tajik Prime Minister Kokhir Rasulzoda during his official visit, saying China is willing to deeply align its development strategies with Tajikistan, deepen cooperation in trade and investment, green minerals, connectivity, clean energy, artificial intelligence and other areas, so as to better achieve mutual benefit and win-win results. China will import more high-quality goods from Tajikistan, encourage Chinese enterprises to invest and start businesses in Tajikistan, and hopes that Tajikistan will continue to provide a favorable business environment for enterprises, Li added. Both sides should expand exchanges and cooperation in areas such as culture, education, health, sports and local-level fields to enhance the sense of gain of the people of both countries, said Li, noting that at the same time, the two countries should continue to deepen law enforcement and security cooperation to foster a stable and secure environment for personnel exchanges between the two sides. Noting that the international situation continues to undergo complex changes, Li said that as important members of the Global South, China and Tajikistan should unite and coordinate more closely, safeguard the common interests of both countries and defend international fairness and justice. He said the two sides should further strengthen communication and coordination within multilateral frameworks including the United Nations, the Shanghai Cooperation Organization, the China-Central Asia mechanism and the World Artificial Intelligence Cooperation Organization, and work to build a more just and equitable global governance system. People of China and Tajikistan have always shared friendly sentiments toward each other, Li said, noting that in recent years under the strategic guidance of President Xi Jinping and President Emomali Rahmon, China-Tajikistan relations have maintained a high level of development, with cooperation across various fields deepening and yielding tangible results. Next year marks the 35th anniversary of diplomatic relations between China and Tajikistan, Li said, adding that China stands ready to work with Tajikistan to deepen strategic mutual trust, firmly support each other, take all-round cooperation to new heights, deliver more tangible outcomes and better benefit people of both countries. For his part, Rasulzoda said that under the strategic guidance of the two heads of state, Tajikistan-China relations are currently at their best level in history. In May this year, Tajik President Emomali Rahmon paid a successful visit to China, and relations between the two countries have entered a new stage of development, Rasulzoda said. China is the most important trade and investment partner of Tajikistan, Rasulzoda said, expressing appreciation for China's long-standing and strong support for Tajikistan's economic development. He said Tajikistan is committed to advancing all-round cooperation with China and stands ready to further leverage such platforms as the China-Tajikistan intergovernmental committee on economic and trade cooperation, promote high-quality Belt and Road cooperation, and deepen mutually beneficial cooperation in trade, investment, agriculture, transport and logistics, energy and minerals, and connectivity. Rasulzoda also called for expanding cooperation in emerging fields such as the green economy, digital economy and artificial intelligence, enhancing people-to-people exchanges, and strengthening communication and coordination within multilateral frameworks, including the Shanghai Cooperation Organization and the China-Central Asia mechanism, to promote further progress in Tajikistan-China relations. Following the talks, the two sides witnessed the signing of multiple documents covering infrastructure development, education, anti-corruption and standardized cooperation. On Sunday afternoon, Li also laid a wreath at the monument of Ismoil Somoni. Chinese Premier Li Qiang holds talks with Tajik Prime Minister Kokhir Rasulzoda in Dushanbe, Tajikistan, Oct. 18, 2026. [Photo/Xinhua]",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/19/content_WS6ad53b16c6d00ca5f9a0dc4a.html",
+      "title": "Chinese premier says ready to advance high-quality Belt and Road cooperation with Tajikistan",
+      "published_at": "2026-10-18T16:00:00+00:00",
+      "source_text_chars": 4554,
+      "translated_text_chars": 4426
+    },
+    "forum_list_review": true,
+    "prior_agent_review": {
+      "id": "821f8ce01f76985583ed",
+      "review_origin": "source_reviewed_agent",
+      "source_url": "https://english.www.gov.cn/news/202610/19/content_WS6ad53b16c6d00ca5f9a0dc4a.html",
+      "source_evidence_fingerprint": "61dee747f63ebe4e1664f7749f8e62e9b15f56bcc3f6935ab969ae74e63a78f3",
+      "relevance": "related",
+      "topics": [
+        "diplomacy_alliances",
+        "artificial_intelligence"
+      ],
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Li Qiang",
+          "summary": "Li called for closer coordination in multilateral forums, including the World Artificial Intelligence Cooperation Organization.",
+          "target": "China-Tajikistan relations and cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "the China-Central Asia mechanism and the World Artificial Intelligence Cooperation Organization"
+        },
+        {
+          "speaker": "Kokhir Rasulzoda",
+          "summary": "Rasulzoda called for expanded cooperation with China in artificial intelligence and other emerging fields.",
+          "target": "Tajikistan-China relations and cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "expanding cooperation in emerging fields such as the green economy, digital economy and artificial intelligence"
+        }
+      ],
+      "evidence_quote": "the China-Central Asia mechanism and the World Artificial Intelligence Cooperation Organization",
+      "short_rationale": "The premiers discussed multilateral AI governance. Li also called for closer security and law-enforcement cooperation to protect people travelling between the countries.",
+      "english_summary": "In Dushanbe, Chinese Premier Li Qiang urged closer coordination with Tajikistan through the World Artificial Intelligence Cooperation Organization. Tajik Prime Minister Kokhir Rasulzoda called for expanded AI cooperation. The two witnessed the signing of documents on infrastructure, education, anti-corruption and standards.",
+      "ticker_message": "China and Tajikistan discuss AI cooperation as Li proposes coordination through a global AI body."
+    },
+    "review_note": "Both officials list AI among sectors. Li includes one AI organization among four forums. No distinct AI measure or AI governance proposal. Signed documents cover infrastructure, education, anti-corruption and standards.",
+    "replacement": {
+      "topics": [
+        "diplomacy_alliances"
+      ],
+      "secondary_narratives": [],
+      "ai_announcement": {
+        "status": "excluded",
+        "reason": "incidental_ai_reference"
+      },
+      "evidence_quote": "the two countries should continue to deepen law enforcement and security cooperation to foster a stable and secure environment for personnel exchanges between the two sides.",
+      "viewpoints": [
+        {
+          "speaker": "Li Qiang",
+          "summary": "Li urged closer security cooperation to protect people travelling between the two countries.",
+          "target": "China-Tajikistan relations and cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "the two countries should continue to deepen law enforcement and security cooperation to foster a stable and secure environment for personnel exchanges between the two sides."
+        },
+        {
+          "speaker": "Kokhir Rasulzoda",
+          "summary": "Rasulzoda called for closer cooperation on the Belt and Road initiative, trade and investment.",
+          "target": "Tajikistan-China relations and cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "promote high-quality Belt and Road cooperation, and deepen mutually beneficial cooperation in trade, investment, agriculture, transport and logistics, energy and minerals, and connectivity."
+        }
+      ],
+      "english_summary": "In Dushanbe, Chinese Premier Li Qiang urged closer law enforcement and security cooperation with Tajikistan to protect travellers. Li and Tajik Prime Minister Kokhir Rasulzoda witnessed the signing of documents on infrastructure, education, anti-corruption and standards.",
+      "short_rationale": "Li called for closer cross-border security cooperation to protect travellers. He listed several multilateral forums without proposing a specific AI measure.",
+      "ticker_message": "Li urges China and Tajikistan to strengthen security cooperation to protect travellers."
+    }
+  },
+  {
+    "id": "85357378bc66a1d48dfa",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30T12:42:11.103092+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/14/content_WS6af82806c6d00ca5f9a0e444.html",
+    "reviewed_source_sha256": "3d22612f1a380f52c638911be1e9ae4f9abf9d530a20a8f021cd12f5727eccaa",
+    "source_text_sha256": "3d22612f1a380f52c638911be1e9ae4f9abf9d530a20a8f021cd12f5727eccaa",
+    "source_evidence_fingerprint": "1b04542d305eeb66d1139736fb93fa0086cb0141df481d6372b25b939ed30b39",
+    "reviewed_source_text": "CHONGQING, Nov. 14 -- China has added three sites to the International Union of Geological Sciences (IUGS) list of geological heritage sites, bringing the country's total to 13, according to an announcement on Saturday. The newly selected sites are the Middle Jurassic dinosaur fossil site in Yunyang, southwest China's Chongqing Municipality; the Xianshuihe Fault in southwest China's Sichuan Province; and the Triassic Dabie ultrahigh-pressure metamorphic belt in east China's Anhui Province. The Yunyang site has a recent Middle Jurassic dinosaur discovery with 19 families, 12 orders, and 6 classes, filling an important gap in dinosaur evolution, the IUGS said. It added that this site, spanning the entire Middle Jurassic, has yielded fossils of 11 dinosaur species and includes the world's largest in-situ Jurassic fossil wall. The Xianshuihe fault, on the eastern edge of the Qinghai-Tibet Plateau, is among the world's most active intracontinental faults and offers an exceptional, easily accessible, natural laboratory for studying active continental deformation, fault processes, and seismic hazards, it said. The Dabie Mountains site is the Earth's largest, most extensive and well-preserved ultrahigh-pressure metamorphic belt. The region is a unique natural laboratory for studying subduction, exhumation, and deep fluid-rock interactions, providing key evidence for advancing plate-tectonic theory, according to the IUGS. Zhang Jianping, vice chair of the IUGS International Commission on Geoheritage and a professor at China University of Geosciences (Beijing), said geological heritage sites are locations of international significance that preserve key geological features or processes. They can serve as global reference standards or hold exceptional importance in the history of geoscience, reflecting the highest international scientific value and research standards, as well as effective protection, he added. The list has been announced in batches since 2022. China had seven sites selected in the first batch and three in the second. With the latest additions, it has 13 sites and is among the countries with the largest number of listed geological heritage sites.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/14/content_WS6af82806c6d00ca5f9a0e444.html",
+      "title": "China adds three sites to world geological heritage list",
+      "published_at": "2026-11-13T16:00:00+00:00",
+      "source_text_chars": 2188,
+      "translated_text_chars": 2240
+    },
+    "review_note": "Restore the IUGS seismic research passage verbatim. Keep prior viewpoints.",
+    "review_scope": [
+      "evidence_quote"
+    ],
+    "literal_evidence_only": true,
+    "quote_before": "The IUGS said it offers an exceptional and easily accessible natural laboratory for studying active continental deformation, fault processes and seismic hazards.",
+    "evidence_quote": "The Xianshuihe fault, on the eastern edge of the Qinghai-Tibet Plateau, is among the world's most active intracontinental faults and offers an exceptional, easily accessible, natural laboratory for studying active continental deformation, fault processes, and seismic hazards, it said."
+  }
+]
