@@ -1,0 +1,114 @@
+{
+  "a4785d4b52f493d20293": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/24/content_WS6b04e30ec6d00ca5f9a0e95b.html",
+    "title": "Xi extends congratulations on Int'l Day of Solidarity with Palestinian People",
+    "published_at": "2026-11-23T16:00:00+00:00",
+    "published_date": "2026-11-24",
+    "publication_precision": "day",
+    "id": "a4785d4b52f493d20293",
+    "english_summary": "Xi called for renewed Palestine-Israel peace talks toward a two-state solution, a lasting Gaza ceasefire, civilian protection, and Palestinian governance in the West Bank and Gaza. He reaffirmed China’s support for Palestinian rights and a comprehensive, just, lasting resolution based on international law.",
+    "relevance": "related",
+    "topics": [
+      "armed_conflict",
+      "sovereignty_borders",
+      "diplomacy_alliances"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "promote a lasting ceasefire in Gaza, and protect civilians’ safety",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Xi Jinping",
+        "summary": "Xi called for a two-state solution and resumed peace talks, Palestinian governance of the West Bank and Gaza reconstruction, opposition to land-grabbing and rights violations, a lasting Gaza ceasefire, and civilian protection.",
+        "target": "The Palestinian question and the Gaza conflict",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "The key to resolving the Palestinian question is to stay on course toward a two-state solution and promote the resumption of peace talks between Palestine and Israel"
+      }
+    ],
+    "confidence": 0.97,
+    "short_rationale": "Xi’s message addresses the Gaza conflict, civilian protection, Palestinian national rights and territorial claims, and calls for international action toward a political settlement.",
+    "ticker_message": "Xi calls for a Gaza ceasefire, civilian protection and a two-state solution to the Palestinian question.",
+    "related": true,
+    "primary_narrative": "armed_conflict",
+    "secondary_narratives": [
+      "sovereignty_borders",
+      "diplomacy_alliances"
+    ],
+    "classification_status": "provisional",
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 1740,
+    "translated_text_chars": 1679,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "a4d58aa3f3e9bf0c629f": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/21/content_WS6ad84e6cc6d00ca5f9a0dde7.html",
+    "title": "Full Text: Remarks by Chinese Premier Li Qiang at 25th Meeting of the Council of Heads of Government of Member States of the Shanghai Cooperation Organization",
+    "published_at": "2026-10-20T16:00:00+00:00",
+    "published_date": "2026-10-21",
+    "publication_precision": "day",
+    "id": "a4d58aa3f3e9bf0c629f",
+    "classification_status": "provisional",
+    "english_summary": "Li Qiang called on SCO members to uphold shared principles, strengthen unity, resolve differences through dialogue, and expand cooperation across economic, development, and cultural areas. He supported organizational reforms and pledged backing for Pakistan’s chairmanship and its “Turning Vision into Action” plan.",
+    "relevance": "related",
+    "topics": [
+      "energy",
+      "technology_supply_chains",
+      "critical_infrastructure",
+      "diplomacy_alliances"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "As the international community pays increasing attention to energy security, SCO countries should work together to produce and supply traditional energy while accelerating the green and low-carbon transition.",
+    "roles": [
+      {
+        "entity": "Shanghai Cooperation Organization member states",
+        "entity_code": "OTHER",
+        "role": "readiness",
+        "evidence_quote": "China is ready to work with fellow member states to promote higher-quality development of the SCO.",
+        "rationale": "The speech calls for strengthening cooperation and coordination across the organization, including joint work on energy security and regional resilience."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Li Qiang, Premier of the State Council of China",
+        "summary": "He argues that SCO members should deepen coordination and cooperation to advance regional security, energy security, stable supply chains and resilient transport links.",
+        "target": "SCO member states and international partners",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "SCO countries should work together to produce and supply traditional energy while accelerating the green and low-carbon transition."
+      }
+    ],
+    "confidence": 0.92,
+    "short_rationale": "Li Qiang presents collective energy security, stable industrial and supply chains, resilient international transport corridors, and SCO cooperation as substantive priorities. The speech advocates joint action but reports no specific threat or completed security measure.",
+    "ticker_message": "China urges SCO members to cooperate on energy security, supply chains and resilient transport corridors.",
+    "related": true,
+    "primary_narrative": "energy",
+    "secondary_narratives": [
+      "technology_supply_chains",
+      "critical_infrastructure",
+      "diplomacy_alliances"
+    ],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 9819,
+    "translated_text_chars": 9825,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  }
+}
