@@ -321,11 +321,18 @@ def reviewed_quote_patch(item, correction, *, prior_viewpoints=None, prior_evide
                     "evolving an AI governance structure based on general consensus soon"
                 or prior["ai_announcement"]["evidence_quote"] not in edits.get("viewpoints[0].evidence_quote", "")):
             return None
-        revised = dict(prior, topics=prior["topics"] + ["artificial_intelligence"],
+        previous = dict(prior, topics=prior["topics"] + ["artificial_intelligence"],
                        secondary_narratives=prior["secondary_narratives"] + ["artificial_intelligence"],
                        short_rationale="Wang proposed a consensus-based AI governance structure alongside UN reform, peaceful dispute resolution and international cooperation in outer space.",
                        ticker_message="Wang Yi calls for consensus on AI governance, UN reform and peaceful dispute resolution.")
-        if {k:item.get(k) for k in fields} not in (prior, revised):
+        # Accept the previous agent checkpoint only with both original excerpts repaired.
+        if ({k:item.get(k) for k in fields} == previous and (item.get("source_text_sha256") != digest
+                or {k:item.get(k) for k in before} != after)):
+            return None
+        revised = dict(previous, topics=["diplomacy_alliances", "political_institutions", "artificial_intelligence"],
+                       secondary_narratives=["political_institutions", "artificial_intelligence"],
+                       short_rationale="Wang urged countries to strengthen the UN Security Council’s rapid response capacity and build a consensus-based AI governance structure.")
+        if {k:item.get(k) for k in fields} not in (prior, previous, revised):
             return None
         patch.update(revised)
     if "incidental_cooperation_before" in correction:
@@ -347,7 +354,10 @@ def reviewed_quote_patch(item, correction, *, prior_viewpoints=None, prior_evide
         prior_copy = correction["speaker_copy_before"]
         key = (item.get("id"), digest)
         if key == ("735efb5ddcc08b31fe72", "90c29ba0443f470510910669c345aa5fbcfff15b919756dab62b7bf201638ca1"):
-            revised = {"ticker_message": "Xi calls for nuclear disarmament, backs energy market stability and opposes supply chain disruption."}
+            previous = {"ticker_message": "Xi calls for nuclear disarmament, backs energy market stability and opposes supply chain disruption."}
+            if item.get("ticker_message") == previous["ticker_message"] and item.get("source_text_sha256") == digest:
+                prior_copy = previous
+            revised = {"ticker_message": "Xi backs nuclear disarmament and energy market stability, opposing disruption of industrial and supply chains."}
         elif key == ("63fc7c438f00a636dc29", "fbdb0ccc84f346e55bbe8fd5867d75a1d949421d4d0f03ecd960d70fcb1c3798"):
             revised = {
                 "english_summary": ("In Beijing, Wang Yi thanked Djibouti for backing the one-China principle "
