@@ -4731,6 +4731,14 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                  + (f" This official source is from {source_country_code} ({source_iso3}); use {source_iso3} for a clearly domestic public service, but do not assign its code to foreign actors."
                     if source_iso3 else ""))
     context=("\nTopic codes and meanings: "+json.dumps(HYBRID["topic_labels"],ensure_ascii=False)+validation_note) if checks_topics or topic_candidates else ""
+    if stage == "summary":
+        task += (" For short_english_summary, choose one lead development before drafting. "
+                 "Use one or two short sentences, targeting 30 words total. Select representative "
+                 "appointments with their exact offices instead of listing every name. For a "
+                 "programme, lead with its main benefit and eligibility. Drop secondary dates "
+                 "or statistics before shortening names or changing proposal status. Count "
+                 "space-separated words across the whole answer. If over 45, rewrite more "
+                 "briefly before returning, without clipping sentences.")
     base_prompt = task + context
     example_text = government_calibration_context(examples) if classification else ""
     model_input = text
