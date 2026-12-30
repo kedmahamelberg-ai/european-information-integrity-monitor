@@ -1,0 +1,70 @@
+[
+  {
+    "id": "7a7e86da82814d419e77",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30T06:39:33.542257+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/16/content_WS6afadce2c6d00ca5f9a0e50d.html",
+    "reviewed_source_sha256": "f9ac23ac140fb9e5a9e2a869e7ce49caf1c7c072a30dd4bcd179acdcd89bce78",
+    "source_evidence_fingerprint": "6b37b16a88792d67839020e0c294e22a4852a257396e2a0ebf4919618338e83c",
+    "review_note": "Restore exact Xinhua wording in the main and nested evidence fields. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "Xi called for further improvement of the management and operation of this major transport project so that it can better serve the development of the Greater Bay Area.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Xi Jinping",
+          "summary": "Xi urged regional development and better management of the Shenzhen-Zhongshan Link as part of the Greater Bay Area development agenda.",
+          "target": "Guangdong-Hong Kong-Macao Greater Bay Area development and the Shenzhen-Zhongshan Link",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Xi called for further improvement of the management and operation of this major transport project so that it can better serve the development of the Greater Bay Area."
+        }
+      ]
+    },
+    "reviewed_source_text": "Chinese President Xi Jinping, also general secretary of the Communist Party of China (CPC) Central Committee and chairman of the Central Military Commission, visits an artificial island of the Shenzhen-Zhongshan Link, a sea-crossing project connecting the cities of Shenzhen, Zhongshan and Guangzhou, in south China's Guangdong Province, Nov. 16, 2026. Xi made an inspection tour on Monday in Zhongshan, south China's Guangdong Province. [Photo/Xinhua] ZHONGSHAN, Guangdong, Nov. 16 -- Chinese President Xi Jinping on Monday urged efforts to thoroughly study and implement the guiding principles of the fifth plenary session of the 20th Communist Party of China (CPC) Central Committee, and to strive to break new ground in the high-quality development of the Guangdong-Hong Kong-Macao Greater Bay Area. Xi, also general secretary of the CPC Central Committee and chairman of the Central Military Commission, made the remarks during an inspection tour in Zhongshan, south China's Guangdong Province. Stressing fully and faithfully implementing the decisions and arrangements made at the plenary session and leveraging new progress in persevering with full and rigorous Party self-governance, Xi urged a better job in advancing integrated development along the Pearl River Estuary. Visiting an artificial island of the Shenzhen-Zhongshan Link, a sea-crossing project connecting the cities of Shenzhen, Zhongshan and Guangzhou, Xi demanded efforts to further enhance the management and operation of this mega transport project to better serve the development of the Greater Bay Area. At an industrial park in Zhongshan, Xi learned about local efforts to absorb industrial transfers, transform and upgrade traditional industries, and develop emerging industries. Building the Greater Bay Area is a major strategic plan made by the CPC Central Committee, Xi said, calling on cities along the Pearl River Estuary including Guangzhou, Shenzhen, Zhuhai, Dongguan and Zhongshan to play a pioneering role. Xi expressed the hope that Zhongshan would seize the opportunities, take reform and innovation as the fundamental driving force, improve regional cooperation mechanisms, foster a sound business environment, and vigorously promote the deep integration of technological innovation and industrial innovation. Speaking to representatives of small and medium-sized enterprises and sci-tech personnel, Xi encouraged them to make greater contributions to the development of Guangdong and the Greater Bay Area and China's greater self-reliance and strength in science and technology. Xi also visited the Museum of Dr. Sun Yat-sen and laid a floral basket before his bronze statue. This year marks the 160th anniversary of Sun's birth. On the new journey, it is necessary to emulate, inherit and promote his invaluable spirit, and inspire all Chinese people at home and abroad to unite and strive to build a great country and advance national rejuvenation through Chinese modernization, Xi said. During the inspection tour, Xi also stressed the need to continuously steer the economy toward innovation-driven and high-quality development, ensure that major targets and tasks for the year are fulfilled, and get the 15th Five-Year Plan (2026-2030) off to a good start. Chinese President Xi Jinping, also general secretary of the Communist Party of China (CPC) Central Committee and chairman of the Central Military Commission, visits an artificial island of the Shenzhen-Zhongshan Link, a sea-crossing project connecting the cities of Shenzhen, Zhongshan and Guangzhou, in south China's Guangdong Province, Nov. 16, 2026. Xi made an inspection tour on Monday in Zhongshan, south China's Guangdong Province. [Photo/Xinhua] Chinese President Xi Jinping, also general secretary of the Communist Party of China (CPC) Central Committee and chairman of the Central Military Commission, visits an industrial park in Zhongshan, south China's Guangdong Province, Nov. 16, 2026. Xi made an inspection tour on Monday in Zhongshan, south China's Guangdong Province. [Photo/Xinhua] Chinese President Xi Jinping, also general secretary of the Communist Party of China (CPC) Central Committee and chairman of the Central Military Commission, visits an industrial park in Zhongshan, south China's Guangdong Province, Nov. 16, 2026. Xi made an inspection tour on Monday in Zhongshan, south China's Guangdong Province. [Photo/Xinhua] Chinese President Xi Jinping, also general secretary of the Communist Party of China (CPC) Central Committee and chairman of the Central Military Commission, speaks to representatives of small and medium-sized enterprises and sci-tech personnel at an industrial park in Zhongshan, south China's Guangdong Province, Nov. 16, 2026. Xi made an inspection tour on Monday in Zhongshan, south China's Guangdong Province. [Photo/Xinhua] Chinese President Xi Jinping, also general secretary of the Communist Party of China (CPC) Central Committee and chairman of the Central Military Commission, speaks to representatives of small and medium-sized enterprises and sci-tech personnel at an industrial park in Zhongshan, south China's Guangdong Province, Nov. 16, 2026. Xi made an inspection tour on Monday in Zhongshan, south China's Guangdong Province. [Photo/Xinhua] Chinese President Xi Jinping, also general secretary of the Communist Party of China (CPC) Central Committee and chairman of the Central Military Commission, visits the Museum of Dr. Sun Yat-sen in Zhongshan, south China's Guangdong Province, Nov. 16, 2026. Xi made an inspection tour on Monday in Zhongshan, south China's Guangdong Province. [Photo/Xinhua] Chinese President Xi Jinping, also general secretary of the Communist Party of China (CPC) Central Committee and chairman of the Central Military Commission, visits the Museum of Dr. Sun Yat-sen in Zhongshan, south China's Guangdong Province, Nov. 16, 2026. Xi made an inspection tour on Monday in Zhongshan, south China's Guangdong Province. [Photo/Xinhua]",
+    "quote_edits": {
+      "evidence_quote": "Xi demanded efforts to further enhance the management and operation of this mega transport project to better serve the development of the Greater Bay Area.",
+      "viewpoints[0].evidence_quote": "Xi demanded efforts to further enhance the management and operation of this mega transport project to better serve the development of the Greater Bay Area."
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/16/content_WS6afadce2c6d00ca5f9a0e50d.html",
+      "title": "Xi urges breaking new ground in high-quality development of Greater Bay Area",
+      "published_at": "2026-11-15T16:00:00+00:00",
+      "source_text_chars": 5978,
+      "translated_text_chars": 6055
+    }
+  },
+  {
+    "id": "7bba56466b91ce3d84bc",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30T06:39:33.554113+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/18/content_WS6afd0ff2c6d00ca5f9a0e614.html",
+    "reviewed_source_sha256": "2286f09b59cdac3816ef019dc5cf128813ebaa0fe6a86c8d2f2746968d84c9c8",
+    "source_evidence_fingerprint": "daf37040ae5d6271b62feb696ac5071e71a6eb30f5f30ed3bf814332914c9a95",
+    "review_note": "Restore exact Xinhua wording in the main and nested evidence fields. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "He called on all parties in the region to “firmly uphold the post-WWII international order.”",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Chinese President Xi Jinping",
+          "summary": "Xi called for regional peace and stability, upholding the post-WWII international order, and resolving differences through dialogue and coordination.",
+          "target": "All parties in the Asia-Pacific region",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "He also urged them to resolve differences through dialogue and consultation, and to address challenges through solidarity and coordination."
+        }
+      ]
+    },
+    "reviewed_source_text": "SHENZHEN, Nov. 18 -- Chinese President Xi Jinping on Wednesday called for maintaining peace and stability for the Asia-Pacific to prosper together. Xi made the remarks while delivering a keynote speech at the APEC CEO Summit 2026 in Shenzhen, south China's Guangdong Province. Xi called on all parties in the region to \"firmly uphold the post-WWII international order.\" He also urged resolving differences through dialogue and consultation, and addressing challenges through solidarity and coordination.",
+    "quote_edits": {
+      "evidence_quote": "Xi called on all parties in the region to \"firmly uphold the post-WWII international order.\"",
+      "viewpoints[0].evidence_quote": "He also urged resolving differences through dialogue and consultation, and addressing challenges through solidarity and coordination."
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/18/content_WS6afd0ff2c6d00ca5f9a0e614.html",
+      "title": "Xi calls for maintaining peace, stability for Asia-Pacific to prosper together",
+      "published_at": "2026-11-17T16:00:00+00:00",
+      "source_text_chars": 503,
+      "translated_text_chars": 501
+    }
+  }
+]
