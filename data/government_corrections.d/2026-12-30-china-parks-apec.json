@@ -1,0 +1,78 @@
+[
+  {
+    "id": "708b21302b63a8bc51ef",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30T03:40:26.757463+00:00",
+    "source_url": "https://english.www.gov.cn/news/202610/12/content_WS6acceafac6d00ca5f9a0da16.html",
+    "reviewed_source_sha256": "41e6ea833ec281a7081eaf2e270591845c78a80ec9bf6da0ed7616bcaf1ea1f9",
+    "source_evidence_fingerprint": "2753f9ae88b15bfd0eb51a4e5f6092f61e581947d60955533b045cbe84919cb7",
+    "review_note": "Restore exact Xinhua wording in the main and nested evidence fields. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "Sanjiangyuan National Park, known as “China’s water tower,” has significantly increased its water conservation capacity, supplying an average of 80 billion cubic meters of high-quality water downstream each year.",
+      "roles": [
+        {
+          "entity": "China",
+          "entity_code": "CHN",
+          "role": "readiness",
+          "evidence_quote": "Through measures including habitat restoration, ecological corridor connectivity and regulation of human activities, the parks have achieved notable ecological results over the past five years.",
+          "rationale": "The account reports concrete ecosystem-protection and restoration measures, including habitat connectivity and regulation of human activities."
+        }
+      ],
+      "viewpoints": [
+        {
+          "speaker": "National Forestry and Grassland Administration",
+          "summary": "China’s national parks have improved ecosystems and wildlife populations, increased water conservation, and will be developed further.",
+          "target": "China’s national park system and conservation outcomes",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "the quality of natural ecosystems in key areas has continued to improve, and populations of flagship species have grown steadily"
+        }
+      ]
+    },
+    "reviewed_source_text": "BEIJING, Oct. 12 -- China's first batch of national parks has achieved substantial results since the official designation of five such parks in 2021, the National Forestry and Grassland Administration said on Monday. Over the past five years, a national park system with Chinese characteristics has taken basic shape, the quality of natural ecosystems in key areas has continued to improve, and populations of flagship species have grown steadily, according to the administration. In 2021, China established its first national parks: the Sanjiangyuan National Park, the Giant Panda National Park, the Northeast China Tiger and Leopard National Park, the Hainan Tropical Rainforest National Park and the Wuyishan National Park. The five national parks cover a total area of 230,000 square kilometers and incorporate more than 120 nature reserves of various types and levels. By implementing a series of measures like habitat restoration, ecological corridor connectivity, and regulation of human activities, the five national parks have delivered notable ecological successes over the past five years. For instance, as \"the water tower of China,\" the Sanjiangyuan National Park has significantly enhanced its water conservation capacity, channeling an average of 80 billion cubic meters of high-quality water downstream annually. The Giant Panda National Park has opened up 13 ecological corridors linking isolated wild giant panda populations, greatly improving habitat connectivity. In terms of flagship species protection, the Tibetan antelope population in the Sanjiangyuan National Park has recovered to more than 70,000. In the Northeast China Tiger and Leopard National Park, the number of wild Amur tigers has increased from 27 to 72, and that of wild Amur leopards from 42 to 115. Meanwhile, national park construction has coordinated ecological protection with livelihood improvement. Nearly 50,000 local residents have been hired as ecological rangers, earning annual wages of 12,000 yuan (around 1,782 U.S. dollars) to 21,000 yuan per person. China has also implemented the national park law and revised regulations on nature reserves, marking a new stage of law-based and standardized development for the nature reserve system with national parks as the main body. During the 15th Five-Year Plan period (2026-2030), China will continue to promote high-quality national park development and establish new national parks in an orderly manner, the administration added.",
+    "quote_edits": {
+      "evidence_quote": "For instance, as \"the water tower of China,\" the Sanjiangyuan National Park has significantly enhanced its water conservation capacity, channeling an average of 80 billion cubic meters of high-quality water downstream annually. The Giant Panda National Park has opened up 13 ecological corridors linking isolated wild giant panda populations, greatly improving habitat connectivity.",
+      "roles[0].evidence_quote": "By implementing a series of measures like habitat restoration, ecological corridor connectivity, and regulation of human activities, the five national parks have delivered notable ecological successes over the past five years."
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/12/content_WS6acceafac6d00ca5f9a0da16.html",
+      "title": "China's first batch of national parks delivers notable ecological progress",
+      "published_at": "2026-10-11T16:00:00+00:00",
+      "source_text_chars": 2478,
+      "translated_text_chars": 2374
+    }
+  },
+  {
+    "id": "71f42b989a80c6e525d5",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30T03:40:26.760711+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/13/content_WS6af673a6c6d00ca5f9a0e3e1.html",
+    "reviewed_source_sha256": "fc2495da2a0cbd1575871a2614f962d3b5529bca2b21c484952333eea4785d87",
+    "source_evidence_fingerprint": "abd0437a0e609f1600686fc956da063b6c3059add41ef87a0860b392f7ec1e6f",
+    "review_note": "Restore exact Xinhua wording in the main and nested evidence fields. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "President Xi will attend its opening ceremony and deliver a keynote speech",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Chinese Foreign Ministry spokesperson",
+          "summary": "Announces Xi Jinping’s planned participation in the APEC leaders’ meeting and CEO Summit, including a keynote speech, banquet and bilateral meetings.",
+          "target": "APEC participants and the public",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "President Xi will host a welcome banquet for participating leaders and representatives and hold bilateral meetings with foreign leaders on the sidelines of the meeting"
+        }
+      ]
+    },
+    "reviewed_source_text": "BEIJING, Nov. 13 -- Chinese President Xi Jinping will chair the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting and deliver remarks, a Chinese foreign ministry spokesperson announced Friday. The meeting will be held in Shenzhen from Nov. 18 to 19 under the theme \"Building an Asia-Pacific Community to Prosper Together,\" the spokesperson said. The APEC CEO Summit will be held in Shenzhen from Nov. 17 to 18 under the theme \"To Prosper and Win the Future Together,\" the spokesperson said, adding that President Xi will attend the opening ceremony and deliver a keynote speech. President Xi will hold a welcome banquet for participating leaders and representatives, and hold bilateral meetings with foreign leaders on the sidelines of the meeting, the spokesperson added.",
+    "quote_edits": {
+      "evidence_quote": "President Xi will attend the opening ceremony and deliver a keynote speech",
+      "viewpoints[0].evidence_quote": "President Xi will hold a welcome banquet for participating leaders and representatives, and hold bilateral meetings with foreign leaders on the sidelines of the meeting, the spokesperson added."
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/13/content_WS6af673a6c6d00ca5f9a0e3e1.html",
+      "title": "Xi to attend APEC Economic Leaders' Meeting, related events in Shenzhen",
+      "published_at": "2026-11-12T16:00:00+00:00",
+      "source_text_chars": 794,
+      "translated_text_chars": 792
+    }
+  }
+]
