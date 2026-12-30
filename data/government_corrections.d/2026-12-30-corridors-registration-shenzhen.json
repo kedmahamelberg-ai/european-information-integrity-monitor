@@ -1,0 +1,120 @@
+[
+  {
+    "id": "801167ff8ec160bfb214",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30T09:43:46.209947+00:00",
+    "source_url": "https://english.www.gov.cn/news/202610/20/content_WS6ad75706c6d00ca5f9a0dd9b.html",
+    "reviewed_source_sha256": "2a29d3ed278ecdaf06c18e5243d4ab0bd7e6bcb708c5f4e69ee745c606361401",
+    "source_text_sha256": "2a29d3ed278ecdaf06c18e5243d4ab0bd7e6bcb708c5f4e69ee745c606361401",
+    "source_evidence_fingerprint": "501a5dc3cbff47876cca862a58ea4cd3398e6cbe37ec631d555fb3940def232a",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/20/content_WS6ad75706c6d00ca5f9a0dd9b.html",
+      "title": "Chinese premier says SCO should promote regional stability, prosperity, contribute to global development",
+      "published_at": "2026-10-19T16:00:00+00:00",
+      "source_text_chars": 5184,
+      "translated_text_chars": 5203
+    },
+    "review_note": "Li requested institutional rules for the four security centers. The separate call for economic integration specifies no protective intervention or disruption of essential services.",
+    "review_scope": [
+      "topics",
+      "short_rationale"
+    ],
+    "reviewed_fields_before": {
+      "topics": [
+        "diplomacy_alliances",
+        "economic_financial_security",
+        "technology_supply_chains",
+        "critical_infrastructure"
+      ],
+      "short_rationale": "Li explicitly urges collective security cooperation and resilient international transport corridors and supply chains; participants also call for coordinated implementation of SCO outcomes. These are substantive multilateral resilience and economic-system propositions."
+    },
+    "review_preconditions": {
+      "classification_status": [
+        "provisional"
+      ],
+      "relevance": [
+        "related"
+      ]
+    },
+    "topics": [
+      "diplomacy_alliances"
+    ],
+    "short_rationale": "Li called for SCO members to complete the rules for four security centers. He separately urged trade integration, resilient transport corridors and stable supply chains."
+  },
+  {
+    "id": "80838caa732fdcbb538e",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30T10:40:14.784203+00:00",
+    "source_url": "https://english.www.gov.cn/policies/latestreleases/202610/26/content_WS6adf3723c6d00ca5f9a0df23.html",
+    "reviewed_source_sha256": "9a295d774d2babea2596bd6a0fbc2d7c357580be739e5d5c8007da2a38593d07",
+    "source_evidence_fingerprint": "5a9ea0620ace420ccbc2caff5267d6dfae3b29805067907409085bb3a63161ce",
+    "reviewed_source_text": "BEIJING, Oct. 26 -- China has issued a regulation on the registration and management of public institutions, aiming to strengthen the Party's overall leadership over such institutions and reinforce their commitment to serving the public interest. Premier Li Qiang signed a State Council decree promulgating the regulation, which consists of six chapters and 34 articles and will take effect on Dec. 1. The regulation also standardizes registration and management procedures and safeguards public institutions' legitimate rights and interests. It requires public institutions to uphold the leadership of the Communist Party of China, firmly implement the Party's lines, principles and policies, and step up efforts to improve conduct, enforce discipline and combat corruption. It also calls on public institutions to remain committed to serving the public interest, prioritize social benefits, and continuously improve the quality and efficiency of their public services. The regulation further stipulates that competent authorities and sponsoring organizations must oversee and guide public institutions to ensure their activities are conducted in accordance with the law. Industry regulators, including those in the medical, educational and scientific research sectors, are also required to strengthen supervision and inspections of relevant institutions' conduct. To improve registration services, the regulation calls for standardized and streamlined procedures. Registration authorities and public institutions are required to promptly disclose relevant information through the national public institution registration and management information platform, in accordance with the law.",
+    "quote_context": {
+      "evidence_quote": "The regulation also standardizes registration and management procedures",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Chinese State Council regulation",
+          "summary": "The regulation sets registration, oversight, disclosure and conduct requirements for public institutions, emphasizing Party leadership and public-service quality.",
+          "target": "Public institutions and their supervising and registering authorities",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "It also calls on them to remain committed to serving the public interest, prioritize social benefits, and continuously improve the quality and efficiency of their public services."
+        }
+      ]
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/policies/latestreleases/202610/26/content_WS6adf3723c6d00ca5f9a0df23.html",
+      "title": "China issues regulation on registration, management of public institutions",
+      "published_at": "2026-10-25T16:00:00+00:00",
+      "source_text_chars": 1687,
+      "translated_text_chars": 1685
+    },
+    "legacy_viewpoint_quote": true,
+    "review_note": "Restore the explicit subject public institutions in the quotation. Preserve the prior registration evidence.",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "It also calls on public institutions to remain committed to serving the public interest, prioritize social benefits, and continuously improve the quality and efficiency of their public services."
+    }
+  },
+  {
+    "id": "81b027150d1af9d374d4",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30T10:40:14.785661+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/18/content_WS6afd63cfc6d00ca5f9a0e63e.html",
+    "reviewed_source_sha256": "66622b1940b5334fd245cfe96d108483d624de6ea6f21b22b5f4929432dec654",
+    "source_evidence_fingerprint": "f44c7a85e28d8225170115c812152a5ffe226355d2d39e2e6ab6fbcb3c26703a",
+    "reviewed_source_text": "Chinese President Xi Jinping meets with Russian President Vladimir Putin, who is in China to attend the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting, in Shenzhen, south China's Guangdong Province, Nov. 18, 2026. [Photo/Xinhua] SHENZHEN, Nov. 18 -- Chinese President Xi Jinping said Wednesday that China-Russia relations have brought greater stability and certainty to a world of turbulence and transformation. Xi made the remarks while meeting with Russian President Vladimir Putin, who is in Shenzhen to attend the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting on Nov. 18-19. Xi noted that this year marks the 30th anniversary of the establishment of the China-Russia strategic partnership of coordination and the 25th anniversary of the signing of the China-Russia Treaty of Good-Neighborliness and Friendly Cooperation. He said that China-Russia ties set an example for a new model of major-country relations featuring equality, mutual respect, good faith, and win-win cooperation. Xi called on both countries to deepen all-round cooperation and firmly uphold the due responsibilities and obligations of major countries to guide and promote a multipolar world and democratization of international relations. Both sides should leverage the mechanisms for exchanges between their governments, legislatures, militaries and political parties to ensure that the consensus reached by the two heads of state is effectively implemented, Xi said. Xi called on the two countries to provide a more stable and predictable investment and business environment and protect the legitimate rights and interests of enterprises from both countries. The development of China and Russia is closely intertwined with that of the Asia-Pacific region, and APEC is an important platform for enhancing cooperation, Xi noted. China stands ready to work with the Asia-Pacific family, including Russia, to chart a course for the region's prosperity and development and build an Asia-Pacific community together, Xi said. Putin said he and Xi have held four productive meetings so far this year, helping sustain the sound development momentum in Russia-China relations. High-level exchanges have been close, bilateral trade has reached a new high, and practical cooperation has made substantial progress across various fields, he said. Russia is willing to strengthen back-to-back strategic coordination with China, expand cooperation in trade, energy, education and other fields, and broaden cultural and people-to-people exchanges to better benefit the two peoples, Putin said. Russia also stands ready to work with China to promote development and cooperation in the Asia-Pacific, advance the process toward a multipolar world and build a more just and equitable global governance system, he added. Chinese President Xi Jinping meets with Russian President Vladimir Putin, who is in China to attend the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting, in Shenzhen, south China's Guangdong Province, Nov. 18, 2026. [Photo/Xinhua]",
+    "quote_context": {
+      "evidence_quote": "Xi called on both countries to deepen all-round cooperation and firmly uphold the responsibilities and obligations befitting major countries",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Xi Jinping",
+          "summary": "China-Russia relations contribute stability, and the countries should deepen cooperation and promote a multipolar world and Asia-Pacific development.",
+          "target": "China-Russia relations and international cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China-Russia relations have brought greater stability and certainty to a world undergoing turbulence and transformation."
+        },
+        {
+          "speaker": "Vladimir Putin",
+          "summary": "Russia is willing to strengthen strategic coordination and expand cooperation with China, including in trade and energy.",
+          "target": "Russia-China relations and Asia-Pacific cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Russia is willing to strengthen strategic coordination with China, expand cooperation in trade, energy, education and other fields"
+        }
+      ]
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/18/content_WS6afd63cfc6d00ca5f9a0e63e.html",
+      "title": "Xi says China-Russia relations bring stability, certainty to turbulent world",
+      "published_at": "2026-11-17T16:00:00+00:00",
+      "source_text_chars": 3079,
+      "translated_text_chars": 3092
+    },
+    "review_note": "Restore original language of the call for cooperation and the precise attributions to Xi and Putin.",
+    "quote_edits": {
+      "evidence_quote": "Xi called on both countries to deepen all-round cooperation and firmly uphold the due responsibilities and obligations of major countries to guide and promote a multipolar world and democratization of international relations.",
+      "viewpoints[0].evidence_quote": "China-Russia relations have brought greater stability and certainty to a world of turbulence and transformation.",
+      "viewpoints[1].evidence_quote": "Russia is willing to strengthen back-to-back strategic coordination with China, expand cooperation in trade, energy, education and other fields, and broaden cultural and people-to-people exchanges to better benefit the two peoples, Putin said."
+    }
+  }
+]
