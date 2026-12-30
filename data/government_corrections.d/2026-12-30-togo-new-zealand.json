@@ -1,0 +1,70 @@
+[
+  {
+    "id": "86d6d37ed232fedce144",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30",
+    "source_url": "https://english.www.gov.cn/news/202610/16/content_WS6ad16ec0c6d00ca5f9a0db71.html",
+    "reviewed_source_sha256": "d8500150c7cac263813adf69c40fae229202bfdd524a6085eba094fad5628239",
+    "source_evidence_fingerprint": "577984cdf644f0bab5f510780330c6b3f4a0601aeb1c5d1f82e5dcd0b7128f05",
+    "review_note": "Use a continuous excerpt from the official English release. Preserve speaker, policy assessment and AI decision.",
+    "quote_context": {
+      "evidence_quote": "Li said that China is willing to work with Togo to always remain good brothers and good partners who trust each other.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Chinese Premier Li Qiang",
+          "summary": "China seeks to deepen bilateral cooperation and contribute to peace and development in Africa.",
+          "target": "Togo and African countries",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "actively implement the 10 partnership actions between China and Africa"
+        },
+        {
+          "speaker": "Togo President of the Council of Ministers Faure Essozimna Gnassingbé",
+          "summary": "Togo supports the one-China principle, closer practical cooperation, and dialogue and coordination to support regional peace and stability.",
+          "target": "China and regional African issues",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Togo supports resolving differences and addressing hotspot issues in Africa through dialogue, and is willing to strengthen multilateral coordination with China to safeguard regional peace and stability"
+        }
+      ]
+    },
+    "reviewed_source_text": "Chinese Premier Li Qiang holds talks with President of the Council of Ministers of Togo Faure Essozimna Gnassingbé, who is on an official visit to China, at the Great Hall of the People in Beijing, capital of China, on Oct. 15, 2026. [Photo/Xinhua] BEIJING, Oct. 15 -- Chinese Premier Li Qiang held talks in Beijing on Thursday with President of the Council of Ministers of Togo Faure Essozimna Gnassingbé, who is on an official visit to China. Li said that in recent years, under the strategic guidance of the leaders of the two countries, China-Togo relations have continuously reached new heights. Chinese President Xi Jinping met with Faure on Tuesday, and the two leaders elevated bilateral relations to a China-Togo community with a shared future for the new era and made new plans for expanding bilateral cooperation, Li said. No matter how the international landscape may change, China is willing to work with Togo to always remain good brothers and good partners who trust each other, carry forward the traditional friendship, consolidate political mutual trust, deepen cooperation in various fields, and better serve the modernization endeavors of both countries, he said. Li noted that China is willing to deepen the synergy between their development strategies, explore and foster more growth areas for cooperation, and strengthen cooperation in such fields as infrastructure connectivity, agricultural modernization and finance, to jointly strengthen the driving forces for the development of the two countries. China is willing to import more quality products from Togo, Li said, adding that Togo is welcome to make full use of policy facilitation measures provided by China, including the zero-tariff treatment and upgraded \"green channel\" for products exported to China. The two sides can strengthen cooperation in such areas as healthcare, youth, culture, think tanks and subnational exchanges to enhance mutual understanding and friendship between the two peoples, Li said. China is willing to work with Togo and other African countries to actively implement the 10 partnership actions between China and Africa and contribute to lasting peace, development and prosperity in Africa, he added. Faure said the friendship between Togo and China has a long history, and China's rapid development has set an example for the world. Togo firmly supports the one-China principle, and is willing to deepen practical cooperation with China in such fields as economy and trade, investment, agricultural products, customs quarantine science and technology, artificial intelligence, infrastructure, and education and training, to improve the well-being of the two peoples, he said. Togo supports resolving differences and addressing hotspot issues in Africa through dialogue, and is willing to strengthen multilateral coordination with China to safeguard regional peace and stability, Faure added. Chinese Premier Li Qiang holds talks with President of the Council of Ministers of Togo Faure Essozimna Gnassingbé, who is on an official visit to China, at the Great Hall of the People in Beijing, capital of China, on Oct. 15, 2026. [Photo/Xinhua]",
+    "quote_edits": {
+      "evidence_quote": "China is willing to work with Togo to always remain good brothers and good partners who trust each other"
+    },
+    "legacy_literal_excerpt": true
+  },
+  {
+    "id": "8947eca3bc288b517eac",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30",
+    "source_url": "https://english.www.gov.cn/news/202610/12/content_WS6acce04ac6d00ca5f9a0d9fa.html",
+    "reviewed_source_sha256": "3a4738ab69f7c89196063f2893a2ca59d12cc09606fa6fe014b9e3948983ec40",
+    "source_evidence_fingerprint": "3afab0a69603f710e742de0304af722818993e27807221a2c54b4efc9e3a1deb",
+    "review_note": "Use a continuous excerpt from the official English release. Preserve speaker, policy assessment and AI decision.",
+    "quote_context": {
+      "evidence_quote": "The two sides also exchanged views on international and regional issues of common concern.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Chinese Premier Li Qiang",
+          "summary": "China is ready to expand trade and cooperation with New Zealand and calls for stronger bilateral and APEC cooperation amid global protectionism.",
+          "target": "China–New Zealand relations and international economic cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "tap the potential of trade in services and expand cooperation in sectors such as new energy vehicles"
+        },
+        {
+          "speaker": "New Zealand Prime Minister Christopher Luxon",
+          "summary": "New Zealand values its relationship with China and is willing to deepen practical cooperation, while supporting China’s hosting of the APEC leaders’ meeting.",
+          "target": "New Zealand–China relations",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "New Zealand is willing to use next year’s 55th anniversary of diplomatic relations as an opportunity to strengthen high-level exchanges with China"
+        }
+      ]
+    },
+    "reviewed_source_text": "BEIJING, Oct. 12 -- China is ready to work with New Zealand to tap the potential of trade in services and expand cooperation in sectors such as new energy vehicles, photovoltaics and wind power, Chinese Premier Li Qiang said Monday during a phone conversation with New Zealand Prime Minister Christopher Luxon. China-New Zealand relations have maintained steady and sound momentum, with new progress made in cooperation across various fields, Li said. Meanwhile, the international situation remains complex and evolving, with unilateralism and protectionism continuing to weigh on the global economy, he said, adding that calls from the international community to safeguard the multilateral system and strengthen openness and cooperation are growing louder. As supporters and practitioners of multilateralism and free trade, China and New Zealand should strengthen communication and coordination, Li said. Noting that the two countries will mark the 55th anniversary of the establishment of diplomatic relations next year, Li said China stands ready to work with New Zealand to carry forward their traditional friendship, expand mutually beneficial cooperation and deepen their comprehensive strategic partnership, injecting fresh impetus into the stability, development and prosperity in both countries, the region and the world. Li said China is willing to work with New Zealand to remain partners that respect each other and pursue mutual benefit and win-win cooperation. He called on both sides to continue to expand the scale and improve the quality of bilateral trade in goods, tap the potential of trade in services, and expand cooperation in areas such as new energy vehicles, photovoltaics and wind power to deliver more tangible results. The premier expressed hope that the two sides will accelerate negotiations on a negative list for trade in services under the China-New Zealand Free Trade Agreement and achieve substantive progress at an early date. The two countries should facilitate people-to-people exchanges and deepen exchanges and cooperation in culture, tourism, education, young people and sub-national entities to strengthen the foundation of friendship between their peoples, Li said. As members of the Asia-Pacific family, China and New Zealand should also strengthen cooperation within the Asia-Pacific Economic Cooperation (APEC) framework and actively advance the building of an Asia-Pacific community, he added. For his part, Luxon said New Zealand-China relations are developing steadily, with practical cooperation advancing across various fields and benefiting the peoples of both countries. New Zealand attaches great importance to its relationship with China and remains firmly committed to the one-China policy, he said. New Zealand is willing to take the opportunity of next year's 55th anniversary of diplomatic relations to strengthen high-level exchanges with China, deepen mutual understanding and trust, and enhance practical cooperation in trade, tourism, new energy and other areas to advance the comprehensive strategic partnership, he said. Luxon also expressed New Zealand's support for China's hosting of the APEC Economic Leaders' Meeting. The two sides also exchanged views on international and regional issues of common concern.",
+    "quote_edits": {
+      "viewpoints[1].evidence_quote": "New Zealand is willing to take the opportunity of next year's 55th anniversary of diplomatic relations to strengthen high-level exchanges with China"
+    },
+    "legacy_literal_excerpt": true
+  }
+]
