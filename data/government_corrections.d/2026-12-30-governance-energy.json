@@ -1,0 +1,105 @@
+[
+  {
+    "id": "735efb5ddcc08b31fe72",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30T04:43:53.796962+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/19/content_WS6afec138c6d00ca5f9a0e782.html",
+    "reviewed_source_sha256": "90c29ba0443f470510910669c345aa5fbcfff15b919756dab62b7bf201638ca1",
+    "source_evidence_fingerprint": "488921c0fa143495bb8feeec9b8a3060d2795df10754834d1d31a9eb2754b746",
+    "review_note": "Xi proposed coordination for energy market stability. He separately opposed disruption of supply chains.",
+    "quote_context": {
+      "evidence_quote": "The three countries could strengthen communication and coordination to safeguard the security and stability of the global energy market, Xi said.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Xi Jinping",
+          "summary": "Xi proposed principles for major-country relations, including respect for sovereignty, peaceful coexistence, nuclear disarmament, economic and supply-chain cooperation, energy-market stability, crisis communication, and diplomatic settlement of conflicts.",
+          "target": "China-Russia-U.S. relations and international peace and security",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Major countries should uphold mutual respect, peaceful coexistence, win-win cooperation, and dialogue and consultation, Xi said at a summit with Russian President Vladimir Putin and U.S. President Donald Trump in Shenzhen, south China's Guangdong Province."
+        }
+      ]
+    },
+    "reviewed_source_text": "Chinese President Xi Jinping holds a China-Russia-U.S. summit with Russian President Vladimir Putin and U.S. President Donald Trump in Shenzhen, south China's Guangdong Province, Nov. 19, 2026. [Photo/Xinhua] SHENZHEN, Nov. 19 -- Chinese President Xi Jinping on Thursday made four points on how major countries could find the right way to get along and jointly underpin world peace. Major countries should uphold mutual respect, peaceful coexistence, win-win cooperation, and dialogue and consultation, Xi said at a summit with Russian President Vladimir Putin and U.S. President Donald Trump in Shenzhen, south China's Guangdong Province. Xi said that countries should respect one another's sovereignty and territorial integrity, respect the social systems and development paths of their own choice, and respect each other's core interests and major concerns. They should not interfere in other countries' domestic affairs or each other's internal affairs, he said. On major sensitive issues concerning one another, it is important to communicate in advance, try to see things from one another's perspective, act with caution, and in particular, not to challenge the red lines of one another, Xi said. Xi said that China, Russia and the United States should be partners and friends. They should not go for conflict or confrontation among themselves, but should hold the line on peaceful coexistence and make efforts to avoid the Thucydides Trap. As the main victors of World War II, China, Russia and the United States should steadfastly safeguard the postwar international order, Xi said. He said that nuclear weapons, the Sword of Damocles that hangs over humanity, should be completely prohibited and thoroughly destroyed over time to make the world free of nuclear weapons. He emphasized the importance of win-win cooperation. The three countries should strengthen economic cooperation and trade, combine their respective strengths as major countries in resources, manufacturing and consumption, so as to make the pie of cooperation bigger and achieve win-win and all-win outcomes. Decoupling and disruption of industrial and supply chains are not the way to go. Xi said that the three countries could strengthen communication and coordination to safeguard the security and stability of the global energy market. He said that the three countries should maintain regular high-level exchanges, keep dialogue channels open at all levels, and establish crisis communication and prevention mechanisms to ensure that misjudgments occur less, differences can be managed, and frictions will not escalate. Xi said that China, Russia and the United States should continue to encourage parties to a conflict to sit down and talk, and settle disputes through political and diplomatic means. Chinese President Xi Jinping holds a China-Russia-U.S. summit with Russian President Vladimir Putin and U.S. President Donald Trump in Shenzhen, south China's Guangdong Province, Nov. 19, 2026. [Photo/Xinhua] Chinese President Xi Jinping holds a China-Russia-U.S. summit with Russian President Vladimir Putin and U.S. President Donald Trump in Shenzhen, south China's Guangdong Province, Nov. 19, 2026. [Photo/Xinhua] Chinese President Xi Jinping holds a China-Russia-U.S. summit with Russian President Vladimir Putin and U.S. President Donald Trump in Shenzhen, south China's Guangdong Province, Nov. 19, 2026. [Photo/Xinhua] Chinese President Xi Jinping holds a China-Russia-U.S. summit with Russian President Vladimir Putin and U.S. President Donald Trump in Shenzhen, south China's Guangdong Province, Nov. 19, 2026. [Photo/Xinhua]",
+    "quote_edits": {
+      "evidence_quote": "Xi said that the three countries could strengthen communication and coordination to safeguard the security and stability of the global energy market."
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/19/content_WS6afec138c6d00ca5f9a0e782.html",
+      "title": "Xi makes four points on how major countries should get along with each other",
+      "published_at": "2026-11-18T16:00:00+00:00",
+      "source_text_chars": 3619,
+      "translated_text_chars": 3578
+    },
+    "speaker_copy_before": {
+      "ticker_message": "Xi urges China, Russia and the U.S. to prevent conflict, pursue nuclear disarmament and protect energy and supply-chain stability."
+    }
+  },
+  {
+    "id": "7478a4055278b55bbf1c",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30T04:43:53.811548+00:00",
+    "source_url": "https://english.www.gov.cn/news/202610/24/content_WS6adc161bc6d00ca5f9a0def6.html",
+    "reviewed_source_sha256": "39c971dc699929d31394db6d42447776b676221439a3a2175952b75c34b50a4c",
+    "source_evidence_fingerprint": "badedcdc1b332daca0bfa67f4284f6a4117346792873ab51a48996b43c6b7772",
+    "review_note": "Wang explicitly advocates a consensus-based governance structure for AI. The proposal is distinct from the separate list of cooperation fields. Keep independent Brief eligibility.",
+    "quote_context": {
+      "evidence_quote": "All parties should adhere to a vision of common, comprehensive, cooperative and sustainable security, and resolve differences and disputes between countries through peaceful means to safeguard peace, he said.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Wang Yi, conveying Xi Jinping’s Global Governance Initiative",
+          "summary": "He urged stronger multilateral institutions and cooperation, peaceful settlement of disputes, and development of consensus-based governance for emerging fields, including AI and outer space.",
+          "target": "Countries and international institutions",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "He also called for improving governance rules in emerging fields, turning new frontiers such as the deep sea, polar regions and outer space into areas of international cooperation, and developing an AI governance structure based on broad consensus as soon as possible."
+        }
+      ]
+    },
+    "reviewed_source_text": "Chinese Foreign Minister Wang Yi, also a member of the Political Bureau of the Communist Party of China Central Committee, reads out a message from Chinese President Xi Jinping and delivers a keynote speech at the opening ceremony of the 2026 Global Governance Forum (Xiong'an) in Xiong'an New Area, north China's Hebei Province, Oct. 23, 2026. [Photo/Xinhua] Xiong'an, Oct. 23 -- Chinese Foreign Minister Wang Yi said on Friday that the Global Governance Initiative has become increasingly relevant one year after it was put forward, calling for efforts to turn its vision into reality. Chinese President Xi Jinping put forward the Global Governance Initiative, offering a solution to address the governance deficit and jointly create a better future, Wang said in a keynote speech at the opening ceremony of the 2026 Global Governance Forum (Xiong'an) in Xiong'an New Area, north China's Hebei Province. Wang, also a member of the Political Bureau of the Communist Party of China Central Committee, said countries should jointly uphold the central role of the United Nations, enhance the Security Council's rapid response capacity, and respond to the legitimate concerns of developing countries. He said major countries must set an example in upholding equality, credibility, moral principles and cooperation, which is the only way to bring about a world where all countries coexist in harmony and all nations thrive in mutual appreciation. All parties should adhere to a vision of common, comprehensive, cooperative and sustainable security and resolve differences and disputes between countries through peaceful means to safeguard peace, he said. It is important to enhance the representation and voice of the Global South in international affairs, advance reform of the international financial system in accordance with the timetable and roadmap agreed by all parties, increase the representation of developing countries in the Security Council, and give full play to the important role of emerging multilateral cooperation mechanisms such as BRICS and the Shanghai Cooperation Organization, Wang said. All countries should uphold the multilateral trading system with the WTO at its core, keep development at the center of the international agenda, and fully implement the UN 2030 Agenda for Sustainable Development, he said. He also called for improving governance rules in emerging fields, turning new frontiers such as the deep sea, the polar regions and outer space into areas for international cooperation, and evolving an AI governance structure based on general consensus soon. Hosted by the Chinese People's Institute of Foreign Affairs, the forum is themed \"Rebuilding Confidence and Cooperation: Reforming and Improving Global Governance in a Transforming World.\" Nearly 400 representatives from strategic, political, academic, business, media, and youth sectors from more than 90 countries and international and regional organizations, including the UN, attended the opening ceremony.",
+    "quote_edits": {
+      "evidence_quote": "All parties should adhere to a vision of common, comprehensive, cooperative and sustainable security and resolve differences and disputes between countries through peaceful means to safeguard peace, he said.",
+      "viewpoints[0].evidence_quote": "He also called for improving governance rules in emerging fields, turning new frontiers such as the deep sea, the polar regions and outer space into areas for international cooperation, and evolving an AI governance structure based on general consensus soon."
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/24/content_WS6adc161bc6d00ca5f9a0def6.html",
+      "title": "China's top diplomat says Global Governance Initiative increasingly relevant",
+      "published_at": "2026-10-23T16:00:00+00:00",
+      "source_text_chars": 3000,
+      "translated_text_chars": 3038
+    },
+    "prior_agent_review": {
+      "id": "7478a4055278b55bbf1c",
+      "review_origin": "source_reviewed_agent",
+      "source_evidence_fingerprint": "badedcdc1b332daca0bfa67f4284f6a4117346792873ab51a48996b43c6b7772",
+      "source_url": "https://english.www.gov.cn/news/202610/24/content_WS6adc161bc6d00ca5f9a0def6.html",
+      "review_decision": "remove_incidental_artificial_intelligence_topic_after_full_source_review",
+      "topics": [
+        "diplomacy_alliances",
+        "political_institutions",
+        "space_security"
+      ],
+      "ticker_message": "Wang Yi urges UN reform, peaceful dispute resolution and multilateral cooperation at governance forum.",
+      "short_rationale": "The full article focuses on Wang Yi's Global Governance Initiative, UN and institutional reform, peaceful dispute resolution and multilateral cooperation. AI governance appears once in a list of emerging fields, without a dedicated AI measure or program."
+    },
+    "governance_before": {
+      "topics": [
+        "diplomacy_alliances",
+        "political_institutions",
+        "space_security"
+      ],
+      "secondary_narratives": [
+        "political_institutions",
+        "space_security"
+      ],
+      "short_rationale": "The full article focuses on Wang Yi's Global Governance Initiative, UN and institutional reform, peaceful dispute resolution and multilateral cooperation. AI governance appears once in a list of emerging fields, without a dedicated AI measure or program.",
+      "ticker_message": "Wang Yi urges UN reform, peaceful dispute resolution and multilateral cooperation at governance forum.",
+      "ai_announcement": {
+        "status": "included",
+        "evidence_quote": "evolving an AI governance structure based on general consensus soon",
+        "headline": "Wang Yi Calls for Consensus-Based AI Governance at Global Forum",
+        "summary": "At the October 23, 2026, forum opening, Chinese Foreign Minister Wang Yi called for countries to develop an AI governance structure based on general consensus; he presented this as a call for future action, not an implemented measure."
+      }
+    }
+  }
+]

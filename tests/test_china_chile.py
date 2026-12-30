@@ -15,7 +15,8 @@ class ChinaChileEvidence(unittest.TestCase):
         pin, = pins
         for public in (False, True):
             row = dict(pin['quote_context'], **pin['reviewed_identity'],
-                       id=pin['id'], classification_status='provisional')
+                       id=pin['id'], classification_status='provisional', ai_announcement_review_version=1,
+                       ai_announcement=dict(status='excluded', reason='no_ai_in_saved_monitor_record'))
             self.assertFalse(source_contains_quotes(pin['reviewed_source_text'], row))
             for _ in range(2):
                 self.assertEqual(apply_confirmed_corrections([row], pins, public=public), ([pin['id']], []))

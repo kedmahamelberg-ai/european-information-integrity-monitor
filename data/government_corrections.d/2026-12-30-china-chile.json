@@ -6,7 +6,7 @@
     "source_url": "https://english.www.gov.cn/news/202611/17/content_WS6afc5670c6d00ca5f9a0e5e3.html",
     "reviewed_source_sha256": "a23e702fba71f782e5e342bce8f31129d37b7f36fd3fd04214d44523d8f1d106",
     "source_evidence_fingerprint": "21878bea1e7818d3c17cb6085b4c886f3e7e41f43d439b9d6260b87cfcdd017f",
-    "review_note": "Restore exact Xinhua wording in the Xi–Kast meeting excerpt. No change to coding.",
+    "review_note": "Restore exact Xinhua wording in the Xi–Kast meeting excerpt. No change to coding. Xi and Kast each mention AI in lists without a specific AI proposal, use or outcome.",
     "quote_context": {
       "evidence_quote": "Xi said China and Chile should continue to support each other on issues concerning their respective core interests and major concerns",
       "roles": [],
@@ -37,6 +37,7 @@
       "published_at": "2026-11-16T16:00:00+00:00",
       "source_text_chars": 4026,
       "translated_text_chars": 3900
-    }
+    },
+    "sector_list_review": true
   }
 ]

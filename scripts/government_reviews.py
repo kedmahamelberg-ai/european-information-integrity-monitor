@@ -71,6 +71,13 @@ def load_confirmed_corrections(path):
                   and all(old.get(k) and old[k] == row.get(k) for k in
                           ('id','review_origin','source_url','source_evidence_fingerprint'))):
                 old['issue_day_followup'] = row
+            elif (old and row.get('id') == '7478a4055278b55bbf1c'
+                  and old.get('review_origin') == 'source_reviewed_agent'
+                  and old.get('review_decision') == 'remove_incidental_artificial_intelligence_topic_after_full_source_review'
+                  and row.get('prior_agent_review') == old and row.get('governance_before')
+                  and row.get('source_evidence_fingerprint') == old.get('source_evidence_fingerprint')):
+                # Retain the superseded agent decision in the new evidence record.
+                corrections[corrections.index(old)] = row
             elif old:
                 # An independently reviewed AI verdict can follow a prior
                 # source/topic repair for the same stable item. Keep both
@@ -243,13 +250,16 @@ def reviewed_quote_patch(item, correction, *, prior_viewpoints=None, prior_evide
     """Apply a complete, source-bound set of literal edits or reject the whole set."""
     body = correction.get("reviewed_source_text")
     digest = correction.get("reviewed_source_sha256")
+    governance = (item.get("id") == "7478a4055278b55bbf1c"
+                  and digest == "39c971dc699929d31394db6d42447776b676221439a3a2175952b75c34b50a4c"
+                  and correction.get("governance_before") is not None)
     before = correction.get("quote_context")
     edits = correction.get("quote_edits")
     if not (correction.get("review_origin") == "source_reviewed_agent"
             and correction.get("source_url") == item.get("url")
             and correction.get("source_evidence_fingerprint") == source_evidence_fingerprint(item)
             and item.get("classification_status") == "provisional"
-            and (not item.get("source_reviewed") or
+            and (not item.get("source_reviewed") or governance or
                  (prior_topics == item.get("topics") == ["diplomacy_alliances", "energy"]
                   and item.get("id") == "6ae5f8dd010e7aecc2f8"
                   and digest == "6e8acc7ece4a506d6136102e85c7d7f1e45b6ad318a08e3ba9670f986881fa3a"
@@ -287,6 +297,37 @@ def reviewed_quote_patch(item, correction, *, prior_viewpoints=None, prior_evide
     if {key: item.get(key) for key in before} not in (before, after):
         return None
     patch = {**after, "source_text_sha256": digest}
+    if correction.get("sector_list_review"):
+        prior = {"status":"excluded", "reason":"no_ai_in_saved_monitor_record"}
+        exclusion = {"status":"excluded", "reason":"passing_sector_or_agenda_list"}
+        if (item.get("id") != "703ea3851905777023e4"
+                or digest != "a23e702fba71f782e5e342bce8f31129d37b7f36fd3fd04214d44523d8f1d106"
+                or item.get("ai_announcement_review_version") != 1
+                or item.get("ai_announcement_attempt") or item.get("topics")
+                or (item.get("ai_announcement"), item.get("ai_announcement_source_reviewed_sha256"))
+                    not in ((prior, None), (exclusion, digest))):
+            return None
+        patch.update(ai_announcement=exclusion, ai_announcement_source_reviewed_sha256=digest)
+    if "governance_before" in correction:
+        prior = correction["governance_before"]
+        fields = {"topics", "secondary_narratives", "short_rationale", "ticker_message", "ai_announcement"}
+        if (not governance or not item.get("source_reviewed") or not isinstance(prior, dict)
+                or set(prior) != fields or item.get("topic_evidence")
+                or item.get("primary_narrative") != "diplomacy_alliances"
+                or prior["topics"] != ["diplomacy_alliances", "political_institutions", "space_security"]
+                or prior["secondary_narratives"] != prior["topics"][1:]
+                or prior["ai_announcement"].get("status") != "included"
+                or prior["ai_announcement"].get("evidence_quote") !=
+                    "evolving an AI governance structure based on general consensus soon"
+                or prior["ai_announcement"]["evidence_quote"] not in edits.get("viewpoints[0].evidence_quote", "")):
+            return None
+        revised = dict(prior, topics=prior["topics"] + ["artificial_intelligence"],
+                       secondary_narratives=prior["secondary_narratives"] + ["artificial_intelligence"],
+                       short_rationale="Wang proposed a consensus-based AI governance structure alongside UN reform, peaceful dispute resolution and international cooperation in outer space.",
+                       ticker_message="Wang Yi calls for consensus on AI governance, UN reform and peaceful dispute resolution.")
+        if {k:item.get(k) for k in fields} not in (prior, revised):
+            return None
+        patch.update(revised)
     if "incidental_cooperation_before" in correction:
         from government_copy_contract import ai_context_only
         prior = correction["incidental_cooperation_before"]
@@ -305,7 +346,9 @@ def reviewed_quote_patch(item, correction, *, prior_viewpoints=None, prior_evide
     if "speaker_copy_before" in correction:
         prior_copy = correction["speaker_copy_before"]
         key = (item.get("id"), digest)
-        if key == ("63fc7c438f00a636dc29", "fbdb0ccc84f346e55bbe8fd5867d75a1d949421d4d0f03ecd960d70fcb1c3798"):
+        if key == ("735efb5ddcc08b31fe72", "90c29ba0443f470510910669c345aa5fbcfff15b919756dab62b7bf201638ca1"):
+            revised = {"ticker_message": "Xi calls for nuclear disarmament, backs energy market stability and opposes supply chain disruption."}
+        elif key == ("63fc7c438f00a636dc29", "fbdb0ccc84f346e55bbe8fd5867d75a1d949421d4d0f03ecd960d70fcb1c3798"):
             revised = {
                 "english_summary": ("In Beijing, Wang Yi thanked Djibouti for backing the one-China principle "
                                     "and offered cooperation to ease regional tensions. Djibouti’s foreign minister "
