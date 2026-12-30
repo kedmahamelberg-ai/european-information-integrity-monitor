@@ -96,6 +96,12 @@ def ai_quote_only_middle_of_list(quote):
     with a concrete AI project should supply that project's own evidence.
     """
     value = str(quote or '')
+    # A development goal listing frontier sectors supplies no AI action.
+    if re.fullmatch(r"(?:foster|cultivate|develop) new drivers of (?:growth|development) "
+                    r"in (?:frontier|emerging) (?:areas|fields) such as "
+                    r"(?:AI|artificial intelligence), biotechnology,? and (?:the )?digital economy[.]?",
+                    " ".join(value.split()), re.I):
+        return True
     # Generic calls to cooperate across sectors do not specify an AI measure.
     if len(re.findall(r"\b(?:AI|artificial intelligence)\b", value, re.I)) == 1 and re.fullmatch(
             r"[^.!?]{0,100}\b(?:deepen|expand|strengthen|enhance) cooperation in "

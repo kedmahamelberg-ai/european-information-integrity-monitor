@@ -1,0 +1,35 @@
+[
+  {
+    "id": "6eefc903431ca3049110",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30T01:33:37.113196+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/26/content_WS6b0832bac6d00ca5f9a0ea02.html",
+    "reviewed_source_sha256": "65283409f7905797e1fe6922709b91a501af58fda675227170ce3cf9e4368174",
+    "source_evidence_fingerprint": "9d35cec2c6b70fd515617b18acd23a2e548c33b7df642098f5579010558de6b1",
+    "review_note": "Restore exact Xinhua wording in the Li Qiang viewpoint excerpt. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "China government",
+          "summary": "Li Qiang said China is ready to deepen cooperation with the Asian Development Bank on regional integration, connectivity and emerging industries, while promoting regional development. ADB President Masato Kanda welcomed continued partnership and cited past cooperation in infrastructure, poverty reduction, environmental protection and climate action.",
+          "target": "China-ADB cooperation and regional development",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China is ready to work with the ADB to strengthen cooperation in areas including regional integration, connectivity and emerging industries"
+        }
+      ]
+    },
+    "reviewed_source_text": "BEIJING, Nov. 26 -- China stands ready to work with the Asian Development Bank (ADB) to strengthen cooperation in areas such as regional integration, connectivity and emerging industries, and jointly promote regional development and prosperity, Chinese Premier Li Qiang said Thursday. Li made the remarks during his meeting with ADB President Masato Kanda in Beijing. Noting that growing instability and uncertainty in the international situation in recent years have taken a toll on the Asian economy, Li said all parties need to further strengthen regional cooperation. Chinese President Xi Jinping has called for building an Asia-Pacific community characterized by solidarity and mutual assistance, openness and integration, enterprise and innovation, as well as inclusive development, at last week's APEC Economic Leaders' Meeting, Li said, adding that China stands ready to work closely with all parties in the region to turn this inspiring vision into reality. The ADB has long been an important promoter of regional economic integration, and China will continue to support the bank's relevant work, further elevate bilateral cooperation and jointly promote regional development and prosperity, Li said. Against complex changes in the external environment this year, China's economy has stood firm under pressure and maintained steady progress, injecting much-needed stability and certainty into the Asian and global economies, Li noted. China will continue to promote high-quality development, accelerate the unleashing of demand in its supersized market, deepen the integration of technological and industrial innovation, and maintain the strong momentum of high-quality, innovation-driven growth, thereby contributing to regional development, he said. China stands ready to work with the ADB to implement the new country partnership strategy, strengthen cooperation in areas such as regional integration, connectivity and emerging industries, improve the quality and efficiency of bilateral cooperation, and better achieve mutually beneficial and win-win outcomes, Li said. Kanda congratulated China on its economic resilience and sustained growth amid global economic uncertainties, as well as its remarkable progress in fostering new growth drivers. Noting that this year marks the 40th anniversary of cooperation between the ADB and China, Kanda said the two sides have made substantial progress in cooperation over the past four decades across a wide range of areas, including infrastructure development, poverty reduction, environmental protection and climate action, and have established a platform for South-South cooperation. The ADB stands ready to work with China to effectively implement the new country partnership strategy, support Chinese modernization and the implementation of China's 15th Five-Year Plan, and elevate the partnership between the ADB and China to a higher level, Kanda said.",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "China stands ready to work with the Asian Development Bank (ADB) to strengthen cooperation in areas such as regional integration, connectivity and emerging industries, and jointly promote regional development and prosperity, Chinese Premier Li Qiang said Thursday."
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/26/content_WS6b0832bac6d00ca5f9a0ea02.html",
+      "title": "China ready to strengthen cooperation with ADB to promote regional development: premier",
+      "published_at": "2026-11-25T16:00:00+00:00",
+      "source_text_chars": 2915,
+      "translated_text_chars": 2816
+    }
+  }
+]

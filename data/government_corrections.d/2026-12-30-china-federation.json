@@ -1,0 +1,36 @@
+[
+  {
+    "id": "6c9eb8984e97d21bcc6c",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-29T23:39:20.521115+00:00",
+    "source_url": "https://english.www.gov.cn/news/202610/12/content_WS6accea95c6d00ca5f9a0da15.html",
+    "reviewed_source_sha256": "ec5a62c97093573bfb0ba7c4f532903f3a2f1c69e64a240ecb95f8653e08c540",
+    "source_evidence_fingerprint": "523d02a268481a9d3582cd417f3451ce28d8b567434e3e4f10c6adc8f7ad5551",
+    "review_note": "Restore exact Xinhua wording in both evidence excerpts. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "Wang called on the ACFROC to make use of its distinctive strengths to improve its work related to overseas Chinese, better serve the country’s overall development",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Wang Huning",
+          "summary": "He urged the federation to organize and guide overseas Chinese to contribute to China’s modernization and national rejuvenation, and called for government support for its work.",
+          "target": "Overseas Chinese and the ACFROC",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Wang called for efforts to unite and guide overseas Chinese to contribute to building China into a modern socialist country in all respects."
+        }
+      ]
+    },
+    "reviewed_source_text": "BEIJING, Oct. 12 -- China's top political advisor Wang Huning on Monday urged efforts to unite and guide overseas Chinese in contributing to building China into a modern socialist country in all respects. Wang, a member of the Standing Committee of the Political Bureau of the Communist Party of China (CPC) Central Committee and chairman of the National Committee of the Chinese People's Political Consultative Conference (CPPCC), made the remarks at a conference marking the 70th anniversary of the establishment of the All-China Federation of Returned Overseas Chinese (ACFROC). Affairs relating to overseas Chinese are a long-term strategic undertaking of the Party and the state, and the ACFROC is a people's organization led by the CPC, serving as a bridge linking the Party and the government with returned overseas Chinese, their relatives and overseas Chinese nationals, Wang noted. Over the past 70 years, the ACFROC has united and guided overseas Chinese in playing a unique role in advancing the cause of the Party and the state, Wang said. The country's 15th Five-Year Plan period (2026-2030) is crucial to basically realizing socialist modernization, and affairs relating to overseas Chinese face new circumstances and tasks, he said. Wang called on the ACFROC to leverage its unique strengths to improve work related to overseas Chinese to better serve the country's overall development, and unite and guide overseas Chinese in contributing to building China into a modern socialist country in all respects and advancing the rejuvenation of the Chinese nation on all fronts. He also asked Party committees and governments at all levels to support the federations of returned overseas Chinese in carrying out their work in accordance with the law and their charters, and provide strong guarantees for them to fulfill their various functions. About 770 people attended the conference, including officials from relevant central Party and state organs and representatives of overseas Chinese communities at home and abroad. The ACFROC is a national people's organization composed of returned overseas Chinese and their family members. It is a constituent organization of the National Committee of the CPPCC. Federations of returned overseas Chinese at all levels enjoy the same status as people's organizations at the corresponding levels, including trade unions, Communist Youth League organizations and women's federations.",
+    "quote_edits": {
+      "evidence_quote": "Wang called on the ACFROC to leverage its unique strengths to improve work related to overseas Chinese to better serve the country's overall development, and unite and guide overseas Chinese in contributing to building China into a modern socialist country in all respects and advancing the rejuvenation of the Chinese nation on all fronts.",
+      "viewpoints[0].evidence_quote": "China's top political advisor Wang Huning on Monday urged efforts to unite and guide overseas Chinese in contributing to building China into a modern socialist country in all respects."
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/12/content_WS6accea95c6d00ca5f9a0da15.html",
+      "title": "Top political advisor stresses uniting overseas Chinese for China's modernization drive",
+      "published_at": "2026-10-11T16:00:00+00:00",
+      "source_text_chars": 2436,
+      "translated_text_chars": 2469
+    }
+  }
+]
