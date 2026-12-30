@@ -1,0 +1,134 @@
+[
+  {
+    "id": "8bda62b2ec6f37a89a6d",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30",
+    "source_url": "https://english.www.gov.cn/news/202610/14/content_WS6acf87bdc6d00ca5f9a0db19.html",
+    "reviewed_source_sha256": "e860d18c4649036986531767fcf5188050608cec4be7b9dde89c9bcd7f8fdb6e",
+    "source_evidence_fingerprint": "dfc65056ed8f0a3108fe67a948c494ae398eae88b585c7f9c37c21f903991e8f",
+    "reviewed_source_text": "BEIJING, Oct. 14 -- China's Ministry of Finance has introduced the key agenda items and expected outcomes of the APEC Finance Ministers' Meeting scheduled on Oct. 20 and 21 in Hong Kong. A ministry official said China will put forward four major topics -- fiscal policies to support people's livelihoods, financing of digital infrastructure, promoting inclusive finance tailored to local conditions, and fostering exchanges and cooperation among young finance professionals across APEC. Economies urgently need to strengthen macroeconomic policy coordination and adopt appropriate fiscal and financial policies to better support innovation and inclusive development, the official said. At the same time, the rapid advancement of digital technologies and artificial intelligence has generated new demand for digital infrastructure investment and financing, and highlighted the importance of improving exchanges among young finance professionals and strengthening future policy-making capacity, the official said. Finance ministers or their representatives from 21 APEC economies, along with senior representatives from relevant international organizations and partner institutions, will attend the meeting. At the meeting, representatives of APEC economies will hold in-depth exchanges and work toward consensus documents and deliverables on major topics, the official said. \"Through these outcomes, we hope to pool useful experience from all parties, promote policy exchanges and experience sharing, and provide support for deepening Asia-Pacific financial cooperation and sustaining Asia-Pacific economic growth,\" the official said. The official said the meeting in Hong Kong will build up financial sector outcomes ahead of the 33rd APEC Economic Leaders' Meeting, scheduled in Shenzhen in November. China stands ready to work with all APEC economies to uphold multilateralism, deepen macroeconomic policy coordination, maintain the stability and smooth functioning of regional industrial and supply chains, and jointly promote long-term sustainable economic growth in the Asia-Pacific to advance the building of the Asia-Pacific community, the official added.",
+    "legacy_literal_excerpt": true,
+    "quote_context": {
+      "evidence_quote": "China will put forward four main topics: fiscal policies that support people’s livelihoods; financing for digital infrastructure; promoting inclusive finance suited to local conditions; and fostering exchanges and cooperation among young finance professionals across APEC.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Chinese Ministry of Finance official",
+          "summary": "China proposes finance-meeting topics and seeks regional policy coordination, stable supply chains, and sustained economic growth.",
+          "target": "APEC economies and regional financial cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "maintain the stability and smooth functioning of regional industrial and supply chains"
+        }
+      ]
+    },
+    "quote_edits": {
+      "evidence_quote": "A ministry official said China will put forward four major topics -- fiscal policies to support people's livelihoods, financing of digital infrastructure, promoting inclusive finance tailored to local conditions, and fostering exchanges and cooperation among young finance professionals across APEC."
+    },
+    "review_note": "Restore the four agenda items verbatim. Keep the separately explained AI infrastructure financing decision."
+  },
+  {
+    "id": "8dcef13be6d8767c597d",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30",
+    "source_url": "https://english.www.gov.cn/news/202610/16/content_WS6ad202b1c6d00ca5f9a0dbab.html",
+    "reviewed_source_sha256": "2d3b43a8dc4dde2af67583b76fa4b3293a644690e3b8bace1a0e627c2349327b",
+    "source_evidence_fingerprint": "0f3daa1011ff2f994ce95eaad26c9f5fb22d51840a594dc377cdb15aea510d6a",
+    "reviewed_source_text": "Chinese President Xi Jinping, also general secretary of the Communist Party of China Central Committee and chairman of the Central Military Commission, visits the Huangqihai Lake nature reserve in Ulanqab, north China's Inner Mongolia Autonomous Region, Oct. 16, 2026. Xi made an inspection trip on Friday to the city of Ulanqab, north China's Inner Mongolia Autonomous Region. [Photo/Xinhua] ULANQAB, Inner Mongolia, Oct. 16 -- Chinese President Xi Jinping has emphasized the need to unswervingly follow the path of prioritizing ecological conservation and pursuing green development. Xi, also general secretary of the Communist Party of China (CPC) Central Committee and chairman of the Central Military Commission, made the remarks during an inspection trip on Friday to the city of Ulanqab, north China's Inner Mongolia Autonomous Region. Huangqihai Lake in Ulanqab was once on the verge of drying up due to climate and other impacts. After years of comprehensive conservation, its water body has gradually been restored and expanded. During the inspection trip, Xi visited the Huangqihai Lake nature reserve, where he was briefed on Inner Mongolia's efforts to strengthen ecological conservation, and inspected the lake's shoreline and mudflats and observed birds inhabiting the area. He stressed the need to fully implement the country's wetland protection law, firmly uphold ecological red lines, and safeguard biodiversity. For degraded wetland ecosystems, he called for giving priority to natural restoration, supplemented by human intervention, and carrying out restoration in a scientific and sound manner. Xi visited Chahar High Tech Development Zone in Ulanqab, and learned about Inner Mongolia's progress in advancing the construction of a hub for the \"East Data, West Computing\" project and the development of the green computing power industry. Noting that implementing the \"East Data, West Computing\" project and building a national integrated computing power network is an important decision made by the CPC Central Committee, Xi stressed the need to ensure the efficient operation of completed projects and finish the construction of follow-up projects on schedule. He called on all parties to earnestly implement the requirements for efficient, green and safe development, actively promote the development of the green computing power industry, and make greater contributions to building Digital China and developing new quality productive forces. Xi also viewed displays of local agricultural and livestock specialties, encouraging local authorities to better align production with sales to help farmers and herders increase their incomes. Chinese President Xi Jinping, also general secretary of the Communist Party of China Central Committee and chairman of the Central Military Commission, talks with staff members while visiting Chahar High Tech Development Zone in Ulanqab, north China's Inner Mongolia Autonomous Region, Oct. 16, 2026. Xi made an inspection trip on Friday to the city of Ulanqab, north China's Inner Mongolia Autonomous Region. [Photo/Xinhua] Chinese President Xi Jinping, also general secretary of the Communist Party of China Central Committee and chairman of the Central Military Commission, visits the Huangqihai Lake nature reserve in Ulanqab, north China's Inner Mongolia Autonomous Region, Oct. 16, 2026. Xi made an inspection trip on Friday to the city of Ulanqab, north China's Inner Mongolia Autonomous Region. [Photo/Xinhua] Chinese President Xi Jinping, also general secretary of the Communist Party of China Central Committee and chairman of the Central Military Commission, visits the Huangqihai Lake nature reserve in Ulanqab, north China's Inner Mongolia Autonomous Region, Oct. 16, 2026. Xi made an inspection trip on Friday to the city of Ulanqab, north China's Inner Mongolia Autonomous Region. [Photo/Xinhua] Chinese President Xi Jinping, also general secretary of the Communist Party of China Central Committee and chairman of the Central Military Commission, visits the Huangqihai Lake nature reserve in Ulanqab, north China's Inner Mongolia Autonomous Region, Oct. 16, 2026. Xi made an inspection trip on Friday to the city of Ulanqab, north China's Inner Mongolia Autonomous Region. [Photo/Xinhua] Chinese President Xi Jinping, also general secretary of the Communist Party of China Central Committee and chairman of the Central Military Commission, learns about the development of the green computing power industry while visiting Chahar High Tech Development Zone in Ulanqab, north China's Inner Mongolia Autonomous Region, Oct. 16, 2026. Xi made an inspection trip on Friday to the city of Ulanqab, north China's Inner Mongolia Autonomous Region. [Photo/Xinhua] Chinese President Xi Jinping, also general secretary of the Communist Party of China Central Committee and chairman of the Central Military Commission, views displays of local agricultural and livestock specialties while visiting Chahar High Tech Development Zone in Ulanqab, north China's Inner Mongolia Autonomous Region, Oct. 16, 2026. Xi made an inspection trip on Friday to the city of Ulanqab, north China's Inner Mongolia Autonomous Region. [Photo/Xinhua] Chinese President Xi Jinping, also general secretary of the Communist Party of China Central Committee and chairman of the Central Military Commission, talks with staff members while visiting Chahar High Tech Development Zone in Ulanqab, north China's Inner Mongolia Autonomous Region, Oct. 16, 2026. Xi made an inspection trip on Friday to the city of Ulanqab, north China's Inner Mongolia Autonomous Region. [Photo/Xinhua] Chinese President Xi Jinping, also general secretary of the Communist Party of China Central Committee and chairman of the Central Military Commission, visits the Huangqihai Lake nature reserve in Ulanqab, north China's Inner Mongolia Autonomous Region, Oct. 16, 2026. Xi made an inspection trip on Friday to the city of Ulanqab, north China's Inner Mongolia Autonomous Region. [Photo/Xinhua]",
+    "legacy_security_scope": true,
+    "before": {
+      "relevance": "related",
+      "related": true,
+      "topics": [
+        "water",
+        "climate_environment",
+        "critical_infrastructure",
+        "civil_protection"
+      ],
+      "primary_narrative": "water",
+      "secondary_narratives": [
+        "climate_environment",
+        "critical_infrastructure",
+        "civil_protection"
+      ],
+      "short_rationale": "The report describes a lake threatened with drying and conservation measures restoring it, alongside wetland protection and a national computing network developed with green and safety requirements. These are concrete water, environmental and critical-system resilience concerns.",
+      "roles": [
+        {
+          "entity": "China",
+          "entity_code": "CHN",
+          "role": "readiness",
+          "evidence_quote": "He stressed the need to fully implement the country's wetland protection law, firmly uphold ecological red lines, and safeguard biodiversity.",
+          "rationale": "The reported direction to conserve and restore wetlands is a concrete environmental protection and resilience measure."
+        }
+      ],
+      "viewpoints": [
+        {
+          "speaker": "Xi Jinping",
+          "summary": "Xi called for ecological conservation and green development, wetland protection and restoration, and efficient, green and safe development of computing infrastructure.",
+          "target": "China's ecological conservation and development priorities",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "He stressed the need to fully implement the country's wetland protection law, firmly uphold ecological red lines, and safeguard biodiversity."
+        }
+      ],
+      "evidence_quote": "Huangqihai Lake in Ulanqab was once on the verge of drying up due to climate and other impacts.",
+      "ai_announcement": {
+        "status": "excluded",
+        "reason": "no_ai_in_saved_monitor_record"
+      },
+      "ai_announcement_review_version": 1
+    },
+    "review_note": "Lake recovery and wetland protection are supported. Routine network construction and safe development do not establish protection of essential services. No population emergency response is described."
+  },
+  {
+    "id": "902c930a4fb1772c6dd8",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30",
+    "source_url": "https://english.www.gov.cn/news/202611/23/content_WS6b0384dbc6d00ca5f9a0e904.html",
+    "reviewed_source_sha256": "f8ab34b35b03e07209a799f41051933049581f9630209c4b6ecb3697d9d699ae",
+    "source_evidence_fingerprint": "7615a56b5e1d66b02a1dcc3f62a581b0bb76c8783d54a92e8b078d95634f7284",
+    "reviewed_source_text": "SINGAPORE, Nov. 22 -- China is willing to work with Singapore to fully utilize the bilateral cooperation mechanism and deepen mutually beneficial cooperation in areas such as artificial intelligence (AI) and green development, Chinese Vice Premier Ding Xuexiang said Sunday. Ding, also a member of the Standing Committee of the Political Bureau of the Communist Party of China Central Committee, made the remarks while meeting Singaporean Prime Minister Lawrence Wong in Singapore. He is in Singapore to co-chair bilateral cooperation mechanism meetings with Singaporean Deputy Prime Minister Gan Kim Yong. Ding congratulated Wong on his successful visit to China and attendance at the APEC Economic Leaders' Meeting, and noted that under the care and guidance of leaders from both countries, the China-Singapore bilateral cooperation mechanism meetings have continuously enriched their dimensions and yielded new achievements, laying a solid foundation for the all-round high-quality future-oriented partnership. The two countries should sustain the sound momentum of close exchanges in education, science and technology, culture and other fields, so as to continuously consolidate the public foundation for the growth of bilateral relations, Ding said. Wong expressed the belief that the mechanism meetings will consolidate and expand all-round cooperation between the two sides. Wong said Singapore looks forward to strengthening cooperation with China in AI, the digital economy and other sectors, adding that the two sides should also further enhance people-to-people exchanges to boost mutual understanding. As Singapore will assume the rotating chairmanship of the Association of Southeast Asian Nations (ASEAN) next year, it is ready to take this opportunity to advance ASEAN-China cooperation across various fields, Wong said.",
+    "legacy_security_scope": true,
+    "before": {
+      "relevance": "related",
+      "related": true,
+      "topics": [
+        "artificial_intelligence",
+        "diplomacy_alliances"
+      ],
+      "primary_narrative": "artificial_intelligence",
+      "secondary_narratives": [
+        "diplomacy_alliances"
+      ],
+      "short_rationale": "The article reports specific bilateral AI cooperation interest and plans to advance ASEAN-China cooperation. The AI cooperation is substantive, but no security risk or protective measure is stated.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Ding Xuexiang",
+          "summary": "China is willing to deepen mutually beneficial bilateral cooperation, including in artificial intelligence and green development.",
+          "target": "China-Singapore cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China is willing to work with Singapore to make full use of the bilateral cooperation mechanism and deepen mutually beneficial cooperation in areas such as artificial intelligence (AI) and green development"
+        },
+        {
+          "speaker": "Lawrence Wong",
+          "summary": "Singapore wants to strengthen cooperation with China in AI and the digital economy and advance ASEAN-China cooperation during its ASEAN chairmanship.",
+          "target": "China-Singapore and ASEAN-China cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Singapore looks forward to strengthening cooperation with China in AI, the digital economy and other sectors"
+        }
+      ],
+      "evidence_quote": "Singapore looks forward to strengthening cooperation with China in AI, the digital economy and other sectors",
+      "ai_announcement": {
+        "status": "legacy_security_ai",
+        "reason": "existing_ai_topic"
+      },
+      "ai_announcement_review_version": 1
+    },
+    "civilian_ai": {
+      "substantive": true,
+      "evidence_quote": "China is willing to work with Singapore to fully utilize the bilateral cooperation mechanism and deepen mutually beneficial cooperation in areas such as artificial intelligence (AI) and green development, Chinese Vice Premier Ding Xuexiang said Sunday.",
+      "headline": "China and Singapore seek closer cooperation on AI",
+      "summary": "Chinese Vice Premier Ding Xuexiang proposed using the bilateral cooperation mechanism to deepen AI cooperation. Singapore’s Prime Minister Lawrence Wong said Singapore wanted closer ties with China in AI and the digital economy."
+    },
+    "review_note": "Both officials explicitly seek closer AI cooperation. Neither connects it or the ASEAN exchanges to a concrete security measure. Preserve the civilian announcement and correct the Ding quotation."
+  }
+]

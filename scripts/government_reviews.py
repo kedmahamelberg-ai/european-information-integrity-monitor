@@ -474,6 +474,65 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
         correction = by_id.get(item.get("id"))
         if not correction:
             continue
+        if correction.get('legacy_security_scope') is True:
+            # Early records inherited a civilian AI verdict from a security
+            # topic. Require the exact reviewed input and a separate AI test.
+            digest = correction.get('reviewed_source_sha256')
+            body = correction.get('reviewed_source_text')
+            prior = correction.get('before')
+            fields = {'relevance','related','topics','primary_narrative','secondary_narratives',
+                      'short_rationale','roles','viewpoints','evidence_quote','ai_announcement',
+                      'ai_announcement_review_version'}
+            if (not isinstance(prior,dict) or set(prior) != fields
+                    or correction.get('review_origin') != 'source_reviewed_agent'
+                    or item.get('country_code') != 'CN' or item.get('classification_status') != 'provisional'
+                    or item.get('url') != correction.get('source_url')
+                    or correction.get('source_evidence_fingerprint') != source_evidence_fingerprint(item)
+                    or not isinstance(body,str) or len(body) != item.get('source_text_chars')
+                    or hashlib.sha256(body.encode()).hexdigest() != digest
+                    or item.get('source_text_sha256') not in (None,digest)
+                    or any(item.get(k) for k in ('human_reviewed','topic_evidence','source_revision_pending',
+                        'source_revision_sha256','ai_announcement_attempt','model_evaluation_hold','withhold_reason'))):
+                stale.append(item['id'])
+                continue
+            revised = copy.deepcopy(prior)
+            key = (item['id'],digest)
+            if (key == ('8dcef13be6d8767c597d','2d3b43a8dc4dde2af67583b76fa4b3293a644690e3b8bace1a0e627c2349327b')
+                    and prior['topics'] == ['water','climate_environment','critical_infrastructure','civil_protection']
+                    and prior['primary_narrative'] == 'water'):
+                revised.update(topics=['water','climate_environment'],secondary_narratives=['climate_environment'],
+                    short_rationale='Conservation helped restore Huangqihai Lake after it nearly dried up. Xi urged wetland restoration and biodiversity protection. He separately called for safe, efficient operation and timely construction of computing facilities.')
+            elif (key == ('902c930a4fb1772c6dd8','f8ab34b35b03e07209a799f41051933049581f9630209c4b6ecb3697d9d699ae')
+                    and prior['topics'] == ['artificial_intelligence','diplomacy_alliances']
+                    and prior['ai_announcement'] == {'status':'legacy_security_ai','reason':'existing_ai_topic'}
+                    and not prior['roles'] and len(prior['viewpoints']) == 2):
+                from collect_government_news import validate_ai_announcement_output
+                try:
+                    decision = validate_ai_announcement_output(body,correction['civilian_ai'])
+                except (KeyError,TypeError,ValueError,RuntimeError,AttributeError):
+                    decision = {}
+                if (decision.get('status') != 'included' or decision['evidence_quote'] != body.split(' -- ',1)[1].split(' Ding,')[0]
+                        or item.get('ai_announcement_source_reviewed_sha256') not in (None,digest)):
+                    stale.append(item['id'])
+                    continue
+                revised['viewpoints'][0]['evidence_quote'] = decision['evidence_quote']
+                revised.update(related=False,relevance='not_related',topics=[],primary_narrative='none_unclear',
+                    secondary_narratives=[],ai_announcement=decision,
+                    short_rationale='Ding and Wong expressed interest in closer AI cooperation. Their proposals concern bilateral development and exchanges without identifying a security threat or protective action.')
+            else:
+                stale.append(item['id'])
+                continue
+            current = {k:item.get(k) for k in fields}
+            if (current not in (prior,revised) or (item.get('source_reviewed') and current != revised)
+                    or any(not part.get('evidence_quote') or part['evidence_quote'] not in body
+                           for part in (revised,*revised['roles'],*revised['viewpoints']))):
+                stale.append(item['id'])
+                continue
+            item.update(revised,source_reviewed=True,source_text_sha256=digest)
+            if 'civilian_ai' in correction and revised['ai_announcement'].get('status') == 'included':
+                item['ai_announcement_source_reviewed_sha256'] = digest
+            applied.append(item['id'])
+            continue
         if 'sector_review_followup' in correction:
             prior = dict(correction)
             review = prior.pop('sector_review_followup')

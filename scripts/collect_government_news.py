@@ -4624,6 +4624,12 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                  "threat, dependency or protective measure before selecting "
                  "food_security; do not infer that connection from the agency "
                  "name or an existing certificate's purpose.")
+        task += (" Civilian bilateral AI cooperation alone establishes neither a security "
+                 "role for AI nor a security alliance. Assess the separate AI announcement independently. "
+                 "Wetland restoration alone does not establish civil protection. Check whether a "
+                 "population or emergency risk is addressed. Safe construction or timely completion "
+                 "of a national computing network alone does not show protection of an essential "
+                 "service. Distinguish planned safeguards from completed work.")
         task += (" In summit speeches, test each field of cooperation separately. Public health, "
                  "food security and energy in a list do not establish protective measures. "
                  "Distinguish a general green transition or investment opportunity from an "
