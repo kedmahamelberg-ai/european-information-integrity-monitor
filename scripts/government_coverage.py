@@ -51,6 +51,9 @@ def publisher_identity(code, url):
     """Use a documented CMS ID where slugs or section paths can change."""
     url = resolved_source_url(url)
     parts = urlsplit(url)
+    if code == 'MD' and parts.netloc == 'gov.md' and parts.scheme == 'https':
+        if re.fullmatch(r'/index[.]php/ro/comunicate-de-presa/[a-z0-9-]+', parts.path):
+            url = parts._replace(path=parts.path[len('/index.php'):]).geturl()
     if code == 'KZ' and parts.hostname == 'primeminister.kz':
         match = re.search(r'-(\d{4,8})/?$', parts.path)
         if match:
