@@ -20,6 +20,17 @@ SOURCE_EVIDENCE_FIELDS = (
 )
 
 
+def _matching_legacy_quote(original, followup):
+    """Allow a previous summary correction only when pinned verbatim."""
+    fields = {'id', 'review_origin', 'source_url', 'source_evidence_fingerprint', 'evidence_quote'}
+    if set(original) == fields:
+        return 'prior_summary' not in followup
+    return (set(original) == fields | {'english_summary'}
+            and isinstance(original['english_summary'], str)
+            and bool(original['english_summary'].strip())
+            and original['english_summary'] == followup.get('prior_summary'))
+
+
 def load_confirmed_corrections(path):
     """Load legacy reviews plus small source-bound additions in stable order."""
     path = Path(path)
@@ -49,8 +60,7 @@ def load_confirmed_corrections(path):
                             ('id','review_origin','source_url','source_evidence_fingerprint'))):
                 old['literal_quote_followup'] = row
             elif (old and row.get('legacy_viewpoint_quote') is True
-                  and set(old) == {'id', 'review_origin', 'source_url',
-                                   'source_evidence_fingerprint', 'evidence_quote'}
+                  and _matching_legacy_quote(old, row)
                   and old['review_origin'] == 'source_reviewed_agent'
                   and old['evidence_quote'] == row.get('quote_context', {}).get('evidence_quote')
                   and set(row.get('quote_edits', {})) == {'viewpoints[0].evidence_quote'}
@@ -718,8 +728,9 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             quote = original.pop('nested_quote_followup')
             staged = copy.deepcopy(item)
             valid = (isinstance(quote, dict) and quote.get('legacy_viewpoint_quote') is True
-                     and set(original) == {'id', 'review_origin', 'source_url',
-                                           'source_evidence_fingerprint', 'evidence_quote'}
+                     and _matching_legacy_quote(original, quote)
+                     and ('english_summary' not in original
+                          or original['english_summary'] == staged.get('english_summary'))
                      and original['review_origin'] == 'source_reviewed_agent'
                      and set(quote.get('quote_edits', {})) == {'viewpoints[0].evidence_quote'}
                      and original['evidence_quote'] == staged.get('evidence_quote')
