@@ -88,6 +88,11 @@ def load_confirmed_corrections(path):
                   and row.get('source_evidence_fingerprint') == old.get('source_evidence_fingerprint')):
                 # Retain the superseded agent decision in the new evidence record.
                 corrections[corrections.index(old)] = row
+            elif (old and row.get('forum_list_review') is True
+                  and row['id'] == '821f8ce01f76985583ed'
+                  and old.get('review_origin') == 'source_reviewed_agent'
+                  and row.get('prior_agent_review') == old):
+                corrections[corrections.index(old)] = row
             elif old:
                 # An independently reviewed AI verdict can follow a prior
                 # source/topic repair for the same stable item. Keep both
@@ -446,6 +451,45 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                 item.pop(field, None)
         correction = by_id.get(item.get("id"))
         if not correction:
+            continue
+        if correction.get('forum_list_review') is True:
+            # Supersede one exact machine review, never a later human decision.
+            prior = correction.get('prior_agent_review', {})
+            source = correction.get('reviewed_source_text', '')
+            digest = 'e22c99587e808b1da77bbf1e13d3f23c7587e35fffa918041dd8c50efe2797db'
+            before = {k: prior.get(k) for k in ('topics', 'short_rationale', 'english_summary',
+                                                 'ticker_message', 'evidence_quote', 'viewpoints')}
+            before.update(secondary_narratives=['artificial_intelligence'],
+                          ai_announcement={'status': 'legacy_security_ai', 'reason': 'existing_ai_topic'})
+            after = correction.get('replacement', {})
+            valid = (item['id'] == prior.get('id') == '821f8ce01f76985583ed'
+                     and prior.get('review_origin') == correction.get('review_origin') == 'source_reviewed_agent'
+                     and item.get('url') == prior.get('source_url') == correction.get('source_url')
+                     and source_evidence_fingerprint(item) == prior.get('source_evidence_fingerprint')
+                     and item.get('classification_status') == 'provisional' and item.get('source_reviewed')
+                     and not any(item.get(k) for k in ('human_reviewed', 'source_revision_pending',
+                                 'classification_error', 'withhold_reason', 'model_evaluation_hold',
+                                 'topic_evidence', 'ai_topic_evidence_quote'))
+                     and not diagnostics_before_projection.get('policy_denial') and not retained_ai_attempt
+                     and item.get('primary_narrative') == 'diplomacy_alliances'
+                     and item.get('ai_announcement_review_version') == 1
+                     and isinstance(source, str) and len(source) == item.get('source_text_chars')
+                     and hashlib.sha256(source.encode()).hexdigest() == digest == correction.get('reviewed_source_sha256')
+                     and retained_body in (None, source) and item.get('source_text_sha256') in (None, digest)
+                     and isinstance(after, dict) and set(before) == set(after)
+                     and {k: item.get(k) for k in before} in (before, after)
+                     and after['topics'] == ['diplomacy_alliances'] and after['secondary_narratives'] == []
+                     and after['ai_announcement'] == {'status': 'excluded', 'reason': 'incidental_ai_reference'}
+                     and after['evidence_quote'] in source and 'law enforcement' in after['evidence_quote']
+                     and len(after['viewpoints']) == 2
+                     and all(v['evidence_quote'] and v['evidence_quote'] in source for v in after['viewpoints'])
+                     and 1 <= len(after['english_summary'].split()) <= 45
+                     and 1 <= len(after['ticker_message'].split()) <= 18)
+            if not valid:
+                stale.append(item['id'])
+                continue
+            item.update(copy.deepcopy(after), source_text_sha256=digest, ai_announcement_source_reviewed_sha256=digest)
+            applied.append(item['id'])
             continue
         if correction.get('reviewed_dual_copy_hold') is True:
             # Pin both failures. The AI rejection retains its input but not

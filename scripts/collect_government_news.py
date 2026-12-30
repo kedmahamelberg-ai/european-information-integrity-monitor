@@ -3894,6 +3894,14 @@ def unilateral_ai_offer_as_joint_pledge(source, headline):
                          source, re.I) for actor, partner in ((first, second), (second, first)))
 
 
+def ai_forum_list_only(quote):
+    """Hold forum enumerations, preserving concrete institutional initiatives."""
+    return bool(re.fullmatch(
+        r"(?:(?:the )?[\w–-]+(?: [\w–-]+){0,6} (?:mechanism|forum|council|alliance|organization),? and (?:the )?)?"
+        r"World Artificial Intelligence Cooperation Organi[sz]ation[.,]?",
+        str(quote or '').strip(), re.I))
+
+
 def validate_ai_announcement_output(source, result):
     """Hold unsupported AI copy until a source-bound answer passes every check."""
     if not result["substantive"]:
@@ -3914,6 +3922,8 @@ def validate_ai_announcement_output(source, result):
         raise ModelOutputError('ai_announcement_quote_crosses_numbered_item_boundary')
     if numbered_quote_crosses_ordinal_item(source,quote) is not None:
         raise ModelOutputError('ai_announcement_quote_crosses_numbered_item_boundary')
+    if ai_forum_list_only(quote):
+        raise ModelOutputError("ai_announcement_evidence_only_forum_name")
     if not ai_reference(quote):
         raise ModelOutputError("ai_announcement_quote_lacks_ai")
     if ai_quote_only_middle_of_list(quote) and not ai_quote_names_funded_project(quote):
@@ -4685,6 +4695,11 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
     if ORIENTAL_HORNET.search(text):
         task += (" Preserve the species identified in the source. The Maltese name "
                  "bagħal taż-żunżan refers to the Oriental hornet (Vespa orientalis).")
+    if checks_topics or topic_candidates or ai_announcement:
+        task += (" An AI organization in a list of multilateral forums plus AI in a sector list "
+                 "does not establish AI governance. Require a distinct AI action or position. "
+                 "Quote the proposal itself, including its actor. A specific institutional "
+                 "initiative such as launching an AI body or agreeing its rules can qualify.")
     if classification or checks_topics or topic_candidates:
         task += (" Do not transfer a security mandate to adjacent trade proposals. A call for resilient "
                  "transport corridors and stable supply chains alone states neither a protection measure "
@@ -4909,7 +4924,7 @@ def review_topic_coverage(source, labels):
         return updated
 
     ai_quote = evidence.get("artificial_intelligence")
-    if ai_quote and not has_explicit_ai_copy(ai_quote, source):
+    if ai_quote and (ai_forum_list_only(ai_quote) or not has_explicit_ai_copy(ai_quote, source)):
         raise TopicCoverageError("topic_review_ai_evidence_not_explicit")
     rationale = confirmation["short_rationale"].strip()
     ticker = usable_government_copy(confirmation["ticker_message"], 18)
