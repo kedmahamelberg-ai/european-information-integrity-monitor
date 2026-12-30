@@ -1,0 +1,94 @@
+[
+  {
+    "id": "76019cbcea5086a6d1a3",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30T05:35:55.672584+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/05/content_WS6aebe2c9c6d00ca5f9a0e1b0.html",
+    "reviewed_source_sha256": "4f26db24d3b3d61ccabbdeeaae1a6f1933b91b947f33c46405b22929350c7a3f",
+    "source_evidence_fingerprint": "d3cc00093f4d487c10733740db00dd10240eddea9cd47961e77cee4e889db99d",
+    "review_note": "Restore exact Xinhua wording in the main and nested evidence fields. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "China has issued an action plan to promote resource conservation and efficient resource use, safeguard national resource security, and accelerate the green transition of its economy and society",
+      "roles": [
+        {
+          "entity": "China",
+          "entity_code": "CHN",
+          "role": "readiness",
+          "evidence_quote": "The plan also specifies supporting measures related to standards, policies, regulatory oversight, and technological innovation.",
+          "rationale": "The government plan strengthens resource conservation and efficiency as a national resilience and resource-security measure."
+        }
+      ],
+      "viewpoints": [
+        {
+          "speaker": "China's government, as reported by the article",
+          "summary": "The resource-conservation plan is intended to safeguard national resource security and support the green transition; conservation can also reduce emissions and transition costs.",
+          "target": "National resource use and the green, low-carbon transition",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Efforts to conserve energy, water, grain, land, minerals, and materials essentially help reduce energy demand and curb emissions growth at the source"
+        }
+      ]
+    },
+    "reviewed_source_text": "BEIJING, Nov. 4 -- China has issued an action plan to promote resource conservation and efficient use of resources, safeguard national resource security and accelerate the green transition of its economy and society, the National Development and Reform Commission (NDRC) said Wednesday. According to the plan, China aims to reduce energy consumption per unit of gross domestic product (GDP) by around 10 percent, water consumption per unit of GDP by 10 percent, and construction land use per unit of GDP by 15 percent, by 2030 from 2025 levels. The plan was jointly issued by the NDRC, the Ministry of Industry and Information Technology and three other government departments. It also calls for continued reductions in grain loss rates across all stages of the grain industry chain and an increase in the annual recycling volume of major recyclable resources to 510 million tonnes by 2030. It sets out key tasks in seven areas, covering energy conservation and efficiency improvement, water conservation, grain conservation and food waste reduction, economical and intensive land use, mineral resource development and utilization, raw material conservation and recycling, and fostering a culture of resource conservation among the public. The action plan also specifies supporting measures in areas such as standards, policies, regulatory oversight and technological innovation. Comprehensive resource conservation can help reduce carbon emissions, improve the ecological environment and support high-quality development, said Li Zhong, deputy director of the Energy Research Institute under the NDRC, in a co-authored article. China aims to peak carbon dioxide emissions before 2030 and achieve carbon neutrality before 2060. Achieving these goals requires changes on both the supply and demand sides, including accelerating the development of non-fossil energy and promoting the conservation and efficient use of resources, Li said. Efforts to conserve energy, water, grain, land, minerals and materials essentially help reduce energy demand and curb the increase in emissions at the source by reducing wasteful consumption and inefficient inputs, Li said. She added that advancing comprehensive resource conservation can help promote carbon reduction, pollution reduction, green expansion and economic growth in a coordinated manner, while lowering the overall costs of the green and low-carbon transition.",
+    "quote_edits": {
+      "evidence_quote": "China has issued an action plan to promote resource conservation and efficient use of resources, safeguard national resource security and accelerate the green transition of its economy and society, the National Development and Reform Commission (NDRC) said Wednesday.",
+      "roles[0].evidence_quote": "The action plan also specifies supporting measures in areas such as standards, policies, regulatory oversight and technological innovation.",
+      "viewpoints[0].evidence_quote": "Efforts to conserve energy, water, grain, land, minerals and materials essentially help reduce energy demand and curb the increase in emissions at the source by reducing wasteful consumption and inefficient inputs, Li said."
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/05/content_WS6aebe2c9c6d00ca5f9a0e1b0.html",
+      "title": "China issues plan to advance comprehensive resource conservation",
+      "published_at": "2026-11-04T16:00:00+00:00",
+      "source_text_chars": 2410,
+      "translated_text_chars": 2343
+    }
+  },
+  {
+    "id": "7a0a24203c0f90c95635",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-30T05:35:55.685051+00:00",
+    "source_url": "https://english.www.gov.cn/news/202611/10/content_WS6af2606ec6d00ca5f9a0e30c.html",
+    "reviewed_source_sha256": "37a39401dc08858adbc60dc2d85536698d6974c768354f150ccce905d7e1e0ce",
+    "source_evidence_fingerprint": "90df7847be1277dcff1b02120ec58e08b00208119081d7da3b2a3e7bb0888515",
+    "review_note": "Restore exact Xinhua wording in the main and nested evidence fields. No change to coding.",
+    "quote_context": {
+      "evidence_quote": "The two sides reached a series of mutually beneficial outcomes and consensuses.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "He Lifeng",
+          "summary": "China is willing to deepen economic, trade, financial and investment cooperation with Canada and promote stable bilateral economic relations.",
+          "target": "China-Canada economic relations",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China is willing to work with Canada, on the basis of mutual respect, equality, mutual benefit, and seeking common ground while reserving differences, to deepen cooperation in areas including the economy and trade, finance, and investment"
+        },
+        {
+          "speaker": "François-Philippe Champagne",
+          "summary": "Canada values relations with China and is willing to strengthen coordination and mutually beneficial economic and financial cooperation.",
+          "target": "China-Canada relations",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Canada attaches great importance to its relations with China and is willing to work with China to implement the consensus reached by the two countries’ leaders"
+        },
+        {
+          "speaker": "Maninder Sidhu",
+          "summary": "Canada seeks to expand practical trade and economic cooperation with China.",
+          "target": "China-Canada trade and economic relations",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Canada looks forward to further expanding practical cooperation with China in trade and economic sectors"
+        }
+      ]
+    },
+    "reviewed_source_text": "Chinese Vice Premier He Lifeng, also a member of the Political Bureau of the Communist Party of China Central Committee, and Chinese lead person for the second China-Canada Strategic Economic and Financial Dialogue, co-chairs the dialogue with Canadian lead persons Francois-Philippe Champagne, minister of finance, and Maninder Sidhu, minister of international trade, in Vancouver, Canada, on Nov. 9, 2026. [Photo/Xinhua] VANCOUVER, Nov. 9 -- The second China-Canada Strategic Economic and Financial Dialogue was held on Monday in Vancouver. He Lifeng, member of the Political Bureau of the Communist Party of China Central Committee, vice premier of the State Council, and Chinese lead person for the dialogue, co-chaired it with Canadian lead persons Francois-Philippe Champagne, minister of finance, and Maninder Sidhu, minister of international trade. He stated that under the strategic guidance of the leaders of both countries, China-Canada relations have turned for the better, and bilateral exchanges have returned to a sound track. He said this dialogue is a concrete measure to implement the important consensus reached by the leaders of both countries, adding that China is willing to work with Canada, upholding the principles of mutual respect, equality, mutual benefit, and seeking common ground while reserving differences, to deepen cooperation in areas such as economy and trade, finance, and investment, promote the stable and healthy development of China-Canada economic relations, and contribute to building a new type of strategic partnership between the two countries. Champagne noted that Canada attaches great importance to its relations with China and is willing to work with the Chinese side to implement the consensus reached by the leaders of both countries, strengthen policy communication and coordination, and deepen mutually beneficial cooperation in the economic and financial fields. Sidhu said that Canada looks forward to further expanding practical cooperation with China in trade and economic sectors and driving greater development in bilateral economic and trade relations. During the dialogue, the two sides reached a series of mutually beneficial outcomes and consensus. He, Champagne, and Sidhu jointly attended a business roundtable with industry leaders from both countries to discuss opportunities to expand bilateral trade and investment on Sunday. Chinese Vice Premier He Lifeng (C), also a member of the Political Bureau of the Communist Party of China Central Committee, and Chinese lead person for the second China-Canada Strategic Economic and Financial Dialogue, poses for a photo with Canadian lead persons Francois-Philippe Champagne (R), minister of finance, and Maninder Sidhu, minister of international trade, in Vancouver, Canada, on Nov. 8, 2026. He co-chaired the dialogue with Champagne and Sidhu on Nov. 9. [Photo/Xinhua]",
+    "quote_edits": {
+      "evidence_quote": "During the dialogue, the two sides reached a series of mutually beneficial outcomes and consensus.",
+      "viewpoints[0].evidence_quote": "China is willing to work with Canada, upholding the principles of mutual respect, equality, mutual benefit, and seeking common ground while reserving differences, to deepen cooperation in areas such as economy and trade, finance, and investment",
+      "viewpoints[1].evidence_quote": "Champagne noted that Canada attaches great importance to its relations with China and is willing to work with the Chinese side to implement the consensus reached by the leaders of both countries, strengthen policy communication and coordination, and deepen mutually beneficial cooperation in the economic and financial fields."
+    },
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/10/content_WS6af2606ec6d00ca5f9a0e30c.html",
+      "title": "Second China-Canada Strategic Economic and Financial Dialogue concludes in Vancouver",
+      "published_at": "2026-11-09T16:00:00+00:00",
+      "source_text_chars": 2885,
+      "translated_text_chars": 2849
+    }
+  }
+]

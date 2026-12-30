@@ -29,9 +29,11 @@ class EvidenceReview(unittest.TestCase):
                 self.assertTrue(source_contains_quotes(pin["reviewed_source_text"], row))
             if "governance_before" in pin:
                 self.assertIn("artificial_intelligence", row["topics"])
+                self.assertNotIn("space_security", row["topics"])
+                self.assertIn("rapid response", row["short_rationale"])
                 self.assertEqual(row["secondary_narratives"], row["topics"][1:])
                 self.assertEqual(row["ai_announcement"], pin["governance_before"]["ai_announcement"])
             elif "sector_list_review" in pin:
                 self.assertEqual(row["ai_announcement"]["reason"], "passing_sector_or_agenda_list")
             else:
-                self.assertIn("opposes supply chain disruption", row["ticker_message"])
+                self.assertIn("disruption of industrial and supply chains", row["ticker_message"])
