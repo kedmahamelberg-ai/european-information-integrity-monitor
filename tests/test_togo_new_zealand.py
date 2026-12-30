@@ -11,7 +11,7 @@ class LegacyExcerpts(unittest.TestCase):
     def test_exact_source_and_safe_replay(self):
         rows = {r['id']: r for r in json.loads((DATA / 'government_state.json').read_text())['items']}
         corrections = load_confirmed_corrections(DATA / 'government_corrections.json')
-        for ident in ('86d6d37ed232fedce144','8947eca3bc288b517eac'):
+        for ident in ('89873a257433bba4655c','86d6d37ed232fedce144','8947eca3bc288b517eac'):
             step = next(c for c in corrections if c['id'] == ident)
             row = copy.deepcopy(rows[ident])
             original = copy.deepcopy(row)

@@ -284,7 +284,7 @@ def reviewed_quote_patch(item, correction, *, legacy_excerpt=False, prior_viewpo
             and item.get("classification_status") == "provisional"
             and (not item.get("source_reviewed") or governance or
                  (legacy_excerpt and correction.get('legacy_literal_excerpt') is True
-                  and len(edits or {}) == 1 and all(re.fullmatch(
+                  and 1 <= len(edits or {}) <= 2 and all(re.fullmatch(
                       r'(?:viewpoints\[[0-9]+\]\.)?evidence_quote', k) for k in edits)) or
                  (prior_topics == item.get("topics") == ["diplomacy_alliances", "energy"]
                   and item.get("id") == "6ae5f8dd010e7aecc2f8"
