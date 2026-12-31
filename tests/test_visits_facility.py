@@ -28,7 +28,12 @@ class VisitsFacility(unittest.TestCase):
                 else:
                     self.assertFalse(source_contains_quotes(source, original))
                     self.assertTrue(source_contains_quotes(source, row))
-                    self.assertEqual(row['topics'], original['topics'])
+                    if ident == 'b6bcba09295604e66207':
+                        self.assertEqual(row['topics'], ['diplomacy_alliances', 'sovereignty_borders'])
+                        self.assertEqual(row['secondary_narratives'], ['sovereignty_borders'])
+                        self.assertIn('one-China', row['short_rationale'])
+                    else:
+                        self.assertEqual(row['topics'], original['topics'])
             for change in (dict(human_reviewed=True), dict(evidence_quote='Changed'),
                            dict(source_text_sha256='changed')):
                 held = dict(original, **change)
