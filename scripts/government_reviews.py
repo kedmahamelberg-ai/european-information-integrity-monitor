@@ -413,6 +413,33 @@ def reviewed_quote_patch(item, correction, *, legacy_excerpt=False, prior_viewpo
                     not in ((prior, None), (excluded, digest))):
             return None
         patch.update(ai_announcement=excluded, ai_announcement_source_reviewed_sha256=digest)
+    if "dispatch_before" in correction:
+        prior = correction["dispatch_before"]
+        key = (item.get("id"), digest)
+        if key == ("c784ff7049cfa8090bea", "0184fbee9d128025fec1018c4c456504b94ada2fa6e03f2855bbed8ae0d58cfd"):
+            if (not isinstance(prior, dict) or not isinstance(prior.get("ai_announcement"), dict)
+                    or prior["ai_announcement"].get("status") != "included"
+                    or item.get("topics") or item.get("ai_announcement_attempt")
+                    or item.get("ai_announcement_source_reviewed_sha256")
+                    or prior["ai_announcement"].get("evidence_quote") != patch["evidence_quote"]):
+                return None
+            revised = dict(
+                english_summary="China announced an initiative to help workers adapt to AI. Recruitment platform Maimai reported a surge in AI job postings. Officials said China added 10.52 million urban jobs across the economy in the first nine months of 2026.",
+                ai_announcement=dict(prior["ai_announcement"], summary=(
+                    "Vice Minister Li Zhong said China would help workers adapt to AI. The five-year employment plan calls for creating jobs through AI applications and finding new opportunities in traditional industries.")))
+        elif key == ("c80515d9194fc81242ae", "e2bd3dec70164bb74e5b12ee7097edd5ab937b0f66855b7fdbd27cad5cd94240"):
+            if (not isinstance(prior, dict) or prior.get("topics") != [] or item.get("topic_evidence")
+                    or "combating the Ebola epidemic" not in patch["evidence_quote"]):
+                return None
+            revised = dict(related=True, relevance="related", topics=["health_biosecurity"],
+                primary_narrative="health_biosecurity", secondary_narratives=[],
+                short_rationale="Bounda acknowledged Chinese assistance to Africa in fighting the Ebola epidemic. This describes a response to a specific public health threat. The AI organization appears only as a forum for coordination.",
+                english_summary="Wang Yi and Constant-Serge Bounda discussed the 2027 China-Africa ministerial conference and cooperation through multilateral institutions. Bounda reaffirmed the Republic of the Congo’s support for the one-China principle and thanked China for helping Africa combat Ebola.")
+        else:
+            return None
+        if set(prior) != set(revised) or {k: item.get(k) for k in revised} not in (prior, revised):
+            return None
+        patch.update(revised)
     if "speaker_copy_before" in correction:
         prior_copy = correction["speaker_copy_before"]
         key = (item.get("id"), digest)

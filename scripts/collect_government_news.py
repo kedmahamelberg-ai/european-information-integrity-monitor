@@ -4773,6 +4773,12 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                  "Quote the proposal itself, including its actor. A specific institutional "
                  "initiative such as launching an AI body or agreeing its rules can qualify.")
     if classification or checks_topics or topic_candidates:
+        task += (" Preserve the actual source of statistics, distinguishing recruitment platforms "
+                 "from government officials and economy-wide totals from AI-specific jobs. "
+                 "Check closing remarks in diplomatic reports for independently supported measures. "
+                 "Acknowledged assistance fighting a named epidemic supports health_biosecurity. "
+                 "Routine health exchanges or thanks without an identified threat do not. "
+                 "Keep prior assistance distinct from a new pledge.")
         task += (" Do not transfer a security mandate to adjacent trade proposals. A call for resilient "
                  "transport corridors and stable supply chains alone states neither a protection measure "
                  "nor a strategic vulnerability. For critical infrastructure identify which essential "
