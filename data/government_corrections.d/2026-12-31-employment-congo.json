@@ -1,0 +1,96 @@
+[
+  {
+    "id": "c784ff7049cfa8090bea",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202610/10/content_WS6aca1ad2c6d00ca5f9a0d9a1.html",
+    "reviewed_source_sha256": "0184fbee9d128025fec1018c4c456504b94ada2fa6e03f2855bbed8ae0d58cfd",
+    "source_evidence_fingerprint": "cd96c65d344923a23ac6e607d4f5a249c41e15f2c7cc99c87d3fa9b99970ca24",
+    "reviewed_source_text": "BEIJING, Oct. 10 -- In China's latest effort to adapt its workforce to rapid technological changes, a senior official on Saturday announced an initiative to promote employment in response to artificial intelligence (AI) development. Li Zhong, vice minister of human resources and social security, said at a press conference that China would actively address the impact of AI and other emerging technologies on employment, promoting the responsible development of technology and bolstering quality employment. Adapting to AI-driven changes has become an increasingly prominent part of China's employment policy. Several official documents issued this year have outlined measures to harness technological advances while supporting employment. The 2026 government work report vowed to take more effective measures to facilitate employment and entrepreneurship through better adaptation to the development of AI technologies. A five-year plan on implementing the employment-first strategy also identified promoting employment amid AI advances as a key task, calling for creating jobs through AI applications and tapping the potential in traditional sectors. AI is already reshaping China's economy and transforming its labor market, with demand growing for workers equipped with specialized technical skills. According to Maimai, a networking and recruitment platform, the number of new AI-related job postings in the new economy on the platform rose 789.47 percent year on year from January to July. Online job-seeking platform Zhaopin also said in a report that demand was particularly strong for AI engineers, including those working in automotive manufacturing and intelligent driving. China's core AI industry has exceeded 1.2 trillion yuan (about 178.23 billion U.S. dollars) in scale, with more than 6,200 enterprises operating in the sector. AI adoption rate across key industries has surpassed 80 percent. Beyond AI, China is also seeking to generate employment opportunities by developing emerging and future industries. During the past five years, China introduced 72 new occupations, including AI trainers and carbon emissions managers, incorporating them into the country's official occupational classification system. Since the beginning of 2026, authorities have announced another 11 new occupations. Wu Liduo, an official of the Ministry of Human Resources and Social Security, said Saturday the ministry would establish a regular mechanism for identifying new occupations, focusing on emerging fields such as AI, the digital economy, green and low-carbon development, and modern services. During the 15th Five-Year Plan period (2026-2030), the ministry plans to formulate or revise more than 200 national occupational standards, Wu said. Amid the changes brought by technological advances, China's overall employment situation has remained stable. The country created 10.52 million new urban jobs in the first nine months of 2026, achieving 87.7 percent of its annual target, according to figures released at Saturday's press conference. The surveyed urban unemployment rate averaged 5.2 percent in the first eight months of the year.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/10/content_WS6aca1ad2c6d00ca5f9a0d9a1.html",
+      "title": "China to launch initiative to boost employment amid AI advances",
+      "published_at": "2026-10-09T16:00:00+00:00",
+      "source_text_chars": 3147,
+      "translated_text_chars": 3176
+    },
+    "quote_context": {
+      "evidence_quote": "China would actively address the impact of AI and other emerging technologies on employment, while promoting responsible technological development and supporting quality employment.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Li Zhong, vice minister of human resources and social security",
+          "summary": "China will address AI’s effects on employment while supporting responsible technological development and quality employment.",
+          "target": "China’s employment policy and workforce",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "China would actively address the impact of AI and other emerging technologies on employment, while promoting responsible technological development and supporting quality employment."
+        }
+      ]
+    },
+    "review_note": "Restore Li Zhong’s statement. Maimai reported job postings. Officials reported economy-wide urban employment. Preserve substantive civilian AI status.",
+    "quote_edits": {
+      "evidence_quote": "Li Zhong, vice minister of human resources and social security, said at a press conference that China would actively address the impact of AI and other emerging technologies on employment, promoting the responsible development of technology and bolstering quality employment.",
+      "viewpoints[0].evidence_quote": "Li Zhong, vice minister of human resources and social security, said at a press conference that China would actively address the impact of AI and other emerging technologies on employment, promoting the responsible development of technology and bolstering quality employment."
+    },
+    "dispatch_before": {
+      "english_summary": "China plans to address AI’s effects on employment through responsible technological development, job creation, and new occupational standards. Officials reported strong growth in AI-related job postings and said 10.52 million urban jobs were added in the first nine months of 2026.",
+      "ai_announcement": {
+        "status": "included",
+        "evidence_quote": "Li Zhong, vice minister of human resources and social security, said at a press conference that China would actively address the impact of AI and other emerging technologies on employment, promoting the responsible development of technology and bolstering quality employment.",
+        "headline": "China Announces Initiative to Address AI’s Impact on Employment",
+        "summary": "At a Saturday press conference, Vice Minister Li Zhong said China would promote responsible AI development and address its employment impact. The announcement describes an initiative; it does not report a completed measure."
+      }
+    }
+  },
+  {
+    "id": "c80515d9194fc81242ae",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202610/23/content_WS6adadcebc6d00ca5f9a0de9e.html",
+    "reviewed_source_sha256": "e2bd3dec70164bb74e5b12ee7097edd5ab937b0f66855b7fdbd27cad5cd94240",
+    "source_evidence_fingerprint": "df9e579b4c4ad0b5d4a2ab573a16c012b58bcd820ea2ee1b5b9492a832e42b0e",
+    "reviewed_source_text": "Chinese Foreign Minister Wang Yi, also a member of the Political Bureau of the Communist Party of China Central Committee, holds talks with Constant-Serge Bounda, Minister of Foreign Affairs, La Francophonie and Congolese Abroad of the Republic of the Congo, in Beijing, capital of China, Oct. 22, 2026. [Photo/Xinhua] BEIJING, Oct. 22 -- Chinese Foreign Minister Wang Yi held talks with Constant-Serge Bounda, Minister of Foreign Affairs, La Francophonie and Congolese Abroad of the Republic of the Congo, on Thursday in Beijing. Wang, also a member of the Political Bureau of the Communist Party of China Central Committee, said the Republic of the Congo is the first African country to join China in signing the Early Harvest Arrangement for the Agreement on Economic Partnership for Shared Development. China will continue to support the Republic of the Congo in pursuing a development path suited to its national conditions and opposing all forms of bullying by external forces, Wang said. Wang said China stands ready, under the strategic guidance of the two countries' heads of state, to work with the Republic of the Congo to plan high-level exchanges for the next stage, strengthen strategic alignment, advance practical cooperation, and promote bilateral ties. Calling on both sides to fully prepare for the Tenth Ministerial Conference of the Forum on China-Africa Cooperation scheduled to be held in the Republic of the Congo in 2027, Wang said China is ready to work with African parties to build a more just and equitable global governance system that meets the shared aspirations of Global South countries. The two sides should make good use of multilateral platforms including the International Organization for Mediation and the World Artificial Intelligence Cooperation Organization, and step up communication and coordination, Wang added. Bounda said the Republic of the Congo supports the series of global initiatives put forward by China and reaffirms its firm commitment to the one-China principle. The Republic of the Congo appreciates China's attention to Africa's health sector and its assistance to Africa in combating the Ebola epidemic and strengthening health infrastructure development, Bounda said, noting that it stands ready to work with China to jointly push for greater progress in Africa-China relations. Chinese Foreign Minister Wang Yi, also a member of the Political Bureau of the Communist Party of China Central Committee, holds talks with Constant-Serge Bounda, Minister of Foreign Affairs, La Francophonie and Congolese Abroad of the Republic of the Congo, in Beijing, capital of China, Oct. 22, 2026. [Photo/Xinhua]",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/23/content_WS6adadcebc6d00ca5f9a0de9e.html",
+      "title": "China's top diplomat holds talks with FM of Republic of the Congo",
+      "published_at": "2026-10-22T16:00:00+00:00",
+      "source_text_chars": 2659,
+      "translated_text_chars": 2673
+    },
+    "quote_context": {
+      "evidence_quote": "Wang Yi held talks with Constant-Serge Bounda, Minister of Foreign Affairs, La Francophonie and Congolese Abroad of the Republic of the Congo, in Beijing on Thursday.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Wang Yi",
+          "summary": "China is ready to strengthen bilateral cooperation and opposes external bullying of the Republic of the Congo.",
+          "target": "China–Republic of the Congo relations",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China will continue to support the Republic of the Congo in pursuing a development path suited to its national conditions and in opposing all forms of bullying by external forces"
+        },
+        {
+          "speaker": "Constant-Serge Bounda",
+          "summary": "The Republic of the Congo supports China's global initiatives and reaffirms the one-China principle, while expressing readiness to advance Africa-China relations.",
+          "target": "China and Africa-China relations",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "The Republic of the Congo supports the series of global initiatives put forward by China and reaffirms its firm commitment to the one-China principle"
+        }
+      ]
+    },
+    "review_note": "Bounda acknowledges Chinese aid against Ebola in Africa. Restore exact statements and health response, without inferring an AI measure from a forum name.",
+    "quote_edits": {
+      "evidence_quote": "The Republic of the Congo appreciates China's attention to Africa's health sector and its assistance to Africa in combating the Ebola epidemic and strengthening health infrastructure development",
+      "viewpoints[0].evidence_quote": "China will continue to support the Republic of the Congo in pursuing a development path suited to its national conditions and opposing all forms of bullying by external forces, Wang said.",
+      "viewpoints[1].evidence_quote": "Bounda said the Republic of the Congo supports the series of global initiatives put forward by China and reaffirms its firm commitment to the one-China principle."
+    },
+    "dispatch_before": {
+      "related": false,
+      "relevance": "not_related",
+      "topics": [],
+      "primary_narrative": "none_unclear",
+      "secondary_narratives": [],
+      "short_rationale": "The article reports routine bilateral talks, development cooperation and diplomatic positions, but no concrete security risk, protection measure or resilience action. The mention of AI is only within the name of a multilateral organization.",
+      "english_summary": "Wang Yi and Congolese Foreign Minister Constant-Serge Bounda discussed bilateral cooperation, preparations for the 2027 China-Africa Cooperation ministerial conference in the Republic of the Congo, and collaboration through multilateral platforms. Bounda reaffirmed support for China’s initiatives and the one-China principle."
+    }
+  }
+]

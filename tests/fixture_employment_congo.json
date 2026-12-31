@@ -1,0 +1,99 @@
+{
+  "c784ff7049cfa8090bea": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/10/content_WS6aca1ad2c6d00ca5f9a0d9a1.html",
+    "title": "China to launch initiative to boost employment amid AI advances",
+    "published_at": "2026-10-09T16:00:00+00:00",
+    "published_date": "2026-10-10",
+    "publication_precision": "day",
+    "id": "c784ff7049cfa8090bea",
+    "classification_status": "provisional",
+    "english_summary": "China plans to address AI’s effects on employment through responsible technological development, job creation, and new occupational standards. Officials reported strong growth in AI-related job postings and said 10.52 million urban jobs were added in the first nine months of 2026.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "China would actively address the impact of AI and other emerging technologies on employment, while promoting responsible technological development and supporting quality employment.",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Li Zhong, vice minister of human resources and social security",
+        "summary": "China will address AI’s effects on employment while supporting responsible technological development and quality employment.",
+        "target": "China’s employment policy and workforce",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "China would actively address the impact of AI and other emerging technologies on employment, while promoting responsible technological development and supporting quality employment."
+      }
+    ],
+    "confidence": 0.94,
+    "short_rationale": "The article reports employment policy, labor-market trends, and occupational standards. Although it describes AI development and workforce adaptation, it states no concrete security risk, strategic dependence, protection measure, or resilience action.",
+    "ticker_message": "China outlines employment measures to respond to AI-driven labor-market changes.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 3147,
+    "translated_text_chars": 3176,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "included",
+      "evidence_quote": "Li Zhong, vice minister of human resources and social security, said at a press conference that China would actively address the impact of AI and other emerging technologies on employment, promoting the responsible development of technology and bolstering quality employment.",
+      "headline": "China Announces Initiative to Address AI’s Impact on Employment",
+      "summary": "At a Saturday press conference, Vice Minister Li Zhong said China would promote responsible AI development and address its employment impact. The announcement describes an initiative; it does not report a completed measure."
+    },
+    "ai_announcement_review_version": 1
+  },
+  "c80515d9194fc81242ae": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/23/content_WS6adadcebc6d00ca5f9a0de9e.html",
+    "title": "China's top diplomat holds talks with FM of Republic of the Congo",
+    "published_at": "2026-10-22T16:00:00+00:00",
+    "published_date": "2026-10-23",
+    "publication_precision": "day",
+    "id": "c80515d9194fc81242ae",
+    "classification_status": "provisional",
+    "english_summary": "Wang Yi and Congolese Foreign Minister Constant-Serge Bounda discussed bilateral cooperation, preparations for the 2027 China-Africa Cooperation ministerial conference in the Republic of the Congo, and collaboration through multilateral platforms. Bounda reaffirmed support for China’s initiatives and the one-China principle.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "Wang Yi held talks with Constant-Serge Bounda, Minister of Foreign Affairs, La Francophonie and Congolese Abroad of the Republic of the Congo, in Beijing on Thursday.",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Wang Yi",
+        "summary": "China is ready to strengthen bilateral cooperation and opposes external bullying of the Republic of the Congo.",
+        "target": "China–Republic of the Congo relations",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "China will continue to support the Republic of the Congo in pursuing a development path suited to its national conditions and in opposing all forms of bullying by external forces"
+      },
+      {
+        "speaker": "Constant-Serge Bounda",
+        "summary": "The Republic of the Congo supports China's global initiatives and reaffirms the one-China principle, while expressing readiness to advance Africa-China relations.",
+        "target": "China and Africa-China relations",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "The Republic of the Congo supports the series of global initiatives put forward by China and reaffirms its firm commitment to the one-China principle"
+      }
+    ],
+    "confidence": 0.98,
+    "short_rationale": "The article reports routine bilateral talks, development cooperation and diplomatic positions, but no concrete security risk, protection measure or resilience action. The mention of AI is only within the name of a multilateral organization.",
+    "ticker_message": "China and the Republic of the Congo discuss bilateral cooperation and upcoming China-Africa engagement.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 2659,
+    "translated_text_chars": 2673,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "incidental_ai_reference"
+    },
+    "ai_announcement_review_version": 1
+  }
+}
