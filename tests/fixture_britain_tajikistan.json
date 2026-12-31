@@ -1,0 +1,123 @@
+{
+  "ba703b1d4518920f441f": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/25/content_WS6b064dc7c6d00ca5f9a0e97a.html",
+    "title": "China to promote mature, steady and sustainable development of ties with Britain -- FM",
+    "published_at": "2026-11-24T16:00:00+00:00",
+    "published_date": "2026-11-25",
+    "publication_precision": "day",
+    "id": "ba703b1d4518920f441f",
+    "classification_status": "provisional",
+    "english_summary": "Chinese Foreign Minister Wang Yi and British Foreign Secretary Ed Miliband discussed bilateral relations and global and regional issues. Wang called for closer cooperation, stressed the one-China principle, and supported Britain’s upcoming G20 presidency; Miliband backed continued exchanges and cooperation.",
+    "relevance": "related",
+    "topics": [
+      "diplomacy_alliances",
+      "sovereignty_borders"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "Wang expressed hope that Britain will earnestly abide by the one-China principle and uphold the political foundation of bilateral relations.",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Wang Yi, Chinese Foreign Minister",
+        "summary": "China is ready to work with Britain on bilateral relations and coordination to support regional and world peace and stability; Wang also urged Britain to abide by the one-China principle.",
+        "target": "China-Britain relations and Taiwan",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "China stands ready to work with Britain to promote the mature, steady and sustainable development of bilateral relations"
+      },
+      {
+        "speaker": "Ed Miliband, British Foreign Secretary",
+        "summary": "Britain seeks closer exchanges and cooperation with China, while stating its position on Taiwan is unchanged and expressing willingness to discuss climate and international issues.",
+        "target": "China-Britain relations and Taiwan",
+        "speaker_sentiment": "mixed",
+        "evidence_quote": "Britain’s position on the Taiwan question remains unchanged."
+      }
+    ],
+    "confidence": 0.91,
+    "short_rationale": "The article reports substantive bilateral diplomacy on peace and stability, alongside China’s sovereignty-related request concerning Taiwan. Both officials’ distinct positions are attributed; no security role beyond diplomacy is evidenced.",
+    "ticker_message": "China and Britain discuss bilateral cooperation, Taiwan, and coordination on regional and global issues.",
+    "related": true,
+    "primary_narrative": "diplomacy_alliances",
+    "secondary_narratives": [
+      "sovereignty_borders"
+    ],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 3110,
+    "translated_text_chars": 3048,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "baadccebcaea488f69f5": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/19/content_WS6ad5cc41c6d00ca5f9a0dc99.html",
+    "title": "Chinese premier says ready to expand cooperation with Tajikistan in emerging industries",
+    "published_at": "2026-10-18T16:00:00+00:00",
+    "published_date": "2026-10-19",
+    "publication_precision": "day",
+    "id": "baadccebcaea488f69f5",
+    "classification_status": "provisional",
+    "english_summary": "Premier Li Qiang and President Emomali Rahmon discussed expanding trade and cooperation in emerging industries, infrastructure, security and multilateral forums. They reaffirmed support for each other’s priorities and pledged to deepen the bilateral partnership and work toward a shared-future community.",
+    "relevance": "related",
+    "topics": [
+      "terrorism_organised_crime",
+      "diplomacy_alliances"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "Li called for deeper cooperation with Tajikistan on law enforcement and security, saying the two sides should strengthen intelligence exchanges and information sharing, jointly combat the three forces of terrorism, separatism and extremism, and safeguard lasting peace and stability in the region.",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Chinese Premier Li Qiang",
+        "summary": "Called for China and Tajikistan to deepen law-enforcement and security cooperation, exchange intelligence, and jointly combat terrorism, separatism and extremism.",
+        "target": "Terrorism, separatism and extremism in the region",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "the two sides should strengthen intelligence exchanges and information sharing, jointly combat the three forces of terrorism, separatism and extremism"
+      },
+      {
+        "speaker": "Chinese Premier Li Qiang",
+        "summary": "Sought stronger Tajik measures to protect Chinese personnel and businesses in the country.",
+        "target": "Safety and security of Chinese personnel and enterprises in Tajikistan",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "Li expressed hope that Tajikistan would continue to take strong measures to ensure the safety and security of Chinese personnel and enterprises in the country."
+      },
+      {
+        "speaker": "Tajik President Emomali Rahmon",
+        "summary": "Reaffirmed Tajikistan's adherence to the one-China principle and support for China's core interests.",
+        "target": "China's core interests and the one-China principle",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Tajikistan firmly adheres to the one-China principle and firmly supports China in safeguarding its core interests"
+      }
+    ],
+    "confidence": 0.97,
+    "short_rationale": "The article reports a concrete joint counterterrorism and regional-stability agenda, alongside a request for protection of Chinese personnel and enterprises. It also presents distinct positions from Li and Rahmon. The AI cooperation reference is not tied to a security measure.",
+    "ticker_message": "China and Tajikistan call for security cooperation against terrorism and protection of Chinese personnel and businesses.",
+    "related": true,
+    "primary_narrative": "terrorism_organised_crime",
+    "secondary_narratives": [
+      "diplomacy_alliances"
+    ],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 3846,
+    "translated_text_chars": 3756,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "included",
+      "evidence_quote": "China is willing to expand cooperation with Tajikistan in emerging industries such as the digital economy and artificial intelligence.",
+      "headline": "China and Tajikistan Express Willingness to Expand AI Cooperation",
+      "summary": "At their Oct. 19, 2026 meeting in Dushanbe, Chinese Premier Li Qiang said China was willing to expand cooperation with Tajikistan in artificial intelligence; President Emomali Rahmon also said Tajikistan was willing to deepen cooperation with China in AI."
+    },
+    "ai_announcement_review_version": 1
+  }
+}
