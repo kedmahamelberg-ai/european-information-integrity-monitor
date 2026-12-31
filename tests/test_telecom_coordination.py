@@ -32,6 +32,11 @@ class TelecomCoordination(unittest.TestCase):
                 self.assertEqual(apply_confirmed_corrections([held], [step]), ([],[ident]))
                 self.assertEqual(before, held)
 
-    def test_prevent_topic_bleed(self):
-        from government_topic_contract import TOPIC_QUALIFICATION_GUIDANCE
-        self.assertIn('online fraud alone do not establish information_influence', TOPIC_QUALIFICATION_GUIDANCE)
+    def test_collector_guidance_preserves_historical_policy(self):
+        import inspect
+        import collect_government_news as collector
+        import government_audit_backfill as backfill
+        self.assertIn('online fraud alone do not establish information_influence',
+                      inspect.getsource(collector.ask_openai))
+        policy = Path(__file__).resolve().parents[1] / "config/government_source_audit_backfill.json"
+        self.assertEqual(backfill.policy_hash(), json.loads(policy.read_text())['policy_sha256'])

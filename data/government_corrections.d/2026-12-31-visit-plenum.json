@@ -1,0 +1,70 @@
+[
+  {
+    "id": "b01ab5ba1330c86dc965",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202611/02/content_WS6ae8498cc6d00ca5f9a0e078.html",
+    "reviewed_source_sha256": "15d1e795f056bebeaa8cc19805b0743b14f383a8bf7c04a072ea3f08e7bbcd71",
+    "source_evidence_fingerprint": "f96c9a1123599eb10d58099fafad144a8653020ef9c1a1018e514f6927e1277d",
+    "reviewed_source_text": "BEIJING, Nov. 2 -- At the invitation of Chinese President Xi Jinping, Gabonese President Brice Clotaire Oligui Nguema will pay a state visit to China from Nov. 3 to 7, a Chinese foreign ministry spokesperson announced on Monday.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/02/content_WS6ae8498cc6d00ca5f9a0e078.html",
+      "title": "Gabonese president to visit China",
+      "published_at": "2026-11-01T16:00:00+00:00",
+      "source_text_chars": 228,
+      "translated_text_chars": 235
+    },
+    "quote_context": {
+      "evidence_quote": "Gabonese President Brice Clotaire Oligui Nguema will pay a state visit to China from November 3 to 7",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Chinese Foreign Ministry spokesperson",
+          "summary": "Announced the Gabonese president’s upcoming state visit to China at Xi Jinping’s invitation.",
+          "target": "The planned state visit",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "At the invitation of Chinese President Xi Jinping, Gabonese President Brice Clotaire Oligui Nguema will pay a state visit to China from November 3 to 7"
+        }
+      ]
+    },
+    "review_note": "Keep the publisher abbreviation Nov. in the quotation and the spokesperson attribution. The scheduled visit is not a security agreement.",
+    "quote_edits": {
+      "evidence_quote": "At the invitation of Chinese President Xi Jinping, Gabonese President Brice Clotaire Oligui Nguema will pay a state visit to China from Nov. 3 to 7, a Chinese foreign ministry spokesperson announced on Monday.",
+      "viewpoints[0].evidence_quote": "At the invitation of Chinese President Xi Jinping, Gabonese President Brice Clotaire Oligui Nguema will pay a state visit to China from Nov. 3 to 7, a Chinese foreign ministry spokesperson announced on Monday."
+    }
+  },
+  {
+    "id": "b24700e91105c430b6e8",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202611/02/content_WS6ae895b2c6d00ca5f9a0e0bc.html",
+    "reviewed_source_sha256": "9f113fd6849594d6a69b094488f610708308ea2571a5929b7d67299d5ec9d141",
+    "source_evidence_fingerprint": "8f38e07df726919363673b6a4590ed22e7c5e0a8963668964259678d6f9a4b06",
+    "reviewed_source_text": "BEIJING, Nov. 2 -- Senior Communist Party of China (CPC) official Cai Qi on Monday urged the full promotion of the guiding principles from the fifth plenary session of the 20th CPC Central Committee. Cai, a member of the Standing Committee of the Political Bureau of the CPC Central Committee and a member of the CPC Central Committee Secretariat, made the remarks at a mobilization meeting on a lecture program for promoting the guiding principles. The sound study and implementation of the plenum's guiding principles are a major political task for the Party at present and over the coming period, Cai said. The 20th Central Committee of the CPC convened its fifth plenary session in Beijing from October 26 to 29. The plenum saw the adoption of the Resolution of the Central Committee of the Communist Party of China on Certain Major Issues concerning Persevering with Full and Rigorous Party Self-Governance. At Monday's meeting, Cai stressed that, based on the resolution, efforts should be made to comprehensively publicize the achievements in exercising full and rigorous Party self-governance since the Party's 18th National Congress in 2012, the importance and urgency of persevering with full and rigorous Party self-governance, and the guiding philosophy, principles, strategic tasks and major measures for related work. He also said all arrangements for full and rigorous Party self-governance should be implemented with concrete actions, and that all work regarding the Party's self-supervision and self-governance should be carried out with higher standards and more effective measures. He called for concrete actions to set the stage for the successful convening of the Party's 21st National Congress, scheduled for the second half of 2027. The meeting was presided over by Li Shulei, a member of the Political Bureau of the CPC Central Committee and head of the Publicity Department of the CPC Central Committee.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/02/content_WS6ae895b2c6d00ca5f9a0e0bc.html",
+      "title": "Senior CPC official urges full promotion of Party plenum's guiding principles",
+      "published_at": "2026-11-01T16:00:00+00:00",
+      "source_text_chars": 1928,
+      "translated_text_chars": 1923
+    },
+    "quote_context": {
+      "evidence_quote": "Cai Qi ... called for the thorough promotion of the guiding principles of the fifth plenary session",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Cai Qi",
+          "summary": "Called for promoting and implementing the plenary’s principles on full and rigorous Party self-governance, including through concrete action and higher standards.",
+          "target": "CPC members and Party organizations",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "all arrangements for full and rigorous Party self-governance should be put into practice through concrete action"
+        }
+      ]
+    },
+    "review_note": "Restore the contiguous original in place of an ellipsis and a paraphrase. Internal governance instructions do not establish security action.",
+    "quote_edits": {
+      "evidence_quote": "Senior Communist Party of China (CPC) official Cai Qi on Monday urged the full promotion of the guiding principles from the fifth plenary session of the 20th CPC Central Committee.",
+      "viewpoints[0].evidence_quote": "He also said all arrangements for full and rigorous Party self-governance should be implemented with concrete actions, and that all work regarding the Party's self-supervision and self-governance should be carried out with higher standards and more effective measures."
+    }
+  }
+]
