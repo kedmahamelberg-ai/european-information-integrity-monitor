@@ -2361,6 +2361,20 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             continue
         if "quote_edits" in correction:
             patch = reviewed_quote_patch(item, correction)
+            if patch and 'sofia_before' in correction:
+                prior = correction['sofia_before']
+                revised = dict(topics=['diplomacy_alliances','sovereignty_borders'],
+                               secondary_narratives=['sovereignty_borders'],
+                               short_rationale="Iotova reaffirmed Bulgaria’s one-China policy and offered coordination on peaceful dispute resolution. Wang affirmed Bulgaria’s territorial integrity and sought support for China’s core interests. Neither identified a specific armed conflict.")
+                if (item['id'] != 'b6bcba09295604e66207'
+                        or correction.get('reviewed_source_sha256') != '23d2e53b90bce8e300ed07d2d90f690be885378e234ccb7595dfd5c3d8e67933'
+                        or item.get('primary_narrative') != 'diplomacy_alliances'
+                        or item.get('topic_evidence') or item.get('recovered_topic_evidence')
+                        or prior.get('topics') != revised['topics'] + ['armed_conflict']
+                        or {k:item.get(k) for k in revised} not in (prior, revised)):
+                    patch = None
+                else:
+                    patch.update(revised)
             if patch is None:
                 stale.append(item["id"])
                 continue

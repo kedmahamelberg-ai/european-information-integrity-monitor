@@ -41,12 +41,24 @@
         }
       ]
     },
-    "review_note": "Restore the two officials’ wording on peace, sovereignty and coordination.",
+    "review_note": "Restore the two officials’ wording on peace, sovereignty and coordination. Distinguish general peaceful coordination from a specific armed conflict.",
     "quote_edits": {
       "evidence_quote": "Iotova also said that Bulgaria shares China's views on the political settlement of conflicts and disputes, hopes that China will continue to play an important role in safeguarding world peace and Bulgaria is willing to strengthen coordination with China in this regard.",
       "viewpoints[0].evidence_quote": "Iotova also said that Bulgaria shares China's views on the political settlement of conflicts and disputes, hopes that China will continue to play an important role in safeguarding world peace and Bulgaria is willing to strengthen coordination with China in this regard.",
       "viewpoints[1].evidence_quote": "Wang stressed that China is willing to strengthen multilateral coordination with Bulgaria, bridge differences through dialogue, overcome estrangement through trust, and address challenges through action, to jointly uphold multilateralism and build a community with a shared future for humanity.",
       "viewpoints[2].evidence_quote": "Wang also reaffirmed that China respects Bulgaria's sovereignty, independence and territorial integrity, supports its efforts to accelerate development and revitalization, and welcomes its playing an important role on the international stage."
+    },
+    "sofia_before": {
+      "topics": [
+        "diplomacy_alliances",
+        "sovereignty_borders",
+        "armed_conflict"
+      ],
+      "secondary_narratives": [
+        "sovereignty_borders",
+        "armed_conflict"
+      ],
+      "short_rationale": "The report describes a substantive bilateral security-related position: support for conflict settlement, multilateral coordination, and respect for sovereignty and territorial integrity. The article reports complementary positions by both leaders; it does not describe a concrete threat or readiness measure."
     }
   },
   {
