@@ -1,0 +1,81 @@
+[
+  {
+    "id": "c0f4f74e81e2abe1db3e",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202611/25/content_WS6b0643ecc6d00ca5f9a0e96d.html",
+    "reviewed_source_sha256": "72265c6c10dabae89559672f6af31d487a60b75cb95791ec5311374e7cfd2720",
+    "source_evidence_fingerprint": "fd7d3b3fa3a35d14bdd3ccee506dd108d5023929fcb3ce152cbc94c37edd6c49",
+    "reviewed_source_text": "BEIJING, Nov. 24 -- China has spearheaded the development of 78 international standards on artificial intelligence (AI), turning its industrial practices and technological innovations into global public goods, according to the State Administration for Market Regulation (SAMR). Sun Wei, deputy head of the department of standards innovation under the SAMR, told a press conference Tuesday that the body has made active efforts to help improve the international standards system architecture for AI. Working with leading companies and top research institutions, the SAMR has led the development of 29 foundational and common international standards, covering key areas that include data governance, human-computer interaction, security and trustworthiness, Sun said. In addition, the SAMR has coordinated the efforts of 15 technical standards bodies in developing 49 international standards for sector-specific applications, including smart cities and intelligent manufacturing, according to the official. Sectoral application standards act as a key lever to drive the scaled and standardized implementation of AI technologies. In recent years, the SAMR has expanded its efforts to advance international standards in key areas, such as smart manufacturing, smart cities, smart logistics and smart water management, drawing on China's extensive application scenarios and mature industrial practices. Sun said China's systematic efforts to develop application-oriented standards across multiple industries offered technical standards and practical solutions for wider international adoption, supporting AI-empowered real economy development and inclusive, shared digital transformation. The SAMR also revealed that, in response to common risks such as deepfakes and model \"poisoning\" in generative AI, China has jointly developed with multiple countries a guideline on addressing risks in generative AI. According to the SAMR, this marked the world's first international standards proposal targeting generative AI governance and can provide key support for promoting the formation of a global consensus on risk management.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/25/content_WS6b0643ecc6d00ca5f9a0e96d.html",
+      "title": "China leads development of 78 international standards on AI",
+      "published_at": "2026-11-24T16:00:00+00:00",
+      "source_text_chars": 2119,
+      "translated_text_chars": 2099
+    },
+    "quote_context": {
+      "evidence_quote": "in response to common risks such as deepfakes and model “poisoning” in generative AI, China had jointly developed a guideline on addressing generative AI risks with multiple countries.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "State Administration for Market Regulation (SAMR), through Sun Wei",
+          "summary": "China has led international AI standards work and jointly developed guidance with other countries to address generative-AI risks.",
+          "target": "International AI standards and generative-AI risk management",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China had jointly developed a guideline on addressing generative AI risks with multiple countries."
+        }
+      ]
+    },
+    "review_note": "Restore the original wording of the joint generative AI risk guideline. Specific deepfake and model poisoning risks justify the existing classification.",
+    "quote_edits": {
+      "evidence_quote": "The SAMR also revealed that, in response to common risks such as deepfakes and model \"poisoning\" in generative AI, China has jointly developed with multiple countries a guideline on addressing risks in generative AI.",
+      "viewpoints[0].evidence_quote": "The SAMR also revealed that, in response to common risks such as deepfakes and model \"poisoning\" in generative AI, China has jointly developed with multiple countries a guideline on addressing risks in generative AI."
+    }
+  },
+  {
+    "id": "c15fecb228fe25892d82",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202610/30/content_WS6ae45dfac6d00ca5f9a0dfb0.html",
+    "reviewed_source_sha256": "e0431587b88d7ceadffa110a26a5b46013b499c195ac898619844fa7fc4e89cc",
+    "source_evidence_fingerprint": "98fb490afcc3b3ecd1c9b6b5ddc82ad8c52c3dc1285b0ba7a638c34adb179ff9",
+    "reviewed_source_text": "Chinese President Xi Jinping and his wife Peng Liyuan pose for a group photo with German President Frank-Walter Steinmeier and his wife Elke Budenbender prior to the talks between Xi and Steinmeier at the Great Hall of the People in Beijing, capital of China, Oct. 30, 2026. Xi held talks with Steinmeier, who is on a state visit to China, in Beijing on Friday. [Photo/Xinhua] BEIJING, Oct. 30 -- Chinese President Xi Jinping held talks with German President Frank-Walter Steinmeier in Beijing on Friday, saying China is ready to work with Germany to open a new chapter in China-Germany all-round strategic partnership and promote the building of a more just and equitable global governance system. Xi said as the world's second and third largest economies, China and Germany bear significant responsibilities for the development of China-EU relations and the stable growth of the world economy. Xi called on both sides to enhance communication and collaboration, create a new model of cooperation featuring equality, mutual benefit and strategic stability, and send out positive signals to the world of choosing openness over isolation and cooperation over confrontation. China's policy toward Germany is consistent, stable and predictable, and China is happy to see Germany play a greater role in European and international affairs, Xi said, noting that China has attached great importance to Germany's status as a major country and always supported its reunification and development. Xi expressed hope that Germany will view China's development and its cooperation with China with an open and positive attitude, uphold a rational, pragmatic and friendly policy toward China, and adhere to mutual respect and equal treatment, which is a valuable piece of experience for the sustained and sound development of China-Germany relations. Noting that Germany is a representative of advanced manufacturing and high-quality products, while China is advancing its modernization through high-quality development, Xi said the two sides have compatible development strategies and broad space for cooperation. Xi said China welcomes enterprises from Germany and other countries to deepen their presence in China and share the benefit of its supersized market. It is hoped that the German side will provide a fair, transparent and non-discriminatory business environment for Chinese enterprises operating in Germany, he added. Xi expressed China's willingness to cooperate with Germany in areas such as artificial intelligence, green and low-carbon development, trade in services and digital economy to jointly enhance future competitiveness. Both sides should support cultural, educational and artistic exchanges, facilitate personnel exchanges, foster people-to-people connectivity, and create a favorable atmosphere for celebrating the 55th anniversary of bilateral ties next year, Xi said. China has always viewed the EU as a partner, and is committed to developing China-EU relations with sincerity and goodwill, said Xi, adding that history and reality have repeatedly shown that for China and the EU, cooperation outweighs competition and consensus outweighs differences. He added that as long as both China and the EU stay committed to the positioning of their partnership and maintain the tone of equal-footed dialogue, differences and problems can be resolved and will not hinder further development of China-EU relations. It is hoped that the EU will work with China in the same direction to jointly advance an equal and orderly multipolar world and a universally beneficial and inclusive economic globalization, Xi said. Xi briefed Steinmeier on the fifth plenary session of the 20th Communist Party of China (CPC) Central Committee, adding that the CPC is willing to exchange governance experience with major political parties around the world, including those in Germany. Steinmeier, who is on a state visit to China, said that over the past 25 years, he has visited China eight times. Hailing China's rapid development, Steinmeier said China has become a major country with considerable political influence as well as economic, scientific and technological strength. Germany greatly admires the tremendous development achievements China has made under the leadership of President Xi, he noted. Germany firmly adheres to the one-China policy and is fully confident about the prospects of bilateral relations, Steinmeier said. The two countries can properly resolve economic and trade differences via dialogue and consultation to achieve win-win results, setting an example for the world, he said. Noting that the international order is under strain, and the world expects China to play a bigger role, Steinmeier said Germany is ready to jointly shoulder the responsibility of safeguarding world peace and development with China, uphold the purposes and principles of the UN Charter and the authority of international law, support free trade and WTO rules, and oppose protectionism and trade wars. Prior to the talks, Xi and his wife Peng Liyuan held a welcoming ceremony for Steinmeier and his wife Elke Büdenbender at the square outside the east entrance of the Great Hall of the People. Xi and Peng also held a welcoming banquet for Steinmeier and Büdenbender on Friday evening. Chinese President Xi Jinping holds talks with German President Frank-Walter Steinmeier, who is on a state visit to China, at the Great Hall of the People in Beijing, capital of China, Oct. 30, 2026. [Photo/Xinhua] Chinese President Xi Jinping holds a welcome ceremony for German President Frank-Walter Steinmeier at the square outside the east gate of the Great Hall of the People prior to their talks in Beijing, capital of China, Oct. 30, 2026. Xi held talks with Steinmeier, who is on a state visit to China, in Beijing on Friday. [Photo/Xinhua] Chinese President Xi Jinping holds a welcome ceremony for German President Frank-Walter Steinmeier at the square outside the east gate of the Great Hall of the People prior to their talks in Beijing, capital of China, Oct. 30, 2026. Xi held talks with Steinmeier, who is on a state visit to China, in Beijing on Friday. [Photo/Xinhua] Chinese President Xi Jinping holds a welcome ceremony for German President Frank-Walter Steinmeier at the square outside the east gate of the Great Hall of the People prior to their talks in Beijing, capital of China, Oct. 30, 2026. Xi held talks with Steinmeier, who is on a state visit to China, in Beijing on Friday. [Photo/Xinhua]",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/30/content_WS6ae45dfac6d00ca5f9a0dfb0.html",
+      "title": "Xi holds talks with German president, calls for opening new chapter in all-round strategic partnership",
+      "published_at": "2026-10-29T16:00:00+00:00",
+      "source_text_chars": 6502,
+      "translated_text_chars": 6491
+    },
+    "quote_context": {
+      "evidence_quote": "Xi said China is ready to work with Germany to open a new chapter in the all-round strategic partnership between the two countries",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Xi Jinping",
+          "summary": "Called for closer China-Germany cooperation and argued that cooperation between China and the EU outweighs competition and differences.",
+          "target": "Germany and the EU",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "He called on both sides to enhance communication and collaboration"
+        },
+        {
+          "speaker": "Frank-Walter Steinmeier",
+          "summary": "Said Germany was ready to work with China on peace and development and to address economic and trade differences through dialogue.",
+          "target": "China",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Germany is ready to work with China to shoulder responsibility for safeguarding world peace and development"
+        }
+      ]
+    },
+    "review_note": "Restore separate attributed remarks. Only Steinmeier explicitly calls for upholding international law. AI is listed among possible areas of cooperation without a specific initiative.",
+    "speaker_copy_before": {
+      "english_summary": "Xi Jinping welcomed German President Frank-Walter Steinmeier in Beijing on October 30, 2026, for talks during his state visit, covering bilateral cooperation, trade, China-EU relations and global governance. Both emphasized dialogue, economic cooperation and international law; Xi urged deeper exchanges and a fair business environment."
+    },
+    "quote_edits": {
+      "evidence_quote": "China is ready to work with Germany to open a new chapter in China-Germany all-round strategic partnership and promote the building of a more just and equitable global governance system.",
+      "viewpoints[0].evidence_quote": "Xi called on both sides to enhance communication and collaboration, create a new model of cooperation featuring equality, mutual benefit and strategic stability, and send out positive signals to the world of choosing openness over isolation and cooperation over confrontation.",
+      "viewpoints[1].evidence_quote": "Germany is ready to jointly shoulder the responsibility of safeguarding world peace and development with China, uphold the purposes and principles of the UN Charter and the authority of international law, support free trade and WTO rules, and oppose protectionism and trade wars."
+    }
+  }
+]

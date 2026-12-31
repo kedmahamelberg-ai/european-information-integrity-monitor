@@ -1,0 +1,104 @@
+{
+  "c0f4f74e81e2abe1db3e": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/25/content_WS6b0643ecc6d00ca5f9a0e96d.html",
+    "title": "China leads development of 78 international standards on AI",
+    "published_at": "2026-11-24T16:00:00+00:00",
+    "published_date": "2026-11-25",
+    "publication_precision": "day",
+    "id": "c0f4f74e81e2abe1db3e",
+    "english_summary": "China has led the development of 78 international AI standards, including foundational and sector-specific standards. The SAMR also said China and other countries jointly developed what it described as the first international standards proposal focused on managing generative AI risks.",
+    "relevance": "related",
+    "topics": [
+      "artificial_intelligence",
+      "cyber",
+      "diplomacy_alliances"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "in response to common risks such as deepfakes and model “poisoning” in generative AI, China had jointly developed a guideline on addressing generative AI risks with multiple countries.",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "State Administration for Market Regulation (SAMR), through Sun Wei",
+        "summary": "China has led international AI standards work and jointly developed guidance with other countries to address generative-AI risks.",
+        "target": "International AI standards and generative-AI risk management",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "China had jointly developed a guideline on addressing generative AI risks with multiple countries."
+      }
+    ],
+    "confidence": 0.95,
+    "short_rationale": "The article reports substantive international AI standards activity and a joint guideline addressing concrete generative-AI risks, including deepfakes and model poisoning. It does not portray an actor as preparing defence, projecting force, or under threat.",
+    "ticker_message": "China reports leading international AI standards and developing cross-country guidance on generative-AI risks.",
+    "related": true,
+    "primary_narrative": "artificial_intelligence",
+    "secondary_narratives": [
+      "cyber",
+      "diplomacy_alliances"
+    ],
+    "classification_status": "provisional",
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 2119,
+    "translated_text_chars": 2099,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "legacy_security_ai",
+      "reason": "existing_ai_topic"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "c15fecb228fe25892d82": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/30/content_WS6ae45dfac6d00ca5f9a0dfb0.html",
+    "title": "Xi holds talks with German president, calls for opening new chapter in all-round strategic partnership",
+    "published_at": "2026-10-29T16:00:00+00:00",
+    "published_date": "2026-10-30",
+    "publication_precision": "day",
+    "id": "c15fecb228fe25892d82",
+    "classification_status": "provisional",
+    "english_summary": "Xi Jinping welcomed German President Frank-Walter Steinmeier in Beijing on October 30, 2026, for talks during his state visit, covering bilateral cooperation, trade, China-EU relations and global governance. Both emphasized dialogue, economic cooperation and international law; Xi urged deeper exchanges and a fair business environment.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "Xi said China is ready to work with Germany to open a new chapter in the all-round strategic partnership between the two countries",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Xi Jinping",
+        "summary": "Called for closer China-Germany cooperation and argued that cooperation between China and the EU outweighs competition and differences.",
+        "target": "Germany and the EU",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "He called on both sides to enhance communication and collaboration"
+      },
+      {
+        "speaker": "Frank-Walter Steinmeier",
+        "summary": "Said Germany was ready to work with China on peace and development and to address economic and trade differences through dialogue.",
+        "target": "China",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Germany is ready to work with China to shoulder responsibility for safeguarding world peace and development"
+      }
+    ],
+    "confidence": 0.97,
+    "short_rationale": "The report describes a state visit, economic cooperation, and diplomatic positions, but no concrete security risk, protection measure, essential-system dependency, or resilience action.",
+    "ticker_message": "Xi and Steinmeier discuss bilateral ties, trade, and cooperation on global issues.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": true,
+    "calibration_item": false,
+    "source_text_chars": 6502,
+    "translated_text_chars": 6491,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  }
+}
