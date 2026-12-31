@@ -1,0 +1,97 @@
+{
+  "b7d3f43b99c3302a3f66": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/02/content_WS6ae84207c6d00ca5f9a0e064.html",
+    "title": "Xi stresses China, Oman partnership in energy, investment, high-tech innovation",
+    "published_at": "2026-11-01T16:00:00+00:00",
+    "published_date": "2026-11-02",
+    "publication_precision": "day",
+    "id": "b7d3f43b99c3302a3f66",
+    "classification_status": "provisional",
+    "english_summary": "During Sultan Haitham’s state visit to Beijing, Xi Jinping discussed aligning China and Oman’s development strategies and expanding cooperation in energy, investment and high-tech innovation. It was the first visit to China by an Omani head of state since diplomatic ties began 48 years ago.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "China is ready to deepen the alignment of its development strategies with Oman’s",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Chinese President Xi Jinping",
+        "summary": "China is ready to align development strategies more closely with Oman and deepen partnership in energy, investment and high-tech innovation.",
+        "target": "China–Oman relations",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "making the two countries stable and reliable partners in energy, partners with great potential in investment, and partners in high-tech innovation"
+      }
+    ],
+    "confidence": 0.96,
+    "short_rationale": "The communication reports a diplomatic meeting and proposed cooperation in energy, investment and innovation, but states no concrete security risk, strategic vulnerability, protection measure or resilience action.",
+    "ticker_message": "Xi says China is ready to deepen energy, investment and innovation partnerships with Oman.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 1687,
+    "translated_text_chars": 1678,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "b9128366a755598e595f": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/19/content_WS6afedd80c6d00ca5f9a0e796.html",
+    "title": "Peng Liyuan, spouses of APEC economies' leaders visit cultural exhibition",
+    "published_at": "2026-11-18T16:00:00+00:00",
+    "published_date": "2026-11-19",
+    "publication_precision": "day",
+    "id": "b9128366a755598e595f",
+    "english_summary": "Peng Liyuan and spouses of APEC leaders visited a cultural exhibition in Shenzhen, where they viewed performances, handicrafts and displays of Lingnan culture and intangible heritage. Peng discussed cultural exchange, and the guests praised Chinese culture and modernization and expressed interest in closer cooperation.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "China is willing to strengthen cultural exchanges and mutual learning with the rest of the world, she said.",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Peng Liyuan",
+        "summary": "China is willing to strengthen cultural exchanges and mutual learning with the rest of the world.",
+        "target": "International cultural exchange",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "China is willing to strengthen cultural exchanges and mutual learning with the rest of the world, she said."
+      },
+      {
+        "speaker": "Visiting spouses of APEC leaders",
+        "summary": "They praised Chinese traditional culture and modernization, and expressed willingness to strengthen exchanges and cooperation with China.",
+        "target": "China",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "The guests praised the long history and richness of traditional Chinese culture and the achievements made in advancing Chinese modernization. They also expressed their willingness to strengthen exchanges and cooperation with China."
+      }
+    ],
+    "confidence": 0.98,
+    "short_rationale": "The report describes a cultural visit and expressions of interest in cultural exchange, with no substantive security, sovereignty, essential-system, or resilience proposition.",
+    "ticker_message": "Peng Liyuan hosts APEC leaders’ spouses at a cultural exhibition in Shenzhen.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classification_status": "provisional",
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 1589,
+    "translated_text_chars": 1564,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  }
+}
