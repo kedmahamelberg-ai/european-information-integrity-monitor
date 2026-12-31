@@ -4725,7 +4725,9 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                  "agencies portrays those agencies as targets; it does not portray the accused "
                  "persons' home countries as the victims.")
         task += (" For each attributed viewpoint, choose a source passage containing that "
-                 "speaker's own proposition. Do not attach the previous speaker's closing "
+                 "speaker's own proposition. Do not assign a subsequent unattributed forecast "
+                 "to the person just quoted. In the ticker, distinguish praise for another "
+                 "speaker's proposal from making that proposal jointly. Do not attach the previous speaker's closing "
                  "remarks to the next named speaker or select a fragment that merely "
                  "introduces the next quotation. A publication designer's visual-identity "
                  "statement is distinct from an author's hope that readers value the work. "

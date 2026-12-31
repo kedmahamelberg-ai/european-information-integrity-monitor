@@ -1,0 +1,89 @@
+[
+  {
+    "id": "ca15236e2ba8e00eb87f",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202611/25/content_WS6b06ba34c6d00ca5f9a0e98b.html",
+    "reviewed_source_sha256": "2bc3ba4900de4466a48fdfb23de0dcec6fd269188de651d01c570ebd3e857f8e",
+    "source_evidence_fingerprint": "5d91831457a97050bedd01a1e8e961b1a194beb76fb2f368b565dd2f1c941543",
+    "reviewed_source_text": "BEIJING, Nov. 25 -- Chinese President Xi Jinping said on Wednesday that the joint space exploration by astronauts from China and Pakistan is a vivid embodiment of the deep-rooted friendship between the two countries. It marks another important achievement in bilateral cooperation, Xi said while exchanging congratulations with Pakistani President Asif Ali Zardari on the joint spaceflight mission. In the message, Xi said that he was glad to learn of a Pakistani astronaut's successful entry into space aboard a Chinese Shenzhou spaceship for the first time, making him the first foreign astronaut to inhabit China's space station. Xi extended his warm congratulations to the Pakistani government and people, as well as to astronauts and space professionals from both countries on behalf of the Chinese government and people. Xi noted that China and Pakistan are all-weather strategic cooperative partners, saying that the friendship between the two countries has remained rock-solid and unbreakable since diplomatic ties were established 75 years ago. Emphasizing that China's space station is an ark of peace, friendship and cooperation, Xi said that China stands ready to work with Pakistan and other countries to advance the peaceful use of outer space, deepen international space cooperation, and improve global governance in outer space, to ensure that outer space exploration delivers greater benefits to the humanity. For his part, Zardari expressed profound appreciation to the Chinese government and the brotherly Chinese people on behalf of the Pakistani government and people. He said the historic space cooperation between Pakistan and China and the first Pakistani astronaut entering China's space station come as the two countries commemorate the 75th anniversary of the establishment of diplomatic relations. Such cooperation demonstrates China's remarkable progress in space science and technology, its firm commitment to the peaceful use of outer space, and the significance of building a community with a shared future for humanity, Zardari said, adding that it will further strengthen bilateral friendship, and promote the all-weather strategic cooperative partnership between the two countries to a higher level.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/25/content_WS6b06ba34c6d00ca5f9a0e98b.html",
+      "title": "Xi says joint space exploration by Chinese, Pakistani astronauts vivid embodiment of deep-rooted friendship",
+      "published_at": "2026-11-24T16:00:00+00:00",
+      "source_text_chars": 2234,
+      "translated_text_chars": 2146
+    },
+    "quote_context": {
+      "evidence_quote": "China was ready to work with Pakistan and other countries to promote the peaceful use of outer space, deepen international space cooperation and improve global governance in outer space",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Xi Jinping",
+          "summary": "Xi described the joint space mission as an achievement in bilateral cooperation and called for peaceful use of outer space, deeper international cooperation and improved global governance.",
+          "target": "China–Pakistan space cooperation and outer-space governance",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China was ready to work with Pakistan and other countries to promote the peaceful use of outer space, deepen international space cooperation and improve global governance in outer space"
+        },
+        {
+          "speaker": "Asif Ali Zardari",
+          "summary": "Zardari said the mission demonstrates China’s commitment to peaceful space use and would strengthen bilateral friendship and partnership.",
+          "target": "China–Pakistan space cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "The cooperation demonstrates China’s remarkable progress in space science and technology, its firm commitment to the peaceful use of outer space"
+        }
+      ]
+    },
+    "review_note": "Xi calls for peaceful space cooperation. Zardari praises that commitment. Preserve their distinct positions and restore literal excerpts.",
+    "speaker_copy_before": {
+      "ticker_message": "Xi and Zardari hail China–Pakistan space cooperation and call for peaceful use of outer space."
+    },
+    "quote_edits": {
+      "evidence_quote": "China stands ready to work with Pakistan and other countries to advance the peaceful use of outer space, deepen international space cooperation, and improve global governance in outer space, to ensure that outer space exploration delivers greater benefits to the humanity.",
+      "viewpoints[0].evidence_quote": "China stands ready to work with Pakistan and other countries to advance the peaceful use of outer space, deepen international space cooperation, and improve global governance in outer space, to ensure that outer space exploration delivers greater benefits to the humanity.",
+      "viewpoints[1].evidence_quote": "Such cooperation demonstrates China's remarkable progress in space science and technology, its firm commitment to the peaceful use of outer space, and the significance of building a community with a shared future for humanity, Zardari said, adding that it will further strengthen bilateral friendship, and promote the all-weather strategic cooperative partnership between the two countries to a higher level."
+    }
+  },
+  {
+    "id": "cc5193b4d8fa1965c02f",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202611/26/content_WS6b07f40ec6d00ca5f9a0e9f8.html",
+    "reviewed_source_sha256": "41c235d51483cd0584ff17a96bc6fa734d94c6b764a89367fb973c154f06b142",
+    "source_evidence_fingerprint": "e2655204c53ff5350d24f6810d50da132a98393892436daaa2491bd15d5ea64f",
+    "reviewed_source_text": "BEIJING, Nov. 26 -- China will expand the opening up of its trade in services during the 15th Five-Year Plan period (2026-2030), according to a sector plan released on Thursday. The plan, jointly issued by eight departments including the Ministry of Commerce, says China will refine the negative list management system for cross-border trade in services, expand market access in an orderly manner, and improve the standardization level of this sector. The plan also aims to ensure the efficient, convenient and secure cross-border flow of factors including data, personnel, capital and technology. In particular, China will develop service infrastructure for cross-border data flows, deepen international data cooperation, and foster a more digital-friendly environment for trade in services, to facilitate the cross-border flow of data. \"China's opening up in the services sector provides vital certainty to global trade in services,\" said Yang Zhengwei, vice president of the Development Research Center of the State Council. This opening up is expected to drive the growth of services trade, and the plan sets corresponding targets. By 2030, China's trade in services should achieve a better balance between imports and exports, according to the plan. In the first three quarters of 2026, China's imports and exports of services reached 5,768.77 billion yuan (about 859.78 billion U.S. dollars), up 8.5 percent year on year, while the deficit in this sector came in at 1,225.97 billion yuan. To boost services exports, the plan encourages professional service providers in consulting, accounting, legal, intellectual property and other fields to enhance their international service capabilities. It will also launch dedicated initiatives to promote exports in producer services, tourism services and cultural industries. Meanwhile, China will expand imports of producer services such as R&D and design, resource recycling and environmental governance. It will also encourage imports of more high-quality consumer services, including healthcare, cultural performances and sporting events. In addition, outstanding foreign audiovisual programs and films will be introduced to Chinese audiences, the plan notes. Li Bin, deputy head of the State Administration of Foreign Exchange, said China's services imports reached more than 620 billion U.S. dollars in 2025, covering travel, intellectual property, transport and business services, making China the world's second-largest importer of services.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/26/content_WS6b07f40ec6d00ca5f9a0e9f8.html",
+      "title": "China unveils 2026-2030 services trade development plan, vows further opening up",
+      "published_at": "2026-11-25T16:00:00+00:00",
+      "source_text_chars": 2497,
+      "translated_text_chars": 2478
+    },
+    "quote_context": {
+      "evidence_quote": "",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "China’s sectoral plan",
+          "summary": "The plan calls for opening services trade, improving cross-border data flows and setting a 2030 target for a better balance between services imports and exports.",
+          "target": "China’s trade in services and cross-border movement of data and other factors",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "It also aims to ensure the efficient, convenient and secure cross-border movement of factors such as data, personnel, capital and technology."
+        },
+        {
+          "speaker": "Yang Zhengwei",
+          "summary": "He said China’s services-sector opening provides certainty for global services trade and is expected to support its growth.",
+          "target": "China’s services-sector opening and global services trade",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China’s opening up in the services sector provides vital certainty to global trade in services"
+        }
+      ]
+    },
+    "review_note": "The services plan mentions secure flows without naming a specific threat or safeguard. Yang describes certainty. The subsequent forecast is not attributed to him.",
+    "review_services_attribution": true,
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "The plan also aims to ensure the efficient, convenient and secure cross-border flow of factors including data, personnel, capital and technology.",
+      "viewpoints[1].evidence_quote": "China's opening up in the services sector provides vital certainty to global trade in services"
+    }
+  }
+]
