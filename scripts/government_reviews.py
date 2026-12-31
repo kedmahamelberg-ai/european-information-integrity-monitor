@@ -419,6 +419,11 @@ def reviewed_quote_patch(item, correction, *, legacy_excerpt=False, prior_viewpo
             if item.get("ticker_message") == previous["ticker_message"] and item.get("source_text_sha256") == digest:
                 prior_copy = previous
             revised = {"ticker_message": "Xi backs nuclear disarmament and energy market stability, opposing disruption of industrial and supply chains."}
+        elif key == ("c15fecb228fe25892d82", "e0431587b88d7ceadffa110a26a5b46013b499c195ac898619844fa7fc4e89cc"):
+            revised = {
+                "english_summary": ("In Beijing, Xi Jinping called for closer cooperation with Germany and fair treatment for Chinese businesses. "
+                                    "German President Frank-Walter Steinmeier backed dialogue on trade disputes and called for upholding the UN Charter and international law."),
+            }
         elif key == ("a4d58aa3f3e9bf0c629f", "caa0568b5d04af9347ec26c07df30744c1052f12deb3c0537067fd35157ee1a8"):
             revised = {"ticker_message": "Li urges SCO cooperation on energy security, stable global supply chains and resilient international transport corridors."}
         elif key == ("63fc7c438f00a636dc29", "fbdb0ccc84f346e55bbe8fd5867d75a1d949421d4d0f03ecd960d70fcb1c3798"):

@@ -4798,7 +4798,7 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                     if source_iso3 else ""))
     context=("\nTopic codes and meanings: "+json.dumps(HYBRID["topic_labels"],ensure_ascii=False)+validation_note) if checks_topics or topic_candidates else ""
     if stage == "summary":
-        task += (" For short_english_summary, choose one lead development before drafting. "
+        task += (" For short_english_summary, choose one lead development before drafting. Keep each position with its speaker. Use both or jointly only if the source attributes every linked claim to both speakers. "
                  "Use one or two short sentences, targeting 30 words total. Select representative "
                  "appointments with their exact offices instead of listing every name. For a "
                  "programme, lead with its main benefit and eligibility. Drop secondary dates "
