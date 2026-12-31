@@ -1,0 +1,78 @@
+[
+  {
+    "id": "c1db498c35ac290562bd",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202611/27/content_WS6b09787bc6d00ca5f9a0ea3e.html",
+    "reviewed_source_sha256": "f9d28221ad575834c8ed36d3a58a74879423a355469f29c3e8def80b9c74883d",
+    "source_evidence_fingerprint": "55396b98ba5e8e53b104bb232a5d05d3ffa236d219138a6114d34fa80fc7e455",
+    "reviewed_source_text": "BANGKOK, Nov. 27 -- An academic seminar on the book \"Xi Jinping: On Respecting and Protecting Human Rights\" was held in Bangkok on Thursday. More than 50 experts and scholars from Thailand and China attended the event, which was co-hosted by the China Society for Human Rights Studies, the Chinese Embassy in Thailand, China International Communications Group, the Thai-Chinese Cultural Promotion Committee and the Asia-Pacific Think Tank. The theme of the seminar was: \"The ultimate human right is that people can lead a happy life.\" In his address, Phinij Jarusombat, former deputy prime minister of Thailand and chairman of the Thai-Chinese Cultural Promotion Committee, said that China has achieved remarkable progress in its human rights cause, and that the international community may study and learn from China's people-centered philosophy for advancing human rights. He said that the publication of the Thai edition of the book will help Thai readers get a deeper understanding of China's governance wisdom, and further promote understanding between the peoples of Thailand and China. Li Jijuan, counselor of the Chinese embassy in Thailand, said that every country has its unique history, culture, social system and stage of development, and the practices of and paths to safeguarding human rights would invariably differ. In advancing human rights, Li said, China has always proceeded from its own national conditions, achieving a historic feat of eradicating absolute poverty, and putting in place the world's largest education, social security, and medical and healthcare systems. Thailand, with its rich historical and cultural heritage, has also accumulated much experience in promoting development and safeguarding people's livelihoods, Li said, adding that improving people's well-being has always been a key driver behind China-Thailand cooperation. Yu Yunquan, vice president of China International Communications Group, said that a happy life for the people represents the ultimate human right. Putting the people first and consolidating the foundation of human rights by improving people's livelihoods, embracing harmony amid diversity and broadening pathways for human rights through mutual learning, and advocating a shared future and pooling strength for human rights through practical cooperation, all to jointly advance global human rights governance in a fairer, more just, reasonable and inclusive direction, reflect the broad consensus reached through human rights exchanges between China and Thailand, Yu said. Zhang Yonghe, executive council member of the China Society for Human Rights Studies and executive dean of the Human Rights Institute at Southwest University of Political Science and Law, noted that the joint statement issued by the Chinese and Thai governments in February 2025 proposed a forward-looking, people-centered vision, which further strengthened the idea that China and Thailand are one family, and provided a good perspective for observing human rights exchanges between the two countries. The livelihood-protection practices of both countries illustrated that safeguarding and improving people's livelihoods in the course of development, as well as protecting and promoting human rights, can align national development goals with people's real-life needs, translating human rights guarantees into tangible outcomes, said Zhang. Chaiwatchara Promjittiphong, vice-president of Srinakharinwirot University in Thailand, said that as society evolves, people's understanding of a happy life continues to expand, and the effectiveness of development should be judged by how people feel. The scholar said that Xi's book on respecting and protecting human rights enables readers to better understand why China places such great emphasis on people's happiness, and that his university hopes to take this seminar as an opportunity to further deepen academic cooperation with Chinese universities and think tanks in the field of human rights research, and contribute its expertise to advancing Thailand-China friendship. The book \"Xi Jinping: On Respecting and Protecting Human Rights\" has been published in 13 foreign languages, attracting the attention of human-rights practitioners and many in the political, academic, think-tank and media communities around the world.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/27/content_WS6b09787bc6d00ca5f9a0ea3e.html",
+      "title": "Bangkok hosts seminar on 'Xi Jinping: On Respecting and Protecting Human Rights'",
+      "published_at": "2026-11-26T16:00:00+00:00",
+      "source_text_chars": 4314,
+      "translated_text_chars": 4214
+    },
+    "quote_context": {
+      "evidence_quote": "An academic seminar on the book “Xi Jinping: On Respecting and Protecting Human Rights” was held in Bangkok on Thursday.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Seminar participants and organizers",
+          "summary": "Speakers presented China’s people-centered approach to human rights and discussed China-Thailand exchanges and opportunities for academic cooperation.",
+          "target": "Human rights approaches and China-Thailand exchange",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "the international community could study and learn from China’s people-centered approach to advancing human rights"
+        }
+      ]
+    },
+    "review_note": "Restore the Bangkok seminar opening and Phinij Jarusombat’s exact wording on learning from China. No AI or security measure.",
+    "quote_edits": {
+      "evidence_quote": "An academic seminar on the book \"Xi Jinping: On Respecting and Protecting Human Rights\" was held in Bangkok on Thursday.",
+      "viewpoints[0].evidence_quote": "the international community may study and learn from China's people-centered philosophy for advancing human rights."
+    }
+  },
+  {
+    "id": "c1e83cb08426f6fe6a08",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202611/17/content_WS6afc48d0c6d00ca5f9a0e5ca.html",
+    "reviewed_source_sha256": "e43e9025f875770a60270aa4df5ec90f660b6ca021e5b91be8453e984e4208e3",
+    "source_evidence_fingerprint": "1f2d30e177293567a9696eb2318ab22d895e159b15fe2b08971cebeee05aea5d",
+    "reviewed_source_text": "Chinese President Xi Jinping meets with Peruvian President Keiko Fujimori, who is in China to attend the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting, in Shenzhen, south China's Guangdong Province, Nov. 17, 2026. [Photo/Xinhua] SHENZHEN, Nov. 17 -- Chinese President Xi Jinping on Tuesday said China is ready to work with Peru to elevate the comprehensive strategic partnership between the two countries to new heights and deliver greater benefits to the two peoples. China has remained Peru's largest trading partner and largest export destination country for 12 consecutive years, Xi said while meeting with Peruvian President Keiko Fujimori in Shenzhen, south China's Guangdong Province. Fujimori is in Shenzhen to attend the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting, scheduled for Nov. 18-19. Xi also noted that the protocol upgrading the China-Peru free trade agreement (FTA) took effect officially about two weeks ago, and the Chancay Port, built with the participation of Chinese enterprises, has given a strong boost to economic and trade cooperation between Asia and Latin America. Xi called for closer exchanges between the two countries' governments, legislative bodies, political parties, and localities to strengthen political mutual trust. He also urged both sides to make full use of the protocol upgrading the FTA, consolidate traditional cooperation in infrastructure, energy and resources, and explore potential in emerging fields such as new energy and artificial intelligence. He called for enhancing cooperation in culture, education, tourism, archaeology and health to carry forward the traditional friendship. Xi also said the two sides should strengthen communication and coordination within the United Nations, APEC and other frameworks to uphold true multilateralism and free trade, and safeguard international fairness and justice. Fujimori said Peru firmly adheres to the one-China principle, stands ready to strengthen high-level exchanges, and will use the protocol upgrading the FTA as an opportunity to enhance people-to-people exchanges and promote cooperation in trade, investment and infrastructure. Peru welcomes further investment by Chinese companies and will provide an open and stable business environment, she said, noting that projects such as the Chancay Port have played an important role in Peru's economic development. Fujimori also called for closer people-to-people and party-to-party exchanges, and thanked China for its support to Peru in addressing El Nino challenges. Peru is willing to strengthen multilateral coordination with China and enhance friendship between the two peoples, she said. Chinese President Xi Jinping meets with Peruvian President Keiko Fujimori, who is in China to attend the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting, in Shenzhen, south China's Guangdong Province, Nov. 17, 2026. [Photo/Xinhua]",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/17/content_WS6afc48d0c6d00ca5f9a0e5ca.html",
+      "title": "Xi says China ready to further develop ties with Peru",
+      "published_at": "2026-11-16T16:00:00+00:00",
+      "source_text_chars": 2957,
+      "translated_text_chars": 2887
+    },
+    "quote_context": {
+      "evidence_quote": "Xi called for closer exchanges between the two countries’ governments, legislative bodies, political parties and localities to strengthen political mutual trust.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Xi Jinping",
+          "summary": "Called for stronger China–Peru ties, expanded trade and cooperation, and coordination in international forums.",
+          "target": "China–Peru relations and international cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China is ready to work with Peru to elevate the countries’ comprehensive strategic partnership to new heights"
+        },
+        {
+          "speaker": "Keiko Fujimori",
+          "summary": "Said Peru would deepen exchanges and cooperation with China and welcomed further Chinese investment.",
+          "target": "Peru–China relations and investment",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Peru welcomes further investment by Chinese companies and will provide an open and stable business environment"
+        }
+      ]
+    },
+    "sector_list_review": true,
+    "review_note": "Restore Xi’s exact partnership wording and list punctuation. AI appears only alongside new energy as a potential field. No AI initiative or security measure.",
+    "quote_edits": {
+      "evidence_quote": "Xi called for closer exchanges between the two countries' governments, legislative bodies, political parties, and localities to strengthen political mutual trust.",
+      "viewpoints[0].evidence_quote": "China is ready to work with Peru to elevate the comprehensive strategic partnership between the two countries to new heights and deliver greater benefits to the two peoples."
+    }
+  }
+]
