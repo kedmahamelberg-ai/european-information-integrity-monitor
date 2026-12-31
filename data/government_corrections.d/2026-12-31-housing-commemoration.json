@@ -1,0 +1,88 @@
+[
+  {
+    "id": "bc93f4ef0284c26da137",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202611/03/content_WS6ae9e748c6d00ca5f9a0e146.html",
+    "reviewed_source_sha256": "39306873367f2a9df66ab1964b855c818921da3fa49f8705cba66f3a5bb24ab4",
+    "source_evidence_fingerprint": "4fb126cd58ddf6028d82daf504e02fd2baf92d5e4d5d7073e443a2fc77a1f680",
+    "reviewed_source_text": "BEIJING, Nov. 3 -- China's State Council has decided to remove Winnie Ho from the post of housing secretary of the Hong Kong Special Administrative Region (HKSAR) government. The decision, made on Tuesday, was in accordance with the HKSAR Basic Law, and based on the suggestion of HKSAR Chief Executive John Lee.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/03/content_WS6ae9e748c6d00ca5f9a0e146.html",
+      "title": "China's State Council removes Winnie Ho from HKSAR gov't post",
+      "published_at": "2026-11-02T16:00:00+00:00",
+      "source_text_chars": 312,
+      "translated_text_chars": 310
+    },
+    "quote_context": {
+      "evidence_quote": "China’s State Council has decided to remove Winnie Ho from her post as Secretary for Housing of the Hong Kong Special Administrative Region (HKSAR) Government.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "The article",
+          "summary": "Reports the State Council’s decision to remove Winnie Ho from her housing secretary post, following the HKSAR chief executive’s recommendation.",
+          "target": "Winnie Ho’s government appointment",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "The decision was made on Tuesday in accordance with the HKSAR Basic Law and on the recommendation of HKSAR Chief Executive John Lee."
+        }
+      ]
+    },
+    "review_note": "Restore the decision and the exact attribution to John Lee. This is a personnel change without an AI or security measure.",
+    "quote_edits": {
+      "evidence_quote": "China's State Council has decided to remove Winnie Ho from the post of housing secretary of the Hong Kong Special Administrative Region (HKSAR) government.",
+      "viewpoints[0].evidence_quote": "The decision, made on Tuesday, was in accordance with the HKSAR Basic Law, and based on the suggestion of HKSAR Chief Executive John Lee."
+    }
+  },
+  {
+    "id": "bd54c3b39bba4390e386",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202611/12/content_WS6af54f5dc6d00ca5f9a0e3b1.html",
+    "reviewed_source_sha256": "7a789277756a39e15888900d9189b3f4ba6bfb0599c3c37bf3c04bf9ab0ea086",
+    "source_evidence_fingerprint": "ad66a5261f9f9d9d927bf6b57d71c88b3d9a11d248184ffbdb539504805ee63c",
+    "reviewed_source_text": "Chinese President Xi Jinping, also general secretary of the Communist Party of China Central Committee and chairman of the Central Military Commission, addresses a gathering to commemorate the 160th anniversary of Sun Yat-sen's birth at the Great Hall of the People in Beijing, capital of China, Nov. 12, 2026. [Photo/Xinhua] BEIJING, Nov. 12 -- Chinese President Xi Jinping on Thursday called for carrying forward the legacy of Sun Yat-sen, one of the nation's revered revolutionary forefathers, to make joint efforts for national rejuvenation and turn into reality the great dream of all Chinese people since the advent of modern times. Xi, also general secretary of the Communist Party of China (CPC) Central Committee and chairman of the Central Military Commission, made the remarks at a gathering held in Beijing to commemorate the 160th anniversary of Sun's birth. Born in 1866, Sun led the Revolution of 1911 more than a century ago to abolish the absolute monarchy that had ruled China for thousands of years. Sun died in 1925. Thursday's gathering in the Great Hall of the People was attended by about 3,000 people, including senior Chinese leaders Li Qiang, Zhao Leji, Wang Huning, Cai Qi, Ding Xuexiang and Li Xi, who are members of the Standing Committee of the Political Bureau of the CPC Central Committee. Wang presided over the event. Xi met with Sun's relatives and representatives of overseas guests before the event started. In his speech, Xi hailed Sun as a great national hero, a great patriot and a great pioneer of China's democratic revolution. He said that Chinese communists are the most steadfast supporters, loyal collaborators, and faithful successors to the revolutionary cause initiated by Sun. For more than 100 years, the CPC has led the Chinese people in writing the most magnificent chapter in the history of the Chinese nation, Xi said. \"The best way for us to remember Dr. Sun is to emulate, inherit and carry forward his invaluable spirit, steadily advancing our endeavors to build a great country and rejuvenate our nation,\" Xi said. Highlighting Sun's lifelong devotion to the country, Xi called on all Chinese people to learn from Sun and promote patriotism to strive for a strong and prosperous China. He also lauded Sun's dedication to the people, underscoring the imperative of always putting the people first and serving them wholeheartedly. On the new journey, it is essential to make solid headway in promoting well-rounded personal development and common prosperity for all, Xi stressed. Noting that Sun devoted his life to the pursuit of truth, Xi stressed the need to learn from Sun's example, advance theoretical exploration and innovation with courage, and continue to write new chapters in adapting Marxism to the Chinese context and the needs of the times. Xi called on the Chinese people to carry forward Sun's unyielding determination, rise to challenges ahead and break new ground in the country's development. \"We must carry forward the fighting spirit, build up our ability, be ready to withstand high winds, choppy waters, and even dangerous storms, and overcome all the risks and challenges we face on the way forward,\" Xi said. Calling on people to learn from Sun's commitment to unity, Xi also emphasized adhering to the united front and strengthening the great unity among all the sons and daughters of the Chinese nation. Highlighting Sun's global vision, Xi called for vigorously promoting the common values of humanity and actively advancing the building of a community with a shared future for humanity. \"Dr. Sun always upheld national unity and ethnic solidarity, and resolutely opposed any word or act attempting to split the country and divide the nation,\" Xi said. Resolving the Taiwan question and realizing the complete reunification of the motherland is an unwavering historical mission for the CPC, the shared aspiration of all Chinese people, and a natural requirement for the great rejuvenation of the Chinese nation, Xi stressed. People on both sides of the Taiwan Strait and all Chinese at home and abroad should join hands to oppose the \"Taiwan independence\" secessionist forces, and work together for the peaceful development of cross-Strait relations and the complete reunification of the motherland, Xi said. \"On the basis of adhering to the one-China principle and the 1992 Consensus, we are willing to engage in dialogue and consultations with people of vision and insight from all sectors in Taiwan on matters related to cross-Strait relations and national reunification,\" Xi said. \"We will definitely give full consideration to Taiwan's realities and take full account of the interests and feelings of our compatriots in Taiwan,\" Xi said. \"But we will never leave any room for 'Taiwan independence' separatist activities in any form.\" \"The historical trends are unstoppable. The complete reunification of our motherland must be realized, and it can, without doubt, be realized,\" Xi said. A gathering commemorating the 160th anniversary of Sun Yat-sen's birth is held at the Great Hall of the People in Beijing, capital of China, Nov. 12, 2026. Xi Jinping, Li Qiang, Zhao Leji, Wang Huning, Cai Qi, Ding Xuexiang and Li Xi attended the gathering here on Thursday. [Photo/Xinhua] Chinese President Xi Jinping, also general secretary of the Communist Party of China Central Committee and chairman of the Central Military Commission, addresses a gathering to commemorate the 160th anniversary of Sun Yat-sen's birth at the Great Hall of the People in Beijing, capital of China, Nov. 12, 2026. [Photo/Xinhua]",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/12/content_WS6af54f5dc6d00ca5f9a0e3b1.html",
+      "title": "Xi calls for carrying forward Sun Yat-sen's legacy in national rejuvenation drive",
+      "published_at": "2026-11-11T16:00:00+00:00",
+      "source_text_chars": 5592,
+      "translated_text_chars": 5476
+    },
+    "quote_context": {
+      "evidence_quote": "The complete reunification of our motherland must be realized, and it can, without doubt, be realized",
+      "roles": [
+        {
+          "entity": "China",
+          "entity_code": "CHN",
+          "role": "projecting_power",
+          "evidence_quote": "we will never leave any room for ‘Taiwan independence’ separatist activities in any form",
+          "rationale": "Xi issues a categorical warning against separatist activity, presenting China as prepared to constrain it."
+        }
+      ],
+      "viewpoints": [
+        {
+          "speaker": "Xi Jinping",
+          "summary": "Xi presents Taiwan’s reunification with China as a historical mission and calls for opposing independence forces, while expressing willingness to hold dialogue on cross-Strait relations.",
+          "target": "Taiwan independence forces and the status of Taiwan",
+          "speaker_sentiment": "negative",
+          "evidence_quote": "People on both sides of the Taiwan Strait and all Chinese at home and abroad should join hands to oppose the “Taiwan independence” secessionist forces"
+        }
+      ]
+    },
+    "review_note": "The territorial claim and opposition to Taiwan independence support sovereignty. References to party history do not establish an independent threat to political institutions. Match original punctuation.",
+    "commemoration_before": {
+      "topics": [
+        "sovereignty_borders",
+        "political_institutions"
+      ],
+      "secondary_narratives": [
+        "political_institutions"
+      ],
+      "short_rationale": "Xi’s remarks make an explicit territorial-unification claim regarding Taiwan and reject separatist activity. The article reports one attributable position, rather than distinct competing viewpoints."
+    },
+    "quote_edits": {
+      "roles[0].evidence_quote": "we will never leave any room for 'Taiwan independence' separatist activities in any form.",
+      "viewpoints[0].evidence_quote": "People on both sides of the Taiwan Strait and all Chinese at home and abroad should join hands to oppose the \"Taiwan independence\" secessionist forces"
+    }
+  }
+]
