@@ -1,0 +1,103 @@
+{
+  "bbbbf8aee3de370c7727": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/20/content_WS6ad6ca7bc6d00ca5f9a0dd51.html",
+    "title": "China issues guideline to boost financial support for international sci-tech innovation centers",
+    "published_at": "2026-10-19T16:00:00+00:00",
+    "published_date": "2026-10-20",
+    "publication_precision": "day",
+    "id": "bbbbf8aee3de370c7727",
+    "classification_status": "provisional",
+    "english_summary": "China issued a multi-department guideline to expand financial support for science and technology innovation centers in Beijing-Tianjin-Hebei, the Yangtze River Delta and the Greater Bay Area. It sets 2030 goals, region-specific priorities, cross-border finance measures and safeguards against systemic risk.",
+    "relevance": "related",
+    "topics": [
+      "economic_financial_security",
+      "technology_supply_chains"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "The guideline also emphasizes establishing risk-prevention and control mechanisms to guard firmly against systemic financial risks.",
+    "roles": [
+      {
+        "entity": "China",
+        "entity_code": "CHN",
+        "role": "readiness",
+        "evidence_quote": "The guideline also emphasizes establishing risk-prevention and control mechanisms to guard firmly against systemic financial risks.",
+        "rationale": "China is strengthening financial risk controls while developing financing systems for strategic science and technology innovation."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Chinese authorities, through the guideline",
+        "summary": "The guideline seeks to expand financial support for the three innovation hubs while establishing controls against systemic financial risks.",
+        "target": "Financial support and risk controls for the Beijing-Tianjin-Hebei, Yangtze River Delta and Greater Bay Area innovation centers",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "The guideline also emphasizes establishing risk-prevention and control mechanisms to guard firmly against systemic financial risks."
+      }
+    ],
+    "confidence": 0.91,
+    "short_rationale": "The guideline addresses systemic financial risk controls and financing for strategic technology-innovation centers, making economic and technology-system resilience directly relevant.",
+    "ticker_message": "China’s guideline expands financing for three technology hubs and calls for safeguards against systemic financial risks.",
+    "related": true,
+    "primary_narrative": "economic_financial_security",
+    "secondary_narratives": [
+      "technology_supply_chains"
+    ],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 2894,
+    "translated_text_chars": 2866,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "bc52545c1d08219705f6": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/16/content_WS6ad18c61c6d00ca5f9a0db79.html",
+    "title": "Xi congratulates Hunan University on its centenary",
+    "published_at": "2026-10-15T16:00:00+00:00",
+    "published_date": "2026-10-16",
+    "publication_precision": "day",
+    "id": "bc52545c1d08219705f6",
+    "classification_status": "provisional",
+    "english_summary": "Xi Jinping congratulated Hunan University on its 100th anniversary, urging it to uphold its revolutionary traditions, improve teaching, and cultivate talent to support China’s education development and modernization.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "He urged the university to carry forward its fine revolutionary traditions, continue to improve the quality and level of its teaching, and strive to nurture more talent",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Xi Jinping",
+        "summary": "Congratulated Hunan University on its centenary and urged it to improve teaching and cultivate talent contributing to China’s education and modernization goals.",
+        "target": "Hunan University",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "He urged the university to carry forward its fine revolutionary traditions, continue to improve the quality and level of its teaching"
+      }
+    ],
+    "confidence": 0.99,
+    "short_rationale": "This is a routine anniversary message about education quality and talent development. It states no concrete security risk, protection measure, essential-system dependency, territorial claim, or resilience action.",
+    "ticker_message": "Xi congratulates Hunan University on its centenary and calls for improved teaching and talent development.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 794,
+    "translated_text_chars": 805,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  }
+}

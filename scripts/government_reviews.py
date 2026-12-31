@@ -2380,6 +2380,20 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                     patch = None
                 elif not public:
                     patch.update(copy.deepcopy(after))
+            if patch and 'hub_finance_before' in correction:
+                prior = correction['hub_finance_before']
+                revised = dict(topics=['economic_financial_security'], secondary_narratives=[],
+                               short_rationale='The financing guideline requires controls against systemic financial risks. It identifies no technology dependency or supply-chain threat.')
+                if (item['id'] != 'bbbbf8aee3de370c7727'
+                        or correction.get('reviewed_source_sha256') != 'ecdfae28284bb1fcde14d1235fac4f47493e9af4f1f52501e37d476029fe9ebe'
+                        or item.get('primary_narrative') != 'economic_financial_security'
+                        or item.get('topic_evidence') or item.get('recovered_topic_evidence')
+                        or prior.get('topics') != revised['topics'] + ['technology_supply_chains']
+                        or prior.get('secondary_narratives') != ['technology_supply_chains']
+                        or {k:item.get(k) for k in revised} not in (prior, revised)):
+                    patch = None
+                else:
+                    patch.update(revised)
             if patch and 'sofia_before' in correction:
                 prior = correction['sofia_before']
                 revised = dict(topics=['diplomacy_alliances','sovereignty_borders'],

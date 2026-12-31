@@ -1,0 +1,89 @@
+[
+  {
+    "id": "bbbbf8aee3de370c7727",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202610/20/content_WS6ad6ca7bc6d00ca5f9a0dd51.html",
+    "reviewed_source_sha256": "ecdfae28284bb1fcde14d1235fac4f47493e9af4f1f52501e37d476029fe9ebe",
+    "source_evidence_fingerprint": "33e36f13d5e3a67c459af791056f630cb557440d58ed21278e8b2f6e2e1b8c07",
+    "reviewed_source_text": "BEIJING, Oct. 19 -- China on Monday issued a guideline to boost financial support for building international science and technology centers in Beijing (Beijing-Tianjin-Hebei region), Shanghai (the Yangtze River Delta), and the Guangdong-Hong Kong-Macao Greater Bay Area (GBA). The guideline, released by the People's Bank of China (PBOC) along with ten other departments, aims to build a financial service system that better matches the core functions and international positioning of the three innovation hubs. By 2030, the country aims to establish a sound full-chain financial service system for technological innovation, achieve a \"notable increase\" in the proportion of direct financing, and basically form a pattern of integrated financial services in the three regions, according to the guideline. Among the specific measures, the guideline calls for improving foreign exchange business facilitation policies for qualified foreign limited partners (QFLP), a move that is expected to facilitate overseas institutions' equity investment in China. It also vows to make cross-border fund management simpler for multinational tech companies and for Chinese firms funding their overseas R&D centers. The document sets out differentiated priorities for each region. The Beijing-Tianjin-Hebei region will focus on original innovation and coordinated regional innovation, with stronger financial support for major science and technology infrastructure. The Yangtze River Delta will leverage its industrial cluster advantages to build a technology finance ecosystem featuring multi-party participation and shared benefits. The GBA will develop an open technology finance system, with an emphasis on deepening high-level financial interaction and regulatory alignment among Guangdong, Hong Kong and Macao. The guideline also stresses building risk prevention and control mechanisms to firmly guard against systemic financial risks. Speaking at the Annual Conference of Financial Street Forum 2026 in Beijing on Monday, PBOC Governor Pan Gongsheng said that building the three international sci-tech innovation centers is a major strategy of the central authorities. Pan highlighted that the central bank will push for greater pilot efforts in the three regions in areas such as relending, the bond market's \"sci-tech board\" and cross-border investment and financing. The country's 14th Five-Year Plan (2021-2025) called for supporting the initiative of making Beijing, Shanghai, and the GBA international centers for science and technology innovation, a goal that has guided progress over the past five years. The expansion of the Beijing and Shanghai centers into the wider Beijing-Tianjin-Hebei region and the Yangtze River Delta, respectively, marks a shift from single-city breakthroughs toward coordinated regional development, a direction set out at the 2025 Central Economic Work Conference.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/20/content_WS6ad6ca7bc6d00ca5f9a0dd51.html",
+      "title": "China issues guideline to boost financial support for international sci-tech innovation centers",
+      "published_at": "2026-10-19T16:00:00+00:00",
+      "source_text_chars": 2894,
+      "translated_text_chars": 2866
+    },
+    "quote_context": {
+      "evidence_quote": "The guideline also emphasizes establishing risk-prevention and control mechanisms to guard firmly against systemic financial risks.",
+      "roles": [
+        {
+          "entity": "China",
+          "entity_code": "CHN",
+          "role": "readiness",
+          "evidence_quote": "The guideline also emphasizes establishing risk-prevention and control mechanisms to guard firmly against systemic financial risks.",
+          "rationale": "China is strengthening financial risk controls while developing financing systems for strategic science and technology innovation."
+        }
+      ],
+      "viewpoints": [
+        {
+          "speaker": "Chinese authorities, through the guideline",
+          "summary": "The guideline seeks to expand financial support for the three innovation hubs while establishing controls against systemic financial risks.",
+          "target": "Financial support and risk controls for the Beijing-Tianjin-Hebei, Yangtze River Delta and Greater Bay Area innovation centers",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "The guideline also emphasizes establishing risk-prevention and control mechanisms to guard firmly against systemic financial risks."
+        }
+      ]
+    },
+    "review_note": "The original calls for controls on systemic financial risks. Financing innovation hubs does not establish a supply-chain risk or dependency. No AI action.",
+    "hub_finance_before": {
+      "topics": [
+        "economic_financial_security",
+        "technology_supply_chains"
+      ],
+      "secondary_narratives": [
+        "technology_supply_chains"
+      ],
+      "short_rationale": "The guideline addresses systemic financial risk controls and financing for strategic technology-innovation centers, making economic and technology-system resilience directly relevant."
+    },
+    "quote_edits": {
+      "evidence_quote": "The guideline also stresses building risk prevention and control mechanisms to firmly guard against systemic financial risks.",
+      "viewpoints[0].evidence_quote": "The guideline also stresses building risk prevention and control mechanisms to firmly guard against systemic financial risks.",
+      "roles[0].evidence_quote": "The guideline also stresses building risk prevention and control mechanisms to firmly guard against systemic financial risks."
+    }
+  },
+  {
+    "id": "bc52545c1d08219705f6",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202610/16/content_WS6ad18c61c6d00ca5f9a0db79.html",
+    "reviewed_source_sha256": "18c84467b486692b2ce678af2d70d8dc8dd4fe89710c89fc507faaf60e9d1b30",
+    "source_evidence_fingerprint": "a22058425af34335fde5d66be123d8a735f627cc09407068ea5ad1b5726eda51",
+    "reviewed_source_text": "BEIJING, Oct. 16 -- Chinese President Xi Jinping on Friday extended congratulations to faculty, students and alumni of Hunan University as it marks its 100th anniversary. Xi, also general secretary of the Communist Party of China Central Committee and chairman of the Central Military Commission, made the remarks in a congratulatory letter to the university. Xi urged the university to carry forward fine revolutionary traditions, continue to elevate the quality and levels of its teaching, and strive to nurture more talent who can apply their knowledge to practical affairs, so as to make new contributions to building China into an education powerhouse and advancing Chinese modernization. Founded in 1926, Hunan University has nurtured a wealth of outstanding talent over the past century.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/16/content_WS6ad18c61c6d00ca5f9a0db79.html",
+      "title": "Xi congratulates Hunan University on its centenary",
+      "published_at": "2026-10-15T16:00:00+00:00",
+      "source_text_chars": 794,
+      "translated_text_chars": 805
+    },
+    "quote_context": {
+      "evidence_quote": "He urged the university to carry forward its fine revolutionary traditions, continue to improve the quality and level of its teaching, and strive to nurture more talent",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Xi Jinping",
+          "summary": "Congratulated Hunan University on its centenary and urged it to improve teaching and cultivate talent contributing to China’s education and modernization goals.",
+          "target": "Hunan University",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "He urged the university to carry forward its fine revolutionary traditions, continue to improve the quality and level of its teaching"
+        }
+      ]
+    },
+    "review_note": "Restore the full request to improve teaching and apply knowledge in practice. The centenary message has no security or AI proposal.",
+    "quote_edits": {
+      "evidence_quote": "Xi urged the university to carry forward fine revolutionary traditions, continue to elevate the quality and levels of its teaching, and strive to nurture more talent who can apply their knowledge to practical affairs, so as to make new contributions to building China into an education powerhouse and advancing Chinese modernization.",
+      "viewpoints[0].evidence_quote": "Xi urged the university to carry forward fine revolutionary traditions, continue to elevate the quality and levels of its teaching, and strive to nurture more talent who can apply their knowledge to practical affairs, so as to make new contributions to building China into an education powerhouse and advancing Chinese modernization."
+    }
+  }
+]
