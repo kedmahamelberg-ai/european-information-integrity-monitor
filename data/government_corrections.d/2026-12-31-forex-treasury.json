@@ -1,0 +1,79 @@
+[
+  {
+    "id": "baae9dab86aadad63472",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202611/04/content_WS6aeacce0c6d00ca5f9a0e178.html",
+    "reviewed_source_sha256": "51c63b0fbfd1c15345f3619ca72f243acc3b8ef921dab26076b1cc632751c3c2",
+    "source_evidence_fingerprint": "ce70285711255414e82eb4247f340cc7e352b709978f1a6bf2e39257b9ad000a",
+    "reviewed_source_text": "BEIJING, Nov. 3 -- China's central bank on Tuesday announced that it will raise the foreign exchange (forex) reserve requirement ratio for financial institutions by 2 percentage points, the first increase in nearly five years, in a move that is expected to ease the upward pressure on the Chinese currency renminbi and stabilize market expectations. The People's Bank of China (PBOC) said in a statement that it will raise the forex reserve requirement ratio from 4 to 6 percent from Nov. 15 this year. A macro-prudential management tool in the forex market, the forex reserve requirement ratio refers to the share of foreign currency deposits that financial institutions must hold at the PBOC. An increase tightens U.S. dollar liquidity and eases upward pressure on the renminbi, or the yuan, and a cut eases downward pressure on the yuan. The latest move comes as the yuan has broadly strengthened this year. In the first nine months of this year, the yuan appreciated by a cumulative 4.2 percent against the U.S. dollar. The pace has accelerated since October, with the onshore yuan exchange rate strengthening for 14 consecutive trading days from October 14. Wen Bin, chief economist at China Minsheng Bank, said that the increase in the ratio will help promote supply-demand balance in the forex market and curb a self-fulfilling cycle in which expectations of yuan appreciation drive further gains in the yuan. He noted that raising the ratio is an open and transparent market-based measure, and that the adjustment sends a policy signal to the market that the central bank will stabilize market expectations and keep the yuan exchange rate basically stable at a reasonable and balanced level. The PBOC has adjusted the ratio multiple times. In 2021, it raised the ratio twice to 9 percent. From 2022 to 2023, it lowered the ratio three times to the current 4 percent. Following the announcement, the offshore yuan exchange rate fell against the U.S. dollar. Data from the China Foreign Exchange Trade System showed that as of 4:30 p.m., the onshore yuan spot exchange rate closed at 6.6765 against the U.S. dollar, weakening by 307 pips from the previous trading day. In October, the PBOC issued its policy stance on the yuan exchange rate, saying that it will focus on preventing sharp short-term fluctuations in the exchange rate, especially sharp short-term depreciation that could affect financial stability. The PBOC does not preset a target level for the exchange rate, but if the exchange rate fluctuates sharply in the short term and the market shows herd behavior and irrational expectations, it will introduce market-based measures to prevent short-term disruptive overshooting of the exchange rate, it said. Ming Ming, chief economist at CITIC Securities, said the PBOC's move will freeze about 20 billion to 25 billion U.S. dollars of forex liquidity at the bank level and promote supply-demand balance in the domestic forex market.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/04/content_WS6aeacce0c6d00ca5f9a0e178.html",
+      "title": "China's central bank to raise forex reserve requirement ratio to keep yuan stable",
+      "published_at": "2026-11-03T16:00:00+00:00",
+      "source_text_chars": 2951,
+      "translated_text_chars": 2663
+    },
+    "quote_context": {
+      "evidence_quote": "particularly sharp short-term depreciation that could affect financial stability.",
+      "roles": [
+        {
+          "entity": "China",
+          "entity_code": "CHN",
+          "role": "readiness",
+          "evidence_quote": "it would use market-based measures to prevent short-term disruptive overshooting",
+          "rationale": "The central bank is taking a concrete measure to manage disruptive currency-market volatility and protect financial stability."
+        }
+      ],
+      "viewpoints": [
+        {
+          "speaker": "People’s Bank of China",
+          "summary": "The central bank says it will raise forex reserve requirements and use market-based measures to limit disruptive exchange-rate overshooting and support financial stability.",
+          "target": "Renminbi exchange-rate volatility and financial stability",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "it will focus on preventing sharp short-term fluctuations, particularly sharp short-term depreciation that could affect financial stability."
+        }
+      ]
+    },
+    "review_note": "Restore the October policy language on short-term depreciation and the conditional response to herd behavior. The new November forex requirement rises from four to six percent. No AI action.",
+    "quote_edits": {
+      "evidence_quote": "In October, the PBOC issued its policy stance on the yuan exchange rate, saying that it will focus on preventing sharp short-term fluctuations in the exchange rate, especially sharp short-term depreciation that could affect financial stability.",
+      "viewpoints[0].evidence_quote": "In October, the PBOC issued its policy stance on the yuan exchange rate, saying that it will focus on preventing sharp short-term fluctuations in the exchange rate, especially sharp short-term depreciation that could affect financial stability.",
+      "roles[0].evidence_quote": "The PBOC does not preset a target level for the exchange rate, but if the exchange rate fluctuates sharply in the short term and the market shows herd behavior and irrational expectations, it will introduce market-based measures to prevent short-term disruptive overshooting of the exchange rate, it said."
+    }
+  },
+  {
+    "id": "bab7735f4676e5fcb856",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/archive/statistics/202610/17/content_WS6ad2de62c6d00ca5f9a0dbdb.html",
+    "reviewed_source_sha256": "f5a6063417b692b75074734cfaed210fb054500f08f7554533ec40125cc8e7b2",
+    "source_evidence_fingerprint": "91accd76a7ee4cf03aa0bacfb09563a563af99bd1a3451480dc603b779491f9e",
+    "reviewed_source_text": "BEIJING, Oct. 16 -- China has completed this year's issuance of ultra-long special treasury bonds, bringing the total to 1.3 trillion yuan (about 193 billion U.S. dollars), after the Ministry of Finance issued such bonds to raise an additional 20 billion yuan on Friday. The issuance is in line with this year's government work report, which proposed raising 1.3 trillion yuan through the bonds to support projects for implementing major national strategies and building security capacity in key areas, as well as large-scale equipment upgrades and consumer goods trade-in programs. Of the total, 800 billion yuan was allocated to projects for implementing major national strategies and building security capacity in key areas. Meanwhile, 250 billion yuan was used to support consumer goods trade-in programs, and 200 billion yuan to support large-scale equipment upgrades. Furthermore, 50 billion yuan was earmarked for the establishment of a special fiscal-financial coordination fund to boost domestic demand. Ultra-long special treasury bonds are an important component of China's current fiscal policy toolkit. Since 2024, China has issued such bonds for three consecutive years, reflecting the continued targeted efforts of a more proactive fiscal policy, according to analysts. The bond issuance has injected momentum into consumption by boosting consumer goods trade-in programs. Driven by the trade-in programs, retail sales of communication equipment, high energy-efficiency home appliances, and wearable smart devices have maintained rapid growth. In the first eight months of this year, trade-in programs covered 208 million transactions, involving the sales of 5.35 million vehicles, more than 91 million home appliances, and 108 million digital and smart products, official data showed.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/archive/statistics/202610/17/content_WS6ad2de62c6d00ca5f9a0dbdb.html",
+      "title": "China raises 1.3 trillion yuan via ultra-long special treasury bonds issuance in 2026",
+      "published_at": "2026-10-16T16:00:00+00:00",
+      "source_text_chars": 1800,
+      "translated_text_chars": 1740
+    },
+    "quote_context": {
+      "evidence_quote": "Of the total, 800 billion yuan was allocated to projects implementing major national strategies and strengthening security capacity in key areas.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "The article / Chinese government",
+          "summary": "The treasury-bond issuance funds national-strategy projects and security capacity, alongside equipment upgrades and consumer-support programs.",
+          "target": "China's fiscal policy and funded projects",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Ultra-long special treasury bonds are an important part of China’s current fiscal policy toolkit."
+        }
+      ]
+    },
+    "review_note": "Restore the exact security capacity allocation and fiscal policy wording. The 800 billion yuan is a component of the total 1.3 trillion. Smart products alone do not indicate an AI action.",
+    "quote_edits": {
+      "evidence_quote": "Of the total, 800 billion yuan was allocated to projects for implementing major national strategies and building security capacity in key areas.",
+      "viewpoints[0].evidence_quote": "Ultra-long special treasury bonds are an important component of China's current fiscal policy toolkit."
+    }
+  }
+]
