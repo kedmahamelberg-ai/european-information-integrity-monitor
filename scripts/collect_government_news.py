@@ -4676,6 +4676,9 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                  "service. Distinguish planned safeguards from completed work.")
         task += (" In summit speeches, test each field of cooperation separately. Public health, "
                  "food security and energy in a list do not establish protective measures. "
+                 "Check reported outcomes separately. Formulating guiding principles explicitly "
+                 "to improve food system resilience qualifies for food_security. Do not equate "
+                 "formulation with implementation or infer a security role for unrelated AI work. "
                  "Distinguish a general green transition or investment opportunity from an "
                  "environmental hazard or financial safeguard. Retain separately stated action "
                  "to keep essential supply chains open. Explain growth-oriented AI cooperation "

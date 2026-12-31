@@ -440,6 +440,14 @@ def reviewed_quote_patch(item, correction, *, legacy_excerpt=False, prior_viewpo
                 english_summary="China announced an initiative to help workers adapt to AI. Recruitment platform Maimai reported a surge in AI job postings. Officials said China added 10.52 million urban jobs across the economy in the first nine months of 2026.",
                 ai_announcement=dict(prior["ai_announcement"], summary=(
                     "Vice Minister Li Zhong said China would help workers adapt to AI. The five-year employment plan calls for creating jobs through AI applications and finding new opportunities in traditional industries.")))
+        elif key == ("d03173faab0fb75bf631", "d0f5ffaf3c98c87e992c547201a6cb136f81ed23b778fdb0a0b1f103f2fd9ba5"):
+            if (not isinstance(prior, dict) or prior.get("topics") != [] or item.get("topic_evidence")
+                    or "formulated guiding principles to enhance the resilience of food systems" not in patch["evidence_quote"]):
+                return None
+            revised = dict(related=True, relevance="related", topics=["food_security"],
+                primary_narrative="food_security", secondary_narratives=[],
+                short_rationale="APEC members formulated guiding principles to strengthen food systems in response to regional food security needs. The separate AI cooperation plan concerns economic growth.",
+                english_summary="Ahead of the November 18–19 leaders’ meeting in Shenzhen, APEC members formulated principles to strengthen food systems and outlined a vision for digital and AI cooperation. China expects leaders to adopt a declaration at the meeting.")
         elif key == ("c80515d9194fc81242ae", "e2bd3dec70164bb74e5b12ee7097edd5ab937b0f66855b7fdbd27cad5cd94240"):
             if (not isinstance(prior, dict) or prior.get("topics") != [] or item.get("topic_evidence")
                     or "combating the Ebola epidemic" not in patch["evidence_quote"]):

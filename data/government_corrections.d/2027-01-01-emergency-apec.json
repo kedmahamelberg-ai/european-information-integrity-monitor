@@ -1,0 +1,88 @@
+[
+  {
+    "id": "cf97c62e1ef5eb73639a",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202611/05/content_WS6aec7826c6d00ca5f9a0e1cc.html",
+    "reviewed_source_sha256": "c6d4e09c78729c7dcf0c9937a8e6b5c07370f195d9648f8e31940e770c9dd87a",
+    "source_evidence_fingerprint": "f6af84835d670ffae48d811cd5f4ace782e6ed8921d142582650ceada4181722",
+    "reviewed_source_text": "Li Qiang, a member of the Standing Committee of the Political Bureau of the Communist Party of China Central Committee and premier of the State Council, poses for a group photo with the representatives of role models in the field of emergency management and loyal guards in the firefighting sector before a national commendation conference in Beijing, capital of China, Nov. 5, 2026. Role models in the field of emergency management and loyal guards in the firefighting sector received rewards at a national commendation conference in Beijing Thursday. Li met with and congratulated the representatives. [Photo/Xinhua] BEIJING, Nov. 5 -- Role models in the field of emergency management and loyal guards in the firefighting sector received rewards at a national commendation conference in Beijing Thursday. Li Qiang, a member of the Standing Committee of the Political Bureau of the Communist Party of China (CPC) Central Committee and premier of the State Council, met with and congratulated the representatives. Zhang Guoqing, a member of the Political Bureau of the CPC Central Committee and vice premier of the State Council, attended the conference and delivered a speech. In his address, Zhang called on the national emergency management system to uphold the principle of putting people and their lives first, and better safeguard people's lives and property, as well as overall social stability. He stressed the need to improve risk and hazard identification and mitigation, and strengthen emergency response and rescue capabilities. He also called for strengthening the CPC's overall leadership over emergency management personnel and staying committed to strengthening full and rigorous Party self-governance. Eight first-class hero models and 19 second-class hero models, 99 advanced units and 197 advanced individuals, as well as 20 loyal guards in firefighting, were commended at the conference. Separately, 118 advanced units and 157 advanced individuals were recognized under a national firefighting award. Zhang Guoqing, a member of the Political Bureau of the Communist Party of China Central Committee and vice premier of the State Council, attends a national commendation conference to reward role models in the field of emergency management and loyal guards in the firefighting sector, and delivers a speech in Beijing, capital of China, Nov. 5, 2026. [Photo/Xinhua]",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/05/content_WS6aec7826c6d00ca5f9a0e1cc.html",
+      "title": "China holds conference to commend emergency management role models, loyal guards in firefighting",
+      "published_at": "2026-11-04T16:00:00+00:00",
+      "source_text_chars": 2385,
+      "translated_text_chars": 2285
+    },
+    "quote_context": {
+      "evidence_quote": "He stressed the need to improve the identification and mitigation of risks and hazards, and to strengthen emergency response and rescue capabilities.",
+      "roles": [
+        {
+          "entity": "China",
+          "entity_code": "CHN",
+          "role": "readiness",
+          "evidence_quote": "to strengthen emergency response and rescue capabilities",
+          "rationale": "The speech calls for strengthening national emergency-management and rescue capabilities."
+        }
+      ],
+      "viewpoints": [
+        {
+          "speaker": "Zhang Guoqing",
+          "summary": "Called for risk and hazard mitigation and stronger emergency-response and rescue capabilities to protect lives, property and social stability.",
+          "target": "China’s national emergency management system",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "better safeguard people’s lives and property and overall social stability"
+        }
+      ]
+    },
+    "review_note": "Use the literal wording of the account of Zhang’s emergency response appeal. Li congratulated the representatives.",
+    "quote_edits": {
+      "evidence_quote": "He stressed the need to improve risk and hazard identification and mitigation, and strengthen emergency response and rescue capabilities.",
+      "viewpoints[0].evidence_quote": "better safeguard people's lives and property, as well as overall social stability",
+      "roles[0].evidence_quote": "strengthen emergency response and rescue capabilities"
+    }
+  },
+  {
+    "id": "d03173faab0fb75bf631",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202611/16/content_WS6afb0475c6d00ca5f9a0e540.html",
+    "reviewed_source_sha256": "d0f5ffaf3c98c87e992c547201a6cb136f81ed23b778fdb0a0b1f103f2fd9ba5",
+    "source_evidence_fingerprint": "55b8ef340a033fdf360f74bfaf08be8f0dca7dd1d6acf1aaf81edd94095bdce6",
+    "reviewed_source_text": "SHENZHEN, Nov. 16 -- As the southern Chinese city of Shenzhen prepares to host the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting from Nov. 18 to 19, the 2026 APEC \"China Year\" is nearing its culmination. Here are some key facts you shouldn't miss about it. 1. WHAT IS THE APEC \"CHINA YEAR\"? APEC is the highest-level economic cooperation mechanism that enjoys the broadest scope and the most significant influence in the Asia-Pacific region. In 2026, China serves as the APEC host and is hosting a series of APEC meetings. Having previously hosted the APEC Economic Leaders' Meetings in 2001 and 2014, China is taking on the role for the third time this year. 2. WHAT IS THE THEME? \"Building an Asia-Pacific Community to Prosper Together.\" 3. PRIORITY AREAS Openness -- Fostering an open economy, opposing protectionism, and promoting trade and investment liberalization and facilitation. Innovation -- Upholding an innovation-driven development model, advancing new quality productive forces, and creating new growth drivers for APEC cooperation. Cooperation -- Leveraging the comparative strengths of APEC economies, enhancing policy synergy and experience exchanges to achieve mutual benefit. 4. EVENTS HELD SO FAR Working together with other APEC member economies, China has successfully hosted more than 300 APEC meetings and events this year, drawing a cumulative attendance of over 10,000 participants. These include a series of senior officials' meetings and related events, 10 ministerial meetings covering women, trade, tourism, forestry, food security, small and medium-sized enterprises, energy, human resources development, transport and finance, as well as high-level events during the APEC Digital Week. 5. EARLY HARVEST OUTCOMES -- Members have reaffirmed their support for the Free Trade Area of the Asia-Pacific (FTAAP) and endorsed the APEC roadmap on services. -- Focusing on digital and AI-powered economic growth, members have mapped out the APEC vision for digital and AI cooperation. -- Women's economic empowerment has been promoted. Efforts to enhance women's digital literacy and support their entrepreneurship and employment have made positive progress. -- Centering on the development of smart tourism, members have planned measures to facilitate travel in the era of AI. -- With a focus on ecological conservation, members have defined pathways for forest governance and cooperation in forest product trade. -- Addressing regional food security needs, members have formulated guiding principles to enhance the resilience of food systems. 6. CULMINATION -- The 2026 APEC Economic Leaders' Week is currently underway in Shenzhen. -- Events include the final Senior Officials' Meeting of APEC China 2026, the APEC Business Advisory Council meeting and the APEC CEO Summit. -- The APEC CEO Summit 2026 will be held from Nov. 17 to 18. -- The 33rd APEC Economic Leaders' Meeting will be held from Nov. 18 to 19. 7. KEY EXPECTED OUTCOMES -- Adoption of an APEC leaders' declaration, the most important outcome of the APEC Economic Leaders' Meeting. -- More practical outcomes in key areas such as trade, connectivity, the digital economy and AI. -- Launch of a Shenzhen initiative at the APEC CEO Summit 2026, marking the first time in the summit's 30-year history that an outcome document will be issued in the form of an initiative. 8. CHINA'S CONTRIBUTIONS AS THREE-TIME HOST -- 2001, Shanghai APEC leaders adopted the Shanghai Accord, marking a fresh start for Asia-Pacific cooperation in the new century. -- 2014, Beijing APEC leaders adopted the Beijing Agenda, calling for a future-oriented Asia-Pacific partnership and making the historic decision to translate the FTAAP from a vision to reality. -- 2026, Shenzhen China will champion the vision of building an Asia-Pacific community and leverage the APEC leaders' declaration to chart a roadmap toward this goal and establish a framework for collective action among member economies. China looks forward to building further consensus among all parties and injecting robust impetus into prosperity and growth in the Asia-Pacific region and beyond.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/16/content_WS6afb0475c6d00ca5f9a0e540.html",
+      "title": "Explainer: What you shouldn't miss about 2026 APEC 'China Year'",
+      "published_at": "2026-11-15T16:00:00+00:00",
+      "source_text_chars": 4155,
+      "translated_text_chars": 4079
+    },
+    "quote_context": {
+      "evidence_quote": "China will champion the vision of building an Asia-Pacific community and use the APEC leaders’ declaration to chart a roadmap toward this goal",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "China",
+          "summary": "China presents its APEC host year as an effort to promote regional cooperation and prosperity, with expected outcomes spanning trade, digital cooperation, and food systems.",
+          "target": "APEC member economies and the Asia-Pacific region",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China looks forward to building further consensus among all parties and injecting strong impetus into prosperity and growth in the Asia-Pacific region and beyond."
+        }
+      ]
+    },
+    "review_note": "Section 5 records completed formulation of principles to strengthen food systems. Distinguish this outcome from section 4’s agenda list and section 7’s expected outcomes. Keep civilian AI cooperation separate.",
+    "quote_edits": {
+      "evidence_quote": "Addressing regional food security needs, members have formulated guiding principles to enhance the resilience of food systems.",
+      "viewpoints[0].evidence_quote": "China looks forward to building further consensus among all parties and injecting robust impetus into prosperity and growth in the Asia-Pacific region and beyond."
+    },
+    "dispatch_before": {
+      "related": false,
+      "relevance": "not_related",
+      "topics": [],
+      "primary_narrative": "none_unclear",
+      "secondary_narratives": [],
+      "short_rationale": "The article describes APEC meetings, economic cooperation priorities, and expected prosperity outcomes. It mentions food-system resilience and AI cooperation, but states no concrete security risk, protection measure, essential-system dependency, or resilience action.",
+      "english_summary": "China’s 2026 APEC host year culminates in Shenzhen with the Economic Leaders’ Meeting on Nov. 18–19. The article outlines the theme, priorities, events and early outcomes, and anticipates a leaders’ declaration, practical cooperation measures, and a new Shenzhen initiative."
+    }
+  }
+]
