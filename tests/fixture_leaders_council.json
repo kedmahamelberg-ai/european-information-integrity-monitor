@@ -1,0 +1,107 @@
+{
+  "b4287079579f46e5f20c": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/19/content_WS6afe8c27c6d00ca5f9a0e732.html",
+    "title": "Full text: Remarks by Chinese President Xi Jinping at the 33rd APEC Economic Leaders' Meeting",
+    "published_at": "2026-11-18T16:00:00+00:00",
+    "published_date": "2026-11-19",
+    "publication_precision": "day",
+    "id": "b4287079579f46e5f20c",
+    "english_summary": "At the APEC leaders’ meeting in Shenzhen, Xi called for deeper trade ties, connected supply chains and a digital innovation pillar that would encourage wider AI use. China pledged $20 million for APEC cooperation and proposed a Shenzhen research center.",
+    "relevance": "related",
+    "topics": [
+      "diplomacy_alliances",
+      "economic_financial_security",
+      "technology_supply_chains",
+      "artificial_intelligence",
+      "energy",
+      "food_security",
+      "climate_environment"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "we should strengthen capacity building, promote regional cooperation on energy and food security",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Xi Jinping",
+        "summary": "Xi called for Asia-Pacific cooperation, regional economic integration, stable supply chains, and cooperation on energy, food security, digital technology and AI.",
+        "target": "APEC members and Asia-Pacific cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "We should deepen institutional connectivity by harmonizing policies and regulations, deepening cooperation on cross-border payment, and keeping industrial and supply chains stable and unimpeded."
+      }
+    ],
+    "confidence": 0.95,
+    "short_rationale": "Xi’s speech advocates collective regional cooperation on energy and food security, stable supply chains, cross-border data flows, and substantive AI development. These are explicit security and resilience-related proposals, not merely passing references.",
+    "ticker_message": "Xi urges wider AI use alongside Asia-Pacific trade and connectivity proposals.",
+    "related": true,
+    "primary_narrative": "diplomacy_alliances",
+    "secondary_narratives": [
+      "economic_financial_security",
+      "technology_supply_chains",
+      "artificial_intelligence",
+      "energy",
+      "food_security",
+      "climate_environment"
+    ],
+    "classification_status": "provisional",
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 7454,
+    "translated_text_chars": 7506,
+    "translation_complete": true,
+    "human_reviewed": false,
+    "source_reviewed": true,
+    "ai_announcement": {
+      "status": "legacy_security_ai",
+      "reason": "existing_ai_topic"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "b58add6a225b585325f2": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/07/content_WS6aee87b5c6d00ca5f9a0e29b.html",
+    "title": "Chinese premier chairs State Council executive meeting",
+    "published_at": "2026-11-06T16:00:00+00:00",
+    "published_date": "2026-11-07",
+    "publication_precision": "day",
+    "id": "b58add6a225b585325f2",
+    "classification_status": "provisional",
+    "english_summary": "A State Council meeting called for stronger policy implementation to meet annual development targets, boost investment and consumption, stabilize employment and financial markets, manage safety and debt risks, and improve social assistance.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "The meeting called for strengthening confidence and stepping up policy implementation to ensure that China meets its major economic and social development targets for the year.",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "State Council executive meeting",
+        "summary": "The meeting called for economic-target implementation, infrastructure investment, risk prevention in routine economic and workplace-safety domains, and improvements to the social-assistance system.",
+        "target": "China’s economic and social policy",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "The meeting called for accelerating the construction and implementation of major projects and the country’s “six networks” of infrastructure: water, power, computing, communications, urban underground pipelines and logistics."
+      }
+    ],
+    "confidence": 0.92,
+    "short_rationale": "This reports routine economic policy, infrastructure investment, financial-market stabilization and social assistance. It does not describe a concrete security threat, strategic dependency, essential-service protection measure or resilience action; routine workplace safety and livelihood support do not independently establish a security narrative.",
+    "ticker_message": "China’s State Council meeting urges economic policy implementation, infrastructure projects and expanded social assistance.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 2426,
+    "translated_text_chars": 2412,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  }
+}

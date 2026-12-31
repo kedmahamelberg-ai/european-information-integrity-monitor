@@ -112,6 +112,12 @@ def load_confirmed_corrections(path):
                 # Retain the superseded agent decision in the new evidence record.
                 corrections[corrections.index(old)] = row
             elif (old and row.get('legacy_security_scope') is True
+                  and row['id'] == 'b4287079579f46e5f20c'
+                  and old.get('review_origin') == 'source_reviewed_agent'
+                  and row.get('prior_apec_copy') == old
+                  and all(row.get(k) == old[k] for k in ('source_url','source_evidence_fingerprint'))):
+                corrections[corrections.index(old)] = row
+            elif (old and row.get('legacy_security_scope') is True
                   and row['id'] == '94ff34f2f45ab9bcd36a'
                   and old.get('review_origin') == 'source_reviewed_agent'
                   and row.get('prior_data_mandate') == old
@@ -696,14 +702,24 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                     and previous.get('reviewed_source_text') == body
                     and prior['ai_announcement'] == {'status':'legacy_security_ai','reason':'existing_ai_topic'}
                     and 'artificial_intelligence' in prior['topics'])
-            if apec:
+            # The full remarks and the news report have separate copy histories.
+            # Only the full text explicitly proposes regional data governance.
+            leaders_remarks = (key == ('b4287079579f46e5f20c','0b8af8ed2bd105fd2cc4e1bc38b5e384a94dd8d4a3ea6472b0c88bc526ae76d3')
+                               and previous.get('review_origin') == 'source_reviewed_agent'
+                               and prior['ai_announcement'] == {'status':'legacy_security_ai','reason':'existing_ai_topic'}
+                               and item.get('source_reviewed') is True
+                               and item.get('ticker_message') == previous.get('ticker_message')
+                               and item.get('english_summary') in (previous.get('english_summary'), correction.get('civilian_ai',{}).get('summary')))
+            if apec or leaders_remarks:
                 from collect_government_news import validate_ai_announcement_output
                 try:
                     decision = validate_ai_announcement_output(body, correction['civilian_ai'])
                 except (KeyError, TypeError, ValueError, RuntimeError, AttributeError):
                     decision = {}
+                expected_quote = (body[body.index('We should build an open ecosystem'):body.index(' Fourth,')]
+                                  if leaders_remarks else body[body.index('Emphasizing innovation'):body.index(' Xi stressed')])
                 if (decision.get('status') != 'included'
-                        or decision['evidence_quote'] != body[body.index('Emphasizing innovation'):body.index(' Xi stressed')]
+                        or decision['evidence_quote'] != expected_quote
                         or item.get('ai_announcement_source_reviewed_sha256') not in (None,digest)):
                     stale.append(item['id'])
                     continue
@@ -711,6 +727,8 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                                primary_narrative='none_unclear', secondary_narratives=[],
                                ai_announcement=decision,
                                short_rationale='Xi urged wider AI adoption. His list of areas for regional cooperation included energy and food security without specifying a supply risk, dependency or protective measure.')
+                if leaders_remarks:
+                    revised['short_rationale'] = ('Xi proposed broader AI use to modernize industry. He called for stable supply chains, secure data flows and cooperation on energy and food security without specifying a threat, dependency or protective measure.')
             elif reassessed:
                 # The launch names AI as an opportunity only. Bind that
                 # finding to this full text, including the deployed interim
@@ -752,11 +770,13 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             if reassessed:
                 accepted_inputs.append(copy.deepcopy(revised))
                 revised['ai_announcement'] = {'status':'excluded','reason':'incidental_ai_reference'}
-            if (current not in accepted_inputs or (item.get('source_reviewed') and not (reassessed or apec) and current != revised)
+            if (current not in accepted_inputs or (item.get('source_reviewed') and not (reassessed or apec or leaders_remarks) and current != revised)
                     or any(not part.get('evidence_quote') or part['evidence_quote'] not in body
                            for part in (revised,*revised['roles'],*revised['viewpoints']))):
                 stale.append(item['id'])
                 continue
+            if leaders_remarks:
+                revised['english_summary'] = decision['summary']
             item.update(revised,source_reviewed=True,source_text_sha256=digest)
             if reassessed or ('civilian_ai' in correction and revised['ai_announcement'].get('status') == 'included'):
                 item['ai_announcement_source_reviewed_sha256'] = digest
