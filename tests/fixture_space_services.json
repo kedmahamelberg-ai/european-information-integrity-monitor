@@ -1,0 +1,109 @@
+{
+  "ca15236e2ba8e00eb87f": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/25/content_WS6b06ba34c6d00ca5f9a0e98b.html",
+    "title": "Xi says joint space exploration by Chinese, Pakistani astronauts vivid embodiment of deep-rooted friendship",
+    "published_at": "2026-11-24T16:00:00+00:00",
+    "published_date": "2026-11-25",
+    "publication_precision": "day",
+    "id": "ca15236e2ba8e00eb87f",
+    "english_summary": "Xi and Zardari exchanged congratulations on a Pakistani astronaut’s first visit to China’s space station, calling the mission a milestone in bilateral ties. They said it reflects longstanding friendship and supports peaceful space cooperation.",
+    "relevance": "related",
+    "topics": [
+      "space_security",
+      "diplomacy_alliances"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "China was ready to work with Pakistan and other countries to promote the peaceful use of outer space, deepen international space cooperation and improve global governance in outer space",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Xi Jinping",
+        "summary": "Xi described the joint space mission as an achievement in bilateral cooperation and called for peaceful use of outer space, deeper international cooperation and improved global governance.",
+        "target": "China–Pakistan space cooperation and outer-space governance",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "China was ready to work with Pakistan and other countries to promote the peaceful use of outer space, deepen international space cooperation and improve global governance in outer space"
+      },
+      {
+        "speaker": "Asif Ali Zardari",
+        "summary": "Zardari said the mission demonstrates China’s commitment to peaceful space use and would strengthen bilateral friendship and partnership.",
+        "target": "China–Pakistan space cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "The cooperation demonstrates China’s remarkable progress in space science and technology, its firm commitment to the peaceful use of outer space"
+      }
+    ],
+    "confidence": 0.94,
+    "short_rationale": "The article reports substantive international cooperation in space exploration and outer-space governance, with distinct positive positions from Xi and Zardari. It describes cooperation, not a security threat or a readiness role.",
+    "ticker_message": "Xi and Zardari hail China–Pakistan space cooperation and call for peaceful use of outer space.",
+    "related": true,
+    "primary_narrative": "space_security",
+    "secondary_narratives": [
+      "diplomacy_alliances"
+    ],
+    "classification_status": "provisional",
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 2234,
+    "translated_text_chars": 2146,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "cc5193b4d8fa1965c02f": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/26/content_WS6b07f40ec6d00ca5f9a0e9f8.html",
+    "title": "China unveils 2026-2030 services trade development plan, vows further opening up",
+    "published_at": "2026-11-25T16:00:00+00:00",
+    "published_date": "2026-11-26",
+    "publication_precision": "day",
+    "id": "cc5193b4d8fa1965c02f",
+    "english_summary": "China’s services-trade plan for 2026–2030 seeks wider market access, smoother cross-border flows and stronger exports, while expanding imports. It targets a better balance between services imports and exports by 2030.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "China’s sectoral plan",
+        "summary": "The plan calls for opening services trade, improving cross-border data flows and setting a 2030 target for a better balance between services imports and exports.",
+        "target": "China’s trade in services and cross-border movement of data and other factors",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "It also aims to ensure the efficient, convenient and secure cross-border movement of factors such as data, personnel, capital and technology."
+      },
+      {
+        "speaker": "Yang Zhengwei",
+        "summary": "He said China’s services-sector opening provides certainty for global services trade and is expected to support its growth.",
+        "target": "China’s services-sector opening and global services trade",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "China’s opening up in the services sector provides vital certainty to global trade in services"
+      }
+    ],
+    "confidence": 0.94,
+    "short_rationale": "The article reports a trade-policy plan and economic targets. Although it mentions secure cross-border movement of data and plans data-flow infrastructure, it states no concrete security risk, protective measure, strategic dependency or resilience action; routine trade facilitation is insufficient for relevance.",
+    "ticker_message": "China plans to further open services trade and expand cross-border data flows during 2026–2030.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classification_status": "provisional",
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 2497,
+    "translated_text_chars": 2478,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  }
+}

@@ -353,6 +353,13 @@ def reviewed_quote_patch(item, correction, *, legacy_excerpt=False, prior_viewpo
                 or not 12 <= len(quote.strip()) <= 500 or quote not in body):
             return None
         record["evidence_quote"] = quote
+    if correction.get("review_services_attribution"):
+        if (item.get("id") != "cc5193b4d8fa1965c02f"
+                or digest != "41c235d51483cd0584ff17a96bc6fa734d94c6b764a89367fb973c154f06b142"
+                or len(after["viewpoints"]) != 2 or after["viewpoints"][1].get("speaker") != "Yang Zhengwei"
+                or "provides vital certainty" not in after["viewpoints"][1].get("evidence_quote", "")):
+            return None
+        after["viewpoints"][1]["summary"] = "Yang said opening China’s services sector gives global services trade greater certainty."
     if {key: item.get(key) for key in before} not in (before, after):
         return None
     patch = {**after, "source_text_sha256": digest}
@@ -443,7 +450,9 @@ def reviewed_quote_patch(item, correction, *, legacy_excerpt=False, prior_viewpo
     if "speaker_copy_before" in correction:
         prior_copy = correction["speaker_copy_before"]
         key = (item.get("id"), digest)
-        if key == ("735efb5ddcc08b31fe72", "90c29ba0443f470510910669c345aa5fbcfff15b919756dab62b7bf201638ca1"):
+        if key == ("ca15236e2ba8e00eb87f", "2bc3ba4900de4466a48fdfb23de0dcec6fd269188de651d01c570ebd3e857f8e"):
+            revised = {"ticker_message": "Xi calls for peaceful space cooperation as Zardari praises the joint China–Pakistan mission."}
+        elif key == ("735efb5ddcc08b31fe72", "90c29ba0443f470510910669c345aa5fbcfff15b919756dab62b7bf201638ca1"):
             previous = {"ticker_message": "Xi calls for nuclear disarmament, backs energy market stability and opposes supply chain disruption."}
             if item.get("ticker_message") == previous["ticker_message"] and item.get("source_text_sha256") == digest:
                 prior_copy = previous
