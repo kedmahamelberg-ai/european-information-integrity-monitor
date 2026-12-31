@@ -1,0 +1,162 @@
+{
+  "b6bcba09295604e66207": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/20/content_WS6ad6b2a3c6d00ca5f9a0dd3a.html",
+    "title": "Bulgarian president meets Chinese FM, pledging to enhance bilateral ties, cooperation",
+    "published_at": "2026-10-19T16:00:00+00:00",
+    "published_date": "2026-10-20",
+    "publication_precision": "day",
+    "id": "b6bcba09295604e66207",
+    "classification_status": "provisional",
+    "english_summary": "Bulgarian President Iliana Iotova and Chinese Foreign Minister Wang Yi pledged to deepen bilateral ties, including through high-level exchanges, direct flights, and cooperation in several sectors. They also affirmed support for further communication, cultural exchanges, and coordination on international issues.",
+    "relevance": "related",
+    "topics": [
+      "diplomacy_alliances",
+      "sovereignty_borders",
+      "armed_conflict"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "Iotova said Bulgaria shares China’s views on the political settlement of conflicts and disputes, hopes China will continue to play an important role in safeguarding world peace",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Bulgarian President Iliana Iotova",
+        "summary": "Bulgaria supports political settlement of conflicts and disputes and hopes China will help safeguard world peace.",
+        "target": "China’s role in peace and conflict settlement",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Iotova said Bulgaria shares China’s views on the political settlement of conflicts and disputes, hopes China will continue to play an important role in safeguarding world peace"
+      },
+      {
+        "speaker": "Chinese Foreign Minister Wang Yi",
+        "summary": "China and Bulgaria should coordinate multilaterally and address global challenges through dialogue, trust and action.",
+        "target": "International cooperation and global challenges",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Wang said China is willing to strengthen multilateral coordination with Bulgaria, bridge differences through dialogue, overcome estrangement through trust, and address challenges through action"
+      },
+      {
+        "speaker": "Chinese Foreign Minister Wang Yi",
+        "summary": "China supports Bulgaria’s sovereignty, independence and territorial integrity, while seeking Bulgaria’s support for China’s stated core interests.",
+        "target": "Bulgaria’s sovereignty and China’s core interests",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Wang reaffirmed that China respects Bulgaria’s sovereignty, independence and territorial integrity, supports its efforts to accelerate development and revitalization"
+      }
+    ],
+    "confidence": 0.88,
+    "short_rationale": "The report describes a substantive bilateral security-related position: support for conflict settlement, multilateral coordination, and respect for sovereignty and territorial integrity. The article reports complementary positions by both leaders; it does not describe a concrete threat or readiness measure.",
+    "ticker_message": "Bulgaria and China discuss sovereignty, conflict settlement and closer bilateral coordination.",
+    "related": true,
+    "primary_narrative": "diplomacy_alliances",
+    "secondary_narratives": [
+      "sovereignty_borders",
+      "armed_conflict"
+    ],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 4435,
+    "translated_text_chars": 4272,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "b7953ea14a56551970e5": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/27/content_WS6ae0853cc6d00ca5f9a0df40.html",
+    "title": "Xi congratulates Lula on re-election as Brazilian president",
+    "published_at": "2026-10-26T16:00:00+00:00",
+    "published_date": "2026-10-27",
+    "publication_precision": "day",
+    "id": "b7953ea14a56551970e5",
+    "classification_status": "provisional",
+    "english_summary": "Xi Jinping congratulated Lula on his re-election, praised his role in China-Brazil relations, and pledged to deepen bilateral cooperation and improve both peoples’ well-being. Vice President Han Zheng also congratulated Geraldo Alckmin on his re-election.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "Xi said he attached great importance to the development of China-Brazil relations",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Xi Jinping",
+        "summary": "Congratulated Lula on his re-election and expressed readiness to deepen China-Brazil relations and strategic coordination.",
+        "target": "China-Brazil relations",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "was ready to work with President Lula to guide the China-Brazil community with a shared future to new heights"
+      }
+    ],
+    "confidence": 0.98,
+    "short_rationale": "The communication reports congratulatory messages and general intentions to strengthen bilateral relations, but states no concrete security risk, protection measure, essential-system dependency, or resilience action.",
+    "ticker_message": "Xi congratulates Lula on re-election and signals readiness to strengthen China-Brazil relations.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 1249,
+    "translated_text_chars": 1177,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "3de11fe268505231ff8f": {
+    "country": "Portugal",
+    "country_code": "PT",
+    "url": "https://portugal.gov.pt/pt/gc25/comunicacao/comunicados/portugal-submete-candidatura-a-gigafabrica-de-inteligencia-artificial",
+    "title": "Portugal submete candidatura a Gigafábrica de Inteligência Artificial",
+    "published_at": "2026-12-30T15:21:00+00:00",
+    "published_date": "2026-12-30",
+    "publication_precision": "instant",
+    "id": "3de11fe268505231ff8f",
+    "english_summary": "Portugal submitted a bid to host a large-scale AI Gigafactory under the EuroHPC European competition, which will now be evaluated by the competent European authorities.",
+    "evidence_status": "reported",
+    "evidence_quote": "Portugal submitted its bid to establish a large-scale Artificial Intelligence Gigafactory in the European competition under EuroHPC.",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Portugal",
+        "summary": "Portugal submitted a bid to establish a large-scale AI Gigafactory in the European competition under EuroHPC.",
+        "target": "The AI Gigafactory bid",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Portugal submitted its bid to establish a large-scale Artificial Intelligence Gigafactory in the European competition under EuroHPC."
+      }
+    ],
+    "confidence": 0.98,
+    "short_rationale": "Portugal’s bid proposes establishing a large-scale Artificial Intelligence Gigafactory through the EuroHPC competition, a substantive AI initiative. The source states no separate security protection or strategic dependency.",
+    "ticker_message": "Portugal submitted a bid to establish an AI Gigafactory under the EuroHPC competition.",
+    "topics": [
+      "artificial_intelligence"
+    ],
+    "relevance": "related",
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4",
+    "ai_topic_evidence_quote": "Portugal submitted its bid to establish a large-scale Artificial Intelligence Gigafactory in the European competition under EuroHPC.",
+    "related": true,
+    "primary_narrative": "artificial_intelligence",
+    "secondary_narratives": [],
+    "classification_status": "provisional",
+    "classifier_prompt_version": "government-hybrid-7",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 234,
+    "translated_text_chars": 206,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "included",
+      "evidence_quote": "Portugal submitted its bid to establish a large-scale Artificial Intelligence Gigafactory in the European competition under EuroHPC.",
+      "headline": "Portugal submits bid for a large-scale AI Gigafactory under EuroHPC",
+      "summary": "Portugal submitted a bid to establish a large-scale Artificial Intelligence Gigafactory in the EuroHPC competition. The bid will now be evaluated by the competent European authorities; no award is reported."
+    },
+    "ai_announcement_review_version": 1
+  }
+}

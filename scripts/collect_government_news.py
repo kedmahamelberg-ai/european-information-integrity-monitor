@@ -4432,6 +4432,9 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                  "security topics. Retain independently supported security topics elsewhere in "
                  "the speech. A separately substantive civilian AI announcement can qualify "
                  "for the government-AI feed without the artificial_intelligence security topic. "
+                 "A bid to host an AI facility or an infrastructure investment alone is civilian. "
+                 "Select the AI security topic only when the source connects AI to a specific "
+                 "security risk, protection measure, strategic dependency or resilience action. "
                  "Shared industry challenges, jobs or growth, and a call for collective response "
                  "without a named strategic vulnerability or protective measure do not establish "
                  "economic_financial_security.")
@@ -4948,6 +4951,14 @@ def check_institutional_evidence(source, evidence):
             raise TopicCoverageError("topic_only_supported_by_csc_boilerplate")
 
 
+def ai_only_security_denial(topics, rationale):
+    """Hold an explicit denial of the sole security label, leaving civilian AI independent."""
+    return set(topics) == {"artificial_intelligence"} and bool(re.search(
+        r"\bno (?:separate |specific |explicit |concrete )?security "
+        r"(?:protection or strategic dependency|nexus|connection|dimension|link)\b",
+        " ".join(rationale.split()), re.I))
+
+
 def review_topic_coverage(source, labels):
     """Recheck every topic without exposing the first pass to the reviewer."""
     try:
@@ -5017,7 +5028,7 @@ def review_topic_coverage(source, labels):
                 "ticker_message":str(confirmation.get("ticker_message") or "")[:2000],
                 "ticker_words":len(str(confirmation.get("ticker_message") or "").split()),
                 "source_sha256":hashlib.sha256(source.encode()).hexdigest()})
-    if topic_rationale_conflicts(rationale, list(evidence)):
+    if topic_rationale_conflicts(rationale, list(evidence)) or ai_only_security_denial(evidence, rationale):
         raise TopicCoverageError("topic_review_rationale_contradicts_topic")
 
     updated.update(relevance="related", topics=list(evidence),

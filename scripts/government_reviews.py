@@ -616,6 +616,39 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
         correction = by_id.get(item.get("id"))
         if not correction:
             continue
+        if correction.get('civilian_facility_bid') is True:
+            # One bilingual source with a separate, valid civilian AI decision.
+            digest = 'd1b396f928408cf28ab5231c31903ebe6d430bd0609154ca4fdd7c88ce836a9a'
+            original = correction.get('reviewed_source_text', '')
+            prior = correction.get('before', {})
+            after = dict(prior, relevance='not_related', related=False, topics=[],
+                         primary_narrative='none_unclear', secondary_narratives=[],
+                         ai_topic_evidence_quote=None,
+                         short_rationale='Portugal submitted a bid to host an AI facility. The ministry describes the European evaluation process without identifying a security risk, strategic dependency or protective measure.')
+            if (item['id'] != '3de11fe268505231ff8f' or item.get('country_code') != 'PT'
+                    or correction.get('review_origin') != 'source_reviewed_agent'
+                    or correction.get('source_url') != item.get('url')
+                    or correction.get('source_evidence_fingerprint') != source_evidence_fingerprint(item)
+                    or correction.get('reviewed_source_sha256') != digest
+                    or hashlib.sha256(original.encode()).hexdigest() != digest
+                    or item.get('source_text_sha256') not in (None, digest)
+                    or item.get('classification_status') != 'provisional'
+                    or any(item.get(k) for k in ('human_reviewed','source_revision_pending','withhold_reason','model_evaluation_hold'))
+                    or set(prior) != {'topics','primary_narrative','secondary_narratives','related',
+                                      'relevance','ai_topic_evidence_quote','short_rationale','roles',
+                                      'viewpoints','ai_announcement','evidence_quote','english_summary','ticker_message'}
+                    or prior.get('topics') != ['artificial_intelligence']
+                    or prior.get('ai_announcement', {}).get('status') != 'included'
+                    or {k:item.get(k) for k in after} not in (prior, after)
+                    or (item.get('source_reviewed') and item.get('topics'))
+                    or item.get('recovered_topic_evidence') not in (None, {}, {'artificial_intelligence': prior['evidence_quote']})):
+                stale.append(item['id'])
+                continue
+            item.update(after, source_reviewed=True, source_text_sha256=digest)
+            item.pop('ai_topic_evidence_quote', None)
+            item.pop('recovered_topic_evidence', None)
+            applied.append(item['id'])
+            continue
         if correction.get('reviewed_quote_failure') is True:
             # The legacy checkpoint retained the exact English input and
             # rejection code but no usable classifier output. Accept only the
