@@ -1,0 +1,78 @@
+[
+  {
+    "id": "b7d3f43b99c3302a3f66",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202611/02/content_WS6ae84207c6d00ca5f9a0e064.html",
+    "reviewed_source_sha256": "9c1c25b162df8330976f0c5c50b711ad33e54dbd60a69984494e38f4ec94934f",
+    "source_evidence_fingerprint": "b91c534d22fa5afcda420d409a53c039f5e3cc6ad05f2c9c44966704e96d3714",
+    "reviewed_source_text": "Chinese President Xi Jinping holds talks with Sultan Haitham Bin Tarik Al Said of Oman, who is on a state visit to China, at the Great Hall of the People in Beijing, capital of China, Nov. 2, 2026. [Photo/Xinhua] BEIJING, Nov. 2 -- Chinese President Xi Jinping said on Monday that China stands ready to deepen the alignment of development strategies with Oman, turning the two countries into stable and reliable partners in energy, partners with great potential in investment, and partners in high-tech innovation. Xi made the remarks during talks with Sultan Haitham Bin Tarik Al Said of Oman, who is on a state visit to China. This marks the first visit to China by Oman's head of state since the establishment of diplomatic relations between the two countries 48 years ago. Chinese President Xi Jinping holds talks with Sultan Haitham Bin Tarik Al Said of Oman, who is on a state visit to China, at the Great Hall of the People in Beijing, capital of China, Nov. 2, 2026. [Photo/Xinhua] Chinese President Xi Jinping holds a welcome ceremony for Sultan Haitham Bin Tarik Al Said of Oman in the Northern Hall of the Great Hall of the People prior to their talks in Beijing, capital of China, Nov. 2, 2026. Xi held talks with Sultan Haitham Bin Tarik Al Said of Oman, who is on a state visit to China, in Beijing on Monday. [Photo/Xinhua] Chinese President Xi Jinping holds a welcome ceremony for Sultan Haitham Bin Tarik Al Said of Oman in the Northern Hall of the Great Hall of the People prior to their talks in Beijing, capital of China, Nov. 2, 2026. Xi held talks with Sultan Haitham Bin Tarik Al Said of Oman, who is on a state visit to China, in Beijing on Monday. [Photo/Xinhua]",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/02/content_WS6ae84207c6d00ca5f9a0e064.html",
+      "title": "Xi stresses China, Oman partnership in energy, investment, high-tech innovation",
+      "published_at": "2026-11-01T16:00:00+00:00",
+      "source_text_chars": 1687,
+      "translated_text_chars": 1678
+    },
+    "quote_context": {
+      "evidence_quote": "China is ready to deepen the alignment of its development strategies with Oman’s",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Chinese President Xi Jinping",
+          "summary": "China is ready to align development strategies more closely with Oman and deepen partnership in energy, investment and high-tech innovation.",
+          "target": "China–Oman relations",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "making the two countries stable and reliable partners in energy, partners with great potential in investment, and partners in high-tech innovation"
+        }
+      ]
+    },
+    "review_note": "Restore the original stands ready and turning language. These proposed economic partnerships carry no stated security or AI action.",
+    "quote_edits": {
+      "evidence_quote": "China stands ready to deepen the alignment of development strategies with Oman, turning the two countries into stable and reliable partners in energy, partners with great potential in investment, and partners in high-tech innovation.",
+      "viewpoints[0].evidence_quote": "China stands ready to deepen the alignment of development strategies with Oman, turning the two countries into stable and reliable partners in energy, partners with great potential in investment, and partners in high-tech innovation."
+    }
+  },
+  {
+    "id": "b9128366a755598e595f",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202611/19/content_WS6afedd80c6d00ca5f9a0e796.html",
+    "reviewed_source_sha256": "48570cf428da91b2649e2122f35751e0549ebd651139693603ded008156e4c09",
+    "source_evidence_fingerprint": "0fc08842e7f9e27782480de9f74153055fb3a2933c33e69dad2e4be11c0c23c9",
+    "reviewed_source_text": "SHENZHEN, Nov. 19 -- Peng Liyuan, wife of Chinese President Xi Jinping, and spouses of leaders of Asia-Pacific Economic Cooperation (APEC) economies visited a cultural exhibition on Thursday in Shenzhen, south China's Guangdong Province. Peng warmly greeted the guests at the Shenzhen Bay Culture Square. They watched a festive and vibrant Xingshi (awakening lion) performance and the Yingge dance presented by a group of children, and visited the exhibition showcasing efforts to preserve and pass on local intangible cultural heritage. During the visit, they viewed with interest exquisite handicrafts, enjoyed an artistic performance featuring Lingnan culture and experienced a digital presentation of local arcade streets. Peng told the guests that Lingnan culture, an important part of Chinese culture, embodies the wisdom of harmonious coexistence between humanity and nature. China is willing to enhance cultural exchanges and mutual learning with the rest of the world, she said. The guests spoke highly of the long history and richness of traditional Chinese culture and achievements in advancing Chinese modernization. They also expressed their willingness to enhance exchanges and cooperation with China. At the end of the visit, Peng and the guests posed for a group photo. Participating in Thursday's activities included wives of Chilean President Jose Antonio Kast, President of the Republic of Korea Lee Jae Myung, Philippine President Ferdinand Romualdez Marcos Jr., and General Secretary of the Communist Party of Vietnam Central Committee and Vietnamese President To Lam.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/19/content_WS6afedd80c6d00ca5f9a0e796.html",
+      "title": "Peng Liyuan, spouses of APEC economies' leaders visit cultural exhibition",
+      "published_at": "2026-11-18T16:00:00+00:00",
+      "source_text_chars": 1589,
+      "translated_text_chars": 1564
+    },
+    "quote_context": {
+      "evidence_quote": "China is willing to strengthen cultural exchanges and mutual learning with the rest of the world, she said.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Peng Liyuan",
+          "summary": "China is willing to strengthen cultural exchanges and mutual learning with the rest of the world.",
+          "target": "International cultural exchange",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China is willing to strengthen cultural exchanges and mutual learning with the rest of the world, she said."
+        },
+        {
+          "speaker": "Visiting spouses of APEC leaders",
+          "summary": "They praised Chinese traditional culture and modernization, and expressed willingness to strengthen exchanges and cooperation with China.",
+          "target": "China",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "The guests praised the long history and richness of traditional Chinese culture and the achievements made in advancing Chinese modernization. They also expressed their willingness to strengthen exchanges and cooperation with China."
+        }
+      ]
+    },
+    "review_note": "Restore enhance in Peng’s quotation and the original attribution to the visiting spouses. The digital presentation is not an AI initiative.",
+    "quote_edits": {
+      "evidence_quote": "China is willing to enhance cultural exchanges and mutual learning with the rest of the world, she said.",
+      "viewpoints[0].evidence_quote": "China is willing to enhance cultural exchanges and mutual learning with the rest of the world, she said.",
+      "viewpoints[1].evidence_quote": "The guests spoke highly of the long history and richness of traditional Chinese culture and achievements in advancing Chinese modernization. They also expressed their willingness to enhance exchanges and cooperation with China."
+    }
+  }
+]
