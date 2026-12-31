@@ -4517,6 +4517,9 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                  "announcement because a speaker names future advances in AI as a general "
                  "reality. Require an actual AI measure, use, investment, or specific policy "
                  "position in this communication; a future-trends sentence alone is false.")
+        task += (" In a roundup, distinguish a named launch with a concrete AI function from "
+                 "a generic list of sectors. Attribute a product to its developer, never infer "
+                 "government adoption from publication on an official portal.")
         task += (" A forum heading or a question about delegating decisions to AI is not "
                  "an announcement. Require a concrete action or attributed policy position "
                  "in the evidence. A meeting can qualify when it announces such an action.")
@@ -4806,6 +4809,9 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                     if source_iso3 else ""))
     context=("\nTopic codes and meanings: "+json.dumps(HYBRID["topic_labels"],ensure_ascii=False)+validation_note) if checks_topics or topic_candidates else ""
     if stage == "summary":
+        task += (" Apply record or first only to the exact statistic described that way. "
+                 "Exceeding last year alone does not establish an all-time high. Keep a request "
+                 "to uphold a policy separate from the other party reaffirming that policy.")
         task += (" For short_english_summary, choose one lead development before drafting. Keep each position with its speaker. Use both or jointly only if the source attributes every linked claim to both speakers. "
                  "Use one or two short sentences, targeting 30 words total. Select representative "
                  "appointments with their exact offices instead of listing every name. For a "

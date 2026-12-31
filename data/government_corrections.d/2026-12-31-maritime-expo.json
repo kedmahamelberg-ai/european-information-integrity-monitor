@@ -1,0 +1,92 @@
+[
+  {
+    "id": "cdf753c04cf54b5e92a3",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202611/04/content_WS6aeaa4e1c6d00ca5f9a0e161.html",
+    "reviewed_source_sha256": "ede26890790ed1add86ff7af12fc7797940b5034d0feff3cc38918a9dab9f105",
+    "source_evidence_fingerprint": "c14be591b2369e06302b1c81186ce49433ba6f5b7559b7160f905d1b32057ebb",
+    "reviewed_source_text": "BEIJING, Nov. 3 -- China's resolve to safeguard its sovereignty and territorial integrity and achieve national reunification remains unwavering, Chinese Foreign Minister Wang Yi said on Tuesday. During a phone conversation with Philippine Foreign Affairs Secretary Ma. Theresa Lazaro, Wang, also a member of the Political Bureau of the Communist Party of China Central Committee, urged the Philippine side to faithfully implement its one-China policy and exercise prudence in its words and actions on maritime issues. Noting that China-Philippines relations are facing malicious interference at present, Wang said that a few Philippine politicians, out of political prejudice and self-interest, have repeatedly attacked and smeared China. Such deeds crossed China's red lines, politicized normal economic, trade and people-to-people exchanges, and infringed upon the legitimate rights and interests of Chinese personnel and institutions in the Philippines, Wang said. Such deeds are irrational and intolerable, and damaging to the Philippines' own international image, Wang said, adding that Manila should exercise greater restraint over the individuals concerned and ensure that its policy toward China reflects a rational and unified voice. For her part, Lazaro said that the Philippines attaches great importance to its relations with China and hopes to develop a stable and predictable bilateral relationship. Given the challenges that countries currently face in areas such as economy and energy, communication between the Philippines and China is conducive to managing differences, improving bilateral ties, and promoting regional peace and stability, Lazaro said. The Philippines, she added, remains committed to the one-China policy, a position that will not change, and is also prepared to address maritime and other issues appropriately through dialogue and consultation. As the ASEAN rotating chair, the Philippines appreciates and looks forward to China playing a greater role in advancing the ASEAN-China Comprehensive Strategic Partnership to achieve further results, she said. The two sides reached basic consensus on improving and developing China-Philippines relations. They agreed that healthy and stable bilateral relations serve the interests of both sides and meet regional expectations, and they agreed to maintain diplomatic dialogue to that end. They agreed that the two countries should work together to eliminate all internal and external interference, and oppose any malicious provocation or behavior aimed at undermining their diplomatic engagement. They also agreed that both sides should responsibly manage their differences, stabilize the situation and seek to expand their shared interests. Wang and Lazaro also exchanged views on the leaders' meetings on East Asian cooperation to be held in the Philippines, as well as the APEC Economic Leaders' Meeting to be held subsequently in Shenzhen, China.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/04/content_WS6aeaa4e1c6d00ca5f9a0e161.html",
+      "title": "China's resolve to safeguard sovereignty, territorial integrity remains unwavering, says FM",
+      "published_at": "2026-11-03T16:00:00+00:00",
+      "source_text_chars": 2931,
+      "translated_text_chars": 2911
+    },
+    "quote_context": {
+      "evidence_quote": "China’s resolve to safeguard its sovereignty and territorial integrity and achieve national reunification remains unwavering",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Wang Yi",
+          "summary": "China will defend its sovereignty and territorial integrity and urged the Philippines to maintain its one-China policy and exercise restraint on maritime issues.",
+          "target": "Philippines and its conduct on China-related and maritime issues",
+          "speaker_sentiment": "negative",
+          "evidence_quote": "Wang ... urged the Philippine side to faithfully implement its one-China policy and exercise prudence in its words and actions on maritime issues."
+        },
+        {
+          "speaker": "Ma. Theresa Lazaro",
+          "summary": "The Philippines says it remains committed to the one-China policy and favors dialogue and consultation to address maritime and other issues.",
+          "target": "China-Philippines relations and bilateral differences",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "It is also prepared to address maritime and other issues appropriately through dialogue and consultation."
+        }
+      ]
+    },
+    "review_note": "Wang urged compliance and alleged interference. Lazaro reaffirmed policy. Restore both exact positions. The saved record already includes sovereignty, maritime and diplomacy topics.",
+    "speaker_copy_before": {
+      "english_summary": "Wang Yi and Ma. Theresa Lazaro discussed bilateral relations, maritime issues, and upcoming regional meetings. They affirmed the one-China policy, agreed to maintain diplomatic dialogue, manage differences responsibly, oppose interference, and seek stronger shared interests.",
+      "short_rationale": "The article reports competing statements about sovereignty, territorial integrity, maritime issues and bilateral diplomatic engagement. It attributes criticism and positions to both ministers; it does not report a concrete threat or security role under the defined role categories.",
+      "ticker_message": "China and the Philippines affirm dialogue while expressing differing positions on sovereignty and maritime issues."
+    },
+    "quote_edits": {
+      "evidence_quote": "China's resolve to safeguard its sovereignty and territorial integrity and achieve national reunification remains unwavering, Chinese Foreign Minister Wang Yi said on Tuesday.",
+      "viewpoints[0].evidence_quote": "During a phone conversation with Philippine Foreign Affairs Secretary Ma. Theresa Lazaro, Wang, also a member of the Political Bureau of the Communist Party of China Central Committee, urged the Philippine side to faithfully implement its one-China policy and exercise prudence in its words and actions on maritime issues.",
+      "viewpoints[1].evidence_quote": "The Philippines, she added, remains committed to the one-China policy, a position that will not change, and is also prepared to address maritime and other issues appropriately through dialogue and consultation."
+    }
+  },
+  {
+    "id": "cf8fa8a7501c4dcf18b5",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202611/11/content_WS6af46d39c6d00ca5f9a0e39e.html",
+    "reviewed_source_sha256": "e0c807c966ccb1d40b2f6943f0bbd6b45514dfcce0295fb38d9f89dbbc0bb757",
+    "source_evidence_fingerprint": "89a8f4a7bf7c9dbf4e2803b04b60590256bbdd218efd4472592d3374499362f7",
+    "reviewed_source_text": "SHANGHAI, Nov. 10 -- The ninth China International Import Expo (CIIE) concluded in Shanghai on Tuesday, with the value of one-year intended deals reaching a record high of 85.45 billion U.S. dollars, up 2.3 percent from the previous edition, according to Xiao Lu, an official with the CIIE Bureau. This year's expo attracted a record 4,142 exhibitors, and its business exhibition area reached a record 370,000 square meters. For the first time, the number of participating Fortune Global 500 companies and industry leaders exceeded 300. The six-day event also featured a record 485 exhibits making their global, Asian or China debuts, up from 461 last year. U.S. exhibitors had the largest exhibition area among participating countries and regions for the eighth consecutive year, occupying over 50,000 square meters. Free exhibition space for the least developed countries increased by 17 percent this year, enabling broader participation. First held in 2018 as the world's first national-level expo dedicated to imports, the CIIE is part of China's efforts to expand imports and offers global businesses a platform to showcase products and connect with Chinese buyers. Among the technological highlights this year, U.S. chipmaker Qualcomm showcased the world's first 6G terminal prototype outside a laboratory setting, while German engineering giant Bosch made the global debut of an AI-powered home climate control system that optimizes temperature and energy use. Consumer innovations also drew attention. Canadian sportswear brand lululemon made the global debut of a running vest designed for cold weather, set to launch first in China on Dec. 8. The CIIE also served as a platform for emerging innovators. This year's innovation incubation section featured 633 projects from nearly 40 countries and regions, up almost 20 percent from the previous edition. The ninth expo brought together 51 trade delegations and over 700 sub-delegations, while the number of registered visitors exceeded 470,000, surpassing last year's figure, according to Xiao. China has remained the world's second-largest import market for 17 consecutive years, importing more than 90 trillion yuan (about 13.4 trillion U.S. dollars) worth of goods between 2021 and 2025. The country's 15th Five-Year Plan (2026-2030) calls for expanding imports and continuing to host the CIIE, underscoring the expo's role in China's broader opening-up agenda. With the CIIE set to hold its 10th edition next year, preparations are already underway, with 143 companies and institutions signed up for the 2027 edition and over 100,000 square meters of exhibition space already booked, according to the bureau.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/11/content_WS6af46d39c6d00ca5f9a0e39e.html",
+      "title": "China's import expo wraps up with record intended deals, global debuts",
+      "published_at": "2026-11-10T16:00:00+00:00",
+      "source_text_chars": 2671,
+      "translated_text_chars": 2718
+    },
+    "quote_context": {
+      "evidence_quote": "The expo is part of China’s efforts to expand imports and offers global businesses a platform to showcase products and connect with Chinese buyers.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "CIIE Bureau official Xiao Lu and the article’s reporting",
+          "summary": "The expo set records for intended deals, exhibitors and participation, and supports China’s import expansion and opening-up agenda.",
+          "target": "The CIIE and China’s trade and import activity",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "underscoring the expo’s role in China’s broader opening-up agenda."
+        }
+      ]
+    },
+    "review_note": "Only deals and exhibitors are explicitly records among the three figures. Bosch debuted a specific AI application at the expo. No state adoption or security proposition.",
+    "speaker_copy_before": {
+      "english_summary": "The ninth CIIE concluded with record intended deals of $85.45 billion, record exhibitor and visitor participation, and product debuts from global companies. China says the expo supports import expansion; preparations for its 2027 edition are underway.",
+      "ticker_message": "China’s import expo reports record intended deals, exhibitors and participation.",
+      "ai_announcement": {
+        "status": "excluded",
+        "reason": "no_ai_in_saved_monitor_record"
+      },
+      "ai_announcement_source_reviewed_sha256": null
+    },
+    "quote_edits": {
+      "evidence_quote": "First held in 2018 as the world's first national-level expo dedicated to imports, the CIIE is part of China's efforts to expand imports and offers global businesses a platform to showcase products and connect with Chinese buyers.",
+      "viewpoints[0].evidence_quote": "The ninth expo brought together 51 trade delegations and over 700 sub-delegations, while the number of registered visitors exceeded 470,000, surpassing last year's figure, according to Xiao."
+    }
+  }
+]
