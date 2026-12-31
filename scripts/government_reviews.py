@@ -463,6 +463,13 @@ def reviewed_quote_patch(item, correction, *, legacy_excerpt=False, prior_viewpo
                 english_summary="Wang Yi urged the Philippines to uphold its one-China policy and exercise caution on maritime issues. Ma. Theresa Lazaro reaffirmed the policy and backed talks on maritime issues. Both ministers agreed to maintain dialogue and oppose interference.",
                 short_rationale="Wang asserted China’s sovereignty and territorial integrity and alleged interference by Philippine politicians. Lazaro proposed dialogue on maritime issues. Both sides agreed to maintain diplomatic contact, oppose interference and manage differences.",
                 ticker_message="Wang urges maritime caution and Lazaro backs dialogue as China and the Philippines agree to keep talking.")
+            # Accept the previous published wording only as an intact, source-bound set.
+            if (item.get("source_text_sha256") == digest
+                    and {k: item.get(k) for k in revised} == revised):
+                prior_copy = revised.copy()
+            revised.update(
+                english_summary="Wang Yi urged the Philippines to uphold its one-China policy and exercise caution on maritime issues. Lazaro reaffirmed the policy and backed dialogue. Both sides agreed to work together to eliminate internal and external interference.",
+                short_rationale="Wang asserted China’s sovereignty and territorial integrity and alleged interference by Philippine politicians. Lazaro backed maritime dialogue. Both sides agreed to work together to eliminate internal and external interference and oppose malicious provocations or conduct aimed at undermining diplomatic engagement.")
         elif expo:
             quote = "German engineering giant Bosch made the global debut of an AI-powered home climate control system that optimizes temperature and energy use."
             if (quote not in body or item.get("topics") or item.get("ai_announcement_attempt")

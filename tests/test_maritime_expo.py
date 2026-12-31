@@ -32,6 +32,14 @@ class MaritimeExpo(unittest.TestCase):
                     self.assertEqual(apply_confirmed_corrections([later],[step]),([], [ident]))
                 else:
                     self.assertIn('Lazaro reaffirmed',row['english_summary'])
+                    self.assertIn('eliminate internal and external interference',row['short_rationale'])
+                    self.assertIn('oppose malicious provocations',row['short_rationale'])
+                    previous = dict(row,
+                        english_summary="Wang Yi urged the Philippines to uphold its one-China policy and exercise caution on maritime issues. Ma. Theresa Lazaro reaffirmed the policy and backed talks on maritime issues. Both ministers agreed to maintain dialogue and oppose interference.",
+                        short_rationale="Wang asserted China’s sovereignty and territorial integrity and alleged interference by Philippine politicians. Lazaro proposed dialogue on maritime issues. Both sides agreed to maintain diplomatic contact, oppose interference and manage differences.")
+                    self.assertEqual(apply_confirmed_corrections([dict(previous,short_rationale='later')],[step]),([], [ident]))
+                    self.assertEqual(apply_confirmed_corrections([previous],[step]),([ident], []))
+                    self.assertEqual(previous,row)
                 for field in ('topics',):
                     self.assertEqual(row[field], original[field])
                 for old, new in zip(original['viewpoints'], row['viewpoints']):
