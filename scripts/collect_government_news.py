@@ -568,6 +568,8 @@ def fetch_ipv4(url, limit=2_000_000, timeout=20):
 
 def source_failure_diagnostic(error):
     """Record the runner's evidence without claiming to know the site's state."""
+    if isinstance(error, EstoniaWindowGap):
+        return {"error_category": "archive_window_incomplete", **error.archive_diagnostic}
     http_status = error.code if isinstance(error, urllib.error.HTTPError) else None
     if http_status is None:
         match = re.search(r"\b(?:HTTP(?: Error)? |error: )([1-5]\d\d)\b", str(error))
@@ -973,8 +975,18 @@ def estonia_article(body):
 
 class EstoniaWindowGap(RuntimeError):
     """Recent RSS entries passed validation but the requested history is deeper."""
-    def __init__(self, entries):
-        super().__init__("Estonian news RSS does not reach the requested start; a deeper archive is required")
+    def __init__(self, entries, stage, cause):
+        diagnostic = source_failure_diagnostic(cause)
+        self.archive_diagnostic = {
+            "archive_stage": stage,
+            "archive_error": type(cause).__name__,
+            "archive_error_category": diagnostic["error_category"],
+            "http_status": diagnostic["http_status"],
+            "needs_independent_check": True,
+        }
+        status = diagnostic["http_status"]
+        detail = f"HTTP {status}" if status is not None else type(cause).__name__
+        super().__init__(f"Estonian historical archive incomplete at {stage} ({detail})")
         self.entries = entries
 
 
@@ -1025,14 +1037,27 @@ def discover_estonia(country,start,end):
             item["published_at"]=published.isoformat(); item["text"]=""; dated.append(item)
     if previous >= start:
         from estonia_news_archive import older_news
+        stage = "sitemap index"
+
+        def fetch_archive(url):
+            nonlocal stage
+            parts = urllib.parse.urlsplit(url)
+            if parts.path == "/sitemap.xml":
+                page = re.fullmatch(r"page=([0-9]{1,2})", parts.query)
+                stage = f"sitemap page {page[1]}" if page else "sitemap index"
+            else:
+                stage = "original article"
+            return fetch(url, retry_rate_limit=False)
+
         try:
             older = older_news(country, start, end, {urllib.parse.urlsplit(url).path for url in seen},
-                               lambda url: fetch(url, retry_rate_limit=False), estonia_article)
+                               fetch_archive, estonia_article)
+            stage = "RSS and sitemap identity check"
             identities = [row["estonia_rss_id"] for row in dated + older if row.get("estonia_rss_id")]
             if len(set(identities)) != len(identities):
                 raise ValueError("Estonian article identity repeated across RSS and sitemap")
         except (ValueError, KeyError, ET.ParseError, OSError, RuntimeError, http.client.HTTPException) as error:
-            raise EstoniaWindowGap(dated) from error
+            raise EstoniaWindowGap(dated, stage, error) from error
         dated.extend(older)
         dated.sort(key=lambda row: row["published_at"], reverse=True)
     return dated,country["url"]

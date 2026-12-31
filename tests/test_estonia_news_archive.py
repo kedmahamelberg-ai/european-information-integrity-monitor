@@ -63,6 +63,30 @@ class ArchiveTests(unittest.TestCase):
         with self.assertRaises(gov.EstoniaWindowGap):
             self.discover()
 
+    def test_archive_failure_records_stage_and_status_while_holding_the_window(self):
+        import urllib.error
+        for url, stage, failure, status in [
+                (self.map_url, 'sitemap page 1', TimeoutError(), None),
+                (ROOT + '/uudised/older', 'original article',
+                 urllib.error.HTTPError('https://example.invalid/private', 429, 'rate limited', {}, None), 429)]:
+            with self.subTest(stage=stage):
+                def fetch(address, **options):
+                    if address == url:
+                        self.assertFalse(options['retry_rate_limit'])
+                        raise failure
+                    return address, self.bodies[address]
+
+                with patch.object(gov, 'fetch', side_effect=fetch), patch('estonia_news_archive.time.sleep'):
+                    with self.assertRaises(gov.EstoniaWindowGap) as caught:
+                        gov.discover_estonia(SOURCE, START, END)
+                gap = caught.exception
+                report = gov.source_failure_diagnostic(gap)
+                self.assertEqual(report['error_category'], 'archive_window_incomplete')
+                self.assertEqual((report['archive_stage'], report['http_status']), (stage, status))
+                self.assertIn(stage, str(gap))
+                self.assertNotIn('private', str(gap))
+                self.assertEqual([row['estonia_rss_id'] for row in gap.entries], ['101'])
+
     def test_publisher_rate_limit_keeps_verified_rss_without_retry(self):
         import urllib.error
         error = urllib.error.HTTPError(INDEX, 429, 'Too Many Requests', {}, None)
