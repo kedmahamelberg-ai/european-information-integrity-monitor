@@ -1,0 +1,110 @@
+[
+  {
+    "id": "b4287079579f46e5f20c",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202611/19/content_WS6afe8c27c6d00ca5f9a0e732.html",
+    "reviewed_source_sha256": "0b8af8ed2bd105fd2cc4e1bc38b5e384a94dd8d4a3ea6472b0c88bc526ae76d3",
+    "source_evidence_fingerprint": "91f2d48719064def931522a6edb6e982d7477c170f9c1ee701b59d7f7759ba81",
+    "reviewed_source_text": "SHENZHEN, Nov. 19 -- Chinese President Xi Jinping on Thursday chaired the 33rd APEC Economic Leaders' Meeting in Shenzhen, south China's Guangdong Province, and delivered important remarks titled \"Building an Asia-Pacific Community and Writing a New Chapter of the Asia-Pacific Miracle.\" The following is the full text of the remarks: Building an Asia-Pacific Community and Writing a New Chapter of the Asia-Pacific Miracle Remarks by H.E. Xi Jinping President of the People's Republic of China At the 33rd APEC Economic Leaders' Meeting Shenzhen, November 19, 2026 Dear Colleagues, I am delighted to welcome you to the beautiful city of Shenzhen to discuss the future of Asia-Pacific cooperation. The launch of APEC more than 30 years ago started a remarkable journey toward building an Asia-Pacific community. Over three decades and more, our region has witnessed progress with each passing day, and created the Asia-Pacific miracle of rapid economic growth. Today, momentous changes not seen in a century are accelerating across the globe. Innovation is burgeoning across sciences, technologies and industries. In the face of new opportunities and challenges, we must adapt to the new realities, take new strides, and open up new prospects for Asia-Pacific cooperation. Together, we must strive to build an Asia-Pacific community characterized by solidarity and mutual assistance, openness and integration, enterprise and innovation, as well as inclusive development. -- Building an Asia-Pacific community requires solidarity and mutual assistance. The vast Pacific Ocean, which carries thousands of ships and nurtures all life, has shaped the all-embracing character of the Asia-Pacific region -- one defined by inclusiveness and harmonious coexistence. Members of APEC are like passengers riding the same ship. To navigate the waves of the Pacific, we must unite as one and look out for each other. We must expand our shared interests, meet the difficulties and challenges together, and steadily build a shared sense of community. -- Building an Asia-Pacific community requires openness and integration. Open cooperation is a sure path to the development and revitalization of the Asia-Pacific. We should uphold open regionalism, steadily advance economic integration and develop a cooperation pattern that is open and integrated, rather than exclusive or fragmented. We should champion free and open trade and investment, remove impediments to the flow of factors, ensure the smooth circulation of economic lifeblood, and open up more space for economic growth in the Asia-Pacific. -- Building an Asia-Pacific community requires enterprise and innovation. Innovation is the primary driving force of development. It is vital to encourage scientific and technological exchanges and cooperation, facilitate the commercialization of innovation outcomes, and foster an open, fair, just and nondiscriminatory environment for cooperation. We need to carry forward our enterprising spirit, enhance APEC's role as an incubator to encourage innovation in institutions and ideas as well as structural reform, and further unleash the economic dynamism and potential of our region. -- Building an Asia-Pacific community requires inclusive development. Each with different development needs, Asia-Pacific economies are known for our diversity. We should advance cooperation where conditions allow, make sure development benefits everyone, deliver for the people, accommodate the comfort level of all parties, and foster favorable conditions for turning the vision of an Asia-Pacific community into reality. Dear Colleagues, China is an advocate, promoter and forerunner of Asia-Pacific economic cooperation. We would like to work with all parties to pool wisdom and synergy in building the four key pillars of an Asia-Pacific community. First, we should strengthen the pillar of economy and trade. The Free Trade Area of the Asia-Pacific (FTAAP) is a shared vision of APEC members. It is important to make steady progress in realizing this vision and setting a higher standard for openness. Efforts should be made to align various regional economic and trade agreements, boost trade and investment facilitation and digitalization, and reduce barriers to trade and investment. It is also important to enhance policy dialogue on the FTAAP, and carry out experience sharing and technical cooperation, to help the parties build capacity for participating in high-standard economic and trade arrangements. Second, we should upgrade the pillar of connectivity. Connectivity is a nexus of regional economic integration. In 2014, we jointly developed the APEC Connectivity Blueprint. Today, there are new opportunities for regional connectivity. We should strengthen physical connectivity by improving the infrastructure network, and developing smart customs and smart transportation. We should deepen institutional connectivity by harmonizing policies and regulations, deepening cooperation on cross-border payment, and keeping industrial and supply chains stable and unimpeded. We should also enhance people-to-people connectivity by facilitating travel for business, tourism and other purposes, and promoting cultural exchanges for better mutual understanding and closer ties among our peoples. Third, we should foster the pillar of innovation. The digital economy and artificial intelligence (AI) are the engines of innovation-driven growth. We should strengthen digital infrastructure development, improve data governance and collaboration in the region, and achieve efficient, convenient and secure cross-border data flow. We should build an open ecosystem for innovation, encourage the broad application of AI, and promote the innovation-driven transformation and upgrading of industries. Fourth, we should enhance the pillar of development. To respond to constantly emerging global challenges, we should strengthen capacity building, promote regional cooperation on energy and food security, and deepen anti-corruption governance across borders. We should coordinate the development of resources, the environment and population, scale up the rational utilization and protection of natural resources, and expand green and low-carbon cooperation to achieve sustainable economic growth. We should support livelihood improvements and invest in the people, launch healthy aging programs, facilitate employment and the development of vocational skills, and support women's economic empowerment and young talent exchanges to tap into the full potential of talent across the Asia-Pacific. China is rooted in the Asia-Pacific and will continue to support Asia-Pacific cooperation. I hereby announce that China will provide 20 million U.S. dollars to support APEC's practical cooperation. We will establish a Center for Asia-Pacific Community Studies in Shenzhen to conduct policy research and exchanges and provide intellectual support. In line with the needs of Asia-Pacific cooperation, we will set up cooperation institutions in such areas as digital technology, cross-border data flow, clean energy, and the development of SMEs, to contribute to innovation-driven and green growth in the Asia-Pacific. Dear Colleagues, Shenzhen is known as the City of the Roc (named after a legendary bird of great size and strength). I hope that with our joint efforts, Asia-Pacific cooperation will spread its wings like the roc, and fly high and far to a bright future. Thank you.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/19/content_WS6afe8c27c6d00ca5f9a0e732.html",
+      "title": "Full text: Remarks by Chinese President Xi Jinping at the 33rd APEC Economic Leaders' Meeting",
+      "published_at": "2026-11-18T16:00:00+00:00",
+      "source_text_chars": 7454,
+      "translated_text_chars": 7506
+    },
+    "legacy_security_scope": true,
+    "prior_apec_copy": {
+      "id": "b4287079579f46e5f20c",
+      "fault_type": "editorial",
+      "published_field": "english_summary, ticker_message",
+      "evidence": "In his full November 19 APEC remarks, Xi made innovation one of four pillars, called AI an engine of growth and urged its broad application. The saved summary omits that substantive AI proposal, and the ticker calls it AI cooperation rather than wider use.",
+      "english_summary": "At the APEC leaders’ meeting in Shenzhen, Xi called for deeper trade ties, connected supply chains and a digital innovation pillar that would encourage wider AI use. China pledged $20 million for APEC cooperation and proposed a Shenzhen research center.",
+      "ticker_message": "Xi urges wider AI use alongside Asia-Pacific trade and connectivity proposals.",
+      "review_origin": "source_reviewed_agent",
+      "source_url": "https://english.www.gov.cn/news/202611/19/content_WS6afe8c27c6d00ca5f9a0e732.html",
+      "source_evidence_fingerprint": "91f2d48719064def931522a6edb6e982d7477c170f9c1ee701b59d7f7759ba81"
+    },
+    "before": {
+      "relevance": "related",
+      "related": true,
+      "topics": [
+        "diplomacy_alliances",
+        "economic_financial_security",
+        "technology_supply_chains",
+        "artificial_intelligence",
+        "energy",
+        "food_security",
+        "climate_environment"
+      ],
+      "primary_narrative": "diplomacy_alliances",
+      "secondary_narratives": [
+        "economic_financial_security",
+        "technology_supply_chains",
+        "artificial_intelligence",
+        "energy",
+        "food_security",
+        "climate_environment"
+      ],
+      "short_rationale": "Xi’s speech advocates collective regional cooperation on energy and food security, stable supply chains, cross-border data flows, and substantive AI development. These are explicit security and resilience-related proposals, not merely passing references.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Xi Jinping",
+          "summary": "Xi called for Asia-Pacific cooperation, regional economic integration, stable supply chains, and cooperation on energy, food security, digital technology and AI.",
+          "target": "APEC members and Asia-Pacific cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "We should deepen institutional connectivity by harmonizing policies and regulations, deepening cooperation on cross-border payment, and keeping industrial and supply chains stable and unimpeded."
+        }
+      ],
+      "evidence_quote": "we should strengthen capacity building, promote regional cooperation on energy and food security",
+      "ai_announcement": {
+        "status": "legacy_security_ai",
+        "reason": "existing_ai_topic"
+      },
+      "ai_announcement_review_version": 1
+    },
+    "civilian_ai": {
+      "substantive": true,
+      "evidence_quote": "We should build an open ecosystem for innovation, encourage the broad application of AI, and promote the innovation-driven transformation and upgrading of industries.",
+      "headline": "Xi urges APEC economies to expand AI use and improve data governance",
+      "summary": "At the APEC leaders’ meeting in Shenzhen, Xi urged wider AI use in industry, stronger digital infrastructure, regional cooperation on data governance and secure cross-border data flows. China pledged $20 million for APEC cooperation and announced a Shenzhen research center."
+    },
+    "review_note": "Preserve the civilian AI proposal separately. The speech names desired outcomes but gives no specific risk or security measure for the seven legacy labels."
+  },
+  {
+    "id": "b58add6a225b585325f2",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202611/07/content_WS6aee87b5c6d00ca5f9a0e29b.html",
+    "reviewed_source_sha256": "6a462937d098a85cac9ec0ed146b1a219550f45974bd40315810f5efc6d0a9e1",
+    "source_evidence_fingerprint": "c0cdf9fc3927a209dd5601d204f5f7bf03d0974cb94e80af6177e9a6ffa69cfb",
+    "reviewed_source_text": "BEIJING, Nov. 6 -- A State Council executive meeting presided over by Chinese Premier Li Qiang on Friday called for strengthening confidence and stepping up policy implementation to ensure China fulfils its major economic and social development targets for the year. The meeting urged faster progress on the construction and implementation of major projects and the country's \"six networks\" of infrastructure, covering water, power, computing, communications, urban underground pipelines and logistics networks. It called for supporting enterprises in expanding investment in equipment upgrades and intangible assets, and strengthening links of consumption between online and offline markets, as well as urban and rural markets, to foster a virtuous cycle between investment and consumption. The meeting called for making full use of various policy funds, ensuring timely and full disbursement of payments to primary-level authorities and enterprises, and better coordinating fiscal and financial policies in boosting domestic demand. It stressed the need to keep employment stable, prevent risks and safeguard people's livelihoods, calling for stronger employment services for key groups and employment assistance for graduates in difficulty. The meeting urged intensified efforts to identify and address workplace safety risks to prevent major accidents, as well as continued efforts to defuse risks related to local government debt and small and medium-sized financial institutions. It called for improving mechanisms to stabilize the capital market, enhancing the stock market's inherent stability and promoting the stable and sound development of the capital market. The meeting stressed the importance of studying economic priorities for next year and strengthening policy coordination across years to sustain positive economic momentum. The meeting also heard a report on social assistance work, and called for further improvement to the social assistance system, noting that social assistance is an important institutional arrangement for ensuring a basic safety net for people's livelihoods. It underlined the significance of expanding the scope of social assistance to meet new needs and strengthening recipients' intrinsic motivation for self-development, while urging efforts to promote service-based social assistance, such as caregiving and other forms of support, to give people in need a greater sense of gain.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/07/content_WS6aee87b5c6d00ca5f9a0e29b.html",
+      "title": "Chinese premier chairs State Council executive meeting",
+      "published_at": "2026-11-06T16:00:00+00:00",
+      "source_text_chars": 2426,
+      "translated_text_chars": 2412
+    },
+    "quote_context": {
+      "evidence_quote": "The meeting called for strengthening confidence and stepping up policy implementation to ensure that China meets its major economic and social development targets for the year.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "State Council executive meeting",
+          "summary": "The meeting called for economic-target implementation, infrastructure investment, risk prevention in routine economic and workplace-safety domains, and improvements to the social-assistance system.",
+          "target": "China’s economic and social policy",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "The meeting called for accelerating the construction and implementation of major projects and the country’s “six networks” of infrastructure: water, power, computing, communications, urban underground pipelines and logistics."
+        }
+      ]
+    },
+    "review_note": "Restore the State Council attribution, original spelling and exact list of infrastructure networks.",
+    "quote_edits": {
+      "evidence_quote": "A State Council executive meeting presided over by Chinese Premier Li Qiang on Friday called for strengthening confidence and stepping up policy implementation to ensure China fulfils its major economic and social development targets for the year.",
+      "viewpoints[0].evidence_quote": "The meeting urged faster progress on the construction and implementation of major projects and the country's \"six networks\" of infrastructure, covering water, power, computing, communications, urban underground pipelines and logistics networks."
+    }
+  }
+]
