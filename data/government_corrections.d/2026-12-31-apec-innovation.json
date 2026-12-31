@@ -1,0 +1,36 @@
+[
+  {
+    "id": "c4365ef612d5791b3e62",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202611/18/content_WS6afd0f4ec6d00ca5f9a0e612.html",
+    "reviewed_source_sha256": "d1a86a05a70392212cacf584a09ef6c95222ecdb4310512db6bab7f0a87f5da6",
+    "source_evidence_fingerprint": "480b480480828bcc772e7d44e5185a5d2afcf56087f3e9487ee92c97418bfc0a",
+    "reviewed_source_text": "SHENZHEN, Nov. 18 -- Chinese President Xi Jinping on Wednesday called for efforts to inject momentum into innovation-driven growth for the Asia-Pacific to prosper together. Xi made the remarks while delivering a keynote speech at the APEC CEO Summit 2026 in Shenzhen, south China's Guangdong Province. Efforts should be made to develop sci-tech innovation partnerships, deepen cooperation in the digital economy and artificial intelligence, and promote green and low-carbon transition, Xi said.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/18/content_WS6afd0f4ec6d00ca5f9a0e612.html",
+      "title": "Xi calls for injecting momentum into innovation-driven growth for Asia-Pacific",
+      "published_at": "2026-11-17T16:00:00+00:00",
+      "source_text_chars": 494,
+      "translated_text_chars": 501
+    },
+    "quote_context": {
+      "evidence_quote": "He said efforts should be made to develop partnerships in science and technology innovation, deepen cooperation in the digital economy and artificial intelligence, and promote a green, low-carbon transition.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Chinese President Xi Jinping",
+          "summary": "Called for regional partnerships in innovation, digital economy and AI cooperation, and a green, low-carbon transition to support shared prosperity.",
+          "target": "Asia-Pacific economies",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "called for efforts to inject momentum into innovation-driven growth so that the Asia-Pacific can prosper together"
+        }
+      ]
+    },
+    "review_note": "Restore the two literal sentences of the APEC summit dispatch. Xi explicitly calls for deeper digital economy and AI cooperation. No separate security action.",
+    "quote_edits": {
+      "evidence_quote": "Efforts should be made to develop sci-tech innovation partnerships, deepen cooperation in the digital economy and artificial intelligence, and promote green and low-carbon transition, Xi said.",
+      "viewpoints[0].evidence_quote": "Chinese President Xi Jinping on Wednesday called for efforts to inject momentum into innovation-driven growth for the Asia-Pacific to prosper together."
+    }
+  }
+]
