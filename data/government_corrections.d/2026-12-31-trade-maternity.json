@@ -1,0 +1,71 @@
+[
+  {
+    "id": "b3d8d1f52a8edb0c1b0b",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202610/10/content_WS6aca3ea8c6d00ca5f9a0d9a7.html",
+    "reviewed_source_sha256": "048ac0b769245c9b1b7be2471e73bca329697bee6f9ff8cbec1c090113b85dfa",
+    "source_evidence_fingerprint": "9b0f43f68577f0243d314f708141cdda876f6b7562926fb0580ffe2ede55e2e6",
+    "reviewed_source_text": "BEIJING, Oct. 10 -- China and the European Union (EU) have reaffirmed their commitment to maintaining stable and balanced trade ties as key trading partners after a meeting of the China-EU trade and investment consultation mechanism, an official with China's commerce ministry said Saturday. Chinese Minister of Commerce Wang Wentao and European Commissioner for Trade and Economic Security Maros Sefcovic jointly chaired the second meeting of the consultation mechanism from Thursday to Friday in Beijing. The two sides confirmed that they would address trade and economic differences and each other's concerns in a balanced manner within the framework of World Trade Organization (WTO) rules, explore ways to deepen mutually beneficial cooperation, and promote balanced growth and further development in China-EU trade. Both sides agreed the consultation mechanism had been operating smoothly and efficiently, and that \"the successful convening of its second meeting marked a new beginning rather than an end,\" said the official. The outcomes agreed upon at the meeting demonstrated that China and the EU had both the willingness and the wisdom to manage and properly resolve differences through dialogue and consultation, effectively preventing tensions from escalating, the official said. The two sides held intensive consultations in a spirit of mutual respect, equality and mutual benefit, discussing in depth ways to address each other's concerns on an equal footing, expand two-way market access and promote dynamic balance in China-EU trade, covering topics including medical devices, cosmetics, pharmaceuticals, inverters, and agri-food products. According to the official, the two sides agreed to explore the possibility of reducing tariffs on certain goods within the framework of WTO rules, and hold a technical dialogue on the EU's Foreign Subsidies Regulation. In-depth discussions were also held on trade in electric and hybrid vehicles, which helped prevent further escalation, effectively safeguarded the actual export interests of Chinese companies and supported the stable development of China-EU trade in hybrid vehicles. Both sides reaffirmed their commitment to addressing each other's concerns regarding export controls. The EU side will continue to work toward making progress in resolving key licensing cases involving China in the dual-use sector, said the official. They agreed that China and the EU have significant potential for cooperation in new energy, artificial intelligence, trade in services, the digital economy, and green and low-carbon development, and that they could further explore new opportunities and expand areas of cooperation. China will continue to welcome EU companies investing and doing business in China and to improve its business environment, said the official. China also expects the EU to provide Chinese companies with a fair, transparent and predictable business environment, effectively protect their legitimate rights and interests, and strengthen their confidence and expectations regarding investment and business operations in the EU. Looking ahead, the two sides will step up efforts on key trade and economic issues of mutual concern and work together to implement the outcomes and agreements reached at the meeting, said the official. They also agreed to hold the third meeting of the mechanism in March 2027. In the meantime, they will maintain close communication at all levels, including through a ministerial-level video conference next January. It was agreed that stable and healthy China-EU economic and trade relations serve their shared interests and also inject certainty and positive momentum into global economic growth and the stability of industrial and supply chains, said the official.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/10/content_WS6aca3ea8c6d00ca5f9a0d9a7.html",
+      "title": "China, EU reaffirm stable, balanced ties as key trading partners: commerce ministry",
+      "published_at": "2026-10-09T16:00:00+00:00",
+      "source_text_chars": 3768,
+      "translated_text_chars": 3749
+    },
+    "quote_context": {
+      "evidence_quote": "Stable and healthy China-EU economic and trade relations serve their shared interests and also inject certainty and positive momentum into global economic growth and the stability of industrial and supply chains",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Chinese Ministry of Commerce official",
+          "summary": "China and the EU should manage trade differences through dialogue and maintain stable, balanced trade ties, which the official says support supply-chain stability.",
+          "target": "China-EU trade relationship",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China and the EU had both the willingness and the wisdom to manage and properly resolve differences through dialogue and consultation, effectively preventing tensions from escalating"
+        }
+      ]
+    },
+    "after_sector_exclusion": true,
+    "review_note": "Restore the original sentence with the attributed trade assessment and the lowercase adjective. AI appears only in a sector list.",
+    "quote_edits": {
+      "evidence_quote": "It was agreed that stable and healthy China-EU economic and trade relations serve their shared interests and also inject certainty and positive momentum into global economic growth and the stability of industrial and supply chains, said the official.",
+      "viewpoints[0].evidence_quote": "The outcomes agreed upon at the meeting demonstrated that China and the EU had both the willingness and the wisdom to manage and properly resolve differences through dialogue and consultation, effectively preventing tensions from escalating, the official said."
+    }
+  },
+  {
+    "id": "b417891b21324566e25f",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202611/23/content_WS6b042c1cc6d00ca5f9a0e934.html",
+    "reviewed_source_sha256": "c348c48aebc0f1ca79093c3a9117131405f6a259c1e44c197d2c9419f35e0502",
+    "source_evidence_fingerprint": "2e82be1fa9fa43b3395d9a32d272619cca57396f468931db36ea87fa005ccfe4",
+    "reviewed_source_text": "BEIJING, Nov. 23 -- China is stepping up efforts to develop maternity-friendly and child-friendly hospitals to make healthcare more convenient and satisfactory for pregnant women, new mothers and children, said the National Health Commission (NHC) on Monday. The NHC has issued a notice on strengthening the development and management of such hospitals, outlining a range of measures to improve medical services for women and children. Maternity-friendly hospitals will focus on making childbirth more comfortable by adding single- and double-occupancy rooms to maternity wards, providing more personalized, woman-centered care and moving toward round-the-clock pain relief during labor, according to the notice. Hospitals are also encouraged to step up fertility protection, improve care for women in early pregnancy, strengthen the prevention and treatment of birth defects, and enhance emergency care for critically ill pregnant women and newborns. Hospitals will also seek to make their facilities more child-friendly and to expand services built around convenience. They include one-stop outpatient care, appointment-based services and family-style wards. Hospitals are also required to better manage medical resources during seasonal surges in children's respiratory illnesses. The notice also calls for greater efforts to promote children's and adolescents' health in weight management, eye health, mental well-being, bone health and oral health. Hospitals are expected to strengthen relevant medical specialties and explore new ways to deliver care, it said. The move comes as China steps up efforts to strengthen its fertility support system and foster a birth-friendly society. The country recorded 7.92 million births in 2025, down 1.62 million from the previous year, according to the National Bureau of Statistics. By the end of 2025, China had 212.76 million children aged 0 to 14. Building a \"birth-friendly society\" has become a key focus of China's 15th Five-Year Plan (2026-2030). The outline sets out measures, including incentives to encourage births and efforts to reduce the costs of childbirth, childcare and education. China has also expanded services for expectant mothers. Lei Haichao, head of the NHC, said at a press conference in September that a total of 12,562 early pregnancy care clinics have been established, covering almost all counties, where women can receive counseling and other services in the early stages of pregnancy. Maternal and child health indicators have continued to improve. In 2025, China's maternal mortality rate and infant mortality rate dropped to 13.4 per 100,000 live births and 3.8 per 1,000 live births, respectively, placing China among the leaders in these indicators among upper-middle- and high-income countries and countries with populations exceeding 100 million. In terms of incentives, the country introduced a nationwide childcare subsidy program in 2025, offering an annual tax-free subsidy of 3,600 yuan (about 531 U.S. dollars) for each child under the age of three.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/23/content_WS6b042c1cc6d00ca5f9a0e934.html",
+      "title": "China steps up development of maternity-friendly, child-friendly hospitals",
+      "published_at": "2026-11-22T16:00:00+00:00",
+      "source_text_chars": 3038,
+      "translated_text_chars": 3046
+    },
+    "quote_context": {
+      "evidence_quote": "The NHC has issued a notice on strengthening the development and management of these hospitals, outlining a range of measures to improve medical services for women and children.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "National Health Commission (NHC)",
+          "summary": "The commission issued measures to improve maternity and child hospital services and care.",
+          "target": "Maternity-friendly and child-friendly hospitals",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "The NHC has issued a notice on strengthening the development and management of these hospitals, outlining a range of measures to improve medical services for women and children."
+        }
+      ]
+    },
+    "review_note": "Restore the original NHC wording in both quotations. The commission refers to such hospitals.",
+    "quote_edits": {
+      "evidence_quote": "The NHC has issued a notice on strengthening the development and management of such hospitals, outlining a range of measures to improve medical services for women and children.",
+      "viewpoints[0].evidence_quote": "The NHC has issued a notice on strengthening the development and management of such hospitals, outlining a range of measures to improve medical services for women and children."
+    }
+  }
+]
