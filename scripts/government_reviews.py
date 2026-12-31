@@ -360,6 +360,7 @@ def reviewed_quote_patch(item, correction, *, legacy_excerpt=False, prior_viewpo
         prior = {"status":"excluded", "reason":"no_ai_in_saved_monitor_record"}
         exclusion = {"status":"excluded", "reason":"passing_sector_or_agenda_list"}
         if ((item.get("id"), digest) not in {
+                    ("c15fecb228fe25892d82", "e0431587b88d7ceadffa110a26a5b46013b499c195ac898619844fa7fc4e89cc"),
                     ("703ea3851905777023e4", "a23e702fba71f782e5e342bce8f31129d37b7f36fd3fd04214d44523d8f1d106"),
                     ("a71a4d529a3bcc2e3c04", "16868b36066b9ba58f4a1dc951262351d9910d4a362c009fcd47ea8008d923f4"),
                 }

@@ -28,7 +28,14 @@ class StandardsSteinmeier(unittest.TestCase):
                     self.assertEqual(apply_confirmed_corrections([changed], [step]), ([],[ident]))
                 else:
                     self.assertEqual(row['english_summary'], original['english_summary'])
-                for field in ('topics','ai_announcement','short_rationale'):
+                if ident == 'c15fecb228fe25892d82':
+                    self.assertEqual(row['ai_announcement'], dict(status='excluded',reason='passing_sector_or_agenda_list'))
+                    self.assertEqual(row['ai_announcement_source_reviewed_sha256'], pin['reviewed_source_sha256'])
+                    later = dict(original, ai_announcement={'status':'included'})
+                    self.assertEqual(apply_confirmed_corrections([later], [step]), ([],[ident]))
+                else:
+                    self.assertEqual(row['ai_announcement'],original['ai_announcement'])
+                for field in ('topics','short_rationale'):
                     self.assertEqual(row[field], original[field])
                 for old, new in zip(original['viewpoints'], row['viewpoints']):
                     self.assertEqual(new, dict(old, evidence_quote=new['evidence_quote']))
