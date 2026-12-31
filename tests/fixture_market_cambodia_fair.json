@@ -1,0 +1,174 @@
+{
+  "a656dd0e63ec91e04940": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/26/content_WS6b07f4ccc6d00ca5f9a0e9fe.html",
+    "title": "China accelerates building of unified electricity market with new green power trading mechanism",
+    "published_at": "2026-11-25T16:00:00+00:00",
+    "published_date": "2026-11-26",
+    "publication_precision": "day",
+    "id": "a656dd0e63ec91e04940",
+    "english_summary": "China launched a unified-rule green power trading mechanism linking provincial and inter-provincial markets. Its first round cleared 6.2 billion kWh for 1,615 participants, supporting more efficient renewable-energy trading as part of the country’s goal to establish a unified national electricity market by 2030.",
+    "relevance": "related",
+    "topics": [
+      "energy",
+      "climate_environment"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "The new mechanism combines the two tiers, enabling more efficient matching of wind and solar power from resource-rich northwest China with demand in major electricity-consuming regions in the east.",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "China’s State Grid and the article’s official sources",
+        "summary": "China launched unified green-power trading rules to simplify cross-regional renewable electricity transactions, support matching renewable supply with demand, and advance national electricity-market integration and emissions goals.",
+        "target": "Unified green-power trading and the national electricity market",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "The move marks further progress in the country’s efforts to build a unified national electricity market."
+      }
+    ],
+    "confidence": 0.96,
+    "short_rationale": "The article describes a concrete energy-market mechanism for trading renewable electricity and reports its contribution to China’s emissions-reduction goals. This directly supports energy and climate/environment topics; no distinct actor role is evidenced.",
+    "ticker_message": "China launches unified green-power trading to improve renewable electricity access and support emissions-reduction goals.",
+    "related": true,
+    "primary_narrative": "energy",
+    "secondary_narratives": [
+      "climate_environment"
+    ],
+    "classification_status": "provisional",
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 2451,
+    "translated_text_chars": 2497,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "a65da002e617b526ae41": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/05/content_WS6aebe989c6d00ca5f9a0e1ba.html",
+    "title": "China backs Cambodia on development path suited to its national conditions: top diplomat",
+    "published_at": "2026-11-04T16:00:00+00:00",
+    "published_date": "2026-11-05",
+    "publication_precision": "day",
+    "id": "a65da002e617b526ae41",
+    "english_summary": "Wang Yi and Prak Sokhonn discussed bilateral strategic ties, development corridors, practical cooperation, and action against online gambling and telecommunications fraud. Sokhonn reaffirmed Cambodia’s one-China position and welcomed China’s role in encouraging peaceful dialogue over the Cambodia-Thailand dispute.",
+    "relevance": "related",
+    "topics": [
+      "diplomacy_alliances",
+      "terrorism_organised_crime",
+      "sovereignty_borders"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "Both sides should maintain a vigorous crackdown on telecommunications and online fraud and ensure that such crimes never return, Wang stressed.",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Wang Yi",
+        "summary": "China offered strategic support to Cambodia, called for coordination on shared interests and cooperation against telecommunications and online fraud.",
+        "target": "Cambodia and bilateral cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "China, as Cambodia’s most reliable strategic anchor, will continue to firmly support Cambodia in pursuing a development path suited to its national conditions"
+      },
+      {
+        "speaker": "Prak Sokhonn",
+        "summary": "Cambodia supported China’s one-China position and peaceful national reunification, and expressed willingness to deepen law-enforcement and security cooperation.",
+        "target": "China and cross-strait sovereignty",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Cambodia reaffirmed its commitment to the one-China principle, supported China’s cause of peaceful national reunification, and opposed “Taiwan independence” in any form."
+      },
+      {
+        "speaker": "Prak Sokhonn",
+        "summary": "He characterized China’s approach to the Cambodia-Thailand dispute as constructive and supportive of peaceful dialogue.",
+        "target": "Cambodia-Thailand dispute",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "it embodied China’s constructive position in resolving the Cambodia-Thailand dispute through peace and dialogue."
+      }
+    ],
+    "confidence": 0.91,
+    "short_rationale": "The report describes bilateral security cooperation against telecommunications and online fraud, plus an explicit position on Taiwan and peaceful national reunification. These are substantive transnational-crime and sovereignty issues; routine infrastructure and development cooperation is not independently treated as security framing.",
+    "ticker_message": "China and Cambodia pledge security cooperation against online fraud as Cambodia backs China’s one-China position.",
+    "related": true,
+    "primary_narrative": "diplomacy_alliances",
+    "secondary_narratives": [
+      "terrorism_organised_crime",
+      "sovereignty_borders"
+    ],
+    "classification_status": "provisional",
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 2467,
+    "translated_text_chars": 2422,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "a71a4d529a3bcc2e3c04": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/05/content_WS6aec6eecc6d00ca5f9a0e1c7.html",
+    "title": "China's Canton Fair draws record overseas buyers in 70th year",
+    "published_at": "2026-11-04T16:00:00+00:00",
+    "published_date": "2026-11-05",
+    "publication_precision": "day",
+    "id": "a71a4d529a3bcc2e3c04",
+    "classification_status": "provisional",
+    "english_summary": "The 140th Canton Fair drew a record 352,000 overseas buyers. The event highlighted China’s manufacturing capabilities, technological innovation and green products, while participants described its role in connecting suppliers with global buyers and supporting international cooperation.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "The fair’s enduring vitality fully demonstrates that China’s development benefits the world",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Juan Camilo Basto, council member of the Colombian-Chinese Chamber of Investment and Commerce",
+        "summary": "He says the fair connects buyers with long-standing suppliers and cannot be replaced by online platforms.",
+        "target": "The Canton Fair and its role in supplier relationships",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "No online platform can replace the Canton Fair."
+      },
+      {
+        "speaker": "Michael Jensen, Asia general manager of Denmark’s F&H Group",
+        "summary": "He says the fair has developed into a platform for collaborative innovation and that Chinese manufacturing is reliable and responsive.",
+        "target": "The Canton Fair and Chinese manufacturing",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Chinese manufacturing remains stable in supply, quick to iterate and reliable in delivery"
+      },
+      {
+        "speaker": "Zhou Mi, researcher at the Chinese Academy of International Trade and Economic Cooperation",
+        "summary": "He says the fair promotes mutually beneficial cooperation and China's development benefits the world.",
+        "target": "The Canton Fair and China's development",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "The Canton Fair accelerates win-win cooperation between China and the world"
+      }
+    ],
+    "confidence": 0.97,
+    "short_rationale": "The article reports trade-fair attendance, manufacturing innovation, supply-chain reliability, and export growth, but states no strategic vulnerability, essential-system risk, or security protection measure.",
+    "ticker_message": "The Canton Fair drew record overseas attendance as exhibitors showcased Chinese products and manufacturing.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": true,
+    "calibration_item": false,
+    "source_text_chars": 2882,
+    "translated_text_chars": 2880,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  }
+}

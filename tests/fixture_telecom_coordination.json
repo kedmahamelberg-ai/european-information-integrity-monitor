@@ -1,0 +1,62 @@
+{
+  "ac7e03a2c893359b2aee": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/17/content_WS6afc5198c6d00ca5f9a0e5cf.html",
+    "title": "Chinese police chief meets Vietnamese counterpart",
+    "published_at": "2026-11-16T16:00:00+00:00",
+    "published_date": "2026-11-17",
+    "publication_precision": "day",
+    "id": "ac7e03a2c893359b2aee",
+    "classification_status": "provisional",
+    "english_summary": "China’s Wang Xiaohong met Vietnam’s Luong Tam Quang in Shenzhen, presented him with the Gold Great Wall Commemorative Medal, and called for closer law-enforcement and security cooperation. Quang voiced Vietnam’s willingness to strengthen coordination with China.",
+    "relevance": "related",
+    "topics": [
+      "cyber",
+      "information_influence",
+      "terrorism_organised_crime",
+      "diplomacy_alliances"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "He called for sustained efforts to deepen practical cooperation in law enforcement and security, focusing on safeguarding political security and combating telecommunications and online fraud.",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Wang Xiaohong",
+        "summary": "Called for sustained China–Vietnam law-enforcement and security cooperation, including safeguarding political security and combating telecommunications and online fraud.",
+        "target": "China–Vietnam security cooperation and telecommunications and online fraud",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "He called for sustained efforts to deepen practical cooperation in law enforcement and security, focusing on safeguarding political security and combating telecommunications and online fraud."
+      },
+      {
+        "speaker": "Luong Tam Quang",
+        "summary": "Expressed willingness to strengthen coordination with China on law enforcement and security cooperation.",
+        "target": "China–Vietnam law-enforcement and security cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Quang expressed willingness to strengthen solidarity and coordination with China to make further progress in law enforcement and security cooperation."
+      }
+    ],
+    "confidence": 0.91,
+    "short_rationale": "The report describes explicit bilateral security and law-enforcement cooperation, including efforts against online and telecommunications fraud. Both officials express positions, but no specific preparation, threat, or coercive act is reported.",
+    "ticker_message": "China and Vietnam call for deeper security cooperation and joint action against online and telecommunications fraud.",
+    "related": true,
+    "primary_narrative": "cyber",
+    "secondary_narratives": [
+      "information_influence",
+      "terrorism_organised_crime",
+      "diplomacy_alliances"
+    ],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 1721,
+    "translated_text_chars": 1374,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  }
+}

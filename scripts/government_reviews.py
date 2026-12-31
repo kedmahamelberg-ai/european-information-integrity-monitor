@@ -433,6 +433,97 @@ def reviewed_quote_patch(item, correction, *, legacy_excerpt=False, prior_viewpo
                 or {key: item.get(key) for key in revised} not in (prior_copy, revised)):
             return None
         patch.update(revised)
+    if "civilian_summit_before" in correction:
+        # Legacy hybrid-4 conflated an AI position with a security action.
+        # Require the exact source, former labels and independent AI decision.
+        prior = correction["civilian_summit_before"]
+        fields = {"related", "relevance", "topics", "primary_narrative", "secondary_narratives",
+                  "short_rationale", "ai_announcement", "ai_announcement_source_reviewed_sha256"}
+        if item.get("id") == "a5b20dbff694aaba6c32":
+            fields.update({"english_summary", "ticker_message"})
+        if (not isinstance(prior, dict) or set(prior) != fields or before["roles"]
+                or item.get("topic_evidence") or item.get("ai_announcement_attempt")
+                or item.get("classifier_prompt_version") != "government-hybrid-4"
+                or item.get("ai_announcement_review_version") != 1
+                or prior["ai_announcement_source_reviewed_sha256"] is not None):
+            return None
+        revised = dict(related=False, relevance="not_related", topics=[],
+                       primary_narrative="none_unclear", secondary_narratives=[])
+        if (item.get("id"), digest) == ("a4db83995e5414b97cb7", "b325f2907aa098e9f5e3512b38e210df93ada2057f0a76344284f796dc88210b"):
+            if (prior["topics"] != ["artificial_intelligence", "energy", "diplomacy_alliances"]
+                    or prior["ai_announcement"] != {"status":"legacy_security_ai","reason":"existing_ai_topic"}
+                    or set(edits) != {"evidence_quote", "viewpoints[0].evidence_quote", "viewpoints[1].evidence_quote"}
+                    or "boost cooperation" not in after["evidence_quote"]
+                    or "accelerate cooperation" not in after["viewpoints"][1]["evidence_quote"]):
+                return None
+            revised.update(short_rationale="Li and Albanese each backed closer commercial and technological cooperation. Neither identified a security risk or protective action.",
+                           ai_announcement_source_reviewed_sha256=digest,
+                           ai_announcement=dict(status="included", evidence_quote=after["evidence_quote"],
+                               headline="Li and Albanese back closer China–Australia cooperation on AI",
+                               summary="At their Beijing meeting, Li Qiang called for closer cooperation on AI and green development. Anthony Albanese said Australia wanted to accelerate work with China on AI, clean energy and electric vehicles."))
+        elif (item.get("id"), digest) == ("a5b20dbff694aaba6c32", "64f3f28f268d1bd1d10e612248b4213e8199abc58dd7a14291ebb14b3392181d"):
+            if (prior["topics"] != ["artificial_intelligence", "diplomacy_alliances"]
+                    or prior["ai_announcement"] != {"status":"legacy_security_ai","reason":"existing_ai_topic"}
+                    or set(edits) != {"evidence_quote", "viewpoints[0].evidence_quote", "viewpoints[1].evidence_quote"}
+                    or "China is willing" not in after["evidence_quote"]
+                    or "Singapore is willing" not in after["viewpoints"][1]["evidence_quote"]):
+                return None
+            summary = ("Ding Xuexiang proposed expanding China’s cooperation with Singapore on AI, digital technology and green industries. "
+                       "Gan Kim Yong backed closer work on AI, services and connectivity. The meetings produced 29 outcomes across several fields.")
+            revised.update(short_rationale="Both speakers proposed closer civilian cooperation on AI. Neither described a security measure or alliance.",
+                           english_summary=summary,
+                           ticker_message="Ding and Gan back closer cooperation between China and Singapore on AI and the digital economy.",
+                           ai_announcement_source_reviewed_sha256=digest,
+                           ai_announcement=dict(status="included", evidence_quote=after["evidence_quote"],
+                               headline="China and Singapore seek closer cooperation on AI",
+                               summary=summary))
+        elif (item.get("id"), digest) == ("a532960779f643fcc95a", "f93a2c5145e66a389c63c7b9e35c01ede90de8ff36bb79c3374c8c0721a2b756"):
+            if (prior["topics"] != ["diplomacy_alliances", "economic_financial_security", "technology_supply_chains",
+                                    "energy", "food_security", "health_biosecurity", "climate_environment"]
+                    or set(edits) != {"evidence_quote"} or prior["ai_announcement"].get("status") != "included"
+                    or prior["ai_announcement"].get("evidence_quote") != after["evidence_quote"]):
+                return None
+            revised.update(short_rationale="Xi promoted trade, AI cooperation and green growth. His calls for dialogue and steady supply chains identified no specific threat or protective measure.")
+        else:
+            return None
+        if {k:item.get(k) for k in fields} not in (prior, {**prior, **revised}):
+            return None
+        patch.update(revised)
+    if "green_market_before" in correction:
+        # A quantified mitigation measure can coexist with ordinary energy trading.
+        prior = correction["green_market_before"]
+        fields = {"topics", "primary_narrative", "secondary_narratives", "short_rationale"}
+        if (item.get("id") != "a656dd0e63ec91e04940"
+                or digest != "436dece156c94928636fb2196593aad4bab513a83aef38967443fd9de0b26227"
+                or not isinstance(prior, dict) or set(prior) != fields
+                or prior["topics"] != ["energy", "climate_environment"]
+                or item.get("topic_evidence") or before["roles"] or item.get("related") is not True
+                or set(edits) != {"evidence_quote", "viewpoints[0].evidence_quote"}
+                or "carbon dioxide emissions" not in after["evidence_quote"]):
+            return None
+        revised = dict(topics=["climate_environment"], primary_narrative="climate_environment",
+                       secondary_narratives=[],
+                       short_rationale="State Grid estimates the carbon savings from replacing fossil generation with renewable power. The trading rules simplify purchases without identifying a threat to electricity supply.")
+        if {key:item.get(key) for key in fields} not in (prior, revised):
+            return None
+        patch.update(revised)
+    if "telecom_before" in correction:
+        prior = correction["telecom_before"]
+        fields = {"topics", "primary_narrative", "secondary_narratives", "short_rationale", "ticker_message"}
+        if (item.get("id") != "ac7e03a2c893359b2aee"
+                or digest != "0c2ff7674959b963c6619ea6596dc70f334aa7b965b43858ea032924d6eeed55"
+                or not isinstance(prior, dict) or set(prior) != fields
+                or prior["topics"] != ["cyber", "information_influence", "terrorism_organised_crime", "diplomacy_alliances"]
+                or item.get("topic_evidence") or before["roles"] or item.get("related") is not True
+                or set(edits) != {"evidence_quote", "viewpoints[0].evidence_quote", "viewpoints[1].evidence_quote"}):
+            return None
+        revised = dict(topics=["cyber", "terrorism_organised_crime", "diplomacy_alliances"],
+                       primary_narrative="cyber", secondary_narratives=["terrorism_organised_crime", "diplomacy_alliances"],
+                       ticker_message="Wang urges cooperation against telecom and online fraud. Quang backs closer security coordination.",
+                       short_rationale="Wang called for bilateral law enforcement against telecom and online fraud. Quang supported closer security coordination. The ministers identified no influence operation.")
+        if {key:item.get(key) for key in fields} not in (prior, revised):
+            return None
+        patch.update(revised)
     if "crossing_scope_before" in correction:
         # Keep the original label decision and literal excerpts bound together.
         # Neither a border crossing nor broad cooperation establishes a

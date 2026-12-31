@@ -1,0 +1,144 @@
+[
+  {
+    "id": "a656dd0e63ec91e04940",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202611/26/content_WS6b07f4ccc6d00ca5f9a0e9fe.html",
+    "reviewed_source_sha256": "436dece156c94928636fb2196593aad4bab513a83aef38967443fd9de0b26227",
+    "source_evidence_fingerprint": "7905fba5c9996d6f7128c90d1d590861844cb53a1b4d9990cbd300d6f92e572e",
+    "reviewed_source_text": "BEIJING, Nov. 26 -- China on Thursday launched its first green power trade endeavor under a mechanism that places inter-provincial and intra-provincial green power markets under a single set of rules, marking the latest progress in the country's efforts to build a unified national electricity market. The first trade drew 1,615 market participants in northwest and east China and cleared 6.2 billion kWh of green electricity, equivalent to cutting nearly 5 million tonnes of carbon dioxide emissions by replacing fossil-fuel generation, according to State Grid. Green power refers to electricity generated from renewable sources. In China's green power trading, the electricity is traded together with its environmental value, and a green certificate is transferred with each transaction, allowing buyers to credibly claim renewable energy consumption. This assigns an economic value to the environmental attributes of renewable electricity, rewarding clean generation and promoting green consumption. Previously, green power trading was organized separately at the inter-provincial and intra-provincial levels, requiring participants to declare and clear separately under each layer and making a unified price signal hard to form. The new mechanism merges the two tiers, so that wind and solar supply in the resource-rich northwest is matched more efficiently with demand from major electricity-consuming regions in east China. For power generators, the new mechanism simplifies market access and creates a clearer price signal, allowing them to focus on project performance and risk management rather than navigating separate market tiers. For buyers, it enables one-stop procurement across regions, reducing the complexity of sourcing green power via different channels. This move follows guidelines issued in February by the State Council, which set the goal of basically establishing a unified national electricity market by 2030, with market-based trading accounting for about 70 percent of total electricity consumption. China's green power trading market opened in 2021. Since then, authorities have approved pilots at power exchange centers in Beijing, south China's Guangzhou and Inner Mongolia Autonomous Region in north China, achieving notable progress, according to the National Energy Administration. The country has set the dual carbon goals of peaking carbon dioxide emissions before 2030 and achieving carbon neutrality before 2060.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/26/content_WS6b07f4ccc6d00ca5f9a0e9fe.html",
+      "title": "China accelerates building of unified electricity market with new green power trading mechanism",
+      "published_at": "2026-11-25T16:00:00+00:00",
+      "source_text_chars": 2451,
+      "translated_text_chars": 2497
+    },
+    "quote_context": {
+      "evidence_quote": "The new mechanism combines the two tiers, enabling more efficient matching of wind and solar power from resource-rich northwest China with demand in major electricity-consuming regions in the east.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "China’s State Grid and the article’s official sources",
+          "summary": "China launched unified green-power trading rules to simplify cross-regional renewable electricity transactions, support matching renewable supply with demand, and advance national electricity-market integration and emissions goals.",
+          "target": "Unified green-power trading and the national electricity market",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "The move marks further progress in the country’s efforts to build a unified national electricity market."
+        }
+      ]
+    },
+    "green_market_before": {
+      "topics": [
+        "energy",
+        "climate_environment"
+      ],
+      "primary_narrative": "energy",
+      "secondary_narratives": [
+        "climate_environment"
+      ],
+      "short_rationale": "The article describes a concrete energy-market mechanism for trading renewable electricity and reports its contribution to China’s emissions-reduction goals. This directly supports energy and climate/environment topics; no distinct actor role is evidenced."
+    },
+    "review_note": "Separate quantified carbon mitigation from unsupported energy security. Preserve the estimated equivalence and exact market language.",
+    "quote_edits": {
+      "evidence_quote": "The first trade drew 1,615 market participants in northwest and east China and cleared 6.2 billion kWh of green electricity, equivalent to cutting nearly 5 million tonnes of carbon dioxide emissions by replacing fossil-fuel generation, according to State Grid.",
+      "viewpoints[0].evidence_quote": "The new mechanism merges the two tiers, so that wind and solar supply in the resource-rich northwest is matched more efficiently with demand from major electricity-consuming regions in east China."
+    }
+  },
+  {
+    "id": "a65da002e617b526ae41",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202611/05/content_WS6aebe989c6d00ca5f9a0e1ba.html",
+    "reviewed_source_sha256": "cdc6507d18a498a331fdd70fb417750443966dc9753532989c099193da452ec7",
+    "source_evidence_fingerprint": "3e5de6b5835706907c9060b703273687b65e61668e34a9663da7ba2bd4197903",
+    "reviewed_source_text": "Chinese Foreign Minister Wang Yi, also a member of the Political Bureau of the Communist Party of China Central Committee, meets with Cambodian Deputy Prime Minister and Foreign Minister Prak Sokhonn, who is here for the 11th Lancang-Mekong Cooperation (LMC) Foreign Ministers' Meeting, in Beijing, capital of China, Nov. 4, 2026. [Photo/Xinhua] BEIJING, Nov. 4 -- China, as Cambodia's most reliable strategic anchor, will continue to firmly support Cambodia in pursuing a development path suited to its national conditions, Chinese Foreign Minister Wang Yi said on Wednesday. Wang, also a member of the Political Bureau of the Communist Party of China (CPC) Central Committee, made the remarks when meeting with Cambodian Deputy Prime Minister and Foreign Minister Prak Sokhonn, who is in China for the 11th Lancang-Mekong Cooperation (LMC) Foreign Ministers' Meeting. China stands ready to strengthen strategic communication with Cambodia, jointly meet external challenges and better promote each other's modernization drive, Wang said. Wang called on both sides to make solid preparations for high-level exchanges in the next stage and safeguard the shared strategic interests of both countries, promote the development of the Industrial Development Corridor and the Fish and Rice Corridor and deepen pragmatic cooperation in infrastructure, agriculture and other fields. Both sides should sustain a tough crackdown on telecom and online fraud and ensure such crimes never stage a comeback, Wang stressed, calling on both sides to step up coordination on multilateral platforms. Prak Sokhonn said he appreciates China's invitation for the Cambodian and Thai foreign ministers to hold an informal tea talk, which embodies China's constructive position of settling the Cambodia-Thailand dispute through peace and dialogue. Hailing China's important role in the LMC, Prak Sokhonn said China is Cambodia's most trusted partner, adding that Cambodia reaffirms its commitment to the one-China principle, supports China's great cause of peaceful national reunification, and opposes \"Taiwan independence\" in any form. Cambodia is willing to work with China to deliver on the important consensus reached by the leaders of the two countries, strengthen alignment of development strategies between the two sides, keep up the crackdown on online gambling and telecom fraud crimes, and continuously elevate bilateral law enforcement and security cooperation, Prak Sokhonn said.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/05/content_WS6aebe989c6d00ca5f9a0e1ba.html",
+      "title": "China backs Cambodia on development path suited to its national conditions: top diplomat",
+      "published_at": "2026-11-04T16:00:00+00:00",
+      "source_text_chars": 2467,
+      "translated_text_chars": 2422
+    },
+    "quote_context": {
+      "evidence_quote": "Both sides should maintain a vigorous crackdown on telecommunications and online fraud and ensure that such crimes never return, Wang stressed.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Wang Yi",
+          "summary": "China offered strategic support to Cambodia, called for coordination on shared interests and cooperation against telecommunications and online fraud.",
+          "target": "Cambodia and bilateral cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China, as Cambodia’s most reliable strategic anchor, will continue to firmly support Cambodia in pursuing a development path suited to its national conditions"
+        },
+        {
+          "speaker": "Prak Sokhonn",
+          "summary": "Cambodia supported China’s one-China position and peaceful national reunification, and expressed willingness to deepen law-enforcement and security cooperation.",
+          "target": "China and cross-strait sovereignty",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Cambodia reaffirmed its commitment to the one-China principle, supported China’s cause of peaceful national reunification, and opposed “Taiwan independence” in any form."
+        },
+        {
+          "speaker": "Prak Sokhonn",
+          "summary": "He characterized China’s approach to the Cambodia-Thailand dispute as constructive and supportive of peaceful dialogue.",
+          "target": "Cambodia-Thailand dispute",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "it embodied China’s constructive position in resolving the Cambodia-Thailand dispute through peace and dialogue."
+        }
+      ]
+    },
+    "review_note": "Restore speaker-specific literal evidence. The final paragraph explicitly supports bilateral law enforcement cooperation on fraud, independently of the tea talk. Preserve that topic.",
+    "quote_edits": {
+      "evidence_quote": "Both sides should sustain a tough crackdown on telecom and online fraud and ensure such crimes never stage a comeback, Wang stressed, calling on both sides to step up coordination on multilateral platforms.",
+      "viewpoints[0].evidence_quote": "China, as Cambodia's most reliable strategic anchor, will continue to firmly support Cambodia in pursuing a development path suited to its national conditions, Chinese Foreign Minister Wang Yi said on Wednesday.",
+      "viewpoints[1].evidence_quote": "Cambodia reaffirms its commitment to the one-China principle, supports China's great cause of peaceful national reunification, and opposes \"Taiwan independence\" in any form.",
+      "viewpoints[2].evidence_quote": "Prak Sokhonn said he appreciates China's invitation for the Cambodian and Thai foreign ministers to hold an informal tea talk, which embodies China's constructive position of settling the Cambodia-Thailand dispute through peace and dialogue."
+    }
+  },
+  {
+    "id": "a71a4d529a3bcc2e3c04",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202611/05/content_WS6aec6eecc6d00ca5f9a0e1c7.html",
+    "reviewed_source_sha256": "16868b36066b9ba58f4a1dc951262351d9910d4a362c009fcd47ea8008d923f4",
+    "source_evidence_fingerprint": "5748570a8e1d001bb77494f425d845414420d8ede19015654dc73a26fc820edb",
+    "reviewed_source_text": "GUANGZHOU, Nov. 4 -- The 140th China Import and Export Fair, known as the Canton Fair, closed Wednesday, after drawing 352,000 overseas buyers from 219 countries and regions -- up 12.2 percent from the previous session and marking a record high in the event's 70-year history. Since its inaugural session in 1957, which attracted just over 1,200 buyers, the fair has grown into China's largest and longest-running international trade event. Over the years, buyers from more than 220 countries and regions have attended, with cumulative transaction volume reaching 1.6 trillion U.S. dollars. For many buyers, the trade fair serves as a conduit linking China's industrial capabilities with global market demand. They say China's comprehensive, stable, efficient supply chain offers rare certainty as trade barriers raise costs and threaten supply chain stability. \"The majority of our member companies source their suppliers through the Canton Fair, and they have long been partners who have grown together,\" said Juan Camilo Basto, a council member of the Colombian-Chinese Chamber of Investment and Commerce. \"No online platform can replace the Canton Fair. It makes cooperation more grounded and friendship more meaningful.\" The fair also showcases the transformation of Chinese manufacturing, with innovation and green development taking an increasingly prominent role. More than 32,000 exhibitors presented 4.88 million products, 64 percent of which applied technologies such as the industrial internet and AI. Exhibits ranged from dexterous robotic hands to PV curtain walls. New and green products accounted for 23.2 percent and 26 percent of the exhibits, respectively, both record highs. For longtime participants, the fair's evolution reflects broader changes in China's manufacturing sector. Michael Jensen, the Asia general manager of Denmark's F&H Group, first visited the Canton Fair in 1998 and has since attended about 40 sessions. He said the fair has evolved from a sourcing platform into one that facilitates collaborative innovation. With AI and other technologies, Chinese product development has accelerated, and Chinese manufacturing remains stable in supply, quick to iterate and reliable in delivery, he said. The changes showcased at the fair come amid China's high-quality foreign trade expansion, which is creating new opportunities for the world. The country's total imports and exports rose 18.8 percent year on year to 39.94 trillion yuan in the January-September period. \"The Canton Fair accelerates win-win cooperation between China and the world,\" said Zhou Mi, a researcher at the Chinese Academy of International Trade and Economic Cooperation under the Ministry of Commerce. As an effective platform for China to expand high-standard opening up, the fair's enduring vitality fully demonstrates that China's development benefits the world, he said.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/05/content_WS6aec6eecc6d00ca5f9a0e1c7.html",
+      "title": "China's Canton Fair draws record overseas buyers in 70th year",
+      "published_at": "2026-11-04T16:00:00+00:00",
+      "source_text_chars": 2882,
+      "translated_text_chars": 2880
+    },
+    "quote_context": {
+      "evidence_quote": "The fair’s enduring vitality fully demonstrates that China’s development benefits the world",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Juan Camilo Basto, council member of the Colombian-Chinese Chamber of Investment and Commerce",
+          "summary": "He says the fair connects buyers with long-standing suppliers and cannot be replaced by online platforms.",
+          "target": "The Canton Fair and its role in supplier relationships",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "No online platform can replace the Canton Fair."
+        },
+        {
+          "speaker": "Michael Jensen, Asia general manager of Denmark’s F&H Group",
+          "summary": "He says the fair has developed into a platform for collaborative innovation and that Chinese manufacturing is reliable and responsive.",
+          "target": "The Canton Fair and Chinese manufacturing",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Chinese manufacturing remains stable in supply, quick to iterate and reliable in delivery"
+        },
+        {
+          "speaker": "Zhou Mi, researcher at the Chinese Academy of International Trade and Economic Cooperation",
+          "summary": "He says the fair promotes mutually beneficial cooperation and China's development benefits the world.",
+          "target": "The Canton Fair and China's development",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "The Canton Fair accelerates win-win cooperation between China and the world"
+        }
+      ]
+    },
+    "review_note": "Use the literal attendance statement rather than a paraphrase. The technology statistic combines AI with other technologies. Commercial reliability alone does not establish strategic dependence.",
+    "quote_edits": {
+      "evidence_quote": "The 140th China Import and Export Fair, known as the Canton Fair, closed Wednesday, after drawing 352,000 overseas buyers from 219 countries and regions -- up 12.2 percent from the previous session and marking a record high in the event's 70-year history."
+    }
+  }
+]
