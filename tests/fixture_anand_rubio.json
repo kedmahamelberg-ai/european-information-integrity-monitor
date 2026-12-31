@@ -1,0 +1,97 @@
+{
+  "c8ba611270c860fc3a6e": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/18/content_WS6afd1a5bc6d00ca5f9a0e61b.html",
+    "title": "Chinese FM meets Canadian counterpart",
+    "published_at": "2026-11-17T16:00:00+00:00",
+    "published_date": "2026-11-18",
+    "publication_precision": "day",
+    "id": "c8ba611270c860fc3a6e",
+    "classification_status": "provisional",
+    "english_summary": "Wang Yi and Anita Anand discussed China-Canada relations, cooperation in trade, finance, technology, tourism and energy, and coordination on multilateral platforms. Both sides expressed support for strengthening bilateral ties and promoting regional and global stability and prosperity.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "Canada is also willing to strengthen communication and coordinate positions with China on multilateral platforms to jointly uphold regional and global stability and prosperity.",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Wang Yi",
+        "summary": "Called for implementing leaders’ consensus and advancing the China-Canada partnership, and said China supports Canada’s contributions to multilateralism and Asia-Pacific cooperation.",
+        "target": "China-Canada relations and regional cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "He called for concrete steps to implement that consensus, further develop the China-Canada new strategic partnership, and bring stability to a turbulent world."
+      },
+      {
+        "speaker": "Anita Anand",
+        "summary": "Said Canada was ready to expand bilateral cooperation and coordinate with China on multilateral platforms.",
+        "target": "China-Canada relations and international cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Canada is ready to work with China to set more ambitious goals and strengthen comprehensive cooperation in areas including trade, finance, science and technology, tourism, and energy, she said."
+      }
+    ],
+    "confidence": 0.96,
+    "short_rationale": "The article reports a routine bilateral meeting and broad cooperation intentions. References to regional and global stability are general diplomatic language, without a concrete security action, risk, or resilience measure.",
+    "ticker_message": "China and Canada discuss expanding bilateral cooperation and coordination on multilateral issues.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 1936,
+    "translated_text_chars": 1821,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "c9a69aa50ae3f9b99a04": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/12/content_WS6af51d76c6d00ca5f9a0e3a1.html",
+    "title": "Chinese FM holds positive, constructive phone talks with Rubio on China-U.S. ties",
+    "published_at": "2026-11-11T16:00:00+00:00",
+    "published_date": "2026-11-12",
+    "publication_precision": "day",
+    "id": "c9a69aa50ae3f9b99a04",
+    "classification_status": "provisional",
+    "english_summary": "Wang Yi and Marco Rubio discussed bilateral relations and the two leaders’ interactions. Wang said China was prepared to deepen communication and cooperation, manage differences, and support each other in hosting the 2026 APEC Economic Leaders’ Meeting and G20 Summit.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "Wang said China was willing to strengthen communication and cooperation with the U.S. side, properly manage differences and sensitive issues",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Wang Yi",
+        "summary": "Wang described China–U.S. relations as having stable momentum and called for continued communication, cooperation, and management of differences.",
+        "target": "China–U.S. relations",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "China had maintained a stable and consistent policy toward the United States and was willing to strengthen communication and cooperation with the U.S. side"
+      }
+    ],
+    "confidence": 0.94,
+    "short_rationale": "The report concerns routine bilateral diplomacy and cooperation, including support for hosting APEC and the G20. It states no substantive security risk, protection measure, sovereignty claim, or resilience action.",
+    "ticker_message": "Wang Yi and Marco Rubio discuss China–U.S. relations and cooperation on upcoming summits.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 1308,
+    "translated_text_chars": 1303,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  }
+}
