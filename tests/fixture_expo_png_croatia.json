@@ -1,0 +1,227 @@
+{
+  "bf03b60eab762900dc9a": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/05/content_WS6aec1b06c6d00ca5f9a0e1bd.html",
+    "title": "9th China International Import Expo opens in Shanghai",
+    "published_at": "2026-11-04T16:00:00+00:00",
+    "published_date": "2026-11-05",
+    "publication_precision": "day",
+    "id": "bf03b60eab762900dc9a",
+    "classification_status": "provisional",
+    "english_summary": "Shanghai opened the ninth China International Import Expo, featuring 4,142 overseas exhibitors and more than 480 anticipated product and technology debuts. The accompanying Hongqiao forum released two reports. The expo aims to connect overseas businesses with China’s market.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "The CIIE aims to give overseas businesses greater access to China’s vast and growing market.",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Article",
+        "summary": "The expo is presented as an event intended to expand overseas businesses’ access to China’s market.",
+        "target": "CIIE’s purpose",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "The CIIE aims to give overseas businesses greater access to China’s vast and growing market."
+      }
+    ],
+    "confidence": 0.98,
+    "short_rationale": "The article reports an import expo and trade participation figures, but makes no concrete security, sovereignty, essential-system, or resilience proposition. Its market-access and innovation content is routine commercial promotion.",
+    "ticker_message": "China’s import expo opens in Shanghai with thousands of overseas exhibitors and new product debuts.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 1914,
+    "translated_text_chars": 1912,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "bf14e62ceb2daaaf44d7": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/17/content_WS6afbfe6ac6d00ca5f9a0e579.html",
+    "title": "Xi says to boost China-Papua New Guinea ties to new heights",
+    "published_at": "2026-11-16T16:00:00+00:00",
+    "published_date": "2026-11-17",
+    "publication_precision": "day",
+    "id": "bf14e62ceb2daaaf44d7",
+    "classification_status": "provisional",
+    "english_summary": "Xi Jinping and James Marape met in Shenzhen ahead of the APEC leaders’ meeting. They discussed political trust, development and economic cooperation, and coordination on multilateral issues. Marape reaffirmed PNG’s adherence to the one-China principle and support for closer cooperation with China.",
+    "relevance": "related",
+    "topics": [
+      "sovereignty_borders",
+      "diplomacy_alliances",
+      "energy",
+      "critical_minerals_resources",
+      "climate_environment"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "the PNG government adheres to the one-China principle and takes concrete actions to support China’s efforts to safeguard territorial integrity and national reunification",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Xi Jinping",
+        "summary": "China and Papua New Guinea should deepen bilateral cooperation, including coordination in multilateral forums and cooperation on climate change and marine protection.",
+        "target": "China–Papua New Guinea relations and regional cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "China is willing to work with Papua New Guinea (PNG) to enhance political mutual trust and strengthen people-to-people and cultural exchanges"
+      },
+      {
+        "speaker": "James Marape",
+        "summary": "Papua New Guinea supports China’s sovereignty and territorial-integrity position and seeks stronger multilateral coordination and regional cooperation with China.",
+        "target": "China’s territorial integrity and China–Papua New Guinea cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "PNG has consistently adhered to the one-China principle, firmly supported China in safeguarding its national sovereignty and territorial integrity"
+      }
+    ],
+    "confidence": 0.94,
+    "short_rationale": "The article explicitly reports PNG’s support for China’s sovereignty and territorial-integrity claims, alongside substantive bilateral and multilateral cooperation on energy, minerals, climate change, and marine protection. Neither leader is described as under pressure or projecting military power.",
+    "ticker_message": "Xi and Marape affirm China–PNG cooperation and PNG’s support for China’s sovereignty and territorial-integrity position.",
+    "related": true,
+    "primary_narrative": "sovereignty_borders",
+    "secondary_narratives": [
+      "diplomacy_alliances",
+      "energy",
+      "critical_minerals_resources",
+      "climate_environment"
+    ],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": true,
+    "calibration_item": false,
+    "source_text_chars": 2923,
+    "translated_text_chars": 2859,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "ae0f338463058996a503": {
+    "country": "Croatia",
+    "country_code": "HR",
+    "url": "https://vlada.gov.hr/velik-broj-gradjana-ulagao-je-u-vrijednosne-papire-ocekujemo-potraznju-za-hrvatskim-investicijskim-racunom/47828",
+    "title": "Velik broj građana ulagao je u vrijednosne papire, očekujemo potražnju za hrvatskim investicijskim računom",
+    "published_at": "2026-12-30T23:00:00+00:00",
+    "published_date": "2026-12-31",
+    "publication_precision": "day",
+    "id": "ae0f338463058996a503",
+    "english_summary": "Finance Minister Tomislav Ćorić expects demand for tax-exempt investment accounts planned to open by April, says inflation should ease next year, and sees AI and digitalisation improving productivity and potentially reducing public-sector staffing over time.",
+    "evidence_status": "reported",
+    "evidence_quote": "As for cyberattacks on targets in Croatia which, among other things, caused disruption to the operations of part of the banking sector, the Deputy Prime Minister said that the Ministry of Finance was not the competent authority for messages regarding defence against cyberattacks; other stakeholders are responsible for that.",
+    "roles": [
+      {
+        "entity": "Croatia",
+        "entity_code": "HRV",
+        "role": "under_pressure",
+        "evidence_quote": "As for cyberattacks on targets in Croatia which, among other things, caused disruption to the operations of part of the banking sector, the Deputy Prime Minister said that the Ministry of Finance was not the competent authority for messages regarding defence against cyberattacks; other stakeholders are responsible for that.",
+        "rationale": "The source reports cyberattacks on targets in Croatia, including disruption to part of the banking sector."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Tomislav Ćorić, Deputy Prime Minister and Minister of Finance",
+        "summary": "Ćorić said attacks on Croatian targets had caused minimal consequences, expressed confidence that financial institutions were strengthening defences, and anticipated greater vigilance and investment against future attacks.",
+        "target": "Cyberattacks on Croatian targets and defensive preparedness",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "However, he is confident that credit institutions and other financial institutions are doing everything they can to strengthen their defences against cyberattacks."
+      }
+    ],
+    "confidence": 0.91,
+    "short_rationale": "Cyber qualifies: recent attacks disrupted parts of the banking sector, and the minister said financial institutions would increase vigilance and investment in defending against such attacks. AI is mentioned only as a way to improve efficiency, without a security risk or safeguard.",
+    "ticker_message": "Croatia’s finance minister says institutions will strengthen defences after cyberattacks caused limited disruption to banking services.",
+    "topics": [
+      "cyber"
+    ],
+    "relevance": "related",
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4",
+    "related": true,
+    "primary_narrative": "cyber",
+    "secondary_narratives": [],
+    "classification_status": "provisional",
+    "classifier_prompt_version": "government-hybrid-7",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 13778,
+    "translated_text_chars": 13646,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "included",
+      "evidence_quote": "“Today’s general digitalisation of processes in itself brings greater efficiency, along with the introduction of artificial intelligence into processes.",
+      "headline": "Croatia’s finance minister says AI can improve productivity in public and private processes",
+      "summary": "Deputy Prime Minister and Finance Minister Tomislav Ćorić said introducing artificial intelligence into processes can increase efficiency and productivity. He also said digitalisation and AI may reduce public-sector staffing over the longer term, but not significantly in the short term."
+    },
+    "ai_announcement_review_version": 1
+  },
+  "b0268bfa52b096ddbd2d": {
+    "country": "Croatia",
+    "country_code": "HR",
+    "url": "https://vlada.gov.hr/zelimo-vam-sretnu-i-uspjesnu-novu-2027-godinu/47830",
+    "title": "Želimo vam sretnu i uspješnu novu 2027. godinu!",
+    "published_at": "2026-12-30T23:00:00+00:00",
+    "published_date": "2026-12-31",
+    "publication_precision": "day",
+    "id": "b0268bfa52b096ddbd2d",
+    "english_summary": "Croatian Prime Minister Andrej Plenković’s 2027 New Year’s greeting highlighted economic growth and planned investments, social support, security priorities, and digital transformation amid challenges posed by artificial intelligence.",
+    "evidence_status": "reported",
+    "evidence_quote": "Security remains a priority, which is why we are investing in the military, police, civil protection and firefighting, with the aim of making the homeland security system even stronger.",
+    "roles": [
+      {
+        "entity": "Croatia",
+        "entity_code": "HRV",
+        "role": "readiness",
+        "evidence_quote": "Security remains a priority, which is why we are investing in the military, police, civil protection and firefighting, with the aim of making the homeland security system even stronger.",
+        "rationale": "The government says it is investing in the military, police, civil protection and firefighting to strengthen the homeland security system."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Prime Minister Andrej Plenković",
+        "summary": "Says the government is investing in security services to strengthen Croatia’s homeland security system.",
+        "target": "Croatia’s homeland security system",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Security remains a priority, which is why we are investing in the military, police, civil protection and firefighting, with the aim of making the homeland security system even stronger."
+      }
+    ],
+    "confidence": 0.94,
+    "short_rationale": "The greeting identifies investment in civil protection and firefighting to strengthen the homeland security system, supporting civil protection; investment in the military supports military defence. It also describes concrete environmental protections: stricter waste-management rules, remediation of environmental hotspots, and long-term prevention of illegal waste disposal.",
+    "ticker_message": "Croatia will invest in civil protection and firefighting to strengthen its homeland security system.",
+    "topics": [
+      "civil_protection",
+      "military_defence",
+      "climate_environment"
+    ],
+    "relevance": "related",
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4",
+    "related": true,
+    "primary_narrative": "civil_protection",
+    "secondary_narratives": [
+      "military_defence",
+      "climate_environment"
+    ],
+    "classification_status": "provisional",
+    "classifier_prompt_version": "government-hybrid-7",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 3651,
+    "translated_text_chars": 4127,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "incidental_ai_reference"
+    },
+    "ai_announcement_review_version": 1
+  }
+}

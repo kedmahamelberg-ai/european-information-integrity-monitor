@@ -2408,6 +2408,22 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                     patch = None
                 else:
                     patch.update(revised)
+            if patch and 'png_agenda_before' in correction:
+                prior = correction['png_agenda_before']
+                revised = dict(topics=['sovereignty_borders', 'diplomacy_alliances'],
+                               secondary_narratives=['diplomacy_alliances'],
+                               short_rationale='Marape backed China’s territorial claims and proposed multilateral coordination for regional stability. The leaders listed energy, minerals and environmental cooperation without specifying a risk or protective measure.')
+                sectors = ['energy', 'critical_minerals_resources', 'climate_environment']
+                if (item['id'] != 'bf14e62ceb2daaaf44d7'
+                        or reviewed_hash != 'b372656ee41e8bec6c4b4f26d49e6d27ba152a297b077c23f6cafb0212df064b'
+                        or item.get('primary_narrative') != 'sovereignty_borders'
+                        or item.get('topic_evidence') or item.get('recovered_topic_evidence')
+                        or prior.get('topics') != revised['topics'] + sectors
+                        or prior.get('secondary_narratives') != revised['secondary_narratives'] + sectors
+                        or {k:item.get(k) for k in revised} not in (prior, revised)):
+                    patch = None
+                else:
+                    patch.update(revised)
             if patch and 'sofia_before' in correction:
                 prior = correction['sofia_before']
                 revised = dict(topics=['diplomacy_alliances','sovereignty_borders'],
@@ -2536,6 +2552,33 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             item["evidence_quote"] = replacement
             item["source_text_sha256"] = reviewed_hash
             applied.append(item["id"])
+            continue
+        if 'croatia_ticker_before' in correction:
+            # Review the native passage without replacing translated evidence or AI decisions.
+            prior = correction['croatia_ticker_before']
+            body = correction.get('reviewed_source_text', '')
+            expected = {
+                'ae0f338463058996a503': 'babe05dacd7e533d98c7a64a68bb6b5afcf79f444f3094b8b690635d9ee82910',
+                'b0268bfa52b096ddbd2d': 'd2a14f5d7adaae1956eeda09026bc75ced23e514e063ddede25712718fbaa159',
+            }
+            revised = correction['croatia_ticker_after']
+            if (item['id'] not in expected or item.get('country_code') != 'HR'
+                    or correction.get('review_origin') != 'source_reviewed_agent'
+                    or item.get('classification_status') != 'provisional'
+                    or not evidence_fingerprint or reviewed_hash != expected[item['id']]
+                    or len(body) != item.get('source_text_chars')
+                    or hashlib.sha256(body.encode()).hexdigest() != reviewed_hash
+                    or any(item.get(k) for k in ('human_reviewed','source_revision_pending',
+                                                 'source_reviewed','model_evaluation_hold','withhold_reason'))
+                    or set(prior) != set(revised) or set(prior) != {'ticker_message','short_rationale'}
+                    or not 1 <= len(revised['ticker_message'].split()) <= 18
+                    or not revised['short_rationale'].strip()
+                    or item.get('topics') != correction.get('topics_before')
+                    or {k:item.get(k) for k in prior} not in (prior, revised)):
+                stale.append(item['id'])
+                continue
+            item.update(revised, source_text_sha256=reviewed_hash)
+            applied.append(item['id'])
             continue
         if "copy_only" in correction:
             # A bounded wording repair must not certify or change the remaining
