@@ -1,0 +1,78 @@
+[
+  {
+    "id": "bd7815cc151079904b95",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202611/13/content_WS6af65666c6d00ca5f9a0e3cf.html",
+    "reviewed_source_sha256": "d60597f0fa4c8829f9354861726c57f84362cf883f60278b552904a7fc5e1114",
+    "source_evidence_fingerprint": "9b3f079252d2e953269d95498812bd92e16cc0ad8bd32ab06e42cd04bf9a1c26",
+    "reviewed_source_text": "Chinese Vice Premier He Lifeng, also a member of the Political Bureau of the Communist Party of China Central Committee, meets with Andrew Schlossberg, president and chief executive officer of Invesco, at the Great Hall of the People in Beijing, capital of China, Nov. 12, 2026. [Photo/Xinhua] BEIJING, Nov. 12 -- China welcomes companies from all countries, including Invesco, to further deepen investment cooperation with China for mutual benefit and win-win outcomes, Vice Premier He Lifeng said in Beijing Thursday. He, also a member of the Political Bureau of the Communist Party of China Central Committee, made the remarks while meeting with Andrew Schlossberg, president and chief executive officer of Invesco. He noted that China's economic momentum is turning toward innovation and its economic structure is improving, showing strong resilience and vitality. He said China is advancing high-quality development of its financial sector in line with its plans and expanding high-level financial opening-up. Schlossberg said he is optimistic about China's economic prospects and is willing to continue deepening engagement in the Chinese market to expand pragmatic cooperation. Chinese Vice Premier He Lifeng, also a member of the Political Bureau of the Communist Party of China Central Committee, meets with Andrew Schlossberg, president and chief executive officer of Invesco, at the Great Hall of the People in Beijing, capital of China, Nov. 12, 2026. [Photo/Xinhua]",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/13/content_WS6af65666c6d00ca5f9a0e3cf.html",
+      "title": "China welcomes foreign firms to deepen investment cooperation: vice premier",
+      "published_at": "2026-11-12T16:00:00+00:00",
+      "source_text_chars": 1478,
+      "translated_text_chars": 1511
+    },
+    "quote_context": {
+      "evidence_quote": "China welcomes companies from all countries, including Invesco, to deepen investment cooperation with China for mutual benefit and win-win outcomes",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "He Lifeng",
+          "summary": "China welcomes deeper investment cooperation and is advancing financial-sector development and opening-up.",
+          "target": "Investment cooperation with China and the Chinese financial sector",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China welcomes companies from all countries, including Invesco, to deepen investment cooperation with China for mutual benefit and win-win outcomes"
+        },
+        {
+          "speaker": "Andrew Schlossberg",
+          "summary": "He is optimistic about China’s economic prospects and wants to deepen Invesco’s engagement in its market.",
+          "target": "China’s economy and Invesco’s engagement in the Chinese market",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Schlossberg said he is optimistic about China’s economic prospects and willing to continue deepening Invesco’s engagement in the Chinese market"
+        }
+      ]
+    },
+    "review_note": "Restore further and the exact Invesco response. The investment discussion identifies no financial security risk or AI use.",
+    "quote_edits": {
+      "evidence_quote": "China welcomes companies from all countries, including Invesco, to further deepen investment cooperation with China for mutual benefit and win-win outcomes",
+      "viewpoints[0].evidence_quote": "China welcomes companies from all countries, including Invesco, to further deepen investment cooperation with China for mutual benefit and win-win outcomes",
+      "viewpoints[1].evidence_quote": "Schlossberg said he is optimistic about China's economic prospects and is willing to continue deepening engagement in the Chinese market to expand pragmatic cooperation."
+    }
+  },
+  {
+    "id": "be8e8d314065014e5f31",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202611/19/content_WS6afe5e12c6d00ca5f9a0e705.html",
+    "reviewed_source_sha256": "13068f077a47211634dc8f95087bb7a84ed4d39a74b13222474a2ddb6e92d843",
+    "source_evidence_fingerprint": "29434a87cb00cd23e2d9f56720831a036a0bc79c0db35b736070b82e0d632161",
+    "reviewed_source_text": "BEIJING, Nov. 18 -- China and the Republic of Korea (ROK) have substantially concluded the second phase of negotiations on the China-ROK Free Trade Agreement (FTA), China's Ministry of Commerce said on Wednesday. The move will create new opportunities for enterprises in both countries, consolidate the foundation of bilateral economic and trade cooperation, and inject fresh impetus into the steady development of the China-ROK strategic cooperative partnership, a ministry official said in response to a media query. This achievement serves as a pragmatic measure by both sides to actively uphold multilateralism and free trade, and a concrete action to jointly oppose unilateralism and protectionism while safeguarding the multilateral trading system, the official said. The second phase of negotiations on the China-ROK FTA upgraded the investment, trade in services, financial services and economic cooperation chapters and related annexes of the original FTA. These upgrades will effectively expand and improve China-ROK investment and trade in services, continuously empower the development of bilateral economic and trade relations, and achieve a higher level of mutually beneficial, win-win outcomes, the official noted. Based on the substantial conclusion of the negotiations, both sides will make preparations for the formal signing of the upgraded agreement, the official added. The China-ROK FTA was signed on June 1, 2015, and officially entered into force on Dec. 20 of the same year. According to China's official statistics, China-ROK bilateral trade value reached 331.24 billion U.S. dollars in 2025. In the first ten months of 2026, bilateral trade stood at 440.9 billion dollars, surging by 63.7 percent year on year.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/19/content_WS6afe5e12c6d00ca5f9a0e705.html",
+      "title": "China, ROK substantially conclude 2nd phase of negotiations on bilateral free trade agreement: commerce ministry",
+      "published_at": "2026-11-18T16:00:00+00:00",
+      "source_text_chars": 1737,
+      "translated_text_chars": 1690
+    },
+    "quote_context": {
+      "evidence_quote": "both sides will prepare for the formal signing of the upgraded agreement",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "China's Ministry of Commerce official",
+          "summary": "The official presents the substantially concluded FTA negotiations as supporting bilateral trade and cooperation and upholding multilateral free trade.",
+          "target": "The upgraded China–ROK Free Trade Agreement",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "The achievement is a practical measure by both sides to uphold multilateralism and free trade"
+        }
+      ]
+    },
+    "review_note": "The parties will make preparations for signature. Restore the original attribution on free trade. No security or AI proposal.",
+    "quote_edits": {
+      "evidence_quote": "Based on the substantial conclusion of the negotiations, both sides will make preparations for the formal signing of the upgraded agreement, the official added.",
+      "viewpoints[0].evidence_quote": "This achievement serves as a pragmatic measure by both sides to actively uphold multilateralism and free trade, and a concrete action to jointly oppose unilateralism and protectionism while safeguarding the multilateral trading system, the official said."
+    }
+  }
+]

@@ -1,0 +1,97 @@
+{
+  "bd7815cc151079904b95": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/13/content_WS6af65666c6d00ca5f9a0e3cf.html",
+    "title": "China welcomes foreign firms to deepen investment cooperation: vice premier",
+    "published_at": "2026-11-12T16:00:00+00:00",
+    "published_date": "2026-11-13",
+    "publication_precision": "day",
+    "id": "bd7815cc151079904b95",
+    "classification_status": "provisional",
+    "english_summary": "Vice Premier He Lifeng met Invesco CEO Andrew Schlossberg in Beijing. He welcomed deeper investment cooperation and described China’s economic transition and financial-sector opening-up. Schlossberg expressed confidence in China’s prospects and willingness to expand Invesco’s engagement and cooperation.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "China welcomes companies from all countries, including Invesco, to deepen investment cooperation with China for mutual benefit and win-win outcomes",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "He Lifeng",
+        "summary": "China welcomes deeper investment cooperation and is advancing financial-sector development and opening-up.",
+        "target": "Investment cooperation with China and the Chinese financial sector",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "China welcomes companies from all countries, including Invesco, to deepen investment cooperation with China for mutual benefit and win-win outcomes"
+      },
+      {
+        "speaker": "Andrew Schlossberg",
+        "summary": "He is optimistic about China’s economic prospects and wants to deepen Invesco’s engagement in its market.",
+        "target": "China’s economy and Invesco’s engagement in the Chinese market",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Schlossberg said he is optimistic about China’s economic prospects and willing to continue deepening Invesco’s engagement in the Chinese market"
+      }
+    ],
+    "confidence": 0.98,
+    "short_rationale": "This is a routine investment meeting emphasizing economic prospects and mutually beneficial commercial cooperation. It states no concrete security risk, strategic vulnerability, or resilience measure.",
+    "ticker_message": "China welcomes deeper investment cooperation with Invesco; the company says it remains optimistic about the Chinese market.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 1478,
+    "translated_text_chars": 1511,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "be8e8d314065014e5f31": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/19/content_WS6afe5e12c6d00ca5f9a0e705.html",
+    "title": "China, ROK substantially conclude 2nd phase of negotiations on bilateral free trade agreement: commerce ministry",
+    "published_at": "2026-11-18T16:00:00+00:00",
+    "published_date": "2026-11-19",
+    "publication_precision": "day",
+    "id": "be8e8d314065014e5f31",
+    "classification_status": "provisional",
+    "english_summary": "China and the Republic of Korea have substantially concluded the second phase of negotiations to upgrade their FTA, revising chapters on investment, services, financial services and economic cooperation. Both sides will prepare for formal signing; the source also reports bilateral trade figures.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "both sides will prepare for the formal signing of the upgraded agreement",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "China's Ministry of Commerce official",
+        "summary": "The official presents the substantially concluded FTA negotiations as supporting bilateral trade and cooperation and upholding multilateral free trade.",
+        "target": "The upgraded China–ROK Free Trade Agreement",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "The achievement is a practical measure by both sides to uphold multilateralism and free trade"
+      }
+    ],
+    "confidence": 0.96,
+    "short_rationale": "The article reports routine progress toward an upgraded trade agreement and describes expected economic benefits, but states no strategic vulnerability, essential-system dependency, or concrete security measure.",
+    "ticker_message": "China and South Korea substantially conclude negotiations on upgrading their free trade agreement.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 1737,
+    "translated_text_chars": 1690,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  }
+}
