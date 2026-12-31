@@ -1,0 +1,134 @@
+[
+  {
+    "id": "b6bcba09295604e66207",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202610/20/content_WS6ad6b2a3c6d00ca5f9a0dd3a.html",
+    "reviewed_source_sha256": "23d2e53b90bce8e300ed07d2d90f690be885378e234ccb7595dfd5c3d8e67933",
+    "source_evidence_fingerprint": "6a1c4fe591ea876c41163519610bbe0f12969337c74b973d1a1c26ee0b33cb1a",
+    "reviewed_source_text": "Bulgarian President Iliana Iotova meets with visiting Chinese Foreign Minister Wang Yi, also a member of the Political Bureau of the Communist Party of China Central Committee, in Sofia, Bulgaria, Oct. 19, 2026. [Photo/Xinhua] SOFIA, Oct. 19 -- Bulgarian President Iliana Iotova met with visiting Chinese Foreign Minister Wang Yi here on Monday, with both sides pledging to strengthen bilateral ties and cooperation. Asking Wang, also a member of the Political Bureau of the Communist Party of China Central Committee, to convey her sincere greetings to Chinese President Xi Jinping, Iotova said Bulgaria and China have a long history of friendship and the two countries established a strategic partnership in 2019, with bilateral relations having enjoyed sustained development on the basis of equality and mutual benefit. Bulgaria will continue to adhere to the one-China policy, the president stressed. Recalling her visit to China last October to attend the Global Leaders' Meeting on Women, during which she reached broad consensus with the Chinese side on the next steps in bilateral cooperation, Iotova described Wang's visit as a good opportunity to deepen Bulgaria-China relations, help maintain close communication and coordination, and promote future cooperation. The two sides are stepping up preparations for high-level exchanges next year, looking forward to bringing bilateral relations to a new level, the president added. Moreover, Iotova said Bulgaria's new government has a strong desire to accelerate cooperation with China, a move that enjoys broad public support. Bulgaria looks forward to opening direct flights with China as soon as possible to deepen bilateral economic and trade cooperation and facilitate people-to-people and cultural exchanges, she said, adding that Bulgaria hopes to expand cooperation with China in sectors including agriculture, science and technology, education and new energy. Iotova also said that Bulgaria shares China's views on the political settlement of conflicts and disputes, hopes that China will continue to play an important role in safeguarding world peace and Bulgaria is willing to strengthen coordination with China in this regard. For his part, Wang conveyed Xi's good wishes to Iotova while expressing appreciation for her long-standing efforts to promote bilateral relations, and people-to-people and cultural exchanges. Bulgaria is one of the first countries to recognize the People's Republic of China, and the two countries have enjoyed a solid political foundation, with mutual trust being continuously enhanced, Wang noted. Although the two countries differ in history, culture and system, they understand, appreciate, respect and support each other, which has promoted the steady and sound development of bilateral relations and brought benefits to the two peoples, Wang said. Wang also reaffirmed that China respects Bulgaria's sovereignty, independence and territorial integrity, supports its efforts to accelerate development and revitalization, and welcomes its playing an important role on the international stage. China hopes that Bulgaria will continue to understand and support China's legitimate position on safeguarding its core interests and cement the political foundation of bilateral relations, Wang added. Wang said China-Bulgaria cooperation has a solid foundation, meets practical needs and holds promising prospects and potential. Bulgaria's new government has demonstrated its ambition to accelerate the advancement of relations with China, and China also stands ready to strengthen communication and expand cooperation with Bulgaria to support both sides in promoting their development and revitalization, he added. In addition, Wang said relations between countries are fundamentally interactions between peoples, urging both sides to enhance people-to-people and cultural exchanges and mutual understanding and consolidate the public and social foundation of bilateral relations to provide greater impetus for deepening mutually beneficial cooperation. Noting that in today's turbulent world, peace and development face unprecedented challenges, Wang stressed that China is willing to strengthen multilateral coordination with Bulgaria, bridge differences through dialogue, overcome estrangement through trust, and address challenges through action, to jointly uphold multilateralism and build a community with a shared future for humanity.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/20/content_WS6ad6b2a3c6d00ca5f9a0dd3a.html",
+      "title": "Bulgarian president meets Chinese FM, pledging to enhance bilateral ties, cooperation",
+      "published_at": "2026-10-19T16:00:00+00:00",
+      "source_text_chars": 4435,
+      "translated_text_chars": 4272
+    },
+    "quote_context": {
+      "evidence_quote": "Iotova said Bulgaria shares China’s views on the political settlement of conflicts and disputes, hopes China will continue to play an important role in safeguarding world peace",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Bulgarian President Iliana Iotova",
+          "summary": "Bulgaria supports political settlement of conflicts and disputes and hopes China will help safeguard world peace.",
+          "target": "China’s role in peace and conflict settlement",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Iotova said Bulgaria shares China’s views on the political settlement of conflicts and disputes, hopes China will continue to play an important role in safeguarding world peace"
+        },
+        {
+          "speaker": "Chinese Foreign Minister Wang Yi",
+          "summary": "China and Bulgaria should coordinate multilaterally and address global challenges through dialogue, trust and action.",
+          "target": "International cooperation and global challenges",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Wang said China is willing to strengthen multilateral coordination with Bulgaria, bridge differences through dialogue, overcome estrangement through trust, and address challenges through action"
+        },
+        {
+          "speaker": "Chinese Foreign Minister Wang Yi",
+          "summary": "China supports Bulgaria’s sovereignty, independence and territorial integrity, while seeking Bulgaria’s support for China’s stated core interests.",
+          "target": "Bulgaria’s sovereignty and China’s core interests",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Wang reaffirmed that China respects Bulgaria’s sovereignty, independence and territorial integrity, supports its efforts to accelerate development and revitalization"
+        }
+      ]
+    },
+    "review_note": "Restore the two officials’ wording on peace, sovereignty and coordination.",
+    "quote_edits": {
+      "evidence_quote": "Iotova also said that Bulgaria shares China's views on the political settlement of conflicts and disputes, hopes that China will continue to play an important role in safeguarding world peace and Bulgaria is willing to strengthen coordination with China in this regard.",
+      "viewpoints[0].evidence_quote": "Iotova also said that Bulgaria shares China's views on the political settlement of conflicts and disputes, hopes that China will continue to play an important role in safeguarding world peace and Bulgaria is willing to strengthen coordination with China in this regard.",
+      "viewpoints[1].evidence_quote": "Wang stressed that China is willing to strengthen multilateral coordination with Bulgaria, bridge differences through dialogue, overcome estrangement through trust, and address challenges through action, to jointly uphold multilateralism and build a community with a shared future for humanity.",
+      "viewpoints[2].evidence_quote": "Wang also reaffirmed that China respects Bulgaria's sovereignty, independence and territorial integrity, supports its efforts to accelerate development and revitalization, and welcomes its playing an important role on the international stage."
+    }
+  },
+  {
+    "id": "b7953ea14a56551970e5",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202610/27/content_WS6ae0853cc6d00ca5f9a0df40.html",
+    "reviewed_source_sha256": "993fca79c5fe21cf0b5b84f7a328c7c62951519e2ba7b8efd86937dc2e50e6b4",
+    "source_evidence_fingerprint": "a35724fb91323ceb8466b09883686eea00f838a8685751b378a33edddceb9dde",
+    "reviewed_source_text": "BEIJING, Oct. 27 -- Chinese President Xi Jinping on Tuesday extended congratulations to Luiz Inacio Lula da Silva on his re-election as president of Brazil. In his congratulatory message, Xi said that President Lula has made important contributions to advancing China-Brazil relations. Xi said he and Lula have, in recent years, maintained close communication through various means and jointly guided the building of the China-Brazil community with a shared future for a more just world and a more sustainable planet to new progress. The global, strategic and long-term significance of the bilateral relationship has become increasingly prominent, making it a model of solidarity and cooperation among Global South countries, he said. Xi said that he attaches great importance to the development of China-Brazil relations and stands ready to work with President Lula to guide the building of a China-Brazil community with a shared future to new heights, open up broader prospects for all-round strategic coordination between the two countries, and continuously enhance the well-being of the two peoples. Also on Tuesday, Chinese Vice President Han Zheng sent a congratulatory message to Geraldo Alckmin on his re-election as Brazil's vice president.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/27/content_WS6ae0853cc6d00ca5f9a0df40.html",
+      "title": "Xi congratulates Lula on re-election as Brazilian president",
+      "published_at": "2026-10-26T16:00:00+00:00",
+      "source_text_chars": 1249,
+      "translated_text_chars": 1177
+    },
+    "quote_context": {
+      "evidence_quote": "Xi said he attached great importance to the development of China-Brazil relations",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Xi Jinping",
+          "summary": "Congratulated Lula on his re-election and expressed readiness to deepen China-Brazil relations and strategic coordination.",
+          "target": "China-Brazil relations",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "was ready to work with President Lula to guide the China-Brazil community with a shared future to new heights"
+        }
+      ]
+    },
+    "review_note": "Restore Xi’s original present tense and full stated intention.",
+    "quote_edits": {
+      "evidence_quote": "Xi said that he attaches great importance to the development of China-Brazil relations and stands ready to work with President Lula to guide the building of a China-Brazil community with a shared future to new heights, open up broader prospects for all-round strategic coordination between the two countries, and continuously enhance the well-being of the two peoples.",
+      "viewpoints[0].evidence_quote": "Xi said that he attaches great importance to the development of China-Brazil relations and stands ready to work with President Lula to guide the building of a China-Brazil community with a shared future to new heights, open up broader prospects for all-round strategic coordination between the two countries, and continuously enhance the well-being of the two peoples."
+    }
+  },
+  {
+    "id": "3de11fe268505231ff8f",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://portugal.gov.pt/pt/gc25/comunicacao/comunicados/portugal-submete-candidatura-a-gigafabrica-de-inteligencia-artificial",
+    "reviewed_source_sha256": "d1b396f928408cf28ab5231c31903ebe6d430bd0609154ca4fdd7c88ce836a9a",
+    "source_evidence_fingerprint": "30365e340bcfd62bef2b1f93fe59f0debb88e88df4b846dcd3a6079ff3763783",
+    "reviewed_source_text": "Portugal submeteu a sua candidatura à instalação de uma Gigafábrica de larga escala de Inteligência Artificial, no concurso europeu no âmbito do EuroHPC. A candidatura segue agora para avaliação pelas instâncias europeias competentes.",
+    "reviewed_identity": {
+      "url": "https://portugal.gov.pt/pt/gc25/comunicacao/comunicados/portugal-submete-candidatura-a-gigafabrica-de-inteligencia-artificial",
+      "title": "Portugal submete candidatura a Gigafábrica de Inteligência Artificial",
+      "published_at": "2026-12-30T15:21:00+00:00",
+      "source_text_chars": 234,
+      "translated_text_chars": 206
+    },
+    "civilian_facility_bid": true,
+    "review_note": "The ministry reports only a bid and evaluation. The confirmation recovered an AI security label while denying its security link. Keep the separately qualified civilian announcement.",
+    "before": {
+      "topics": [
+        "artificial_intelligence"
+      ],
+      "primary_narrative": "artificial_intelligence",
+      "secondary_narratives": [],
+      "related": true,
+      "relevance": "related",
+      "ai_topic_evidence_quote": "Portugal submitted its bid to establish a large-scale Artificial Intelligence Gigafactory in the European competition under EuroHPC.",
+      "short_rationale": "Portugal’s bid proposes establishing a large-scale Artificial Intelligence Gigafactory through the EuroHPC competition, a substantive AI initiative. The source states no separate security protection or strategic dependency.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Portugal",
+          "summary": "Portugal submitted a bid to establish a large-scale AI Gigafactory in the European competition under EuroHPC.",
+          "target": "The AI Gigafactory bid",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Portugal submitted its bid to establish a large-scale Artificial Intelligence Gigafactory in the European competition under EuroHPC."
+        }
+      ],
+      "ai_announcement": {
+        "status": "included",
+        "evidence_quote": "Portugal submitted its bid to establish a large-scale Artificial Intelligence Gigafactory in the European competition under EuroHPC.",
+        "headline": "Portugal submits bid for a large-scale AI Gigafactory under EuroHPC",
+        "summary": "Portugal submitted a bid to establish a large-scale Artificial Intelligence Gigafactory in the EuroHPC competition. The bid will now be evaluated by the competent European authorities; no award is reported."
+      },
+      "evidence_quote": "Portugal submitted its bid to establish a large-scale Artificial Intelligence Gigafactory in the European competition under EuroHPC.",
+      "english_summary": "Portugal submitted a bid to host a large-scale AI Gigafactory under the EuroHPC European competition, which will now be evaluated by the competent European authorities.",
+      "ticker_message": "Portugal submitted a bid to establish an AI Gigafactory under the EuroHPC competition."
+    }
+  }
+]
