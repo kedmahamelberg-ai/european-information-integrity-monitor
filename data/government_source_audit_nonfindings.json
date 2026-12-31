@@ -253,5 +253,20 @@
     "reviewed_at": "2026-12-31",
     "reviewed_source_sha256": "cdc6507d18a498a331fdd70fb417750443966dc9753532989c099193da452ec7",
     "review_evidence": "The final paragraph explicitly supports continuing joint enforcement against online gambling and telecom fraud and strengthening bilateral law enforcement and security cooperation. Retain diplomacy_alliances. The separate quote defects are valid."
+  },
+  "b4287079579f46e5f20c": {
+    "source_url": "https://english.www.gov.cn/news/202611/19/content_WS6afe8c27c6d00ca5f9a0e732.html",
+    "record_fingerprint": "a817f2b0e71b2a48e975fccf2ba64d51f3ae6f85302e41895be3bce833d92556",
+    "issue_sha256": [
+      "6be7af8bd233e070346619449351117447a5fdafc04d32f1eaf8c05a601c12fd",
+      "b37520d28c6e1d530a9abd123c7643b09811ebffa6839a578f508e4e6c3f04ef",
+      "3efdcb54cf351a3a51d01ce084ea327b9c56a6b3ed1e8cf9d4ef4f8da065c1e6",
+      "171a9ee857141100e511403b19911883b7fa726cdb1d38d89eac927a231a2bab"
+    ],
+    "official_title": "Full text: Remarks by Chinese President Xi Jinping at the 33rd APEC Economic Leaders' Meeting",
+    "official_local_date": "2026-11-19",
+    "reviewed_at": "2026-12-31",
+    "reviewed_source_sha256": "0b8af8ed2bd105fd2cc4e1bc38b5e384a94dd8d4a3ea6472b0c88bc526ae76d3",
+    "review_evidence": "The revised summary explicitly covers industrial AI use, digital infrastructure, regional data governance and secure flows. The innovation pillar makes AI a growth proposal, separately included in the AI feed. The alleged supply-chain quotation rewrites the connectivity paragraph. It gives stability as a goal without a specific dependency or protection mechanism. The innovation paragraph proposes cooperation and secure flows but specifies no cyber threat or safeguard. The rationale accurately separates these objectives from concrete protective measures."
   }
 }

@@ -1,0 +1,78 @@
+{
+  "item": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/19/content_WS6afe8c27c6d00ca5f9a0e732.html",
+    "title": "Full text: Remarks by Chinese President Xi Jinping at the 33rd APEC Economic Leaders' Meeting",
+    "published_at": "2026-11-18T16:00:00+00:00",
+    "published_date": "2026-11-19",
+    "publication_precision": "day",
+    "id": "b4287079579f46e5f20c",
+    "english_summary": "At the APEC leaders’ meeting in Shenzhen, Xi urged wider AI use in industry, stronger digital infrastructure, regional cooperation on data governance and secure cross-border data flows. China pledged $20 million for APEC cooperation and announced a Shenzhen research center.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "we should strengthen capacity building, promote regional cooperation on energy and food security",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Xi Jinping",
+        "summary": "Xi called for Asia-Pacific cooperation, regional economic integration, stable supply chains, and cooperation on energy, food security, digital technology and AI.",
+        "target": "APEC members and Asia-Pacific cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "We should deepen institutional connectivity by harmonizing policies and regulations, deepening cooperation on cross-border payment, and keeping industrial and supply chains stable and unimpeded."
+      }
+    ],
+    "confidence": 0.95,
+    "short_rationale": "Xi proposed broader AI use to modernize industry. He called for stable supply chains, secure data flows and cooperation on energy and food security without specifying a threat, dependency or protective measure.",
+    "ticker_message": "Xi urges wider AI use alongside Asia-Pacific trade and connectivity proposals.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classification_status": "provisional",
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 7454,
+    "translated_text_chars": 7506,
+    "translation_complete": true,
+    "human_reviewed": false,
+    "source_reviewed": true,
+    "ai_announcement": {
+      "status": "included",
+      "evidence_quote": "We should build an open ecosystem for innovation, encourage the broad application of AI, and promote the innovation-driven transformation and upgrading of industries.",
+      "headline": "Xi urges APEC economies to expand AI use and improve data governance",
+      "summary": "At the APEC leaders’ meeting in Shenzhen, Xi urged wider AI use in industry, stronger digital infrastructure, regional cooperation on data governance and secure cross-border data flows. China pledged $20 million for APEC cooperation and announced a Shenzhen research center."
+    },
+    "ai_announcement_review_version": 1,
+    "source_text_sha256": "0b8af8ed2bd105fd2cc4e1bc38b5e384a94dd8d4a3ea6472b0c88bc526ae76d3",
+    "ai_announcement_source_reviewed_sha256": "0b8af8ed2bd105fd2cc4e1bc38b5e384a94dd8d4a3ea6472b0c88bc526ae76d3"
+  },
+  "issues": [
+    {
+      "field": "english_summary",
+      "kind": "source_extraction",
+      "evidence": "“The digital economy and artificial intelligence (AI) are the engines of innovation-driven growth. We should strengthen digital infrastructure development, improve data governance and collaboration in the region, and achieve efficient, convenient and secure cross-border data flow. We should build an open ecosystem for innovation, encourage the broad application of AI, and promote the innovation-driven transformation and upgrading of industries.”",
+      "explanation": "The summary omits the article’s substantive AI agenda: broader AI application and industry transformation, alongside digital infrastructure and regional data governance. This supports the artificial_intelligence topic, which is missing from the selected topics."
+    },
+    {
+      "field": "topics",
+      "kind": "label",
+      "evidence": "“we should deepen cooperation on cross-border payment, and keep industrial and supply chains stable and unimpeded.”",
+      "explanation": "The source explicitly calls for keeping regional industrial and supply chains stable and unimpeded, supporting technology_supply_chains; the selected topics omit it."
+    },
+    {
+      "field": "topics",
+      "kind": "label",
+      "evidence": "“We should strengthen digital infrastructure development, improve data governance and collaboration in the region, and achieve efficient, convenient and secure cross-border data flow.”",
+      "explanation": "The source explicitly proposes secure cross-border data flows and improved regional data governance, a concrete protective measure supporting cybersecurity; the selected topics omit it."
+    },
+    {
+      "field": "short_rationale",
+      "kind": "editorial",
+      "evidence": "The source calls for “secure cross-border data flow” and “keeping industrial and supply chains stable and unimpeded.”",
+      "explanation": "The rationale says the remarks specify no protective measure, but the source does specify secure data flows and stable supply chains. It also overlooks the substantive AI proposals."
+    }
+  ]
+}
