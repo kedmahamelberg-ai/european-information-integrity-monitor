@@ -229,5 +229,29 @@
     "reviewed_at": "2026-12-30",
     "review_evidence": "The notice heading matches. The complete linked decree prioritizes protection against cyberattacks. Both the rationale and existing cyber topic already record this. Separate summary allegation retained.",
     "full_source_url": "https://www.governo.it/it/articolo/comunicato-stampa-del-consiglio-dei-ministri-n-204/33377"
+  },
+  "a6375d0a006dd808e623": {
+    "source_url": "https://english.www.gov.cn/news/202610/16/content_WS6ad178dcc6d00ca5f9a0db76.html",
+    "record_fingerprint": "3eb6311f48ac8d987b28ce048471952d704807868fc6c6533760cb840ca2063e",
+    "issue_sha256": [
+      "c2580d9b19780398eb6eec437b7b6eefefeccb8e8eb33e6bc28a6568781a7b03"
+    ],
+    "official_title": "Chinese FM attends 7th CICA summit",
+    "official_local_date": "2026-10-16",
+    "reviewed_at": "2026-12-31",
+    "reviewed_source_sha256": "91339f4120dfd6e062e4d9208a706e3a2e054fda0be43bd486dbd8afa27c10a6",
+    "review_evidence": "The fourth proposal explicitly calls for stronger disaster prevention and mitigation capacity. The saved topics already contain civil_protection and the allegation itself acknowledges this."
+  },
+  "a65da002e617b526ae41": {
+    "source_url": "https://english.www.gov.cn/news/202611/05/content_WS6aebe989c6d00ca5f9a0e1ba.html",
+    "record_fingerprint": "2f13c485debb1d682a9a4858f97607aa0a3297332e4ed2d470635c02355b36d9",
+    "issue_sha256": [
+      "e710fe2f742de14fe5bf56da7ebc109e095f3c71385a88fe0239483efae049ef"
+    ],
+    "official_title": "China backs Cambodia on development path suited to its national conditions: top diplomat",
+    "official_local_date": "2026-11-05",
+    "reviewed_at": "2026-12-31",
+    "reviewed_source_sha256": "cdc6507d18a498a331fdd70fb417750443966dc9753532989c099193da452ec7",
+    "review_evidence": "The final paragraph explicitly supports continuing joint enforcement against online gambling and telecom fraud and strengthening bilateral law enforcement and security cooperation. Retain diplomacy_alliances. The separate quote defects are valid."
   }
 }

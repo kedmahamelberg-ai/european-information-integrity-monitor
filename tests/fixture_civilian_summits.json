@@ -1,0 +1,177 @@
+{
+  "a4db83995e5414b97cb7": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/20/content_WS6b005784c6d00ca5f9a0e8a8.html",
+    "title": "China, Australia should focus on common interests, expand cooperation in green development, AI: Chinese premier",
+    "published_at": "2026-11-19T16:00:00+00:00",
+    "published_date": "2026-11-20",
+    "publication_precision": "day",
+    "id": "a4db83995e5414b97cb7",
+    "english_summary": "Li Qiang and Anthony Albanese discussed expanding China-Australia trade and cooperation in clean energy, electric vehicles and AI while managing differences. They called for greater cultural exchanges and multilateral coordination and noted the upcoming 55th anniversary of diplomatic ties and Year of Tourism.",
+    "relevance": "related",
+    "topics": [
+      "artificial_intelligence",
+      "energy",
+      "diplomacy_alliances"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "China is willing to work with Australia to focus on shared interests and strengthen cooperation in areas including green development and artificial intelligence (AI)",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Chinese Premier Li Qiang",
+        "summary": "China is willing to expand cooperation with Australia, including on green development, new energy vehicles and AI, while strengthening trade and international coordination.",
+        "target": "China-Australia cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "China is willing to work with Australia to focus on shared interests and strengthen cooperation in areas including green development and artificial intelligence (AI)"
+      },
+      {
+        "speaker": "Australian Prime Minister Anthony Albanese",
+        "summary": "Australia is willing to deepen economic and trade cooperation with China, including in energy and emerging areas such as clean energy, AI, electric vehicles and the digital economy.",
+        "target": "Australia-China cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Albanese said Australia is willing to deepen cooperation with China in the economy and trade, agriculture, energy and other fields, and accelerate cooperation in emerging areas such as clean energy, AI, electric vehicles and the digital economy."
+      }
+    ],
+    "confidence": 0.91,
+    "short_rationale": "The report describes substantive bilateral cooperation proposals on energy and AI, alongside international coordination. The leaders’ statements are distinct positive positions; no security threat or role is evidenced.",
+    "ticker_message": "China and Australia signal deeper cooperation on clean energy, AI, trade and international forums.",
+    "related": true,
+    "primary_narrative": "artificial_intelligence",
+    "secondary_narratives": [
+      "energy",
+      "diplomacy_alliances"
+    ],
+    "classification_status": "provisional",
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 2379,
+    "translated_text_chars": 2472,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "legacy_security_ai",
+      "reason": "existing_ai_topic"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "a532960779f643fcc95a": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/18/content_WS6afd950fc6d00ca5f9a0e696.html",
+    "title": "Xi calls for jointly building Asia-Pacific community to prosper together",
+    "published_at": "2026-11-17T16:00:00+00:00",
+    "published_date": "2026-11-18",
+    "publication_precision": "day",
+    "id": "a532960779f643fcc95a",
+    "english_summary": "At the 2026 APEC CEO Summit in Shenzhen on Nov. 18, Xi Jinping called for regional cooperation, openness, peace, innovation and inclusive growth, presenting China’s development plans and APEC-host activities as business opportunities; the communication includes photographs and the full speech.",
+    "relevance": "related",
+    "topics": [
+      "diplomacy_alliances",
+      "economic_financial_security",
+      "technology_supply_chains",
+      "energy",
+      "food_security",
+      "health_biosecurity",
+      "climate_environment"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "Xi said the Asia-Pacific should support free and open trade and investment while keeping the global industrial and supply chains stable and unimpeded.",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Xi Jinping",
+        "summary": "Xi urged Asia-Pacific economies to preserve regional peace and stability, support open trade and investment, maintain stable supply chains, and deepen cooperation in innovation and green development.",
+        "target": "APEC economies and the Asia-Pacific business community",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Xi put forward proposals on how the region can prosper together, calling on APEC economies to uphold peace and stability, build bridges of opening up and cooperation, boost innovation to drive growth and expand ways for mutual benefits and win-win outcomes."
+      }
+    ],
+    "confidence": 0.91,
+    "short_rationale": "Xi advances regional cooperation and economic resilience, explicitly calling for stable supply chains, peace and stability, open trade, and green development. AI is mentioned as one field for deeper cooperation but not as a specific security action.",
+    "ticker_message": "Xi urges Asia-Pacific cooperation, stable supply chains, open trade and green development.",
+    "related": true,
+    "primary_narrative": "diplomacy_alliances",
+    "secondary_narratives": [
+      "economic_financial_security",
+      "technology_supply_chains",
+      "energy",
+      "food_security",
+      "health_biosecurity",
+      "climate_environment"
+    ],
+    "classification_status": "provisional",
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 7084,
+    "translated_text_chars": 7074,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "included",
+      "evidence_quote": "He stressed the need to forge partnerships in science, technology and innovation, deepen cooperation in the digital economy and artificial intelligence, and promote green and low-carbon development.",
+      "headline": "Xi Calls for Deeper Asia-Pacific Cooperation in Artificial Intelligence",
+      "summary": "At the APEC CEO Summit in Shenzhen on Nov. 18, 2026, Chinese President Xi Jinping called for deeper Asia-Pacific cooperation in artificial intelligence and the digital economy, alongside partnerships in science, technology and innovation."
+    },
+    "ai_announcement_review_version": 1
+  },
+  "a5b20dbff694aaba6c32": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/23/content_WS6b041647c6d00ca5f9a0e922.html",
+    "title": "China to expand cooperation with Singapore in technology, digital economy, AI, green industry: Chinese vice premier",
+    "published_at": "2026-11-22T16:00:00+00:00",
+    "published_date": "2026-11-23",
+    "publication_precision": "day",
+    "id": "a5b20dbff694aaba6c32",
+    "english_summary": "China and Singapore agreed to strengthen cooperation in established and emerging fields, including technology, AI, the digital economy, green industries and connectivity. Their leaders’ meetings also produced 29 outcomes across emerging sectors, finance, health and other areas.",
+    "relevance": "related",
+    "topics": [
+      "artificial_intelligence",
+      "diplomacy_alliances"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "China is willing to work with Singapore to upgrade cooperation in traditional fields and expand cooperation in emerging fields such as technological innovation, the digital economy, artificial intelligence (AI) and green industries",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Ding Xuexiang",
+        "summary": "China is willing to expand cooperation with Singapore in emerging fields, including AI and green industries, and to align development priorities.",
+        "target": "China-Singapore cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "China is willing to work with Singapore to upgrade cooperation in traditional fields and expand cooperation in emerging fields such as technological innovation, the digital economy, artificial intelligence (AI) and green industries"
+      },
+      {
+        "speaker": "Gan Kim Yong",
+        "summary": "Singapore is willing to deepen cooperation with China in the digital economy, AI, services and connectivity.",
+        "target": "China-Singapore cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Singapore is willing to work with China to explore ways to make better use of cooperation mechanisms and intergovernmental projects, deepen cooperation in areas such as the digital economy, AI, the services sector and connectivity, and deliver more practical results under the all-round, high-quality, future-oriented partnership"
+      }
+    ],
+    "confidence": 0.95,
+    "short_rationale": "The article reports reciprocal proposals for substantive bilateral cooperation that explicitly includes AI, so diplomacy and alliances and artificial intelligence are directly evidenced. No security threat, resilience measure, or actor role is stated.",
+    "ticker_message": "China and Singapore agree to deepen cooperation, including in AI, digital economy and green industries.",
+    "related": true,
+    "primary_narrative": "artificial_intelligence",
+    "secondary_narratives": [
+      "diplomacy_alliances"
+    ],
+    "classification_status": "provisional",
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 2277,
+    "translated_text_chars": 2264,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "legacy_security_ai",
+      "reason": "existing_ai_topic"
+    },
+    "ai_announcement_review_version": 1
+  }
+}

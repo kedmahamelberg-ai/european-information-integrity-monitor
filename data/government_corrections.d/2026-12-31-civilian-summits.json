@@ -1,0 +1,189 @@
+[
+  {
+    "id": "a4db83995e5414b97cb7",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202611/20/content_WS6b005784c6d00ca5f9a0e8a8.html",
+    "reviewed_source_sha256": "b325f2907aa098e9f5e3512b38e210df93ada2057f0a76344284f796dc88210b",
+    "source_evidence_fingerprint": "049a93719bcfac9cb339500d0e85220e7e9cd30ed13fdb44ae821f4bb6ed3d1f",
+    "reviewed_source_text": "Chinese Premier Li Qiang and Australian Prime Minister Anthony Albanese hold the 11th China-Australia Annual Leaders' Meeting at the Diaoyutai State Guesthouse in Beijing, capital of China, Nov. 20, 2026. [Photo/Xinhua] BEIJING, Nov. 20 -- China is willing to work with Australia to focus on common interests and boost cooperation in areas including green development and artificial intelligence (AI), Chinese Premier Li Qiang said on Friday. Li made the remarks during the 11th China-Australia Annual Leaders' Meeting with Australian Prime Minister Anthony Albanese in Beijing. Noting next year marks the 55th anniversary of China-Australia diplomatic relations, Li said China stands ready to work with Australia to seize this opportunity to focus on common interests, properly manage differences, and deliver more outcomes in the comprehensive strategic partnership. China is willing to expand trade volume and optimize its structure with Australia, develop cooperation highlights in emerging areas such as green and low-carbon development, new energy vehicles and AI, and further enhance trade and investment liberalization and facilitation, Li said. The two sides should make next year's China-Australia Year of Tourism a success and deepen exchanges and cooperation in culture, youth, local areas, media and think tanks, the premier noted. China will strengthen communication and coordination with Australia within the UN, APEC and other frameworks, jointly uphold the multilateral system and free trade, and safeguard international fairness and justice, he said. Albanese congratulated China on successfully hosting the 33rd APEC Economic Leaders' Meeting in Shenzhen in south China. He said Australia and China should take a long-term perspective, not let differences disrupt bilateral relations, and actively advance cooperation. Albanese said Australia is willing to deepen cooperation with China in economy and trade, agriculture, energy and other fields, and accelerate cooperation in emerging fields like clean energy, AI, electric vehicles and digital economy. Chinese Premier Li Qiang and Australian Prime Minister Anthony Albanese hold the 11th China-Australia Annual Leaders' Meeting at the Diaoyutai State Guesthouse in Beijing, capital of China, Nov. 20, 2026. [Photo/Xinhua] Full text: Statement on Joint Outcomes of the China-Australia Annual Leaders' Meeting",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/20/content_WS6b005784c6d00ca5f9a0e8a8.html",
+      "title": "China, Australia should focus on common interests, expand cooperation in green development, AI: Chinese premier",
+      "published_at": "2026-11-19T16:00:00+00:00",
+      "source_text_chars": 2379,
+      "translated_text_chars": 2472
+    },
+    "quote_context": {
+      "evidence_quote": "China is willing to work with Australia to focus on shared interests and strengthen cooperation in areas including green development and artificial intelligence (AI)",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Chinese Premier Li Qiang",
+          "summary": "China is willing to expand cooperation with Australia, including on green development, new energy vehicles and AI, while strengthening trade and international coordination.",
+          "target": "China-Australia cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China is willing to work with Australia to focus on shared interests and strengthen cooperation in areas including green development and artificial intelligence (AI)"
+        },
+        {
+          "speaker": "Australian Prime Minister Anthony Albanese",
+          "summary": "Australia is willing to deepen economic and trade cooperation with China, including in energy and emerging areas such as clean energy, AI, electric vehicles and the digital economy.",
+          "target": "Australia-China cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Albanese said Australia is willing to deepen cooperation with China in the economy and trade, agriculture, energy and other fields, and accelerate cooperation in emerging areas such as clean energy, AI, electric vehicles and the digital economy."
+        }
+      ]
+    },
+    "civilian_summit_before": {
+      "related": true,
+      "relevance": "related",
+      "topics": [
+        "artificial_intelligence",
+        "energy",
+        "diplomacy_alliances"
+      ],
+      "primary_narrative": "artificial_intelligence",
+      "secondary_narratives": [
+        "energy",
+        "diplomacy_alliances"
+      ],
+      "short_rationale": "The report describes substantive bilateral cooperation proposals on energy and AI, alongside international coordination. The leaders’ statements are distinct positive positions; no security threat or role is evidenced.",
+      "ai_announcement": {
+        "status": "legacy_security_ai",
+        "reason": "existing_ai_topic"
+      },
+      "ai_announcement_source_reviewed_sha256": null
+    },
+    "review_note": "Separate explicit offers by two leaders from security labels. Restore publisher language for both speakers.",
+    "quote_edits": {
+      "evidence_quote": "China is willing to work with Australia to focus on common interests and boost cooperation in areas including green development and artificial intelligence (AI), Chinese Premier Li Qiang said on Friday.",
+      "viewpoints[0].evidence_quote": "China is willing to work with Australia to focus on common interests and boost cooperation in areas including green development and artificial intelligence (AI), Chinese Premier Li Qiang said on Friday.",
+      "viewpoints[1].evidence_quote": "Albanese said Australia is willing to deepen cooperation with China in economy and trade, agriculture, energy and other fields, and accelerate cooperation in emerging fields like clean energy, AI, electric vehicles and digital economy."
+    }
+  },
+  {
+    "id": "a532960779f643fcc95a",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202611/18/content_WS6afd950fc6d00ca5f9a0e696.html",
+    "reviewed_source_sha256": "f93a2c5145e66a389c63c7b9e35c01ede90de8ff36bb79c3374c8c0721a2b756",
+    "source_evidence_fingerprint": "e5e90888c9cc4e2fb337ce53a58b5583e5158ffeb9e6bb5a1d05b7e6451b442d",
+    "reviewed_source_text": "Chinese President Xi Jinping delivers a keynote speech at the opening ceremony of the Asia-Pacific Economic Cooperation (APEC) CEO Summit 2026 at the Qianhai International Convention Center in Shenzhen, south China's Guangdong Province, Nov. 18, 2026. [Photo/Xinhua] SHENZHEN, Nov. 18 -- Chinese President Xi Jinping pledged on Wednesday that China is willing to work with all parties to forge ahead with resolve, jointly build an Asia-Pacific community and bring prosperity for all. Addressing the Asia-Pacific Economic Cooperation (APEC) CEO Summit 2026 in the southern metropolis of Shenzhen, Xi called on business communities in the region to uphold the entrepreneurial spirit and make greater contributions to economic integration in the Asia-Pacific. Under the theme \"To Prosper and Win the Future Together,\" the two-day summit has attracted more than 2,000 representatives from 21 APEC economies and 13 non-APEC economies, including Britain, France, Germany and Switzerland. \"The Asia-Pacific is our home; it is here we jointly pursue development and cooperation,\" Xi said. Born amid the waves of economic globalization, APEC has been one of the world's most dynamic engines of growth. Today, the APEC economies are home to about 40 percent of the world's population, and account for more than 60 percent of global GDP and nearly half of global trade. As the world becomes more turbulent and the global economy lacks growth momentum, the Chinese president said the region must answer the \"hard questions of our times\": to open doors or close doors, work together or against each other, adapt to change or stick to old ways? In his response, Xi put forward proposals on how the region can prosper together, calling on APEC economies to uphold peace and stability, build bridges of opening up and cooperation, boost innovation to drive growth and expand ways for mutual benefits and win-win outcomes. All parties in the region must \"uphold the postwar international order,\" he said, calling on them to resolve differences through dialogue and consultation and address challenges through solidarity and coordination. Xi said the Asia-Pacific should support free and open trade and investment while keeping the global industrial and supply chains stable and unimpeded. \"History tells us that opening doors brings progress while closing doors leaves one behind,\" he said, calling for efforts to steadily advance the process of the Free Trade Area of the Asia-Pacific. He stressed the need to forge partnerships in science, technology and innovation, deepen cooperation in the digital economy and artificial intelligence, and promote green and low-carbon development. \"By doing so, we can turn strengths in innovation into drivers of growth, and provide strong impetus for economic growth in the Asia-Pacific,\" the president said. The region should also remove trade and investment barriers to build an open Asia-Pacific economy, and promote development that is balanced and delivers benefits to all to ensure both efficiency and fairness, Xi said. According to Xi, there is much to draw from the success of Shenzhen, host of this year's APEC CEO Summit and the 33rd APEC Economic Leaders' Meeting. Over the past 40 years and more, Shenzhen has been a pioneer in China's pursuit of reform and opening up. It has achieved a historic transformation from a small border town into an international metropolis, creating a miracle in the history of global development, Xi said. Noting that the Asia-Pacific region is home to the world's most important bay areas notable for their open and interconnected economies with positive spillover effects, Xi said China supports the establishment of a World Association for Bay Areas Economic Cooperation to deepen exchanges and interactions among bay areas from across the world. \"This will help us explore new ways for stronger economic cooperation in the Asia-Pacific,\" he said. Looking ahead, as China's ties with the Asia-Pacific grow increasingly close, Xi said China's 15th Five-Year Plan (2026-2030) provides a list of opportunities for promoting economic growth in the Asia-Pacific and the wider world. The development blueprint is \"an invitation for cooperation China has sent to business communities from around the world,\" he said. Xi said China will provide the global business community with a super-sized open market, a promising land for development, as well as an environment that enables mutually reinforcing cooperation. He highlighted China's accelerating efforts to develop a big, open market and build a modern industrial system, pledging a more stable and predictable first-class environment for companies from around the world to invest and do business in China. Calling the Asia-Pacific business communities \"pioneers of the global economy,\" he said they are \"more than welcome to continue to get actively involved in China's reform and opening up and modernization drive, and share in the opportunities created by Chinese modernization.\" Leaders of APEC economies, including Russian President Vladimir Putin, Chilean President Jose Antonio Kast and Malaysian Prime Minister Anwar Ibrahim, attended the summit. Having previously hosted the APEC Economic Leaders' Meetings in 2001 and 2014, China is taking on the role of APEC host for the third time this year. It has hosted more than 300 APEC meetings and events this year and reached nearly 50 practical outcomes with other APEC economies in the economic and trade field. Chinese President Xi Jinping delivers a keynote speech at the opening ceremony of the Asia-Pacific Economic Cooperation (APEC) CEO Summit 2026 at the Qianhai International Convention Center in Shenzhen, south China's Guangdong Province, Nov. 18, 2026. [Photo/Xinhua] Chinese President Xi Jinping delivers a keynote speech at the opening ceremony of the Asia-Pacific Economic Cooperation (APEC) CEO Summit 2026 at the Qianhai International Convention Center in Shenzhen, south China's Guangdong Province, Nov. 18, 2026. [Photo/Xinhua] Chinese President Xi Jinping delivers a keynote speech at the opening ceremony of the Asia-Pacific Economic Cooperation (APEC) CEO Summit 2026 at the Qianhai International Convention Center in Shenzhen, south China's Guangdong Province, Nov. 18, 2026. [Photo/Xinhua] Chinese President Xi Jinping delivers a keynote speech at the opening ceremony of the Asia-Pacific Economic Cooperation (APEC) CEO Summit 2026 at the Qianhai International Convention Center in Shenzhen, south China's Guangdong Province, Nov. 18, 2026. [Photo/Xinhua] Chinese President Xi Jinping poses for a group photo with the Asia-Pacific business community representatives attending the Asia-Pacific Economic Cooperation (APEC) CEO Summit 2026 before the opening ceremony of the summit in Shenzhen, south China's Guangdong Province, Nov. 18, 2026. Xi on Wednesday delivered a keynote speech at the opening ceremony of the summit held at the Qianhai International Convention Center in Shenzhen. [Photo/Xinhua] Full text: Keynote speech by Chinese President Xi Jinping at the APEC CEO Summit 2026",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/18/content_WS6afd950fc6d00ca5f9a0e696.html",
+      "title": "Xi calls for jointly building Asia-Pacific community to prosper together",
+      "published_at": "2026-11-17T16:00:00+00:00",
+      "source_text_chars": 7084,
+      "translated_text_chars": 7074
+    },
+    "quote_context": {
+      "evidence_quote": "Xi said the Asia-Pacific should support free and open trade and investment while keeping the global industrial and supply chains stable and unimpeded.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Xi Jinping",
+          "summary": "Xi urged Asia-Pacific economies to preserve regional peace and stability, support open trade and investment, maintain stable supply chains, and deepen cooperation in innovation and green development.",
+          "target": "APEC economies and the Asia-Pacific business community",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Xi put forward proposals on how the region can prosper together, calling on APEC economies to uphold peace and stability, build bridges of opening up and cooperation, boost innovation to drive growth and expand ways for mutual benefits and win-win outcomes."
+        }
+      ]
+    },
+    "civilian_summit_before": {
+      "related": true,
+      "relevance": "related",
+      "topics": [
+        "diplomacy_alliances",
+        "economic_financial_security",
+        "technology_supply_chains",
+        "energy",
+        "food_security",
+        "health_biosecurity",
+        "climate_environment"
+      ],
+      "primary_narrative": "diplomacy_alliances",
+      "secondary_narratives": [
+        "economic_financial_security",
+        "technology_supply_chains",
+        "energy",
+        "food_security",
+        "health_biosecurity",
+        "climate_environment"
+      ],
+      "short_rationale": "Xi advances regional cooperation and economic resilience, explicitly calling for stable supply chains, peace and stability, open trade, and green development. AI is mentioned as one field for deeper cooperation but not as a specific security action.",
+      "ai_announcement": {
+        "status": "included",
+        "evidence_quote": "He stressed the need to forge partnerships in science, technology and innovation, deepen cooperation in the digital economy and artificial intelligence, and promote green and low-carbon development.",
+        "headline": "Xi Calls for Deeper Asia-Pacific Cooperation in Artificial Intelligence",
+        "summary": "At the APEC CEO Summit in Shenzhen on Nov. 18, 2026, Chinese President Xi Jinping called for deeper Asia-Pacific cooperation in artificial intelligence and the digital economy, alongside partnerships in science, technology and innovation."
+      },
+      "ai_announcement_source_reviewed_sha256": null
+    },
+    "review_note": "APEC growth and open trade language establishes no security measure. Retain the distinct AI cooperation position with the exact source passage.",
+    "quote_edits": {
+      "evidence_quote": "He stressed the need to forge partnerships in science, technology and innovation, deepen cooperation in the digital economy and artificial intelligence, and promote green and low-carbon development."
+    }
+  },
+  {
+    "id": "a5b20dbff694aaba6c32",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202611/23/content_WS6b041647c6d00ca5f9a0e922.html",
+    "reviewed_source_sha256": "64f3f28f268d1bd1d10e612248b4213e8199abc58dd7a14291ebb14b3392181d",
+    "source_evidence_fingerprint": "fb06c76c731305f977290f2f9a53cca8f7ead1bb4de983fd1053456a6f011cf0",
+    "reviewed_source_text": "SINGAPORE, Nov. 23 -- China is willing to work with Singapore to upgrade cooperation in traditional fields, and expand cooperation in emerging fields such as technological innovation, the digital economy, artificial intelligence (AI), and green industries, Chinese Vice Premier Ding Xuexiang said Monday. Ding, also a member of the Standing Committee of the Political Bureau of the Communist Party of China Central Committee, met with Singaporean Deputy Prime Minister Gan Kim Yong in Singapore. They also co-chaired the 22nd China-Singapore Joint Council for Bilateral Cooperation Meeting, the 27th China-Singapore Suzhou Industrial Park Joint Steering Council Meeting, the 18th China-Singapore Tianjin Eco-City Joint Steering Council Meeting, and the 10th China-Singapore (Chongqing) Demonstration Initiative on Strategic Connectivity Joint Steering Council Meeting. Ding said that the practical cooperation between China and Singapore has achieved remarkable results, reflecting the all-round high-quality future-oriented nature of bilateral relations. Against a complex international backdrop, both sides should build on past successes, adapt to changing circumstances, seize new opportunities and explore new avenues for cooperation to support their respective modernization efforts, he said. China stands ready to work with Singapore to implement the important consensus reached by the two countries' leaders, make full use of the role of intergovernmental cooperation in driving broader collaboration, and explore ways to better align China's 15th Five-Year Plan with Singapore's national development priorities, Ding said. Gan said that Prime Minister Lawrence Wong had just visited China, during which he had productive exchanges with Chinese leaders on Singapore-China relations, providing direction for bilateral cooperation. Singapore is willing to work with China to explore ways to make better use of mechanisms and intergovernmental projects, deepen cooperation in such fields as the digital economy, AI, the services sector and connectivity, and deliver more practical results under the all-round high-quality future-oriented partnership, said Gan. The meetings yielded 29 outcomes in emerging and frontier areas, financial cooperation, health and other fields.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/23/content_WS6b041647c6d00ca5f9a0e922.html",
+      "title": "China to expand cooperation with Singapore in technology, digital economy, AI, green industry: Chinese vice premier",
+      "published_at": "2026-11-22T16:00:00+00:00",
+      "source_text_chars": 2277,
+      "translated_text_chars": 2264
+    },
+    "quote_context": {
+      "evidence_quote": "China is willing to work with Singapore to upgrade cooperation in traditional fields and expand cooperation in emerging fields such as technological innovation, the digital economy, artificial intelligence (AI) and green industries",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Ding Xuexiang",
+          "summary": "China is willing to expand cooperation with Singapore in emerging fields, including AI and green industries, and to align development priorities.",
+          "target": "China-Singapore cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China is willing to work with Singapore to upgrade cooperation in traditional fields and expand cooperation in emerging fields such as technological innovation, the digital economy, artificial intelligence (AI) and green industries"
+        },
+        {
+          "speaker": "Gan Kim Yong",
+          "summary": "Singapore is willing to deepen cooperation with China in the digital economy, AI, services and connectivity.",
+          "target": "China-Singapore cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Singapore is willing to work with China to explore ways to make better use of cooperation mechanisms and intergovernmental projects, deepen cooperation in areas such as the digital economy, AI, the services sector and connectivity, and deliver more practical results under the all-round, high-quality, future-oriented partnership"
+        }
+      ]
+    },
+    "civilian_summit_before": {
+      "related": true,
+      "relevance": "related",
+      "topics": [
+        "artificial_intelligence",
+        "diplomacy_alliances"
+      ],
+      "primary_narrative": "artificial_intelligence",
+      "secondary_narratives": [
+        "diplomacy_alliances"
+      ],
+      "short_rationale": "The article reports reciprocal proposals for substantive bilateral cooperation that explicitly includes AI, so diplomacy and alliances and artificial intelligence are directly evidenced. No security threat, resilience measure, or actor role is stated.",
+      "ai_announcement": {
+        "status": "legacy_security_ai",
+        "reason": "existing_ai_topic"
+      },
+      "ai_announcement_source_reviewed_sha256": null,
+      "english_summary": "China and Singapore agreed to strengthen cooperation in established and emerging fields, including technology, AI, the digital economy, green industries and connectivity. Their leaders’ meetings also produced 29 outcomes across emerging sectors, finance, health and other areas.",
+      "ticker_message": "China and Singapore agree to deepen cooperation, including in AI, digital economy and green industries."
+    },
+    "review_note": "Both officials express willingness to cooperate on AI. No formal AI agreement or security measure is identified. Restore both literal quotations.",
+    "quote_edits": {
+      "evidence_quote": "China is willing to work with Singapore to upgrade cooperation in traditional fields, and expand cooperation in emerging fields such as technological innovation, the digital economy, artificial intelligence (AI), and green industries, Chinese Vice Premier Ding Xuexiang said Monday.",
+      "viewpoints[0].evidence_quote": "China is willing to work with Singapore to upgrade cooperation in traditional fields, and expand cooperation in emerging fields such as technological innovation, the digital economy, artificial intelligence (AI), and green industries, Chinese Vice Premier Ding Xuexiang said Monday.",
+      "viewpoints[1].evidence_quote": "Singapore is willing to work with China to explore ways to make better use of mechanisms and intergovernmental projects, deepen cooperation in such fields as the digital economy, AI, the services sector and connectivity, and deliver more practical results under the all-round high-quality future-oriented partnership, said Gan."
+    }
+  }
+]

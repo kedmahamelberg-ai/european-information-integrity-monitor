@@ -1,0 +1,60 @@
+[
+  {
+    "id": "ac7e03a2c893359b2aee",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202611/17/content_WS6afc5198c6d00ca5f9a0e5cf.html",
+    "reviewed_source_sha256": "0c2ff7674959b963c6619ea6596dc70f334aa7b965b43858ea032924d6eeed55",
+    "source_evidence_fingerprint": "3f2b2430a1870b0c696d7c0c33457fb02f90b00c31abb5aeaecfb4fb15ef40fa",
+    "reviewed_source_text": "Chinese Minister of Public Security Wang Xiaohong, also a member of the Secretariat of the Communist Party of China Central Committee, meets with Luong Tam Quang, a member of the Political Bureau of the Communist Party of Vietnam Central Committee and Vietnamese Minister of Public Security, and awards him the Gold Great Wall Commemorative Medal in Shenzhen, south China's Guangdong Province, Nov. 17, 2026. [Photo/Xinhua] SHENZHEN, Nov. 17 -- Chinese Minister of Public Security Wang Xiaohong on Tuesday met with Luong Tam Quang, a member of the Political Bureau of the Communist Party of Vietnam Central Committee and Vietnamese Minister of Public Security, in Shenzhen, south China's Guangdong Province. Wang, also a member of the Secretariat of the Communist Party of China Central Committee, expressed the hope that both sides will fully implement the important consensus reached by the top leaders of the two parties and the two countries. He called for sustained efforts to deepen practical cooperation in law enforcement and security, with a focus on safeguarding political security and combating telecom and online fraud. Quang voiced the willingness to strengthen solidarity and coordination with the Chinese side to achieve further progress in law enforcement and security cooperation. Chinese Minister of Public Security Wang Xiaohong, also a member of the Secretariat of the Communist Party of China Central Committee, meets with Luong Tam Quang, a member of the Political Bureau of the Communist Party of Vietnam Central Committee and Vietnamese Minister of Public Security, and awards him the Gold Great Wall Commemorative Medal in Shenzhen, south China's Guangdong Province, Nov. 17, 2026. [Photo/Xinhua]",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/17/content_WS6afc5198c6d00ca5f9a0e5cf.html",
+      "title": "Chinese police chief meets Vietnamese counterpart",
+      "published_at": "2026-11-16T16:00:00+00:00",
+      "source_text_chars": 1721,
+      "translated_text_chars": 1374
+    },
+    "quote_context": {
+      "evidence_quote": "He called for sustained efforts to deepen practical cooperation in law enforcement and security, focusing on safeguarding political security and combating telecommunications and online fraud.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Wang Xiaohong",
+          "summary": "Called for sustained China–Vietnam law-enforcement and security cooperation, including safeguarding political security and combating telecommunications and online fraud.",
+          "target": "China–Vietnam security cooperation and telecommunications and online fraud",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "He called for sustained efforts to deepen practical cooperation in law enforcement and security, focusing on safeguarding political security and combating telecommunications and online fraud."
+        },
+        {
+          "speaker": "Luong Tam Quang",
+          "summary": "Expressed willingness to strengthen coordination with China on law enforcement and security cooperation.",
+          "target": "China–Vietnam law-enforcement and security cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Quang expressed willingness to strengthen solidarity and coordination with China to make further progress in law enforcement and security cooperation."
+        }
+      ]
+    },
+    "telecom_before": {
+      "topics": [
+        "cyber",
+        "information_influence",
+        "terrorism_organised_crime",
+        "diplomacy_alliances"
+      ],
+      "primary_narrative": "cyber",
+      "secondary_narratives": [
+        "information_influence",
+        "terrorism_organised_crime",
+        "diplomacy_alliances"
+      ],
+      "short_rationale": "The report describes explicit bilateral security and law-enforcement cooperation, including efforts against online and telecommunications fraud. Both officials express positions, but no specific preparation, threat, or coercive act is reported.",
+      "ticker_message": "China and Vietnam call for deeper security cooperation and joint action against online and telecommunications fraud."
+    },
+    "review_note": "Separate Wang’s fraud proposal from Quang’s general coordination statement. No evidence of influence operations.",
+    "quote_edits": {
+      "evidence_quote": "He called for sustained efforts to deepen practical cooperation in law enforcement and security, with a focus on safeguarding political security and combating telecom and online fraud.",
+      "viewpoints[0].evidence_quote": "He called for sustained efforts to deepen practical cooperation in law enforcement and security, with a focus on safeguarding political security and combating telecom and online fraud.",
+      "viewpoints[1].evidence_quote": "Quang voiced the willingness to strengthen solidarity and coordination with the Chinese side to achieve further progress in law enforcement and security cooperation."
+    }
+  }
+]

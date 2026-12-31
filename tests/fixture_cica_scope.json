@@ -1,0 +1,72 @@
+[
+  {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/16/content_WS6ad178dcc6d00ca5f9a0db76.html",
+    "title": "Chinese FM attends 7th CICA summit",
+    "published_at": "2026-10-15T16:00:00+00:00",
+    "published_date": "2026-10-16",
+    "publication_precision": "day",
+    "id": "a6375d0a006dd808e623",
+    "classification_status": "provisional",
+    "english_summary": "At the CICA summit in Baku on Oct. 15, 2026, Wang Yi urged Asian cooperation on peace, development, cultural exchange and governance. Participants discussed regional security and development, supported multilateralism and adopted the Baku Declaration; Wang also met several foreign officials.",
+    "relevance": "related",
+    "topics": [
+      "diplomacy_alliances",
+      "energy",
+      "food_security",
+      "critical_minerals_resources",
+      "civil_protection",
+      "health_biosecurity"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "strengthen supply security for critical raw materials, energy resources and food",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Wang Yi",
+        "summary": "Calls for Asian cooperation to safeguard peace and stability, strengthen supply security for essential resources, and improve regional governance and resilience.",
+        "target": "CICA member states and Asian countries",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "jointly safeguard peace and stability"
+      },
+      {
+        "speaker": "CICA summit participants",
+        "summary": "Participants agreed on multilateralism and cooperation to address shared challenges and promote peace and development in Asia.",
+        "target": "CICA member states",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "address common challenges, safeguard the common interests of the Global South, and promote peace and development in Asia"
+      }
+    ],
+    "confidence": 0.9,
+    "short_rationale": "Wang advocates regional security cooperation and explicitly calls for secure supplies of critical raw materials, energy and food, plus stronger disaster and public-health capacities. Summit participants also express a separate collective position. These are proposals and reported agreements, not evidence of a specific actor preparing for, projecting, or facing a threat.",
+    "ticker_message": "Wang Yi urges Asian cooperation on peace, essential-resource security and resilient regional governance.",
+    "related": true,
+    "primary_narrative": "diplomacy_alliances",
+    "secondary_narratives": [
+      "energy",
+      "food_security",
+      "critical_minerals_resources",
+      "civil_protection",
+      "health_biosecurity"
+    ],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 6104,
+    "translated_text_chars": 6237,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  {
+    "field": "topics",
+    "kind": "label",
+    "evidence": "“strengthen capacities in digital governance, disaster prevention and mitigation, and public health”",
+    "explanation": "The source explicitly proposes strengthening disaster-prevention and mitigation capacity, a civil-protection and resilience measure. The saved topics omit civil protection only if its label is meant to capture that measure; it is already selected, so no mismatch."
+  }
+]

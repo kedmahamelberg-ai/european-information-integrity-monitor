@@ -4591,6 +4591,10 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
              "deportation of criminal offenders generally. Keep detention and deportation "
              "propositions separate, and retain attribution and proposed versus enacted status.")
     if classification or topic_review or topic_candidates:
+        task += (" Telecom and online fraud alone do not establish information_influence. "
+                 "Identify a separate information or influence threat or a measure against it. "
+                 "Attribute enforcement proposals only to the speaker who made them. "
+                 "Two offers to cooperate do not by themselves establish a signed agreement.")
         task += (" Prison contraband seizures, police cooperation or a general warning about "
                  "possible trafficking alone do not establish terrorism_organised_crime. "
                  "Require evidence of terrorism or organised criminal activity. Drug possession "
