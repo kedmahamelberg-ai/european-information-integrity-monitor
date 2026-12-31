@@ -1,0 +1,104 @@
+{
+  "cdf753c04cf54b5e92a3": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/04/content_WS6aeaa4e1c6d00ca5f9a0e161.html",
+    "title": "China's resolve to safeguard sovereignty, territorial integrity remains unwavering, says FM",
+    "published_at": "2026-11-03T16:00:00+00:00",
+    "published_date": "2026-11-04",
+    "publication_precision": "day",
+    "id": "cdf753c04cf54b5e92a3",
+    "classification_status": "provisional",
+    "english_summary": "Wang Yi and Ma. Theresa Lazaro discussed bilateral relations, maritime issues, and upcoming regional meetings. They affirmed the one-China policy, agreed to maintain diplomatic dialogue, manage differences responsibly, oppose interference, and seek stronger shared interests.",
+    "relevance": "related",
+    "topics": [
+      "sovereignty_borders",
+      "maritime_security",
+      "diplomacy_alliances"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "China’s resolve to safeguard its sovereignty and territorial integrity and achieve national reunification remains unwavering",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Wang Yi",
+        "summary": "China will defend its sovereignty and territorial integrity and urged the Philippines to maintain its one-China policy and exercise restraint on maritime issues.",
+        "target": "Philippines and its conduct on China-related and maritime issues",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "Wang ... urged the Philippine side to faithfully implement its one-China policy and exercise prudence in its words and actions on maritime issues."
+      },
+      {
+        "speaker": "Ma. Theresa Lazaro",
+        "summary": "The Philippines says it remains committed to the one-China policy and favors dialogue and consultation to address maritime and other issues.",
+        "target": "China-Philippines relations and bilateral differences",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "It is also prepared to address maritime and other issues appropriately through dialogue and consultation."
+      }
+    ],
+    "confidence": 0.97,
+    "short_rationale": "The article reports competing statements about sovereignty, territorial integrity, maritime issues and bilateral diplomatic engagement. It attributes criticism and positions to both ministers; it does not report a concrete threat or security role under the defined role categories.",
+    "ticker_message": "China and the Philippines affirm dialogue while expressing differing positions on sovereignty and maritime issues.",
+    "related": true,
+    "primary_narrative": "sovereignty_borders",
+    "secondary_narratives": [
+      "maritime_security",
+      "diplomacy_alliances"
+    ],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 2931,
+    "translated_text_chars": 2911,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "cf8fa8a7501c4dcf18b5": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/11/content_WS6af46d39c6d00ca5f9a0e39e.html",
+    "title": "China's import expo wraps up with record intended deals, global debuts",
+    "published_at": "2026-11-10T16:00:00+00:00",
+    "published_date": "2026-11-11",
+    "publication_precision": "day",
+    "id": "cf8fa8a7501c4dcf18b5",
+    "classification_status": "provisional",
+    "english_summary": "The ninth CIIE concluded with record intended deals of $85.45 billion, record exhibitor and visitor participation, and product debuts from global companies. China says the expo supports import expansion; preparations for its 2027 edition are underway.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "The expo is part of China’s efforts to expand imports and offers global businesses a platform to showcase products and connect with Chinese buyers.",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "CIIE Bureau official Xiao Lu and the article’s reporting",
+        "summary": "The expo set records for intended deals, exhibitors and participation, and supports China’s import expansion and opening-up agenda.",
+        "target": "The CIIE and China’s trade and import activity",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "underscoring the expo’s role in China’s broader opening-up agenda."
+      }
+    ],
+    "confidence": 0.94,
+    "short_rationale": "The article reports trade-expo participation, product debuts and import-market figures, but states no concrete strategic dependence, security risk, protection measure or resilience action. Ordinary trade promotion and commercial innovation do not meet the relevance threshold.",
+    "ticker_message": "China’s import expo reports record intended deals, exhibitors and participation.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 2671,
+    "translated_text_chars": 2718,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  }
+}

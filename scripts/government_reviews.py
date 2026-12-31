@@ -360,6 +360,12 @@ def reviewed_quote_patch(item, correction, *, legacy_excerpt=False, prior_viewpo
                 or "provides vital certainty" not in after["viewpoints"][1].get("evidence_quote", "")):
             return None
         after["viewpoints"][1]["summary"] = "Yang said opening China’s services sector gives global services trade greater certainty."
+    expo = (item.get("id") == "cf8fa8a7501c4dcf18b5" and
+            digest == "e0c807c966ccb1d40b2f6943f0bbd6b45514dfcce0295fb38d9f89dbbc0bb757")
+    if expo and correction.get("speaker_copy_before"):
+        if len(after["viewpoints"]) != 1 or not after["viewpoints"][0].get("speaker", "").startswith("CIIE Bureau official Xiao Lu"):
+            return None
+        after["viewpoints"][0]["summary"] = "The expo set records for intended deals and exhibitors. Visitor registrations exceeded last year’s figure."
     if {key: item.get(key) for key in before} not in (before, after):
         return None
     patch = {**after, "source_text_sha256": digest}
@@ -450,7 +456,29 @@ def reviewed_quote_patch(item, correction, *, legacy_excerpt=False, prior_viewpo
     if "speaker_copy_before" in correction:
         prior_copy = correction["speaker_copy_before"]
         key = (item.get("id"), digest)
-        if key == ("ca15236e2ba8e00eb87f", "2bc3ba4900de4466a48fdfb23de0dcec6fd269188de651d01c570ebd3e857f8e"):
+        if key == ("cdf753c04cf54b5e92a3", "ede26890790ed1add86ff7af12fc7797940b5034d0feff3cc38918a9dab9f105"):
+            if item.get("topics") != ["sovereignty_borders", "maritime_security", "diplomacy_alliances"]:
+                return None
+            revised = dict(
+                english_summary="Wang Yi urged the Philippines to uphold its one-China policy and exercise caution on maritime issues. Ma. Theresa Lazaro reaffirmed the policy and backed talks on maritime issues. Both ministers agreed to maintain dialogue and oppose interference.",
+                short_rationale="Wang asserted China’s sovereignty and territorial integrity and alleged interference by Philippine politicians. Lazaro proposed dialogue on maritime issues. Both sides agreed to maintain diplomatic contact, oppose interference and manage differences.",
+                ticker_message="Wang urges maritime caution and Lazaro backs dialogue as China and the Philippines agree to keep talking.")
+        elif expo:
+            quote = "German engineering giant Bosch made the global debut of an AI-powered home climate control system that optimizes temperature and energy use."
+            if (quote not in body or item.get("topics") or item.get("ai_announcement_attempt")
+                    or item.get("ai_announcement_review_version") != 1
+                    or not isinstance(prior_copy, dict)
+                    or prior_copy.get("ai_announcement") != {"status":"excluded","reason":"no_ai_in_saved_monitor_record"}
+                    or prior_copy.get("ai_announcement_source_reviewed_sha256") is not None):
+                return None
+            revised = dict(
+                english_summary="The China International Import Expo reported a record $85.45 billion in intended deals and a record 4,142 exhibitors. Visitor registrations exceeded 470,000, up from last year. Bosch unveiled an AI system for home climate control.",
+                ticker_message="Shanghai import expo reports a record $85.45 billion in intended deals and 4,142 exhibitors.",
+                ai_announcement_source_reviewed_sha256=digest,
+                ai_announcement=dict(status="included", evidence_quote=quote,
+                    headline="Bosch debuts AI home climate control at Shanghai import expo",
+                    summary="Bosch unveiled an AI system designed to optimize temperature and energy use in homes. The product made its global debut at the China International Import Expo in Shanghai."))
+        elif key == ("ca15236e2ba8e00eb87f", "2bc3ba4900de4466a48fdfb23de0dcec6fd269188de651d01c570ebd3e857f8e"):
             revised = {"ticker_message": "Xi calls for peaceful space cooperation as Zardari praises the joint China–Pakistan mission."}
         elif key == ("735efb5ddcc08b31fe72", "90c29ba0443f470510910669c345aa5fbcfff15b919756dab62b7bf201638ca1"):
             previous = {"ticker_message": "Xi calls for nuclear disarmament, backs energy market stability and opposes supply chain disruption."}
