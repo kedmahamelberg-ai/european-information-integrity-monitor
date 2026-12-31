@@ -1,0 +1,97 @@
+{
+  "c1db498c35ac290562bd": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/27/content_WS6b09787bc6d00ca5f9a0ea3e.html",
+    "title": "Bangkok hosts seminar on 'Xi Jinping: On Respecting and Protecting Human Rights'",
+    "published_at": "2026-11-26T16:00:00+00:00",
+    "published_date": "2026-11-27",
+    "publication_precision": "day",
+    "id": "c1db498c35ac290562bd",
+    "english_summary": "A Bangkok seminar on the Thai edition of Xi Jinping’s book on human rights brought together Thai and Chinese scholars and officials. Speakers discussed people’s well-being, differing national approaches to human rights, China-Thailand cooperation, and plans to deepen academic exchange.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "An academic seminar on the book “Xi Jinping: On Respecting and Protecting Human Rights” was held in Bangkok on Thursday.",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Seminar participants and organizers",
+        "summary": "Speakers presented China’s people-centered approach to human rights and discussed China-Thailand exchanges and opportunities for academic cooperation.",
+        "target": "Human rights approaches and China-Thailand exchange",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "the international community could study and learn from China’s people-centered approach to advancing human rights"
+      }
+    ],
+    "confidence": 0.95,
+    "short_rationale": "The report describes a book seminar, praise for human-rights approaches, and prospective academic cooperation. It states no concrete security risk, protection measure, essential-system dependency, territorial claim, or resilience action.",
+    "ticker_message": "Chinese and Thai participants discuss human rights and academic cooperation at a Bangkok seminar.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classification_status": "provisional",
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": true,
+    "calibration_item": false,
+    "source_text_chars": 4314,
+    "translated_text_chars": 4214,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "c1e83cb08426f6fe6a08": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/17/content_WS6afc48d0c6d00ca5f9a0e5ca.html",
+    "title": "Xi says China ready to further develop ties with Peru",
+    "published_at": "2026-11-16T16:00:00+00:00",
+    "published_date": "2026-11-17",
+    "publication_precision": "day",
+    "id": "c1e83cb08426f6fe6a08",
+    "classification_status": "provisional",
+    "english_summary": "Xi Jinping and Keiko Fujimori discussed deepening China–Peru ties, including trade, investment, infrastructure and cultural exchanges, following the upgraded FTA protocol’s entry into force. Both leaders also expressed support for closer multilateral coordination and stronger people-to-people relations.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "Xi called for closer exchanges between the two countries’ governments, legislative bodies, political parties and localities to strengthen political mutual trust.",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Xi Jinping",
+        "summary": "Called for stronger China–Peru ties, expanded trade and cooperation, and coordination in international forums.",
+        "target": "China–Peru relations and international cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "China is ready to work with Peru to elevate the countries’ comprehensive strategic partnership to new heights"
+      },
+      {
+        "speaker": "Keiko Fujimori",
+        "summary": "Said Peru would deepen exchanges and cooperation with China and welcomed further Chinese investment.",
+        "target": "Peru–China relations and investment",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Peru welcomes further investment by Chinese companies and will provide an open and stable business environment"
+      }
+    ],
+    "confidence": 0.96,
+    "short_rationale": "The article reports a bilateral diplomatic meeting focused on trade, investment, infrastructure and cultural ties. It mentions energy, resources and support addressing El Niño, but states no concrete security risk, protection measure or resilience action.",
+    "ticker_message": "China and Peru pledge closer trade, investment and diplomatic cooperation.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 2957,
+    "translated_text_chars": 2887,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  }
+}
