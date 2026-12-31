@@ -1,0 +1,78 @@
+[
+  {
+    "id": "c8ba611270c860fc3a6e",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202611/18/content_WS6afd1a5bc6d00ca5f9a0e61b.html",
+    "reviewed_source_sha256": "580a957ff995645f0c5378a1b40c2aa77c6d02ee8d93461a132156213ce7b46f",
+    "source_evidence_fingerprint": "8f4213e2ec5e2f4065eaa0aed8a1fc7d039ac3b2b7b469f111169e301960cdcb",
+    "reviewed_source_text": "Chinese Foreign Minister Wang Yi, also a member of the Political Bureau of the Communist Party of China Central Committee, meets with Canadian Foreign Minister Anita Anand in Shenzhen, south China's Guangdong Province, Nov. 17, 2026. [Photo/Xinhua] SHENZHEN, Nov. 17 -- Chinese Foreign Minister Wang Yi on Tuesday met with his Canadian counterpart Anita Anand in Shenzhen, south China's Guangdong Province. Wang, also a member of the Political Bureau of the Communist Party of China Central Committee, noted that China-Canada relations have entered a track of sound and steady development thanks to the strategic guidance of the leaders of both countries. In a fruitful meeting on Tuesday morning, Chinese President Xi Jinping and Canadian Prime Minister Mark Carney reached new consensus on cooperation, Wang said, calling for concrete actions to implement the consensus to continuously enrich the China-Canada new strategic partnership and bring stability to the turbulent world. China supports Canada in firmly upholding multilateralism to make greater contributions to Asia-Pacific cooperation, Wang said. Anand said that the robust momentum in the improvement and growth of bilateral relations serves the common interests of both sides and is conducive to the development and prosperity of the two countries. Canada is ready to work with China to set more ambitious goals and strengthen all-round cooperation in areas including trade, finance, science and technology, tourism and energy, Anand said, adding that Canada is willing to strengthen communication and coordinate positions with China on multilateral platforms to jointly uphold regional and world stability and prosperity. Chinese Foreign Minister Wang Yi, also a member of the Political Bureau of the Communist Party of China Central Committee, meets with Canadian Foreign Minister Anita Anand in Shenzhen, south China's Guangdong Province, Nov. 17, 2026. [Photo/Xinhua]",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/18/content_WS6afd1a5bc6d00ca5f9a0e61b.html",
+      "title": "Chinese FM meets Canadian counterpart",
+      "published_at": "2026-11-17T16:00:00+00:00",
+      "source_text_chars": 1936,
+      "translated_text_chars": 1821
+    },
+    "quote_context": {
+      "evidence_quote": "Canada is also willing to strengthen communication and coordinate positions with China on multilateral platforms to jointly uphold regional and global stability and prosperity.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Wang Yi",
+          "summary": "Called for implementing leaders’ consensus and advancing the China-Canada partnership, and said China supports Canada’s contributions to multilateralism and Asia-Pacific cooperation.",
+          "target": "China-Canada relations and regional cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "He called for concrete steps to implement that consensus, further develop the China-Canada new strategic partnership, and bring stability to a turbulent world."
+        },
+        {
+          "speaker": "Anita Anand",
+          "summary": "Said Canada was ready to expand bilateral cooperation and coordinate with China on multilateral platforms.",
+          "target": "China-Canada relations and international cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Canada is ready to work with China to set more ambitious goals and strengthen comprehensive cooperation in areas including trade, finance, science and technology, tourism, and energy, she said."
+        }
+      ]
+    },
+    "review_note": "Restore Wang’s call for concrete actions and Anand’s all-round cooperation and coordination language. Both offer general diplomatic support without a specific security measure.",
+    "quote_edits": {
+      "evidence_quote": "Canada is ready to work with China to set more ambitious goals and strengthen all-round cooperation in areas including trade, finance, science and technology, tourism and energy, Anand said, adding that Canada is willing to strengthen communication and coordinate positions with China on multilateral platforms to jointly uphold regional and world stability and prosperity.",
+      "viewpoints[0].evidence_quote": "In a fruitful meeting on Tuesday morning, Chinese President Xi Jinping and Canadian Prime Minister Mark Carney reached new consensus on cooperation, Wang said, calling for concrete actions to implement the consensus to continuously enrich the China-Canada new strategic partnership and bring stability to the turbulent world.",
+      "viewpoints[1].evidence_quote": "Canada is ready to work with China to set more ambitious goals and strengthen all-round cooperation in areas including trade, finance, science and technology, tourism and energy, Anand said, adding that Canada is willing to strengthen communication and coordinate positions with China on multilateral platforms to jointly uphold regional and world stability and prosperity."
+    }
+  },
+  {
+    "id": "c9a69aa50ae3f9b99a04",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202611/12/content_WS6af51d76c6d00ca5f9a0e3a1.html",
+    "reviewed_source_sha256": "43bd4393c2a2d4231d107b2a8ef17ee068d6108bf2221b5d51a9882c48593257",
+    "source_evidence_fingerprint": "21f241e5468b85b2a410b5df3b2f6a345e5d1a7b3c8909445ce9c3cbadd36269",
+    "reviewed_source_text": "BEIJING, Nov. 11 -- Chinese Foreign Minister Wang Yi on Wednesday held positive and constructive phone talks with U.S. Secretary of State Marco Rubio. The two sides had an in-depth exchange of views on China-U.S. relations and the interaction between the two heads of state. During the talks, Wang, also a member of the Political Bureau of the Communist Party of China Central Committee, said that President Xi Jinping's visit to the United States in September was smooth and successful. The two heads of state agreed to enrich the connotation of a new vision of China-U.S. relations, providing clearer strategic guidance for exploring a right approach for the two countries to get along with each other, Wang said. The stable momentum of China-U.S. relations has not come easily and is the two major countries' rational choice based on their respective and common interests, Wang said. China, having maintained a stable and consistent policy towards the United States, is willing to strengthen communication and cooperation with the U.S. side, properly handle differences and sensitive issues, support each other in hosting the 2026 APEC Economic Leaders' Meeting and the G20 Summit, and work to bring a constructive China-U.S. relationship of strategic stability into effect and deliver results, Wang said.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/12/content_WS6af51d76c6d00ca5f9a0e3a1.html",
+      "title": "Chinese FM holds positive, constructive phone talks with Rubio on China-U.S. ties",
+      "published_at": "2026-11-11T16:00:00+00:00",
+      "source_text_chars": 1308,
+      "translated_text_chars": 1303
+    },
+    "quote_context": {
+      "evidence_quote": "Wang said China was willing to strengthen communication and cooperation with the U.S. side, properly manage differences and sensitive issues",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Wang Yi",
+          "summary": "Wang described China–U.S. relations as having stable momentum and called for continued communication, cooperation, and management of differences.",
+          "target": "China–U.S. relations",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China had maintained a stable and consistent policy toward the United States and was willing to strengthen communication and cooperation with the U.S. side"
+        }
+      ]
+    },
+    "review_note": "Restore Wang’s exact handling of differences and summit cooperation. The report attributes this position to Wang alone. No specific security action or AI initiative.",
+    "quote_edits": {
+      "evidence_quote": "China, having maintained a stable and consistent policy towards the United States, is willing to strengthen communication and cooperation with the U.S. side, properly handle differences and sensitive issues, support each other in hosting the 2026 APEC Economic Leaders' Meeting and the G20 Summit, and work to bring a constructive China-U.S. relationship of strategic stability into effect and deliver results, Wang said.",
+      "viewpoints[0].evidence_quote": "China, having maintained a stable and consistent policy towards the United States, is willing to strengthen communication and cooperation with the U.S. side, properly handle differences and sensitive issues, support each other in hosting the 2026 APEC Economic Leaders' Meeting and the G20 Summit, and work to bring a constructive China-U.S. relationship of strategic stability into effect and deliver results, Wang said."
+    }
+  }
+]
