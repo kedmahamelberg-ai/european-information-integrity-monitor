@@ -27,7 +27,14 @@ class MarketCambodiaFair(unittest.TestCase):
                 else:
                     self.assertEqual(row['topics'], original['topics'])
                     self.assertEqual(row['short_rationale'], original['short_rationale'])
-                for field in ('ai_announcement', 'english_summary'):
+                if step.get('sector_list_review'):
+                    self.assertEqual(row['ai_announcement'], dict(status='excluded', reason='passing_sector_or_agenda_list'))
+                    self.assertEqual(row['ai_announcement_source_reviewed_sha256'], step['reviewed_source_sha256'])
+                    changed = dict(original, ai_announcement={'status':'included'})
+                    self.assertEqual(apply_confirmed_corrections([changed], [step]), ([],[ident]))
+                else:
+                    self.assertEqual(row['ai_announcement'], original['ai_announcement'])
+                for field in ('english_summary',):
                     self.assertEqual(row[field], original[field])
                 for old, new in zip(original['viewpoints'], row['viewpoints']):
                     self.assertEqual(new, dict(old, evidence_quote=new['evidence_quote']))

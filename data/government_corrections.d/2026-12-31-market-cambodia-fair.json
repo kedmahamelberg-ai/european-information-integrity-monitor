@@ -136,9 +136,10 @@
         }
       ]
     },
-    "review_note": "Use the literal attendance statement rather than a paraphrase. The technology statistic combines AI with other technologies. Commercial reliability alone does not establish strategic dependence.",
+    "review_note": "The 64 percent combines multiple technologies. The buyer credits AI alongside other technologies. Neither identifies a specific government AI initiative or a separately measured AI outcome. Restore the literal attendance statement.",
     "quote_edits": {
       "evidence_quote": "The 140th China Import and Export Fair, known as the Canton Fair, closed Wednesday, after drawing 352,000 overseas buyers from 219 countries and regions -- up 12.2 percent from the previous session and marking a record high in the event's 70-year history."
-    }
+    },
+    "sector_list_review": true
   }
 ]

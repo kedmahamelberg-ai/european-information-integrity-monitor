@@ -1,0 +1,78 @@
+[
+  {
+    "id": "b27f93ce358e9030d941",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202610/20/content_WS6ad69991c6d00ca5f9a0dd2d.html",
+    "reviewed_source_sha256": "add1ce50d0ebed341c8f0818bb6cbf909d0a6836dd3b32748cc7cc4300fe0d01",
+    "source_evidence_fingerprint": "70141c567a1f705a41f7aedcbcfb5d18d7eddf20103f8019d6f06abca9c33657",
+    "reviewed_source_text": "ST. PETERSBURG, Oct. 19 -- Chinese State Councilor Shen Yiqin and Russian Deputy Prime Minister Tatyana Golikova co-chaired the 27th session of the China-Russia Committee on Humanities Cooperation in St. Petersburg on Monday, vowing to deepen humanities cooperation. Shen said Chinese President Xi Jinping and Russian President Vladimir Putin attended the opening ceremony of the China-Russia Years of Education in May and delivered speeches, demonstrating the high importance they attach to humanities cooperation. Under the strategic guidance of the two heads of state, the two sides have continued to broaden the scope of people-to-people and cultural exchanges, explore innovative forms of cooperation and new areas of collaboration, achieving a series of new results, Shen said. Noting that this year marks the 30th anniversary of the establishment of the China-Russia strategic partnership of coordination and the 25th anniversary of the signing of the China-Russia Treaty of Good-Neighborliness and Friendly Cooperation, Shen called on both sides to implement the consensus reached by the two heads of state. She also called for advancing key projects under the framework of the China-Russia Years of Education, deepening humanities cooperation and strengthening bilateral and multilateral coordination to contribute to the development of the China-Russia comprehensive strategic partnership of coordination for a new era. Golikova spoke highly of the achievements in Russia-China people-to-people and cultural exchanges, expressing Russia's readiness to work with China to continuously deepen and expand practical cooperation in various fields of humanities and write a new chapter in bilateral friendship. During the meeting, Shen and Golikova witnessed the signing of cooperation documents in relevant fields and jointly met with the press.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/20/content_WS6ad69991c6d00ca5f9a0dd2d.html",
+      "title": "China, Russia vow to deepen humanities cooperation",
+      "published_at": "2026-10-19T16:00:00+00:00",
+      "source_text_chars": 1850,
+      "translated_text_chars": 1855
+    },
+    "quote_context": {
+      "evidence_quote": "Shen called for advancing key projects under the China-Russia Years of Education, deepening humanities cooperation",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Shen Yiqin",
+          "summary": "Called for implementing leaders’ consensus, advancing education projects, deepening humanities cooperation and strengthening bilateral and multilateral coordination.",
+          "target": "China-Russia cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "She also called for advancing key projects under the China-Russia Years of Education, deepening humanities cooperation"
+        },
+        {
+          "speaker": "Tatyana Golikova",
+          "summary": "Welcomed continued practical cooperation with China in humanities and people-to-people exchanges.",
+          "target": "Russia-China cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "expressed Russia’s readiness to work with China to continuously deepen and expand practical cooperation"
+        }
+      ]
+    },
+    "review_note": "Restore the framework reference and Golikova’s own wording. Joint humanities projects are not security cooperation.",
+    "quote_edits": {
+      "evidence_quote": "She also called for advancing key projects under the framework of the China-Russia Years of Education, deepening humanities cooperation and strengthening bilateral and multilateral coordination to contribute to the development of the China-Russia comprehensive strategic partnership of coordination for a new era.",
+      "viewpoints[0].evidence_quote": "She also called for advancing key projects under the framework of the China-Russia Years of Education, deepening humanities cooperation and strengthening bilateral and multilateral coordination to contribute to the development of the China-Russia comprehensive strategic partnership of coordination for a new era.",
+      "viewpoints[1].evidence_quote": "Golikova spoke highly of the achievements in Russia-China people-to-people and cultural exchanges, expressing Russia's readiness to work with China to continuously deepen and expand practical cooperation in various fields of humanities and write a new chapter in bilateral friendship."
+    }
+  },
+  {
+    "id": "b3734a6b91bb8abb583d",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2026-12-31",
+    "source_url": "https://english.www.gov.cn/news/202610/30/content_WS6ae47bedc6d00ca5f9a0dfcb.html",
+    "reviewed_source_sha256": "c65820104ae95aca8830943b8a9369450132faabb294a2bf796d99f73942a0e3",
+    "source_evidence_fingerprint": "e702707948272a8d50e31ce7dfe5c839f07c943cdcb962befe6a33f78e6d1cc2",
+    "reviewed_source_text": "BEIJING, Oct. 30 -- At the invitation of President Xi Jinping, Sultan Haitham Bin Tarik Al Said of Oman will pay a state visit to China from Nov. 1 to 2, a Chinese foreign ministry spokesperson announced on Friday.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/30/content_WS6ae47bedc6d00ca5f9a0dfcb.html",
+      "title": "Sultan of Oman to visit China",
+      "published_at": "2026-10-29T16:00:00+00:00",
+      "source_text_chars": 214,
+      "translated_text_chars": 213
+    },
+    "quote_context": {
+      "evidence_quote": "Sultan Haitham bin Tarik Al Said of Oman will pay a state visit to China from Nov. 1 to 2",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Chinese Foreign Ministry spokesperson",
+          "summary": "Announced the Sultan of Oman’s upcoming state visit to China at President Xi Jinping’s invitation.",
+          "target": "The state visit",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "At the invitation of President Xi Jinping, Sultan Haitham bin Tarik Al Said of Oman will pay a state visit to China from Nov. 1 to 2"
+        }
+      ]
+    },
+    "review_note": "Keep the exact publisher spelling Bin in the invitation and identify the spokesperson.",
+    "quote_edits": {
+      "evidence_quote": "At the invitation of President Xi Jinping, Sultan Haitham Bin Tarik Al Said of Oman will pay a state visit to China from Nov. 1 to 2, a Chinese foreign ministry spokesperson announced on Friday.",
+      "viewpoints[0].evidence_quote": "At the invitation of President Xi Jinping, Sultan Haitham Bin Tarik Al Said of Oman will pay a state visit to China from Nov. 1 to 2, a Chinese foreign ministry spokesperson announced on Friday."
+    }
+  }
+]
