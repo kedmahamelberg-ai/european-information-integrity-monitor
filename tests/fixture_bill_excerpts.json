@@ -1,0 +1,55 @@
+{
+  "country": "United States",
+  "country_code": "US",
+  "url": "https://www.whitehouse.gov/briefings-statements/2026/12/president-trump-signed-103-congressional-bills-into-law-and-issued-3-vetoes/",
+  "title": "President Trump Signed 103 Congressional Bills Into Law and Issued 3 Vetoes",
+  "published_at": "2026-12-30T20:26:20+00:00",
+  "published_date": "2026-12-30",
+  "publication_precision": "instant",
+  "id": "1dc6b24ca4db3da3c132",
+  "english_summary": "President Trump signed 103 congressional bills into law and vetoed three on December 30, 2026. The enacted measures cover varied federal programs and policies; the vetoes concerned legislation on California land trust, the Arkansas Valley Conduit, and affordability and jobs.",
+  "evidence_status": "reported",
+  "evidence_quote": "Boyce Department of Veterans Affairs Multispecialty Clinic; H.R. 5517, the “Northern Border Security Enhancement and Review Act,” which requires the Department of Homeland Security to perform a biennial threat analysis of the northern United States border and update the Department’s northern border strategy; H.R. 5773, which designates the facility of the United States Postal Service located at",
+  "roles": [],
+  "viewpoint_structure": "single_viewpoint",
+  "viewpoints": [
+    {
+      "speaker": "The White House announcement",
+      "summary": "Reports that the President signed a law requiring DHS to conduct biennial threat analyses of the northern border and update the border strategy.",
+      "target": "Northern U.S. border security strategy and threat analysis",
+      "speaker_sentiment": "neutral",
+      "evidence_quote": "Boyce Department of Veterans Affairs Multispecialty Clinic; H.R. 5517, the “Northern Border Security Enhancement and Review Act,” which requires the Department of Homeland Security to perform a biennial threat analysis of the northern United States border and update the Department’s northern border strategy; H.R. 5773, which designates the facility of the United States Postal Service located at"
+    }
+  ],
+  "confidence": 0.91,
+  "short_rationale": "The signed northern-border law requires DHS to conduct biennial threat analyses and update its border strategy, supporting sovereignty_borders. The semiconductor law coordinates investment in semiconductor production and manufacturing, an explicit supply-chain measure supporting technology_supply_chains. The disaster-assistance law directs FEMA to plan to streamline information collection and reduce duplication in damage assessments, supporting civil_protection. The PORCUPINE Act expedites transfers or sales of defence articles to Taiwan, supporting military_defence. The terrorism-insurance program reauthorization alone does not establish a terrorism or organised-crime threat or response.",
+  "ticker_message": "Trump signed a law requiring biennial threat analyses of the northern U.S. border.",
+  "topics": [
+    "sovereignty_borders",
+    "technology_supply_chains",
+    "civil_protection",
+    "military_defence"
+  ],
+  "relevance": "related",
+  "topic_contract_version": "government-topics-2",
+  "topic_review_version": "government-topic-review-4",
+  "related": true,
+  "primary_narrative": "sovereignty_borders",
+  "secondary_narratives": [
+    "technology_supply_chains",
+    "civil_protection",
+    "military_defence"
+  ],
+  "classification_status": "provisional",
+  "classifier_prompt_version": "government-hybrid-7",
+  "review_sample": false,
+  "calibration_item": false,
+  "source_text_chars": 23554,
+  "translated_text_chars": 23554,
+  "translation_complete": true,
+  "ai_announcement": {
+    "status": "excluded",
+    "reason": "no_explicit_ai_reference"
+  },
+  "ai_announcement_review_version": 1
+}

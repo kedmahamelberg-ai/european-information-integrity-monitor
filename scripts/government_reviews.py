@@ -2361,6 +2361,25 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             continue
         if "quote_edits" in correction:
             patch = reviewed_quote_patch(item, correction)
+            if patch and 'bill_evidence' in correction:
+                # Restore one complete provision per topic. Private evidence
+                # is never copied into the public projection.
+                fields = ('topic_evidence', 'recovered_topic_evidence')
+                current = {k:item.get(k) for k in fields}
+                before = correction['private_before']
+                after = correction['private_after']
+                quotes = correction['bill_evidence']
+                if (item['id'] != '1dc6b24ca4db3da3c132'
+                        or patch['source_text_sha256'] != '3224edeeeb076a1b07b4e83f95fba6e13d0fbf3f3271695270140307407dd85c'
+                        or item.get('topics') != correction['original_topics']
+                        or set(quotes) != set(item['topics'])
+                        or any(not quote or quote not in correction['reviewed_source_text'] for quote in quotes.values())
+                        or (not public and (current not in (before, after) or set(after) != set(fields)
+                            or any(after[k] != {code:quotes[code] if passage else ''
+                                    for code, passage in before[k].items()} for k in fields)))):
+                    patch = None
+                elif not public:
+                    patch.update(copy.deepcopy(after))
             if patch and 'sofia_before' in correction:
                 prior = correction['sofia_before']
                 revised = dict(topics=['diplomacy_alliances','sovereignty_borders'],

@@ -4194,6 +4194,12 @@ def topic_source_passages(source):
     # A date such as "Jan. 1, 2027" is one proposition; splitting after
     # the month abbreviation made a saved evidence passage start "1, 2027".
     sentences = re.split(r"\n+|(?<=[.!?…])\s+(?!\d)|(?<=[.!?…][\"”’'])\s+(?!\d)", source)
+    # A flattened bill list can be one long sentence. Split at the next
+    # numbered measure before wrapping so unrelated bills do not share evidence.
+    bill = r"(?:H\.R\.|H\.J\.Res\.|S\.|S\.J\.Res\.)\s+\d+\s*[,–—]"
+    if len(re.findall(bill, source)) > 1:
+        sentences = [unit for sentence in sentences
+                     for unit in re.split(r"(?<=[;:])\s+(?=" + bill + r")", sentence)]
     passages = [part for sentence in sentences
                 for part in textwrap.wrap(" ".join(sentence.split()), width=400,
                                           break_long_words=False, break_on_hyphens=False)]
