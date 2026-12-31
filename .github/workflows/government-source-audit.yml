@@ -26,8 +26,34 @@ permissions:
   actions: read
   issues: write
 jobs:
+  checkpoint_gate:
+    # A new pending pages job can replace a waiting government checkpoint.
+    # Check before joining that group. A successful collection triggers its own audit.
+    if: github.event_name == 'workflow_dispatch' && inputs.source_ids == ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      actions: read
+    outputs:
+      idle: ${{ steps.check.outputs.idle }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          active=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/government-news.yml/runs?branch=main&per_page=100" --jq '[.workflow_runs[] | select(.status != "completed")] | length')
+          if [[ "$active" == 0 ]]; then
+            echo "idle=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Government workflow active. Leave its Pages slot intact."
+            echo "idle=false" >> "$GITHUB_OUTPUT"
+          fi
   audit:
-    if: (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') || (github.event_name == 'workflow_dispatch' && inputs.source_ids == '')
+    needs: checkpoint_gate
+    if: >-
+      !cancelled() && ((github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') ||
+      (github.event_name == 'workflow_dispatch' && inputs.source_ids == '' && needs.checkpoint_gate.outputs.idle == 'true'))
     concurrency:
       group: pages
       cancel-in-progress: false
@@ -137,4 +163,3 @@ jobs:
           path: government-source-evidence.json
           if-no-files-found: error
           retention-days: 7
-

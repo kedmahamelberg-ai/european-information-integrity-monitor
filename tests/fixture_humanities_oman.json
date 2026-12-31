@@ -1,0 +1,97 @@
+{
+  "b27f93ce358e9030d941": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/20/content_WS6ad69991c6d00ca5f9a0dd2d.html",
+    "title": "China, Russia vow to deepen humanities cooperation",
+    "published_at": "2026-10-19T16:00:00+00:00",
+    "published_date": "2026-10-20",
+    "publication_precision": "day",
+    "id": "b27f93ce358e9030d941",
+    "classification_status": "provisional",
+    "english_summary": "Chinese and Russian officials pledged to deepen humanities cooperation at their committee’s 27th session in St. Petersburg. They discussed education initiatives, cultural exchanges and bilateral coordination, and witnessed the signing of cooperation documents.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "Shen called for advancing key projects under the China-Russia Years of Education, deepening humanities cooperation",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Shen Yiqin",
+        "summary": "Called for implementing leaders’ consensus, advancing education projects, deepening humanities cooperation and strengthening bilateral and multilateral coordination.",
+        "target": "China-Russia cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "She also called for advancing key projects under the China-Russia Years of Education, deepening humanities cooperation"
+      },
+      {
+        "speaker": "Tatyana Golikova",
+        "summary": "Welcomed continued practical cooperation with China in humanities and people-to-people exchanges.",
+        "target": "Russia-China cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "expressed Russia’s readiness to work with China to continuously deepen and expand practical cooperation"
+      }
+    ],
+    "confidence": 0.98,
+    "short_rationale": "The report describes a routine bilateral humanities-cooperation meeting and signing, without a substantive security, sovereignty, essential-systems or resilience proposition.",
+    "ticker_message": "China and Russia agree to deepen humanities cooperation and advance education and cultural exchange projects.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 1850,
+    "translated_text_chars": 1855,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "b3734a6b91bb8abb583d": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/30/content_WS6ae47bedc6d00ca5f9a0dfcb.html",
+    "title": "Sultan of Oman to visit China",
+    "published_at": "2026-10-29T16:00:00+00:00",
+    "published_date": "2026-10-30",
+    "publication_precision": "day",
+    "id": "b3734a6b91bb8abb583d",
+    "classification_status": "provisional",
+    "english_summary": "Oman’s Sultan Haitham bin Tarik Al Said will make a state visit to China from Nov. 1 to 2 at President Xi Jinping’s invitation.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "Sultan Haitham bin Tarik Al Said of Oman will pay a state visit to China from Nov. 1 to 2",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Chinese Foreign Ministry spokesperson",
+        "summary": "Announced the Sultan of Oman’s upcoming state visit to China at President Xi Jinping’s invitation.",
+        "target": "The state visit",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "At the invitation of President Xi Jinping, Sultan Haitham bin Tarik Al Said of Oman will pay a state visit to China from Nov. 1 to 2"
+      }
+    ],
+    "confidence": 0.99,
+    "short_rationale": "This is a routine announcement of a bilateral state visit and states no substantive security proposition or measure.",
+    "ticker_message": "Oman’s Sultan Haitham is scheduled to visit China from November 1 to 2.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 214,
+    "translated_text_chars": 213,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  }
+}

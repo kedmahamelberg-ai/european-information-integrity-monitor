@@ -353,8 +353,10 @@ def reviewed_quote_patch(item, correction, *, legacy_excerpt=False, prior_viewpo
     if correction.get("sector_list_review"):
         prior = {"status":"excluded", "reason":"no_ai_in_saved_monitor_record"}
         exclusion = {"status":"excluded", "reason":"passing_sector_or_agenda_list"}
-        if (item.get("id") != "703ea3851905777023e4"
-                or digest != "a23e702fba71f782e5e342bce8f31129d37b7f36fd3fd04214d44523d8f1d106"
+        if ((item.get("id"), digest) not in {
+                    ("703ea3851905777023e4", "a23e702fba71f782e5e342bce8f31129d37b7f36fd3fd04214d44523d8f1d106"),
+                    ("a71a4d529a3bcc2e3c04", "16868b36066b9ba58f4a1dc951262351d9910d4a362c009fcd47ea8008d923f4"),
+                }
                 or item.get("ai_announcement_review_version") != 1
                 or item.get("ai_announcement_attempt") or item.get("topics")
                 or (item.get("ai_announcement"), item.get("ai_announcement_source_reviewed_sha256"))
