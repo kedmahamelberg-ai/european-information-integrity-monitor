@@ -2394,6 +2394,20 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                     patch = None
                 else:
                     patch.update(revised)
+            if patch and 'commemoration_before' in correction:
+                prior = correction['commemoration_before']
+                revised = dict(topics=['sovereignty_borders'], secondary_narratives=[],
+                               short_rationale='Xi makes a territorial claim about Taiwan and opposes independence. His account of the party’s historical role describes no separate threat to political institutions.')
+                if (item['id'] != 'bd54c3b39bba4390e386'
+                        or correction.get('reviewed_source_sha256') != '7a789277756a39e15888900d9189b3f4ba6bfb0599c3c37bf3c04bf9ab0ea086'
+                        or item.get('primary_narrative') != 'sovereignty_borders'
+                        or item.get('topic_evidence') or item.get('recovered_topic_evidence')
+                        or prior.get('topics') != revised['topics'] + ['political_institutions']
+                        or prior.get('secondary_narratives') != ['political_institutions']
+                        or {k:item.get(k) for k in revised} not in (prior, revised)):
+                    patch = None
+                else:
+                    patch.update(revised)
             if patch and 'sofia_before' in correction:
                 prior = correction['sofia_before']
                 revised = dict(topics=['diplomacy_alliances','sovereignty_borders'],

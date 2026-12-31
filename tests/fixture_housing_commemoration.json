@@ -1,0 +1,103 @@
+{
+  "bc93f4ef0284c26da137": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/03/content_WS6ae9e748c6d00ca5f9a0e146.html",
+    "title": "China's State Council removes Winnie Ho from HKSAR gov't post",
+    "published_at": "2026-11-02T16:00:00+00:00",
+    "published_date": "2026-11-03",
+    "publication_precision": "day",
+    "id": "bc93f4ef0284c26da137",
+    "classification_status": "provisional",
+    "english_summary": "China’s State Council decided to remove Winnie Ho as Hong Kong’s Secretary for Housing, following Chief Executive John Lee’s recommendation and pursuant to the HKSAR Basic Law.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "China’s State Council has decided to remove Winnie Ho from her post as Secretary for Housing of the Hong Kong Special Administrative Region (HKSAR) Government.",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "The article",
+        "summary": "Reports the State Council’s decision to remove Winnie Ho from her housing secretary post, following the HKSAR chief executive’s recommendation.",
+        "target": "Winnie Ho’s government appointment",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "The decision was made on Tuesday in accordance with the HKSAR Basic Law and on the recommendation of HKSAR Chief Executive John Lee."
+      }
+    ],
+    "confidence": 0.98,
+    "short_rationale": "This is a routine personnel decision. The article states no concrete security, sovereignty, essential-system risk, or resilience measure.",
+    "ticker_message": "China removes Hong Kong housing secretary Winnie Ho on Chief Executive John Lee’s recommendation.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 312,
+    "translated_text_chars": 310,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "bd54c3b39bba4390e386": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/12/content_WS6af54f5dc6d00ca5f9a0e3b1.html",
+    "title": "Xi calls for carrying forward Sun Yat-sen's legacy in national rejuvenation drive",
+    "published_at": "2026-11-11T16:00:00+00:00",
+    "published_date": "2026-11-12",
+    "publication_precision": "day",
+    "id": "bd54c3b39bba4390e386",
+    "classification_status": "provisional",
+    "english_summary": "At a Beijing gathering marking Sun Yat-sen’s 160th birth anniversary, Xi Jinping urged people to carry forward Sun’s patriotism, commitment to unity and revolutionary spirit. He also called for national rejuvenation and Taiwan’s reunification, opposing separatism while expressing willingness to hold dialogue on cross-Strait issues.",
+    "relevance": "related",
+    "topics": [
+      "sovereignty_borders",
+      "political_institutions"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "The complete reunification of our motherland must be realized, and it can, without doubt, be realized",
+    "roles": [
+      {
+        "entity": "China",
+        "entity_code": "CHN",
+        "role": "projecting_power",
+        "evidence_quote": "we will never leave any room for ‘Taiwan independence’ separatist activities in any form",
+        "rationale": "Xi issues a categorical warning against separatist activity, presenting China as prepared to constrain it."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Xi Jinping",
+        "summary": "Xi presents Taiwan’s reunification with China as a historical mission and calls for opposing independence forces, while expressing willingness to hold dialogue on cross-Strait relations.",
+        "target": "Taiwan independence forces and the status of Taiwan",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "People on both sides of the Taiwan Strait and all Chinese at home and abroad should join hands to oppose the “Taiwan independence” secessionist forces"
+      }
+    ],
+    "confidence": 0.95,
+    "short_rationale": "Xi’s remarks make an explicit territorial-unification claim regarding Taiwan and reject separatist activity. The article reports one attributable position, rather than distinct competing viewpoints.",
+    "ticker_message": "Xi reiterates China’s goal of Taiwan reunification and rejects any room for independence activities.",
+    "related": true,
+    "primary_narrative": "sovereignty_borders",
+    "secondary_narratives": [
+      "political_institutions"
+    ],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 5592,
+    "translated_text_chars": 5476,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  }
+}
