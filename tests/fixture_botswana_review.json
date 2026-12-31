@@ -1,0 +1,82 @@
+{
+  "item": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/13/content_WS6ace33cac6d00ca5f9a0da83.html",
+    "title": "Full text: Joint Statement between the People's Republic of China and the Republic of Botswana on the Establishment of a Comprehensive Strategic Cooperative Partnership",
+    "published_at": "2026-10-12T16:00:00+00:00",
+    "published_date": "2026-10-13",
+    "publication_precision": "day",
+    "id": "c20b880177123988076f",
+    "classification_status": "provisional",
+    "english_summary": "China and Botswana upgraded ties during President Boko’s October visit and agreed to expand cooperation on security and development. Their joint statement also commits them to dialogue on global AI governance; Botswana will consider participating in the World Artificial Intelligence Cooperation Organization.",
+    "relevance": "related",
+    "topics": [
+      "sovereignty_borders",
+      "diplomacy_alliances",
+      "armed_conflict",
+      "terrorism_organised_crime",
+      "artificial_intelligence",
+      "climate_environment"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "agreed to strengthen cooperation and dialogue on global AI governance and emerging technologies",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "The governments of China and Botswana",
+        "summary": "The joint statement commits the two governments to mutual support for sovereignty and territorial integrity, cooperation on regional peace and security and cross-border crime, and dialogue on AI governance and environmental protection.",
+        "target": "Bilateral and international security, sovereignty, AI governance, and environmental cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "The two sides agreed to support each other’s efforts to safeguard sovereignty, independence, territorial integrity, national dignity, security, development and prosperity."
+      }
+    ],
+    "confidence": 0.98,
+    "short_rationale": "The full joint statement makes specific commitments on sovereignty, African peace and security, cross-border crime, climate cooperation and global AI governance. Its AI paragraphs state a substantive bilateral position and cooperation plan.",
+    "ticker_message": "China and Botswana upgrade ties and agree to cooperate on global AI governance.",
+    "related": true,
+    "primary_narrative": "sovereignty_borders",
+    "secondary_narratives": [
+      "diplomacy_alliances",
+      "armed_conflict",
+      "terrorism_organised_crime",
+      "artificial_intelligence",
+      "climate_environment"
+    ],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 20196,
+    "translated_text_chars": 20161,
+    "translation_complete": true,
+    "human_reviewed": false,
+    "source_reviewed": true,
+    "full_source_url": "https://english.www.gov.cn/atts/stream/files/6ace3291c6d0c78809900175",
+    "ai_announcement": {
+      "status": "legacy_security_ai",
+      "reason": "existing_ai_topic"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "issues": [
+    {
+      "field": "topics",
+      "kind": "label",
+      "evidence": "“agreed to strengthen cooperation in climate change, biodiversity conservation, environmental protection and sustainable development”",
+      "explanation": "The climate_environment label is unsupported by a stated environmental hazard, ecological threat, or concrete risk-protection action. The article describes general cooperation and commitments, not a specific qualifying threat or protective measure."
+    },
+    {
+      "field": "topics",
+      "kind": "label",
+      "evidence": "“agreed to strengthen cooperation in law enforcement and security” and “combating transnational organized crime, including cyber-enabled and telecommunications fraud, illicit drug trafficking, smuggling, trafficking in persons”",
+      "explanation": "The saved topics omit terrorism_organised_crime, which is directly supported by the concrete commitment to combat cross-border organized crime and trafficking."
+    },
+    {
+      "field": "topics",
+      "kind": "label",
+      "evidence": "“expressed concern over the continued conflicts and instability in the Middle East and their broader implications for international peace and security”",
+      "explanation": "The saved topics omit armed_conflict? The source does support the selected label through this passage, so this is not an issue."
+    }
+  ]
+}

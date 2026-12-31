@@ -268,5 +268,19 @@
     "reviewed_at": "2026-12-31",
     "reviewed_source_sha256": "0b8af8ed2bd105fd2cc4e1bc38b5e384a94dd8d4a3ea6472b0c88bc526ae76d3",
     "review_evidence": "The revised summary explicitly covers industrial AI use, digital infrastructure, regional data governance and secure flows. The innovation pillar makes AI a growth proposal, separately included in the AI feed. The alleged supply-chain quotation rewrites the connectivity paragraph. It gives stability as a goal without a specific dependency or protection mechanism. The innovation paragraph proposes cooperation and secure flows but specifies no cyber threat or safeguard. The rationale accurately separates these objectives from concrete protective measures."
+  },
+  "c20b880177123988076f": {
+    "source_url": "https://english.www.gov.cn/news/202610/13/content_WS6ace33cac6d00ca5f9a0da83.html",
+    "record_fingerprint": "032ae3a804dc9b1f13733a1529f7b444f2cc2f4376ed978ea0e006371bc34b9c",
+    "issue_sha256": [
+      "b0fd4008283838e243dcdf4747334c7727eddf85e6403e4187f3b235b4442a9a",
+      "e9dc759a2fe519ccb43cd2a2289eeba965a3e4080ce2a6437ab7b72cdc19d733",
+      "c16afcd99b555a1c9b29853459d299f2c9a9ed35410109141e5be5ebc31694af"
+    ],
+    "official_title": "Full text: Joint Statement between the People's Republic of China and the Republic of Botswana on the Establishment of a Comprehensive Strategic Cooperative Partnership",
+    "official_local_date": "2026-10-13",
+    "review_evidence": "Full official attachment https://english.www.gov.cn/atts/stream/files/6ace3291c6d0c78809900175 SHA256 256ccd1f40ad9d8890f53509bca2e4fc9e42fae42dd31bf63d6d0a8e30db8c00. Paragraph 25 commits to promoting implementation of the UN climate convention and Paris Agreement, beyond the sector list cited by the audit. Paragraphs 15 and 16 call for a cessation of hostilities and cooperation against transnational organized crime. Both alleged omissions are already selected. Paragraphs 23 and 24 retain substantive AI governance.",
+    "reviewed_at": "2026-12-31",
+    "correction_reference": "data/government_corrections.json"
   }
 }
