@@ -48,5 +48,26 @@
     "input_sha256": "ba0f77c0c9019e5d6d65b581ee478c43691172428f2d517796b043163b2a9617",
     "review_origin": "source_reviewed_agent",
     "summary": "China’s State Council announced several personnel changes, including the appointments of Hong Lei as vice minister of foreign affairs, Jiang Qianliang as assistant minister of commerce and Du Wei as deputy director of the National Data Administration."
+  },
+  {
+    "id": "e435890db093da03081b",
+    "url": "https://www.canada.ca/en/canadian-heritage/news/2026/12/statement-by-secretary-of-state-van-koeverden-on-canadas-year-of-sport.html",
+    "input_sha256": "a0850ac29aadb7b7c7db44ac61988ccef855fd75101b2d87fb1e943fdb0cc9fd",
+    "review_origin": "source_reviewed_agent",
+    "summary": "Canada committed more than $2.5 billion to sport in 2026. Its budget proposes $1.5 billion over nine years for community recreation facilities and ice rinks."
+  },
+  {
+    "id": "1eb9a5af4c1a4dc46afc",
+    "url": "https://www.whitehouse.gov/presidential-actions/2026/12/strengthening-actions-taken-to-adjust-imports-of-automobiles-and-their-parts-into-the-united-states/",
+    "input_sha256": "177e5d9ba41b332c563371a73ec53989598e808bbdabf566a3c551aa5fd99585",
+    "review_origin": "source_reviewed_agent",
+    "summary": "President Trump ordered additional duties on listed Canadian passenger vehicles and core auto parts raised to 35% on a date set by Federal Register notice. For qualifying USMCA imports, the duty applies only to non-US content."
+  },
+  {
+    "id": "b1347dabf9b8e74ea23e",
+    "url": "https://www.canada.ca/en/international-trade-tribunal/news/2026/12/tribunal-initiates-final-injury-inquirypaperboard-cups-and-containers-from-china.html",
+    "input_sha256": "64373c306197603616066019149465e241fe7fcbf573103ed5a3793ace0a6649",
+    "review_origin": "source_reviewed_agent",
+    "summary": "Canada’s trade tribunal opened an inquiry into dumped and subsidized paperboard cups and containers from China. On April 29, 2027, it will decide whether the imports harmed or threatened domestic industry or delayed its establishment."
   }
 ]

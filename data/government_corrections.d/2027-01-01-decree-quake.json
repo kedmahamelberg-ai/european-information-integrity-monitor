@@ -1,0 +1,77 @@
+[
+  {
+    "id": "df6582669bdde8bd972c",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/policies/latestreleases/202611/05/content_WS6aec55b5c6d00ca5f9a0e1c1.html",
+    "reviewed_source_sha256": "73351cf9ccdc47309d93d8a29af6c1d2338435b06f8b048f1cbb6e477155db56",
+    "source_evidence_fingerprint": "3f1643cfe93dbc589725019504eaf4b183ccb0bfeb9f76995b9ee1f848f995d1",
+    "reviewed_source_text": "BEIJING, Nov. 5 -- A decision by China's State Council to amend and repeal certain administrative regulations was made public on Thursday. Chinese Premier Li Qiang has signed a State Council decree promulgating the decision, which aims to address pointless formalities to lighten the burden on those working on the ground, implement the reform of Party and state institutions, and ensure the consistency of relevant laws and regulations. Certain provisions of 14 administrative regulations were revised, and four regulations were repealed, according to the document. The State Council decided to revise a regulation on river course administration to align it with related provisions in the country's Ecological and Environmental Code. Meanwhile, a regulation on the limits of liability for maritime passenger transport between Chinese ports was repealed to better meet the needs of ongoing reform and development, and address practical realities in relevant areas. The decision takes effect on the date of its promulgation.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/policies/latestreleases/202611/05/content_WS6aec55b5c6d00ca5f9a0e1c1.html",
+      "title": "Chinese premier signs decree to revise, repeal certain administrative regulations",
+      "published_at": "2026-11-04T16:00:00+00:00",
+      "source_text_chars": 1023,
+      "translated_text_chars": 993
+    },
+    "quote_context": {
+      "evidence_quote": "The State Council’s decision to amend and repeal certain administrative regulations was made public on Thursday.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "The State Council",
+          "summary": "The regulatory changes are intended to remove pointless formalities, reduce frontline workers’ burden, implement institutional reforms and align regulations with relevant laws and conditions.",
+          "target": "Administrative regulations",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "which aims to eliminate pointless formalities and reduce the burden on frontline workers"
+        }
+      ]
+    },
+    "review_note": "The decision revises provisions in fourteen regulations and repeals four. No security measure is described.",
+    "quote_edits": {
+      "evidence_quote": "A decision by China's State Council to amend and repeal certain administrative regulations was made public on Thursday.",
+      "viewpoints[0].evidence_quote": "Chinese Premier Li Qiang has signed a State Council decree promulgating the decision, which aims to address pointless formalities to lighten the burden on those working on the ground, implement the reform of Party and state institutions, and ensure the consistency of relevant laws and regulations."
+    }
+  },
+  {
+    "id": "df9f616464bebe703e36",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202610/23/content_WS6adb678dc6d00ca5f9a0deeb.html",
+    "reviewed_source_sha256": "cf9fa0919e30a053e330a31662bbf391e25f8c66f7bdf7122b04b92f1f7ef17d",
+    "source_evidence_fingerprint": "d03aedd3b8ea4e1d4cda4f1d89714d1223013cdb921fa1c0bb8ed800708073d6",
+    "reviewed_source_text": "BEIJING, Oct. 23 -- China has allocated 50 million yuan (about 7.5 million U.S. dollars) in emergency disaster relief funds and earmarked another 30 million yuan for recovery efforts following a 7.0-magnitude earthquake in southwest China's Xizang Autonomous Region. The earthquake struck Baqen County of the city of Nagqu at 10:33 p.m. on Thursday, leaving 16 people dead and 54 injured. The Ministry of Finance and the Ministry of Emergency Management jointly allocated 50 million yuan to support rescue operations and assistance to affected residents, while the National Development and Reform Commission earmarked the additional 30 million yuan from the central budget to help restore damaged infrastructure and public service facilities. The country has upgraded its national earthquake emergency response from Level IV to Level III. On Friday afternoon, the emergency management ministry, in a separate statement, also announced an upgrade of the national natural disaster relief response to Level III, saying that additional joint working groups were dispatched to disaster areas to guide relief efforts. It said that on top of the 5,000 relief items previously allocated by the central government, an additional 5,000 central relief items, including tents, coats and folding beds were allocated. By coordinating efforts with other relief agencies and companies, the ministry said it has also promptly allocated 43,000 other relief items, including mobile toilets, heating stoves, food and fuel, to ensure that affected people are properly resettled. China's national comprehensive fire and rescue force has dispatched a total of 350 rescuers and 83 vehicles for rescue operations. The emergency management ministry has guided Xizang's emergency management department in arranging for Wing Loong drone deployment to the quake-hit area for disaster reconnaissance. As of 6:30 a.m. on Friday, 120 rescuers and 27 vehicles had arrived in the quake-hit area, while the remaining 230 rescuers and 56 vehicles from the Xizang fire and rescue corps were en route as reinforcements, having all entered Nagqu's administrative area. The Ministry of Industry and Information Technology said it has worked swiftly to organize local telecom operators to carry out emergency repair and restoration work on affected communications facilities. As of 10:30 a.m. Friday, all of the 628 base stations that went out of service due to the quake in the city of Nagqu have been restored, it said. \"At present, emergency command communications at all levels of government are unimpeded, and public communications services are functioning normally.\" Earlier, as of 4:30 a.m. on Friday, authorities had mobilized relief supplies at the central, regional, municipal and county levels, and delivered them in batches to the affected area. These supplies included 1,000 prefabricated housing units, 3,239 tents, 2,821 folding beds and 4,280 quilts, among other essentials.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/23/content_WS6adb678dc6d00ca5f9a0deeb.html",
+      "title": "China earmarks 80 mln yuan for Xizang quake relief, recovery efforts",
+      "published_at": "2026-10-22T16:00:00+00:00",
+      "source_text_chars": 2949,
+      "translated_text_chars": 2872
+    },
+    "quote_context": {
+      "evidence_quote": "The earthquake struck Baqen County in Nagqu City at 10:33 p.m. Thursday, leaving 16 people dead and 54 injured.",
+      "roles": [
+        {
+          "entity": "China",
+          "entity_code": "CHN",
+          "role": "readiness",
+          "evidence_quote": "China has allocated 50 million yuan (about 7.5 million U.S. dollars) in emergency disaster relief funds and earmarked another 30 million yuan for recovery efforts",
+          "rationale": "Authorities mobilized rescue forces, emergency supplies, funding and recovery measures in response to the earthquake."
+        }
+      ],
+      "viewpoints": [
+        {
+          "speaker": "Chinese government authorities",
+          "summary": "Authorities report a deadly earthquake and describe emergency response, resident assistance, infrastructure recovery, and restoration of communications.",
+          "target": "Earthquake response in Xizang Autonomous Region",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "At present, emergency command communications at all levels of government are unimpeded, and public communications services are functioning normally."
+        }
+      ]
+    },
+    "review_note": "Preserve the exact Baqen location and time. Emergency response and restoring all 628 affected base stations independently support both labels.",
+    "quote_edits": {
+      "evidence_quote": "The earthquake struck Baqen County of the city of Nagqu at 10:33 p.m. on Thursday, leaving 16 people dead and 54 injured."
+    }
+  }
+]
