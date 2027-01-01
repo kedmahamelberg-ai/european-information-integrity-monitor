@@ -237,6 +237,20 @@ def ai_context_only(quote):
             r"in (?:areas|fields|sectors) (?:that include|including|such as) "
             r"(?:[^,.;!?]{2,65}, ){1,6}[^,.;!?]{2,55},? and (?:ai|artificial intelligence)[.]?$", q):
         return True
+    # Generic growth or cultural-exchange clauses can follow a bare sector
+    # list. Keep the end anchored so a specific project can still qualify.
+    if len(re.findall(r"\b(?:ai|artificial intelligence)\b", q)) == 1 and re.search(
+            r"\b(?:carry out|expand|deepen|strengthen|promote) (?:practical )?cooperation "
+            r"(?:with [\w -]{1,50} )?in (?:emerging |new )?(?:fields|areas|sectors),? "
+            r"(?:including|such as) (?:the )?(?:digital economy|mining|transportation|energy|"
+            r"fishery|forestry|agriculture|infrastructure)"
+            r"(?:, (?:mining|transportation|energy|fishery|forestry|agriculture|infrastructure)){0,6}"
+            r",? and (?:artificial intelligence|ai)"
+            r"(?:, and create (?:further |new )?growth drivers to (?:better )?promote common development"
+            r"|, expand people-to-people and cultural exchanges such as youth training, "
+            r"strengthen multilateral collaboration, and promote better development of [\w -]{1,60} relations)?"
+            r"(?:, [\w -]{1,30} (?:said|added|noted))?[.]?$", q):
+        return True
     # Match bare sectors surrounding AI. Keep concrete actions eligible.
     if len(re.findall(r"\b(?:ai|artificial intelligence)\b", q)) == 1:
         sector = (r"(?:the )?(?:automotive industry|agriculture and fisheries|aerospace satellites|"

@@ -1,0 +1,91 @@
+[
+  {
+    "id": "e3272755d144739fc8d9",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202610/14/content_WS6aceca8dc6d00ca5f9a0da9f.html",
+    "reviewed_source_sha256": "e7b91cfc17a64dade63d415da8406a3bd4e1d1de00d42cb1f80d55985ab2d2d3",
+    "source_evidence_fingerprint": "42b246210db923b3bd47a2a947734d272ef79948998ba84665935409250ca61e",
+    "reviewed_source_text": "Chinese Vice Premier Ding Xuexiang, also a member of the Standing Committee of the Political Bureau of the Communist Party of China Central Committee, meets with representatives of the advisory board of the Tsinghua University School of Economics and Management (Tsinghua SEM) in Beijing, capital of China, Oct. 13, 2026. [Photo/Xinhua] BEIJING, Oct. 13 -- Chinese Vice Premier Ding Xuexiang met with representatives of the advisory board of the Tsinghua University School of Economics and Management (Tsinghua SEM) in Beijing on Tuesday. Ding, also a member of the Standing Committee of the Political Bureau of the Communist Party of China Central Committee, exchanged views with the representatives, focusing on the development and governance of artificial intelligence (AI). AI is a key force driving a new round of technological revolution and industrial transformation, Ding said, stressing the need to develop, apply and govern this future-shaping technology to better benefit all humanity. He welcomed the representatives' support for and participation in the development of the World Artificial Intelligence Cooperation Organization (WAICO), with a view to promoting shared prosperity and safeguarding common security. Noting that the advisory board has served as an important platform for dialogue, exchanges and cooperation between China and other countries over the past 26 years, Ding expressed hope that its members would make further contributions to China's education sector and economic development. The representatives, including Tim Cook, chairman of the advisory board, spoke highly of China's achievements in AI and other fields. They expressed their willingness to remain committed to the Chinese market, expand cooperation and better fulfill the board's role as a bridge between China and the international community. The Tsinghua SEM advisory board was founded in October 2000. Comprised of global business executives, business school deans and renowned scholars, the board aims to help make Tsinghua SEM a world-class school in terms of economics and management by improving its teaching and research capabilities.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/14/content_WS6aceca8dc6d00ca5f9a0da9f.html",
+      "title": "Chinese vice premier discusses AI with Tsinghua SEM advisory board members",
+      "published_at": "2026-10-13T16:00:00+00:00",
+      "source_text_chars": 2138,
+      "translated_text_chars": 2144
+    },
+    "quote_context": {
+      "evidence_quote": "promoting shared prosperity and safeguarding common security",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Ding Xuexiang",
+          "summary": "Called for developing, applying and governing AI so it benefits humanity, and for cooperation to safeguard common security.",
+          "target": "AI development and international cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "stressing the need to develop, apply and govern this technology, which will shape the future, so that it better benefits all humanity"
+        },
+        {
+          "speaker": "Tsinghua SEM advisory board representatives",
+          "summary": "Praised China's achievements in AI and expressed willingness to remain committed to the Chinese market and expand cooperation.",
+          "target": "China's AI achievements and continued cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "They said they were willing to remain committed to the Chinese market, expand cooperation"
+        }
+      ]
+    },
+    "review_note": "The board discussed AI development and governance. Ding expressly linked WAICO to common security. Preserve both labels and restore exact passages.",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "AI is a key force driving a new round of technological revolution and industrial transformation, Ding said, stressing the need to develop, apply and govern this future-shaping technology to better benefit all humanity.",
+      "viewpoints[1].evidence_quote": "The representatives, including Tim Cook, chairman of the advisory board, spoke highly of China's achievements in AI and other fields. They expressed their willingness to remain committed to the Chinese market, expand cooperation and better fulfill the board's role as a bridge between China and the international community."
+    }
+  },
+  {
+    "id": "e39b19b6bb96763130a2",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202611/06/content_WS6aede7c3c6d00ca5f9a0e290.html",
+    "reviewed_source_sha256": "6daaf6cf46544cdbc2e5c55e953741149d19306d385b87794f4094fa43fe8934",
+    "source_evidence_fingerprint": "989dd8f0a11edcd6d46508bf480c9a1ef52eb6a61c40acb1e07d9ca72e30c53c",
+    "reviewed_source_text": "Chinese Premier Li Qiang meets with Gabonese President Brice Clotaire Oligui Nguema, who is on a state visit to China, at the Great Hall of the People in Beijing, capital of China, Nov. 6, 2026. [Photo/Xinhua] BEIJING, Nov. 6 -- Chinese Premier Li Qiang met with Gabonese President Brice Clotaire Oligui Nguema, who is on a state visit to China, in Beijing on Friday. Li said that since the establishment of diplomatic relations between China and Gabon, bilateral relations have continuously reached new heights, mutually beneficial cooperation has achieved new results, and traditional friendship has remained strong over time. He said China is willing to work with Gabon to further consolidate political mutual trust, deepen practical cooperation, continuously enrich the connotation of the China-Gabon comprehensive strategic cooperative partnership, and bring more benefits to the people of the two countries. China stands ready to deepen cooperation with Gabon in traditional fields such as mining, infrastructure, agriculture, forestry and fishery, actively carry out cooperation in emerging fields, including the digital economy and artificial intelligence, and create further growth drivers to better promote common development, Li said. China is willing to import more quality products from Gabon and support more Chinese enterprises in investing and starting businesses in Gabon, Li added. Li also called for strengthened bilateral cooperation in areas such as youth, culture, tourism, health care, and localities, noting that China firmly supports Africa's unity and self-strengthening, and is willing to enhance multilateral coordination and cooperation with Gabon and other African countries. Nguema congratulated China on the successful convening of the fifth plenary session of the 20th Central Committee of the Communist Party of China, noting that Gabon firmly adheres to the one-China principle, and supports the vision of building a community with a shared future for humanity and the four global initiatives proposed by China. Nguema said China is Gabon's sincere and reliable development partner, adding that Gabon highly appreciates China's \"zero-tariff\" policy. He said his country is willing to deepen practical cooperation with China in areas such as mining, transportation, energy, fishery, forestry and artificial intelligence, expand people-to-people and cultural exchanges such as youth training, strengthen multilateral collaboration, and promote better development of Africa-China relations.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/06/content_WS6aede7c3c6d00ca5f9a0e290.html",
+      "title": "Chinese premier meets Gabonese president",
+      "published_at": "2026-11-05T16:00:00+00:00",
+      "source_text_chars": 2522,
+      "translated_text_chars": 2487
+    },
+    "quote_context": {
+      "evidence_quote": "Li said China is willing to work with Gabon to further consolidate political mutual trust, deepen practical cooperation",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Chinese Premier Li Qiang",
+          "summary": "China seeks to deepen bilateral cooperation with Gabon across traditional and emerging sectors and expand mutual benefits.",
+          "target": "China-Gabon relations",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China is ready to deepen cooperation with Gabon in traditional areas including mining, infrastructure, agriculture, forestry and fisheries"
+        },
+        {
+          "speaker": "Gabonese President Brice Clotaire Oligui Nguema",
+          "summary": "Gabon values China as a development partner and is willing to expand cooperation across several sectors.",
+          "target": "China-Gabon relations",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Gabon is willing to deepen practical cooperation with China in areas including mining, transportation, energy, fisheries, forestry and artificial intelligence"
+        }
+      ]
+    },
+    "review_note": "Both speakers list AI among industries without naming any AI measure, application, governance position or commitment beyond broad cooperation. Restore exact quotations and remove the unsupported standalone AI story.",
+    "quote_edits": {
+      "evidence_quote": "He said China is willing to work with Gabon to further consolidate political mutual trust, deepen practical cooperation, continuously enrich the connotation of the China-Gabon comprehensive strategic cooperative partnership, and bring more benefits to the people of the two countries.",
+      "viewpoints[0].evidence_quote": "China stands ready to deepen cooperation with Gabon in traditional fields such as mining, infrastructure, agriculture, forestry and fishery, actively carry out cooperation in emerging fields, including the digital economy and artificial intelligence, and create further growth drivers to better promote common development, Li said.",
+      "viewpoints[1].evidence_quote": "He said his country is willing to deepen practical cooperation with China in areas such as mining, transportation, energy, fishery, forestry and artificial intelligence, expand people-to-people and cultural exchanges such as youth training, strengthen multilateral collaboration, and promote better development of Africa-China relations."
+    },
+    "incidental_cooperation_before": {
+      "status": "included",
+      "evidence_quote": "China stands ready to deepen cooperation with Gabon in traditional fields such as mining, infrastructure, agriculture, forestry and fishery, actively carry out cooperation in emerging fields, including the digital economy and artificial intelligence, and create further growth drivers to better promote common development, Li said.",
+      "headline": "Li Qiang Proposes China-Gabon Cooperation in Artificial Intelligence",
+      "summary": "During the Nov. 6, 2026 meeting, Chinese Premier Li Qiang said China was ready to pursue cooperation with Gabon in artificial intelligence as an emerging field. Gabonese President Brice Clotaire Oligui Nguema also said Gabon was willing to deepen cooperation with China in artificial intelligence."
+    }
+  }
+]
