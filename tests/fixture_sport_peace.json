@@ -1,0 +1,135 @@
+[
+  [
+    {
+      "country": "Canada",
+      "country_code": "CA",
+      "url": "https://www.canada.ca/en/canadian-heritage/news/2026/12/statement-by-secretary-of-state-van-koeverden-on-canadas-year-of-sport.html",
+      "title": "Statement by Secretary of State van Koeverden on Canada's Year of Sport",
+      "published_at": "2026-12-31T05:00:00+00:00",
+      "source_language": "en",
+      "published_date": "2026-12-31",
+      "publication_precision": "day",
+      "source_aliases": [
+        "https://www.canada.ca/fr/patrimoine-canadien/nouvelles/2026/12/declaration-du-secretaire-detat-van-koeverden-sur-lannee-du-sport-au-canada.html"
+      ],
+      "source_extraction_version": "canada-official-news-body-v2",
+      "source_text_sha256": "a070e1a580a6f33e356edf7c10bdcac45a91688feb597c425073d646e2b0ea28",
+      "id": "e435890db093da03081b",
+      "classification_status": "provisional",
+      "english_summary": "Canada committed more than $2.5 billion to sport in 2026. Its budget proposes $1.5 billion over nine years for community recreation facilities and ice rinks.",
+      "evidence_status": "reported",
+      "evidence_quote": "",
+      "roles": [],
+      "viewpoint_structure": "single_viewpoint",
+      "viewpoints": [
+        {
+          "speaker": "Adam van Koeverden, Secretary of State (Sport)",
+          "summary": "He celebrates Canada's Year of Sport and describes government funding and initiatives intended to expand participation, support athletes, and promote safe sport.",
+          "target": "Canada's Year of Sport and the government's sport initiatives",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Statement by Secretary of State van Koeverden on Canada's Year of Sport From: Canadian Heritage Statement OTTAWA, December 31, 2026 The Honourable Adam van Koeverden, Secretary of State (Sport), made the following statement: “As 2026, Canada’s Year of Sport, comes to a close, I am overcome with emotion thinking about the immense joy sport has brought our country and the way Canadians came together"
+        }
+      ],
+      "confidence": 0.99,
+      "short_rationale": "This is a celebratory statement about sport participation, events, facilities, and funding. Safe-sport measures address maltreatment within sport, but the statement does not describe a qualifying national or collective security threat, essential-system dependency, or resilience action.",
+      "ticker_message": "Canada’s sport secretary reflects on the Year of Sport and government support for participation and safer sport.",
+      "topics": [],
+      "relevance": "not_related",
+      "topic_contract_version": "government-topics-2",
+      "topic_review_version": "government-topic-review-4",
+      "related": false,
+      "primary_narrative": "none_unclear",
+      "secondary_narratives": [],
+      "classifier_prompt_version": "government-hybrid-7",
+      "review_sample": false,
+      "calibration_item": false,
+      "source_text_chars": 12585,
+      "translated_text_chars": 12585,
+      "translation_complete": true,
+      "ai_announcement": {
+        "status": "excluded",
+        "reason": "no_explicit_ai_reference"
+      },
+      "ai_announcement_review_version": 1
+    },
+    [
+      {
+        "field": "english_summary",
+        "kind": "source_extraction",
+        "evidence": "The Spring Economic Update 2026 provided $755 million over five years, starting in 2026–27, and $118 million on a permanent basis, to Canadian Heritage",
+        "explanation": "The summary says Canada committed more than $2.5 billion to sport in 2026, but the article describes this as a generational commitment, not a 2026-year total. It also misstates Budget 2026’s $1.5 billion proposal: the funding is over nine years, not for nine years as an annual amount, and is through the Build Communities Strong Fund for facilities across Canada."
+      }
+    ]
+  ],
+  [
+    {
+      "country": "China",
+      "country_code": "CN",
+      "url": "https://english.www.gov.cn/news/202612/31/content_WS6b3667efc6d00ca5f9a0f321.html",
+      "title": "Ringing in 2027, Xi urges unity, resolve to forge ahead",
+      "published_at": "2026-12-30T16:00:00+00:00",
+      "published_date": "2026-12-31",
+      "publication_precision": "day",
+      "id": "dcfc0d99c08d33283c3a",
+      "english_summary": "In his 2027 New Year message, Chinese President Xi Jinping said the 15th Five-Year Plan made a good start in 2026 and called for unity and progress ahead of the Communist Party’s 21st Congress. He also highlighted AI development and governance.",
+      "evidence_status": "reported",
+      "evidence_quote": "\"It's important to advance the modernization of national defense and the armed forces, and strive to build a world-class military,\" Xi noted.",
+      "roles": [],
+      "viewpoint_structure": "single_viewpoint",
+      "viewpoints": [
+        {
+          "speaker": "Chinese President Xi Jinping",
+          "summary": "Xi urged modernization of national defense and the armed forces and efforts to build a world-class military.",
+          "target": "China's national defense and armed forces",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "\"It's important to advance the modernization of national defense and the armed forces, and strive to build a world-class military,\" Xi noted."
+        }
+      ],
+      "confidence": 0.88,
+      "short_rationale": "Xi’s call to modernize national defense and build a world-class military is a substantive defence proposition. His call to promote peaceful cross-Strait relations and national reunification is a territorial and sovereignty claim. The reported leaders’ declaration promoting global stability and security supports substantive diplomatic coordination. China is not described as preparing for a specific threat, projecting force, or under pressure.",
+      "ticker_message": "Xi called for modernizing China’s armed forces and promoting peaceful cross-Strait relations.",
+      "topics": [
+        "military_defence",
+        "sovereignty_borders",
+        "diplomacy_alliances"
+      ],
+      "relevance": "related",
+      "topic_contract_version": "government-topics-2",
+      "topic_review_version": "government-topic-review-4",
+      "related": true,
+      "primary_narrative": "military_defence",
+      "secondary_narratives": [
+        "sovereignty_borders",
+        "diplomacy_alliances"
+      ],
+      "classification_status": "provisional",
+      "classifier_prompt_version": "government-hybrid-7",
+      "review_sample": false,
+      "calibration_item": false,
+      "source_text_chars": 4705,
+      "translated_text_chars": 4705,
+      "translation_complete": true,
+      "ai_announcement": {
+        "status": "included",
+        "evidence_quote": "The country has advanced AI development and governance, and enabled science and technology to better empower industries and benefit the people, he added.",
+        "headline": "Xi says China advanced AI development and governance",
+        "summary": "Chinese President Xi Jinping said China advanced AI development and governance, using science and technology to empower industries and benefit the public."
+      },
+      "ai_announcement_review_version": 1
+    },
+    [
+      {
+        "field": "ticker_message",
+        "kind": "source_extraction",
+        "evidence": "Xi called for efforts to promote the peaceful development of cross-Strait relations and the cause of national reunification.",
+        "explanation": "The ticker also says Xi called for modernizing China's armed forces, but that call appears only in the article body, not in the ticker’s stated cross-Strait claim. No concrete factual mismatch is evident in the ticker."
+      },
+      {
+        "field": "topics",
+        "kind": "label",
+        "evidence": "In 2026, the heads of state of China, Russia and the United States held a historic meeting and issued the Declaration Toward Peace, playing a positive role in promoting global stability, security and development.",
+        "explanation": "The rationale attributes this declaration to leaders’ diplomatic coordination, but the source does not describe it as security cooperation or a collective-security measure. The evidence cited does not establish diplomacy_alliances under the stated security threshold."
+      }
+    ]
+  ]
+]
