@@ -1,0 +1,507 @@
+{
+  "cf97c62e1ef5eb73639a": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/05/content_WS6aec7826c6d00ca5f9a0e1cc.html",
+    "title": "China holds conference to commend emergency management role models, loyal guards in firefighting",
+    "published_at": "2026-11-04T16:00:00+00:00",
+    "published_date": "2026-11-05",
+    "publication_precision": "day",
+    "id": "cf97c62e1ef5eb73639a",
+    "classification_status": "provisional",
+    "english_summary": "A national conference in Beijing commended emergency-management role models, firefighting personnel, and other advanced units and individuals. Li Qiang met representatives, while Zhang Guoqing called for stronger risk mitigation, emergency response, rescue capabilities, and Party leadership.",
+    "relevance": "related",
+    "topics": [
+      "civil_protection"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "He stressed the need to improve the identification and mitigation of risks and hazards, and to strengthen emergency response and rescue capabilities.",
+    "roles": [
+      {
+        "entity": "China",
+        "entity_code": "CHN",
+        "role": "readiness",
+        "evidence_quote": "to strengthen emergency response and rescue capabilities",
+        "rationale": "The speech calls for strengthening national emergency-management and rescue capabilities."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Zhang Guoqing",
+        "summary": "Called for risk and hazard mitigation and stronger emergency-response and rescue capabilities to protect lives, property and social stability.",
+        "target": "China’s national emergency management system",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "better safeguard people’s lives and property and overall social stability"
+      }
+    ],
+    "confidence": 0.98,
+    "short_rationale": "The article reports a concrete national resilience measure: improving hazard mitigation and emergency-response and rescue capabilities. The commendations themselves are not the security basis.",
+    "ticker_message": "China calls for stronger hazard mitigation, emergency response and rescue capabilities.",
+    "related": true,
+    "primary_narrative": "civil_protection",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 2385,
+    "translated_text_chars": 2285,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "d03173faab0fb75bf631": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/16/content_WS6afb0475c6d00ca5f9a0e540.html",
+    "title": "Explainer: What you shouldn't miss about 2026 APEC 'China Year'",
+    "published_at": "2026-11-15T16:00:00+00:00",
+    "published_date": "2026-11-16",
+    "publication_precision": "day",
+    "id": "d03173faab0fb75bf631",
+    "classification_status": "provisional",
+    "english_summary": "China’s 2026 APEC host year culminates in Shenzhen with the Economic Leaders’ Meeting on Nov. 18–19. The article outlines the theme, priorities, events and early outcomes, and anticipates a leaders’ declaration, practical cooperation measures, and a new Shenzhen initiative.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "China will champion the vision of building an Asia-Pacific community and use the APEC leaders’ declaration to chart a roadmap toward this goal",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "China",
+        "summary": "China presents its APEC host year as an effort to promote regional cooperation and prosperity, with expected outcomes spanning trade, digital cooperation, and food systems.",
+        "target": "APEC member economies and the Asia-Pacific region",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "China looks forward to building further consensus among all parties and injecting strong impetus into prosperity and growth in the Asia-Pacific region and beyond."
+      }
+    ],
+    "confidence": 0.94,
+    "short_rationale": "The article describes APEC meetings, economic cooperation priorities, and expected prosperity outcomes. It mentions food-system resilience and AI cooperation, but states no concrete security risk, protection measure, essential-system dependency, or resilience action.",
+    "ticker_message": "China highlights trade, digital cooperation and other expected outcomes as it hosts APEC’s 2026 leaders’ meeting.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 4155,
+    "translated_text_chars": 4079,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "included",
+      "evidence_quote": "Focusing on digital and AI-powered economic growth, members have mapped out the APEC vision for digital and AI cooperation.",
+      "headline": "APEC Members Map Out a Vision for Digital and AI Cooperation",
+      "summary": "China says APEC members have mapped out a vision for digital and AI cooperation focused on digital and AI-powered economic growth. The source also lists practical outcomes in the digital economy and AI as expected from the leaders’ meeting."
+    },
+    "ai_announcement_review_version": 1
+  },
+  "d12768cbdec20f16955f": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/18/content_WS6afd0ff0c6d00ca5f9a0e613.html",
+    "title": "Xi calls for expanding pathways to mutual benefits, win-win outcomes",
+    "published_at": "2026-11-17T16:00:00+00:00",
+    "published_date": "2026-11-18",
+    "publication_precision": "day",
+    "id": "d12768cbdec20f16955f",
+    "classification_status": "provisional",
+    "english_summary": "Xi called for the Asia-Pacific to remove trade and investment barriers, broaden opportunities for mutual benefit, and pursue inclusive, balanced development that combines efficiency with fairness.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "Efforts should be made to remove trade and investment barriers to foster an open Asia-Pacific economy",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Chinese President Xi Jinping",
+        "summary": "Xi called for reducing trade and investment barriers and promoting inclusive, balanced development across the Asia-Pacific.",
+        "target": "Asia-Pacific economies",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Xi Jinping on Wednesday called on the Asia-Pacific to broaden avenues for mutual benefit and win-win outcomes and to prosper together."
+      }
+    ],
+    "confidence": 0.94,
+    "short_rationale": "The speech advocates regional economic openness and shared prosperity but states no strategic economic vulnerability, security risk, essential-system dependency, or resilience measure.",
+    "ticker_message": "Xi urges Asia-Pacific economies to reduce trade barriers and pursue inclusive growth.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 504,
+    "translated_text_chars": 506,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "d1ab78969c6592d5cbc6": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/18/content_WS6afd839ec6d00ca5f9a0e67b.html",
+    "title": "China, Canada sign terms of reference for financial working group",
+    "published_at": "2026-11-17T16:00:00+00:00",
+    "published_date": "2026-11-18",
+    "publication_precision": "day",
+    "id": "d1ab78969c6592d5cbc6",
+    "english_summary": "China and Canada signed terms of reference for their financial working group, setting out its participants, cooperation areas and communication methods. The group will deepen exchanges and cooperation on financial policy, markets, stability, payments, currency swaps, investment and sustainable finance.",
+    "relevance": "related",
+    "topics": [
+      "economic_financial_security",
+      "diplomacy_alliances"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "The working group will strengthen exchanges on developments in the financial sector; financial and monetary policies; regulatory policies and practices; financial markets; financial stability",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "China and Canada, through the financial working group",
+        "summary": "The two sides describe the group as a framework for regular financial-sector communication and cooperation, including on financial stability, cross-border payments, currency arrangements and financial regulation.",
+        "target": "Bilateral financial cooperation and stability",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "The two sides agreed to enhance collaboration on several issues"
+      }
+    ],
+    "confidence": 0.91,
+    "short_rationale": "The article reports concrete bilateral financial-stability and regulatory cooperation, including work on cross-border payments and currency arrangements. This qualifies as an economic and financial security narrative; it does not report a threat or pressure on either country.",
+    "ticker_message": "China and Canada formalize financial cooperation on stability, payments and currency arrangements.",
+    "related": true,
+    "primary_narrative": "economic_financial_security",
+    "secondary_narratives": [
+      "diplomacy_alliances"
+    ],
+    "classification_status": "provisional",
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 2151,
+    "translated_text_chars": 2132,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "d27fe3f2501da3fc0242": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/17/content_WS6ad3135bc6d00ca5f9a0dbe2.html",
+    "title": "Xi's decades-long commitment to poverty reduction",
+    "published_at": "2026-10-16T16:00:00+00:00",
+    "published_date": "2026-10-17",
+    "publication_precision": "day",
+    "id": "d27fe3f2501da3fc0242",
+    "classification_status": "provisional",
+    "english_summary": "The passage reviews Xi Jinping’s long-standing focus on poverty alleviation and China’s 2021 elimination of absolute poverty, describing international interest, exchanges and aid projects, the Global Development Initiative, and Xi’s 2024 G20 confidence in developing countries’ progress.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "In 2021, Xi proposed the Global Development Initiative, with poverty reduction and food security among its priorities.",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Xi Jinping",
+        "summary": "Poverty eradication is a shared human ideal, and China’s experience can inspire other developing countries.",
+        "target": "Global efforts to reduce poverty",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "“If China can make it, other developing countries can make it too. This is what China’s battle against poverty says to the world,” he told world leaders."
+      },
+      {
+        "speaker": "Shavkat Mirziyoyev",
+        "summary": "Xi’s work remains useful guidance for governance.",
+        "target": "Xi’s book, “Up and Out of Poverty”",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Uzbekistan President Shavkat Mirziyoyev said the work remained an important source"
+      }
+    ],
+    "confidence": 0.94,
+    "short_rationale": "The article promotes poverty reduction and development assistance, including food security as an initiative priority, but does not describe a concrete security risk, essential-system vulnerability, or security-focused resilience measure. Poverty alleviation and routine development benefits alone do not meet the relevance threshold.",
+    "ticker_message": "China presents its poverty-reduction experience and development projects as models for international cooperation.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 6338,
+    "translated_text_chars": 6331,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "d2c4c968d93537053596": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/17/content_WS6ad2de86c6d00ca5f9a0dbdd.html",
+    "title": "China to expand hydrogen use through pilots in five city clusters",
+    "published_at": "2026-10-16T16:00:00+00:00",
+    "published_date": "2026-10-17",
+    "publication_precision": "day",
+    "id": "d2c4c968d93537053596",
+    "classification_status": "provisional",
+    "english_summary": "China has approved four-year hydrogen-application pilots in five city clusters. Participating cities will pursue projects in technology, industry, fuel-cell vehicles and refueling infrastructure. The government will assess results to allocate rewards, which must support hydrogen applications and reduce costs for end users.",
+    "relevance": "related",
+    "topics": [
+      "energy",
+      "technology_supply_chains",
+      "climate_environment"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "The circular calls for improved planning of major projects, stronger safety management, and timely assessment of the pilot programs’ economic, social, and environmental benefits.",
+    "roles": [
+      {
+        "entity": "China",
+        "entity_code": "CHN",
+        "role": "readiness",
+        "evidence_quote": "The circular calls for improved planning of major projects, stronger safety management",
+        "rationale": "The government is strengthening planning and safety management for hydrogen-energy deployment, a measure to build energy capacity and resilience."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Chinese government departments, as represented by the circular",
+        "summary": "China is piloting hydrogen applications across five city clusters, developing related technology and infrastructure, and strengthening project planning and safety management to expand cleaner-energy use.",
+        "target": "Hydrogen energy deployment in China",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "The circular calls on participating cities to speed up implementation of four lists of priority tasks covering hydrogen technology and equipment development, industrial hydrogen projects, promotion of fuel-cell vehicles, and construction of hydrogen refueling stations."
+      }
+    ],
+    "confidence": 0.91,
+    "short_rationale": "The circular describes a concrete national energy deployment and safety-management program, alongside hydrogen supply-chain development and cleaner-energy use to reduce emissions. These are substantive energy-security and climate-related actions, not merely routine policy benefits.",
+    "ticker_message": "China launches four-year hydrogen pilots across five city clusters, supporting cleaner energy, industrial supply chains and safety.",
+    "related": true,
+    "primary_narrative": "energy",
+    "secondary_narratives": [
+      "technology_supply_chains",
+      "climate_environment"
+    ],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 2278,
+    "translated_text_chars": 2295,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "d40ad83a2a72bb53a70a": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/13/content_WS6acde38bc6d00ca5f9a0da64.html",
+    "title": "New air route launched between China, Ethiopia",
+    "published_at": "2026-10-12T16:00:00+00:00",
+    "published_date": "2026-10-13",
+    "publication_precision": "day",
+    "id": "d40ad83a2a72bb53a70a",
+    "classification_status": "provisional",
+    "english_summary": "China Southern Airlines launched a twice-weekly Guangzhou–Addis Ababa service via Changsha, the only China–Ethiopia route operated by a Chinese carrier. Its inaugural flight carried more than 200 passengers; the airline said it plans to expand China-Africa air links.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "The passenger service operates twice a week, on Mondays and Fridays, connecting Guangzhou in southern China with Addis Ababa, Ethiopia’s capital, via Changsha in central China.",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "China Southern Airlines",
+        "summary": "The airline says it will explore more intercontinental routes and expand China–Africa air links to promote connectivity as economic, trade and people-to-people exchanges grow.",
+        "target": "China–Africa connectivity",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "it will continue exploring intercontinental routes and expand air links between China and Africa to promote connectivity between the two sides."
+      }
+    ],
+    "confidence": 0.97,
+    "short_rationale": "The article reports a new commercial passenger route and tourism travel, without a concrete security risk, protection measure, essential-system dependency, territorial claim, or resilience action.",
+    "ticker_message": "China Southern Airlines begins twice-weekly passenger service between Guangzhou and Addis Ababa.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 1160,
+    "translated_text_chars": 1136,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "d4f4edb85306eefb6d35": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/09/content_WS6af18d6bc6d00ca5f9a0e308.html",
+    "title": "China extends suspension of 24 pct additional tariff on U.S. goods for two months",
+    "published_at": "2026-11-08T16:00:00+00:00",
+    "published_date": "2026-11-09",
+    "publication_precision": "day",
+    "id": "d4f4edb85306eefb6d35",
+    "classification_status": "provisional",
+    "english_summary": "China will suspend the 24 percent additional tariff on U.S. imports for two months from Nov. 10 while retaining the 10 percent tariff. The commission said the measure implements a leaders’ meeting consensus and China will monitor U.S. actions and adjust its countermeasures as needed.",
+    "relevance": "related",
+    "topics": [
+      "economic_financial_security",
+      "diplomacy_alliances"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "China will closely monitor subsequent U.S. actions and adjust its related tariff countermeasures in light of developments",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "China's Customs Tariff Commission of the State Council",
+        "summary": "China is temporarily continuing to suspend some additional tariffs on U.S. imports, while retaining a 10 percent tariff and reserving the option to adjust countermeasures in response to U.S. actions.",
+        "target": "United States",
+        "speaker_sentiment": "mixed",
+        "evidence_quote": "China will closely monitor subsequent U.S. actions and adjust its related tariff countermeasures in light of developments"
+      }
+    ],
+    "confidence": 0.83,
+    "short_rationale": "The article reports reciprocal tariff measures and possible countermeasures, a concrete economic measure tied to U.S.–China trade relations. It does not describe a strategic dependency, attack, or other actor role.",
+    "ticker_message": "China extends its partial suspension of additional U.S. import tariffs for two months, while retaining a 10 percent tariff.",
+    "related": true,
+    "primary_narrative": "economic_financial_security",
+    "secondary_narratives": [
+      "diplomacy_alliances"
+    ],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 1489,
+    "translated_text_chars": 1413,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "d53424a33f9410c1d022": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/12/content_WS6acccd9bc6d00ca5f9a0d9f0.html",
+    "title": "Xi, Papua New Guinea's governor-general exchange congratulations over 50th anniversary of diplomatic ties",
+    "published_at": "2026-10-11T16:00:00+00:00",
+    "published_date": "2026-10-12",
+    "publication_precision": "day",
+    "id": "d53424a33f9410c1d022",
+    "classification_status": "provisional",
+    "english_summary": "Xi Jinping and Bob Dadae marked 50 years of China–Papua New Guinea diplomatic relations, citing progress and pledging stronger cooperation. Li Qiang and James Marape also exchanged messages, with both sides expressing support for advancing bilateral ties and the comprehensive strategic partnership.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "exchanged congratulatory messages on Monday to mark the 50th anniversary of diplomatic relations between the two countries.",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Xi Jinping",
+        "summary": "Praised China–Papua New Guinea ties and called for stronger exchanges and cooperation.",
+        "target": "China–Papua New Guinea relations",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "is ready to work with Dadae to use the 50th anniversary as an opportunity to carry forward traditional friendship, strengthen exchanges and cooperation"
+      },
+      {
+        "speaker": "Bob Dadae",
+        "summary": "Praised the relationship and reaffirmed Papua New Guinea’s adherence to the one-China principle.",
+        "target": "China–Papua New Guinea relations and the one-China principle",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Papua New Guinea cherishes its longstanding friendship with China, firmly upholds the one-China principle"
+      },
+      {
+        "speaker": "Li Qiang",
+        "summary": "Called for high-quality Belt and Road cooperation and advancement of the bilateral partnership.",
+        "target": "China–Papua New Guinea cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "China is willing to work with Papua New Guinea to use the 50th anniversary of diplomatic relations as an opportunity to promote high-quality Belt and Road cooperation"
+      },
+      {
+        "speaker": "James Marape",
+        "summary": "Praised China’s contributions and supported continued cooperation and the bilateral partnership.",
+        "target": "China–Papua New Guinea cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Papua New Guinea will continue to uphold the one-China principle it has long adhered to, deepen mutually beneficial cooperation with China"
+      }
+    ],
+    "confidence": 0.97,
+    "short_rationale": "The article reports anniversary messages praising bilateral relations and routine cooperation. It makes no substantive security, sovereignty, essential-system, or resilience proposition; references to the one-China principle are affirmations, not a territorial or sovereignty dispute.",
+    "ticker_message": "China and Papua New Guinea exchange messages marking 50 years of diplomatic relations.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 2519,
+    "translated_text_chars": 2366,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "d5ee947bcdfb5770931d": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/03/content_WS6ae98bb1c6d00ca5f9a0e103.html",
+    "title": "China's central bank to raise forex reserve requirement ratio for financial institutions",
+    "published_at": "2026-11-02T16:00:00+00:00",
+    "published_date": "2026-11-03",
+    "publication_precision": "day",
+    "id": "d5ee947bcdfb5770931d",
+    "classification_status": "provisional",
+    "english_summary": "The People’s Bank of China will raise financial institutions’ foreign exchange reserve requirement ratio by 2 percentage points to 6 percent starting Nov. 15, aiming to strengthen management of foreign exchange liquidity.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "The move is intended to strengthen management of foreign exchange liquidity.",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "People’s Bank of China",
+        "summary": "The central bank said the reserve-requirement increase is intended to strengthen management of foreign-exchange liquidity.",
+        "target": "Foreign-exchange liquidity management",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "The move is intended to strengthen management of foreign exchange liquidity."
+      }
+    ],
+    "confidence": 0.91,
+    "short_rationale": "This is a reported routine monetary-policy adjustment. The article does not identify a concrete security risk, strategic vulnerability, or resilience action.",
+    "ticker_message": "China’s central bank raises the foreign-exchange reserve requirement ratio to 6 percent.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 274,
+    "translated_text_chars": 303,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  }
+}

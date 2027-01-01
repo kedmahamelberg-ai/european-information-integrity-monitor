@@ -34,6 +34,9 @@ class MaritimeExpo(unittest.TestCase):
                     self.assertIn('Lazaro reaffirmed',row['english_summary'])
                     self.assertIn('eliminate internal and external interference',row['short_rationale'])
                     self.assertIn('oppose malicious provocations',row['short_rationale'])
+                    self.assertIn('oppose malicious provocations',row['english_summary'])
+                    self.assertIn('political prejudice and self-interest',row['short_rationale'])
+                    self.assertLessEqual(len(row['english_summary'].split()), 45)
                     previous = dict(row,
                         english_summary="Wang Yi urged the Philippines to uphold its one-China policy and exercise caution on maritime issues. Ma. Theresa Lazaro reaffirmed the policy and backed talks on maritime issues. Both ministers agreed to maintain dialogue and oppose interference.",
                         short_rationale="Wang asserted China’s sovereignty and territorial integrity and alleged interference by Philippine politicians. Lazaro proposed dialogue on maritime issues. Both sides agreed to maintain diplomatic contact, oppose interference and manage differences.")

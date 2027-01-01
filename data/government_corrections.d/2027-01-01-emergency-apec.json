@@ -1,0 +1,426 @@
+[
+  {
+    "id": "cf97c62e1ef5eb73639a",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202611/05/content_WS6aec7826c6d00ca5f9a0e1cc.html",
+    "reviewed_source_sha256": "c6d4e09c78729c7dcf0c9937a8e6b5c07370f195d9648f8e31940e770c9dd87a",
+    "source_evidence_fingerprint": "f6af84835d670ffae48d811cd5f4ace782e6ed8921d142582650ceada4181722",
+    "reviewed_source_text": "Li Qiang, a member of the Standing Committee of the Political Bureau of the Communist Party of China Central Committee and premier of the State Council, poses for a group photo with the representatives of role models in the field of emergency management and loyal guards in the firefighting sector before a national commendation conference in Beijing, capital of China, Nov. 5, 2026. Role models in the field of emergency management and loyal guards in the firefighting sector received rewards at a national commendation conference in Beijing Thursday. Li met with and congratulated the representatives. [Photo/Xinhua] BEIJING, Nov. 5 -- Role models in the field of emergency management and loyal guards in the firefighting sector received rewards at a national commendation conference in Beijing Thursday. Li Qiang, a member of the Standing Committee of the Political Bureau of the Communist Party of China (CPC) Central Committee and premier of the State Council, met with and congratulated the representatives. Zhang Guoqing, a member of the Political Bureau of the CPC Central Committee and vice premier of the State Council, attended the conference and delivered a speech. In his address, Zhang called on the national emergency management system to uphold the principle of putting people and their lives first, and better safeguard people's lives and property, as well as overall social stability. He stressed the need to improve risk and hazard identification and mitigation, and strengthen emergency response and rescue capabilities. He also called for strengthening the CPC's overall leadership over emergency management personnel and staying committed to strengthening full and rigorous Party self-governance. Eight first-class hero models and 19 second-class hero models, 99 advanced units and 197 advanced individuals, as well as 20 loyal guards in firefighting, were commended at the conference. Separately, 118 advanced units and 157 advanced individuals were recognized under a national firefighting award. Zhang Guoqing, a member of the Political Bureau of the Communist Party of China Central Committee and vice premier of the State Council, attends a national commendation conference to reward role models in the field of emergency management and loyal guards in the firefighting sector, and delivers a speech in Beijing, capital of China, Nov. 5, 2026. [Photo/Xinhua]",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/05/content_WS6aec7826c6d00ca5f9a0e1cc.html",
+      "title": "China holds conference to commend emergency management role models, loyal guards in firefighting",
+      "published_at": "2026-11-04T16:00:00+00:00",
+      "source_text_chars": 2385,
+      "translated_text_chars": 2285
+    },
+    "quote_context": {
+      "evidence_quote": "He stressed the need to improve the identification and mitigation of risks and hazards, and to strengthen emergency response and rescue capabilities.",
+      "roles": [
+        {
+          "entity": "China",
+          "entity_code": "CHN",
+          "role": "readiness",
+          "evidence_quote": "to strengthen emergency response and rescue capabilities",
+          "rationale": "The speech calls for strengthening national emergency-management and rescue capabilities."
+        }
+      ],
+      "viewpoints": [
+        {
+          "speaker": "Zhang Guoqing",
+          "summary": "Called for risk and hazard mitigation and stronger emergency-response and rescue capabilities to protect lives, property and social stability.",
+          "target": "China’s national emergency management system",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "better safeguard people’s lives and property and overall social stability"
+        }
+      ]
+    },
+    "review_note": "Use the literal wording of the account of Zhang’s emergency response appeal. Li congratulated the representatives.",
+    "quote_edits": {
+      "evidence_quote": "He stressed the need to improve risk and hazard identification and mitigation, and strengthen emergency response and rescue capabilities.",
+      "viewpoints[0].evidence_quote": "better safeguard people's lives and property, as well as overall social stability",
+      "roles[0].evidence_quote": "strengthen emergency response and rescue capabilities"
+    }
+  },
+  {
+    "id": "d03173faab0fb75bf631",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202611/16/content_WS6afb0475c6d00ca5f9a0e540.html",
+    "reviewed_source_sha256": "d0f5ffaf3c98c87e992c547201a6cb136f81ed23b778fdb0a0b1f103f2fd9ba5",
+    "source_evidence_fingerprint": "55b8ef340a033fdf360f74bfaf08be8f0dca7dd1d6acf1aaf81edd94095bdce6",
+    "reviewed_source_text": "SHENZHEN, Nov. 16 -- As the southern Chinese city of Shenzhen prepares to host the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting from Nov. 18 to 19, the 2026 APEC \"China Year\" is nearing its culmination. Here are some key facts you shouldn't miss about it. 1. WHAT IS THE APEC \"CHINA YEAR\"? APEC is the highest-level economic cooperation mechanism that enjoys the broadest scope and the most significant influence in the Asia-Pacific region. In 2026, China serves as the APEC host and is hosting a series of APEC meetings. Having previously hosted the APEC Economic Leaders' Meetings in 2001 and 2014, China is taking on the role for the third time this year. 2. WHAT IS THE THEME? \"Building an Asia-Pacific Community to Prosper Together.\" 3. PRIORITY AREAS Openness -- Fostering an open economy, opposing protectionism, and promoting trade and investment liberalization and facilitation. Innovation -- Upholding an innovation-driven development model, advancing new quality productive forces, and creating new growth drivers for APEC cooperation. Cooperation -- Leveraging the comparative strengths of APEC economies, enhancing policy synergy and experience exchanges to achieve mutual benefit. 4. EVENTS HELD SO FAR Working together with other APEC member economies, China has successfully hosted more than 300 APEC meetings and events this year, drawing a cumulative attendance of over 10,000 participants. These include a series of senior officials' meetings and related events, 10 ministerial meetings covering women, trade, tourism, forestry, food security, small and medium-sized enterprises, energy, human resources development, transport and finance, as well as high-level events during the APEC Digital Week. 5. EARLY HARVEST OUTCOMES -- Members have reaffirmed their support for the Free Trade Area of the Asia-Pacific (FTAAP) and endorsed the APEC roadmap on services. -- Focusing on digital and AI-powered economic growth, members have mapped out the APEC vision for digital and AI cooperation. -- Women's economic empowerment has been promoted. Efforts to enhance women's digital literacy and support their entrepreneurship and employment have made positive progress. -- Centering on the development of smart tourism, members have planned measures to facilitate travel in the era of AI. -- With a focus on ecological conservation, members have defined pathways for forest governance and cooperation in forest product trade. -- Addressing regional food security needs, members have formulated guiding principles to enhance the resilience of food systems. 6. CULMINATION -- The 2026 APEC Economic Leaders' Week is currently underway in Shenzhen. -- Events include the final Senior Officials' Meeting of APEC China 2026, the APEC Business Advisory Council meeting and the APEC CEO Summit. -- The APEC CEO Summit 2026 will be held from Nov. 17 to 18. -- The 33rd APEC Economic Leaders' Meeting will be held from Nov. 18 to 19. 7. KEY EXPECTED OUTCOMES -- Adoption of an APEC leaders' declaration, the most important outcome of the APEC Economic Leaders' Meeting. -- More practical outcomes in key areas such as trade, connectivity, the digital economy and AI. -- Launch of a Shenzhen initiative at the APEC CEO Summit 2026, marking the first time in the summit's 30-year history that an outcome document will be issued in the form of an initiative. 8. CHINA'S CONTRIBUTIONS AS THREE-TIME HOST -- 2001, Shanghai APEC leaders adopted the Shanghai Accord, marking a fresh start for Asia-Pacific cooperation in the new century. -- 2014, Beijing APEC leaders adopted the Beijing Agenda, calling for a future-oriented Asia-Pacific partnership and making the historic decision to translate the FTAAP from a vision to reality. -- 2026, Shenzhen China will champion the vision of building an Asia-Pacific community and leverage the APEC leaders' declaration to chart a roadmap toward this goal and establish a framework for collective action among member economies. China looks forward to building further consensus among all parties and injecting robust impetus into prosperity and growth in the Asia-Pacific region and beyond.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/16/content_WS6afb0475c6d00ca5f9a0e540.html",
+      "title": "Explainer: What you shouldn't miss about 2026 APEC 'China Year'",
+      "published_at": "2026-11-15T16:00:00+00:00",
+      "source_text_chars": 4155,
+      "translated_text_chars": 4079
+    },
+    "quote_context": {
+      "evidence_quote": "China will champion the vision of building an Asia-Pacific community and use the APEC leaders’ declaration to chart a roadmap toward this goal",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "China",
+          "summary": "China presents its APEC host year as an effort to promote regional cooperation and prosperity, with expected outcomes spanning trade, digital cooperation, and food systems.",
+          "target": "APEC member economies and the Asia-Pacific region",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China looks forward to building further consensus among all parties and injecting strong impetus into prosperity and growth in the Asia-Pacific region and beyond."
+        }
+      ]
+    },
+    "review_note": "Section 5 records completed formulation of principles to strengthen food systems. Distinguish this outcome from section 4’s agenda list and section 7’s expected outcomes. Keep civilian AI cooperation separate.",
+    "quote_edits": {
+      "evidence_quote": "Addressing regional food security needs, members have formulated guiding principles to enhance the resilience of food systems.",
+      "viewpoints[0].evidence_quote": "China looks forward to building further consensus among all parties and injecting robust impetus into prosperity and growth in the Asia-Pacific region and beyond."
+    },
+    "dispatch_before": {
+      "related": false,
+      "relevance": "not_related",
+      "topics": [],
+      "primary_narrative": "none_unclear",
+      "secondary_narratives": [],
+      "short_rationale": "The article describes APEC meetings, economic cooperation priorities, and expected prosperity outcomes. It mentions food-system resilience and AI cooperation, but states no concrete security risk, protection measure, essential-system dependency, or resilience action.",
+      "english_summary": "China’s 2026 APEC host year culminates in Shenzhen with the Economic Leaders’ Meeting on Nov. 18–19. The article outlines the theme, priorities, events and early outcomes, and anticipates a leaders’ declaration, practical cooperation measures, and a new Shenzhen initiative."
+    }
+  },
+  {
+    "id": "d12768cbdec20f16955f",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202611/18/content_WS6afd0ff0c6d00ca5f9a0e613.html",
+    "reviewed_source_sha256": "15443e0e423e79f7181bdc1a5fca10de733504147beeb34ea2b0a4c1ab7a528b",
+    "source_evidence_fingerprint": "e6665c04cc763577f71430b43350e103e4c037bb3bcb922378544ebacb7303d7",
+    "reviewed_source_text": "SHENZHEN, Nov. 18 -- Chinese President Xi Jinping on Wednesday called on the Asia-Pacific to expand pathways to mutual benefits and win-win outcomes to prosper together. Xi made the remarks while delivering a keynote speech at the APEC CEO Summit 2026 in Shenzhen, south China's Guangdong Province. Efforts should be made to eliminate trade and investment barriers to foster an open Asia-Pacific economy, while promoting inclusive and balanced development to ensure both efficiency and fairness, Xi said.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/18/content_WS6afd0ff0c6d00ca5f9a0e613.html",
+      "title": "Xi calls for expanding pathways to mutual benefits, win-win outcomes",
+      "published_at": "2026-11-17T16:00:00+00:00",
+      "source_text_chars": 504,
+      "translated_text_chars": 506
+    },
+    "quote_context": {
+      "evidence_quote": "Efforts should be made to remove trade and investment barriers to foster an open Asia-Pacific economy",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Chinese President Xi Jinping",
+          "summary": "Xi called for reducing trade and investment barriers and promoting inclusive, balanced development across the Asia-Pacific.",
+          "target": "Asia-Pacific economies",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Xi Jinping on Wednesday called on the Asia-Pacific to broaden avenues for mutual benefit and win-win outcomes and to prosper together."
+        }
+      ]
+    },
+    "review_note": "Use the literal wording on eliminating barriers and expanding pathways. Economic openness alone is not a security claim.",
+    "quote_edits": {
+      "evidence_quote": "Efforts should be made to eliminate trade and investment barriers to foster an open Asia-Pacific economy",
+      "viewpoints[0].evidence_quote": "Chinese President Xi Jinping on Wednesday called on the Asia-Pacific to expand pathways to mutual benefits and win-win outcomes to prosper together."
+    }
+  },
+  {
+    "id": "d1ab78969c6592d5cbc6",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202611/18/content_WS6afd839ec6d00ca5f9a0e67b.html",
+    "reviewed_source_sha256": "492edbac975563ebdc0e498c4b2a5816706021270feb3b78df5558ceffe8da7f",
+    "source_evidence_fingerprint": "3814122924fe98a486264258640f367194d8da5147131c29f80be370c664fa8a",
+    "reviewed_source_text": "BEIJING, Nov. 18 -- China's central bank has signed the China-Canada Financial Working Group Terms of Reference (TOR) with Canada's Department of Finance and the Bank of Canada, the People's Bank of China (PBOC) said Wednesday. The signing of the TOR clarifies the participating authorities, areas of cooperation and communication methods for the working group, which will help it operate on a regular and institutionalized basis, further strengthen communication between the financial regulatory authorities of the two countries, and deepen mutually beneficial cooperation in the financial sector. To implement the important consensus reached by the leaders of China and Canada in January this year, the PBOC, Canada's Department of Finance and the Bank of Canada led the establishment of the financial working group. The first meeting of the group was held in Beijing in April. The working group will strengthen exchanges on developments in the financial sector, financial and monetary policies, regulatory policies and practices, financial markets, financial stability, fintech, anti-money laundering and countering the financing of terrorism, cross-border financial flows, and global financial governance, among other areas. The two sides agreed to enhance collaboration on several issues, including testing and discussing the use of the recently renewed bilateral currency swap agreement, exploring expanded use of local currencies in bilateral trade and investment, encouraging two-way investment, and promoting discussions on green and sustainable finance under multilateral platforms. The two sides have already conducted productive technical exchanges on specific topics, such as panda bond issuance, improving the efficiency of cross-border payment systems, anti-money laundering and countering the financing of terrorism. Both sides welcome steps by the PBOC and the Bank of Canada to implement the bilateral local currency swap arrangement. Both sides welcome eligible institutions from Canada to issue panda bonds. Canada also welcomes and supports China's interest in issuing RMB-denominated green sovereign bonds in the Canadian market.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/18/content_WS6afd839ec6d00ca5f9a0e67b.html",
+      "title": "China, Canada sign terms of reference for financial working group",
+      "published_at": "2026-11-17T16:00:00+00:00",
+      "source_text_chars": 2151,
+      "translated_text_chars": 2132
+    },
+    "quote_context": {
+      "evidence_quote": "The working group will strengthen exchanges on developments in the financial sector; financial and monetary policies; regulatory policies and practices; financial markets; financial stability",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "China and Canada, through the financial working group",
+          "summary": "The two sides describe the group as a framework for regular financial-sector communication and cooperation, including on financial stability, cross-border payments, currency arrangements and financial regulation.",
+          "target": "Bilateral financial cooperation and stability",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "The two sides agreed to enhance collaboration on several issues"
+        }
+      ]
+    },
+    "review_note": "Restore the punctuation in the financial-stability list. Technical exchanges on terrorist financing do not establish adoption of specific countermeasures.",
+    "quote_edits": {
+      "evidence_quote": "The working group will strengthen exchanges on developments in the financial sector, financial and monetary policies, regulatory policies and practices, financial markets, financial stability"
+    }
+  },
+  {
+    "id": "d27fe3f2501da3fc0242",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202610/17/content_WS6ad3135bc6d00ca5f9a0dbe2.html",
+    "reviewed_source_sha256": "e4c9f3b970268c6dcfe3e9a7d263f0b7adde4807ecb7806a3fa4342680605df1",
+    "source_evidence_fingerprint": "9df1b8a4f245897369bfbbe89fbe62ddf8d33e932a7fbc7641add69ca2454093",
+    "reviewed_source_text": "BEIJING, Oct. 17 -- Poverty eradication is \"a common ideal of humanity,\" Chinese President Xi Jinping has once said. Five years after China declared a complete victory in the fight against absolute poverty in 2021, its approach continues to inspire poverty reduction efforts worldwide. Xi's dedication to poverty alleviation spans decades, from his early work in poor rural communities to the nationwide campaign he led and his efforts to promote international cooperation -- a long-running endeavor that resonates as the world marks the International Day for the Eradication of Poverty on Saturday. A DECADES-LONG PURSUIT \"A weak hatchling bird can be the first to fly, and the poorest can be the first to become rich,\" Xi wrote in a 1988 essay on the development of Ningde Prefecture in east China's Fujian Province. The following summer, Xi, then Ningde's Party secretary, traveled by car and on foot to reach Xiadang, a remote mountain township that had no road access. Xi returned to Xiadang twice, helping tackle problems with roads, electricity and water supplies. In 2019, residents wrote to tell him that their township had shaken off poverty, and he replied with congratulations. After becoming China's top leader, Xi continued his hands-on approach to poverty reduction. He conducted more than 50 inspections and research visits related to poverty alleviation, traveling to all 14 of the country's contiguous areas of extreme poverty. In February 2018, Xi visited impoverished Yi families in Zhaojue County, Sichuan Province, asking about their livelihoods and discussing ways to tackle poverty with villagers and local officials. \"Not a single ethnic group or family should be left behind in building a moderately prosperous society in all respects,\" he said during the visit. On Feb. 25, 2021, Xi declared a \"complete victory\" in China's fight against absolute poverty. Over eight years, nearly 100 million rural residents had been lifted out of absolute poverty, enabling the country to meet the poverty reduction target of the UN 2030 Agenda for Sustainable Development a decade ahead of schedule. In a congratulatory letter to Xi, UN Secretary-General Antonio Guterres called the achievement \"a reason for hope and inspiration to the entire community of nations.\" LESSONS BEYOND BORDERS China's poverty reduction experience has attracted attention from leaders around the world, some of whom have sought inspiration from Xi's writings and visited places where his ideas were put into practice. Xi's early ideas on poverty reduction and economic development were collected in \"Up and Out of Poverty,\" a collection of speeches, articles and interviews from 1988 to 1990 during his tenure in Ningde. Explaining the title, Xi wrote that its significance lay first and foremost in uprooting the \"poverty mentality\" and \"poverty thinking.\" In a foreword to the book's Uzbek edition published in 2023, President of Uzbekistan Shavkat Mirziyoyev said the work remained an important source of guidance for state and social governance more than three decades after its initial publication. During his visit to China this month, President of Botswana Duma Gideon Boko traveled to Fuzhou and Ningde in Fujian Province, where Xi once worked, and visited an exhibition on poverty reduction. During talks with Xi in Beijing, Boko depicted China's development as \"an economic and political miracle never seen in history.\" In June 2018, Bounnhang Vorachith, then President of Laos, visited Shibadong Village in central China's Hunan Province to learn about China's approach to poverty reduction. In villager Shi Basan's home, he paused before a photograph showing Xi chatting with her beside a fire pit. During that November 2013 visit, Xi first proposed \"targeted poverty alleviation\" in a discussion with villagers, calling for measures tailored to local conditions and each household's needs. After retracing Xi's route and speaking with residents, Bounnhang voiced hope of bringing the village's experience back to Laos. In reply to a letter from the villagers the following year, he praised Shibadong's success as offering invaluable lessons for his country. In September 2026, Prime Minister of Madagascar Mamitiana Rajaonarison also visited Shibadong, where he witnessed first-hand residents' changing lives and watched demonstrations of traditional Miao ethnic embroidery. He said the visit showed him Xi's deep concern for the people and provided inspiration for Madagascar. TURNING EXPERIENCE INTO ACTION Xi's efforts to share China's poverty reduction experience abroad date back to his early tenure in Fujian Province. There, he promoted Juncao technology as part of Fujian's poverty reduction cooperation with northwest China's Ningxia Hui Autonomous Region. In 2000, he introduced the technology to a visiting governor from Papua New Guinea and later helped establish a China-aided Juncao demonstration base in the Pacific island country. Juncao technology uses grass to cultivate mushrooms and provide livestock feed. The technology has spread to more than 100 countries, creating hundreds of thousands of jobs. In Zimbabwe, farmer Mandiudza Masvongo has earned 330 U.S. dollars from selling mushrooms since taking up Juncao cultivation in June 2025. The proceeds have helped her start a small cleaning products business, which she said could mark a turning point in her life. Beyond agriculture, China's development assistance has also improved basic services and created opportunities for small businesses. In Cambodia's Tanorn village, a China-aided project brought better roads, clean water and solar power. Por Sokhim, once dependent on rice farming, now runs a grocery store, while her husband operates a motorcycle repair shop. In 2021, Xi proposed the Global Development Initiative, with poverty reduction and food security among its priorities. In the five years since its launch, cooperation projects under the initiative have taken root and delivered tangible results in more than 120 countries. At the 2024 G20 summit in Rio de Janeiro, Xi drew upon China's experience to express confidence in the prospects for poverty reduction across the developing world. \"If China can make it, other developing countries can make it too. This is what China's battle against poverty says to the world,\" he told world leaders.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/17/content_WS6ad3135bc6d00ca5f9a0dbe2.html",
+      "title": "Xi's decades-long commitment to poverty reduction",
+      "published_at": "2026-10-16T16:00:00+00:00",
+      "source_text_chars": 6338,
+      "translated_text_chars": 6331
+    },
+    "quote_context": {
+      "evidence_quote": "In 2021, Xi proposed the Global Development Initiative, with poverty reduction and food security among its priorities.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Xi Jinping",
+          "summary": "Poverty eradication is a shared human ideal, and China’s experience can inspire other developing countries.",
+          "target": "Global efforts to reduce poverty",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "“If China can make it, other developing countries can make it too. This is what China’s battle against poverty says to the world,” he told world leaders."
+        },
+        {
+          "speaker": "Shavkat Mirziyoyev",
+          "summary": "Xi’s work remains useful guidance for governance.",
+          "target": "Xi’s book, “Up and Out of Poverty”",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Uzbekistan President Shavkat Mirziyoyev said the work remained an important source"
+        }
+      ]
+    },
+    "review_note": "Retain the original title and verbatim quotations for Mirziyoyev and Xi. Food security appears as an initiative priority only.",
+    "quote_edits": {
+      "viewpoints[1].evidence_quote": "President of Uzbekistan Shavkat Mirziyoyev said the work remained an important source of guidance for state and social governance more than three decades after its initial publication.",
+      "viewpoints[0].evidence_quote": "\"If China can make it, other developing countries can make it too. This is what China's battle against poverty says to the world,\" he told world leaders."
+    }
+  },
+  {
+    "id": "d2c4c968d93537053596",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202610/17/content_WS6ad2de86c6d00ca5f9a0dbdd.html",
+    "reviewed_source_sha256": "0e51d44f192d575849a707445bc5828f133075e83d59b0917c2ae46da846bc60",
+    "source_evidence_fingerprint": "77443fff469ae0f55dffce4626ab3f002b03413135121b7a8b7227f81e41561f",
+    "reviewed_source_text": "BEIJING, Oct. 16 -- China has approved four-year pilot programs for comprehensive hydrogen energy applications in five city clusters, according to a government circular made public Friday. The programs will cover the Beijing-Tianjin-Hebei region, the Guangdong-Hong Kong-Macao Greater Bay Area, and three cross-regional groups linking northeast China, including eastern Inner Mongolia, with the Yangtze River Delta, Xinjiang with the Chengdu-Chongqing twin-city economic circle, and the Yellow River bend with the Central Plains. The circular, jointly released by the Ministry of Industry and Information Technology, the Ministry of Finance and the National Development and Reform Commission, calls on participating cities to accelerate the implementation of four lists of priority tasks covering hydrogen technology and equipment development, industrial hydrogen projects, fuel cell vehicle promotion, and hydrogen refueling station construction. Cities are also urged to strengthen industrial and supply chains, promote smooth domestic circulation and avoid local protectionism. The circular also calls for better planning of major projects, stronger safety management, and timely assessment of the pilot programs' economic, social and environmental benefits. The three departments will assess the pilot programs, with the results serving as the basis for allocating central government reward funds. The funds must be disbursed promptly and used only to support hydrogen energy applications, helping lower hydrogen-use costs and pass the savings on to end users, according to the circular. The initiative comes as China seeks to expand the use of cleaner energy in industry and transport. Hydrogen produced using renewable electricity can help reduce carbon emissions, although high costs and challenges in storage and transportation remain obstacles to wider adoption. China is already the world's largest producer and consumer of hydrogen, with output exceeding 39 million tonnes in 2025, according to official data. Under a policy issued in March, China aims to have 100,000 fuel cell vehicles nationwide by 2030, while each city cluster can receive up to 1.6 billion yuan (about 238 million U.S. dollars) in central government reward funds over the four-year pilot period.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/17/content_WS6ad2de86c6d00ca5f9a0dbdd.html",
+      "title": "China to expand hydrogen use through pilots in five city clusters",
+      "published_at": "2026-10-16T16:00:00+00:00",
+      "source_text_chars": 2278,
+      "translated_text_chars": 2295
+    },
+    "quote_context": {
+      "evidence_quote": "The circular calls for improved planning of major projects, stronger safety management, and timely assessment of the pilot programs’ economic, social, and environmental benefits.",
+      "roles": [
+        {
+          "entity": "China",
+          "entity_code": "CHN",
+          "role": "readiness",
+          "evidence_quote": "The circular calls for improved planning of major projects, stronger safety management",
+          "rationale": "The government is strengthening planning and safety management for hydrogen-energy deployment, a measure to build energy capacity and resilience."
+        }
+      ],
+      "viewpoints": [
+        {
+          "speaker": "Chinese government departments, as represented by the circular",
+          "summary": "China is piloting hydrogen applications across five city clusters, developing related technology and infrastructure, and strengthening project planning and safety management to expand cleaner-energy use.",
+          "target": "Hydrogen energy deployment in China",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "The circular calls on participating cities to speed up implementation of four lists of priority tasks covering hydrogen technology and equipment development, industrial hydrogen projects, promotion of fuel-cell vehicles, and construction of hydrogen refueling stations."
+        }
+      ]
+    },
+    "review_note": "Retain the explicit project safety and supply-chain measures. The emissions claim is conditional on renewable electricity, which is not required by the pilots.",
+    "quote_edits": {
+      "evidence_quote": "The circular also calls for better planning of major projects, stronger safety management, and timely assessment of the pilot programs' economic, social and environmental benefits.",
+      "roles[0].evidence_quote": "better planning of major projects, stronger safety management",
+      "viewpoints[0].evidence_quote": "The circular, jointly released by the Ministry of Industry and Information Technology, the Ministry of Finance and the National Development and Reform Commission, calls on participating cities to accelerate the implementation of four lists of priority tasks covering hydrogen technology and equipment development, industrial hydrogen projects, fuel cell vehicle promotion, and hydrogen refueling station construction."
+    },
+    "dispatch_before": {
+      "topics": [
+        "energy",
+        "technology_supply_chains",
+        "climate_environment"
+      ],
+      "secondary_narratives": [
+        "technology_supply_chains",
+        "climate_environment"
+      ],
+      "short_rationale": "The circular describes a concrete national energy deployment and safety-management program, alongside hydrogen supply-chain development and cleaner-energy use to reduce emissions. These are substantive energy-security and climate-related actions, not merely routine policy benefits.",
+      "ticker_message": "China launches four-year hydrogen pilots across five city clusters, supporting cleaner energy, industrial supply chains and safety."
+    }
+  },
+  {
+    "id": "d40ad83a2a72bb53a70a",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202610/13/content_WS6acde38bc6d00ca5f9a0da64.html",
+    "reviewed_source_sha256": "7997e2d21b6469cc8abaa429a88b022b8793a9d682f13bd1358fe82d6e7552a6",
+    "source_evidence_fingerprint": "e673f281f00a35ac8de088adea53f5678df6c0e879fcf3362de02a88de1a7655",
+    "reviewed_source_text": "ADDIS ABABA, Oct. 13 -- A China Southern Airlines flight landed in Ethiopia on Monday night, marking the successful inaugural flight of a new and only air route operated by a Chinese carrier between China and Ethiopia. The flight, carrying over 200 passengers, was welcomed by a traditional water cannon salute when it arrived. \"We are a tourist group from Guangzhou, consisting of 20 people. We took the first flight of China Southern Airlines to Addis Ababa. We are quite excited, and it was also a memorable experience,\" said Zhu Binghong, a tour group leader. The tour group will stay in Ethiopia for nine days to explore the capital and the tribes in Southern Ethiopia, according to Zhu. The passenger flight is operated twice weekly, on Mondays and Fridays, connecting the southern Chinese city of Guangzhou and Ethiopia's capital Addis Ababa, via the central Chinese city of Changsha. As China-Africa economic and trade cooperation and personnel exchanges continue to grow, China Southern Airlines said that it will continuously explore intercontinental routes and expand air links between China and Africa to promote connectivity between the two sides.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/13/content_WS6acde38bc6d00ca5f9a0da64.html",
+      "title": "New air route launched between China, Ethiopia",
+      "published_at": "2026-10-12T16:00:00+00:00",
+      "source_text_chars": 1160,
+      "translated_text_chars": 1136
+    },
+    "quote_context": {
+      "evidence_quote": "The passenger service operates twice a week, on Mondays and Fridays, connecting Guangzhou in southern China with Addis Ababa, Ethiopia’s capital, via Changsha in central China.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "China Southern Airlines",
+          "summary": "The airline says it will explore more intercontinental routes and expand China–Africa air links to promote connectivity as economic, trade and people-to-people exchanges grow.",
+          "target": "China–Africa connectivity",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "it will continue exploring intercontinental routes and expand air links between China and Africa to promote connectivity between the two sides."
+        }
+      ]
+    },
+    "review_note": "Use the exact carrier wording for flight frequency, itinerary and planned expansion. Commercial connectivity is not a security claim.",
+    "quote_edits": {
+      "evidence_quote": "The passenger flight is operated twice weekly, on Mondays and Fridays, connecting the southern Chinese city of Guangzhou and Ethiopia's capital Addis Ababa, via the central Chinese city of Changsha.",
+      "viewpoints[0].evidence_quote": "China Southern Airlines said that it will continuously explore intercontinental routes and expand air links between China and Africa to promote connectivity between the two sides."
+    }
+  },
+  {
+    "id": "d4f4edb85306eefb6d35",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202611/09/content_WS6af18d6bc6d00ca5f9a0e308.html",
+    "reviewed_source_sha256": "8d0e922850e7e63aa3fdb4e033c1664456e9ac39df6cfbc340d0689e07a258de",
+    "source_evidence_fingerprint": "42247a83d550e6b916397f1980d3267f6bec73768df056354771c9fa7c90930b",
+    "reviewed_source_text": "BEIJING, Nov. 9 -- China will continue to suspend the 24 percent additional tariff rate on imports originating in the United States for two months while keeping the 10 percent additional tariff rate in place, according to the Customs Tariff Commission of the State Council on Monday. The adjustment, effective from 1:01 p.m. on Nov. 10, implements the outcomes and consensus reached at the meeting between the Chinese and U.S. heads of state in Washington, the commission said in an online statement. The move adjusts the additional tariff measures stipulated in the Announcement of the Customs Tariff Commission of the State Council No. 4 of 2025, in accordance with the country's tariff law, customs law and foreign trade law, as well as basic principles of international law. China has noted that the U.S. side has repeatedly stated its intention to replace the tariffs under the International Emergency Economic Powers Act, which have been ruled invalid, with Section 301 tariffs, said the commission. China will continue to closely follow the U.S. side's subsequent moves and adjust its relevant tariff countermeasures in light of the situation, the commission said. The continued suspension of part of the additional tariffs on U.S. imports is conducive to providing a relatively stable and predictable policy environment for cooperation between enterprises of both countries and to promoting the sustained and steady development of China-U.S. economic and trade relations, it added.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/09/content_WS6af18d6bc6d00ca5f9a0e308.html",
+      "title": "China extends suspension of 24 pct additional tariff on U.S. goods for two months",
+      "published_at": "2026-11-08T16:00:00+00:00",
+      "source_text_chars": 1489,
+      "translated_text_chars": 1413
+    },
+    "quote_context": {
+      "evidence_quote": "China will closely monitor subsequent U.S. actions and adjust its related tariff countermeasures in light of developments",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "China's Customs Tariff Commission of the State Council",
+          "summary": "China is temporarily continuing to suspend some additional tariffs on U.S. imports, while retaining a 10 percent tariff and reserving the option to adjust countermeasures in response to U.S. actions.",
+          "target": "United States",
+          "speaker_sentiment": "mixed",
+          "evidence_quote": "China will closely monitor subsequent U.S. actions and adjust its related tariff countermeasures in light of developments"
+        }
+      ]
+    },
+    "review_note": "The tariff commission extends an existing suspension to stabilize commercial policy. Neither a specific strategic exposure nor security cooperation is identified.",
+    "quote_edits": {
+      "evidence_quote": "China will continue to closely follow the U.S. side's subsequent moves and adjust its relevant tariff countermeasures in light of the situation",
+      "viewpoints[0].evidence_quote": "China will continue to closely follow the U.S. side's subsequent moves and adjust its relevant tariff countermeasures in light of the situation"
+    },
+    "dispatch_before": {
+      "related": true,
+      "relevance": "related",
+      "topics": [
+        "economic_financial_security",
+        "diplomacy_alliances"
+      ],
+      "primary_narrative": "economic_financial_security",
+      "secondary_narratives": [
+        "diplomacy_alliances"
+      ],
+      "short_rationale": "The article reports reciprocal tariff measures and possible countermeasures, a concrete economic measure tied to U.S.–China trade relations. It does not describe a strategic dependency, attack, or other actor role.",
+      "english_summary": "China will suspend the 24 percent additional tariff on U.S. imports for two months from Nov. 10 while retaining the 10 percent tariff. The commission said the measure implements a leaders’ meeting consensus and China will monitor U.S. actions and adjust its countermeasures as needed.",
+      "ticker_message": "China extends its partial suspension of additional U.S. import tariffs for two months, while retaining a 10 percent tariff."
+    }
+  },
+  {
+    "id": "d53424a33f9410c1d022",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202610/12/content_WS6acccd9bc6d00ca5f9a0d9f0.html",
+    "reviewed_source_sha256": "b2d2e63aa2302f56e27ac85eae0a3ace8cf67fd5e00ba6fa933301e593424bf3",
+    "source_evidence_fingerprint": "5b734161f456e46c9dd86bea0772dc255ef9d4280f85e84c7685ee49a9a11ce5",
+    "reviewed_source_text": "BEIJING, Oct. 12 -- Chinese President Xi Jinping and Bob Dadae, governor-general of Papua New Guinea, on Monday exchanged congratulations on the 50th anniversary of diplomatic relations between the two countries. In his message, Xi noted that Papua New Guinea is a good friend, good partner and good brother of China in the Pacific island region. Over the past 50 years since the establishment of diplomatic ties, the two countries have deepened political mutual trust, achieved fruitful results in mutually beneficial cooperation, and expanded people-to-people exchanges, raising bilateral relations to new heights, Xi said. These achievements have benefited the two peoples and injected strong impetus into building a China-Pacific Island countries community with a shared future, said Xi. Noting that he attaches great importance to the development of China-Papua New Guinea relations, Xi said that he stands ready to work with Dadae to take the 50th anniversary of diplomatic relations as an opportunity to carry forward traditional friendship, strengthen exchanges and cooperation across various fields, and elevate the comprehensive strategic partnership between China and Papua New Guinea to a new level, so as to deliver greater benefits to the two peoples. For his part, Dadae said that over the past 50 years, bilateral relations have made significant progress, benefiting both countries and their peoples. Papua New Guinea cherishes the longstanding friendship with China, firmly upholds the one-China principle, and looks forward to taking the 50th anniversary of diplomatic relations as an opportunity to further deepen and advance bilateral relations, he said. On the same day, Chinese Premier Li Qiang also exchanged congratulations with Papua New Guinea's Prime Minister James Marape. China is willing to work with Papua New Guinea to take the 50th anniversary of diplomatic relations as an opportunity to promote high-quality Belt and Road cooperation and advance the comprehensive strategic partnership between China and Papua New Guinea, Li said in the message. For his part, Marape said that the Papua New Guinean government highly appreciates China's significant contributions to the country's economic and social development. Papua New Guinea will continue to uphold the one-China principle it has long adhered to, deepen mutually beneficial cooperation with China across various fields and advance the development of the comprehensive strategic partnership between the two countries, said Marape.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/12/content_WS6acccd9bc6d00ca5f9a0d9f0.html",
+      "title": "Xi, Papua New Guinea's governor-general exchange congratulations over 50th anniversary of diplomatic ties",
+      "published_at": "2026-10-11T16:00:00+00:00",
+      "source_text_chars": 2519,
+      "translated_text_chars": 2366
+    },
+    "quote_context": {
+      "evidence_quote": "exchanged congratulatory messages on Monday to mark the 50th anniversary of diplomatic relations between the two countries.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Xi Jinping",
+          "summary": "Praised China–Papua New Guinea ties and called for stronger exchanges and cooperation.",
+          "target": "China–Papua New Guinea relations",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "is ready to work with Dadae to use the 50th anniversary as an opportunity to carry forward traditional friendship, strengthen exchanges and cooperation"
+        },
+        {
+          "speaker": "Bob Dadae",
+          "summary": "Praised the relationship and reaffirmed Papua New Guinea’s adherence to the one-China principle.",
+          "target": "China–Papua New Guinea relations and the one-China principle",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Papua New Guinea cherishes its longstanding friendship with China, firmly upholds the one-China principle"
+        },
+        {
+          "speaker": "Li Qiang",
+          "summary": "Called for high-quality Belt and Road cooperation and advancement of the bilateral partnership.",
+          "target": "China–Papua New Guinea cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China is willing to work with Papua New Guinea to use the 50th anniversary of diplomatic relations as an opportunity to promote high-quality Belt and Road cooperation"
+        },
+        {
+          "speaker": "James Marape",
+          "summary": "Praised China’s contributions and supported continued cooperation and the bilateral partnership.",
+          "target": "China–Papua New Guinea cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Papua New Guinea will continue to uphold the one-China principle it has long adhered to, deepen mutually beneficial cooperation with China"
+        }
+      ]
+    },
+    "review_note": "Anniversary messages. Keep the four speakers distinct. A reaffirmation alone does not establish a territorial dispute.",
+    "quote_edits": {
+      "evidence_quote": "Chinese President Xi Jinping and Bob Dadae, governor-general of Papua New Guinea, on Monday exchanged congratulations on the 50th anniversary of diplomatic relations between the two countries.",
+      "viewpoints[0].evidence_quote": "Xi said that he stands ready to work with Dadae to take the 50th anniversary of diplomatic relations as an opportunity to carry forward traditional friendship, strengthen exchanges and cooperation across various fields",
+      "viewpoints[1].evidence_quote": "Papua New Guinea cherishes the longstanding friendship with China, firmly upholds the one-China principle",
+      "viewpoints[2].evidence_quote": "China is willing to work with Papua New Guinea to take the 50th anniversary of diplomatic relations as an opportunity to promote high-quality Belt and Road cooperation and advance the comprehensive strategic partnership between China and Papua New Guinea, Li said in the message."
+    }
+  },
+  {
+    "id": "d5ee947bcdfb5770931d",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202611/03/content_WS6ae98bb1c6d00ca5f9a0e103.html",
+    "reviewed_source_sha256": "f93ddfb20f7ee2aea72d62ea18550549aea20cdf33f0a16e6d6954126d1c090d",
+    "source_evidence_fingerprint": "d5e5db982f61a00acdc3e86f8f1506fe081dc8e78be3a694505ac49262afe135",
+    "reviewed_source_text": "BEIJING, Nov. 3 -- The People's Bank of China, the central bank, said Tuesday it will raise the foreign exchange reserve requirement ratio for financial institutions by 2 percentage points to 6 percent from Nov. 15, in a move to strengthen the management of forex liquidity.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/03/content_WS6ae98bb1c6d00ca5f9a0e103.html",
+      "title": "China's central bank to raise forex reserve requirement ratio for financial institutions",
+      "published_at": "2026-11-02T16:00:00+00:00",
+      "source_text_chars": 274,
+      "translated_text_chars": 303
+    },
+    "quote_context": {
+      "evidence_quote": "The move is intended to strengthen management of foreign exchange liquidity.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "People’s Bank of China",
+          "summary": "The central bank said the reserve-requirement increase is intended to strengthen management of foreign-exchange liquidity.",
+          "target": "Foreign-exchange liquidity management",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "The move is intended to strengthen management of foreign exchange liquidity."
+        }
+      ]
+    },
+    "review_note": "The November 3 announcement sets the November 15 reserve ratio at six percent, up two percentage points. Monetary liquidity management alone does not establish a security risk.",
+    "quote_edits": {
+      "evidence_quote": "The People's Bank of China, the central bank, said Tuesday it will raise the foreign exchange reserve requirement ratio for financial institutions by 2 percentage points to 6 percent from Nov. 15, in a move to strengthen the management of forex liquidity.",
+      "viewpoints[0].evidence_quote": "in a move to strengthen the management of forex liquidity."
+    }
+  }
+]

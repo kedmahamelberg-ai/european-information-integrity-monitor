@@ -440,6 +440,34 @@ def reviewed_quote_patch(item, correction, *, legacy_excerpt=False, prior_viewpo
                 english_summary="China announced an initiative to help workers adapt to AI. Recruitment platform Maimai reported a surge in AI job postings. Officials said China added 10.52 million urban jobs across the economy in the first nine months of 2026.",
                 ai_announcement=dict(prior["ai_announcement"], summary=(
                     "Vice Minister Li Zhong said China would help workers adapt to AI. The five-year employment plan calls for creating jobs through AI applications and finding new opportunities in traditional industries.")))
+        elif key == ("d4f4edb85306eefb6d35", "8d0e922850e7e63aa3fdb4e033c1664456e9ac39df6cfbc340d0689e07a258de"):
+            if (not isinstance(prior, dict) or prior.get("topics") != ["economic_financial_security", "diplomacy_alliances"]
+                    or item.get("topic_evidence") or item.get("recovered_topic_evidence")
+                    or "adjust its relevant tariff countermeasures" not in patch["evidence_quote"]):
+                return None
+            revised = dict(related=False, relevance="not_related", topics=[],
+                primary_narrative="none_unclear", secondary_narratives=[],
+                short_rationale="The commission aims to give businesses predictable trading conditions. The tariff extension and possible adjustments concern commercial policy. Neither a strategic vulnerability nor international security cooperation is identified.",
+                english_summary="From November 10, China will extend the suspension of its additional 24% tariff on US imports for two months. The additional 10% tariff stays in place. China’s tariff commission said it would adjust countermeasures in response to US decisions.",
+                ticker_message="China extends suspension of the additional 24% tariff on US imports for two months.")
+        elif key == ("d2c4c968d93537053596", "0e51d44f192d575849a707445bc5828f133075e83d59b0917c2ae46da846bc60"):
+            if (not isinstance(prior, dict) or item.get("primary_narrative") != "energy"
+                    or prior.get("topics") != ["energy", "technology_supply_chains", "climate_environment"]
+                    or item.get("topic_evidence") or item.get("recovered_topic_evidence")
+                    or "stronger safety management" not in patch["evidence_quote"]):
+                return None
+            revised = dict(topics=["energy", "technology_supply_chains"],
+                secondary_narratives=["technology_supply_chains"],
+                short_rationale="The hydrogen pilots call for stronger project safety management. Cities are urged to strengthen industrial and supply chains by improving domestic circulation and avoiding local protectionism. The potential emissions benefit depends on using renewable electricity.",
+                ticker_message="China approves four-year hydrogen pilots in five city clusters and calls for stronger safety management.")
+        elif key == ("d03173faab0fb75bf631", "d0f5ffaf3c98c87e992c547201a6cb136f81ed23b778fdb0a0b1f103f2fd9ba5"):
+            if (not isinstance(prior, dict) or prior.get("topics") != [] or item.get("topic_evidence")
+                    or "formulated guiding principles to enhance the resilience of food systems" not in patch["evidence_quote"]):
+                return None
+            revised = dict(related=True, relevance="related", topics=["food_security"],
+                primary_narrative="food_security", secondary_narratives=[],
+                short_rationale="APEC members formulated guiding principles to strengthen food systems in response to regional food security needs. The separate AI cooperation plan concerns economic growth.",
+                english_summary="Ahead of the November 18–19 leaders’ meeting in Shenzhen, APEC members formulated principles to strengthen food systems and outlined a vision for digital and AI cooperation. China expects leaders to adopt a declaration at the meeting.")
         elif key == ("c80515d9194fc81242ae", "e2bd3dec70164bb74e5b12ee7097edd5ab937b0f66855b7fdbd27cad5cd94240"):
             if (not isinstance(prior, dict) or prior.get("topics") != [] or item.get("topic_evidence")
                     or "combating the Ebola epidemic" not in patch["evidence_quote"]):
@@ -470,6 +498,12 @@ def reviewed_quote_patch(item, correction, *, legacy_excerpt=False, prior_viewpo
             revised.update(
                 english_summary="Wang Yi urged the Philippines to uphold its one-China policy and exercise caution on maritime issues. Lazaro reaffirmed the policy and backed dialogue. Both sides agreed to work together to eliminate internal and external interference.",
                 short_rationale="Wang asserted China’s sovereignty and territorial integrity and alleged interference by Philippine politicians. Lazaro backed maritime dialogue. Both sides agreed to work together to eliminate internal and external interference and oppose malicious provocations or conduct aimed at undermining diplomatic engagement.")
+            if (item.get("source_text_sha256") == digest
+                    and {k: item.get(k) for k in revised} == revised):
+                prior_copy = revised.copy()
+            revised.update(
+                english_summary="Wang Yi urged the Philippines to exercise caution on maritime issues. Lazaro reaffirmed the Philippines’ one-China policy and backed dialogue. Both sides agreed to work together to eliminate internal and external interference and oppose malicious provocations or conduct aimed at undermining diplomatic engagement.",
+                short_rationale="Wang asserted China’s sovereignty and territorial integrity. He accused a few Philippine politicians of repeatedly attacking and smearing China out of political prejudice and self-interest. Lazaro backed maritime dialogue. Both sides agreed to work together to eliminate internal and external interference and oppose malicious provocations or conduct aimed at undermining diplomatic engagement.")
         elif expo:
             quote = "German engineering giant Bosch made the global debut of an AI-powered home climate control system that optimizes temperature and energy use."
             if (quote not in body or item.get("topics") or item.get("ai_announcement_attempt")
