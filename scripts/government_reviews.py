@@ -438,6 +438,7 @@ def reviewed_quote_patch(item, correction, *, legacy_excerpt=False, prior_viewpo
         prior = correction["incidental_cooperation_before"]
         excluded = {"status": "excluded", "reason": "incidental_ai_reference"}
         if ((item.get("id"), digest) not in {
+                ("e39b19b6bb96763130a2", "6daaf6cf46544cdbc2e5c55e953741149d19306d385b87794f4094fa43fe8934"),
                 ("6874226729cb77e7f60d", "fcc49e449eda775352584d3b799843453c0dd604b86854329cd38133f50ba35b"),
                 ("3c005ad190ec02d63761", "b334103e7e6c998dc2b9e3c56a4e1119227e826771e731495dc041e8b6a860d2"),
                 ("547be26b4ad115bcbd86", "bd218d2f34e23be7de1c48a0884318e2d81fd85627b16d4c68b78afc41976b63"),
