@@ -1,0 +1,70 @@
+[
+  {
+    "id": "e39e43068eea47b37575",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202611/19/content_WS6afe6572c6d00ca5f9a0e70e.html",
+    "reviewed_source_sha256": "c0d4a999ebcaa420c523c2219c8f95af39935925c4db711886946bcd2066930a",
+    "source_evidence_fingerprint": "d76dd4df392668e3a3636c7bf9fcc4a4306adf9dd15e14ac64d1f35c6a3d6ee3",
+    "reviewed_source_text": "SHENZHEN, Nov. 19 -- Chinese President Xi Jinping on Thursday announced a series of measures to consistently support cooperation across the Asia-Pacific region. China will provide 20 million U.S. dollars to support APEC practical cooperation, Xi said at the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting held in Shenzhen, south China's Guangdong Province. A center for Asia-Pacific community studies will be established in Shenzhen to conduct policy research and exchanges and provide intellectual support, Xi said. China will also set up cooperation institutions in such areas as digital technology, cross-border data flow, clean energy and the development of small and medium-sized enterprises, contributing to innovation-driven and green growth in the Asia-Pacific, Xi said.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/19/content_WS6afe6572c6d00ca5f9a0e70e.html",
+      "title": "Xi announces measures to consistently support Asia-Pacific cooperation",
+      "published_at": "2026-11-18T16:00:00+00:00",
+      "source_text_chars": 803,
+      "translated_text_chars": 795
+    },
+    "quote_context": {
+      "evidence_quote": "China will provide 20 million U.S. dollars to support practical APEC cooperation",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Chinese President Xi Jinping",
+          "summary": "Xi announced funding and new institutions to support regional APEC cooperation, research, digital technology, data flows, clean energy and small-business development.",
+          "target": "APEC cooperation in the Asia-Pacific",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China will provide 20 million U.S. dollars to support practical APEC cooperation"
+        }
+      ]
+    },
+    "review_note": "Xi promised 20 million US dollars for APEC practical cooperation. Preserve source word order. Digital technology and data flows alone are not AI actions.",
+    "quote_edits": {
+      "evidence_quote": "China will provide 20 million U.S. dollars to support APEC practical cooperation, Xi said at the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting held in Shenzhen, south China's Guangdong Province.",
+      "viewpoints[0].evidence_quote": "China will provide 20 million U.S. dollars to support APEC practical cooperation, Xi said at the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting held in Shenzhen, south China's Guangdong Province."
+    }
+  },
+  {
+    "id": "e3aed8df6ad4277498d5",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202611/14/content_WS6af7bcaec6d00ca5f9a0e43f.html",
+    "reviewed_source_sha256": "c143ac7410768f990dec327c5f42d5a62749eada67654862f9e06cab28b8dd40",
+    "source_evidence_fingerprint": "f311b0438f126cdd5e8d5e31bf781475180738bef860ef04024dc1dba9917541",
+    "reviewed_source_text": "BEIJING, Nov. 13 -- China will work to ensure the continued success of the China International Import Expo (CIIE), stand for openness and win-win cooperation, and through China's sustained high-quality development, provide more certainty for global development, a Chinese Foreign Ministry spokesperson said on Friday. Spokesperson Mao Ning made the remarks at a regular press briefing when answering a query related to the just-concluded expo in Shanghai. The expo has been described as an \"importathon,\" setting new records in terms of the number of exhibitors, exhibition floor space and the value of intended deals. Mao said that as the world's second-largest consumer and import market, China has held the CIIE for nine consecutive years, and the doors are wide open to the world for sharing development opportunities. At this year's expo, businesses from all over the world once again cast a yes vote on the Chinese market and showed their confidence and desire to further cultivate the Chinese market, Mao said. She pointed out that the appeal of the Chinese market comes from its enormous size and potential, as well as China's institutional strengths, adding that policy predictability, an increasingly business-friendly environment and a more robust legal framework provide the strongest reassurance.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/14/content_WS6af7bcaec6d00ca5f9a0e43f.html",
+      "title": "China will work to ensure continued success of CIIE: spokesperson",
+      "published_at": "2026-11-13T16:00:00+00:00",
+      "source_text_chars": 1309,
+      "translated_text_chars": 1270
+    },
+    "quote_context": {
+      "evidence_quote": "Predictable policies, an increasingly business-friendly environment and a stronger legal framework, she added, offer the strongest reassurance.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Mao Ning, Chinese Foreign Ministry spokesperson",
+          "summary": "China will sustain the import expo and openness, presenting its market and business environment as attractive and predictable for international companies.",
+          "target": "China’s economic openness and market environment",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China has held the CIIE for nine consecutive years and keeps its doors wide open to the world to share development opportunities."
+        }
+      ]
+    },
+    "review_note": "The November 14 report of the November 13 briefing describes market openness and business confidence. Preserve the exact attribution and language on policy predictability.",
+    "quote_edits": {
+      "evidence_quote": "She pointed out that the appeal of the Chinese market comes from its enormous size and potential, as well as China's institutional strengths, adding that policy predictability, an increasingly business-friendly environment and a more robust legal framework provide the strongest reassurance.",
+      "viewpoints[0].evidence_quote": "Mao said that as the world's second-largest consumer and import market, China has held the CIIE for nine consecutive years, and the doors are wide open to the world for sharing development opportunities."
+    }
+  }
+]
