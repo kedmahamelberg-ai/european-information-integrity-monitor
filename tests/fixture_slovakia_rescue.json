@@ -1,0 +1,110 @@
+{
+  "e6c175cf774ced37dd63": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/11/content_WS6af3d6fac6d00ca5f9a0e36a.html",
+    "title": "Chinese FM holds talks with Slovak counterpart",
+    "published_at": "2026-11-10T16:00:00+00:00",
+    "published_date": "2026-11-11",
+    "publication_precision": "day",
+    "id": "e6c175cf774ced37dd63",
+    "classification_status": "provisional",
+    "english_summary": "Chinese Foreign Minister Wang Yi and Slovak Foreign Minister Juraj Blanar discussed bilateral ties, governance exchanges, investment, and people-to-people contacts. Both expressed support for dialogue on China-Europe relations and continued cooperation between China and Central and Eastern European countries.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "Wang said that in recent years, guided by the leaders of the two countries, the China-Slovakia strategic partnership had maintained strong momentum.",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Wang Yi",
+        "summary": "China seeks closer exchanges and cooperation with Slovakia and favors resolving China-Europe differences through dialogue and consultation.",
+        "target": "Slovakia and China-Europe relations",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "China and Europe should resolve frictions and differences appropriately through dialogue and consultation."
+      },
+      {
+        "speaker": "Juraj Blanar",
+        "summary": "Slovakia supports stronger political and economic ties with China, adheres to the one-China policy, and backs China-Europe and China-CEEC cooperation.",
+        "target": "China and bilateral cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Slovakia firmly adheres to the one-China policy and regards China as an important partner."
+      }
+    ],
+    "confidence": 0.94,
+    "short_rationale": "The article reports routine bilateral talks and expressions of support for cooperation. It states no concrete security risk, protection measure, territorial claim, or resilience action; the one-China policy is mentioned without a substantive sovereignty dispute.",
+    "ticker_message": "China and Slovakia express support for closer political, economic and regional cooperation.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 2889,
+    "translated_text_chars": 2914,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "e7db014b3866aaf95f87": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/23/content_WS6adac36ec6d00ca5f9a0de90.html",
+    "title": "Xi orders all-out rescue efforts after 7.0-magnitude earthquake in Xizang",
+    "published_at": "2026-10-22T16:00:00+00:00",
+    "published_date": "2026-10-23",
+    "publication_precision": "day",
+    "id": "e7db014b3866aaf95f87",
+    "classification_status": "provisional",
+    "english_summary": "After a 7.0-magnitude earthquake in Baqen County killed 16 people and injured 65, Xi Jinping ordered search and rescue, medical care, disaster monitoring, and support for affected residents. Li Qiang called for effective response efforts, and national and regional authorities mobilized rescue resources.",
+    "relevance": "related",
+    "topics": [
+      "civil_protection",
+      "critical_infrastructure"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "the quake had left 16 people dead and 65 injured",
+    "roles": [
+      {
+        "entity": "China",
+        "entity_code": "CHN",
+        "role": "readiness",
+        "evidence_quote": "The Ministry of Emergency Management and authorities in Xizang have mobilized resources for rescue and relief operations.",
+        "rationale": "Authorities are mobilizing rescue and relief resources and taking measures to reduce disaster impacts."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Xi Jinping",
+        "summary": "Called for search and rescue, medical treatment, monitoring for secondary hazards, accommodation for affected residents, and rapid infrastructure repair to protect lives and property.",
+        "target": "Earthquake response in Baqen County, Xizang",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "Efforts should be made to properly accommodate affected residents, repair damaged infrastructure as quickly as possible, and safeguard people’s lives and property"
+      }
+    ],
+    "confidence": 0.98,
+    "short_rationale": "The article reports a deadly earthquake and concrete disaster-response measures, including rescue operations, monitoring secondary hazards and repairing damaged infrastructure.",
+    "ticker_message": "China mobilizes rescue and relief after an earthquake kills 16 and injures 65 in Xizang.",
+    "related": true,
+    "primary_narrative": "civil_protection",
+    "secondary_narratives": [
+      "critical_infrastructure"
+    ],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 1293,
+    "translated_text_chars": 1314,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  }
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "e6c175cf774ced37dd63",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202611/11/content_WS6af3d6fac6d00ca5f9a0e36a.html",
+    "reviewed_source_sha256": "edd1f7ed4d832c7b5a9b42aca6599ad74c7f640470494266ff241e9298d968f6",
+    "source_evidence_fingerprint": "72b2215fc2ea7766cd19858a99c2c18b024b3b1a5267b1003fe37a79053b4faf",
+    "reviewed_source_text": "Chinese Foreign Minister Wang Yi, also a member of the Political Bureau of the Communist Party of China Central Committee, holds talks with Slovakia's Minister of Foreign and European Affairs Juraj Blanar in Beijing, capital of China, Nov. 10, 2026. [Photo/Xinhua] BEIJING, Nov. 10 -- Chinese Foreign Minister Wang Yi held talks with Slovakia's Minister of Foreign and European Affairs Juraj Blanar in Beijing on Tuesday. Noting that in recent years, under the guidance of the two countries' leaders, the China-Slovakia strategic partnership has maintained high-level momentum, Wang said the relationship has become a model for countries of different sizes and systems to coexist in friendship, treat each other as equals and pursue win-win cooperation. Wang, also a member of the Political Bureau of the Communist Party of China (CPC) Central Committee, briefed the Slovak side on the fifth plenary session of the 20th CPC Central Committee. He said that China is ready to enhance experience sharing with Slovakia on party and state governance, make good use of mechanisms such as the intergovernmental cooperation committee, and increase people-to-people and grassroots exchanges. China is ready to work with Slovakia to act on the vision of global governance featuring extensive consultation, joint contribution and shared benefits and jointly build a community with a shared future for humanity, Wang said. China always believes that China and Europe should remain committed to properly resolving frictions and differences through dialogue and consultation, and hopes Slovakia will continue to play a constructive role in the sound and steady development of China-Europe relations, Wang noted. Blanar congratulated China on the successful convening of the fifth plenary session of the 20th CPC Central Committee, saying that the overall leadership of the Party and long-term political and social stability are the institutional strength and political guarantee behind China's sustained and rapid development. Slovakia is ready to strengthen inter-party exchanges with China, he added. Blanar noted that Slovakia firmly adheres to the one-China policy and always regards China as an important partner. Slovakia will continue to do its utmost to provide a stable and sound environment for Chinese enterprises to invest and cooperate in the country and offer greater facilitation for personnel exchanges, he said. Slovakia is also ready to play a constructive role in Europe-China dialogue and cooperation and will continue to support and take part in China-Central and Eastern European Countries cooperation, Blanar added. Chinese Foreign Minister Wang Yi, also a member of the Political Bureau of the Communist Party of China Central Committee, holds talks with Slovakia's Minister of Foreign and European Affairs Juraj Blanar in Beijing, capital of China, Nov. 10, 2026. [Photo/Xinhua]",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/11/content_WS6af3d6fac6d00ca5f9a0e36a.html",
+      "title": "Chinese FM holds talks with Slovak counterpart",
+      "published_at": "2026-11-10T16:00:00+00:00",
+      "source_text_chars": 2889,
+      "translated_text_chars": 2914
+    },
+    "quote_context": {
+      "evidence_quote": "Wang said that in recent years, guided by the leaders of the two countries, the China-Slovakia strategic partnership had maintained strong momentum.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Wang Yi",
+          "summary": "China seeks closer exchanges and cooperation with Slovakia and favors resolving China-Europe differences through dialogue and consultation.",
+          "target": "Slovakia and China-Europe relations",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China and Europe should resolve frictions and differences appropriately through dialogue and consultation."
+        },
+        {
+          "speaker": "Juraj Blanar",
+          "summary": "Slovakia supports stronger political and economic ties with China, adheres to the one-China policy, and backs China-Europe and China-CEEC cooperation.",
+          "target": "China and bilateral cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Slovakia firmly adheres to the one-China policy and regards China as an important partner."
+        }
+      ]
+    },
+    "review_note": "Restore literal remarks and attribute investment support to Blanar.",
+    "speaker_copy_before": {
+      "english_summary": "Chinese Foreign Minister Wang Yi and Slovak Foreign Minister Juraj Blanar discussed bilateral ties, governance exchanges, investment, and people-to-people contacts. Both expressed support for dialogue on China-Europe relations and continued cooperation between China and Central and Eastern European countries."
+    },
+    "quote_edits": {
+      "evidence_quote": "Noting that in recent years, under the guidance of the two countries' leaders, the China-Slovakia strategic partnership has maintained high-level momentum",
+      "viewpoints[0].evidence_quote": "China always believes that China and Europe should remain committed to properly resolving frictions and differences through dialogue and consultation",
+      "viewpoints[1].evidence_quote": "Blanar noted that Slovakia firmly adheres to the one-China policy and always regards China as an important partner."
+    }
+  },
+  {
+    "id": "e7db014b3866aaf95f87",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202610/23/content_WS6adac36ec6d00ca5f9a0de90.html",
+    "reviewed_source_sha256": "f7e5229722f89fb2474927b473df97511ac461d8666fc5cf49603d405fb54422",
+    "source_evidence_fingerprint": "4fc265ed7cf27ea61fa73642b8aeadc1027dfb486bf5b2a125430797391f86ba",
+    "reviewed_source_text": "BEIJING, Oct. 23 -- Chinese President Xi Jinping has ordered all-out search and rescue efforts for the missing and prompt medical treatment for the injured after a 7.0-magnitude earthquake struck a county in southwest China's Xizang Autonomous Region on Thursday night. Xi, also general secretary of the Communist Party of China (CPC) Central Committee and chairman of the Central Military Commission, urged in an important instruction every effort to minimize casualties. The earthquake struck Baqen County in Nagqu City, Xizang, at 10:33 p.m. Thursday. The quake has left 16 people dead and 65 injured, according to local authorities. Noting that the affected area is at a high altitude with low temperatures, Xi stressed the need to closely monitor seismic activity and weather conditions to prevent secondary disasters. Efforts should be made to properly accommodate the affected residents, repair damaged infrastructure as quickly as possible, and safeguard people's lives and property, Xi said. Premier Li Qiang, also a member of the Standing Committee of the Political Bureau of the CPC Central Committee, called for solid disaster prevention and response efforts. The Ministry of Emergency Management and authorities in Xizang have mobilized resources for rescue and relief operations.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/23/content_WS6adac36ec6d00ca5f9a0de90.html",
+      "title": "Xi orders all-out rescue efforts after 7.0-magnitude earthquake in Xizang",
+      "published_at": "2026-10-22T16:00:00+00:00",
+      "source_text_chars": 1293,
+      "translated_text_chars": 1314
+    },
+    "quote_context": {
+      "evidence_quote": "the quake had left 16 people dead and 65 injured",
+      "roles": [
+        {
+          "entity": "China",
+          "entity_code": "CHN",
+          "role": "readiness",
+          "evidence_quote": "The Ministry of Emergency Management and authorities in Xizang have mobilized resources for rescue and relief operations.",
+          "rationale": "Authorities are mobilizing rescue and relief resources and taking measures to reduce disaster impacts."
+        }
+      ],
+      "viewpoints": [
+        {
+          "speaker": "Xi Jinping",
+          "summary": "Called for search and rescue, medical treatment, monitoring for secondary hazards, accommodation for affected residents, and rapid infrastructure repair to protect lives and property.",
+          "target": "Earthquake response in Baqen County, Xizang",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "Efforts should be made to properly accommodate affected residents, repair damaged infrastructure as quickly as possible, and safeguard people’s lives and property"
+        }
+      ]
+    },
+    "review_note": "Restore the reported toll and Xi’s instruction. General infrastructure repair identifies no critical system or essential-service dependency.",
+    "speaker_copy_before": {
+      "topics": [
+        "civil_protection",
+        "critical_infrastructure"
+      ],
+      "secondary_narratives": [
+        "critical_infrastructure"
+      ]
+    },
+    "quote_edits": {
+      "evidence_quote": "The quake has left 16 people dead and 65 injured, according to local authorities.",
+      "viewpoints[0].evidence_quote": "Efforts should be made to properly accommodate the affected residents, repair damaged infrastructure as quickly as possible, and safeguard people's lives and property, Xi said."
+    }
+  }
+]
