@@ -36,3 +36,14 @@ class InnovationSkills(unittest.TestCase):
                     self.assertLessEqual(len(row['english_summary'].split()), 45)
                 changed = dict(original, topics=['other'])
                 self.assertEqual(apply_confirmed_corrections([changed], [step]), ([], [ident]))
+
+    def test_historical_example(self):
+        import audit_government_sources as audit
+        item, issue = json.loads(Path(__file__).with_name('fixture_innovation_history.json').read_text())
+        self.assertEqual(item['topics'], ['technology_supply_chains'])
+        self.assertEqual(item['ai_announcement']['status'], 'excluded')
+        self.assertTrue(audit.source_reviewed_nonfinding(item, issue))
+        for change in (dict(source_text_sha256='different'), dict(topics=[]), dict(url='different')):
+            self.assertFalse(audit.source_reviewed_nonfinding(dict(item, **change), issue))
+        self.assertFalse(audit.source_reviewed_nonfinding(item, dict(issue, evidence='different')))
+        self.assertFalse(audit.source_reviewed_nonfinding(item, dict(issue, explanation='new')))

@@ -294,5 +294,17 @@
     "review_evidence": "Full official text SHA256 d0f5ffaf3c98c87e992c547201a6cb136f81ed23b778fdb0a0b1f103f2fd9ba5. Section 5 reports digital and AI cooperation for economic growth and smart tourism. The separate civilian AI announcement includes that action. Section 7 anticipates outcomes without assigning AI a security function. The food-system resilience principles are a different measure. The text does not link AI to those principles or identify an AI security or sovereignty role.",
     "reviewed_at": "2027-01-01",
     "correction_reference": "data/government_corrections.d/2027-01-01-emergency-apec.json"
+  },
+  "dad7f1c3a80f1ec405cf": {
+    "source_url": "https://english.www.gov.cn/news/202610/13/content_WS6acd8585c6d00ca5f9a0da26.html",
+    "record_fingerprint": "d9aec96b8fc891725cfd17e487233c08b406a81751e951420b0ce1d1d5350b5e",
+    "issue_sha256": [
+      "6070aa1ec3385112c48ac04cfbd347f29abeb9551159bddfa38d33da4403e1b2"
+    ],
+    "official_title": "Xi Focus: Turning China's innovation moments into lasting momentum",
+    "official_local_date": "2026-10-13",
+    "review_evidence": "Full official text SHA256 d3536dcc99571eb231d775e09121a17af2ae6285c8aa0a1d3af6defbc692ea76. The opening looks back at DeepSeek R1 seven months after June 2024. The second AI reference lists past study topics. The October guidelines concern general innovation, domestic capacity and cross-border data flows. No specific new AI measure, use or position is announced.",
+    "reviewed_at": "2027-01-01",
+    "correction_reference": "data/government_corrections.d/2027-01-01-innovation-skills.json"
   }
 }

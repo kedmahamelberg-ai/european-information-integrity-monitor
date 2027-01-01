@@ -1,0 +1,70 @@
+[
+  {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/13/content_WS6acd8585c6d00ca5f9a0da26.html",
+    "title": "Xi Focus: Turning China's innovation moments into lasting momentum",
+    "published_at": "2026-10-12T16:00:00+00:00",
+    "published_date": "2026-10-13",
+    "publication_precision": "day",
+    "id": "dad7f1c3a80f1ec405cf",
+    "classification_status": "provisional",
+    "english_summary": "China is promoting “new quality productive forces” by linking scientific research and industrial application, upgrading traditional sectors, and supporting manufacturing, high technology and renewable energy. Measures include strengthening basic research, reforming innovation and market systems, and expanding international cooperation while balancing openness and security.",
+    "relevance": "related",
+    "topics": [
+      "technology_supply_chains"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "The fact that some of its key technologies remain dependent on other countries, along with intensifying technological revolution and competition, adds urgency to this shift.",
+    "roles": [
+      {
+        "entity": "China",
+        "entity_code": "CHN",
+        "role": "readiness",
+        "evidence_quote": "In the latest signal of openness and cooperation, the new guidelines call for allocating advanced factors of production globally, building global networks for innovation cooperation, and establishing efficient, convenient and secure mechanisms for cross-border data flows.",
+        "rationale": "The article reports measures to strengthen innovation capacity, develop domestic technology and industrial capabilities, and improve the innovation system."
+      }
+    ],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Xi Jinping",
+        "summary": "China should accelerate innovation and develop new productive forces while strengthening technological self-reliance and balancing openness with security.",
+        "target": "China's innovation and industrial development",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "We should determine the right balance between opening up and security, and achieve greater strength and self-reliance in science and technology through international cooperation"
+      },
+      {
+        "speaker": "Michael Mertin, AT&S CEO",
+        "summary": "Innovation depends on international networks, cross-border collaboration and exchange of expertise.",
+        "target": "Global technology innovation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "High-tech progress depends on trusted global networks, cross-border collaboration, and the exchange of talent, expertise and ideas."
+      }
+    ],
+    "confidence": 0.93,
+    "short_rationale": "China depends on other countries for some key technologies. Xi urged faster domestic innovation and wider use of homegrown products while maintaining international research ties.",
+    "ticker_message": "China promotes innovation and technological self-reliance while advocating secure international cooperation.",
+    "related": true,
+    "primary_narrative": "technology_supply_chains",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 11329,
+    "translated_text_chars": 11372,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1,
+    "source_text_sha256": "d3536dcc99571eb231d775e09121a17af2ae6285c8aa0a1d3af6defbc692ea76"
+  },
+  {
+    "field": "ai_announcement",
+    "kind": "source_screen_coverage",
+    "evidence": "from the far side of the moon, an achievement hailed by global media as historic. Seven months later, DeepSeek's R1 reasoning model drew worldwide attention to China's advances in artificial intelligence (AI), with a Silicon Valley venture capitalist calling it AI's \"Sputnik moment.\" The wave of innovation milestones carried into 2026. In March, China approved the market launch of an invasive brain-computer interface medical device by a Chinese company, indicating that the device has now entered th",
+    "explanation": "Verify whether AI is substantive or incidental against the complete original. A copy-only exclusion cannot establish that the full source lacks an eligible AI announcement; do not infer an AI security topic or include it from keywords alone."
+  }
+]
