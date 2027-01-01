@@ -90,6 +90,13 @@ def main():
                     if not full:
                         base['status']='duration_mismatch'
                     else:
+                        reference = {key: old['payload'][key] for key in
+                                     ('caption_source_language', 'transcription_language_probability',
+                                      'transcript_english') if key in old['payload']}
+                        diagnostics = old['payload'].get('audio_diagnostics', {})
+                        reference['audio_diagnostics'] = {key: diagnostics[key] for key in
+                                                          ('language', 'language_probability') if key in diagnostics}
+                        (folder/'reference.json').write_text(json.dumps(reference))
                         np.save(folder/'wave.npy',wave)
                         (folder/'regions.json').write_text(json.dumps(regions))
                         try:
