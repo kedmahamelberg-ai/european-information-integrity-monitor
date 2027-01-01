@@ -1,0 +1,73 @@
+[
+  {
+    "id": "dd7c0fda11ff9e3c12c0",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202610/31/content_WS6ae54f49c6d00ca5f9a0e00d.html",
+    "reviewed_source_sha256": "546472bd5f3cebe4671ee9506550c277386fb6366857b3d572abaf73296dd120",
+    "source_evidence_fingerprint": "4e649270f334e76fb3efefd553e098d73439cd9f893e62b913a7f8b3520ff0c2",
+    "reviewed_source_text": "BEIJING, Oct. 30 -- China and Switzerland on Friday signed a protocol to upgrade their free trade agreement (FTA). The move is expected to expand market access, promote two-way investment, and deepen bilateral economic and trade cooperation, according to China's Ministry of Commerce. Under the protocol, the two sides will make high-standard commitments to further opening up trade in goods, services and investment, while upgrading rules covering rules of origin, trade facilitation, technical barriers to trade, digital trade, competition, and trade and sustainable development. The upgrade is expected to provide stronger institutional support for bilateral trade and investment liberalization and facilitation, said the ministry, adding that it underscores both countries' commitment to free trade, open cooperation and a rules-based multilateral trading system amid global uncertainties. Switzerland is China's seventh-largest trading partner in Europe, while China is Switzerland's largest trading partner in Asia, an official with the ministry noted. Bilateral trade reached 49.04 billion U.S. dollars in 2025. The official explained that the upgraded agreement would help unlock greater potential for bilateral trade and investment, and bring new opportunities to businesses and people in both countries. China and Switzerland signed their original FTA in 2013, and the agreement entered into force in July 2014. The two countries launched negotiations to upgrade the agreement in September 2024 and announced their completion in August 2026, after five rounds of talks. Following the signing, both sides will complete their respective domestic legal approval procedures and work to bring the upgraded agreement into force as soon as possible, the ministry said.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/31/content_WS6ae54f49c6d00ca5f9a0e00d.html",
+      "title": "China, Switzerland sign protocol to upgrade free trade agreement",
+      "published_at": "2026-10-30T16:00:00+00:00",
+      "source_text_chars": 1771,
+      "translated_text_chars": 1752
+    },
+    "quote_context": {
+      "evidence_quote": "China and Switzerland signed a protocol on Friday to upgrade their free trade agreement (FTA).",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "China’s Ministry of Commerce",
+          "summary": "The upgraded FTA is expected to expand market access, promote investment and strengthen bilateral trade cooperation.",
+          "target": "China-Switzerland economic and trade relations",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "The upgrade is expected to expand market access, promote two-way investment and deepen bilateral economic and trade cooperation, China’s Ministry of Commerce said."
+        }
+      ]
+    },
+    "review_note": "The October 31 article reports an October 30 protocol signing. Domestic approval is still required. Trade benefits are forecasts.",
+    "quote_edits": {
+      "evidence_quote": "China and Switzerland on Friday signed a protocol to upgrade their free trade agreement (FTA).",
+      "viewpoints[0].evidence_quote": "The move is expected to expand market access, promote two-way investment, and deepen bilateral economic and trade cooperation, according to China's Ministry of Commerce."
+    },
+    "speaker_copy_before": {
+      "ticker_message": "China and Switzerland sign an upgraded free trade agreement to expand market access and bilateral trade."
+    }
+  },
+  {
+    "id": "df3674f22d98f1a75cb9",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202610/22/content_WS6ad95b2fc6d00ca5f9a0de48.html",
+    "reviewed_source_sha256": "1f8dcabd877ff691475c826fb433afe76cd6d7c9392306214d9568a38a63fcf2",
+    "source_evidence_fingerprint": "2a08cf34618d9d252645cd228f6fcf73f6ac79c9a065e9730d31a8e1b5fe62e4",
+    "reviewed_source_text": "BEIJING, Oct. 22 -- Chinese Premier Li Qiang returned to Beijing on Thursday after co-chairing the 31st regular meeting between Chinese and Russian heads of government in St. Petersburg, Russia. Li's entourage, including State Councilor and Secretary-General of the State Council Wu Zhenglong, returned on the same flight. When leaving St. Petersburg, Li was seen off at the airport by senior Russian officials and Chinese Ambassador to Russia Zhang Hanhui.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/22/content_WS6ad95b2fc6d00ca5f9a0de48.html",
+      "title": "Chinese premier returns to Beijing",
+      "published_at": "2026-10-21T16:00:00+00:00",
+      "source_text_chars": 457,
+      "translated_text_chars": 457
+    },
+    "quote_context": {
+      "evidence_quote": "Li Qiang returned to Beijing on Thursday after co-chairing the 31st regular meeting between the Chinese and Russian heads of government in St. Petersburg, Russia.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Official article",
+          "summary": "Reports Li Qiang’s return to Beijing after a meeting with Russian officials.",
+          "target": "Li Qiang’s travel and meeting",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "Li Qiang returned to Beijing on Thursday after co-chairing the 31st regular meeting between the Chinese and Russian heads of government in St. Petersburg, Russia."
+        }
+      ]
+    },
+    "review_note": "October 22 return from St. Petersburg. The report names officials but gives no security agenda. Restore the exact meeting description.",
+    "quote_edits": {
+      "evidence_quote": "Chinese Premier Li Qiang returned to Beijing on Thursday after co-chairing the 31st regular meeting between Chinese and Russian heads of government in St. Petersburg, Russia.",
+      "viewpoints[0].evidence_quote": "Chinese Premier Li Qiang returned to Beijing on Thursday after co-chairing the 31st regular meeting between Chinese and Russian heads of government in St. Petersburg, Russia."
+    }
+  }
+]

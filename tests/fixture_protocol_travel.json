@@ -1,0 +1,90 @@
+{
+  "dd7c0fda11ff9e3c12c0": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/31/content_WS6ae54f49c6d00ca5f9a0e00d.html",
+    "title": "China, Switzerland sign protocol to upgrade free trade agreement",
+    "published_at": "2026-10-30T16:00:00+00:00",
+    "published_date": "2026-10-31",
+    "publication_precision": "day",
+    "id": "dd7c0fda11ff9e3c12c0",
+    "classification_status": "provisional",
+    "english_summary": "China and Switzerland signed a protocol to upgrade their free trade agreement, expanding commitments on market access and updating rules across several trade areas. The upgrade followed five negotiation rounds; both countries will now complete domestic approval procedures before it takes effect.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "China and Switzerland signed a protocol on Friday to upgrade their free trade agreement (FTA).",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "China’s Ministry of Commerce",
+        "summary": "The upgraded FTA is expected to expand market access, promote investment and strengthen bilateral trade cooperation.",
+        "target": "China-Switzerland economic and trade relations",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "The upgrade is expected to expand market access, promote two-way investment and deepen bilateral economic and trade cooperation, China’s Ministry of Commerce said."
+      }
+    ],
+    "confidence": 0.97,
+    "short_rationale": "The article reports a routine trade-agreement upgrade and anticipated commercial benefits. It states no concrete strategic vulnerability, essential-system dependency, security risk, or resilience measure.",
+    "ticker_message": "China and Switzerland sign an upgraded free trade agreement to expand market access and bilateral trade.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 1771,
+    "translated_text_chars": 1752,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "df3674f22d98f1a75cb9": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/22/content_WS6ad95b2fc6d00ca5f9a0de48.html",
+    "title": "Chinese premier returns to Beijing",
+    "published_at": "2026-10-21T16:00:00+00:00",
+    "published_date": "2026-10-22",
+    "publication_precision": "day",
+    "id": "df3674f22d98f1a75cb9",
+    "classification_status": "provisional",
+    "english_summary": "Premier Li Qiang returned to Beijing after co-chairing the 31st regular meeting of Chinese and Russian heads of government in St. Petersburg. State Councilor Wu Zhenglong and other entourage members accompanied him; Russian officials and China’s ambassador saw Li off.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "Li Qiang returned to Beijing on Thursday after co-chairing the 31st regular meeting between the Chinese and Russian heads of government in St. Petersburg, Russia.",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Official article",
+        "summary": "Reports Li Qiang’s return to Beijing after a meeting with Russian officials.",
+        "target": "Li Qiang’s travel and meeting",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "Li Qiang returned to Beijing on Thursday after co-chairing the 31st regular meeting between the Chinese and Russian heads of government in St. Petersburg, Russia."
+      }
+    ],
+    "confidence": 0.99,
+    "short_rationale": "The article reports travel and meeting protocol only; it states no concrete security proposition, risk, protection measure, or resilience action.",
+    "ticker_message": "Chinese Premier Li Qiang returns to Beijing after a regular meeting with Russian officials.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 457,
+    "translated_text_chars": 457,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  }
+}

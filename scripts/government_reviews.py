@@ -560,6 +560,8 @@ def reviewed_quote_patch(item, correction, *, legacy_excerpt=False, prior_viewpo
                 ai_announcement=dict(status="included", evidence_quote=quote,
                     headline="Bosch debuts AI home climate control at Shanghai import expo",
                     summary="Bosch unveiled an AI system designed to optimize temperature and energy use in homes. The product made its global debut at the China International Import Expo in Shanghai."))
+        elif key == ("dd7c0fda11ff9e3c12c0", "546472bd5f3cebe4671ee9506550c277386fb6366857b3d572abaf73296dd120"):
+            revised = {"ticker_message": "China and Switzerland sign a protocol to upgrade their free trade agreement, pending domestic approval."}
         elif key == ("d749d917372d605b8d94", "62d38a88b204f906c31b5032e8f0990760a1da8a0e02bf5dc3c8c771df483650"):
             revised = {"ticker_message": "Huanggang Port expects joint inspections to cut clearance times from roughly 30 to five minutes."}
         elif key == ("ca15236e2ba8e00eb87f", "2bc3ba4900de4466a48fdfb23de0dcec6fd269188de651d01c570ebd3e857f8e"):
