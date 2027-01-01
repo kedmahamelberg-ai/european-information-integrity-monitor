@@ -248,5 +248,88 @@
       "short_rationale": "The circular describes a concrete national energy deployment and safety-management program, alongside hydrogen supply-chain development and cleaner-energy use to reduce emissions. These are substantive energy-security and climate-related actions, not merely routine policy benefits.",
       "ticker_message": "China launches four-year hydrogen pilots across five city clusters, supporting cleaner energy, industrial supply chains and safety."
     }
+  },
+  {
+    "id": "d40ad83a2a72bb53a70a",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202610/13/content_WS6acde38bc6d00ca5f9a0da64.html",
+    "reviewed_source_sha256": "7997e2d21b6469cc8abaa429a88b022b8793a9d682f13bd1358fe82d6e7552a6",
+    "source_evidence_fingerprint": "e673f281f00a35ac8de088adea53f5678df6c0e879fcf3362de02a88de1a7655",
+    "reviewed_source_text": "ADDIS ABABA, Oct. 13 -- A China Southern Airlines flight landed in Ethiopia on Monday night, marking the successful inaugural flight of a new and only air route operated by a Chinese carrier between China and Ethiopia. The flight, carrying over 200 passengers, was welcomed by a traditional water cannon salute when it arrived. \"We are a tourist group from Guangzhou, consisting of 20 people. We took the first flight of China Southern Airlines to Addis Ababa. We are quite excited, and it was also a memorable experience,\" said Zhu Binghong, a tour group leader. The tour group will stay in Ethiopia for nine days to explore the capital and the tribes in Southern Ethiopia, according to Zhu. The passenger flight is operated twice weekly, on Mondays and Fridays, connecting the southern Chinese city of Guangzhou and Ethiopia's capital Addis Ababa, via the central Chinese city of Changsha. As China-Africa economic and trade cooperation and personnel exchanges continue to grow, China Southern Airlines said that it will continuously explore intercontinental routes and expand air links between China and Africa to promote connectivity between the two sides.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/13/content_WS6acde38bc6d00ca5f9a0da64.html",
+      "title": "New air route launched between China, Ethiopia",
+      "published_at": "2026-10-12T16:00:00+00:00",
+      "source_text_chars": 1160,
+      "translated_text_chars": 1136
+    },
+    "quote_context": {
+      "evidence_quote": "The passenger service operates twice a week, on Mondays and Fridays, connecting Guangzhou in southern China with Addis Ababa, Ethiopia’s capital, via Changsha in central China.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "China Southern Airlines",
+          "summary": "The airline says it will explore more intercontinental routes and expand China–Africa air links to promote connectivity as economic, trade and people-to-people exchanges grow.",
+          "target": "China–Africa connectivity",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "it will continue exploring intercontinental routes and expand air links between China and Africa to promote connectivity between the two sides."
+        }
+      ]
+    },
+    "review_note": "Use the exact carrier wording for flight frequency, itinerary and planned expansion. Commercial connectivity is not a security claim.",
+    "quote_edits": {
+      "evidence_quote": "The passenger flight is operated twice weekly, on Mondays and Fridays, connecting the southern Chinese city of Guangzhou and Ethiopia's capital Addis Ababa, via the central Chinese city of Changsha.",
+      "viewpoints[0].evidence_quote": "China Southern Airlines said that it will continuously explore intercontinental routes and expand air links between China and Africa to promote connectivity between the two sides."
+    }
+  },
+  {
+    "id": "d4f4edb85306eefb6d35",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202611/09/content_WS6af18d6bc6d00ca5f9a0e308.html",
+    "reviewed_source_sha256": "8d0e922850e7e63aa3fdb4e033c1664456e9ac39df6cfbc340d0689e07a258de",
+    "source_evidence_fingerprint": "42247a83d550e6b916397f1980d3267f6bec73768df056354771c9fa7c90930b",
+    "reviewed_source_text": "BEIJING, Nov. 9 -- China will continue to suspend the 24 percent additional tariff rate on imports originating in the United States for two months while keeping the 10 percent additional tariff rate in place, according to the Customs Tariff Commission of the State Council on Monday. The adjustment, effective from 1:01 p.m. on Nov. 10, implements the outcomes and consensus reached at the meeting between the Chinese and U.S. heads of state in Washington, the commission said in an online statement. The move adjusts the additional tariff measures stipulated in the Announcement of the Customs Tariff Commission of the State Council No. 4 of 2025, in accordance with the country's tariff law, customs law and foreign trade law, as well as basic principles of international law. China has noted that the U.S. side has repeatedly stated its intention to replace the tariffs under the International Emergency Economic Powers Act, which have been ruled invalid, with Section 301 tariffs, said the commission. China will continue to closely follow the U.S. side's subsequent moves and adjust its relevant tariff countermeasures in light of the situation, the commission said. The continued suspension of part of the additional tariffs on U.S. imports is conducive to providing a relatively stable and predictable policy environment for cooperation between enterprises of both countries and to promoting the sustained and steady development of China-U.S. economic and trade relations, it added.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/09/content_WS6af18d6bc6d00ca5f9a0e308.html",
+      "title": "China extends suspension of 24 pct additional tariff on U.S. goods for two months",
+      "published_at": "2026-11-08T16:00:00+00:00",
+      "source_text_chars": 1489,
+      "translated_text_chars": 1413
+    },
+    "quote_context": {
+      "evidence_quote": "China will closely monitor subsequent U.S. actions and adjust its related tariff countermeasures in light of developments",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "China's Customs Tariff Commission of the State Council",
+          "summary": "China is temporarily continuing to suspend some additional tariffs on U.S. imports, while retaining a 10 percent tariff and reserving the option to adjust countermeasures in response to U.S. actions.",
+          "target": "United States",
+          "speaker_sentiment": "mixed",
+          "evidence_quote": "China will closely monitor subsequent U.S. actions and adjust its related tariff countermeasures in light of developments"
+        }
+      ]
+    },
+    "review_note": "The tariff commission extends an existing suspension to stabilize commercial policy. Neither a specific strategic exposure nor security cooperation is identified.",
+    "quote_edits": {
+      "evidence_quote": "China will continue to closely follow the U.S. side's subsequent moves and adjust its relevant tariff countermeasures in light of the situation",
+      "viewpoints[0].evidence_quote": "China will continue to closely follow the U.S. side's subsequent moves and adjust its relevant tariff countermeasures in light of the situation"
+    },
+    "dispatch_before": {
+      "related": true,
+      "relevance": "related",
+      "topics": [
+        "economic_financial_security",
+        "diplomacy_alliances"
+      ],
+      "primary_narrative": "economic_financial_security",
+      "secondary_narratives": [
+        "diplomacy_alliances"
+      ],
+      "short_rationale": "The article reports reciprocal tariff measures and possible countermeasures, a concrete economic measure tied to U.S.–China trade relations. It does not describe a strategic dependency, attack, or other actor role.",
+      "english_summary": "China will suspend the 24 percent additional tariff on U.S. imports for two months from Nov. 10 while retaining the 10 percent tariff. The commission said the measure implements a leaders’ meeting consensus and China will monitor U.S. actions and adjust its countermeasures as needed.",
+      "ticker_message": "China extends its partial suspension of additional U.S. import tariffs for two months, while retaining a 10 percent tariff."
+    }
   }
 ]

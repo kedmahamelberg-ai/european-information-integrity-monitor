@@ -440,6 +440,16 @@ def reviewed_quote_patch(item, correction, *, legacy_excerpt=False, prior_viewpo
                 english_summary="China announced an initiative to help workers adapt to AI. Recruitment platform Maimai reported a surge in AI job postings. Officials said China added 10.52 million urban jobs across the economy in the first nine months of 2026.",
                 ai_announcement=dict(prior["ai_announcement"], summary=(
                     "Vice Minister Li Zhong said China would help workers adapt to AI. The five-year employment plan calls for creating jobs through AI applications and finding new opportunities in traditional industries.")))
+        elif key == ("d4f4edb85306eefb6d35", "8d0e922850e7e63aa3fdb4e033c1664456e9ac39df6cfbc340d0689e07a258de"):
+            if (not isinstance(prior, dict) or prior.get("topics") != ["economic_financial_security", "diplomacy_alliances"]
+                    or item.get("topic_evidence") or item.get("recovered_topic_evidence")
+                    or "adjust its relevant tariff countermeasures" not in patch["evidence_quote"]):
+                return None
+            revised = dict(related=False, relevance="not_related", topics=[],
+                primary_narrative="none_unclear", secondary_narratives=[],
+                short_rationale="The commission aims to give businesses predictable trading conditions. The tariff extension and possible adjustments concern commercial policy. Neither a strategic vulnerability nor international security cooperation is identified.",
+                english_summary="From November 10, China will extend the suspension of its additional 24% tariff on US imports for two months. The additional 10% tariff stays in place. China’s tariff commission said it would adjust countermeasures in response to US decisions.",
+                ticker_message="China extends suspension of the additional 24% tariff on US imports for two months.")
         elif key == ("d2c4c968d93537053596", "0e51d44f192d575849a707445bc5828f133075e83d59b0917c2ae46da846bc60"):
             if (not isinstance(prior, dict) or item.get("primary_narrative") != "energy"
                     or prior.get("topics") != ["energy", "technology_supply_chains", "climate_environment"]

@@ -301,5 +301,98 @@
       "reason": "no_ai_in_saved_monitor_record"
     },
     "ai_announcement_review_version": 1
+  },
+  "d40ad83a2a72bb53a70a": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/13/content_WS6acde38bc6d00ca5f9a0da64.html",
+    "title": "New air route launched between China, Ethiopia",
+    "published_at": "2026-10-12T16:00:00+00:00",
+    "published_date": "2026-10-13",
+    "publication_precision": "day",
+    "id": "d40ad83a2a72bb53a70a",
+    "classification_status": "provisional",
+    "english_summary": "China Southern Airlines launched a twice-weekly Guangzhou–Addis Ababa service via Changsha, the only China–Ethiopia route operated by a Chinese carrier. Its inaugural flight carried more than 200 passengers; the airline said it plans to expand China-Africa air links.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "The passenger service operates twice a week, on Mondays and Fridays, connecting Guangzhou in southern China with Addis Ababa, Ethiopia’s capital, via Changsha in central China.",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "China Southern Airlines",
+        "summary": "The airline says it will explore more intercontinental routes and expand China–Africa air links to promote connectivity as economic, trade and people-to-people exchanges grow.",
+        "target": "China–Africa connectivity",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "it will continue exploring intercontinental routes and expand air links between China and Africa to promote connectivity between the two sides."
+      }
+    ],
+    "confidence": 0.97,
+    "short_rationale": "The article reports a new commercial passenger route and tourism travel, without a concrete security risk, protection measure, essential-system dependency, territorial claim, or resilience action.",
+    "ticker_message": "China Southern Airlines begins twice-weekly passenger service between Guangzhou and Addis Ababa.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 1160,
+    "translated_text_chars": 1136,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "d4f4edb85306eefb6d35": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/09/content_WS6af18d6bc6d00ca5f9a0e308.html",
+    "title": "China extends suspension of 24 pct additional tariff on U.S. goods for two months",
+    "published_at": "2026-11-08T16:00:00+00:00",
+    "published_date": "2026-11-09",
+    "publication_precision": "day",
+    "id": "d4f4edb85306eefb6d35",
+    "classification_status": "provisional",
+    "english_summary": "China will suspend the 24 percent additional tariff on U.S. imports for two months from Nov. 10 while retaining the 10 percent tariff. The commission said the measure implements a leaders’ meeting consensus and China will monitor U.S. actions and adjust its countermeasures as needed.",
+    "relevance": "related",
+    "topics": [
+      "economic_financial_security",
+      "diplomacy_alliances"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "China will closely monitor subsequent U.S. actions and adjust its related tariff countermeasures in light of developments",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "China's Customs Tariff Commission of the State Council",
+        "summary": "China is temporarily continuing to suspend some additional tariffs on U.S. imports, while retaining a 10 percent tariff and reserving the option to adjust countermeasures in response to U.S. actions.",
+        "target": "United States",
+        "speaker_sentiment": "mixed",
+        "evidence_quote": "China will closely monitor subsequent U.S. actions and adjust its related tariff countermeasures in light of developments"
+      }
+    ],
+    "confidence": 0.83,
+    "short_rationale": "The article reports reciprocal tariff measures and possible countermeasures, a concrete economic measure tied to U.S.–China trade relations. It does not describe a strategic dependency, attack, or other actor role.",
+    "ticker_message": "China extends its partial suspension of additional U.S. import tariffs for two months, while retaining a 10 percent tariff.",
+    "related": true,
+    "primary_narrative": "economic_financial_security",
+    "secondary_narratives": [
+      "diplomacy_alliances"
+    ],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 1489,
+    "translated_text_chars": 1413,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
   }
 }

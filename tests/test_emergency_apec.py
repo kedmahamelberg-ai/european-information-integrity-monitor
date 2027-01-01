@@ -21,6 +21,7 @@ class EmergencyAPEC(unittest.TestCase):
                     self.assertEqual(apply_confirmed_corrections([row], [step], public=public), ([ident], []))
                     self.assertTrue(source_contains_quotes(body, row))
                     self.assertEqual(row['ai_announcement'], original['ai_announcement'])
+                    self.assertLessEqual(len(row['ticker_message'].split()), 16)
                     for part in [row, *row['roles'], *row['viewpoints']]:
                         self.assertIn(part['evidence_quote'], body)
                 if ident == 'd03173faab0fb75bf631':
@@ -33,6 +34,13 @@ class EmergencyAPEC(unittest.TestCase):
                     self.assertEqual(row['secondary_narratives'], ['technology_supply_chains'])
                     self.assertIn('depends on', row['short_rationale'])
                     self.assertEqual(apply_confirmed_corrections([dict(original, ticker_message='later')], [step]), ([], [ident]))
+                elif ident == 'd4f4edb85306eefb6d35':
+                    self.assertFalse(row['related'])
+                    self.assertEqual(row['topics'], [])
+                    self.assertEqual(row['primary_narrative'], 'none_unclear')
+                    self.assertIn('extend the suspension', row['english_summary'])
+                    self.assertLessEqual(len(row['english_summary'].split()), 45)
+                    self.assertFalse(apply_confirmed_corrections([dict(original, topics=['other'])], [step])[0])
                 else:
                     self.assertEqual(row['topics'], original['topics'])
                 for change in (dict(human_reviewed=True), dict(source_text_sha256='different'),
