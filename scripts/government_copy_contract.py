@@ -237,6 +237,26 @@ def ai_context_only(quote):
             r"in (?:areas|fields|sectors) (?:that include|including|such as) "
             r"(?:[^,.;!?]{2,65}, ){1,6}[^,.;!?]{2,55},? and (?:ai|artificial intelligence)[.]?$", q):
         return True
+    # AI (the acronym following the expanded name) is one sector, not
+    # a second proposition. Require an entire bare list and optional attribution.
+    sectors = q.replace("artificial intelligence (ai)", "ai")
+    if len(re.findall(r"\b(?:ai|artificial intelligence)\b", sectors)) == 1:
+        listing = re.search(
+            r"\b(?:boost|expand|expanding|deepen|accelerate|strengthen) (?:mutually beneficial )?"
+            r"cooperation in (?:emerging )?(?:fields|areas|sectors) (?:including|such as|like) (.+)$", sectors)
+        field = (r"(?:ai|artificial intelligence|technological innovation|(?:the )?digital (?:economy|industry)|"
+                 r"green (?:development|industries|economy)|the green economy|new energy|clean energy|"
+                 r"electric vehicles|climate change response)")
+        if (listing and re.search(r"\b(?:ai|artificial intelligence)\b", listing[1])
+                and re.fullmatch(rf"{field}(?:, {field}){{0,6}},? and {field}"
+                                 r"(?:, [\w -]{1,60} said(?: (?:on )?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday))?)?\.?",
+                                 listing[1])):
+            return True
+    if re.search(r"\b(?:enhance|pursue|pursuing) cooperation in emerging (?:areas|fields) such as "
+                 r"(?:ai|artificial intelligence)(?:, clean energy and biomedicine "
+                 r"to jointly foster and strengthen new growth drivers)?\.?$", sectors
+                 ) and len(re.findall(r"\b(?:ai|artificial intelligence)\b", sectors)) == 1:
+        return True
     # Generic growth or cultural-exchange clauses can follow a bare sector
     # list. Keep the end anchored so a specific project can still qualify.
     if len(re.findall(r"\b(?:ai|artificial intelligence)\b", q)) == 1 and re.search(

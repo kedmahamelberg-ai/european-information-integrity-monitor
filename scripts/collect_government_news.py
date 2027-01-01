@@ -4828,6 +4828,12 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
         task += (" In summaries and viewpoints distinguish sharing skills or expertise across "
                  "borders from movement of workers. Only describe worker mobility when the "
                  "source identifies people moving or a specific mobility measure.")
+    if classification or checks_topics or topic_candidates or ai_announcement:
+        task += (" In summit reports, treat an expanded term and its acronym as one mention. "
+                 "General willingness to cooperate in emerging fields such as AI is insufficient "
+                 "without a specific AI proposal. Keep commitments to combat transnational crime "
+                 "separate from ordinary commercial goals. Operating key projects does not by "
+                 "itself establish critical infrastructure without an essential service or risk.")
     if ORIENTAL_HORNET.search(text):
         task += (" Preserve the species identified in the source. The Maltese name "
                  "bagħal taż-żunżan refers to the Oriental hornet (Vespa orientalis).")

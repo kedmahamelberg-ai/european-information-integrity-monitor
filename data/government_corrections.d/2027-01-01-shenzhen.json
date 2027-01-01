@@ -1,0 +1,60 @@
+[
+  {
+    "id": "ac361a3d112955c5c078",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202611/20/content_WS6affdbe3c6d00ca5f9a0e7f1.html",
+    "reviewed_source_sha256": "fbd5eca0dfd724462e90bdd253a601914697e5ace7e62b1692657d91f466850a",
+    "source_evidence_fingerprint": "f9f197d8deb72abc755a96ce055069ec7890e7050d00967dc72bab71f9b226ae",
+    "reviewed_source_text": "Chinese President Xi Jinping meets with Australian Prime Minister Anthony Albanese in Shenzhen, south China's Guangdong Province, Nov. 20, 2026. Albanese is in China for the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting, held from Wednesday to Thursday. [Photo/Xinhua] SHENZHEN, Nov. 20 -- Chinese President Xi Jinping said Friday that China and Australia should be cooperative partners who trust each other and help each other succeed, as the two countries have no historical grievances or conflicts of fundamental interests. China-Australia relations are stable at present, said Xi when meeting with Australian Prime Minister Anthony Albanese in Shenzhen, south China's Guangdong Province. Albanese is in China for the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting, held from Wednesday to Thursday. As next year marks the 55th anniversary of diplomatic relations between China and Australia, Xi called on the two sides to achieve greater progress in bilateral relations from a new starting point. Xi said that in a volatile and turbulent world, the two countries should enhance mutual trust, accommodate each other's core interests and major concerns, and keep to the right direction of friendship and cooperation. He called for deepening mutually beneficial cooperation in pursuit of the two countries' respective development goals, advancing traditional cooperation in agriculture, energy and minerals, and expanding cooperation in emerging areas such as the green economy, new energy, the digital industry, artificial intelligence (AI) and climate change response. Efforts should be made to promote friendship between the two countries through expanded people-to-people exchanges, Xi said, noting that the two sides had agreed to designate 2027 as the China-Australia Year of Tourism. He also emphasized the need to strengthen multilateral coordination in addressing global challenges, advance the building of an Asia-Pacific community, and jointly uphold the international system with the United Nations at its core and the international order based on international law. Albanese said that the improvement and development of Australia-China relations serves the interests of both sides and brings tangible benefits to the peoples of both countries. He said that Australia stands ready to maintain close high-level exchanges with China, strengthen practical cooperation in trade, investment, AI and other areas, deepen people-to-people exchanges, respect each other and properly handle differences, so as to make Australia-China relations an example for countries with different systems to develop constructive relations. Chinese President Xi Jinping meets with Australian Prime Minister Anthony Albanese in Shenzhen, south China's Guangdong Province, Nov. 20, 2026. Albanese is in China for the 33rd Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting, held from Wednesday to Thursday. [Photo/Xinhua]",
+    "shenzhen_before": {
+      "country": "China",
+      "country_code": "CN",
+      "url": "https://english.www.gov.cn/news/202611/20/content_WS6affdbe3c6d00ca5f9a0e7f1.html",
+      "title": "Xi says China, Australia should be mutually trusted partners",
+      "published_at": "2026-11-19T16:00:00+00:00",
+      "published_date": "2026-11-20",
+      "publication_precision": "day",
+      "id": "ac361a3d112955c5c078",
+      "english_summary": "Xi urged China and Australia to strengthen trust, expand cooperation in traditional and emerging sectors, increase people-to-people exchanges, and coordinate on global challenges. He noted their agreement to designate 2027 as the China-Australia Year of Tourism.",
+      "relevance": "related",
+      "topics": [
+        "diplomacy_alliances"
+      ],
+      "evidence_status": "reported",
+      "evidence_quote": "He also emphasized the need to strengthen multilateral coordination to address global challenges, advance the building of an Asia-Pacific community, and jointly uphold the international system with the United Nations at its core and the international order based on international law.",
+      "roles": [],
+      "viewpoint_structure": "single_viewpoint",
+      "viewpoints": [
+        {
+          "speaker": "Chinese President Xi Jinping",
+          "summary": "Xi called for stronger China-Australia trust and cooperation, including coordination on global challenges and support for the international system and international law.",
+          "target": "China-Australia relations and international cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "the two countries should strengthen mutual trust, accommodate each other’s core interests and major concerns, and stay on the right course of friendship and cooperation"
+        }
+      ],
+      "confidence": 0.91,
+      "short_rationale": "Xi’s reported call for substantive multilateral coordination and joint support for the international system qualifies as a diplomacy and alliances security proposition. The article proposes cooperation, not a specific AI security measure or actor role.",
+      "ticker_message": "Xi calls for stronger China-Australia cooperation and multilateral coordination.",
+      "related": true,
+      "primary_narrative": "diplomacy_alliances",
+      "secondary_narratives": [],
+      "classification_status": "provisional",
+      "classifier_prompt_version": "government-hybrid-4",
+      "review_sample": false,
+      "calibration_item": false,
+      "source_text_chars": 1496,
+      "translated_text_chars": 1457,
+      "translation_complete": true,
+      "ai_announcement": {
+        "status": "included",
+        "evidence_quote": "expanding cooperation in emerging areas such as the green economy, new energy, the digital industry, artificial intelligence (AI) and climate change response.",
+        "headline": "Xi and Albanese Call for China–Australia Cooperation on AI",
+        "summary": "At their Nov. 20, 2026 meeting in Shenzhen, Chinese President Xi Jinping called for expanding bilateral cooperation in emerging areas including AI. Australian Prime Minister Anthony Albanese said Australia was ready to strengthen practical cooperation with China in AI and other areas."
+      },
+      "ai_announcement_review_version": 1
+    },
+    "review_note": "The full Shenzhen release contains both leaders. Both list AI among sectors. No AI project or specific action. Restore literal evidence and retain the multilateral position."
+  }
+]

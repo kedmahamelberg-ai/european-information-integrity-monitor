@@ -9,7 +9,7 @@ from government_reviews import apply_confirmed_corrections, load_confirmed_corre
 
 
 class SecurityScope(unittest.TestCase):
-    def test_exact_sources_without_changing_civilian_eligibility(self):
+    def test_exact_sources_and_sector_list(self):
         data = Path(__file__).resolve().parents[1] / 'data'
         reviews = load_confirmed_corrections(data / 'government_corrections.json')
         rows = json.loads(Path(__file__).with_name('fixture_finance_wetlands.json').read_text())
@@ -25,9 +25,8 @@ class SecurityScope(unittest.TestCase):
                 if ident == '902c930a4fb1772c6dd8':
                     self.assertFalse(row['related'])
                     self.assertEqual(row['topics'], [])
-                    self.assertEqual(row['ai_announcement']['status'], 'included')
-                    self.assertIn(row['ai_announcement']['evidence_quote'], body)
-                    self.assertEqual(row['viewpoints'][0]['evidence_quote'],row['ai_announcement']['evidence_quote'])
+                    self.assertEqual(row['ai_announcement']['status'], 'excluded')
+                    self.assertEqual(row['viewpoints'][0]['evidence_quote'],step['civilian_ai']['evidence_quote'])
                 elif ident == '8dcef13be6d8767c597d':
                     self.assertEqual(row['topics'], ['water','climate_environment'])
                     self.assertEqual(row['ai_announcement'],original['ai_announcement'])

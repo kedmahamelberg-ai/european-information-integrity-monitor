@@ -129,6 +129,11 @@ def load_confirmed_corrections(path):
                   and row.get('prior_apec_copy') == old
                   and all(row.get(k) == old[k] for k in ('source_url','source_evidence_fingerprint','reviewed_source_sha256'))):
                 corrections[corrections.index(old)] = row
+            elif (old and 'summit_list_before' in row
+                  and row['id'] in {'00573c386392cca9d128','2a6cab8d9ab69d09ef66'}
+                  and old.get('review_origin') == 'source_reviewed_agent'
+                  and row.get('prior_agent_review') == old):
+                corrections[corrections.index(old)] = row
             elif (old and row.get('forum_list_review') is True
                   and row['id'] == '821f8ce01f76985583ed'
                   and old.get('review_origin') == 'source_reviewed_agent'
@@ -683,7 +688,18 @@ def reviewed_quote_patch(item, correction, *, legacy_excerpt=False, prior_viewpo
             revised.update(short_rationale="Xi promoted trade, AI cooperation and green growth. His calls for dialogue and steady supply chains identified no specific threat or protective measure.")
         else:
             return None
-        if {k:item.get(k) for k in fields} not in (prior, {**prior, **revised}):
+        accepted = [prior, {**prior, **revised}]
+        if item["id"] in {"a4db83995e5414b97cb7", "a5b20dbff694aaba6c32"}:
+            from government_copy_contract import ai_context_only
+            if not ai_context_only(revised["ai_announcement"]["evidence_quote"]):
+                return None
+            revised["ai_announcement"] = dict(status="excluded", reason="passing_sector_or_agenda_list")
+            if item["id"] == "a5b20dbff694aaba6c32":
+                revised.update(
+                    english_summary="Ding Xuexiang and Gan Kim Yong chaired four China–Singapore meetings. The meetings produced 29 outcomes across fields including finance and health. Both officials listed AI among areas for closer cooperation.",
+                    ticker_message="China and Singapore report 29 outcomes from four bilateral meetings.")
+            accepted.append({**prior, **revised})
+        if {k:item.get(k) for k in fields} not in accepted:
             return None
         patch.update(revised)
     if "green_market_before" in correction:
@@ -804,6 +820,83 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                 item.pop(field, None)
         correction = by_id.get(item.get("id"))
         if not correction:
+            continue
+        if "summit_list_before" in correction:
+            from government_copy_contract import ai_context_only
+            before = correction["summit_list_before"]
+            body = correction["reviewed_source_text"]
+            digest = hashlib.sha256(body.encode()).hexdigest()
+            if ((item["id"], digest) not in {
+                    ("00573c386392cca9d128", "12c0e41f6f50ca99f613e54ebf27056c7449b95a1dace535a117891d08c67e1d"),
+                    ("2a6cab8d9ab69d09ef66", "ce7b723525f60b66ebe4c6d0823119b9cc79c175d8cf46e9a54c345fb87dbbde")}
+                    or correction["review_origin"] != "source_reviewed_agent"
+                    or correction["source_url"] != item["url"]
+                    or correction["reviewed_source_sha256"] != digest
+                    or item.get("human_reviewed") or item.get("source_revision_pending")
+                    or retained_ai_attempt or diagnostics_before_projection or retained_body
+                    or before["ai_announcement"]["evidence_quote"] not in body
+                    or not ai_context_only(before["ai_announcement"]["evidence_quote"])):
+                stale.append(item["id"])
+                continue
+            after = copy.deepcopy(before)
+            if item["id"] == "00573c386392cca9d128":
+                crime = body[body.index("Thailand will introduce"):body.index(" Anutin also expressed")]
+                after["viewpoints"][0]["evidence_quote"] = before["ai_announcement"]["evidence_quote"]
+                after["viewpoints"][1]["evidence_quote"] = crime
+                after.update(topics=["terrorism_organised_crime"], primary_narrative="terrorism_organised_crime",
+                    secondary_narratives=[], evidence_quote=crime,
+                    short_rationale="Anutin pledged to combat transnational crime and protect investors. Li listed AI and clean energy as areas for growth and proposed industrial integration to improve competitiveness.",
+                    ticker_message="Thailand pledges to combat transnational crime and protect investors at a Bangkok business symposium.",
+                    english_summary="Thai Prime Minister Anutin Charnvirakul pledged to combat transnational crime and protect investors. At the Bangkok symposium, Chinese Premier Li Qiang urged businesses to coordinate industrial supply chains and expand into new markets.")
+            else:
+                after["viewpoints"][1]["evidence_quote"] = body[body.index("Anwar said the Taiwan"):body.index(" Malaysia will also")]
+                after.update(topics=["sovereignty_borders","diplomacy_alliances"],
+                    secondary_narratives=["diplomacy_alliances"],
+                    short_rationale="Xi urged mutual support for national sovereignty and security. Anwar reaffirmed the one-China policy and backed strategic coordination. He mentioned project operations and listed AI as an example of future cooperation.")
+            after.update(source_text_sha256=digest, ai_announcement_source_reviewed_sha256=digest,
+                         ai_announcement=dict(status="excluded", reason="passing_sector_or_agenda_list"))
+            if item not in (before, after) or any(x["evidence_quote"] not in body for x in [after, *after["viewpoints"]]):
+                stale.append(item["id"])
+                continue
+            item.update(after)
+            applied.append(item["id"])
+            continue
+        if "shenzhen_before" in correction:
+            from government_copy_contract import ai_context_only
+            before = correction["shenzhen_before"]
+            body = correction["reviewed_source_text"]
+            digest = "fbd5eca0dfd724462e90bdd253a601914697e5ace7e62b1692657d91f466850a"
+            if (item["id"] != "ac361a3d112955c5c078"
+                    or correction["review_origin"] != "source_reviewed_agent"
+                    or correction["source_url"] != item["url"]
+                    or correction["reviewed_source_sha256"] != digest
+                    or hashlib.sha256(body.encode()).hexdigest() != digest
+                    or source_evidence_fingerprint(before) != correction["source_evidence_fingerprint"]
+                    or before["topics"] != ["diplomacy_alliances"]
+                    or before["ai_announcement"]["evidence_quote"] not in body
+                    or not ai_context_only(before["ai_announcement"]["evidence_quote"])
+                    or item.get("human_reviewed") or item.get("source_revision_pending")
+                    or item.get("ai_announcement_attempt") or item.get("model_evaluation_hold")
+                    or item.get("withhold_reason")):
+                stale.append(item["id"])
+                continue
+            xi = body[body.index("He also emphasized"):body.index(" Albanese said that")]
+            albanese = body[body.index("He said that Australia"):body.rindex(" Chinese President Xi")]
+            after = dict(before, evidence_quote=xi, source_text_chars=len(body),
+                         translated_text_chars=len(body), source_text_sha256=digest, source_reviewed=True,
+                         ai_announcement_source_reviewed_sha256=digest,
+                         ai_announcement=dict(status="excluded", reason="passing_sector_or_agenda_list"),
+                         viewpoint_structure="multiple_viewpoints", viewpoints=[
+                             dict(before["viewpoints"][0], evidence_quote=xi),
+                             dict(speaker="Australian Prime Minister Anthony Albanese",
+                                  target="Australia–China cooperation", speaker_sentiment="positive",
+                                  summary="Albanese backed closer exchanges and practical cooperation in trade, investment and AI.",
+                                  evidence_quote=albanese)])
+            if item not in (before, after):
+                stale.append(item["id"])
+                continue
+            item.update(after)
+            applied.append(item["id"])
             continue
         if correction.get('civilian_facility_bid') is True:
             # One bilingual source with a separate, valid civilian AI decision.
@@ -971,12 +1064,13 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
                     and prior['topics'] == ['artificial_intelligence','diplomacy_alliances']
                     and prior['ai_announcement'] == {'status':'legacy_security_ai','reason':'existing_ai_topic'}
                     and not prior['roles'] and len(prior['viewpoints']) == 2):
-                from collect_government_news import validate_ai_announcement_output
-                try:
-                    decision = validate_ai_announcement_output(body,correction['civilian_ai'])
-                except (KeyError,TypeError,ValueError,RuntimeError,AttributeError):
-                    decision = {}
-                if (decision.get('status') != 'included' or decision['evidence_quote'] != body.split(' -- ',1)[1].split(' Ding,')[0]
+                from government_copy_contract import ai_context_only
+                # Preserve the old agent projection only as a migration input.
+                decision = dict(correction['civilian_ai'])
+                decision.pop('substantive', None)
+                decision['status'] = 'included'
+                if (decision.get('evidence_quote') != body.split(' -- ',1)[1].split(' Ding,')[0]
+                        or not ai_context_only(decision['evidence_quote'])
                         or item.get('ai_announcement_source_reviewed_sha256') not in (None,digest)):
                     stale.append(item['id'])
                     continue
@@ -992,6 +1086,13 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             if reassessed:
                 accepted_inputs.append(copy.deepcopy(revised))
                 revised['ai_announcement'] = {'status':'excluded','reason':'incidental_ai_reference'}
+            if key[0] == '902c930a4fb1772c6dd8':
+                old_agent = revised
+                revised = dict(revised, ai_announcement=dict(status='excluded', reason='passing_sector_or_agenda_list'))
+                accepted_inputs.append(revised)
+                if current == old_agent and item.get('ai_announcement_source_reviewed_sha256') == digest:
+                    accepted_inputs = [old_agent]
+                    reassessed = True
             if (current not in accepted_inputs or (item.get('source_reviewed') and not (reassessed or apec or leaders_remarks) and current != revised)
                     or any(not part.get('evidence_quote') or part['evidence_quote'] not in body
                            for part in (revised,*revised['roles'],*revised['viewpoints']))):
@@ -1000,7 +1101,7 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             if leaders_remarks:
                 revised['english_summary'] = decision['summary']
             item.update(revised,source_reviewed=True,source_text_sha256=digest)
-            if reassessed or ('civilian_ai' in correction and revised['ai_announcement'].get('status') == 'included'):
+            if reassessed or key[0] == '902c930a4fb1772c6dd8' or ('civilian_ai' in correction and revised['ai_announcement'].get('status') == 'included'):
                 item['ai_announcement_source_reviewed_sha256'] = digest
             applied.append(item['id'])
             continue
