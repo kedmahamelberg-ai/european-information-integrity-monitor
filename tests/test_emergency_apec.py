@@ -28,6 +28,11 @@ class EmergencyAPEC(unittest.TestCase):
                     self.assertIn('formulated guiding principles', row['evidence_quote'])
                     self.assertTrue(row['related'])
                     self.assertEqual(apply_confirmed_corrections([dict(original, topics=['other'])], [step]), ([], [ident]))
+                elif ident == 'd2c4c968d93537053596':
+                    self.assertEqual(row['topics'], ['energy', 'technology_supply_chains'])
+                    self.assertEqual(row['secondary_narratives'], ['technology_supply_chains'])
+                    self.assertIn('depends on', row['short_rationale'])
+                    self.assertEqual(apply_confirmed_corrections([dict(original, ticker_message='later')], [step]), ([], [ident]))
                 else:
                     self.assertEqual(row['topics'], original['topics'])
                 for change in (dict(human_reviewed=True), dict(source_text_sha256='different'),

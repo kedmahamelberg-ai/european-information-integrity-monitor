@@ -440,6 +440,16 @@ def reviewed_quote_patch(item, correction, *, legacy_excerpt=False, prior_viewpo
                 english_summary="China announced an initiative to help workers adapt to AI. Recruitment platform Maimai reported a surge in AI job postings. Officials said China added 10.52 million urban jobs across the economy in the first nine months of 2026.",
                 ai_announcement=dict(prior["ai_announcement"], summary=(
                     "Vice Minister Li Zhong said China would help workers adapt to AI. The five-year employment plan calls for creating jobs through AI applications and finding new opportunities in traditional industries.")))
+        elif key == ("d2c4c968d93537053596", "0e51d44f192d575849a707445bc5828f133075e83d59b0917c2ae46da846bc60"):
+            if (not isinstance(prior, dict) or item.get("primary_narrative") != "energy"
+                    or prior.get("topics") != ["energy", "technology_supply_chains", "climate_environment"]
+                    or item.get("topic_evidence") or item.get("recovered_topic_evidence")
+                    or "stronger safety management" not in patch["evidence_quote"]):
+                return None
+            revised = dict(topics=["energy", "technology_supply_chains"],
+                secondary_narratives=["technology_supply_chains"],
+                short_rationale="The hydrogen pilots call for stronger project safety management. Cities are urged to strengthen industrial and supply chains by improving domestic circulation and avoiding local protectionism. The potential emissions benefit depends on using renewable electricity.",
+                ticker_message="China approves four-year hydrogen pilots in five city clusters and calls for stronger safety management.")
         elif key == ("d03173faab0fb75bf631", "d0f5ffaf3c98c87e992c547201a6cb136f81ed23b778fdb0a0b1f103f2fd9ba5"):
             if (not isinstance(prior, dict) or prior.get("topics") != [] or item.get("topic_evidence")
                     or "formulated guiding principles to enhance the resilience of food systems" not in patch["evidence_quote"]):

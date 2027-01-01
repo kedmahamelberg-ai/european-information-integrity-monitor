@@ -191,5 +191,115 @@
       "reason": "no_ai_in_saved_monitor_record"
     },
     "ai_announcement_review_version": 1
+  },
+  "d27fe3f2501da3fc0242": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/17/content_WS6ad3135bc6d00ca5f9a0dbe2.html",
+    "title": "Xi's decades-long commitment to poverty reduction",
+    "published_at": "2026-10-16T16:00:00+00:00",
+    "published_date": "2026-10-17",
+    "publication_precision": "day",
+    "id": "d27fe3f2501da3fc0242",
+    "classification_status": "provisional",
+    "english_summary": "The passage reviews Xi Jinping’s long-standing focus on poverty alleviation and China’s 2021 elimination of absolute poverty, describing international interest, exchanges and aid projects, the Global Development Initiative, and Xi’s 2024 G20 confidence in developing countries’ progress.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "In 2021, Xi proposed the Global Development Initiative, with poverty reduction and food security among its priorities.",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Xi Jinping",
+        "summary": "Poverty eradication is a shared human ideal, and China’s experience can inspire other developing countries.",
+        "target": "Global efforts to reduce poverty",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "“If China can make it, other developing countries can make it too. This is what China’s battle against poverty says to the world,” he told world leaders."
+      },
+      {
+        "speaker": "Shavkat Mirziyoyev",
+        "summary": "Xi’s work remains useful guidance for governance.",
+        "target": "Xi’s book, “Up and Out of Poverty”",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Uzbekistan President Shavkat Mirziyoyev said the work remained an important source"
+      }
+    ],
+    "confidence": 0.94,
+    "short_rationale": "The article promotes poverty reduction and development assistance, including food security as an initiative priority, but does not describe a concrete security risk, essential-system vulnerability, or security-focused resilience measure. Poverty alleviation and routine development benefits alone do not meet the relevance threshold.",
+    "ticker_message": "China presents its poverty-reduction experience and development projects as models for international cooperation.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 6338,
+    "translated_text_chars": 6331,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "d2c4c968d93537053596": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/17/content_WS6ad2de86c6d00ca5f9a0dbdd.html",
+    "title": "China to expand hydrogen use through pilots in five city clusters",
+    "published_at": "2026-10-16T16:00:00+00:00",
+    "published_date": "2026-10-17",
+    "publication_precision": "day",
+    "id": "d2c4c968d93537053596",
+    "classification_status": "provisional",
+    "english_summary": "China has approved four-year hydrogen-application pilots in five city clusters. Participating cities will pursue projects in technology, industry, fuel-cell vehicles and refueling infrastructure. The government will assess results to allocate rewards, which must support hydrogen applications and reduce costs for end users.",
+    "relevance": "related",
+    "topics": [
+      "energy",
+      "technology_supply_chains",
+      "climate_environment"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "The circular calls for improved planning of major projects, stronger safety management, and timely assessment of the pilot programs’ economic, social, and environmental benefits.",
+    "roles": [
+      {
+        "entity": "China",
+        "entity_code": "CHN",
+        "role": "readiness",
+        "evidence_quote": "The circular calls for improved planning of major projects, stronger safety management",
+        "rationale": "The government is strengthening planning and safety management for hydrogen-energy deployment, a measure to build energy capacity and resilience."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Chinese government departments, as represented by the circular",
+        "summary": "China is piloting hydrogen applications across five city clusters, developing related technology and infrastructure, and strengthening project planning and safety management to expand cleaner-energy use.",
+        "target": "Hydrogen energy deployment in China",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "The circular calls on participating cities to speed up implementation of four lists of priority tasks covering hydrogen technology and equipment development, industrial hydrogen projects, promotion of fuel-cell vehicles, and construction of hydrogen refueling stations."
+      }
+    ],
+    "confidence": 0.91,
+    "short_rationale": "The circular describes a concrete national energy deployment and safety-management program, alongside hydrogen supply-chain development and cleaner-energy use to reduce emissions. These are substantive energy-security and climate-related actions, not merely routine policy benefits.",
+    "ticker_message": "China launches four-year hydrogen pilots across five city clusters, supporting cleaner energy, industrial supply chains and safety.",
+    "related": true,
+    "primary_narrative": "energy",
+    "secondary_narratives": [
+      "technology_supply_chains",
+      "climate_environment"
+    ],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 2278,
+    "translated_text_chars": 2295,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
   }
 }
