@@ -997,6 +997,13 @@ class MoldovaWindowGap(RuntimeError):
         self.entries = entries
 
 
+class SpainMonthGap(RuntimeError):
+    """The publisher returned cards outside the explicitly selected month."""
+    def __init__(self, entries, month, detail):
+        super().__init__(f"Spanish press archive for {month:%Y-%m}: {detail}")
+        self.entries = entries
+
+
 class SlovakMaintenance(RuntimeError):
     pass
 
@@ -1005,6 +1012,10 @@ def discovery_result(future, source, discovery_only):
     try:
         entries, final = future.result()
         return entries, final, None
+    except SpainMonthGap as gap:
+        if discovery_only or source["iso2"] != "ES" or not gap.entries:
+            raise
+        return gap.entries, source["url"], gap
     except MoldovaWindowGap as gap:
         if discovery_only or source["iso2"] != "MD" or not gap.entries:
             raise
@@ -2439,20 +2450,25 @@ def discover_spain(country,start,end):
     initial=initial_body.decode("utf-8","replace")
     entries=[]; seen=set(); current=first.replace(day=1)
     while current<=last:
-        page=initial
+        # On January 1 the landing page labelled five December cards as January.
+        # Submit the publisher's date filter even when its hidden month already matches.
         month_key=current.strftime("%Y%m")
-        if not re.search(r'id="[^" ]*hdnFilterDate"[^>]*value="'+month_key+r'"',page):
-            fields=spain_form(initial)
-            prefix="ctl00$PlaceHolderMain$DisplayMode$sumarioPaginado$SummarySearchByDate$EditModePanel$"
-            fields[prefix+"ddlMonth"]=str(current.month)
-            fields[prefix+"ddlYear"]=str(current.year)
-            fields[prefix+"btnSearch"]="Buscar"
-            page=spain_post(country["url"],fields)
+        completed_months=len(entries)
+        fields=spain_form(initial)
+        prefix="ctl00$PlaceHolderMain$DisplayMode$sumarioPaginado$SummarySearchByDate$EditModePanel$"
+        fields[prefix+"ddlMonth"]=str(current.month)
+        fields[prefix+"ddlYear"]=str(current.year)
+        fields[prefix+"btnSearch"]="Buscar"
+        page=spain_post(country["url"],fields)
         if not re.search(r'id="[^" ]*hdnFilterDate"[^>]*value="'+month_key+r'"',page):
             raise RuntimeError("Spanish government archive returned the wrong month")
         count_match=re.search(r'id="[^" ]*hdnResultsCount"[^>]*value="(\d+)"',page)
         if not count_match: raise RuntimeError("Spanish government archive has no result count")
         count=int(count_match.group(1))
+        if count == 0 and re.search(r'<li\b[^>]*class="advanced-new"[^>]*>',page):
+            raise SpainMonthGap(entries[:completed_months],current,"zero result count with displayed releases")
+        if count == 0 and not re.search(r"No\s+se\s+han\s+encontrado\s+resultados",page,re.I):
+            raise SpainMonthGap(entries[:completed_months],current,"empty result count without publisher confirmation")
         pages=(count+4)//5
         form=spain_form(page)
         for number in range(1,pages+1):
@@ -2469,6 +2485,9 @@ def discover_spain(country,start,end):
                 date=re.search(r'<span class="date">\s*(\d{1,2})\.(\d{1,2})\.(20\d{2})\s*</span>',card)
                 if not link or not date: raise RuntimeError("Spanish press release lacks date, title, or URL")
                 day=dt.date(int(date.group(3)),int(date.group(2)),int(date.group(1)))
+                if day.replace(day=1) != current:
+                    raise SpainMonthGap(entries[:completed_months],current,
+                                        f"page {number} displayed a release dated {day.isoformat()}")
                 if not first<=day<=last: continue
                 article_url=urllib.parse.urljoin(country["url"],html.unescape(link.group(1)))
                 if article_url in seen: raise RuntimeError("Spanish archive repeated a press release")
