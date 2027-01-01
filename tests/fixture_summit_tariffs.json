@@ -1,0 +1,95 @@
+{
+  "d96ca689c7245be45400": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/16/content_WS6afa6558c6d00ca5f9a0e4a4.html",
+    "title": "Xi to hold China-Russia-U.S. summit with Putin, Trump",
+    "published_at": "2026-11-15T16:00:00+00:00",
+    "published_date": "2026-11-16",
+    "publication_precision": "day",
+    "id": "d96ca689c7245be45400",
+    "classification_status": "provisional",
+    "english_summary": "A Chinese Foreign Ministry spokesperson announced that Xi Jinping, Vladimir Putin and Donald Trump will hold a summit in Shenzhen on Nov. 19.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "Chinese President Xi Jinping will hold a China-Russia-U.S. summit with Russian President Vladimir Putin and U.S. President Donald Trump in Shenzhen, China, on Nov. 19",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Chinese Foreign Ministry spokesperson",
+        "summary": "Announced that Xi Jinping will meet Vladimir Putin and Donald Trump at a China-Russia-U.S. summit in Shenzhen.",
+        "target": "The planned summit",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "a Chinese Foreign Ministry spokesperson announced on Monday"
+      }
+    ],
+    "confidence": 0.97,
+    "short_rationale": "The brief reports a planned leaders’ summit but states no security proposition, threat, protection measure, territorial issue, or resilience action.",
+    "ticker_message": "China announces a planned Xi-Putin-Trump summit in Shenzhen.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 248,
+    "translated_text_chars": 247,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "da37a41d4809bfbcbb2f": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/26/content_WS6b081ec4c6d00ca5f9a0ea00.html",
+    "title": "China, Mexico agree to set up working group on tariff reduction: commerce ministry",
+    "published_at": "2026-11-25T16:00:00+00:00",
+    "published_date": "2026-11-26",
+    "publication_precision": "day",
+    "id": "da37a41d4809bfbcbb2f",
+    "english_summary": "China and Mexico agreed to establish a working group to discuss tariff reductions. China reiterated its opposition to unilateral tariff increases and urged Mexico to use trade remedies prudently, avoid third-party interference, and address trade balance issues through cooperation.",
+    "relevance": "related",
+    "topics": [
+      "economic_financial_security",
+      "diplomacy_alliances"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "China hopes Mexico will use trade remedy measures prudently and remain free from third-party interference",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "He Yadong, China’s Ministry of Commerce spokesperson",
+        "summary": "China advocates dialogue to resolve trade differences, opposes unilateral tariff increases, and urges Mexico to use trade remedies prudently and avoid third-party interference.",
+        "target": "China-Mexico trade relations and tariff measures",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "China has consistently advocated resolving economic and trade differences through dialogue and consultation and opposes all forms of unilateral tariff increases."
+      }
+    ],
+    "confidence": 0.87,
+    "short_rationale": "The statement presents trade measures and third-party influence as substantive concerns in bilateral economic relations, while advocating dialogue and consultation. It does not describe a specific strategic dependence or assign actor roles.",
+    "ticker_message": "China urges Mexico to handle trade remedies prudently and resolve tariff differences through dialogue.",
+    "related": true,
+    "primary_narrative": "economic_financial_security",
+    "secondary_narratives": [
+      "diplomacy_alliances"
+    ],
+    "classification_status": "provisional",
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 1011,
+    "translated_text_chars": 972,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  }
+}

@@ -443,6 +443,15 @@ def reviewed_quote_patch(item, correction, *, legacy_excerpt=False, prior_viewpo
                 english_summary="China announced an initiative to help workers adapt to AI. Recruitment platform Maimai reported a surge in AI job postings. Officials said China added 10.52 million urban jobs across the economy in the first nine months of 2026.",
                 ai_announcement=dict(prior["ai_announcement"], summary=(
                     "Vice Minister Li Zhong said China would help workers adapt to AI. The five-year employment plan calls for creating jobs through AI applications and finding new opportunities in traditional industries.")))
+        elif key == ("da37a41d4809bfbcbb2f", "9757a035cc1ea05b0e870922a5749900fb8d5ef7a26c7887ed958e2c8c43f4d0"):
+            if (not isinstance(prior, dict) or prior.get("topics") != ["economic_financial_security", "diplomacy_alliances"]
+                    or item.get("topic_evidence") or item.get("recovered_topic_evidence") or item.get("roles")
+                    or "working group to conduct dialogue on tariff reduction" not in patch["evidence_quote"]):
+                return None
+            revised = dict(related=False, relevance="not_related", topics=[],
+                primary_narrative="none_unclear", secondary_narratives=[],
+                short_rationale="The working group will discuss tariff reductions. The request to avoid outside interference concerns trade remedies. Neither statement identifies a strategic vulnerability or a joint security measure.",
+                ticker_message="China and Mexico agree to set up a working group to discuss tariff cuts.")
         elif key == ("d4f4edb85306eefb6d35", "8d0e922850e7e63aa3fdb4e033c1664456e9ac39df6cfbc340d0689e07a258de"):
             if (not isinstance(prior, dict) or prior.get("topics") != ["economic_financial_security", "diplomacy_alliances"]
                     or item.get("topic_evidence") or item.get("recovered_topic_evidence")
