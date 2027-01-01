@@ -29,7 +29,7 @@ class EmergencyAPEC(unittest.TestCase):
                     self.assertTrue(row['related'])
                     self.assertEqual(apply_confirmed_corrections([dict(original, topics=['other'])], [step]), ([], [ident]))
                 else:
-                    self.assertEqual(row['topics'], ['civil_protection'])
+                    self.assertEqual(row['topics'], original['topics'])
                 for change in (dict(human_reviewed=True), dict(source_text_sha256='different'),
                                dict(evidence_quote='reviewed later')):
                     altered = dict(original, **change)

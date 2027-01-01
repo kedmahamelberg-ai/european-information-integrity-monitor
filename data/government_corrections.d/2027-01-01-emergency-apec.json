@@ -84,5 +84,72 @@
       "short_rationale": "The article describes APEC meetings, economic cooperation priorities, and expected prosperity outcomes. It mentions food-system resilience and AI cooperation, but states no concrete security risk, protection measure, essential-system dependency, or resilience action.",
       "english_summary": "China’s 2026 APEC host year culminates in Shenzhen with the Economic Leaders’ Meeting on Nov. 18–19. The article outlines the theme, priorities, events and early outcomes, and anticipates a leaders’ declaration, practical cooperation measures, and a new Shenzhen initiative."
     }
+  },
+  {
+    "id": "d12768cbdec20f16955f",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202611/18/content_WS6afd0ff0c6d00ca5f9a0e613.html",
+    "reviewed_source_sha256": "15443e0e423e79f7181bdc1a5fca10de733504147beeb34ea2b0a4c1ab7a528b",
+    "source_evidence_fingerprint": "e6665c04cc763577f71430b43350e103e4c037bb3bcb922378544ebacb7303d7",
+    "reviewed_source_text": "SHENZHEN, Nov. 18 -- Chinese President Xi Jinping on Wednesday called on the Asia-Pacific to expand pathways to mutual benefits and win-win outcomes to prosper together. Xi made the remarks while delivering a keynote speech at the APEC CEO Summit 2026 in Shenzhen, south China's Guangdong Province. Efforts should be made to eliminate trade and investment barriers to foster an open Asia-Pacific economy, while promoting inclusive and balanced development to ensure both efficiency and fairness, Xi said.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/18/content_WS6afd0ff0c6d00ca5f9a0e613.html",
+      "title": "Xi calls for expanding pathways to mutual benefits, win-win outcomes",
+      "published_at": "2026-11-17T16:00:00+00:00",
+      "source_text_chars": 504,
+      "translated_text_chars": 506
+    },
+    "quote_context": {
+      "evidence_quote": "Efforts should be made to remove trade and investment barriers to foster an open Asia-Pacific economy",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Chinese President Xi Jinping",
+          "summary": "Xi called for reducing trade and investment barriers and promoting inclusive, balanced development across the Asia-Pacific.",
+          "target": "Asia-Pacific economies",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Xi Jinping on Wednesday called on the Asia-Pacific to broaden avenues for mutual benefit and win-win outcomes and to prosper together."
+        }
+      ]
+    },
+    "review_note": "Use the literal wording on eliminating barriers and expanding pathways. Economic openness alone is not a security claim.",
+    "quote_edits": {
+      "evidence_quote": "Efforts should be made to eliminate trade and investment barriers to foster an open Asia-Pacific economy",
+      "viewpoints[0].evidence_quote": "Chinese President Xi Jinping on Wednesday called on the Asia-Pacific to expand pathways to mutual benefits and win-win outcomes to prosper together."
+    }
+  },
+  {
+    "id": "d1ab78969c6592d5cbc6",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202611/18/content_WS6afd839ec6d00ca5f9a0e67b.html",
+    "reviewed_source_sha256": "492edbac975563ebdc0e498c4b2a5816706021270feb3b78df5558ceffe8da7f",
+    "source_evidence_fingerprint": "3814122924fe98a486264258640f367194d8da5147131c29f80be370c664fa8a",
+    "reviewed_source_text": "BEIJING, Nov. 18 -- China's central bank has signed the China-Canada Financial Working Group Terms of Reference (TOR) with Canada's Department of Finance and the Bank of Canada, the People's Bank of China (PBOC) said Wednesday. The signing of the TOR clarifies the participating authorities, areas of cooperation and communication methods for the working group, which will help it operate on a regular and institutionalized basis, further strengthen communication between the financial regulatory authorities of the two countries, and deepen mutually beneficial cooperation in the financial sector. To implement the important consensus reached by the leaders of China and Canada in January this year, the PBOC, Canada's Department of Finance and the Bank of Canada led the establishment of the financial working group. The first meeting of the group was held in Beijing in April. The working group will strengthen exchanges on developments in the financial sector, financial and monetary policies, regulatory policies and practices, financial markets, financial stability, fintech, anti-money laundering and countering the financing of terrorism, cross-border financial flows, and global financial governance, among other areas. The two sides agreed to enhance collaboration on several issues, including testing and discussing the use of the recently renewed bilateral currency swap agreement, exploring expanded use of local currencies in bilateral trade and investment, encouraging two-way investment, and promoting discussions on green and sustainable finance under multilateral platforms. The two sides have already conducted productive technical exchanges on specific topics, such as panda bond issuance, improving the efficiency of cross-border payment systems, anti-money laundering and countering the financing of terrorism. Both sides welcome steps by the PBOC and the Bank of Canada to implement the bilateral local currency swap arrangement. Both sides welcome eligible institutions from Canada to issue panda bonds. Canada also welcomes and supports China's interest in issuing RMB-denominated green sovereign bonds in the Canadian market.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/18/content_WS6afd839ec6d00ca5f9a0e67b.html",
+      "title": "China, Canada sign terms of reference for financial working group",
+      "published_at": "2026-11-17T16:00:00+00:00",
+      "source_text_chars": 2151,
+      "translated_text_chars": 2132
+    },
+    "quote_context": {
+      "evidence_quote": "The working group will strengthen exchanges on developments in the financial sector; financial and monetary policies; regulatory policies and practices; financial markets; financial stability",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "China and Canada, through the financial working group",
+          "summary": "The two sides describe the group as a framework for regular financial-sector communication and cooperation, including on financial stability, cross-border payments, currency arrangements and financial regulation.",
+          "target": "Bilateral financial cooperation and stability",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "The two sides agreed to enhance collaboration on several issues"
+        }
+      ]
+    },
+    "review_note": "Restore the punctuation in the financial-stability list. Technical exchanges on terrorist financing do not establish adoption of specific countermeasures.",
+    "quote_edits": {
+      "evidence_quote": "The working group will strengthen exchanges on developments in the financial sector, financial and monetary policies, regulatory policies and practices, financial markets, financial stability"
+    }
   }
 ]

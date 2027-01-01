@@ -98,5 +98,98 @@
       "summary": "China says APEC members have mapped out a vision for digital and AI cooperation focused on digital and AI-powered economic growth. The source also lists practical outcomes in the digital economy and AI as expected from the leaders’ meeting."
     },
     "ai_announcement_review_version": 1
+  },
+  "d12768cbdec20f16955f": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/18/content_WS6afd0ff0c6d00ca5f9a0e613.html",
+    "title": "Xi calls for expanding pathways to mutual benefits, win-win outcomes",
+    "published_at": "2026-11-17T16:00:00+00:00",
+    "published_date": "2026-11-18",
+    "publication_precision": "day",
+    "id": "d12768cbdec20f16955f",
+    "classification_status": "provisional",
+    "english_summary": "Xi called for the Asia-Pacific to remove trade and investment barriers, broaden opportunities for mutual benefit, and pursue inclusive, balanced development that combines efficiency with fairness.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "Efforts should be made to remove trade and investment barriers to foster an open Asia-Pacific economy",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Chinese President Xi Jinping",
+        "summary": "Xi called for reducing trade and investment barriers and promoting inclusive, balanced development across the Asia-Pacific.",
+        "target": "Asia-Pacific economies",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Xi Jinping on Wednesday called on the Asia-Pacific to broaden avenues for mutual benefit and win-win outcomes and to prosper together."
+      }
+    ],
+    "confidence": 0.94,
+    "short_rationale": "The speech advocates regional economic openness and shared prosperity but states no strategic economic vulnerability, security risk, essential-system dependency, or resilience measure.",
+    "ticker_message": "Xi urges Asia-Pacific economies to reduce trade barriers and pursue inclusive growth.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 504,
+    "translated_text_chars": 506,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "d1ab78969c6592d5cbc6": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/18/content_WS6afd839ec6d00ca5f9a0e67b.html",
+    "title": "China, Canada sign terms of reference for financial working group",
+    "published_at": "2026-11-17T16:00:00+00:00",
+    "published_date": "2026-11-18",
+    "publication_precision": "day",
+    "id": "d1ab78969c6592d5cbc6",
+    "english_summary": "China and Canada signed terms of reference for their financial working group, setting out its participants, cooperation areas and communication methods. The group will deepen exchanges and cooperation on financial policy, markets, stability, payments, currency swaps, investment and sustainable finance.",
+    "relevance": "related",
+    "topics": [
+      "economic_financial_security",
+      "diplomacy_alliances"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "The working group will strengthen exchanges on developments in the financial sector; financial and monetary policies; regulatory policies and practices; financial markets; financial stability",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "China and Canada, through the financial working group",
+        "summary": "The two sides describe the group as a framework for regular financial-sector communication and cooperation, including on financial stability, cross-border payments, currency arrangements and financial regulation.",
+        "target": "Bilateral financial cooperation and stability",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "The two sides agreed to enhance collaboration on several issues"
+      }
+    ],
+    "confidence": 0.91,
+    "short_rationale": "The article reports concrete bilateral financial-stability and regulatory cooperation, including work on cross-border payments and currency arrangements. This qualifies as an economic and financial security narrative; it does not report a threat or pressure on either country.",
+    "ticker_message": "China and Canada formalize financial cooperation on stability, payments and currency arrangements.",
+    "related": true,
+    "primary_narrative": "economic_financial_security",
+    "secondary_narratives": [
+      "diplomacy_alliances"
+    ],
+    "classification_status": "provisional",
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 2151,
+    "translated_text_chars": 2132,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
   }
 }
