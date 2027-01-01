@@ -318,5 +318,31 @@
     "review_evidence": "Full official text SHA256 7a9bee91ad0bde76c1003acfda7f74b4c30ee5585cb4007cde81fe4e6648e7ef. The White House expressly links automotive components to military production. The alleged missing military_defence label already appears in the saved topics.",
     "reviewed_at": "2027-01-01",
     "correction_reference": "data/government_corrections.d/2027-01-01-recycling-strikes.json"
+  },
+  "aec740c964393c8ae4f6": {
+    "source_url": "https://www.whitehouse.gov/briefings-statements/2026/12/president-trump-signed-7-congressional-bills-into-law/",
+    "record_fingerprint": "f35a5fa5154a6c0eea10a3388674b5f4fa0d58922fd31177e709e2d6be892e21",
+    "issue_sha256": [
+      "6d31d259ebcb73091634938c49eb9aad09e48e95fd5191c4985cb1fd2ff7f053"
+    ],
+    "official_title": "President Trump Signed 7 Congressional Bills Into Law",
+    "official_local_date": "2026-12-31",
+    "review_evidence": "Full official text SHA256 f93960450046d2049bad3463155770a5e22817e66adeb4854e92a30618c40e41. The dateline and saved date are both December 31. The December 30 signing date is separately reported.",
+    "reviewed_at": "2027-01-01",
+    "correction_reference": "data/government_corrections.d/2027-01-01-recycling-strikes.json"
+  },
+  "eb04eebf81fed0c2d03e": {
+    "source_url": "https://www.whitehouse.gov/releases/2026/12/democrats-defend-communist-cuba-a-state-sponsor-of-terrorism-90-miles-from-our-shores/",
+    "record_fingerprint": "e84ea833c2247583b725a5d327d2c9b722164b3546f3bc2cba608fd7f7285de5",
+    "issue_sha256": [
+      "0942f29c65fe9383f9f41117ddd9583a374cbf1afd8639dcf391c9a000aa9627",
+      "4b9a6e137d38f6dbc5f9b99d0b63338b1615d2fab939d7c5d1f784f8b4758462",
+      "3473b5429becb12e6c70b995b51982c2f9876a1d6447e2162999f1e97e50aceb"
+    ],
+    "official_title": "Democrats Defend Communist Cuba — a State Sponsor of Terrorism 90 Miles from Our Shores",
+    "official_local_date": "2026-12-31",
+    "review_evidence": "Full official text SHA256 aca61834529146b9e66e69c62d6e7268df31089effa055f45e4c20ff374be450. The final paragraphs connect the claimed threat and strike order in the same sentence starting with When. Strikes described as having neutralized a danger constitute reported use of armed force for this narrative, without asserting a declaration of war or a specific strike target. The text explicitly says leaders rallied behind the action AND jointly recognized US concerns.",
+    "reviewed_at": "2027-01-01",
+    "correction_reference": "data/government_corrections.d/2027-01-01-recycling-strikes.json"
   }
 }

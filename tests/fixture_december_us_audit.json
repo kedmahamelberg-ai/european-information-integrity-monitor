@@ -1,0 +1,165 @@
+[
+  [
+    {
+      "country": "United States",
+      "country_code": "US",
+      "url": "https://www.whitehouse.gov/briefings-statements/2026/12/president-trump-signed-7-congressional-bills-into-law/",
+      "title": "President Trump Signed 7 Congressional Bills Into Law",
+      "published_at": "2026-12-31T15:00:50+00:00",
+      "published_date": "2026-12-31",
+      "publication_precision": "instant",
+      "id": "aec740c964393c8ae4f6",
+      "classification_status": "provisional",
+      "english_summary": "President Trump signed seven congressional bills into law on December 30, 2026, covering a Congressional Gold Medal, dental workforce grants, NASA authorization, connected-vehicle security restrictions, water projects and supply-chain resilience, among other measures.",
+      "evidence_status": "reported",
+      "evidence_quote": "S. 257, the “Promoting Resilient Supply Chains Act of 2025,” which requires the Department of Commerce to establish a Supply Chain Resilience Working Group, and develop a National Strategy on critical supply chain resiliency and manufacturing.",
+      "roles": [],
+      "viewpoint_structure": "single_viewpoint",
+      "viewpoints": [
+        {
+          "speaker": "The White House",
+          "summary": "The White House reports that the President signed seven bills into law, including restrictions on connected vehicles from certain adversarial countries and measures on water projects and supply-chain resilience.",
+          "target": "The enacted bills and their stated provisions",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "Briefings & Statements President Trump Signed 7 Congressional Bills Into Law The White House December 31, 2026 On Wednesday, December 30, 2026, the President signed into law:"
+        }
+      ],
+      "confidence": 0.94,
+      "short_rationale": "Congress requires the Commerce Department to form a working group and develop a national strategy for critical supply chains and manufacturing. Another law restricts connected vehicles and components based on origin or control. Water projects cover flood risk management, navigation, hurricane and storm damage reduction, and ecosystem restoration.",
+      "ticker_message": "New US law requires Commerce to develop a national supply chain strategy.",
+      "topics": [
+        "technology_supply_chains",
+        "water",
+        "civil_protection",
+        "climate_environment"
+      ],
+      "relevance": "related",
+      "topic_contract_version": "government-topics-2",
+      "topic_review_version": "government-topic-review-4",
+      "related": true,
+      "primary_narrative": "technology_supply_chains",
+      "secondary_narratives": [
+        "water",
+        "civil_protection",
+        "climate_environment"
+      ],
+      "classifier_prompt_version": "government-hybrid-7",
+      "review_sample": false,
+      "calibration_item": false,
+      "source_text_chars": 1858,
+      "translated_text_chars": 1858,
+      "translation_complete": true,
+      "ai_announcement": {
+        "status": "excluded",
+        "reason": "no_explicit_ai_reference"
+      },
+      "ai_announcement_review_version": 1,
+      "source_text_sha256": "f93960450046d2049bad3463155770a5e22817e66adeb4854e92a30618c40e41"
+    },
+    [
+      {
+        "field": "published_date",
+        "kind": "date",
+        "evidence": "The White House December 31, 2026",
+        "explanation": "The saved date is December 31, 2026, but the article’s local publication date is December 31, 2026; no mismatch."
+      }
+    ]
+  ],
+  [
+    {
+      "country": "United States",
+      "country_code": "US",
+      "url": "https://www.whitehouse.gov/releases/2026/12/democrats-defend-communist-cuba-a-state-sponsor-of-terrorism-90-miles-from-our-shores/",
+      "title": "Democrats Defend Communist Cuba — a State Sponsor of Terrorism 90 Miles from Our Shores",
+      "published_at": "2026-12-31T20:00:31+00:00",
+      "published_date": "2026-12-31",
+      "publication_precision": "instant",
+      "id": "eb04eebf81fed0c2d03e",
+      "english_summary": "The White House said President Trump ordered strikes after Cuban drones threatened US communities, military bases and nuclear plants. It criticized Democrats who questioned the threat or opposed US action.",
+      "evidence_status": "alleged",
+      "evidence_quote": "When Cuba’s unmanned weapons systems threatened American communities, military bases, and nuclear plants, President Trump ordered strikes that neutralized the danger — declaring that America will never be “threatened in our own hemisphere.”",
+      "roles": [
+        {
+          "entity": "United States",
+          "entity_code": "USA",
+          "role": "projecting_power",
+          "evidence_quote": "When Cuba’s unmanned weapons systems threatened American communities, military bases, and nuclear plants, President Trump ordered strikes that neutralized the danger — declaring that America will never be “threatened in our own hemisphere.”",
+          "rationale": "The White House reports that the US president ordered strikes in response to a perceived threat."
+        }
+      ],
+      "viewpoint_structure": "multiple_viewpoints",
+      "viewpoints": [
+        {
+          "speaker": "The White House",
+          "summary": "Claims Cuba’s drone program posed a threat to U.S. communities, military bases, and nuclear plants, and says President Trump ordered strikes to neutralize it.",
+          "target": "Cuba’s unmanned weapons systems and the danger they allegedly posed to the United States",
+          "speaker_sentiment": "negative",
+          "evidence_quote": "When Cuba’s unmanned weapons systems threatened American communities, military bases, and nuclear plants, President Trump ordered strikes that neutralized the danger — declaring that America will never be “threatened in our own hemisphere.”"
+        },
+        {
+          "speaker": "Democrats cited in the release",
+          "summary": "Several Democrats dispute the administration’s characterization of Cuba as a threat or oppose further U.S. action, while some call for negotiations or an end to the embargo.",
+          "target": "U.S. action against Cuba and the characterization of Cuba as a national-security threat",
+          "speaker_sentiment": "negative",
+          "evidence_quote": "Sen. Bernie Sanders, a longtime defender of the Castro regime, insisted that Cuba “does not pose a national security risk to the United States” — a claim echoed by Sen. Jeff Merkley."
+        }
+      ],
+      "confidence": 0.86,
+      "short_rationale": "The White House reports military strikes and a threat to US territory, including military bases and nuclear power plants. It says leaders at the Shield of the Americas backed Trump’s action and jointly recognized US security concerns.",
+      "ticker_message": "White House says Trump ordered strikes in response to a threat from Cuban drones.",
+      "topics": [
+        "military_defence",
+        "armed_conflict",
+        "nuclear_cbrn",
+        "sovereignty_borders",
+        "diplomacy_alliances",
+        "critical_infrastructure"
+      ],
+      "relevance": "related",
+      "topic_contract_version": "government-topics-2",
+      "topic_review_version": "government-topic-review-4",
+      "related": true,
+      "primary_narrative": "military_defence",
+      "secondary_narratives": [
+        "armed_conflict",
+        "nuclear_cbrn",
+        "sovereignty_borders",
+        "diplomacy_alliances",
+        "critical_infrastructure"
+      ],
+      "classification_status": "provisional",
+      "classifier_prompt_version": "government-hybrid-7",
+      "review_sample": false,
+      "calibration_item": false,
+      "source_text_chars": 3732,
+      "translated_text_chars": 3732,
+      "translation_complete": true,
+      "ai_announcement": {
+        "status": "excluded",
+        "reason": "no_explicit_ai_reference"
+      },
+      "ai_announcement_review_version": 1,
+      "source_text_sha256": "aca61834529146b9e66e69c62d6e7268df31089effa055f45e4c20ff374be450"
+    },
+    [
+      {
+        "field": "english_summary",
+        "kind": "source_extraction",
+        "evidence": "After President Donald J. Trump took decisive action to safeguard national security and neutralize Cuba’s drone program",
+        "explanation": "The summary says the strikes were ordered after Cuban drones threatened U.S. targets, presenting the threat as the stated cause for ordering them. The article instead says Trump acted to neutralize Cuba’s drone program and later asserts that its systems threatened those targets; it does not state that the strikes were ordered after that threat."
+      },
+      {
+        "field": "topics",
+        "kind": "label",
+        "evidence": "“When Cuba’s unmanned weapons systems threatened American communities, military bases, and nuclear plants, President Trump ordered strikes that neutralized the danger”",
+        "explanation": "The article describes strikes against Cuba’s unmanned weapons systems but does not state that armed conflict occurred. The selected armed_conflict topic is unsupported by the article’s account."
+      },
+      {
+        "field": "short_rationale",
+        "kind": "source_extraction",
+        "evidence": "Leaders at the Shield of the Americas rallied behind President Trump’s action and jointly recognized U.S. security concerns.",
+        "explanation": "The rationale says the leaders jointly recognized security concerns. The source says they “jointly recognized U.S. security concerns,” but does not say they endorsed Trump’s action; it separately says they rallied behind it. This conflates two distinct statements."
+      }
+    ]
+  ]
+]

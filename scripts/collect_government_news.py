@@ -4824,6 +4824,10 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                  "Distinguish a duty to develop a strategy from its adoption. Attribute claims about "
                  "strikes. Never infer the strike target from the stated danger. Ordering strikes "
                  "is projecting_power, not preparation. Require direct evidence for the target role.")
+    if classification:
+        task += (" In summaries and viewpoints distinguish sharing skills or expertise across "
+                 "borders from movement of workers. Only describe worker mobility when the "
+                 "source identifies people moving or a specific mobility measure.")
     if ORIENTAL_HORNET.search(text):
         task += (" Preserve the species identified in the source. The Maltese name "
                  "bagħal taż-żunżan refers to the Oriental hornet (Vespa orientalis).")

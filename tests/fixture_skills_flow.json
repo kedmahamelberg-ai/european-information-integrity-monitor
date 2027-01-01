@@ -1,0 +1,90 @@
+{
+  "e25a355189048a43ea41": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/17/content_WS6afb9e52c6d00ca5f9a0e542.html",
+    "title": "Xi congratulates members of BiH's new presidency on taking office",
+    "published_at": "2026-11-16T16:00:00+00:00",
+    "published_date": "2026-11-17",
+    "publication_precision": "day",
+    "id": "e25a355189048a43ea41",
+    "classification_status": "provisional",
+    "english_summary": "Xi Jinping congratulated Bosnia and Herzegovina’s newly installed Presidency members and expressed readiness to deepen bilateral friendship and cooperation and advance relations for the benefit of both peoples.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "Xi said he attaches great importance to the development of China-BiH relations and is ready to work with the members of the Presidency to deepen the two countries’ traditional friendship and mutually beneficial cooperation",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Xi Jinping",
+        "summary": "Expressed readiness to deepen China–Bosnia and Herzegovina friendship and mutually beneficial cooperation.",
+        "target": "China–Bosnia and Herzegovina relations",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "is ready to work with the members of the Presidency to deepen the two countries’ traditional friendship and mutually beneficial cooperation"
+      }
+    ],
+    "confidence": 0.97,
+    "short_rationale": "This is a congratulatory diplomatic message about bilateral ties and cooperation, with no substantive security risk, protection measure, strategic dependency, or resilience action.",
+    "ticker_message": "Xi congratulates Bosnia and Herzegovina’s new Presidency members and calls for stronger bilateral cooperation.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 841,
+    "translated_text_chars": 794,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "e2b387d34e070e22c518": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/17/content_WS6ad2c509c6d00ca5f9a0dbbb.html",
+    "title": "Chinese vice premier attends world vocational, technical education development conference",
+    "published_at": "2026-10-16T16:00:00+00:00",
+    "published_date": "2026-10-17",
+    "publication_precision": "day",
+    "id": "e2b387d34e070e22c518",
+    "classification_status": "provisional",
+    "english_summary": "Ding Xuexiang addressed the 2026 World Vocational and Technical Education Development Conference in Tianjin, calling for stronger international cooperation, technology integration and support for less-developed regions. He also met Malaysia’s deputy prime minister to discuss bilateral cooperation, including in vocational education.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "Ding called for efforts to strengthen policy communication and align rules, as well as to promote the cross-border movement and efficient allocation of skilled workers.",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Ding Xuexiang",
+        "summary": "Called for stronger international vocational-education cooperation, including aligned rules, skilled-worker mobility, technology integration, and support for less-developed regions.",
+        "target": "International vocational education cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Ding called for efforts to strengthen policy communication and align rules, as well as to promote the cross-border movement and efficient allocation of skilled workers."
+      }
+    ],
+    "confidence": 0.94,
+    "short_rationale": "The article reports vocational education cooperation, workforce training and a routine bilateral meeting, but states no concrete security risk, essential-system protection measure, or resilience action.",
+    "ticker_message": "China’s vice premier calls for expanded international vocational education cooperation and skills training.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 3161,
+    "translated_text_chars": 3056,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  }
+}

@@ -1,0 +1,70 @@
+[
+  {
+    "id": "e25a355189048a43ea41",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202611/17/content_WS6afb9e52c6d00ca5f9a0e542.html",
+    "reviewed_source_sha256": "0759d92152b080467b094f8c0c0cbb55771b94bb7b3d9d6472747dee1e65d2d2",
+    "source_evidence_fingerprint": "ea0b4ce47458985257740217ae07454a1eb3338eb8e953aea47a0d8242682aff",
+    "reviewed_source_text": "BEIJING, Nov. 16 -- Chinese President Xi Jinping on Monday congratulated Zeljka Cvijanovic, Denis Becirovic and Darijana Filipovic on their assuming office as members of the Presidency of Bosnia and Herzegovina (BiH). Noting that BiH is an important partner of China in Southeast Europe, Xi said that in recent years, bilateral relations have maintained steady and healthy development, political mutual trust has grown increasingly strong, and fruitful cooperation has been achieved in various fields. Xi said he attaches great importance to the development of China-BiH relations and stands ready to work with the members of the Presidency to deepen the traditional friendship and mutually beneficial cooperation between the two countries, steer bilateral ties to a higher level, and bring greater benefits to the peoples of both countries.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/17/content_WS6afb9e52c6d00ca5f9a0e542.html",
+      "title": "Xi congratulates members of BiH's new presidency on taking office",
+      "published_at": "2026-11-16T16:00:00+00:00",
+      "source_text_chars": 841,
+      "translated_text_chars": 794
+    },
+    "quote_context": {
+      "evidence_quote": "Xi said he attaches great importance to the development of China-BiH relations and is ready to work with the members of the Presidency to deepen the two countries’ traditional friendship and mutually beneficial cooperation",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Xi Jinping",
+          "summary": "Expressed readiness to deepen China–Bosnia and Herzegovina friendship and mutually beneficial cooperation.",
+          "target": "China–Bosnia and Herzegovina relations",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "is ready to work with the members of the Presidency to deepen the two countries’ traditional friendship and mutually beneficial cooperation"
+        }
+      ]
+    },
+    "review_note": "Xi congratulated the new Presidency members. Preserve the wording of his offer to cooperate.",
+    "quote_edits": {
+      "evidence_quote": "Xi said he attaches great importance to the development of China-BiH relations and stands ready to work with the members of the Presidency to deepen the traditional friendship and mutually beneficial cooperation between the two countries, steer bilateral ties to a higher level, and bring greater benefits to the peoples of both countries.",
+      "viewpoints[0].evidence_quote": "stands ready to work with the members of the Presidency to deepen the traditional friendship and mutually beneficial cooperation between the two countries"
+    }
+  },
+  {
+    "id": "e2b387d34e070e22c518",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202610/17/content_WS6ad2c509c6d00ca5f9a0dbbb.html",
+    "reviewed_source_sha256": "ef91421cd97d95b572268eb86490823d246d459d95693a4a7c71496601f05dff",
+    "source_evidence_fingerprint": "9494fd091b4f7f4ccadde149de2fe1878484698679ff269eee1f4ba1216d85bb",
+    "reviewed_source_text": "Chinese Vice Premier Ding Xuexiang, also a member of the Standing Committee of the Political Bureau of the Communist Party of China Central Committee, attends and addresses the 2026 World Vocational and Technical Education Development Conference in Tianjin, north China, Oct. 16, 2026. The conference opened here on Friday. [Photo/Xinhua] TIANJIN, Oct. 16 -- Chinese Vice Premier Ding Xuexiang attended the 2026 World Vocational and Technical Education Development Conference, which opened in Tianjin on Friday. Ding, also a member of the Standing Committee of the Political Bureau of the Communist Party of China Central Committee, said in his speech that vocational education plays an important role in economic and social development. Breakthroughs are accelerating in the new round of technological revolution and industrial transformation, placing higher demands on the training of skilled professionals, Ding said. To boost international vocational education cooperation and development, Ding called for efforts to enhance policy communication and the alignment of rules, and promote the cross-border flow and efficient allocation of skills. He also called for promoting the deep integration of new technologies, such as digital, intelligent and green technologies, with vocational education, and cultivating highly skilled personnel who can better meet the needs of economic and social development. Efforts should also be made to enhance support for less-developed countries and regions, and deepen exchanges and cooperation through skills training and knowledge sharing, Ding said. China now has the world's largest vocational education system, with more than 10 million graduates each year. During the 14th Five-Year Plan period (2021-2025), vocational education supplied more than 70 percent of the additional highly skilled workers in the country's modern industries. China has also established 38 Luban Workshops in 32 countries, providing academic education to more than 30,000 students and non-degree training to over 160,000 participants. Previously, the World Vocational and Technical Education Development Conference was held in 2022 and 2024. Ahmad Zahid Hamidi, deputy prime minister of Malaysia, and Khondker M. Talha, president of the 43rd session of the General Conference of UNESCO, addressed the conference in person and via video link, respectively. When meeting with Ahmad Zahid on Thursday in Beijing, Ding said China is ready to work with Malaysia to implement the important consensus reached by leaders of the two countries and advance high-quality cooperation in such areas as infrastructure, high-tech, agriculture and vocational education between the two countries. Ahmad Zahid said Malaysia is committed to further promoting Malaysia-China friendship, better aligning development strategies, and achieving more mutually beneficial and win-win results. Chinese Vice Premier Ding Xuexiang, also a member of the Standing Committee of the Political Bureau of the Communist Party of China Central Committee, meets with Ahmad Zahid Hamidi, deputy prime minister of Malaysia, in Beijing, capital of China, Oct. 15, 2026. [Photo/Xinhua]",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/17/content_WS6ad2c509c6d00ca5f9a0dbbb.html",
+      "title": "Chinese vice premier attends world vocational, technical education development conference",
+      "published_at": "2026-10-16T16:00:00+00:00",
+      "source_text_chars": 3161,
+      "translated_text_chars": 3056
+    },
+    "quote_context": {
+      "evidence_quote": "Ding called for efforts to strengthen policy communication and align rules, as well as to promote the cross-border movement and efficient allocation of skilled workers.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Ding Xuexiang",
+          "summary": "Called for stronger international vocational-education cooperation, including aligned rules, skilled-worker mobility, technology integration, and support for less-developed regions.",
+          "target": "International vocational education cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Ding called for efforts to strengthen policy communication and align rules, as well as to promote the cross-border movement and efficient allocation of skilled workers."
+        }
+      ]
+    },
+    "review_note": "Ding called for skills to flow across borders, without specifying movement of workers. Intelligent technologies are one example in a list.",
+    "quote_edits": {
+      "evidence_quote": "To boost international vocational education cooperation and development, Ding called for efforts to enhance policy communication and the alignment of rules, and promote the cross-border flow and efficient allocation of skills.",
+      "viewpoints[0].evidence_quote": "To boost international vocational education cooperation and development, Ding called for efforts to enhance policy communication and the alignment of rules, and promote the cross-border flow and efficient allocation of skills."
+    }
+  }
+]
