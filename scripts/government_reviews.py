@@ -380,6 +380,14 @@ def reviewed_quote_patch(item, correction, *, legacy_excerpt=False, prior_viewpo
             return None
         after["roles"] = [dict(after["roles"][0], role="projecting_power",
             rationale="The White House reports that the US president ordered strikes in response to a perceived threat.")]
+    if (item.get("id"), digest) == ("e2b387d34e070e22c518", "ef91421cd97d95b572268eb86490823d246d459d95693a4a7c71496601f05dff"):
+        if (len(after["viewpoints"]) != 1 or after["viewpoints"][0].get("speaker") != "Ding Xuexiang"
+                or "cross-border flow and efficient allocation of skills" not in after["evidence_quote"]
+                or "skilled-worker mobility" not in after["viewpoints"][0].get("summary", "")):
+            return None
+        after["viewpoints"][0]["summary"] = (
+            "Ding called for countries to align vocational education rules, share skills across borders, "
+            "integrate new technologies into training and support less-developed regions.")
     if {key: item.get(key) for key in before} not in (before, after):
         return None
     patch = {**after, "source_text_sha256": digest}
