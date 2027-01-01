@@ -95,5 +95,118 @@
       "summary": "At their Oct. 19, 2026, meeting in Dushanbe, Chinese Premier Li Qiang said China was ready to deepen cooperation with Belarus in artificial intelligence, among other fields. Belarusian Prime Minister Alexander Turchin also said Belarus was ready to explore new cooperation growth drivers, including AI."
     },
     "ai_announcement_review_version": 1
+  },
+  "3c005ad190ec02d63761": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/21/content_WS6b0182b2c6d00ca5f9a0e8da.html",
+    "title": "China ready to accelerate FTA upgrade talks with Singapore: premier",
+    "published_at": "2026-11-20T16:00:00+00:00",
+    "published_date": "2026-11-21",
+    "publication_precision": "day",
+    "id": "3c005ad190ec02d63761",
+    "english_summary": "Li Qiang and Lawrence Wong discussed closer China-Singapore cooperation, including FTA negotiations, trade, investment, technology, connectivity and cultural exchanges. They also called for coordination in regional and international forums, with China backing Singapore’s upcoming ASEAN chairmanship.",
+    "relevance": "related",
+    "topics": [
+      "diplomacy_alliances"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "China and Singapore should forge closer coordination and cooperation within the United Nations, the Asia-Pacific Economic Cooperation (APEC) and other relevant frameworks",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Chinese Premier Li Qiang",
+        "summary": "Li called for closer China-Singapore coordination in international frameworks and regional economic integration, and for deeper bilateral cooperation in several sectors.",
+        "target": "China-Singapore relations and regional cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Li called on the two sides to further strengthen industrial integration, upgrade major bilateral government-to-government cooperation projects, and deepen cooperation in areas such as artificial intelligence, clean energy, connectivity and finance."
+      },
+      {
+        "speaker": "Singaporean Prime Minister Lawrence Wong",
+        "summary": "Wong expressed Singapore’s interest in closer exchanges and cooperation with China and support for China’s stated global vision and initiatives.",
+        "target": "Singapore-China partnership and China’s global initiatives",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Singapore looks forward to maintaining closer high-level exchanges with China, strengthening the alignment of development strategies, deepening cooperation in areas such as artificial intelligence, the digital economy, green energy and connectivity"
+      }
+    ],
+    "confidence": 0.95,
+    "short_rationale": "The article reports substantive calls for China-Singapore coordination in multilateral frameworks and regional economic integration. AI is mentioned as a cooperation area, but not as a distinct security measure or outcome.",
+    "ticker_message": "Li and Wong call for closer China-Singapore ties, regional integration and cooperation across multiple sectors.",
+    "related": true,
+    "primary_narrative": "diplomacy_alliances",
+    "secondary_narratives": [],
+    "classification_status": "provisional",
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 3461,
+    "translated_text_chars": 3495,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "included",
+      "evidence_quote": "Li called on the two sides to further strengthen industrial integration, upgrade major bilateral government-to-government cooperation projects, and deepen cooperation in areas such as artificial intelligence, clean energy, connectivity and finance.",
+      "headline": "China and Singapore Call for Deeper Cooperation in Artificial Intelligence",
+      "summary": "During talks in Beijing on Nov. 21, 2026, Chinese Premier Li Qiang called for China and Singapore to deepen bilateral cooperation in artificial intelligence; Singaporean Prime Minister Lawrence Wong also said Singapore seeks to deepen cooperation in AI, among other areas."
+    },
+    "ai_announcement_review_version": 1
+  },
+  "547be26b4ad115bcbd86": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/03/content_WS6ae928bec6d00ca5f9a0e0c4.html",
+    "title": "Chinese premier meets Sultan of Oman",
+    "published_at": "2026-11-02T16:00:00+00:00",
+    "published_date": "2026-11-03",
+    "publication_precision": "day",
+    "id": "547be26b4ad115bcbd86",
+    "classification_status": "provisional",
+    "english_summary": "Li Qiang and Sultan Haitham discussed deepening China-Oman ties through energy, trade, technology, and cultural cooperation. They also called for closer coordination on international affairs and support for regional peace and stability.",
+    "relevance": "related",
+    "topics": [
+      "energy",
+      "diplomacy_alliances"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "deepen cooperation across the entire oil and gas industry chain",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Chinese Premier Li Qiang",
+        "summary": "China is ready to deepen its strategic partnership and expand cooperation with Oman, including in energy and multilateral affairs.",
+        "target": "China-Oman relations",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "China is ready to work with Oman to carry forward their traditional friendship, consolidate political mutual trust, strengthen mutual support, promote cooperation in various fields"
+      },
+      {
+        "speaker": "Sultan Haitham Bin Tarik Al Said",
+        "summary": "Oman seeks to deepen mutually beneficial cooperation with China and coordinate on regional and international affairs to help resolve conflicts and maintain peace.",
+        "target": "China-Oman relations and Middle Eastern and Gulf peace",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Oman is willing to enhance communication and coordination with China on international and regional affairs, and contribute to resolving conflicts and maintaining peace and stability in the Middle East and the Gulf region"
+      }
+    ],
+    "confidence": 0.93,
+    "short_rationale": "The communication reports plans to deepen oil and gas cooperation and explicit coordination to support peace and stability in the Middle East and Gulf. It reports two distinct leaders’ positions; no concrete AI security action is described.",
+    "ticker_message": "China and Oman discuss expanded energy cooperation and coordination on regional peace.",
+    "related": true,
+    "primary_narrative": "energy",
+    "secondary_narratives": [
+      "diplomacy_alliances"
+    ],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 2338,
+    "translated_text_chars": 2363,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "included",
+      "evidence_quote": "He called on both sides to expand cooperation in areas such as agriculture and fisheries, aerospace satellites, information and communication, and artificial intelligence, and promote the early conclusion of the free trade agreement negotiations between China and the Gulf Cooperation Council.",
+      "headline": "Li Qiang Calls for China-Oman Cooperation on Artificial Intelligence",
+      "summary": "During his November 2, 2026 meeting with Omani Sultan Haitham, Chinese Premier Li Qiang called for both sides to expand cooperation in artificial intelligence, alongside other sectors; the report describes a call for cooperation, not an implemented measure."
+    },
+    "ai_announcement_review_version": 1
   }
 }

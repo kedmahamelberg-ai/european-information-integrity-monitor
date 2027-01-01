@@ -83,5 +83,98 @@
       "headline": "Li Qiang and Alexander Turchin Call for Deeper China-Belarus AI Cooperation",
       "summary": "At their Oct. 19, 2026, meeting in Dushanbe, Chinese Premier Li Qiang said China was ready to deepen cooperation with Belarus in artificial intelligence, among other fields. Belarusian Prime Minister Alexander Turchin also said Belarus was ready to explore new cooperation growth drivers, including AI."
     }
+  },
+  {
+    "id": "3c005ad190ec02d63761",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202611/21/content_WS6b0182b2c6d00ca5f9a0e8da.html",
+    "reviewed_source_sha256": "b334103e7e6c998dc2b9e3c56a4e1119227e826771e731495dc041e8b6a860d2",
+    "source_evidence_fingerprint": "5812490f5f2fa709325b653cd7f9926bff25641eeb8a31ca6dc58a88899f9f61",
+    "reviewed_source_text": "Chinese Premier Li Qiang holds talks with Singaporean Prime Minister Lawrence Wong at the Diaoyutai State Guesthouse in Beijing, capital of China, Nov. 21, 2026. [Photo/Xinhua] BEIJING, Nov. 21 -- China stands ready to work with Singapore to accelerate negotiations on the China-Singapore Free Trade Agreement (FTA) 4.0 and promote a higher level of two-way opening-up, Chinese Premier Li Qiang said Saturday. Li made the remarks during talks with Singaporean Prime Minister Lawrence Wong in Beijing. Li said China is willing to strengthen strategic communication with Singapore, consolidate political mutual trust, support each other on issues concerning their respective core interests and major concerns, and expand practical cooperation. The two sides should strive for more achievements in their all-round high-quality future-oriented partnership and continuously improve the well-being of the two peoples, Li said. Li called on the two sides to further strengthen industrial integration, upgrade major bilateral government-to-government cooperation projects, and deepen cooperation in areas such as artificial intelligence, clean energy, connectivity and finance. The two countries should also advance the development of the New International Land-Sea Trade Corridor to inject fresh impetus into their development, he said. Noting that China and Singapore share similar approaches to social governance and face many common challenges, Li called for greater exchanges and mutual learning to address population aging, promote balanced development and improve public services. The two sides should also expand people-to-people and cultural cooperation in areas such as tourism, culture and youth exchanges, he added. Li said China and Singapore should forge closer coordination and cooperation within the United Nations, the Asia-Pacific Economic Cooperation (APEC) and other relevant frameworks, firmly promote regional economic integration, advance the building of an open world economy, uphold the multilateral trading system and safeguard their common interests. China supports Singapore in assuming the rotating chairmanship of the Association of Southeast Asian Nations (ASEAN) next year, and stands ready to work with Singapore to encourage all parties to implement the China-ASEAN Free Trade Area 3.0 Upgrade Protocol effectively, Li said. Wong congratulated China on successfully hosting the APEC Economic Leaders' Meeting in Shenzhen. He said Singapore and China have built a strong partnership based on deep mutual trust over the past decades. Singapore looks forward to maintaining closer high-level exchanges with China, strengthening the alignment of development strategies, deepening cooperation in areas such as artificial intelligence, the digital economy, green energy and connectivity, and enhancing people-to-people and cultural exchanges, Wong said. Singapore stands ready to work with China to achieve more results in their all-round high-quality future-oriented partnership, he added. Wong said Singapore supports the vision of building a community with a shared future for humanity and the four global initiatives proposed by Chinese President Xi Jinping, and appreciates China's leadership in maintaining world peace and promoting openness and development. Chinese Premier Li Qiang holds talks with Singaporean Prime Minister Lawrence Wong at the Diaoyutai State Guesthouse in Beijing, capital of China, Nov. 21, 2026. [Photo/Xinhua]",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/21/content_WS6b0182b2c6d00ca5f9a0e8da.html",
+      "title": "China ready to accelerate FTA upgrade talks with Singapore: premier",
+      "published_at": "2026-11-20T16:00:00+00:00",
+      "source_text_chars": 3461,
+      "translated_text_chars": 3495
+    },
+    "quote_context": {
+      "evidence_quote": "China and Singapore should forge closer coordination and cooperation within the United Nations, the Asia-Pacific Economic Cooperation (APEC) and other relevant frameworks",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Chinese Premier Li Qiang",
+          "summary": "Li called for closer China-Singapore coordination in international frameworks and regional economic integration, and for deeper bilateral cooperation in several sectors.",
+          "target": "China-Singapore relations and regional cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Li called on the two sides to further strengthen industrial integration, upgrade major bilateral government-to-government cooperation projects, and deepen cooperation in areas such as artificial intelligence, clean energy, connectivity and finance."
+        },
+        {
+          "speaker": "Singaporean Prime Minister Lawrence Wong",
+          "summary": "Wong expressed Singapore’s interest in closer exchanges and cooperation with China and support for China’s stated global vision and initiatives.",
+          "target": "Singapore-China partnership and China’s global initiatives",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Singapore looks forward to maintaining closer high-level exchanges with China, strengthening the alignment of development strategies, deepening cooperation in areas such as artificial intelligence, the digital economy, green energy and connectivity"
+        }
+      ]
+    },
+    "review_note": "Li and Wong each list several sectors. No AI application, specific initiative or measure. Restore the complete coordination sentence.",
+    "quote_edits": {
+      "evidence_quote": "Li said China and Singapore should forge closer coordination and cooperation within the United Nations, the Asia-Pacific Economic Cooperation (APEC) and other relevant frameworks, firmly promote regional economic integration, advance the building of an open world economy, uphold the multilateral trading system and safeguard their common interests."
+    },
+    "incidental_cooperation_before": {
+      "status": "included",
+      "evidence_quote": "Li called on the two sides to further strengthen industrial integration, upgrade major bilateral government-to-government cooperation projects, and deepen cooperation in areas such as artificial intelligence, clean energy, connectivity and finance.",
+      "headline": "China and Singapore Call for Deeper Cooperation in Artificial Intelligence",
+      "summary": "During talks in Beijing on Nov. 21, 2026, Chinese Premier Li Qiang called for China and Singapore to deepen bilateral cooperation in artificial intelligence; Singaporean Prime Minister Lawrence Wong also said Singapore seeks to deepen cooperation in AI, among other areas."
+    }
+  },
+  {
+    "id": "547be26b4ad115bcbd86",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202611/03/content_WS6ae928bec6d00ca5f9a0e0c4.html",
+    "reviewed_source_sha256": "bd218d2f34e23be7de1c48a0884318e2d81fd85627b16d4c68b78afc41976b63",
+    "source_evidence_fingerprint": "11c05a97eb3225451b834029160c2e08c8e1541817f96711fd1f569fd182b0ce",
+    "reviewed_source_text": "Chinese Premier Li Qiang meets with Sultan Haitham Bin Tarik Al Said of Oman, who is on a state visit to China, at the Great Hall of the People in Beijing, capital of China, Nov. 2, 2026. [Photo/Xinhua] BEIJING, Nov. 2 -- Chinese Premier Li Qiang met with Sultan Haitham Bin Tarik Al Said of Oman in Beijing on Monday. Li said the talks between the two heads of state earlier this morning mapped out a new blueprint for further deepening the China-Oman strategic partnership. China is ready to work with Oman to carry forward traditional friendship, consolidate political mutual trust, strengthen mutual support, promote cooperation in various fields, and better serve the modernization of the two countries, he noted. Li expressed China's willingness to strengthen the alignment of development strategies with Oman, deepen cooperation across the entire oil and gas industry chain, and carry out more high-quality clean energy projects. He called on both sides to expand cooperation in areas such as agriculture and fisheries, aerospace satellites, information and communication, and artificial intelligence, and promote the early conclusion of the free trade agreement negotiations between China and the Gulf Cooperation Council. Li added the two sides should expand cultural and people-to-people exchanges, including within the culture and education sectors, and further facilitate two-way personnel exchanges. China and Oman, both Global South countries, should maintain close communication and coordination in multilateral affairs to jointly safeguard world peace and stability, Li added. Sultan Haitham Bin Tarik, who is on a state visit to China, said Oman deeply admires China's development achievements, which have attracted attention worldwide. Oman looks forward to learning from China's development experience and deepening mutually beneficial cooperation between the two countries, he added. Oman is willing to enhance communication and coordination with China in international and regional affairs, and contribute to resolving conflicts and maintaining peace and stability in the Middle East and the Gulf region, he noted. Chinese Premier Li Qiang meets with Sultan Haitham Bin Tarik Al Said of Oman, who is on a state visit to China, at the Great Hall of the People in Beijing, capital of China, Nov. 2, 2026. [Photo/Xinhua]",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/03/content_WS6ae928bec6d00ca5f9a0e0c4.html",
+      "title": "Chinese premier meets Sultan of Oman",
+      "published_at": "2026-11-02T16:00:00+00:00",
+      "source_text_chars": 2338,
+      "translated_text_chars": 2363
+    },
+    "quote_context": {
+      "evidence_quote": "deepen cooperation across the entire oil and gas industry chain",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Chinese Premier Li Qiang",
+          "summary": "China is ready to deepen its strategic partnership and expand cooperation with Oman, including in energy and multilateral affairs.",
+          "target": "China-Oman relations",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China is ready to work with Oman to carry forward their traditional friendship, consolidate political mutual trust, strengthen mutual support, promote cooperation in various fields"
+        },
+        {
+          "speaker": "Sultan Haitham Bin Tarik Al Said",
+          "summary": "Oman seeks to deepen mutually beneficial cooperation with China and coordinate on regional and international affairs to help resolve conflicts and maintain peace.",
+          "target": "China-Oman relations and Middle Eastern and Gulf peace",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Oman is willing to enhance communication and coordination with China on international and regional affairs, and contribute to resolving conflicts and maintaining peace and stability in the Middle East and the Gulf region"
+        }
+      ]
+    },
+    "review_note": "Li lists AI alongside fisheries, satellites and communications. The named negotiations concern free trade. Preserve energy and regional peace evidence.",
+    "quote_edits": {
+      "viewpoints[0].evidence_quote": "China is ready to work with Oman to carry forward traditional friendship, consolidate political mutual trust, strengthen mutual support, promote cooperation in various fields",
+      "viewpoints[1].evidence_quote": "Oman is willing to enhance communication and coordination with China in international and regional affairs, and contribute to resolving conflicts and maintaining peace and stability in the Middle East and the Gulf region"
+    },
+    "incidental_cooperation_before": {
+      "status": "included",
+      "evidence_quote": "He called on both sides to expand cooperation in areas such as agriculture and fisheries, aerospace satellites, information and communication, and artificial intelligence, and promote the early conclusion of the free trade agreement negotiations between China and the Gulf Cooperation Council.",
+      "headline": "Li Qiang Calls for China-Oman Cooperation on Artificial Intelligence",
+      "summary": "During his November 2, 2026 meeting with Omani Sultan Haitham, Chinese Premier Li Qiang called for both sides to expand cooperation in artificial intelligence, alongside other sectors; the report describes a call for cooperation, not an implemented measure."
+    }
   }
 ]
