@@ -4788,7 +4788,9 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
         task += (" Preserve the species identified in the source. The Maltese name "
                  "bagħal taż-żunżan refers to the Oriental hornet (Vespa orientalis).")
     if checks_topics or topic_candidates or ai_announcement:
-        task += (" An AI organization in a list of multilateral forums plus AI in a sector list "
+        task += (" Two speakers listing AI among fields for cooperation still do not establish an AI announcement. "
+                 "Require a specific AI measure, application, proposal or position in the source."
+                 " An AI organization in a list of multilateral forums plus AI in a sector list "
                  "does not establish AI governance. Require a distinct AI action or position. "
                  "Quote the proposal itself, including its actor. A specific institutional "
                  "initiative such as launching an AI body or agreeing its rules can qualify.")

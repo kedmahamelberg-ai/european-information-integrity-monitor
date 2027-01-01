@@ -1,0 +1,99 @@
+{
+  "d749d917372d605b8d94": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/12/content_WS6acc517ac6d00ca5f9a0d9e5.html",
+    "title": "China to open redeveloped Huanggang Port linking Hong Kong, Shenzhen",
+    "published_at": "2026-10-11T16:00:00+00:00",
+    "published_date": "2026-10-12",
+    "publication_precision": "day",
+    "id": "d749d917372d605b8d94",
+    "classification_status": "provisional",
+    "english_summary": "The redeveloped Huanggang Port is due to open on Oct. 12, introducing round-the-clock joint clearance expected to reduce processing time to about five minutes. The expanded facility replaces a busy port that opened in 1989; reconstruction began in 2019.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "The redeveloped port is expected to strengthen regional connectivity and facilitate cross-border travel in the Guangdong-Hong Kong-Macao Greater Bay Area.",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "The article",
+        "summary": "The rebuilt Huanggang Port will begin operations and is expected to make border clearance faster and facilitate cross-border travel.",
+        "target": "Huanggang Port and cross-border travel in the Greater Bay Area",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "It is expected to cut total clearance time from about 30 minutes to approximately five minutes."
+      }
+    ],
+    "confidence": 0.95,
+    "short_rationale": "The article reports a port redevelopment to improve routine passenger and vehicle clearance. It states no concrete security risk, essential-system dependency, territorial claim, or security-focused resilience measure.",
+    "ticker_message": "Redeveloped Huanggang Port opens with faster clearance for cross-border passengers and vehicles.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 1337,
+    "translated_text_chars": 1324,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "d869bef5f27235819745": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/19/content_WS6ad62487c6d00ca5f9a0dd04.html",
+    "title": "Chinese premier says ready to strengthen alignment of development strategies with Belarus",
+    "published_at": "2026-10-18T16:00:00+00:00",
+    "published_date": "2026-10-19",
+    "publication_precision": "day",
+    "id": "d869bef5f27235819745",
+    "classification_status": "provisional",
+    "english_summary": "Li Qiang and Alexander Turchin discussed expanding China-Belarus trade, industrial and technology cooperation, exchanges, and coordination in international forums. They highlighted next year’s 35th anniversary of diplomatic relations and reaffirmed support for advancing their bilateral strategic partnership.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "China is ready to make fuller use of the intergovernmental cooperation mechanism, jointly hold the “Years of China-Belarus Industrial Cooperation,” and deepen cooperation in areas such as the automotive industry, the digital economy, artificial intelligence and the green economy.",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Chinese Premier Li Qiang",
+        "summary": "China is willing to deepen bilateral economic, industrial and diplomatic cooperation with Belarus and coordinate on international affairs through multilateral mechanisms.",
+        "target": "Belarus and international cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "China is ready to enhance communication and coordination with Belarus on regional and international affairs, work closely through mechanisms such as the SCO and BRICS"
+      },
+      {
+        "speaker": "Belarusian Prime Minister Alexander Turchin",
+        "summary": "Belarus is ready to deepen economic, industrial, digital and people-to-people cooperation with China.",
+        "target": "China-Belarus bilateral relations",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Belarus is ready to use next year’s 35th anniversary of diplomatic relations as an opportunity to deepen mutually beneficial cooperation with China"
+      }
+    ],
+    "confidence": 0.93,
+    "short_rationale": "The article reports a routine bilateral meeting focused on trade, investment, industrial cooperation and diplomatic coordination. It states no concrete security risk, protection measure, essential-system dependency or resilience action; AI is one item in a broad cooperation list.",
+    "ticker_message": "China and Belarus discuss expanding trade, industrial cooperation and bilateral ties.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 3769,
+    "translated_text_chars": 3581,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "included",
+      "evidence_quote": "China stands ready to further leverage the role of the inter-governmental cooperation mechanism, jointly hold the \"Years of China-Belarus Industrial Cooperation,\" and deepen cooperation in areas such as the automotive industry, digital economy, artificial intelligence and green economy, Li added.",
+      "headline": "Li Qiang and Alexander Turchin Call for Deeper China-Belarus AI Cooperation",
+      "summary": "At their Oct. 19, 2026, meeting in Dushanbe, Chinese Premier Li Qiang said China was ready to deepen cooperation with Belarus in artificial intelligence, among other fields. Belarusian Prime Minister Alexander Turchin also said Belarus was ready to explore new cooperation growth drivers, including AI."
+    },
+    "ai_announcement_review_version": 1
+  }
+}

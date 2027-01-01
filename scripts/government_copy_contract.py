@@ -237,6 +237,15 @@ def ai_context_only(quote):
             r"in (?:areas|fields|sectors) (?:that include|including|such as) "
             r"(?:[^,.;!?]{2,65}, ){1,6}[^,.;!?]{2,55},? and (?:ai|artificial intelligence)[.]?$", q):
         return True
+    # Generic cooperation lists can put AI before another broad sector.
+    # Require the list to end there or lead only into attribution / exchanges.
+    if len(re.findall(r"\b(?:ai|artificial intelligence)\b", q)) == 1 and re.search(
+            r"\b(?:(?:advance|strengthen|promote|expand|deepen) (?:practical )?|explore new growth drivers of )"
+            r"cooperation in (?:areas|fields|sectors) (?:that include|including|such as) "
+            r"(?:[^,.;!?]{2,65}, ){0,6}(?:ai|artificial intelligence),? and (?:the )?(?:green|digital) economy"
+            r"(?:, continuously enhance people-to-people and local exchanges"
+            r"(?:, and further advance the [\w -]{1,90})?)?(?:, [\w -]{1,30} (?:said|added|noted))?[.]?$", q):
+        return True
     if division_name_only(q) or data_prerequisite_only(q):
         return True
     # A generic progress statement supplies no implementation detail.
