@@ -366,6 +366,14 @@ def reviewed_quote_patch(item, correction, *, legacy_excerpt=False, prior_viewpo
         if len(after["viewpoints"]) != 1 or not after["viewpoints"][0].get("speaker", "").startswith("CIIE Bureau official Xiao Lu"):
             return None
         after["viewpoints"][0]["summary"] = "The expo set records for intended deals and exhibitors. Visitor registrations exceeded last year’s figure."
+    if (item.get("id"), digest) == ("dd55b9961612aa2c295e", "6d8358659a71058331795756e3ca0d5c30952a22a742b4790410759e92dcb2e9"):
+        if ("dispatch_before" not in correction or len(after["viewpoints"]) != 1
+                or "14.35 years" not in after["viewpoints"][0].get("evidence_quote", "")):
+            return None
+        after["viewpoints"][0].update(
+            speaker="White paper on vocational education in China", speaker_sentiment="neutral",
+            summary="New skilled workers in China had an average of 14.35 years of education.",
+            target="Education of newly qualified skilled workers")
     if {key: item.get(key) for key in before} not in (before, after):
         return None
     patch = {**after, "source_text_sha256": digest}
@@ -443,6 +451,27 @@ def reviewed_quote_patch(item, correction, *, legacy_excerpt=False, prior_viewpo
                 english_summary="China announced an initiative to help workers adapt to AI. Recruitment platform Maimai reported a surge in AI job postings. Officials said China added 10.52 million urban jobs across the economy in the first nine months of 2026.",
                 ai_announcement=dict(prior["ai_announcement"], summary=(
                     "Vice Minister Li Zhong said China would help workers adapt to AI. The five-year employment plan calls for creating jobs through AI applications and finding new opportunities in traditional industries.")))
+        elif key == ("dad7f1c3a80f1ec405cf", "d3536dcc99571eb231d775e09121a17af2ae6285c8aa0a1d3af6defbc692ea76"):
+            if (not isinstance(prior, dict) or prior.get("topics") != ["economic_financial_security", "technology_supply_chains"]
+                    or item.get("topic_evidence") or item.get("recovered_topic_evidence") or not item.get("related")
+                    or "key technologies remain dependent" not in patch["evidence_quote"]):
+                return None
+            revised = dict(topics=["technology_supply_chains"], primary_narrative="technology_supply_chains",
+                secondary_narratives=[], short_rationale="China depends on other countries for some key technologies. Xi urged faster domestic innovation and wider use of homegrown products while maintaining international research ties.")
+        elif key == ("dd55b9961612aa2c295e", "6d8358659a71058331795756e3ca0d5c30952a22a742b4790410759e92dcb2e9"):
+            if (not isinstance(prior, dict) or not isinstance(prior.get("ai_announcement"), dict)
+                    or prior["ai_announcement"].get("status") != "included" or item.get("topics")
+                    or item.get("ai_announcement_attempt") or item.get("ai_announcement_review_version") != 1
+                    or item.get("ai_announcement_source_reviewed_sha256") not in (None, digest)
+                    or "using AI to drive reform" not in patch["evidence_quote"]):
+                return None
+            revised = dict(
+                english_summary="China’s vocational schools supply nearly 10 million skilled workers annually, a white paper reports. In Tianjin, 45 countries released a vocational education framework developed under China’s leadership. Four Luban Workshop standards proposed by China’s education ministry take effect on April 1, 2027.",
+                ticker_message="45 countries release a vocational education framework calling for AI in teaching.",
+                ai_announcement_source_reviewed_sha256=digest,
+                ai_announcement=dict(status="included", evidence_quote=patch["evidence_quote"],
+                    headline="45 countries call for AI in vocational teaching",
+                    summary="In Tianjin, 45 countries jointly released a vocational education framework that calls for using AI to improve teaching. China led its development. The framework also calls for schools and employers to develop teaching materials and build teaching teams together."))
         elif key == ("da37a41d4809bfbcbb2f", "9757a035cc1ea05b0e870922a5749900fb8d5ef7a26c7887ed958e2c8c43f4d0"):
             if (not isinstance(prior, dict) or prior.get("topics") != ["economic_financial_security", "diplomacy_alliances"]
                     or item.get("topic_evidence") or item.get("recovered_topic_evidence") or item.get("roles")
