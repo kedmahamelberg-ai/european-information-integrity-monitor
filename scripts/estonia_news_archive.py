@@ -9,6 +9,8 @@ from urllib.parse import urlsplit
 
 INDEX = 'https://www.valitsus.ee/sitemap.xml'
 NS = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+# The December 31 collector received HTTP 429 on shard 11 at 1.5-second spacing.
+ARCHIVE_REQUEST_INTERVAL_SECONDS = 10
 
 
 def official_path(url):
@@ -49,7 +51,7 @@ def older_news(country, start, end, rss_paths, fetch, read_article):
     """Use lastmod only to rule out old pages. Date every candidate from its article."""
     def archive_fetch(url):
         # This fallback can span several sitemap shards. Space requests to the publisher.
-        time.sleep(1.5)
+        time.sleep(ARCHIVE_REQUEST_INTERVAL_SECONDS)
         return fetch(url)
 
     final, body = archive_fetch(INDEX)

@@ -47,6 +47,26 @@ class ArchiveTests(unittest.TestCase):
         with patch.object(gov, 'fetch', side_effect=fetch), patch('estonia_news_archive.time.sleep'):
             return gov.discover_estonia(SOURCE, START, END)[0]
 
+    def test_paces_index_shards_and_originals_after_the_rss_request(self):
+        elapsed = 0
+        requests = []
+
+        def advance(seconds):
+            nonlocal elapsed
+            elapsed += seconds
+
+        def fetch(url, **options):
+            requests.append((url, elapsed))
+            return url, self.bodies[url]
+
+        with patch.object(gov, 'fetch', side_effect=fetch), patch('estonia_news_archive.time.sleep', side_effect=advance):
+            gov.discover_estonia(SOURCE, START, END)
+
+        self.assertEqual([url for url, _ in requests], [RSS, INDEX, self.map_url,
+                                                       ROOT + '/uudised/older', ROOT + '/uudised/updated'])
+        for previous, following in zip(requests, requests[1:]):
+            self.assertGreaterEqual(following[1] - previous[1], 10)
+
     def test_sitemap_extends_the_feed_using_publication_not_modification(self):
         rows = self.discover()
         self.assertEqual([x['estonia_rss_id'] for x in rows], ['101', '99'])
