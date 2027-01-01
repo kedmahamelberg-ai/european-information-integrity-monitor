@@ -1,0 +1,103 @@
+{
+  "df6582669bdde8bd972c": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/policies/latestreleases/202611/05/content_WS6aec55b5c6d00ca5f9a0e1c1.html",
+    "title": "Chinese premier signs decree to revise, repeal certain administrative regulations",
+    "published_at": "2026-11-04T16:00:00+00:00",
+    "published_date": "2026-11-05",
+    "publication_precision": "day",
+    "id": "df6582669bdde8bd972c",
+    "classification_status": "provisional",
+    "english_summary": "China’s State Council issued a decision revising provisions in 14 administrative regulations and repealing four. The changes aim to reduce burdensome formalities, implement institutional reforms, and align regulations with relevant laws. The decision takes effect upon promulgation.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "The State Council’s decision to amend and repeal certain administrative regulations was made public on Thursday.",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "The State Council",
+        "summary": "The regulatory changes are intended to remove pointless formalities, reduce frontline workers’ burden, implement institutional reforms and align regulations with relevant laws and conditions.",
+        "target": "Administrative regulations",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "which aims to eliminate pointless formalities and reduce the burden on frontline workers"
+      }
+    ],
+    "confidence": 0.95,
+    "short_rationale": "This reports routine administrative regulatory amendments, including a river-course regulation alignment and repeal of a maritime passenger-liability rule, without stating a concrete security risk, protective measure or resilience action.",
+    "ticker_message": "China amends and repeals administrative regulations, including rules on river administration and maritime passenger liability.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 1023,
+    "translated_text_chars": 993,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "df9f616464bebe703e36": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/23/content_WS6adb678dc6d00ca5f9a0deeb.html",
+    "title": "China earmarks 80 mln yuan for Xizang quake relief, recovery efforts",
+    "published_at": "2026-10-22T16:00:00+00:00",
+    "published_date": "2026-10-23",
+    "publication_precision": "day",
+    "id": "df9f616464bebe703e36",
+    "classification_status": "provisional",
+    "english_summary": "After a magnitude-7.0 earthquake in Nagqu killed 16 people and injured 54, authorities allocated emergency and recovery funds, upgraded national response levels, deployed rescuers and supplies, and restored all 628 affected communications base stations.",
+    "relevance": "related",
+    "topics": [
+      "civil_protection",
+      "critical_infrastructure"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "The earthquake struck Baqen County in Nagqu City at 10:33 p.m. Thursday, leaving 16 people dead and 54 injured.",
+    "roles": [
+      {
+        "entity": "China",
+        "entity_code": "CHN",
+        "role": "readiness",
+        "evidence_quote": "China has allocated 50 million yuan (about 7.5 million U.S. dollars) in emergency disaster relief funds and earmarked another 30 million yuan for recovery efforts",
+        "rationale": "Authorities mobilized rescue forces, emergency supplies, funding and recovery measures in response to the earthquake."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Chinese government authorities",
+        "summary": "Authorities report a deadly earthquake and describe emergency response, resident assistance, infrastructure recovery, and restoration of communications.",
+        "target": "Earthquake response in Xizang Autonomous Region",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "At present, emergency command communications at all levels of government are unimpeded, and public communications services are functioning normally."
+      }
+    ],
+    "confidence": 0.98,
+    "short_rationale": "The article reports a deadly earthquake and concrete disaster-response and recovery actions. It also describes restoration of earthquake-damaged telecommunications infrastructure and public services.",
+    "ticker_message": "China deploys rescue teams, relief supplies and infrastructure repairs after a deadly earthquake in Xizang.",
+    "related": true,
+    "primary_narrative": "civil_protection",
+    "secondary_narratives": [
+      "critical_infrastructure"
+    ],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 2949,
+    "translated_text_chars": 2872,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  }
+}
