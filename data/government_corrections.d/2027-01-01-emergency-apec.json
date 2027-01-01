@@ -331,5 +331,96 @@
       "english_summary": "China will suspend the 24 percent additional tariff on U.S. imports for two months from Nov. 10 while retaining the 10 percent tariff. The commission said the measure implements a leaders’ meeting consensus and China will monitor U.S. actions and adjust its countermeasures as needed.",
       "ticker_message": "China extends its partial suspension of additional U.S. import tariffs for two months, while retaining a 10 percent tariff."
     }
+  },
+  {
+    "id": "d53424a33f9410c1d022",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202610/12/content_WS6acccd9bc6d00ca5f9a0d9f0.html",
+    "reviewed_source_sha256": "b2d2e63aa2302f56e27ac85eae0a3ace8cf67fd5e00ba6fa933301e593424bf3",
+    "source_evidence_fingerprint": "5b734161f456e46c9dd86bea0772dc255ef9d4280f85e84c7685ee49a9a11ce5",
+    "reviewed_source_text": "BEIJING, Oct. 12 -- Chinese President Xi Jinping and Bob Dadae, governor-general of Papua New Guinea, on Monday exchanged congratulations on the 50th anniversary of diplomatic relations between the two countries. In his message, Xi noted that Papua New Guinea is a good friend, good partner and good brother of China in the Pacific island region. Over the past 50 years since the establishment of diplomatic ties, the two countries have deepened political mutual trust, achieved fruitful results in mutually beneficial cooperation, and expanded people-to-people exchanges, raising bilateral relations to new heights, Xi said. These achievements have benefited the two peoples and injected strong impetus into building a China-Pacific Island countries community with a shared future, said Xi. Noting that he attaches great importance to the development of China-Papua New Guinea relations, Xi said that he stands ready to work with Dadae to take the 50th anniversary of diplomatic relations as an opportunity to carry forward traditional friendship, strengthen exchanges and cooperation across various fields, and elevate the comprehensive strategic partnership between China and Papua New Guinea to a new level, so as to deliver greater benefits to the two peoples. For his part, Dadae said that over the past 50 years, bilateral relations have made significant progress, benefiting both countries and their peoples. Papua New Guinea cherishes the longstanding friendship with China, firmly upholds the one-China principle, and looks forward to taking the 50th anniversary of diplomatic relations as an opportunity to further deepen and advance bilateral relations, he said. On the same day, Chinese Premier Li Qiang also exchanged congratulations with Papua New Guinea's Prime Minister James Marape. China is willing to work with Papua New Guinea to take the 50th anniversary of diplomatic relations as an opportunity to promote high-quality Belt and Road cooperation and advance the comprehensive strategic partnership between China and Papua New Guinea, Li said in the message. For his part, Marape said that the Papua New Guinean government highly appreciates China's significant contributions to the country's economic and social development. Papua New Guinea will continue to uphold the one-China principle it has long adhered to, deepen mutually beneficial cooperation with China across various fields and advance the development of the comprehensive strategic partnership between the two countries, said Marape.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/12/content_WS6acccd9bc6d00ca5f9a0d9f0.html",
+      "title": "Xi, Papua New Guinea's governor-general exchange congratulations over 50th anniversary of diplomatic ties",
+      "published_at": "2026-10-11T16:00:00+00:00",
+      "source_text_chars": 2519,
+      "translated_text_chars": 2366
+    },
+    "quote_context": {
+      "evidence_quote": "exchanged congratulatory messages on Monday to mark the 50th anniversary of diplomatic relations between the two countries.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Xi Jinping",
+          "summary": "Praised China–Papua New Guinea ties and called for stronger exchanges and cooperation.",
+          "target": "China–Papua New Guinea relations",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "is ready to work with Dadae to use the 50th anniversary as an opportunity to carry forward traditional friendship, strengthen exchanges and cooperation"
+        },
+        {
+          "speaker": "Bob Dadae",
+          "summary": "Praised the relationship and reaffirmed Papua New Guinea’s adherence to the one-China principle.",
+          "target": "China–Papua New Guinea relations and the one-China principle",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Papua New Guinea cherishes its longstanding friendship with China, firmly upholds the one-China principle"
+        },
+        {
+          "speaker": "Li Qiang",
+          "summary": "Called for high-quality Belt and Road cooperation and advancement of the bilateral partnership.",
+          "target": "China–Papua New Guinea cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China is willing to work with Papua New Guinea to use the 50th anniversary of diplomatic relations as an opportunity to promote high-quality Belt and Road cooperation"
+        },
+        {
+          "speaker": "James Marape",
+          "summary": "Praised China’s contributions and supported continued cooperation and the bilateral partnership.",
+          "target": "China–Papua New Guinea cooperation",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Papua New Guinea will continue to uphold the one-China principle it has long adhered to, deepen mutually beneficial cooperation with China"
+        }
+      ]
+    },
+    "review_note": "Anniversary messages. Keep the four speakers distinct. A reaffirmation alone does not establish a territorial dispute.",
+    "quote_edits": {
+      "evidence_quote": "Chinese President Xi Jinping and Bob Dadae, governor-general of Papua New Guinea, on Monday exchanged congratulations on the 50th anniversary of diplomatic relations between the two countries.",
+      "viewpoints[0].evidence_quote": "Xi said that he stands ready to work with Dadae to take the 50th anniversary of diplomatic relations as an opportunity to carry forward traditional friendship, strengthen exchanges and cooperation across various fields",
+      "viewpoints[1].evidence_quote": "Papua New Guinea cherishes the longstanding friendship with China, firmly upholds the one-China principle",
+      "viewpoints[2].evidence_quote": "China is willing to work with Papua New Guinea to take the 50th anniversary of diplomatic relations as an opportunity to promote high-quality Belt and Road cooperation and advance the comprehensive strategic partnership between China and Papua New Guinea, Li said in the message."
+    }
+  },
+  {
+    "id": "d5ee947bcdfb5770931d",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202611/03/content_WS6ae98bb1c6d00ca5f9a0e103.html",
+    "reviewed_source_sha256": "f93ddfb20f7ee2aea72d62ea18550549aea20cdf33f0a16e6d6954126d1c090d",
+    "source_evidence_fingerprint": "d5e5db982f61a00acdc3e86f8f1506fe081dc8e78be3a694505ac49262afe135",
+    "reviewed_source_text": "BEIJING, Nov. 3 -- The People's Bank of China, the central bank, said Tuesday it will raise the foreign exchange reserve requirement ratio for financial institutions by 2 percentage points to 6 percent from Nov. 15, in a move to strengthen the management of forex liquidity.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/03/content_WS6ae98bb1c6d00ca5f9a0e103.html",
+      "title": "China's central bank to raise forex reserve requirement ratio for financial institutions",
+      "published_at": "2026-11-02T16:00:00+00:00",
+      "source_text_chars": 274,
+      "translated_text_chars": 303
+    },
+    "quote_context": {
+      "evidence_quote": "The move is intended to strengthen management of foreign exchange liquidity.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "People’s Bank of China",
+          "summary": "The central bank said the reserve-requirement increase is intended to strengthen management of foreign-exchange liquidity.",
+          "target": "Foreign-exchange liquidity management",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "The move is intended to strengthen management of foreign exchange liquidity."
+        }
+      ]
+    },
+    "review_note": "The November 3 announcement sets the November 15 reserve ratio at six percent, up two percentage points. Monetary liquidity management alone does not establish a security risk.",
+    "quote_edits": {
+      "evidence_quote": "The People's Bank of China, the central bank, said Tuesday it will raise the foreign exchange reserve requirement ratio for financial institutions by 2 percentage points to 6 percent from Nov. 15, in a move to strengthen the management of forex liquidity.",
+      "viewpoints[0].evidence_quote": "in a move to strengthen the management of forex liquidity."
+    }
   }
 ]

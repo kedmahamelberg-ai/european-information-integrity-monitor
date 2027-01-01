@@ -394,5 +394,114 @@
       "reason": "no_ai_in_saved_monitor_record"
     },
     "ai_announcement_review_version": 1
+  },
+  "d53424a33f9410c1d022": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/12/content_WS6acccd9bc6d00ca5f9a0d9f0.html",
+    "title": "Xi, Papua New Guinea's governor-general exchange congratulations over 50th anniversary of diplomatic ties",
+    "published_at": "2026-10-11T16:00:00+00:00",
+    "published_date": "2026-10-12",
+    "publication_precision": "day",
+    "id": "d53424a33f9410c1d022",
+    "classification_status": "provisional",
+    "english_summary": "Xi Jinping and Bob Dadae marked 50 years of China–Papua New Guinea diplomatic relations, citing progress and pledging stronger cooperation. Li Qiang and James Marape also exchanged messages, with both sides expressing support for advancing bilateral ties and the comprehensive strategic partnership.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "exchanged congratulatory messages on Monday to mark the 50th anniversary of diplomatic relations between the two countries.",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Xi Jinping",
+        "summary": "Praised China–Papua New Guinea ties and called for stronger exchanges and cooperation.",
+        "target": "China–Papua New Guinea relations",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "is ready to work with Dadae to use the 50th anniversary as an opportunity to carry forward traditional friendship, strengthen exchanges and cooperation"
+      },
+      {
+        "speaker": "Bob Dadae",
+        "summary": "Praised the relationship and reaffirmed Papua New Guinea’s adherence to the one-China principle.",
+        "target": "China–Papua New Guinea relations and the one-China principle",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Papua New Guinea cherishes its longstanding friendship with China, firmly upholds the one-China principle"
+      },
+      {
+        "speaker": "Li Qiang",
+        "summary": "Called for high-quality Belt and Road cooperation and advancement of the bilateral partnership.",
+        "target": "China–Papua New Guinea cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "China is willing to work with Papua New Guinea to use the 50th anniversary of diplomatic relations as an opportunity to promote high-quality Belt and Road cooperation"
+      },
+      {
+        "speaker": "James Marape",
+        "summary": "Praised China’s contributions and supported continued cooperation and the bilateral partnership.",
+        "target": "China–Papua New Guinea cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Papua New Guinea will continue to uphold the one-China principle it has long adhered to, deepen mutually beneficial cooperation with China"
+      }
+    ],
+    "confidence": 0.97,
+    "short_rationale": "The article reports anniversary messages praising bilateral relations and routine cooperation. It makes no substantive security, sovereignty, essential-system, or resilience proposition; references to the one-China principle are affirmations, not a territorial or sovereignty dispute.",
+    "ticker_message": "China and Papua New Guinea exchange messages marking 50 years of diplomatic relations.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 2519,
+    "translated_text_chars": 2366,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "d5ee947bcdfb5770931d": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/03/content_WS6ae98bb1c6d00ca5f9a0e103.html",
+    "title": "China's central bank to raise forex reserve requirement ratio for financial institutions",
+    "published_at": "2026-11-02T16:00:00+00:00",
+    "published_date": "2026-11-03",
+    "publication_precision": "day",
+    "id": "d5ee947bcdfb5770931d",
+    "classification_status": "provisional",
+    "english_summary": "The People’s Bank of China will raise financial institutions’ foreign exchange reserve requirement ratio by 2 percentage points to 6 percent starting Nov. 15, aiming to strengthen management of foreign exchange liquidity.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "The move is intended to strengthen management of foreign exchange liquidity.",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "People’s Bank of China",
+        "summary": "The central bank said the reserve-requirement increase is intended to strengthen management of foreign-exchange liquidity.",
+        "target": "Foreign-exchange liquidity management",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "The move is intended to strengthen management of foreign exchange liquidity."
+      }
+    ],
+    "confidence": 0.91,
+    "short_rationale": "This is a reported routine monetary-policy adjustment. The article does not identify a concrete security risk, strategic vulnerability, or resilience action.",
+    "ticker_message": "China’s central bank raises the foreign-exchange reserve requirement ratio to 6 percent.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 274,
+    "translated_text_chars": 303,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
   }
 }
