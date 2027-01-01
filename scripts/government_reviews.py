@@ -374,6 +374,12 @@ def reviewed_quote_patch(item, correction, *, legacy_excerpt=False, prior_viewpo
             speaker="White paper on vocational education in China", speaker_sentiment="neutral",
             summary="New skilled workers in China had an average of 14.35 years of education.",
             target="Education of newly qualified skilled workers")
+    if (item.get("id"), digest) == ("eb04eebf81fed0c2d03e", "aca61834529146b9e66e69c62d6e7268df31089effa055f45e4c20ff374be450"):
+        if ("dispatch_before" not in correction or
+                [r.get("entity_code") for r in after["roles"]] != ["USA", "CUB"]):
+            return None
+        after["roles"] = [dict(after["roles"][0], role="projecting_power",
+            rationale="The White House reports that the US president ordered strikes in response to a perceived threat.")]
     if {key: item.get(key) for key in before} not in (before, after):
         return None
     patch = {**after, "source_text_sha256": digest}
@@ -472,6 +478,23 @@ def reviewed_quote_patch(item, correction, *, legacy_excerpt=False, prior_viewpo
                 ai_announcement=dict(status="included", evidence_quote=patch["evidence_quote"],
                     headline="45 countries call for AI in vocational teaching",
                     summary="In Tianjin, 45 countries jointly released a vocational education framework that calls for using AI to improve teaching. China led its development. The framework also calls for schools and employers to develop teaching materials and build teaching teams together."))
+        elif key == ("aec740c964393c8ae4f6", "f93960450046d2049bad3463155770a5e22817e66adeb4854e92a30618c40e41"):
+            keep = ["technology_supply_chains", "water", "civil_protection", "climate_environment"]
+            if (not isinstance(prior, dict) or prior.get("topics") != keep + ["cyber", "sovereignty_borders"]
+                    or item.get("primary_narrative") != keep[0] or not item.get("related")
+                    or "develop a National Strategy" not in patch["evidence_quote"]):
+                return None
+            revised = dict(topics=keep, secondary_narratives=keep[1:],
+                ticker_message="New US law requires Commerce to develop a national supply chain strategy.",
+                short_rationale="Congress requires the Commerce Department to form a working group and develop a national strategy for critical supply chains and manufacturing. Another law restricts connected vehicles and components based on origin or control. Water projects cover flood risk management, navigation, hurricane and storm damage reduction, and ecosystem restoration.")
+        elif key == ("eb04eebf81fed0c2d03e", "aca61834529146b9e66e69c62d6e7268df31089effa055f45e4c20ff374be450"):
+            if (not isinstance(prior, dict) or item.get("topics") != ['military_defence', 'armed_conflict', 'nuclear_cbrn', 'sovereignty_borders', 'diplomacy_alliances', 'critical_infrastructure']
+                    or "ordered strikes that neutralized the danger" not in patch["evidence_quote"]):
+                return None
+            revised = dict(
+                ticker_message="White House says Trump ordered strikes in response to a threat from Cuban drones.",
+                english_summary="The White House said President Trump ordered strikes after Cuban drones threatened US communities, military bases and nuclear plants. It criticized Democrats who questioned the threat or opposed US action.",
+                short_rationale="The White House reports military strikes and a threat to US territory, including military bases and nuclear power plants. It says leaders at the Shield of the Americas backed Trump’s action and jointly recognized US security concerns.")
         elif key == ("da37a41d4809bfbcbb2f", "9757a035cc1ea05b0e870922a5749900fb8d5ef7a26c7887ed958e2c8c43f4d0"):
             if (not isinstance(prior, dict) or prior.get("topics") != ["economic_financial_security", "diplomacy_alliances"]
                     or item.get("topic_evidence") or item.get("recovered_topic_evidence") or item.get("roles")
@@ -2518,6 +2541,22 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             continue
         if "quote_edits" in correction:
             patch = reviewed_quote_patch(item, correction)
+            if patch and item["id"] == "aec740c964393c8ae4f6" and not public:
+                # The original recovered labels cite the same import restriction.
+                # Never remove fresh evidence or expose retained fields publicly.
+                original = correction["quote_context"]["evidence_quote"]
+                extra = dict(cyber=original, sovereignty_borders=original)
+                checks = item.get("topic_evidence")
+                if (item.get("recovered_topic_evidence") not in (extra, {})
+                        or hashlib.sha256(json.dumps(checks, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+                            not in ("425d2696056f8e4f1947f0f004baccb8b1a2dbaa6c2ce63773cb8867068c653d",
+                                    "5ac9f628036b0262c03f6116e717328f027a40a5d6a70d53cfe5d3f9f7f27739")):
+                    patch = None
+                else:
+                    body = correction["reviewed_source_text"]
+                    water = body[body.index("H.R. 11424,"):body.index("; and S. 257,")]
+                    patch.update(recovered_topic_evidence={}, topic_evidence=dict(
+                        checks, water=water, civil_protection=water, climate_environment=water))
             if patch and 'bill_evidence' in correction:
                 # Restore one complete provision per topic. Private evidence
                 # is never copied into the public projection.

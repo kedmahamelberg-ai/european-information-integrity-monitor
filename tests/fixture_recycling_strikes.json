@@ -1,0 +1,259 @@
+{
+  "e0572e9314495d5391ef": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/17/content_WS6afc0859c6d00ca5f9a0e5a3.html",
+    "title": "China issues guideline on renewable resources recycling system",
+    "published_at": "2026-11-16T16:00:00+00:00",
+    "published_date": "2026-11-17",
+    "publication_precision": "day",
+    "id": "e0572e9314495d5391ef",
+    "classification_status": "provisional",
+    "english_summary": "Nine government departments issued a guideline with 16 tasks to strengthen China’s renewable-resource recycling system, including recycling electric vehicles, batteries and photovoltaic products, adopting locally suitable models, and improving links across the recycling and reuse chain.",
+    "relevance": "related",
+    "topics": [
+      "critical_minerals_resources",
+      "climate_environment",
+      "technology_supply_chains"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "The guideline calls for addressing weak links in power-battery recycling, improving the recycling and utilization system for photovoltaic equipment, and ensuring smooth flows throughout the chain of design, manufacturing, application, recycling, dismantling and reuse.",
+    "roles": [
+      {
+        "entity": "China",
+        "entity_code": "CHN",
+        "role": "readiness",
+        "evidence_quote": "The guideline calls for addressing weak links in power-battery recycling, improving the recycling and utilization system for photovoltaic equipment",
+        "rationale": "The policy strengthens recycling systems for batteries and photovoltaic equipment, supporting resource recovery and resilience in related technology supply chains."
+      }
+    ],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Nine Chinese government departments",
+        "summary": "The guideline seeks to strengthen renewable-resource recycling, including recycling systems for electric-vehicle batteries and photovoltaic products.",
+        "target": "China’s recycling system and renewable-resource industries",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Nine Chinese government departments have issued a guideline to further develop the renewable resources recycling system"
+      }
+    ],
+    "confidence": 0.84,
+    "short_rationale": "The guideline is a concrete resilience measure for recycling strategic battery and photovoltaic materials and addressing weak links in their recycling chains.",
+    "ticker_message": "China issues guidelines to strengthen battery, photovoltaic and other renewable-resource recycling systems.",
+    "related": true,
+    "primary_narrative": "critical_minerals_resources",
+    "secondary_narratives": [
+      "climate_environment",
+      "technology_supply_chains"
+    ],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 1389,
+    "translated_text_chars": 1325,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "e1903fc1633a237da752": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/13/content_WS6ace3161c6d00ca5f9a0da82.html",
+    "title": "Xi meets Togo's president of Council of Ministers, elevating bilateral ties to community with shared future for new era",
+    "published_at": "2026-10-12T16:00:00+00:00",
+    "published_date": "2026-10-13",
+    "publication_precision": "day",
+    "id": "e1903fc1633a237da752",
+    "classification_status": "provisional",
+    "english_summary": "Xi Jinping and Faure Gnassingbé agreed to elevate China-Togo relations to a community with a shared future. They discussed trade, industrial cooperation and multilateral coordination, while Xi outlined four principles for resolving African hotspot issues.",
+    "relevance": "related",
+    "topics": [
+      "diplomacy_alliances",
+      "armed_conflict",
+      "sovereignty_borders"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "Xi put forward four principles for the constructive participation of all parties in resolving hotspot issues in Africa.",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Xi Jinping",
+        "summary": "Called for Africa-led resolution of regional issues, respect for sovereignty and territorial integrity, cessation of hostilities, and attention to immediate security and long-term development.",
+        "target": "Parties involved in resolving hotspot issues in Africa",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "It is essential to uphold mutual respect, hold extensive consultations, seek common ground while setting aside differences, and practice mutual understanding and accommodation."
+      },
+      {
+        "speaker": "Faure Essozimna Gnassingbé",
+        "summary": "Endorsed Xi's principles for participation in resolving African hotspot issues and supported multilateral cooperation and peace and stability.",
+        "target": "China and parties addressing global and regional challenges",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Faure said Togo fully agreed with the important principles Xi had proposed for the constructive participation of all parties in resolving hotspot issues in Africa."
+      }
+    ],
+    "confidence": 0.92,
+    "short_rationale": "The report advances positions on resolving African conflicts, including cessation of hostilities and respect for affected countries’ sovereignty and territorial integrity. It also reports separate Chinese and Togolese positions. The bilateral cooperation and trade discussion alone would not establish security relevance.",
+    "ticker_message": "China and Togo endorse principles for African conflict resolution, including sovereignty, consultation and ending hostilities.",
+    "related": true,
+    "primary_narrative": "diplomacy_alliances",
+    "secondary_narratives": [
+      "armed_conflict",
+      "sovereignty_borders"
+    ],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 4283,
+    "translated_text_chars": 4239,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "aec740c964393c8ae4f6": {
+    "country": "United States",
+    "country_code": "US",
+    "url": "https://www.whitehouse.gov/briefings-statements/2026/12/president-trump-signed-7-congressional-bills-into-law/",
+    "title": "President Trump Signed 7 Congressional Bills Into Law",
+    "published_at": "2026-12-31T15:00:50+00:00",
+    "published_date": "2026-12-31",
+    "publication_precision": "instant",
+    "id": "aec740c964393c8ae4f6",
+    "classification_status": "provisional",
+    "english_summary": "President Trump signed seven congressional bills into law on December 30, 2026, covering a Congressional Gold Medal, dental workforce grants, NASA authorization, connected-vehicle security restrictions, water projects and supply-chain resilience, among other measures.",
+    "evidence_status": "reported",
+    "evidence_quote": "H.R. 8730, the “Connected Vehicle Security Act of 2026,” which prohibits the importation, sale, or introduction into the United States of connected motor vehicles and related hardware and software that is controlled by or originates in certain adversarial countries;",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "The White House",
+        "summary": "The White House reports that the President signed seven bills into law, including restrictions on connected vehicles from certain adversarial countries and measures on water projects and supply-chain resilience.",
+        "target": "The enacted bills and their stated provisions",
+        "speaker_sentiment": "neutral",
+        "evidence_quote": "Briefings & Statements President Trump Signed 7 Congressional Bills Into Law The White House December 31, 2026 On Wednesday, December 30, 2026, the President signed into law:"
+      }
+    ],
+    "confidence": 0.94,
+    "short_rationale": "The signed supply-chain law requires a federal working group and national strategy on critical supply-chain resilience and manufacturing. The water-resources law authorizes projects for flood, hurricane and storm damage risk reduction and ecosystem restoration, supporting water, civil protection and climate/environment. The connected-vehicle law bars vehicles and related hardware or software controlled by or originating in certain adversarial countries, addressing cybersecurity risk and strategic control over imports.",
+    "ticker_message": "Trump signed laws establishing a supply-chain resilience strategy and restricting connected vehicles from adversarial countries.",
+    "topics": [
+      "technology_supply_chains",
+      "water",
+      "civil_protection",
+      "climate_environment",
+      "cyber",
+      "sovereignty_borders"
+    ],
+    "relevance": "related",
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4",
+    "related": true,
+    "primary_narrative": "technology_supply_chains",
+    "secondary_narratives": [
+      "water",
+      "civil_protection",
+      "climate_environment",
+      "cyber",
+      "sovereignty_borders"
+    ],
+    "classifier_prompt_version": "government-hybrid-7",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 1858,
+    "translated_text_chars": 1858,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_explicit_ai_reference"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "eb04eebf81fed0c2d03e": {
+    "country": "United States",
+    "country_code": "US",
+    "url": "https://www.whitehouse.gov/releases/2026/12/democrats-defend-communist-cuba-a-state-sponsor-of-terrorism-90-miles-from-our-shores/",
+    "title": "Democrats Defend Communist Cuba — a State Sponsor of Terrorism 90 Miles from Our Shores",
+    "published_at": "2026-12-31T20:00:31+00:00",
+    "published_date": "2026-12-31",
+    "publication_precision": "instant",
+    "id": "eb04eebf81fed0c2d03e",
+    "english_summary": "The White House defended President Trump’s strikes on Cuba’s unmanned weapons systems, saying they neutralized threats to U.S. communities, military bases and nuclear plants. It criticized Democrats who opposed the action and called Cuba a national security threat.",
+    "evidence_status": "alleged",
+    "evidence_quote": "When Cuba’s unmanned weapons systems threatened American communities, military bases, and nuclear plants, President Trump ordered strikes that neutralized the danger — declaring that America will never be “threatened in our own hemisphere.”",
+    "roles": [
+      {
+        "entity": "United States",
+        "entity_code": "USA",
+        "role": "readiness",
+        "evidence_quote": "When Cuba’s unmanned weapons systems threatened American communities, military bases, and nuclear plants, President Trump ordered strikes that neutralized the danger — declaring that America will never be “threatened in our own hemisphere.”",
+        "rationale": "The passage reports a presidential order to neutralize a danger to U.S. communities, military bases, and nuclear plants."
+      },
+      {
+        "entity": "Cuba",
+        "entity_code": "CUB",
+        "role": "under_pressure",
+        "evidence_quote": "When Cuba’s unmanned weapons systems threatened American communities, military bases, and nuclear plants, President Trump ordered strikes that neutralized the danger — declaring that America will never be “threatened in our own hemisphere.”",
+        "rationale": "The article reports U.S. strikes against the danger associated with Cuba’s unmanned weapons systems."
+      }
+    ],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "The White House",
+        "summary": "Claims Cuba’s drone program posed a threat to U.S. communities, military bases, and nuclear plants, and says President Trump ordered strikes to neutralize it.",
+        "target": "Cuba’s unmanned weapons systems and the danger they allegedly posed to the United States",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "When Cuba’s unmanned weapons systems threatened American communities, military bases, and nuclear plants, President Trump ordered strikes that neutralized the danger — declaring that America will never be “threatened in our own hemisphere.”"
+      },
+      {
+        "speaker": "Democrats cited in the release",
+        "summary": "Several Democrats dispute the administration’s characterization of Cuba as a threat or oppose further U.S. action, while some call for negotiations or an end to the embargo.",
+        "target": "U.S. action against Cuba and the characterization of Cuba as a national-security threat",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "Bernie Sanders, a longtime defender of the Castro regime, insisted that Cuba “does not pose a national security risk to the United States” — a claim echoed by Sen."
+      }
+    ],
+    "confidence": 0.86,
+    "short_rationale": "The source describes U.S. military strikes against Cuban unmanned weapons systems said to threaten American communities, military bases, and nuclear plants. The stated threat to nuclear plants and the strikes support nuclear/CBRN and critical-infrastructure relevance; the weapons and strikes support defence and armed-conflict relevance. The statement that America would not be threatened in its own hemisphere asserts a territorial-security concern. Shield of the Americas leaders’ joint recognition of U.S. security concerns supports diplomacy and alliances.",
+    "ticker_message": "Trump ordered strikes against Cuban unmanned weapons systems described as threatening U.S. communities, bases and nuclear plants.",
+    "topics": [
+      "military_defence",
+      "armed_conflict",
+      "nuclear_cbrn",
+      "sovereignty_borders",
+      "diplomacy_alliances",
+      "critical_infrastructure"
+    ],
+    "relevance": "related",
+    "topic_contract_version": "government-topics-2",
+    "topic_review_version": "government-topic-review-4",
+    "related": true,
+    "primary_narrative": "military_defence",
+    "secondary_narratives": [
+      "armed_conflict",
+      "nuclear_cbrn",
+      "sovereignty_borders",
+      "diplomacy_alliances",
+      "critical_infrastructure"
+    ],
+    "classification_status": "provisional",
+    "classifier_prompt_version": "government-hybrid-7",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 3732,
+    "translated_text_chars": 3732,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_explicit_ai_reference"
+    },
+    "ai_announcement_review_version": 1
+  }
+}

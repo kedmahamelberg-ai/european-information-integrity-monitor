@@ -1,0 +1,199 @@
+[
+  {
+    "id": "e0572e9314495d5391ef",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202611/17/content_WS6afc0859c6d00ca5f9a0e5a3.html",
+    "reviewed_source_sha256": "a663857199bc2673e648ef433b67248ae5f8a950a697e2bb650efdf0b1aca4ba",
+    "source_evidence_fingerprint": "347dd285528dccdf878251cc2083e9d3869b7dc50573d6192d58fd13aeb1bda8",
+    "reviewed_source_text": "BEIJING, Nov. 17 -- Nine Chinese government departments released a guideline aimed at further advancing the construction of the renewable resources recycling system and promoting high-quality development of the recycling industry, the Ministry of Commerce (MOC) said Tuesday. The document sets out 16 key tasks including promoting the application of typical recycling models, strengthening the recycling and dismantling of solid waste from the products of the \"new three,\" namely electric vehicles, lithium-ion batteries and photovoltaic products, and facilitating quality improvement and upgrading of the recycling sector. The guideline instructs localities to select and apply typical recycling models suited to local conditions for different categories, including multi-category comprehensive renewable resources, bulky waste furniture and discarded home appliances. It also makes overall arrangements for the recycling and utilization of solid waste from the \"new three\" products and calls for addressing weak links in power battery recycling, improving the recycling and utilization system for photovoltaic equipment, and ensuring smooth flows along the entire chain of \"design, manufacturing, application, recycling, dismantling and reuse.\" The nine departments include the MOC, the National Development and Reform Commission, and the Ministry of Industry and Information Technology.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/17/content_WS6afc0859c6d00ca5f9a0e5a3.html",
+      "title": "China issues guideline on renewable resources recycling system",
+      "published_at": "2026-11-16T16:00:00+00:00",
+      "source_text_chars": 1389,
+      "translated_text_chars": 1325
+    },
+    "quote_context": {
+      "evidence_quote": "The guideline calls for addressing weak links in power-battery recycling, improving the recycling and utilization system for photovoltaic equipment, and ensuring smooth flows throughout the chain of design, manufacturing, application, recycling, dismantling and reuse.",
+      "roles": [
+        {
+          "entity": "China",
+          "entity_code": "CHN",
+          "role": "readiness",
+          "evidence_quote": "The guideline calls for addressing weak links in power-battery recycling, improving the recycling and utilization system for photovoltaic equipment",
+          "rationale": "The policy strengthens recycling systems for batteries and photovoltaic equipment, supporting resource recovery and resilience in related technology supply chains."
+        }
+      ],
+      "viewpoints": [
+        {
+          "speaker": "Nine Chinese government departments",
+          "summary": "The guideline seeks to strengthen renewable-resource recycling, including recycling systems for electric-vehicle batteries and photovoltaic products.",
+          "target": "China’s recycling system and renewable-resource industries",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Nine Chinese government departments have issued a guideline to further develop the renewable resources recycling system"
+        }
+      ]
+    },
+    "review_note": "Retain the literal descriptions of battery and photovoltaic equipment recycling and the authorities issuing the guideline.",
+    "quote_edits": {
+      "evidence_quote": "It also makes overall arrangements for the recycling and utilization of solid waste from the \"new three\" products and calls for addressing weak links in power battery recycling, improving the recycling and utilization system for photovoltaic equipment, and ensuring smooth flows along the entire chain of \"design, manufacturing, application, recycling, dismantling and reuse.\"",
+      "roles[0].evidence_quote": "addressing weak links in power battery recycling, improving the recycling and utilization system for photovoltaic equipment",
+      "viewpoints[0].evidence_quote": "Nine Chinese government departments released a guideline aimed at further advancing the construction of the renewable resources recycling system and promoting high-quality development of the recycling industry, the Ministry of Commerce (MOC) said Tuesday."
+    }
+  },
+  {
+    "id": "e1903fc1633a237da752",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202610/13/content_WS6ace3161c6d00ca5f9a0da82.html",
+    "reviewed_source_sha256": "4812bcf918f0f7a8bbf28bbdaab57637b2674a1f70bf8846a6a6b701cc0163b9",
+    "source_evidence_fingerprint": "4f4eac184db3c15188136f5a51210ca9136b29b3bd84e3142a67c486dbda3244",
+    "reviewed_source_text": "Chinese President Xi Jinping meets with President of the Council of Ministers of Togo Faure Essozimna Gnassingbé, who is on an official visit to China, at the Great Hall of the People in Beijing, capital of China, Oct. 13, 2026. [Photo/Xinhua] BEIJING, Oct. 13 -- Chinese President Xi Jinping met with President of the Council of Ministers of Togo Faure Essozimna Gnassingbé in Beijing on Tuesday, during which the two leaders announced the elevation of bilateral relations to a China-Togo community with a shared future for the new era. Xi pointed out that the traditional China-Togo friendship was personally forged by leaders of an older generation of both countries, enjoying a solid foundation and growing ever stronger with the passage of time. China and Togo share aligned visions for friendly cooperation and enjoy broad prospects ahead, Xi said. Xi called on the two sides to further enhance exchanges at all levels between the two parties and the two countries, deepen the sharing of experiences in governance, and firmly support each other on issues concerning core interests and major concerns. China welcomes Togo to effectively utilize measures such as China's zero-tariff policy and the \"green channel\" for products exported to China, further enhance its role as a regional hub for trade and logistics, and facilitate the entry of more distinctive local and regional products into the Chinese market, Xi added. Xi noted that China appreciates Togo's efforts to expand the cross-border use of the RMB and is willing to strengthen cooperation with Togo in new energy, digital intelligence and other fields to support Togo's industrialization process. Noting that China and Togo share similar positions on international and regional affairs, Xi also called on the two sides to enhance multilateral coordination. Xi put forward four principles for the constructive participation of all parties in the settlement of hotspot issues in Africa. First, adhering to the principle of \"Africa-led.\" The African people are the true masters of Africa and should play a central role in regional affairs, Xi said. Second, upholding fairness and justice. All participating parties should abide by the purposes and principles of the United Nations Charter and respect the sovereignty and territorial integrity of the countries concerned, he noted. Third, promoting ceasing hostilities for peace. Wars and unilateral sanctions cannot fundamentally resolve conflicts between countries. It is imperative to uphold mutual respect, conduct extensive consultations, seek common ground while shelving differences, and practice mutual understanding and accommodation. Fourth, addressing both symptoms and root causes. Efforts should focus on immediate security while planning for long-term development, Xi said. Faure, who is on an official visit to China, said that during his visit, he personally witnessed the remarkable achievements of Chinese modernization and the extensive promotion of fine traditional Chinese culture under the leadership of President Xi, and gained a deeper understanding of China's governance philosophy and the key to success. Noting that next year marks the 55th anniversary of the establishment of diplomatic relations between the two countries, he said Togo is willing to enhance mutual trust with China, strengthen dialogue and communication, deepen enduring and mutually beneficial cooperation to jointly build a Togo-China community with a shared future for the new era, and better benefit the two peoples. The Togolese side fully agrees with the important principles proposed by President Xi for the constructive participation of all parties in the settlement of hotspot issues in Africa, Faure said. He expressed Togolese appreciation for China on its significant role in maintaining world peace and stability and jointly addressing global challenges, as well as the willingness to strengthen multilateral cooperation with China, jointly uphold multilateralism, and safeguard the interests of developing countries. Chinese President Xi Jinping meets with President of the Council of Ministers of Togo Faure Essozimna Gnassingbé, who is on an official visit to China, at the Great Hall of the People in Beijing, capital of China, Oct. 13, 2026. [Photo/Xinhua]",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/13/content_WS6ace3161c6d00ca5f9a0da82.html",
+      "title": "Xi meets Togo's president of Council of Ministers, elevating bilateral ties to community with shared future for new era",
+      "published_at": "2026-10-12T16:00:00+00:00",
+      "source_text_chars": 4283,
+      "translated_text_chars": 4239
+    },
+    "quote_context": {
+      "evidence_quote": "Xi put forward four principles for the constructive participation of all parties in resolving hotspot issues in Africa.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Xi Jinping",
+          "summary": "Called for Africa-led resolution of regional issues, respect for sovereignty and territorial integrity, cessation of hostilities, and attention to immediate security and long-term development.",
+          "target": "Parties involved in resolving hotspot issues in Africa",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "It is essential to uphold mutual respect, hold extensive consultations, seek common ground while setting aside differences, and practice mutual understanding and accommodation."
+        },
+        {
+          "speaker": "Faure Essozimna Gnassingbé",
+          "summary": "Endorsed Xi's principles for participation in resolving African hotspot issues and supported multilateral cooperation and peace and stability.",
+          "target": "China and parties addressing global and regional challenges",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Faure said Togo fully agreed with the important principles Xi had proposed for the constructive participation of all parties in resolving hotspot issues in Africa."
+        }
+      ]
+    },
+    "review_note": "Restore the exact conflict resolution principles and the Togolese position.",
+    "quote_edits": {
+      "evidence_quote": "Xi put forward four principles for the constructive participation of all parties in the settlement of hotspot issues in Africa.",
+      "viewpoints[0].evidence_quote": "It is imperative to uphold mutual respect, conduct extensive consultations, seek common ground while shelving differences, and practice mutual understanding and accommodation.",
+      "viewpoints[1].evidence_quote": "The Togolese side fully agrees with the important principles proposed by President Xi for the constructive participation of all parties in the settlement of hotspot issues in Africa, Faure said."
+    }
+  },
+  {
+    "id": "aec740c964393c8ae4f6",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://www.whitehouse.gov/briefings-statements/2026/12/president-trump-signed-7-congressional-bills-into-law/",
+    "reviewed_source_sha256": "f93960450046d2049bad3463155770a5e22817e66adeb4854e92a30618c40e41",
+    "source_evidence_fingerprint": "b6f505943c4a763a4ed8c344effb0178086099d4aa7c242892597b119057a842",
+    "reviewed_source_text": "Briefings & Statements President Trump Signed 7 Congressional Bills Into Law The White House December 31, 2026 On Wednesday, December 30, 2026, the President signed into law: H.R. 1628, the “761st Tank Battalion Congressional Gold Medal Act,” which awards a Congressional Gold Medal to the 761st Tank Battalion, collectively, in recognition of their crucial role in the success of Allied Forces in Europe and for the example they set as the first Black soldiers to go to war as part of an American armored unit; H.R. 2001, the “Action for Dental Health Act,” which authorizes a program of grants to States to address dental workforce needs; H.R. 5182, which makes technical amendments related to title 54, United States Code, National Park Service and Related Programs, as necessary to keep the title in the Code current and improve the clarity of enacted statute; H.R. 7273, the “NASA Authorization Act,” which reauthorizes the National Aeronautics and Space Administration for Fiscal Year 2027; H.R. 8730, the “Connected Vehicle Security Act of 2026,” which prohibits the importation, sale, or introduction into the United States of connected motor vehicles and related hardware and software that is controlled by or originates in certain adversarial countries; H.R. 11424, the “Sam Graves Water Resources Development Act of 2026,” which authorizes construction of Army Corps of Engineers water resources projects for flood risk management, navigation, hurricane and storm damage risk reduction, and ecosystem restoration; modifies previously authorized projects; and contains other water related provisions; and S. 257, the “Promoting Resilient Supply Chains Act of 2025,” which requires the Department of Commerce to establish a Supply Chain Resilience Working Group, and develop a National Strategy on critical supply chain resiliency and manufacturing.",
+    "reviewed_identity": {
+      "url": "https://www.whitehouse.gov/briefings-statements/2026/12/president-trump-signed-7-congressional-bills-into-law/",
+      "title": "President Trump Signed 7 Congressional Bills Into Law",
+      "published_at": "2026-12-31T15:00:50+00:00",
+      "source_text_chars": 1858,
+      "translated_text_chars": 1858
+    },
+    "quote_context": {
+      "evidence_quote": "H.R. 8730, the “Connected Vehicle Security Act of 2026,” which prohibits the importation, sale, or introduction into the United States of connected motor vehicles and related hardware and software that is controlled by or originates in certain adversarial countries;",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "The White House",
+          "summary": "The White House reports that the President signed seven bills into law, including restrictions on connected vehicles from certain adversarial countries and measures on water projects and supply-chain resilience.",
+          "target": "The enacted bills and their stated provisions",
+          "speaker_sentiment": "neutral",
+          "evidence_quote": "Briefings & Statements President Trump Signed 7 Congressional Bills Into Law The White House December 31, 2026 On Wednesday, December 30, 2026, the President signed into law:"
+        }
+      ]
+    },
+    "review_note": "Distinguish the December 30 signing from December 31 publication. Commerce must develop a strategy. Vehicle origin restrictions alone establish neither a cyber hazard nor a territorial claim.",
+    "quote_edits": {
+      "evidence_quote": "S. 257, the “Promoting Resilient Supply Chains Act of 2025,” which requires the Department of Commerce to establish a Supply Chain Resilience Working Group, and develop a National Strategy on critical supply chain resiliency and manufacturing."
+    },
+    "dispatch_before": {
+      "ticker_message": "Trump signed laws establishing a supply-chain resilience strategy and restricting connected vehicles from adversarial countries.",
+      "short_rationale": "The signed supply-chain law requires a federal working group and national strategy on critical supply-chain resilience and manufacturing. The water-resources law authorizes projects for flood, hurricane and storm damage risk reduction and ecosystem restoration, supporting water, civil protection and climate/environment. The connected-vehicle law bars vehicles and related hardware or software controlled by or originating in certain adversarial countries, addressing cybersecurity risk and strategic control over imports.",
+      "topics": [
+        "technology_supply_chains",
+        "water",
+        "civil_protection",
+        "climate_environment",
+        "cyber",
+        "sovereignty_borders"
+      ],
+      "secondary_narratives": [
+        "water",
+        "civil_protection",
+        "climate_environment",
+        "cyber",
+        "sovereignty_borders"
+      ]
+    }
+  },
+  {
+    "id": "eb04eebf81fed0c2d03e",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://www.whitehouse.gov/releases/2026/12/democrats-defend-communist-cuba-a-state-sponsor-of-terrorism-90-miles-from-our-shores/",
+    "reviewed_source_sha256": "aca61834529146b9e66e69c62d6e7268df31089effa055f45e4c20ff374be450",
+    "source_evidence_fingerprint": "85391ba2483a2abd278c1cf9e33253b4a74d108ab456b0be48fe576913374972",
+    "reviewed_source_text": "Releases Democrats Defend Communist Cuba — a State Sponsor of Terrorism 90 Miles from Our Shores The White House December 31, 2026 Democrats are siding with a communist regime and state sponsor of terrorism that jails dissidents, harbors terrorists, and gives our adversaries a foothold 90 miles from the American homeland. After President Donald J. Trump took decisive action to safeguard national security and neutralize Cuba’s drone program, Democrats rushed to defend a ruthless dictatorship over the American people. Democrats are parroting Havana’s propaganda: Sen. Mark Kelly dismissed Cuba’s attack drones as “sort of like the new rifle” and said Americans “should not be shocked that Cuba is building some drones,” claiming they are “not a threat.” Rep. Rashida Tlaib declared that Cuba “is not a threat to our country. Trump is,” and labeled U.S. action “imperial aggression.” In Havana, Rep. Mark Pocan described U.S. pressure on Cuba as a “silent Gaza” and, when asked whether he wanted the dictatorship gone, said American involvement “would be no different than what Russia’s doing in Ukraine.” Rep. Pramila Jayapal and Rep. Jonathan Jackson, after meeting with regime officials, called longstanding U.S. policy “effectively an economic bombing” and said the remaining obstacles “rest with the United States.” Jayapal later vowed that Democrats would “stop” any further action and boasted of her travel to the island. The Democrat Socialists of America — several of whose members will join Democrats in the new Congress — hailed communist Cuba as “an example of an alternative to U.S. capitalism,” declared “we stand with them,” and accused the United States of “committing genocide.” Sen. Chuck Schumer pledged to “hold this Administration accountable” for acting against threats 90 miles from the U.S. Rep. Robert Garcia promised to reverse President Trump’s decisive action, while demanding an end to the “inhumane embargo” and “direct negotiations” with Cuban communists. Rep. Delia Ramirez similarly demanded lifting the embargo. Rep. Ilhan Omar blamed “decades of U.S. hostility and a cruel blockade” for communist Cuba’s conditions, while Rep. Alexandria Ocasio-Cortez lamented that longstanding U.S. policy “has left Cubans without food, water, or power.” Sen. Bernie Sanders, a longtime defender of the Castro regime, insisted that Cuba “does not pose a national security risk to the United States” — a claim echoed by Sen. Jeff Merkley. Sen. Tim Kaine vowed to “do everything in my power to stop” further action to protect our homeland from threats. Sen. Mark Warner dismissed weapons of autonomous warfare hosted by a hostile regime just minutes from our territory as “a few boxes of drones in a warehouse in Havana.” Several House Democrats traveled to Havana earlier this year on sponsor-paid trips and met with communist ruler Miguel Díaz-Canel. President Trump crushed the threat Democrats ignored. When Cuba’s unmanned weapons systems threatened American communities, military bases, and nuclear plants, President Trump ordered strikes that neutralized the danger — declaring that America will never be “threatened in our own hemisphere.” White House Chief of Staff Stephen Miller warned that unmanned attack drones 90 miles from U.S. shores “are a clear and present danger.” U.S. Ambassador to the United Nations Mike Waltz noted the expansion of Chinese and Russian spy sites in Cuba under the Biden Administration. Leaders at the Shield of the Americas rallied behind President Trump’s action and jointly recognized U.S. security concerns. The contrast could not be clearer: President Trump moved to eliminate a threat on America’s doorstep, while Democrats are defending the regime that created it.",
+    "reviewed_identity": {
+      "url": "https://www.whitehouse.gov/releases/2026/12/democrats-defend-communist-cuba-a-state-sponsor-of-terrorism-90-miles-from-our-shores/",
+      "title": "Democrats Defend Communist Cuba — a State Sponsor of Terrorism 90 Miles from Our Shores",
+      "published_at": "2026-12-31T20:00:31+00:00",
+      "source_text_chars": 3732,
+      "translated_text_chars": 3732
+    },
+    "quote_context": {
+      "evidence_quote": "When Cuba’s unmanned weapons systems threatened American communities, military bases, and nuclear plants, President Trump ordered strikes that neutralized the danger — declaring that America will never be “threatened in our own hemisphere.”",
+      "roles": [
+        {
+          "entity": "United States",
+          "entity_code": "USA",
+          "role": "readiness",
+          "evidence_quote": "When Cuba’s unmanned weapons systems threatened American communities, military bases, and nuclear plants, President Trump ordered strikes that neutralized the danger — declaring that America will never be “threatened in our own hemisphere.”",
+          "rationale": "The passage reports a presidential order to neutralize a danger to U.S. communities, military bases, and nuclear plants."
+        },
+        {
+          "entity": "Cuba",
+          "entity_code": "CUB",
+          "role": "under_pressure",
+          "evidence_quote": "When Cuba’s unmanned weapons systems threatened American communities, military bases, and nuclear plants, President Trump ordered strikes that neutralized the danger — declaring that America will never be “threatened in our own hemisphere.”",
+          "rationale": "The article reports U.S. strikes against the danger associated with Cuba’s unmanned weapons systems."
+        }
+      ],
+      "viewpoints": [
+        {
+          "speaker": "The White House",
+          "summary": "Claims Cuba’s drone program posed a threat to U.S. communities, military bases, and nuclear plants, and says President Trump ordered strikes to neutralize it.",
+          "target": "Cuba’s unmanned weapons systems and the danger they allegedly posed to the United States",
+          "speaker_sentiment": "negative",
+          "evidence_quote": "When Cuba’s unmanned weapons systems threatened American communities, military bases, and nuclear plants, President Trump ordered strikes that neutralized the danger — declaring that America will never be “threatened in our own hemisphere.”"
+        },
+        {
+          "speaker": "Democrats cited in the release",
+          "summary": "Several Democrats dispute the administration’s characterization of Cuba as a threat or oppose further U.S. action, while some call for negotiations or an end to the embargo.",
+          "target": "U.S. action against Cuba and the characterization of Cuba as a national-security threat",
+          "speaker_sentiment": "negative",
+          "evidence_quote": "Bernie Sanders, a longtime defender of the Castro regime, insisted that Cuba “does not pose a national security risk to the United States” — a claim echoed by Sen."
+        }
+      ]
+    },
+    "review_note": "The White House describes strikes and a claimed danger without identifying the target. Preserve attribution and complete the Sanders and Merkley passage.",
+    "quote_edits": {
+      "viewpoints[1].evidence_quote": "Sen. Bernie Sanders, a longtime defender of the Castro regime, insisted that Cuba “does not pose a national security risk to the United States” — a claim echoed by Sen. Jeff Merkley."
+    },
+    "dispatch_before": {
+      "ticker_message": "Trump ordered strikes against Cuban unmanned weapons systems described as threatening U.S. communities, bases and nuclear plants.",
+      "short_rationale": "The source describes U.S. military strikes against Cuban unmanned weapons systems said to threaten American communities, military bases, and nuclear plants. The stated threat to nuclear plants and the strikes support nuclear/CBRN and critical-infrastructure relevance; the weapons and strikes support defence and armed-conflict relevance. The statement that America would not be threatened in its own hemisphere asserts a territorial-security concern. Shield of the Americas leaders’ joint recognition of U.S. security concerns supports diplomacy and alliances.",
+      "english_summary": "The White House defended President Trump’s strikes on Cuba’s unmanned weapons systems, saying they neutralized threats to U.S. communities, military bases and nuclear plants. It criticized Democrats who opposed the action and called Cuba a national security threat."
+    }
+  }
+]
