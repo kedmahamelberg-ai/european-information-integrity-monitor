@@ -49,3 +49,14 @@ class EmergencyAPEC(unittest.TestCase):
                     before = copy.deepcopy(altered)
                     self.assertFalse(apply_confirmed_corrections([altered], [step])[0])
                     self.assertEqual(altered, before)
+
+    def test_growth_vision_does_not_change_food_security_or_civilian_ai(self):
+        import audit_government_sources as audit
+        item, issue = json.loads(Path(__file__).with_name('fixture_apec_growth.json').read_text())
+        self.assertEqual(item['topics'], ['food_security'])
+        self.assertEqual(item['ai_announcement']['status'], 'included')
+        self.assertTrue(audit.source_reviewed_nonfinding(item, issue))
+        for change in (dict(source_text_sha256='different'), dict(topics=[]), dict(url='different')):
+            self.assertFalse(audit.source_reviewed_nonfinding(dict(item, **change), issue))
+        self.assertFalse(audit.source_reviewed_nonfinding(item, dict(issue, evidence='different')))
+        self.assertFalse(audit.source_reviewed_nonfinding(item, dict(issue, explanation='new')))

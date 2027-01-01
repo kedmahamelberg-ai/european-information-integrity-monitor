@@ -282,5 +282,17 @@
     "review_evidence": "Full official attachment https://english.www.gov.cn/atts/stream/files/6ace3291c6d0c78809900175 SHA256 256ccd1f40ad9d8890f53509bca2e4fc9e42fae42dd31bf63d6d0a8e30db8c00. Paragraph 25 commits to promoting implementation of the UN climate convention and Paris Agreement, beyond the sector list cited by the audit. Paragraphs 15 and 16 call for a cessation of hostilities and cooperation against transnational organized crime. Both alleged omissions are already selected. Paragraphs 23 and 24 retain substantive AI governance.",
     "reviewed_at": "2026-12-31",
     "correction_reference": "data/government_corrections.json"
+  },
+  "d03173faab0fb75bf631": {
+    "source_url": "https://english.www.gov.cn/news/202611/16/content_WS6afb0475c6d00ca5f9a0e540.html",
+    "record_fingerprint": "4fe02cfea98f07abb47d35e18c9a31a87f0b681a8f03ab33068781a62f8ff445",
+    "issue_sha256": [
+      "38764b92f59baff2f645657df10fb5ec2eb23488f3dcc9a898f3c1dcc0645f75"
+    ],
+    "official_title": "Explainer: What you shouldn't miss about 2026 APEC 'China Year'",
+    "official_local_date": "2026-11-16",
+    "review_evidence": "Full official text SHA256 d0f5ffaf3c98c87e992c547201a6cb136f81ed23b778fdb0a0b1f103f2fd9ba5. Section 5 reports digital and AI cooperation for economic growth and smart tourism. The separate civilian AI announcement includes that action. Section 7 anticipates outcomes without assigning AI a security function. The food-system resilience principles are a different measure. The text does not link AI to those principles or identify an AI security or sovereignty role.",
+    "reviewed_at": "2027-01-01",
+    "correction_reference": "data/government_corrections.d/2027-01-01-emergency-apec.json"
   }
 }
