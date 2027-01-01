@@ -1,0 +1,127 @@
+[
+  {
+    "id": "e9069c3fd4c3659baa61",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202611/06/content_WS6aeda907c6d00ca5f9a0e24d.html",
+    "reviewed_source_sha256": "bf0f01c14c7e37cd8a9360313c12fe273601fb007109665621669a7962fdfa76",
+    "source_evidence_fingerprint": "973422ef7346eb7acbc662ed9341aa862a51931d9dc975c3599d880e71cbf5c6",
+    "reviewed_source_text": "Chinese President Xi Jinping, also general secretary of the Communist Party of China Central Committee and chairman of the Central Military Commission, casts his ballot to elect deputies to the Xicheng district people's congress at the Huairentang polling station of the Zhongnanhai electoral district in Xicheng District of Beijing, capital of China, Nov. 6, 2026. [Photo/Xinhua] BEIJING, Nov. 6 -- Chinese President Xi Jinping cast his ballot at a polling station in Beijing on Friday to elect deputies to a local people's congress. Xi, also general secretary of the Communist Party of China Central Committee and chairman of the Central Military Commission, voted at the Huairentang polling station of the Zhongnanhai electoral district in Xicheng District to elect deputies to the Xicheng district people's congress. Xi stressed efforts to practice whole-process people's democracy, uphold Party leadership, and strengthen oversight throughout the election process to ensure that deputies who meet the people's expectations are elected. Around 3:30 p.m. Friday, Xi arrived at the polling station, gave his voter registration card to staff for verification, and got a ballot. He cast his ballot after filling it. Noting that the election of deputies to people's congresses is an important foundation for upholding, improving and practicing the people's congress system, Xi underlined the need to give full play to democracy, strictly act in accordance with the law, and ensure that the election is carried out fairly and cleanly. On Friday afternoon, other senior Chinese leaders Li Qiang, Zhao Leji, Wang Huning, Cai Qi, Ding Xuexiang and Li Xi cast their ballots in person, while Han Zheng entrusted a staff member to vote on his behalf. Former Chinese leader Hu Jintao also entrusted a staff member to vote on his behalf. Friday saw people vote at 13,054 polling stations across Beijing to elect 4,898 new deputies to the people's congresses at the district level and 11,137 deputies to the township-level people's congresses. Chinese Premier Li Qiang, also a member of the Standing Committee of the Political Bureau of the Communist Party of China (CPC) Central Committee, casts his ballot to elect deputies to a local people's congress at the Ziguangge polling station of the Wenjin Street electoral district in Xicheng District of Beijing, capital of China, Nov. 6, 2026. [Photo/Xinhua] Zhao Leji, a member of the Standing Committee of the Political Bureau of the Communist Party of China (CPC) Central Committee and chairman of the National People's Congress (NPC) Standing Committee, casts his ballot to elect deputies to a local people's congress at the Great Hall of the People polling station of the Zhongnanhai electoral district in Xicheng District of Beijing, capital of China, Nov. 6, 2026. [Photo/Xinhua] Wang Huning, a member of the Standing Committee of the Political Bureau of the Communist Party of China (CPC) Central Committee and chairman of the Chinese People's Political Consultative Conference (CPPCC) National Committee, casts his ballot to elect deputies to a local people's congress at the Huairentang polling station of the Zhongnanhai electoral district in Beijing, capital of China, Nov. 6, 2026. [Photo/Xinhua] Cai Qi, a member of the Standing Committee of the Political Bureau of the Communist Party of China (CPC) Central Committee and a member of the CPC Central Committee Secretariat, casts his ballot to elect deputies to a local people's congress at the Huairentang polling station of the Zhongnanhai electoral district in Beijing, capital of China, Nov. 6, 2026. [Photo/Xinhua] Chinese Vice Premier Ding Xuexiang, also a member of the Standing Committee of the Political Bureau of the Communist Party of China (CPC) Central Committee, casts his ballot to elect deputies to a local people's congress at the Ziguangge polling station of the Wenjin Street electoral district in Beijing, capital of China, Nov. 6, 2026. [Photo/Xinhua] Li Xi, a member of the Standing Committee of the Political Bureau of the Communist Party of China (CPC) Central Committee and secretary of the CPC Central Commission for Discipline Inspection, casts his ballot to elect deputies to a local people's congress at the CPC Central Commission for Discipline Inspection and the National Commission of Supervision polling station of the Taijichang electoral district in Dongcheng District of Beijing, capital of China, Nov. 6, 2026. [Photo/Xinhua]",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/06/content_WS6aeda907c6d00ca5f9a0e24d.html",
+      "title": "Xi votes in local legislative election in Beijing",
+      "published_at": "2026-11-05T16:00:00+00:00",
+      "source_text_chars": 4463,
+      "translated_text_chars": 4307
+    },
+    "quote_context": {
+      "evidence_quote": "Xi called for efforts to practice whole-process people’s democracy, uphold the leadership of the Party, and strengthen oversight throughout the election process",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Xi Jinping",
+          "summary": "Xi called for election oversight and fairness, and urged adherence to law and democratic practice in choosing local people’s congress deputies.",
+          "target": "Beijing’s local people’s congress election process",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Xi stressed the need to fully promote democracy, strictly abide by the law, and ensure that the election is conducted fairly and cleanly."
+        }
+      ]
+    },
+    "review_note": "Retain the source wording on election oversight and legal compliance.",
+    "quote_edits": {
+      "evidence_quote": "Xi stressed efforts to practice whole-process people's democracy, uphold Party leadership, and strengthen oversight throughout the election process to ensure that deputies who meet the people's expectations are elected.",
+      "viewpoints[0].evidence_quote": "Xi underlined the need to give full play to democracy, strictly act in accordance with the law, and ensure that the election is carried out fairly and cleanly."
+    }
+  },
+  {
+    "id": "e9e967c9f48281f93739",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202611/04/content_WS6aead5dec6d00ca5f9a0e17a.html",
+    "reviewed_source_sha256": "8ffbd3835ec0f6fe0cad061049558c32c7daaa9bf2e4e820f51c56a78f2ae06c",
+    "source_evidence_fingerprint": "d5918a3c2b6f3b8e1185e3bfc8e20d0745f2eff17f5ea2d696cec777add8f3c9",
+    "reviewed_source_text": "Chinese Foreign Minister Wang Yi, also a member of the Political Bureau of the Communist Party of China Central Committee, and Chinese Minister of Commerce Wang Wentao co-chair the 37th Asia-Pacific Economic Cooperation (APEC) Ministerial Meeting via video conference in Beijing, capital of China, Nov. 3, 2026. [Photo/Xinhua] BEIJING, Nov. 3 -- China is willing to work with all parties to do a good job in the final stage of the 2026 APEC \"China Year\" and contribute to the fruitful results at the upcoming Asia-Pacific Economic Cooperation (APEC) Economic Leaders' Meeting, Chinese Foreign Minister Wang Yi said on Tuesday. The upcoming leaders' meeting is an important one concerning the future development of the Asia-Pacific region, Wang said when co-chairing the 37th APEC Ministerial Meeting via video conference with Minister of Commerce Wang Wentao. China will host the 33rd APEC Economic Leaders' Meeting in Shenzhen in south China in November this year, which will mark the country's third hosting of the event following Shanghai in 2001 and Beijing in 2014. The theme of this year's summit is \"Building an Asia-Pacific Community to Prosper Together,\" while China has identified openness, innovation and cooperation as the three priority areas for this year's APEC cooperation. More than 300 meetings and events have been successfully held during the APEC \"China Year,\" producing a series of cooperation outcomes, said Wang Yi, who is also a member of the Political Bureau of the Communist Party of China Central Committee. Expressing readiness to work with all members to make solid and substantive progress in building an Asia-Pacific community, he called on members to uphold mutual respect, deepen solidarity, foster an open environment and sustain the momentum of integration. He said all members should jointly build an innovation ecosystem to cultivate new growth drivers, and expand pathways for cooperation and achieve sustainable development. APEC parties should continue to contribute practical and effective \"Asia-Pacific solutions\" to the development of the Asia-Pacific region and the world at large, Commerce Minister Wang Wentao said. He noted the international situation is fraught with changes and turmoil, risks of fragmentation in industrial and supply chains are mounting, and the world economy is growing sluggishly. He called on all APEC parties to uphold free trade and innovation-driven development, foster a vibrant engine for growth, advance discussions and policy coordination on digital and intelligent economic and trade rules, and build a fair and equitable international economic and trade order. China will always stay committed to promoting high-level opening up, fully implementing national treatment for foreign-funded enterprises, and encouraging the open-source development and cooperation of new technologies such as artificial intelligence, the commerce minister noted. Representatives of APEC economies and other participants commended the progress of cooperation in various fields and the extensive consensus reached by all parties during the APEC \"China Year\", expressing their willingness to work with China for the success of the leaders' meeting. Chinese Foreign Minister Wang Yi, also a member of the Political Bureau of the Communist Party of China Central Committee, and Chinese Minister of Commerce Wang Wentao co-chair the 37th Asia-Pacific Economic Cooperation (APEC) Ministerial Meeting via video conference in Beijing, capital of China, Nov. 3, 2026. [Photo/Xinhua]",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/04/content_WS6aead5dec6d00ca5f9a0e17a.html",
+      "title": "China willing to work with parties for fruitful APEC Economic Leaders' Meeting: top diplomat",
+      "published_at": "2026-11-03T16:00:00+00:00",
+      "source_text_chars": 3531,
+      "translated_text_chars": 3466
+    },
+    "quote_context": {
+      "evidence_quote": "risks of fragmentation in industrial and supply chains are increasing",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Wang Wentao, Chinese Minister of Commerce",
+          "summary": "He said supply-chain fragmentation risks are increasing and called for free trade, innovation-led growth, digital and intelligent trade-rule coordination, and a fair international economic order.",
+          "target": "APEC economies and the international economic order",
+          "speaker_sentiment": "negative",
+          "evidence_quote": "the international situation is marked by change and turmoil, risks of fragmentation in industrial and supply chains are increasing"
+        },
+        {
+          "speaker": "Wang Yi, Chinese Foreign Minister",
+          "summary": "He urged APEC members to deepen cooperation and build an innovation ecosystem to support growth and sustainable development.",
+          "target": "APEC members",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "Wang called on members to uphold mutual respect, deepen solidarity, foster an open environment and sustain the momentum of integration."
+        },
+        {
+          "speaker": "Wang Wentao, Chinese Minister of Commerce",
+          "summary": "He said China would encourage open-source development and cooperation in new technologies, including artificial intelligence.",
+          "target": "China and foreign partners",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "encouraging open-source development and cooperation in new technologies such as artificial intelligence"
+        }
+      ]
+    },
+    "review_note": "Preserve both ministers and their distinct remarks. Keep the prior security topic decision separate from the AI announcement.",
+    "quote_edits": {
+      "evidence_quote": "risks of fragmentation in industrial and supply chains are mounting",
+      "viewpoints[0].evidence_quote": "He noted the international situation is fraught with changes and turmoil, risks of fragmentation in industrial and supply chains are mounting, and the world economy is growing sluggishly.",
+      "viewpoints[1].evidence_quote": "he called on members to uphold mutual respect, deepen solidarity, foster an open environment and sustain the momentum of integration.",
+      "viewpoints[2].evidence_quote": "China will always stay committed to promoting high-level opening up, fully implementing national treatment for foreign-funded enterprises, and encouraging the open-source development and cooperation of new technologies such as artificial intelligence, the commerce minister noted."
+    },
+    "after_topic_review": true
+  },
+  {
+    "id": "ea5123eb006e4d92adc0",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202610/14/content_WS6acf758cc6d00ca5f9a0daee.html",
+    "reviewed_source_sha256": "85313ff4bf9d7bb2f59a514d1b6ddb0c085e6abf9a90fd6402b3f24601239a01",
+    "source_evidence_fingerprint": "1d9fd05eb74c11f33e4cc844f4f7bfbe2f21686a9bdee9c2a020d5963f562f7e",
+    "reviewed_source_text": "Chinese Premier Li Qiang attends a symposium marking the 70th anniversary of the establishment of the Canton Fair in Guangzhou, south China's Guangdong Province, Oct. 14, 2026. [Photo/Xinhua] GUANGZHOU, Oct. 14 -- Chinese Premier Li Qiang on Wednesday attended a symposium with representatives of overseas buyers and exhibitors at the Canton Fair in Guangzhou, calling on Chinese and foreign enterprises to actively promote global supply-demand matching and lead international innovation cooperation. About 70 business representatives from nearly 30 countries and regions participated in the symposium in Guangzhou, capital of south China's Guangdong Province, where the Canton Fair will be held from Oct. 15 to Nov. 4. After hearing remarks from representatives of overseas buyers and exhibitors, Li said that over the past 70 years since its launch, the Canton Fair has grown along with China's opening up and development. \"It has become not only a bright business card of China's opening up to the outside world, but also an important window for the world to observe China,\" Li said. As one of the world's one-stop trade platforms boasting a complete range of goods and high efficiency, the Canton Fair brings together cutting-edge products and technologies, Li said, adding that it serves as a grand stage for traditional goods trade and a barometer for the development of new types of trade. In recent years, the enterprises participating in the Canton Fair have engaged in more diversified business exchanges and are gradually upgrading to all-round partners, Li said. He noted that China will continue to foster an open and innovative ecosystem, strengthen the protection of foreign-related intellectual property rights, and actively address the concerns of enterprises. \"China will continue to optimize the investment environment for foreign investors, expand market access and support foreign enterprises in local production,\" the premier said. \"It will also accelerate the building of a modern industrial system and promote the planning and construction of new power grids, computing power networks and new-generation communication networks,\" he added. \"We welcome enterprises from all countries to invest more in China, deepen their presence in the Chinese market, strengthen mutually beneficial and practical cooperation in the industrial and supply chains, and promote the building of open and inclusive global industrial and supply chains,\" Li said. Li also called for enhancing the digital and intelligent content of the Canton Fair, introducing more green products and exhibition areas and promoting green trade, and highlighting the humanistic elements of the fair. Noting that global production and supply chains are undergoing profound restructuring, business representatives said the competitiveness of \"Made in China\" is increasing day by day, making significant contributions to promoting the development of the world economy. They said the Canton Fair is the most reliable global business platform and that the Chinese government has been continuously implementing precise policies, constantly optimizing the business environment, and helping enterprises from all countries achieve leapfrog development. The foreign representatives said they are fully confident in China's development prospects and are willing to cooperate with China, share innovation, promote mutual growth and achieve mutual benefit and win-win results. Chinese Premier Li Qiang visits an exhibition marking the 70th anniversary of the establishment of the Canton Fair before attending a symposium under the same theme in Guangzhou, south China's Guangdong Province, Oct. 14, 2026. [Photo/Xinhua]",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/14/content_WS6acf758cc6d00ca5f9a0daee.html",
+      "title": "Chinese premier attends symposium with representatives of overseas buyers, exhibitors at Canton Fair",
+      "published_at": "2026-10-13T16:00:00+00:00",
+      "source_text_chars": 3689,
+      "translated_text_chars": 3700
+    },
+    "quote_context": {
+      "evidence_quote": "Li called on Chinese and foreign enterprises to “promote the building of open and inclusive global industrial and supply chains”",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Chinese Premier Li Qiang",
+          "summary": "Called for international business cooperation, open global supply chains and improvements to the Canton Fair and China’s investment environment.",
+          "target": "Chinese and foreign enterprises",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "We welcome enterprises from all countries to invest more in China, deepen their presence in the Chinese market, strengthen mutually beneficial and practical cooperation in the industrial and supply chains"
+        },
+        {
+          "speaker": "Overseas business representatives",
+          "summary": "Praised the Canton Fair and China’s business environment, expressed confidence in China’s prospects, and voiced willingness to cooperate.",
+          "target": "China and the Canton Fair",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "The foreign representatives said they are fully confident in China's development prospects and are willing to cooperate with China"
+        }
+      ]
+    },
+    "review_note": "Restore the full investment invitation and supply-chain language.",
+    "quote_edits": {
+      "evidence_quote": "We welcome enterprises from all countries to invest more in China, deepen their presence in the Chinese market, strengthen mutually beneficial and practical cooperation in the industrial and supply chains, and promote the building of open and inclusive global industrial and supply chains"
+    }
+  }
+]

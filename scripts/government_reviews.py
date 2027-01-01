@@ -66,6 +66,14 @@ def load_confirmed_corrections(path):
                             'reviewed_source_sha256','reviewed_source_text'))):
                     raise ValueError(f'Incompatible prior sector exclusion: {addition}')
                 old['sector_excerpt_followup'] = row
+            elif old and row.get('after_topic_review') is True:
+                if (old.get("review_decision") != "remove_incidental_artificial_intelligence_topic_after_full_source_review"
+                        or old.get("review_origin") != "source_reviewed_agent"
+                        or "topic_excerpt_followup" in old
+                        or not all(row.get(k) and row[k] == old.get(k) for k in (
+                            "id", "source_url", "review_origin", "source_evidence_fingerprint"))):
+                    raise ValueError(f"Incompatible prior topic review: {addition}")
+                old["topic_excerpt_followup"] = row
             elif old and row.get('legacy_literal_excerpt') is True:
                 keys = {'id','review_origin','source_url','source_evidence_fingerprint'}
                 if (set(old) - keys not in ({'viewpoints'}, {'viewpoints','ai_broad_list_followup'})
@@ -324,6 +332,12 @@ def reviewed_quote_patch(item, correction, *, legacy_excerpt=False, prior_viewpo
                  (legacy_excerpt and correction.get('legacy_literal_excerpt') is True
                   and 1 <= len(edits or {}) <= 2 and all(re.fullmatch(
                       r'(?:viewpoints\[[0-9]+\]\.)?evidence_quote', k) for k in edits)) or
+                 (prior_topics == item.get("topics") == ["economic_financial_security", "technology_supply_chains", "diplomacy_alliances"]
+                  and correction.get("after_topic_review") is True
+                  and item.get("id") == "e9e967c9f48281f93739"
+                  and digest == "8ffbd3835ec0f6fe0cad061049558c32c7daaa9bf2e4e820f51c56a78f2ae06c"
+                  and set(edits or {}) == {"evidence_quote", "viewpoints[0].evidence_quote",
+                                           "viewpoints[1].evidence_quote", "viewpoints[2].evidence_quote"}) or
                  (prior_topics == item.get("topics") == ["diplomacy_alliances", "energy"]
                   and item.get("id") == "6ae5f8dd010e7aecc2f8"
                   and digest == "6e8acc7ece4a506d6136102e85c7d7f1e45b6ad318a08e3ba9670f986881fa3a"
@@ -1167,6 +1181,22 @@ def apply_confirmed_corrections(items, corrections, *, public=False):
             item.clear()
             item.update(staged)
             applied.append(item['id'])
+            continue
+        if 'topic_excerpt_followup' in correction:
+            # Replay the existing decision atomically. Only literal evidence may change.
+            prior = dict(correction)
+            quote = prior.pop('topic_excerpt_followup')
+            staged = copy.deepcopy(item)
+            accepted, held = apply_confirmed_corrections([staged], [prior], public=public)
+            patch = reviewed_quote_patch(staged, quote, prior_topics=prior.get("topics"))
+            if (held or accepted != [item["id"]] or not patch or not item.get("source_reviewed")
+                    or not set(patch) <= {"roles", "viewpoints", "evidence_quote", "source_text_sha256"}
+                    or any(staged.get(k) != item.get(k) for k in
+                           ("topics", "ai_announcement", "short_rationale", "ticker_message"))):
+                stale.append(item["id"])
+                continue
+            item.update(patch)
+            applied.append(item["id"])
             continue
         if 'literal_excerpt_followup' in correction:
             # Replay the existing decision on a copy. Do not let replay hide

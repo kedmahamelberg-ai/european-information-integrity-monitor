@@ -1,0 +1,166 @@
+{
+  "e9069c3fd4c3659baa61": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/06/content_WS6aeda907c6d00ca5f9a0e24d.html",
+    "title": "Xi votes in local legislative election in Beijing",
+    "published_at": "2026-11-05T16:00:00+00:00",
+    "published_date": "2026-11-06",
+    "publication_precision": "day",
+    "id": "e9069c3fd4c3659baa61",
+    "classification_status": "provisional",
+    "english_summary": "Xi Jinping and other senior Chinese leaders voted in Beijing’s local people’s congress elections on Nov. 6, 2026. Xi called for democracy, Party leadership, legal compliance and oversight. Voters at 13,054 polling stations elected district- and township-level deputies.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "Xi called for efforts to practice whole-process people’s democracy, uphold the leadership of the Party, and strengthen oversight throughout the election process",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Xi Jinping",
+        "summary": "Xi called for election oversight and fairness, and urged adherence to law and democratic practice in choosing local people’s congress deputies.",
+        "target": "Beijing’s local people’s congress election process",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Xi stressed the need to fully promote democracy, strictly abide by the law, and ensure that the election is conducted fairly and cleanly."
+      }
+    ],
+    "confidence": 0.96,
+    "short_rationale": "The article reports routine local legislative elections and Xi’s comments on election procedures. It states no concrete security risk, sovereignty issue, or resilience action.",
+    "ticker_message": "Xi and other senior Chinese leaders cast ballots in Beijing local people’s congress elections.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 4463,
+    "translated_text_chars": 4307,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "e9e967c9f48281f93739": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/04/content_WS6aead5dec6d00ca5f9a0e17a.html",
+    "title": "China willing to work with parties for fruitful APEC Economic Leaders' Meeting: top diplomat",
+    "published_at": "2026-11-03T16:00:00+00:00",
+    "published_date": "2026-11-04",
+    "publication_precision": "day",
+    "id": "e9e967c9f48281f93739",
+    "classification_status": "provisional",
+    "english_summary": "Chinese officials Wang Yi and Wang Wentao co-chaired the APEC ministerial meeting, calling for cooperation on openness, innovation, trade and regional integration ahead of the leaders’ meeting in Shenzhen. Participants praised progress during APEC’s “China Year” and voiced support for the upcoming summit.",
+    "relevance": "related",
+    "topics": [
+      "economic_financial_security",
+      "technology_supply_chains",
+      "diplomacy_alliances"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "risks of fragmentation in industrial and supply chains are increasing",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Wang Wentao, Chinese Minister of Commerce",
+        "summary": "He said supply-chain fragmentation risks are increasing and called for free trade, innovation-led growth, digital and intelligent trade-rule coordination, and a fair international economic order.",
+        "target": "APEC economies and the international economic order",
+        "speaker_sentiment": "negative",
+        "evidence_quote": "the international situation is marked by change and turmoil, risks of fragmentation in industrial and supply chains are increasing"
+      },
+      {
+        "speaker": "Wang Yi, Chinese Foreign Minister",
+        "summary": "He urged APEC members to deepen cooperation and build an innovation ecosystem to support growth and sustainable development.",
+        "target": "APEC members",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Wang called on members to uphold mutual respect, deepen solidarity, foster an open environment and sustain the momentum of integration."
+      },
+      {
+        "speaker": "Wang Wentao, Chinese Minister of Commerce",
+        "summary": "He said China would encourage open-source development and cooperation in new technologies, including artificial intelligence.",
+        "target": "China and foreign partners",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "encouraging open-source development and cooperation in new technologies such as artificial intelligence"
+      }
+    ],
+    "confidence": 0.92,
+    "short_rationale": "Open-source AI cooperation is one line in a broad APEC meeting account; no specific AI action or agreement is described.",
+    "ticker_message": "China urges APEC trade and supply-chain cooperation ahead of the leaders’ meeting.",
+    "related": true,
+    "primary_narrative": "economic_financial_security",
+    "secondary_narratives": [
+      "technology_supply_chains",
+      "diplomacy_alliances"
+    ],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 3531,
+    "translated_text_chars": 3466,
+    "translation_complete": true,
+    "human_reviewed": false,
+    "source_reviewed": true,
+    "ai_announcement": {
+      "status": "included",
+      "evidence_quote": "China will always stay committed to promoting high-level opening up, fully implementing national treatment for foreign-funded enterprises, and encouraging the open-source development and cooperation of new technologies such as artificial intelligence, the commerce minister noted.",
+      "headline": "China Backs Open-Source Development and Cooperation on AI Technologies",
+      "summary": "At the Nov. 3, 2026 APEC ministerial meeting, Commerce Minister Wang Wentao said China would encourage open-source development and cooperation on new technologies, including artificial intelligence; this was a stated commitment, not a reported completed measure."
+    },
+    "ai_announcement_review_version": 1
+  },
+  "ea5123eb006e4d92adc0": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/14/content_WS6acf758cc6d00ca5f9a0daee.html",
+    "title": "Chinese premier attends symposium with representatives of overseas buyers, exhibitors at Canton Fair",
+    "published_at": "2026-10-13T16:00:00+00:00",
+    "published_date": "2026-10-14",
+    "publication_precision": "day",
+    "id": "ea5123eb006e4d92adc0",
+    "classification_status": "provisional",
+    "english_summary": "At a Canton Fair anniversary symposium, Premier Li Qiang urged Chinese and foreign businesses to deepen cooperation and support open global supply chains, pledging further market opening and business support. Overseas representatives voiced confidence in China and praised the fair as a trusted trade platform.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "Li called on Chinese and foreign enterprises to “promote the building of open and inclusive global industrial and supply chains”",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Chinese Premier Li Qiang",
+        "summary": "Called for international business cooperation, open global supply chains and improvements to the Canton Fair and China’s investment environment.",
+        "target": "Chinese and foreign enterprises",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "We welcome enterprises from all countries to invest more in China, deepen their presence in the Chinese market, strengthen mutually beneficial and practical cooperation in the industrial and supply chains"
+      },
+      {
+        "speaker": "Overseas business representatives",
+        "summary": "Praised the Canton Fair and China’s business environment, expressed confidence in China’s prospects, and voiced willingness to cooperate.",
+        "target": "China and the Canton Fair",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "The foreign representatives said they are fully confident in China's development prospects and are willing to cooperate with China"
+      }
+    ],
+    "confidence": 0.96,
+    "short_rationale": "The article reports routine trade-promotion remarks and business optimism. Supply-chain cooperation is discussed, but no strategic dependence, vulnerability, security risk, or resilience measure is stated.",
+    "ticker_message": "Li Qiang urges businesses to deepen trade and supply-chain cooperation at the Canton Fair.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 3689,
+    "translated_text_chars": 3700,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  }
+}
