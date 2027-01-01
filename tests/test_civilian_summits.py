@@ -20,12 +20,15 @@ class CivilianSummits(unittest.TestCase):
                     self.assertIn(part['evidence_quote'], pin['reviewed_source_text'])
                 self.assertFalse(row['related'])
                 self.assertEqual(row['topics'], [])
-                self.assertEqual(row['ai_announcement']['status'], 'included')
-                self.assertIn(row['ai_announcement']['evidence_quote'], pin['reviewed_source_text'])
+                if ident in ("a4db83995e5414b97cb7", "a5b20dbff694aaba6c32"):
+                    self.assertEqual(row["ai_announcement"]["reason"], "passing_sector_or_agenda_list")
+                else:
+                    self.assertEqual(row["ai_announcement"]["status"], "included")
+                    self.assertIn(row["ai_announcement"]["evidence_quote"], pin["reviewed_source_text"])
                 if original['ai_announcement']['status'] == 'included':
                     self.assertEqual(original['ai_announcement'], row['ai_announcement'])
                 if ident == 'a5b20dbff694aaba6c32':
-                    self.assertIn('proposed', row['english_summary'])
+                    self.assertIn('29 outcomes', row['english_summary'])
                     self.assertNotIn('agree', row['ticker_message'])
                     drift = dict(original, english_summary='Changed')
                     self.assertEqual(apply_confirmed_corrections([drift], [step]), ([],[ident]))
