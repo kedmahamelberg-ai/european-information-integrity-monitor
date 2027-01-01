@@ -415,8 +415,11 @@ def reviewed_quote_patch(item, correction, *, legacy_excerpt=False, prior_viewpo
         from government_copy_contract import ai_context_only
         prior = correction["incidental_cooperation_before"]
         excluded = {"status": "excluded", "reason": "incidental_ai_reference"}
-        if (item.get("id") != "6874226729cb77e7f60d"
-                or digest != "fcc49e449eda775352584d3b799843453c0dd604b86854329cd38133f50ba35b"
+        if ((item.get("id"), digest) not in {
+                ("6874226729cb77e7f60d", "fcc49e449eda775352584d3b799843453c0dd604b86854329cd38133f50ba35b"),
+                ("3c005ad190ec02d63761", "b334103e7e6c998dc2b9e3c56a4e1119227e826771e731495dc041e8b6a860d2"),
+                ("547be26b4ad115bcbd86", "bd218d2f34e23be7de1c48a0884318e2d81fd85627b16d4c68b78afc41976b63"),
+                ("d869bef5f27235819745", "8ea0eb5965f37bee4479abd989c049f63e59658ff55ad92942d3d03521e4d04c")}
                 or item.get("ai_announcement_review_version") != 1
                 or item.get("ai_announcement_attempt")
                 or not isinstance(prior, dict) or prior.get("status") != "included"
@@ -519,6 +522,8 @@ def reviewed_quote_patch(item, correction, *, legacy_excerpt=False, prior_viewpo
                 ai_announcement=dict(status="included", evidence_quote=quote,
                     headline="Bosch debuts AI home climate control at Shanghai import expo",
                     summary="Bosch unveiled an AI system designed to optimize temperature and energy use in homes. The product made its global debut at the China International Import Expo in Shanghai."))
+        elif key == ("d749d917372d605b8d94", "62d38a88b204f906c31b5032e8f0990760a1da8a0e02bf5dc3c8c771df483650"):
+            revised = {"ticker_message": "Huanggang Port expects joint inspections to cut clearance times from roughly 30 to five minutes."}
         elif key == ("ca15236e2ba8e00eb87f", "2bc3ba4900de4466a48fdfb23de0dcec6fd269188de651d01c570ebd3e857f8e"):
             revised = {"ticker_message": "Xi calls for peaceful space cooperation as Zardari praises the joint China–Pakistan mission."}
         elif key == ("735efb5ddcc08b31fe72", "90c29ba0443f470510910669c345aa5fbcfff15b919756dab62b7bf201638ca1"):

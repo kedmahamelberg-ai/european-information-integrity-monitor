@@ -237,6 +237,22 @@ def ai_context_only(quote):
             r"in (?:areas|fields|sectors) (?:that include|including|such as) "
             r"(?:[^,.;!?]{2,65}, ){1,6}[^,.;!?]{2,55},? and (?:ai|artificial intelligence)[.]?$", q):
         return True
+    # Match bare sectors surrounding AI. Keep concrete actions eligible.
+    if len(re.findall(r"\b(?:ai|artificial intelligence)\b", q)) == 1:
+        sector = (r"(?:the )?(?:automotive industry|agriculture and fisheries|aerospace satellites|"
+                  r"information and communication|clean energy|green energy|connectivity|finance|"
+                  r"green economy|digital economy|green development|artificial intelligence|ai)")
+        listing = re.search(
+            r"\b(?:(?:advance|strengthen|promote|expand|deepen(?:ing)?) (?:practical )?|"
+            r"explore new growth drivers of )cooperation in (?:areas|fields|sectors) "
+            r"(?:that include|including|such as) (.+)$", q)
+        if listing and re.search(r"\b(?:ai|artificial intelligence)\b", listing.group(1)) and re.fullmatch(
+                rf"{sector}(?:, {sector}){{0,6}},? and {sector}"
+                r"(?:, (?:continuously enhance|and enhancing) people-to-people and (?:local|cultural) exchanges"
+                r"(?:, and further advance the [\w -]{1,90})?"
+                r"|, and promote the early conclusion of the free trade agreement negotiations between [\w -]{1,85})?"
+                r"(?:, [\w -]{1,30} (?:said|added|noted))?[.]?", listing.group(1)):
+            return True
     if division_name_only(q) or data_prerequisite_only(q):
         return True
     # A generic progress statement supplies no implementation detail.
