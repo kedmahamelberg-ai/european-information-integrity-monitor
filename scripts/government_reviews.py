@@ -629,6 +629,19 @@ def reviewed_quote_patch(item, correction, *, legacy_excerpt=False, prior_viewpo
                                     "of fragmentation in industrial and supply chains. Wang Yi co-chaired the meeting."),
                 "ticker_message": "Wang Wentao urges APEC members to support free trade and coordinate digital trade rules.",
             }
+        elif key == ("e6c175cf774ced37dd63", "edd1f7ed4d832c7b5a9b42aca6599ad74c7f640470494266ff241e9298d968f6"):
+            if item.get("topics") != []:
+                return None
+            revised = dict(english_summary=(
+                "In Beijing, Chinese Foreign Minister Wang Yi called for dialogue to resolve China-Europe differences. "
+                "Slovak Foreign Minister Juraj Blanar pledged to help Chinese companies invest in Slovakia "
+                "and backed closer exchanges and cooperation between China and Central and Eastern Europe."))
+        elif key == ("e7db014b3866aaf95f87", "f7e5229722f89fb2474927b473df97511ac461d8666fc5cf49603d405fb54422"):
+            if (item.get("primary_narrative") != "civil_protection" or item.get("topic_evidence")
+                    or prior_copy != dict(topics=["civil_protection", "critical_infrastructure"],
+                                          secondary_narratives=["critical_infrastructure"])):
+                return None
+            revised = dict(topics=["civil_protection"], secondary_narratives=[])
         else:
             return None
         if (not isinstance(prior_copy, dict) or set(prior_copy) != set(revised)
