@@ -1,0 +1,70 @@
+[
+  {
+    "id": "e405fac9def8d7903906",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202611/18/content_WS6afd10ccc6d00ca5f9a0e615.html",
+    "reviewed_source_sha256": "335268457a33360dc9f1f56e852fbf670e4216af22e98a76b0f9c8455d6e5b9a",
+    "source_evidence_fingerprint": "d56c226758a12f28e6152d62d73a210571f8b136e0b731fc7f14e90f9d050c85",
+    "reviewed_source_text": "SHENZHEN, Nov. 18 -- Chinese President Xi Jinping on Wednesday said China supports the establishment of a world association for bay areas economic cooperation, so as to deepen exchanges and interactions among bay areas from across the world and explore new ways for stronger Asia-Pacific economic cooperation. Xi made the remarks while delivering a keynote speech at the APEC CEO Summit 2026 in Shenzhen, south China's Guangdong Province. The Asia-Pacific region is home to the world's most important bay areas notable for their open and interconnected economies with positive spillover effects, Xi said, adding that Shenzhen is part of the Guangdong-Hong Kong-Macao Greater Bay Area.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202611/18/content_WS6afd10ccc6d00ca5f9a0e615.html",
+      "title": "Xi says China supports establishing world association for bay areas economic cooperation",
+      "published_at": "2026-11-17T16:00:00+00:00",
+      "source_text_chars": 684,
+      "translated_text_chars": 648
+    },
+    "quote_context": {
+      "evidence_quote": "China supports establishing a world association for economic cooperation among bay areas",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Chinese President Xi Jinping",
+          "summary": "Xi supports creating a global association to deepen exchanges among bay areas and explore ways to strengthen Asia-Pacific economic cooperation.",
+          "target": "Economic cooperation among bay areas and in the Asia-Pacific",
+          "speaker_sentiment": "positive",
+          "evidence_quote": "China supports establishing a world association for economic cooperation among bay areas"
+        }
+      ]
+    },
+    "review_note": "Xi supports establishing an economic association. Preserve source word order and proposal status.",
+    "quote_edits": {
+      "evidence_quote": "Chinese President Xi Jinping on Wednesday said China supports the establishment of a world association for bay areas economic cooperation, so as to deepen exchanges and interactions among bay areas from across the world and explore new ways for stronger Asia-Pacific economic cooperation.",
+      "viewpoints[0].evidence_quote": "Chinese President Xi Jinping on Wednesday said China supports the establishment of a world association for bay areas economic cooperation, so as to deepen exchanges and interactions among bay areas from across the world and explore new ways for stronger Asia-Pacific economic cooperation."
+    }
+  },
+  {
+    "id": "e58bac30303ab9cccdcf",
+    "review_origin": "source_reviewed_agent",
+    "reviewed_at": "2027-01-01",
+    "source_url": "https://english.www.gov.cn/news/202610/15/content_WS6ad097c6c6d00ca5f9a0db3b.html",
+    "reviewed_source_sha256": "b1f35070afe1e132c111bcdb8cd3e9f3bc77f536129855f21d4c97d1dfdfd7f1",
+    "source_evidence_fingerprint": "08c3ab53519089acffc80f1b18157519f5f996cf82910ec2c7a1cc08206bd12f",
+    "reviewed_source_text": "BEIJING, Oct. 15 -- An article by Xi Jinping, general secretary of the Communist Party of China (CPC) Central Committee, on advancing full and rigorous Party self-governance with higher standards and more concrete measures, will be published on Friday. The article by Xi, also Chinese president and chairman of the Central Military Commission, will be published in this year's 20th issue of the Qiushi Journal, a flagship magazine of the CPC Central Committee. It calls for upholding and strengthening overall Party leadership and persistently advancing full and rigorous Party self-governance to turn the blueprint drawn up at the fourth plenary session of the 20th CPC Central Committee into reality. It stresses that the Party Central Committee's major policy decisions and arrangements must be implemented with stronger determination and vigor. It also demands strengthening concrete, targeted and regular oversight of the implementation of strategic initiatives, such as applying the new development philosophy, promoting high-quality development, and accelerating the building of a new development paradigm. The article requires more scientific and effective efforts to confine power to an institutional cage. It highlights that everyone is equal before laws and regulations, with no exemptions or special privileges when observing and enforcing these rules. The article says that the fight against corruption must be pursued with greater sobriety and resolve. It describes the anti-corruption campaign as a high-stakes struggle that cannot be lost, requiring an unswerving high-pressure posture to be maintained. It further demands the timely detection, accurate identification and effective resolution of all forms of corruption, with refined anti-corruption mechanisms that align oversight actions across all sectors.",
+    "reviewed_identity": {
+      "url": "https://english.www.gov.cn/news/202610/15/content_WS6ad097c6c6d00ca5f9a0db3b.html",
+      "title": "Xi's article on advancing Party self-governance to be published",
+      "published_at": "2026-10-14T16:00:00+00:00",
+      "source_text_chars": 1826,
+      "translated_text_chars": 1839
+    },
+    "quote_context": {
+      "evidence_quote": "The article calls for more scientific and effective efforts to confine power within an institutional framework.",
+      "roles": [],
+      "viewpoints": [
+        {
+          "speaker": "Xi Jinping",
+          "summary": "Calls for stricter Party self-governance, stronger oversight, institutional limits on power and a sustained anti-corruption campaign.",
+          "target": "CPC officials and Party governance",
+          "speaker_sentiment": "negative",
+          "evidence_quote": "The article says the fight against corruption must be pursued with greater sobriety and resolve."
+        }
+      ]
+    },
+    "review_note": "Internal Party oversight and corruption remarks. Restore exact institutional and campaign wording.",
+    "quote_edits": {
+      "evidence_quote": "The article requires more scientific and effective efforts to confine power to an institutional cage.",
+      "viewpoints[0].evidence_quote": "The article says that the fight against corruption must be pursued with greater sobriety and resolve."
+    }
+  }
+]

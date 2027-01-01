@@ -344,5 +344,30 @@
     "review_evidence": "Full official text SHA256 aca61834529146b9e66e69c62d6e7268df31089effa055f45e4c20ff374be450. The final paragraphs connect the claimed threat and strike order in the same sentence starting with When. Strikes described as having neutralized a danger constitute reported use of armed force for this narrative, without asserting a declaration of war or a specific strike target. The text explicitly says leaders rallied behind the action AND jointly recognized US concerns.",
     "reviewed_at": "2027-01-01",
     "correction_reference": "data/government_corrections.d/2027-01-01-recycling-strikes.json"
+  },
+  "e435890db093da03081b": {
+    "source_url": "https://www.canada.ca/en/canadian-heritage/news/2026/12/statement-by-secretary-of-state-van-koeverden-on-canadas-year-of-sport.html",
+    "record_fingerprint": "cc8ce54f07bfa343141e8bbaa437bedc9953f39351d40f8d962fd64ed2ae18de",
+    "issue_sha256": [
+      "7b1a1d7b81704d480e9a26b465e25e819f13917b58fafdbad61f95e1e6037bd4"
+    ],
+    "official_title": "Statement by Secretary of State van Koeverden on Canada's Year of Sport",
+    "official_local_date": "2026-12-31",
+    "review_evidence": "Full official text SHA256 a070e1a580a6f33e356edf7c10bdcac45a91688feb597c425073d646e2b0ea28. The Quick Facts expressly say the commitment was made this year. The summary describes a commitment, not an annual spend, and specifies the proposal is over nine years.",
+    "reviewed_at": "2027-01-01",
+    "correction_reference": "data/government_corrections.d/2027-01-01-bay-party.json"
+  },
+  "dcfc0d99c08d33283c3a": {
+    "source_url": "https://english.www.gov.cn/news/202612/31/content_WS6b3667efc6d00ca5f9a0f321.html",
+    "record_fingerprint": "2f8ba2c78dbfce2db468d1768127658444c4948452b32601bdd5105220678443",
+    "issue_sha256": [
+      "d9a5af9e396d60d2be2566e38c82a6c6200578ec13076e954574fa9052ccf997",
+      "2d5cc90240918f55a3b67429aa143f76a6b3eccaef6d52e77d5f95ca3ce31976"
+    ],
+    "official_title": "Ringing in 2027, Xi urges unity, resolve to forge ahead",
+    "official_local_date": "2026-12-31",
+    "review_evidence": "Full official text SHA256 a9913657b22a5f6fc8a064ebd236978cf28dd633d045707916e4c4e92da03691. In adjacent sentences Xi calls for armed forces modernization and peaceful cross-Strait relations. The three heads issued a joint Declaration Toward Peace expressly linked to security and stability, supporting diplomatic coordination.",
+    "reviewed_at": "2027-01-01",
+    "correction_reference": "data/government_corrections.d/2027-01-01-bay-party.json"
   }
 }

@@ -69,5 +69,12 @@
     "input_sha256": "64373c306197603616066019149465e241fe7fcbf573103ed5a3793ace0a6649",
     "review_origin": "source_reviewed_agent",
     "summary": "Canada’s trade tribunal opened an inquiry into dumped and subsidized paperboard cups and containers from China. On April 29, 2027, it will decide whether the imports harmed or threatened domestic industry or delayed its establishment."
+  },
+  {
+    "id": "a383aae7e6b31d22c4ab",
+    "url": "https://www.gov.uk/government/news/support-to-give-millions-breathing-space-comes-into-force",
+    "input_sha256": "ca67190b9dc37da7daef3b0d8e65b35c55e345cb7f41de3b697ed371e0d49520",
+    "review_origin": "source_reviewed_agent",
+    "summary": "The UK extended its 5p fuel duty cut for six months and capped single bus fares at £2 in England outside London for 2027. Around 20 million households in Council Tax bands A to D will receive £100 towards energy bills."
   }
 ]
