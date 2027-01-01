@@ -1,0 +1,90 @@
+{
+  "e39e43068eea47b37575": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/19/content_WS6afe6572c6d00ca5f9a0e70e.html",
+    "title": "Xi announces measures to consistently support Asia-Pacific cooperation",
+    "published_at": "2026-11-18T16:00:00+00:00",
+    "published_date": "2026-11-19",
+    "publication_precision": "day",
+    "id": "e39e43068eea47b37575",
+    "english_summary": "Xi announced a $20 million contribution to practical APEC cooperation, a Shenzhen research center on Asia-Pacific community studies, and cooperation institutions focused on digital technology, cross-border data flows, clean energy and small and medium-sized enterprises.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "China will provide 20 million U.S. dollars to support practical APEC cooperation",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Chinese President Xi Jinping",
+        "summary": "Xi announced funding and new institutions to support regional APEC cooperation, research, digital technology, data flows, clean energy and small-business development.",
+        "target": "APEC cooperation in the Asia-Pacific",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "China will provide 20 million U.S. dollars to support practical APEC cooperation"
+      }
+    ],
+    "confidence": 0.91,
+    "short_rationale": "The announcement describes general regional cooperation and growth measures. It states no specific security risk, strategic dependency, essential-system protection, or resilience action.",
+    "ticker_message": "Xi announces funding and new institutions to support APEC cooperation and regional growth.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classification_status": "provisional",
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 803,
+    "translated_text_chars": 795,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "e3aed8df6ad4277498d5": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/14/content_WS6af7bcaec6d00ca5f9a0e43f.html",
+    "title": "China will work to ensure continued success of CIIE: spokesperson",
+    "published_at": "2026-11-13T16:00:00+00:00",
+    "published_date": "2026-11-14",
+    "publication_precision": "day",
+    "id": "e3aed8df6ad4277498d5",
+    "classification_status": "provisional",
+    "english_summary": "China says it will sustain the CIIE, openness and win-win cooperation, using high-quality development to support global certainty. Mao Ning said record-setting participation reflects businesses’ confidence in China, citing the market’s scale, potential, predictable policies and improving business and legal environments.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "Predictable policies, an increasingly business-friendly environment and a stronger legal framework, she added, offer the strongest reassurance.",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "Mao Ning, Chinese Foreign Ministry spokesperson",
+        "summary": "China will sustain the import expo and openness, presenting its market and business environment as attractive and predictable for international companies.",
+        "target": "China’s economic openness and market environment",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "China has held the CIIE for nine consecutive years and keeps its doors wide open to the world to share development opportunities."
+      }
+    ],
+    "confidence": 0.96,
+    "short_rationale": "The article promotes China’s trade expo, market access and business environment, but makes no concrete claim about a security risk, strategic dependency, essential system or resilience measure.",
+    "ticker_message": "China says it will sustain its import expo and openness to international businesses.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 1309,
+    "translated_text_chars": 1270,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  }
+}
