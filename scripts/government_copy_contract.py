@@ -252,6 +252,11 @@ def ai_context_only(quote):
                                  r"(?:, [\w -]{1,60} said(?: (?:on )?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday))?)?\.?",
                                  listing[1])):
             return True
+    if re.search(r"\b(?:enhance|pursue|pursuing) cooperation in emerging (?:areas|fields) such as "
+                 r"(?:ai|artificial intelligence)(?:, clean energy and biomedicine "
+                 r"to jointly foster and strengthen new growth drivers)?\.?$", sectors
+                 ) and len(re.findall(r"\b(?:ai|artificial intelligence)\b", sectors)) == 1:
+        return True
     # Generic growth or cultural-exchange clauses can follow a bare sector
     # list. Keep the end anchored so a specific project can still qualify.
     if len(re.findall(r"\b(?:ai|artificial intelligence)\b", q)) == 1 and re.search(

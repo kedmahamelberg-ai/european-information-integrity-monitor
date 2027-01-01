@@ -22,7 +22,10 @@ class SectorAliases(unittest.TestCase):
                 for _ in range(2):
                     self.assertEqual(apply_confirmed_corrections([row], [step], public=public), ([j], []))
                     self.assertEqual(row["ai_announcement"]["status"], "excluded")
-                    self.assertEqual(row["topics"], x["topics"])
+                    expected = {"00573c386392cca9d128": ["terrorism_organised_crime"],
+                                "2a6cab8d9ab69d09ef66": ["sovereignty_borders", "diplomacy_alliances"]}
+                    self.assertEqual(row["topics"], expected.get(j, x["topics"]))
+                    self.assertEqual(row["topics"][1:], row["secondary_narratives"])
                     for part in [row, *row["viewpoints"]]:
                         self.assertIn(part["evidence_quote"], body)
                 for change in (dict(human_reviewed=True), dict(ai_announcement={}), dict(source_text_sha256="changed")):

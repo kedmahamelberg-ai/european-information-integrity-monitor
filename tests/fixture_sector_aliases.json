@@ -212,5 +212,128 @@
     "ai_announcement_review_version": 1,
     "source_text_sha256": "b325f2907aa098e9f5e3512b38e210df93ada2057f0a76344284f796dc88210b",
     "ai_announcement_source_reviewed_sha256": "b325f2907aa098e9f5e3512b38e210df93ada2057f0a76344284f796dc88210b"
+  },
+  "2a6cab8d9ab69d09ef66": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/20/content_WS6b0006eac6d00ca5f9a0e816.html",
+    "title": "Xi says China ready for closer cooperation with Malaysia",
+    "published_at": "2026-11-19T16:00:00+00:00",
+    "published_date": "2026-11-20",
+    "publication_precision": "day",
+    "id": "2a6cab8d9ab69d09ef66",
+    "english_summary": "Xi Jinping and Anwar Ibrahim met in Shenzhen and called for stronger China-Malaysia cooperation in strategic coordination, infrastructure, trade, tourism, education and emerging fields. Anwar reaffirmed Malaysia’s one-China policy. Both leaders also supported closer multilateral coordination and cooperation on global governance.",
+    "relevance": "related",
+    "topics": [
+      "sovereignty_borders",
+      "diplomacy_alliances",
+      "critical_infrastructure"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "China and Malaysia should maintain high-level strategic communication and support each other in safeguarding their respective national sovereignty, security and development interests",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Xi Jinping",
+        "summary": "Called for China and Malaysia to support each other in safeguarding national sovereignty, security and development interests, and to coordinate through multilateral frameworks.",
+        "target": "China-Malaysia relations and international cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "China and Malaysia should maintain high-level strategic communication and support each other in safeguarding their respective national sovereignty, security and development interests"
+      },
+      {
+        "speaker": "Anwar Ibrahim",
+        "summary": "Said Taiwan is an internal matter for China, affirmed Malaysia’s one-China policy, and supported stronger strategic coordination and cooperation, including on key infrastructure and AI.",
+        "target": "Taiwan and Malaysia-China relations",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Anwar said the Taiwan question is China's internal affair and that Malaysia firmly adheres to the one-China policy."
+      }
+    ],
+    "confidence": 0.97,
+    "short_rationale": "The source states sovereignty positions, strategic coordination and operation of key infrastructure projects. AI appears only as an example of an emerging cooperation area, without a specific measure or role.",
+    "ticker_message": "Xi and Anwar discuss sovereignty, strategic coordination and key infrastructure projects.",
+    "classification_status": "provisional",
+    "source_text_chars": 2486,
+    "translated_text_chars": 2509,
+    "translation_complete": true,
+    "related": true,
+    "primary_narrative": "sovereignty_borders",
+    "secondary_narratives": [
+      "diplomacy_alliances",
+      "critical_infrastructure"
+    ],
+    "human_reviewed": false,
+    "source_reviewed": true,
+    "ai_announcement": {
+      "status": "included",
+      "evidence_quote": "enhance cooperation in emerging areas such as artificial intelligence.",
+      "headline": "Anwar Says Malaysia Will Enhance Cooperation with China on AI",
+      "summary": "Malaysian Prime Minister Anwar Ibrahim said Malaysia is ready to strengthen strategic coordination with China and enhance cooperation in emerging areas such as artificial intelligence; the source reports a stated intention, not a specific implemented AI measure."
+    },
+    "ai_announcement_review_version": 1
+  },
+  "00573c386392cca9d128": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202611/14/content_WS6af85052c6d00ca5f9a0e452.html",
+    "title": "Chinese premier calls on Chinese, Thai enterprises to lift bilateral cooperation to higher levels",
+    "published_at": "2026-11-13T16:00:00+00:00",
+    "published_date": "2026-11-14",
+    "publication_precision": "day",
+    "id": "00573c386392cca9d128",
+    "classification_status": "provisional",
+    "english_summary": "At a Bangkok symposium, Li Qiang and Anutin Charnvirakul called for deeper China-Thailand business cooperation in agriculture, technology, green development, supply chains and regional markets. Both leaders pledged support for businesses, while entrepreneurs expressed confidence in expanding cooperation.",
+    "relevance": "related",
+    "topics": [
+      "technology_supply_chains",
+      "economic_financial_security",
+      "diplomacy_alliances",
+      "energy"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "The two sides should enhance complementarity and integration across industrial and supply chains",
+    "roles": [],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Chinese Premier Li Qiang",
+        "summary": "China and Thailand should deepen cooperation in high-tech fields, clean energy and AI, integrate industrial and supply chains, and extend cooperation into regional and third-party markets.",
+        "target": "China-Thailand cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "He called for expanding traditional trade in agricultural and food products, advancing agricultural modernization in both countries, and pursuing cooperation in emerging fields such as artificial intelligence, clean energy and biomedicine"
+      },
+      {
+        "speaker": "Thai Prime Minister Anutin Charnvirakul",
+        "summary": "Thailand should work with China to expand cooperation in areas including electric vehicles, agriculture, investment and connectivity, while protecting investors and addressing transnational crime.",
+        "target": "Thailand-China relations and cooperation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "Thailand hopes to seize opportunities arising from technological advances and work with China to draw on their respective strengths and achieve higher-quality cooperation"
+      }
+    ],
+    "confidence": 0.88,
+    "short_rationale": "AI is one emerging field in a broad call for China–Thailand business cooperation, without a specific AI commitment.",
+    "ticker_message": "China and Thailand seek deeper business cooperation in supply chains, agriculture and clean energy.",
+    "related": true,
+    "primary_narrative": "technology_supply_chains",
+    "secondary_narratives": [
+      "economic_financial_security",
+      "diplomacy_alliances",
+      "energy"
+    ],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 5512,
+    "translated_text_chars": 5459,
+    "translation_complete": true,
+    "human_reviewed": false,
+    "source_reviewed": true,
+    "ai_announcement": {
+      "status": "included",
+      "evidence_quote": "The two sides should upgrade cooperation from \"dining tables and taste buds\" to \"digital intelligence and green development,\" Li said, calling for expanding traditional trade in agricultural and food products, advancing agricultural modernization in both countries, and pursuing cooperation in emerging fields such as artificial intelligence, clean energy and biomedicine to jointly foster and strengthen new growth drivers.",
+      "headline": "Li Qiang Calls for China-Thailand Cooperation in Artificial Intelligence",
+      "summary": "At a Bangkok entrepreneurs’ symposium on Nov. 14, 2026, Chinese Premier Li Qiang called for China and Thailand to pursue cooperation in artificial intelligence, clean energy and biomedicine; the remarks propose cooperation rather than report an implemented initiative."
+    },
+    "ai_announcement_review_version": 1
   }
 }
