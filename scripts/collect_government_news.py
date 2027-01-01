@@ -4817,6 +4817,13 @@ def ask_openai(text, classification=True, examples=None, validation_note="", sou
                  "is established; do not call it ambiguous. Still apply the substantive-topic "
                  "threshold: naming superintelligence in a list of products relying on chips "
                  "does not alone establish an AI security policy or protective action.")
+    if classification or checks_topics or topic_candidates:
+        task += (" A connected vehicle or software restriction based on country of origin or control "
+                 "alone establishes neither cyber risk nor a border or sovereignty claim. Require "
+                 "separate substantive evidence for each, including during topic recovery. "
+                 "Distinguish a duty to develop a strategy from its adoption. Attribute claims about "
+                 "strikes. Never infer the strike target from the stated danger. Ordering strikes "
+                 "is projecting_power, not preparation. Require direct evidence for the target role.")
     if ORIENTAL_HORNET.search(text):
         task += (" Preserve the species identified in the source. The Maltese name "
                  "bagħal taż-żunżan refers to the Oriental hornet (Vespa orientalis).")

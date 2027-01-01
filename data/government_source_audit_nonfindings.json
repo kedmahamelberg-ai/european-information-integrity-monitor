@@ -306,5 +306,17 @@
     "review_evidence": "Full official text SHA256 d3536dcc99571eb231d775e09121a17af2ae6285c8aa0a1d3af6defbc692ea76. The opening looks back at DeepSeek R1 seven months after June 2024. The second AI reference lists past study topics. The October guidelines concern general innovation, domestic capacity and cross-border data flows. No specific new AI measure, use or position is announced.",
     "reviewed_at": "2027-01-01",
     "correction_reference": "data/government_corrections.d/2027-01-01-innovation-skills.json"
+  },
+  "6977767590763a0de1d1": {
+    "source_url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-takes-further-trade-action-to-accelerate-investment-in-american-automotive-manufacturing/",
+    "record_fingerprint": "0b635e73a42b2720fb4e8ed33482b6c388122b39a1d42f400ed9a5dd2476cb0d",
+    "issue_sha256": [
+      "56637f251a721363868edfa058efa2d0448ba99c17900483a3ac8c1ad43ae82a"
+    ],
+    "official_title": "Fact Sheet: President Donald J. Trump Takes Further Trade Action to Accelerate Investment in American Automotive Manufacturing",
+    "official_local_date": "2026-12-31",
+    "review_evidence": "Full official text SHA256 7a9bee91ad0bde76c1003acfda7f74b4c30ee5585cb4007cde81fe4e6648e7ef. The White House expressly links automotive components to military production. The alleged missing military_defence label already appears in the saved topics.",
+    "reviewed_at": "2027-01-01",
+    "correction_reference": "data/government_corrections.d/2027-01-01-recycling-strikes.json"
   }
 }
