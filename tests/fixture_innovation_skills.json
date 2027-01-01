@@ -1,0 +1,112 @@
+{
+  "dad7f1c3a80f1ec405cf": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/13/content_WS6acd8585c6d00ca5f9a0da26.html",
+    "title": "Xi Focus: Turning China's innovation moments into lasting momentum",
+    "published_at": "2026-10-12T16:00:00+00:00",
+    "published_date": "2026-10-13",
+    "publication_precision": "day",
+    "id": "dad7f1c3a80f1ec405cf",
+    "classification_status": "provisional",
+    "english_summary": "China is promoting “new quality productive forces” by linking scientific research and industrial application, upgrading traditional sectors, and supporting manufacturing, high technology and renewable energy. Measures include strengthening basic research, reforming innovation and market systems, and expanding international cooperation while balancing openness and security.",
+    "relevance": "related",
+    "topics": [
+      "economic_financial_security",
+      "technology_supply_chains"
+    ],
+    "evidence_status": "reported",
+    "evidence_quote": "The fact that some key technologies remain dependent on other countries, together with intensifying technological revolution and competition, adds urgency to this shift.",
+    "roles": [
+      {
+        "entity": "China",
+        "entity_code": "CHN",
+        "role": "readiness",
+        "evidence_quote": "The guidelines call for allocating advanced factors of production globally, building global networks for innovation cooperation, and establishing efficient, convenient and secure mechanisms for cross-border data flows.",
+        "rationale": "The article reports measures to strengthen innovation capacity, develop domestic technology and industrial capabilities, and improve the innovation system."
+      }
+    ],
+    "viewpoint_structure": "multiple_viewpoints",
+    "viewpoints": [
+      {
+        "speaker": "Xi Jinping",
+        "summary": "China should accelerate innovation and develop new productive forces while strengthening technological self-reliance and balancing openness with security.",
+        "target": "China's innovation and industrial development",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "We should determine the right balance between opening up and security, and achieve greater strength and self-reliance in science and technology through international cooperation."
+      },
+      {
+        "speaker": "Michael Mertin, AT&S CEO",
+        "summary": "Innovation depends on international networks, cross-border collaboration and exchange of expertise.",
+        "target": "Global technology innovation",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "High-tech progress depends on trusted global networks, cross-border collaboration, and the exchange of talent, expertise and ideas."
+      }
+    ],
+    "confidence": 0.93,
+    "short_rationale": "The article identifies dependence on foreign key technologies and technological competition as pressures, and describes measures to strengthen China’s innovation and industrial capabilities. It also presents distinct views from Xi and an Austrian company executive on self-reliance and cross-border collaboration.",
+    "ticker_message": "China promotes innovation and technological self-reliance while advocating secure international cooperation.",
+    "related": true,
+    "primary_narrative": "economic_financial_security",
+    "secondary_narratives": [
+      "technology_supply_chains"
+    ],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 11329,
+    "translated_text_chars": 11372,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "excluded",
+      "reason": "no_ai_in_saved_monitor_record"
+    },
+    "ai_announcement_review_version": 1
+  },
+  "dd55b9961612aa2c295e": {
+    "country": "China",
+    "country_code": "CN",
+    "url": "https://english.www.gov.cn/news/202610/17/content_WS6ad37dcdc6d00ca5f9a0dbf2.html",
+    "title": "Vocational education supplies nearly 10 mln skilled workers annually in China: white paper",
+    "published_at": "2026-10-16T16:00:00+00:00",
+    "published_date": "2026-10-17",
+    "publication_precision": "day",
+    "id": "dd55b9961612aa2c295e",
+    "classification_status": "provisional",
+    "english_summary": "A white paper reported that China’s vocational education system supplies nearly 10 million skilled personnel annually. At a Tianjin conference, 45 countries released a China-led vocational education standards framework, and China announced four Luban Workshop standards effective April 1, 2027.",
+    "relevance": "not_related",
+    "topics": [],
+    "evidence_status": "reported",
+    "evidence_quote": "The framework calls for improving vocational school systems; establishing lifelong education and training for all; developing teaching materials through collaboration between industry and education; building teaching teams through school-enterprise partnerships; and using artificial intelligence to drive reform in education and teaching.",
+    "roles": [],
+    "viewpoint_structure": "single_viewpoint",
+    "viewpoints": [
+      {
+        "speaker": "China’s white paper and conference organizers",
+        "summary": "China reports expansion of vocational education and presents an international standards framework and Luban Workshop standards to improve vocational training.",
+        "target": "Vocational education systems and training",
+        "speaker_sentiment": "positive",
+        "evidence_quote": "The white paper said the average length of education among China’s newly added skilled personnel had reached 14.35 years."
+      }
+    ],
+    "confidence": 0.95,
+    "short_rationale": "The article reports vocational education statistics, standards and international training projects. It does not state a concrete security risk, essential-system dependency, or security-oriented resilience action; AI is mentioned only as an education reform tool.",
+    "ticker_message": "China reports vocational education growth and unveils international standards and overseas training projects.",
+    "related": false,
+    "primary_narrative": "none_unclear",
+    "secondary_narratives": [],
+    "classifier_prompt_version": "government-hybrid-4",
+    "review_sample": false,
+    "calibration_item": false,
+    "source_text_chars": 2517,
+    "translated_text_chars": 2494,
+    "translation_complete": true,
+    "ai_announcement": {
+      "status": "included",
+      "evidence_quote": "using AI to drive reform in education and teaching",
+      "headline": "China-led vocational education framework calls for AI-driven teaching reform",
+      "summary": "At the conference closing ceremony, 45 countries jointly released a China-led framework calling for AI to drive reform in education and teaching. The source presents this as a call, not a report of implemented changes."
+    },
+    "ai_announcement_review_version": 1
+  }
+}
